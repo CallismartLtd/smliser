@@ -71,24 +71,52 @@ final class WPURLManager implements URLManagerInterface {
 	*/
 
 	/**
-	 * Get the admin url prefix
-	 * 
+	 * The WordPress admin page the dashboard pages live on.
+	 */
+	private const WP_ADMIN_PAGE = 'admin.php';
+
+	/**
+	 * The path, below the admin url prefix, of the admin JSON actions.
+	 */
+	private const ADMIN_JSON_PATH = 'admin/json';
+
+	/**
+	 * Get the admin url prefix.
+	 *
+	 * Under WordPress the admin pages live in wp-admin (see admin_url()), so
+	 * this prefix only carries the admin JSON actions, which are front-end
+	 * routes: <site>/<prefix>/admin/json/<action> (HttpDispatcher's admin group).
+	 *
 	 * @return string
 	 */
 	public function admin_url_prefix() : string {
-		return 'admin.php';
+		return (string) $this->settings->get( static::ADMIN_URL_PREFIX_KEY, 'smliser-admin' );
 	}
 
 	/**
 	 * Get the admin url.
-	 * 
+	 *
+	 * Pages are wp-admin/admin.php?page=smliser-<page>&tab=<tab>. The admin
+	 * JSON actions ("admin/json/..." as the page) are front-end routes under
+	 * admin_url_prefix(), as in the standalone app.
+	 *
 	 * @param string $page  Optional page path to append.
 	 * @param string $tab   Optional submenu tab path to append.
 	 * @param array $query  Optional query params.
 	 */
 	public function admin_url( string $page = '', string $tab = '', array $query = [] ) : URL {
+		$page = trim( $page, '/' );
+
+		if ( self::ADMIN_JSON_PATH === $page || str_starts_with( $page, self::ADMIN_JSON_PATH . '/' ) ) {
+			return $this->site_url
+				->append_path( $this->admin_url_prefix() )
+				->append_path( $page )
+				->append_path( $tab )
+				->add_query_params( $query );
+		}
+
 		$url    = $this->admin_base_url
-			->append_path( $this->admin_url_prefix() );
+			->append_path( self::WP_ADMIN_PAGE );
 		
 		if ( ! empty( $page ) ) {
 			$url    = $url->add_query_param( 'page', "smliser-{$page}" );
@@ -184,8 +212,14 @@ final class WPURLManager implements URLManagerInterface {
 	 * @return URL
 	 */
 	public function login_url( string $path = '', array $query = [] ) : URL {
-		return $this->url( $this->login_url_prefix(), $query )
-			->append_path( $path, true );
+		// WordPress owns sign-in: send visitors to its login page, back to the page they asked for.
+		// WordPress checks redirect_to itself (wp_safe_redirect()) after signing in.
+		$host     = (string) ( $_SERVER['HTTP_HOST'] ?? '' );
+		$redirect = '' !== $host
+			? \set_url_scheme( '//' . $host . (string) ( $_SERVER['REQUEST_URI'] ?? '/' ) )
+			: $this->site_url->url();
+
+		return URL::from( \wp_login_url( $redirect ) )->add_query_params( $query );
 	}
 
 	/**
@@ -204,7 +238,8 @@ final class WPURLManager implements URLManagerInterface {
 	 * @return URL
 	 */
 	public function logout_url( array $query = [] ) : URL {
-		return $this->url( $this->logout_url_prefix(), $query );
+		// WordPress owns sessions: its logout URL carries the nonce it checks.
+		return URL::from( \wp_logout_url( $this->site_url->url() ) )->add_query_params( $query );
 	}
 
 	/*

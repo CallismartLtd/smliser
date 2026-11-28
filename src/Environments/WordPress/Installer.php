@@ -2,197 +2,96 @@
 /**
  * Installation management class file
  * Handles plugin activation actions.
- * 
+ *
  * @author Callistus Nwachukwu
  * @package Smliser\classes
  * @since 0.2.0
  */
 namespace SmartLicenseServer\Environments\WordPress;
 
-use Callismart\DBPrism\Inspection\Inspector;
-use SmartLicenseServer\Schema\SchemaRegistry;
-use Callismart\DBPrism\Utils\Table;
+use SmartLicenseServer\Cache\Cache;
+use SmartLicenseServer\Environments\Application\Installation\AppInstaller;
 use SmartLicenseServer\Exceptions\Exception;
-use SmartLicenseServer\FileSystem\Repository;
-use SmartLicenseServer\Security\Permission\DefaultRoles;
-use SmartLicenseServer\Security\Permission\Role;
 
+/**
+ * Installs and upgrades the plugin's directories, tables and default roles.
+ *
+ * The steps are the standalone installer's (AppInstaller): the required
+ * directories, the tables (with the migration ledger) and the default
+ * roles. Upgrades run the registered migrations (MigrationRegistry). Each
+ * step leaves what exists alone, so running it again is safe.
+ */
 class Installer {
 
 	/**
-	 * Database version migration callbacks
-	 * 
-	 * @var array $db_versions
+	 * @param AppInstaller    $installer The standalone installer, for its steps.
+	 * @param IdentityService $identity  Federates the WordPress administrator.
+	 * @param Cache           $cache     Cleared after an upgrade.
 	 */
-	private static $db_versions = [
-		'0.0.6' => [
-			[__CLASS__, 'migration_006' ],
-
-		],
-		'0.1.1' => [
-			[__CLASS__, 'migration_011']
-		],
-		'0.2.0' => [
-			
-		]
-
-	];
+	public function __construct(
+		protected AppInstaller $installer,
+		protected IdentityService $identity,
+		protected Cache $cache
+	) {}
 
 	/**
-	 * Handle installation.
-	 * 
+	 * Install the plugin. Hooked to the plugin's activation.
+	 *
 	 * @return Exception|true
 	 */
-	public static function install() : Exception|true {
+	public function install() : Exception|true {
 		wp_installing( true );
-		$installation_error = new Exception();
-		$init_repo          = static::init_repo_dir();
-
-		if ( $init_repo instanceof Exception ) {
-			$installation_error->merge_from( $init_repo );
-		}
-
-		$create_tables = static::maybe_create_tables();
-
-		if ( $create_tables instanceof Exception ) {
-			$installation_error->merge_from( $create_tables );
-		}
-
-		$roles_install = static::install_default_roles();
-
-		if ( $roles_install instanceof Exception ) {
-			$installation_error->merge_from( $roles_install );
-		}
-
-		static::maybe_auto_provision_wp_admin();
-		
-		wp_installing( false );
-		return $installation_error->has_errors() ? $installation_error : true;
-	   
-	}
-
-	/**
-	 * Create Database table
-	 * 
-	 * @return Exception|true
-	 */
-	private static function maybe_create_tables() : Exception|true {
 		$errors = new Exception();
 
-		$db        = \smliser_db();
-		$schema    = SchemaRegistry::instance();
-		$tables    = $schema->table_names();
-		$inspector = new Inspector( $db );
-
-		foreach( $tables as $table ) {
-
-			if ( $inspector->table_exists( $table ) ) {
-				$errors->add( 'table_exists', sprintf( smliser__( '%s table exists, skipping' ), $table ) );
-				continue;
+		$this->installer->create_required_directories(
+			null,
+			function ( string $type, string $dir, string $message ) use ( $errors ) : void {
+				if ( 'Exists' !== $message ) {
+					$errors->add( 'directory_error', sprintf( '%s (%s): %s', $type, $dir, $message ) );
+				}
 			}
+		);
 
-			$created_table = static::create_table( $schema->get_table( $table ) );
+		try {
+			$this->installer->create_tables(
+				null,
+				function ( string $table, string $message ) use ( $errors ) : void {
+					if ( 'Exists' !== $message ) {
+						$errors->add( 'unable_to_create_table', sprintf( '%s: %s', $table, $message ) );
+					}
+				}
+			);
 
-			if ( ! $created_table ) {
-				$errors->add(
-					'unable_to_create_table',
-					sprintf( smliser__( 'Unable to create tabe "%s", error: %s' ),
-						$table, $db->get_last_error()
-					)
-				);
-			}
+			$this->installer->install_default_roles();
+		} catch ( \Throwable $e ) {
+			$errors->add( 'installation_error', $e->getMessage() );
 		}
+
+		wp_installing( false );
+
+		$this->identity->auto_provision();
 
 		return $errors->has_errors() ? $errors : true;
 	}
 
 	/**
-	 * Creates a database table.
-	 * 
-	 * @param Table $table    The table name
-	 */
-	private static function create_table( Table $table ) : bool {
-		$db              = smliser_db();
-		$charset_collate = $db->get_charset_collate();
-
-		$query = \smliserQueryBuilder()
-			->create_table( $table->get_name() )
-			->add_columns( $table->get_columns() )
-			->add_constraints( $table->get_constraints() );
-		$sql = $query->build() . '' . $charset_collate;
-		
-		return (bool) $db->exec( $sql );
-	}
-
-	/**
-	 * Initialized the repository directory.
+	 * Run the database migrations not applied yet.
 	 *
-	 * @return bool|Exception True on success, Exception on failure.
+	 * @return Exception|true
 	 */
-	private static function init_repo_dir() : Exception|true {
-		return Repository::make_default_directories();
-	}
-
-	/**
-	 * Save or update missing default role in the database.
-	 */
-	public static function install_default_roles() : Exception|true {
-		$default_roles = DefaultRoles::all();
-		$base_error    = new Exception();
-
-		foreach ( $default_roles as $slug => $roledata ) {
-			$role = new Role;
-
-			$role->set_capabilities( $roledata['capabilities'] );
-			$role->set_label( $roledata['label'] );
-			$role->set_is_canonical( $roledata['is_canonical'] );
-			$role->set_slug( $slug );
-
-			try {
-				$role->save();
-			} catch ( Exception $e ) {
-				$base_error->merge_from( $e );
-			} catch ( \Throwable $e ) {
-				$base_error->merge_from(
-					new Exception( 'role_save_error', $e->getMessage() )
-				);
-			}
+	public function db_migrate() : Exception|true {
+		try {
+			$this->installer->migrator()->migrate();
+		} catch ( \Throwable $e ) {
+			return new Exception( 'migration_error', $e->getMessage() );
 		}
 
-		return $base_error->has_errors() ? $base_error : true;
-	}
-
-	/**
-	 * Attempt to auto provision WordPress admin to have access to this application.
-	 */
-	private static function maybe_auto_provision_wp_admin() : void {
-		( new IdentityService )->auto_provision();
-	}
-
-	/**
-	 * Perform database migrations.
-	 * 
-	 * @param $base_version The version to perform the migration from.
-	 */
-	public static function db_migrate( string $base_version ) {
-
-		if ( empty( $base_version ) ) {
-			return;
+		try {
+			$this->cache->clear();
+		} catch ( \Throwable ) {
+			// A stale cache expires on its own.
 		}
 
-		$versions = array_keys( static::$db_versions );
-		usort( $versions, 'version_compare' );
-
-		foreach ( $versions as $version ) {
-			if ( version_compare( $base_version, $version, '<=' ) ) {
-				foreach ( static::$db_versions[ $version ] as $callback ) {
-					if ( is_callable( $callback ) ) {
-						call_user_func( $callback );
-					}
-				}
-			}
-		}
-
-		\smliser_cache()->clear();
+		return true;
 	}
 }

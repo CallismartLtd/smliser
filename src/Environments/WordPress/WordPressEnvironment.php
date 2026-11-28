@@ -40,6 +40,33 @@ use SmartLicenseServer\SettingsAPI\Providers\SettingsStorageInterface;
 use SmartLicenseServer\SettingsAPI\Providers\WPSettingsProvider;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateDiscovery;
+use Callismart\Http\HttpClient;
+use SmartLicenseServer\Background\BackgroundRunner;
+use SmartLicenseServer\Background\BackgroundSetup;
+use SmartLicenseServer\Background\BackgroundStatus;
+use SmartLicenseServer\Background\Queue\JobQueue;
+use SmartLicenseServer\Background\Workers\CodeChangeDetector;
+use SmartLicenseServer\Environments\Application\Assets\PublicAssets;
+use SmartLicenseServer\Environments\Application\Auth\WebIdentityProvider;
+use SmartLicenseServer\Environments\Application\Boot\InstallationState;
+use SmartLicenseServer\Environments\Application\Boot\MaintenanceFlag;
+use SmartLicenseServer\Environments\Application\Extensions\ExtensionManager;
+use SmartLicenseServer\Environments\Application\Middlewares\CSRFMiddleware;
+use SmartLicenseServer\Environments\Application\Release\ReleaseSignature;
+use SmartLicenseServer\Environments\Application\Theming\ThemeManager;
+use SmartLicenseServer\Environments\Application\Update\PackageVerifier;
+use SmartLicenseServer\Environments\Application\Update\Updater;
+use SmartLicenseServer\Environments\Application\Update\UpdateServer;
+use SmartLicenseServer\Environments\Application\Update\UpdateService;
+use SmartLicenseServer\HostedApps\HostingAttestation;
+use SmartLicenseServer\RESTAPI\RESTProviderInterface;
+use SmartLicenseServer\RESTAPI\Versions\V1;
+use SmartLicenseServer\Security\Authentication\AuthenticationFactorManager;
+use SmartLicenseServer\Security\Authentication\IdentityProviders\PasswordIdentityProviderInterface;
+use SmartLicenseServer\Security\Authentication\PasskeyStore;
+use SmartLicenseServer\Security\Authentication\WebAuthnManager;
+use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\RuntimeConfig;
 
 /**
  * Smart License Server running as a plugin in WordPress environment.
@@ -143,7 +170,180 @@ class WordPressEnvironment extends Environment {
 			}
 		);
 
-		// \dd( $this->container->get( URLManager::class )->assets_url()->url() );
+		$this->registerApplicationServices();
+	}
+
+	/**
+	 * Register the services the shared dashboards, actions and routes need
+	 * that the standalone environment registers in ApplicationEnvironment
+	 * and WebBootstrapper.
+	 *
+	 * The updater, maintenance, theme and extension services are only
+	 * registered so the admin pages that receive them can be built; their
+	 * actions are not served under WordPress (see Dispatcher).
+	 */
+	protected function registerApplicationServices() : void {
+		// The core url() helper reads the application URL from the environment.
+		if ( empty( $_ENV['SMLISER_APP_URL'] ) ) {
+			$_ENV['SMLISER_APP_URL'] = \site_url( '/' );
+		}
+
+		// WordPress owns the sessions: CSRF tokens are WordPress nonces.
+		$this->container->singleton(
+			CSRFMiddleware::class,
+			fn ( Container $c ) : CSRFMiddleware => $c->get( WPCSRFMiddleware::class )
+		);
+
+		// Client dashboard actions keep their session state in WordPress sessions.
+		$this->container->singleton(
+			WebIdentityProvider::class,
+			fn ( Container $c ) : WebIdentityProvider => $c->get( WPWebIdentityProvider::class )
+		);
+
+		$this->container->alias( PasswordIdentityProviderInterface::class, IdentityService::class );
+
+		$this->container->singleton(
+			RESTProviderInterface::class,
+			fn ( Container $c ) : RESTProviderInterface => RESTAPI::init(
+				$c->get( Guard::class ),
+				$c->get( IdentityService::class ),
+				$c->get( CSRF::class ),
+				$c->get( CallableResolver::class ),
+				$c->get( V1::class )
+			)
+		);
+
+		$this->container->singleton(
+			AuthenticationFactorManager::class,
+			fn ( Container $c ) : AuthenticationFactorManager => new AuthenticationFactorManager(
+				$c->get( Database::class ),
+				$this->runtime->secret,
+				$this->runtime->salt
+			)
+		);
+
+		$this->container->singleton(
+			WebAuthnManager::class,
+			fn ( Container $c ) : WebAuthnManager => new WebAuthnManager(
+				$c->get( PasskeyStore::class ),
+				$c->get( AuthenticationFactorManager::class ),
+				$c->get( URLManager::class ),
+				$c->get( RuntimeConfig::class )->secret
+			)
+		);
+
+		// Theming: the client dashboard and public pages render with the themes in themes/.
+		$this->container->singleton(
+			ThemeManager::class,
+			fn ( Container $c ) : ThemeManager => ThemeManager::from_runtime( $c->get( FileSystem::class ) )
+		);
+
+		$this->container->singleton(
+			ExtensionManager::class,
+			fn ( Container $c ) : ExtensionManager => ExtensionManager::from_runtime( $c->get( FileSystem::class ) )
+		);
+
+		$this->container->singleton(
+			PublicAssets::class,
+			fn ( Container $c ) : PublicAssets => PublicAssets::from_runtime( $c->get( FileSystem::class ) )
+		);
+
+		$this->container->singleton(
+			InstallationState::class,
+			fn ( Container $c ) : InstallationState => InstallationState::from_runtime( $c->get( FileSystem::class ) )
+		);
+
+		$this->container->singleton(
+			MaintenanceFlag::class,
+			fn ( Container $c ) : MaintenanceFlag => MaintenanceFlag::from_runtime( $c->get( FileSystem::class ) )
+		);
+
+		$this->container->factory(
+			ReleaseSignature::class,
+			fn () : ReleaseSignature => new ReleaseSignature( ReleaseSignature::PUBLIC_KEYS )
+		);
+
+		$this->container->singleton(
+			PackageVerifier::class,
+			fn ( Container $c ) : PackageVerifier => new PackageVerifier(
+				$c->get( FileSystem::class ),
+				$c->get( ReleaseSignature::class )
+			)
+		);
+
+		$this->container->singleton(
+			UpdateServer::class,
+			fn ( Container $c ) : UpdateServer => new UpdateServer(
+				$c->get( HttpClient::class ),
+				$c->get( PackageVerifier::class ),
+				$c->get( FileSystem::class ),
+				new PackageVerifier(
+					$c->get( FileSystem::class ),
+					new ReleaseSignature( [ 'marketplace' => HostingAttestation::MARKETPLACE_PUBLIC_KEY ] )
+				)
+			)
+		);
+
+		// The plugin directory, not the WordPress root: nothing here may write to WordPress itself.
+		$this->container->singleton(
+			Updater::class,
+			fn ( Container $c ) : Updater => new Updater(
+				$c->get( FileSystem::class ),
+				$c->get( InstallationState::class ),
+				$c->get( MaintenanceFlag::class ),
+				\SMLISER_RUNTIME_DIR
+			)
+		);
+
+		$this->container->singleton(
+			UpdateService::class,
+			fn ( Container $c ) : UpdateService => new UpdateService(
+				server: $c->get( UpdateServer::class ),
+				updater: $c->get( Updater::class ),
+				verifier: $c->get( PackageVerifier::class ),
+				signature: $c->get( ReleaseSignature::class ),
+				state: $c->get( InstallationState::class ),
+				settings: $c->get( Settings::class ),
+				fs: $c->get( FileSystem::class ),
+				root: \SMLISER_RUNTIME_DIR,
+				job_queue: $c->get( JobQueue::class )
+			)
+		);
+
+		$this->container->factory(
+			CodeChangeDetector::class,
+			fn ( Container $c ) : CodeChangeDetector => new CodeChangeDetector(
+				$c->get( InstallationState::class ),
+				$c->get( MaintenanceFlag::class ),
+				\SMLISER_VER
+			)
+		);
+
+		// Background work runs from WP-Cron (schedule_events(), run_background()).
+		$this->container->singleton(
+			BackgroundStatus::class,
+			fn ( Container $c ) : BackgroundStatus => BackgroundStatus::from_runtime( $c->get( FileSystem::class ) )
+		);
+
+		$this->container->singleton(
+			BackgroundRunner::class,
+			fn ( Container $c ) : BackgroundRunner => new BackgroundRunner(
+				$c->get( Scheduler::class ),
+				$c->get( QueueWorker::class ),
+				$c->get( CodeChangeDetector::class ),
+				$c->get( BackgroundStatus::class ),
+				\SMLISER_STORAGE_DIR . 'background.lock'
+			)
+		);
+
+		$this->container->singleton(
+			BackgroundSetup::class,
+			fn ( Container $c ) : BackgroundSetup => new BackgroundSetup(
+				$c->get( BackgroundStatus::class ),
+				\SMLISER_RUNTIME_DIR,
+				null
+			)
+		);
 	}
 
 	/**
@@ -151,7 +351,12 @@ class WordPressEnvironment extends Environment {
 	 */
 	public function boot() : void {
 		$this->container->get( RoutesManager::class )->register();
-		$this->container->get( AdminDashboardRegistry::class )->remove( 'modules' );
+
+		// Themes, extensions, updates and maintenance belong to the standalone app.
+		$admin_registry = $this->container->get( AdminDashboardRegistry::class );
+		$admin_registry->remove( 'modules' );
+		$admin_registry->remove_submenu( 'tools', 'updates' );
+		$admin_registry->remove_submenu( 'tools', 'maintenance' );
 		
 		DataStore::set_database(
 			$this->container->get( Database::class )
@@ -180,10 +385,39 @@ class WordPressEnvironment extends Environment {
 		$this->container->get( TemplateDiscovery::class )
 			->discover( 'core', \SMLISER_RUNTIME_DIR . '/templates/', 0 );
 
+		// The public REST API (wp-json/smliser/...): registers its WordPress hooks.
+		$this->container->get( RESTProviderInterface::class );
+
 		$this->register_action_hooks();
 		$this->register_filters();
 
-		// register_activation_hook( SMLISER_FILE, [Installer::class, 'install'] );
+		\register_activation_hook( \SMLISER_FILE, [ $this, 'install' ] );
+	}
+
+	/**
+	 * Install the plugin's directories, tables and default roles. Runs on activation.
+	 *
+	 * @return void
+	 */
+	public function install() : void {
+		$result = $this->container->get( Installer::class )->install();
+
+		if ( true === $result ) {
+			$this->container->get( Settings::class )->set( 'smliser_repo_version', \SMLISER_VER );
+		}
+	}
+
+	/**
+	 * Run the due scheduled tasks and queued jobs. Hooked to the WP-Cron events.
+	 *
+	 * @return void
+	 */
+	public function run_background() : void {
+		try {
+			$this->container->get( BackgroundRunner::class )->run( BackgroundStatus::SOURCE_CRON_URL, [ 'release' => 'wp-cron' ] );
+		} catch ( \Throwable $e ) {
+			\smliser_log_error( sprintf( '[Background] WP-Cron run failed: %s', $e->getMessage() ) );
+		}
 	}
 
 	protected function createDatabaseConfig() : ?DBConfigDTO {
@@ -261,6 +495,12 @@ class WordPressEnvironment extends Environment {
 				'callback' => '\SmartLicenseServer\Environments\WordPress\load_auth_footer',
 			],
 			[
+				// Before WordPress queries or redirects: the routes the standalone app serves (Dispatcher::dispatch_routes()).
+				'hook'     => 'parse_request',
+				'callback' => [Dispatcher::class, 'dispatch_routes'],
+				'priority' => 5,
+			],
+			[
 				'hook'     => 'admin_init',
 				'callback' => [Dispatcher::class, 'init_request'],
 			],
@@ -289,14 +529,14 @@ class WordPressEnvironment extends Environment {
 				'hook'     => 'admin_enqueue_scripts',
 				'callback' => [ScriptManager::class, 'enqueue_scripts'],
 			],
-			// [
-			// 	'hook'     => 'smliser_process_queue',
-			// 	'callback' => [QueueWorker::class, 'process_within_time_budget'],
-			// ],
-			// [
-			// 	'hook'     => 'smliser_run_scheduler',
-			// 	'callback' => [Scheduler::class, 'run_due_tasks'],
-			// ],
+			[
+				'hook'     => 'smliser_process_queue',
+				'callback' => [ $this, 'run_background' ],
+			],
+			[
+				'hook'     => 'smliser_run_scheduler',
+				'callback' => [ $this, 'run_background' ],
+			],
 			[
 				'hook'     => 'cli_init',
 				'callback' => [$this, 'setup_cli'],
@@ -457,10 +697,11 @@ class WordPressEnvironment extends Environment {
 	 * Print admin notices
 	 */
 	public function print_admin_notices() {
-		// $repo_version = \smliser_settings()->get( 'smliser_repo_version', 0 );
-		// if ( SMLISER_VER === $repo_version ) {
-		// 	return;
-		// }
+		$repo_version = (string) $this->container->get( Settings::class )->get( 'smliser_repo_version', '' );
+
+		if ( \SMLISER_VER === $repo_version || ! \current_user_can( 'manage_options' ) ) {
+			return;
+		}
 		?>
         <div class="notice notice-info">
             <p>

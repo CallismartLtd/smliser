@@ -18,6 +18,7 @@ use SmartLicenseServer\Security\Context\ContextServiceProvider;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\Context\Principal;
 use SmartLicenseServer\Security\Owner;
+use SmartLicenseServer\Security\OwnerSubjects\OwnerSubjectInterface;
 use SmartLicenseServer\Security\Permission\DefaultRoles;
 use SmartLicenseServer\Security\Permission\Role;
 use SmartLicenseServer\SettingsAPI\Settings;
@@ -78,14 +79,70 @@ final class IdentityService extends AbstractIdentityProvider implements Password
 			return null;
 		}
 
-		$transient_key = md5( $this->issuer() . '_' . $session_token );
-		$owner_id      = get_transient( $transient_key );
+		$owner_id = get_transient( $this->context_key( $session_token ) );
 
 		if ( $owner_id ) {
 			return Owner::get_by_id( (int) $owner_id );
 		}
 
 		return null;
+	}
+
+	/**
+	 * The transient that holds who this WordPress session acts for.
+	 *
+	 * @param string $session_token The WordPress session token.
+	 * @return string
+	 */
+	private function context_key( string $session_token ) : string {
+		return md5( $this->issuer() . '_' . $session_token );
+	}
+
+	/**
+	 * Switch who the signed-in user acts for, for this WordPress session.
+	 *
+	 * The WordPress counterpart of WebIdentityProvider::switch_context(): the
+	 * owner is kept in a transient tied to the WordPress session token (read
+	 * back by get_actor_owner()) instead of a Smart License Server session claim.
+	 *
+	 * @param OwnerSubjectInterface $subject The user themself, or an organization they belong to.
+	 * @return RequestException|Principal
+	 */
+	public function switch_context( OwnerSubjectInterface $subject ) : RequestException|Principal {
+		$user = $this->guard->get_principal()?->get_actor();
+
+		if ( ! $user instanceof User ) {
+			return new RequestException( 'not_signed_in', smliser__( 'Sign in to switch who you act for.' ), [ 'status' => 401 ] );
+		}
+
+		$role = ContextServiceProvider::get_context_role( $user, $subject );
+
+		if ( ! $role ) {
+			/* translators: %s: name of the account the user tried to act for. */
+			return new RequestException( 'context_forbidden', sprintf( smliser__( 'You cannot act for %s.' ), $subject->get_display_name() ), [ 'status' => 403 ] );
+		}
+
+		$session_token = (string) wp_get_session_token();
+
+		try {
+			$owner = $subject instanceof User
+				? ContextServiceProvider::get_self_owner( $user, $role )
+				: ContextServiceProvider::ensure_owner( $subject );
+
+			if ( '' !== $session_token ) {
+				null !== $owner
+					? set_transient( $this->context_key( $session_token ), $owner->get_id(), \DAY_IN_SECONDS * 14 )
+					: delete_transient( $this->context_key( $session_token ) );
+			}
+		} catch ( \Throwable ) {
+			return new RequestException( 'context_switch_failed', smliser__( 'Switching failed. Please try again.' ), [ 'status' => 500 ] );
+		}
+
+		$principal = new Principal( $user, $role, $owner );
+
+		$this->guard->set_principal( $principal );
+
+		return $principal;
 	}
 
 	/**

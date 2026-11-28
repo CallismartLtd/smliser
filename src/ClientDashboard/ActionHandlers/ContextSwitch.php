@@ -70,7 +70,10 @@ final class ContextSwitch {
 		return Response::json(
 			[
 				'success'  => true,
-				'message'  => sprintf( smliser__( 'You now act for %s.' ), $subject instanceof User ? 'yourself' : $subject->get_display_name() ),
+				'message'  => $subject instanceof User
+					? smliser__( 'You now act for your personal account.' )
+					/* translators: %s: organization name. */
+					: sprintf( smliser__( 'You now act for %s.' ), $subject->get_display_name() ),
 				'redirect' => $this->urlmanager->client_dashboard_url()->url(),
 			],
 			200

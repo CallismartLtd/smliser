@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\ClientDashboard\Page;
 
+use SmartLicenseServer\ClientDashboard\ClientContext;
 use SmartLicenseServer\ClientDashboard\ClientDashboardRegistry;
 use SmartLicenseServer\Core\AvatarManager;
 use SmartLicenseServer\Core\Request;
@@ -63,7 +64,10 @@ use Throwable;
  *     theme puts on html[data-theme], or 'auto' to follow the system.
  *   - the title of the current submenu or menu, unless the page set one.
  *
- * An unknown or hidden page or tab is the theme's 404 page.
+ * An unknown or hidden page or tab is the theme's 404 page, except a
+ * personal-only page asked for while the user acts for an organization
+ * (ClientContext::hides()): it redirects (303) to the overview, with
+ * ?notice=personal-only so the overview offers to switch back.
  */
 final class Dispatcher {
 
@@ -107,7 +111,13 @@ final class Dispatcher {
 	 * @throws \LogicException When a page callback does not return a View.
 	 */
 	public function render_client_dashboard( Request $request ) : View {
-		$key = $this->menu_key( (string) $request->route_param( 'page', '' ) );
+		$slug = (string) $request->route_param( 'page', '' );
+
+		if ( $this->hidden_by_context( $slug ) ) {
+			return $this->redirect_to_overview();
+		}
+
+		$key = $this->menu_key( $slug );
 
 		if ( null === $key ) {
 			return $this->core_pages->not_found( $request );
@@ -253,7 +263,8 @@ final class Dispatcher {
 				$value     = sprintf( '%s:%d', $context['subject']->get_type(), $context['subject']->get_id() );
 				$options[] = [
 					'value'   => $value,
-					'label'   => $context['subject'] instanceof User ? sprintf( '%s (you)', $context['subject']->get_display_name() ) : $context['subject']->get_display_name(),
+					/* translators: %s: the signed-in user's display name, in the list of who they can act for. */
+					'label'   => $context['subject'] instanceof User ? sprintf( smliser__( '%s (you)' ), $context['subject']->get_display_name() ) : $context['subject']->get_display_name(),
 					'role'    => $context['role']->get_label(),
 					'type'    => $context['subject']->get_type(),
 					'avatar'  => $this->avatar->url( $context['subject']->get_unique_identifier(), $context['subject']->get_type() )->url(),
@@ -283,6 +294,50 @@ final class Dispatcher {
 			'verified'   => ! $user instanceof User || $user->is_email_verified(),
 			'resend_url' => $this->urlmanager->login_url( 'form/resend-verification' )->url(),
 		];
+	}
+
+	/**
+	 * Whether a {page} slug names a page the current context hides.
+	 *
+	 * @param string $slug
+	 * @return bool
+	 */
+	private function hidden_by_context( string $slug ) : bool {
+		if ( '' === $slug ) {
+			return false;
+		}
+
+		$context = new ClientContext( $this->guard );
+
+		foreach ( $this->registry->all() as $item ) {
+			if ( $item['slug'] === $slug ) {
+				return $context->hides( $item['handler'] ?? null );
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * A redirect to the overview, with the notice that offers to switch back.
+	 *
+	 * @return View
+	 */
+	private function redirect_to_overview() : View {
+		$url = $this->urlmanager->client_dashboard_url( '', [ ClientContext::NOTICE_ARG => ClientContext::NOTICE_PERSONAL_ONLY ] )->url();
+
+		return View::make(
+			'client.not-found',
+			[
+				'message'    => ClientContext::personal_only_message(),
+				'back_url'   => $url,
+				'back_label' => smliser__( 'Overview' ),
+			]
+		)
+			->set_status_code( 303 )
+			->set_header( 'Location', $url )
+			->set_header( 'Cache-Control', 'no-store' )
+			->set_title( smliser__( 'Overview' ) );
 	}
 
 	/**

@@ -48,6 +48,9 @@ final class MigrationRegistry {
 		Migrations\BindDownloadTokensToActivations::class,
 		// Schema 0.2.5.
 		Migrations\GrantLicenseSiteRemoval::class,
+		// Schema 0.2.6.
+		Migrations\CreateAppTransfersTable::class,
+		Migrations\GrantAppTransfer::class,
 	];
 
 	/**

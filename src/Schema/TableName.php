@@ -29,6 +29,7 @@ enum TableName : string {
 	case LICENSE_ACTIVATIONS      = 'license_activations';
 	case APPS                     = 'apps';
 	case APP_META                 = 'app_meta';
+	case APP_TRANSFERS            = 'app_transfers';
 	case ITEM_DOWNLOAD_TOKEN      = 'item_download_token';
 	case APP_DOWNLOAD_TOKENS      = 'app_download_tokens';
 	case MONETIZATION             = 'monetization';

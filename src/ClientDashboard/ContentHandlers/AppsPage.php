@@ -22,6 +22,9 @@ use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\HostedApps\OwnerAppScope;
+use SmartLicenseServer\HostedApps\Transfers\AppTransferPolicy;
+use SmartLicenseServer\HostedApps\Transfers\AppTransferService;
+use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Utils\Format;
 
 /**
@@ -41,11 +44,13 @@ use SmartLicenseServer\Utils\Format;
  *   adding / editing / deleting artifacts   upload_artifacts / edit_artifacts / delete_artifacts
  *   downloading the package and artifacts   download
  *   downloads and client access figures     view_stats
+ *   offering the app to another owner       transfer (AppTransferPolicy; with the password)
  *
  * A suspended app is the platform's decision: its owner sees why it is
  * not offered and cannot change its status (HostingController enforces it).
- * Choosing an app's owner, its slug, suspending it, the app storage
- * browser and monetization stay in the admin dashboard.
+ * Choosing an app's owner outright, its slug, suspending it, the app
+ * storage browser and monetization stay in the admin dashboard; owners
+ * hand an app over by a transfer its recipient accepts (TransfersPage).
  *
  * URLs: apps (the list; ?status= and ?type= filter, ?paged= pages),
  * apps?type=&app= (one app), apps/new (upload). The actions are AppActions';
@@ -69,14 +74,18 @@ final class AppsPage implements ClientPageInterface {
 	public const JSON_EDITOR_STYLE = 'json-editor';
 
 	/**
-	 * @param OwnerAppScope   $scope      The current owner's apps.
-	 * @param URLManager      $urlmanager URL API.
-	 * @param AppStatsSummary $stats      The apps' figures.
+	 * @param OwnerAppScope      $scope      The current owner's apps.
+	 * @param URLManager         $urlmanager URL API.
+	 * @param AppStatsSummary    $stats      The apps' figures.
+	 * @param AppTransferService $transfers  Offers of apps to other owners.
+	 * @param Guard              $guard      The signed-in principal.
 	 */
 	public function __construct(
 		private OwnerAppScope $scope,
 		private URLManager $urlmanager,
-		private AppStatsSummary $stats
+		private AppStatsSummary $stats,
+		private AppTransferService $transfers,
+		private Guard $guard
 	) {}
 
 	public function get_menu_key() : string {
@@ -258,8 +267,11 @@ final class AppsPage implements ClientPageInterface {
 	 *       The last 30 days' figures; empty without the view_stats action.
 	 *   int $max_size Largest upload, in bytes.
 	 *   string $list_url The list.
+	 *   array{owner: string, can_transfer: bool, problem: string, days: int,
+	 *       pending: array{id: int, to: string, expires: string, can_cancel: bool}|null} $ownership
+	 *       Who owns the app, and its transfer: problem says why it cannot be offered ("" when it can).
 	 *   array<string, string> $actions Action URLs: save, status, delete, asset_upload, asset_delete,
-	 *       artifact_upload, artifact_update, artifact_delete.
+	 *       artifact_upload, artifact_update, artifact_delete, transfer_request, transfer_cancel.
 	 *
 	 * @param Request $request
 	 * @return View
@@ -402,15 +414,18 @@ final class AppsPage implements ClientPageInterface {
 				'stats'     => $can['view_stats'] ? AppStatsSummary::stats( $this->stats->analytics( $app ) ) : [],
 				'max_size'  => \smliser_max_upload_size(),
 				'list_url'  => $this->urlmanager->client_dashboard_url( 'apps' )->url(),
+				'ownership' => $this->ownership( $app, $can['transfer'] ),
 				'actions'   => [
-					'save'            => $this->action_url( 'apps/save' ),
-					'status'          => $this->action_url( 'apps/status' ),
-					'delete'          => $this->action_url( 'apps/delete' ),
-					'asset_upload'    => $this->action_url( 'apps/assets/upload' ),
-					'asset_delete'    => $this->action_url( 'apps/assets/delete' ),
-					'artifact_upload' => $this->action_url( 'apps/artifacts/upload' ),
-					'artifact_update' => $this->action_url( 'apps/artifacts/update' ),
-					'artifact_delete' => $this->action_url( 'apps/artifacts/delete' ),
+					'save'             => $this->action_url( 'apps/save' ),
+					'status'           => $this->action_url( 'apps/status' ),
+					'delete'           => $this->action_url( 'apps/delete' ),
+					'asset_upload'     => $this->action_url( 'apps/assets/upload' ),
+					'asset_delete'     => $this->action_url( 'apps/assets/delete' ),
+					'artifact_upload'  => $this->action_url( 'apps/artifacts/upload' ),
+					'artifact_update'  => $this->action_url( 'apps/artifacts/update' ),
+					'artifact_delete'  => $this->action_url( 'apps/artifacts/delete' ),
+					'transfer_request' => $this->action_url( 'apps/transfer/request' ),
+					'transfer_cancel'  => $this->action_url( 'apps/transfer/cancel' ),
 				],
 			]
 		)
@@ -430,6 +445,37 @@ final class AppsPage implements ClientPageInterface {
 	| HELPERS
 	|---------
 	*/
+
+	/**
+	 * Who owns the app, and its pending transfer.
+	 *
+	 * @param AbstractHostedApp $app
+	 * @param bool              $can_transfer Whether the user's role may offer it.
+	 * @return array{owner: string, can_transfer: bool, problem: string, days: int,
+	 *     pending: array{id: int, to: string, expires: string, can_cancel: bool}|null}
+	 */
+	private function ownership( AbstractHostedApp $app, bool $can_transfer ) : array {
+		$principal = $this->guard->get_principal();
+		$pending   = $this->transfers->open_for_app( $app );
+		$problem   = match ( AppTransferPolicy::app_problem( $app ) ) {
+			'app_suspended' => smliser__( 'A suspended app cannot be transferred.' ),
+			'app_in_trash'  => smliser__( 'Restore the app from the trash to transfer it.' ),
+			default         => '',
+		};
+
+		return [
+			'owner'        => (string) $principal?->get_owner()?->get_name(),
+			'can_transfer' => $can_transfer && AppTransferPolicy::can_request( $principal, $app ),
+			'problem'      => $problem,
+			'days'         => AppTransferPolicy::TTL_DAYS,
+			'pending'      => null === $pending ? null : [
+				'id'         => $pending->id,
+				'to'         => $this->transfers->recipient_name( $pending ),
+				'expires'    => $pending->expires_at->format( \smliser_datetime_format() ),
+				'can_cancel' => AppTransferPolicy::can_cancel( $principal, $pending ),
+			],
+		];
+	}
 
 	/**
 	 * The app's page.

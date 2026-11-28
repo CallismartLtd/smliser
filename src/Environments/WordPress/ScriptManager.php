@@ -14,6 +14,7 @@ use SmartLicenseServer\Security\Permission\Capability;
 use SmartLicenseServer\Security\Permission\Role;
 use SmartLicenseServer\Assets\CSS;
 use SmartLicenseServer\Assets\JS;
+use SmartLicenseServer\Assets\AssetsManager;
 use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\I18n\I18n;
@@ -27,14 +28,43 @@ final class ScriptManager {
 		protected Request $request,
 		protected URLManager $urlmanager,
 		protected CSS $css,
-		protected JS $js
+		protected JS $js,
+		protected AssetsManager $assets
 	) {}
+
+	/**
+	 * Whether the current page is one of this plugin's wp-admin pages.
+	 */
+	private function is_dashboard_page() : bool {
+		return is_admin() && str_starts_with( (string) $this->request->get( 'page', '' ), 'smliser-' );
+	}
+
+	/**
+	 * The admin dashboard assets the standalone shell prints on every page
+	 * (CATEGORY_ADMIN_DASHBOARD, page assets included), without the shell's
+	 * own chrome, which wp-admin replaces.
+	 *
+	 * @param string $type 'scripts' or 'styles'.
+	 * @return string[]
+	 */
+	private function dashboard_handles( string $type ) : array {
+		$chrome  = [ 'theme', 'admin-dashboard-scripts', 'admin-styles' ];
+		$handles = 'scripts' === $type
+			? array_keys( $this->assets->get_scripts_by_category( AssetsManager::CATEGORY_ADMIN_DASHBOARD ) )
+			: array_keys( $this->assets->get_styles_by_category( AssetsManager::CATEGORY_ADMIN_DASHBOARD ) );
+
+		return array_values( array_diff( $handles, $chrome ) );
+	}
 
 	/**
 	 * Get script suffix depending on debug.
 	 */
 	private function script_suffix() : string {
-		return defined( 'SCRIPT_DEBUG' ) && \SCRIPT_DEBUG ? '' : '.min';
+		if ( defined( 'SCRIPT_DEBUG' ) && \SCRIPT_DEBUG ) {
+			return '';
+		}
+
+		return AssetsManager::script_suffix();
 	}
 
 	/**
@@ -87,6 +117,12 @@ final class ScriptManager {
 			wp_enqueue_script( 'cache-stats' );
 		}
 
+		if ( $this->is_dashboard_page() ) {
+			foreach ( $this->dashboard_handles( 'scripts' ) as $handle ) {
+				wp_enqueue_script( $handle );
+			}
+		}
+
 		// Localize main script.
 		wp_localize_script( 'core-admin', 'smliser_var', $this->allVars() );
 
@@ -123,6 +159,12 @@ final class ScriptManager {
 		if ( 'smliser-broadcasts' === $this->request->get( 'page' ) ) {
 			wp_enqueue_script( 'tinymce' );
 		}
+
+		if ( $this->is_dashboard_page() ) {
+			foreach ( $this->dashboard_handles( 'styles' ) as $handle ) {
+				wp_enqueue_style( $handle );
+			}
+		}
 	}
 
 	/**
@@ -130,8 +172,11 @@ final class ScriptManager {
 	 */
 	private function allVars() : array {
 		return [
-			'ajaxURL'        => admin_url( 'admin-ajax.php' ),
-			'csrf_token'     => wp_create_nonce( 'smliser_nonce' ),
+			// The admin JSON actions (HttpDispatcher's admin group, served by Dispatcher::dispatch_routes()).
+			'ajaxURL'        => $this->urlmanager->admin_url( 'admin/json' )->url(),
+			'csrf_token'     => WPCSRFMiddleware::token(),
+			'csrf_header'    => \SmartLicenseServer\Security\CSRF\CSRF::HEADER,
+			'csrf_field'     => \SmartLicenseServer\Security\CSRF\CSRF::FIELD,
 			'spinner_gif'    => \admin_url( 'images/spinner.gif' ),
 			'spinner_gif_2x' => \admin_url( 'images/spinner-2x.gif' ),
 			'app_search_api' => URL::from( \rest_url( 'smliser/v1/repository' ) )->url(),

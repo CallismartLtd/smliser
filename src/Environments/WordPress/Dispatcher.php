@@ -1,133 +1,345 @@
 <?php
 /**
  * Request dispatcher for WordPress.
- * 
+ *
  * @author Callistus Nwachukwu
  * @package SmartLicenseServer
  */
 
 namespace SmartLicenseServer\Environments\WordPress;
 
+use SmartLicenseServer\Admin\ActionHandlers\AccountManagements;
+use SmartLicenseServer\Admin\ActionHandlers\AppManagement;
+use SmartLicenseServer\Admin\ActionHandlers\AppMonetization;
+use SmartLicenseServer\Admin\ActionHandlers\OtherFormsActions;
+use SmartLicenseServer\Assets\AssetsManager;
 use SmartLicenseServer\Cache\CacheRequestController;
-use SmartLicenseServer\ClientDashboard\ClientDashboardRenderer;
+use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
+use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Email\RequestController as EmailRequestController;
+use SmartLicenseServer\Environments\Application\Web\HttpDispatcher;
 use SmartLicenseServer\Environments\RequestDispatcherInterface;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Exceptions\FileRequestException;
 use SmartLicenseServer\FileSystem\DownloadsApi\FileRequest;
 use SmartLicenseServer\FileSystem\DownloadsApi\FileRequestController;
 use SmartLicenseServer\HostedApps\HostingController;
-use SmartLicenseServer\Environments\WordPress\Installer;
 use SmartLicenseServer\FileSystem\FileSystemHelper;
 use SmartLicenseServer\Messaging\MessageController;
 use SmartLicenseServer\Monetization\Controller;
-use SmartLicenseServer\Security\Owner;
-use SmartLicenseServer\Security\RequestController;
+use SmartLicenseServer\Monetization\Providers\LocalProvider;
+use SmartLicenseServer\Routing\Router as CoreRouter;
+use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\SettingsAPI\SettingsController;
 
 /**
  * Dispatches incoming WordPress requests to the appropriate
  * SmartLicenseServer core controllers.
  *
- * This dispatcher adapts WordPress-specific request data into core
- * Request objects, invokes the corresponding controllers, and returns
- * their Response objects.
+ * Three entry points:
+ *  - dispatch_routes() (parse_request): the paths the standalone app serves
+ *    and WordPress does not (client dashboard pages, JSON actions and
+ *    downloads, the admin JSON actions, repository pages and assets, file
+ *    downloads, uploads, purchase pages) go through the standalone
+ *    HttpDispatcher, so they reach the same handlers, middleware and
+ *    themes. Its CSRFMiddleware is WPCSRFMiddleware here (WordPress nonces).
+ *  - init_request() (admin_init, template_redirect): the WordPress rewrite
+ *    routes (RoutesManager), then the legacy `action=` form submissions
+ *    of the wp-admin pages (registered_handlers).
+ *
+ * Controllers are resolved from the container and called on instances.
  */
 class Dispatcher implements RequestDispatcherInterface {
+
+	/**
+	 * The admin JSON action groups of the standalone-only features
+	 * (updates, maintenance, themes, extensions). Not served under WordPress:
+	 * WordPress updates the plugin, and the updater would write to its files.
+	 */
+	private const STANDALONE_ONLY_ADMIN_ACTIONS = [ 'update', 'maintenance', 'themes', 'extensions' ];
+
+	/**
+	 * The standalone dispatcher, built on first use.
+	 */
+	private ?HttpDispatcher $http = null;
+
 	public function __construct(
 		protected Request $request,
-		protected RoutesManager $routes_manager
+		protected RoutesManager $routes_manager,
+		protected Container $container
 	) {}
 
 	/**
-	 * Map of registered request triggers to callback.
-	 * 
-	 * @var array<string, callable(Request):Response> $registered_handlers
+	 * Map of registered request triggers (the `action` parameter) to the method handling it.
+	 *
+	 * @var array<string, string> $registered_handlers
 	 */
 	public static array $registered_handlers = [
-		'smliser_admin_download'                     => [ __CLASS__, 'handle_admin_download_request' ],
-		'smliser_download_image'                     => [ __CLASS__, 'handle_proxy_image_request' ],
-		'smliser_save_app'                           => [ __CLASS__, 'handle_save_app_request' ],
-		'smliser_save_wpplugin'                      => [ __CLASS__, 'handle_save_app_request' ],
-		'smliser_save_wptheme'                       => [ __CLASS__, 'handle_save_app_request' ],
-		'smliser_save_software'                      => [ __CLASS__, 'handle_save_app_request' ],
-		'smliser_save_license'                       => [ __CLASS__, 'handle_save_license_request' ],
-		'smliser_remove_licensed_domain'             => [ __CLASS__, 'handle_licensed_domain_removal_request' ],
-		'smliser_app_asset_upload'                   => [ __CLASS__, 'handle_app_asset_upload_request' ],
-		'smliser_app_asset_delete'                   => [ __CLASS__, 'handle_app_asset_delete_request' ],
-		'smliser_app_artifact_upload'                => [ __CLASS__, 'handle_app_artifact_upload_request' ],
-		'smliser_delete_artifact'                    => [ __CLASS__, 'handle_app_artifact_delete_request' ],
-		'smliser_save_monetization_tier'             => [ __CLASS__, 'handle_monetization_tier_form_request' ],
-		'smliser_bulk_action'                        => [ __CLASS__, 'handle_bulk_action_request' ],
-		'smliser_all_actions'                        => [ __CLASS__, 'handle_bulk_action_request' ],
-		'smliser_generate_download_token'            => [ __CLASS__, 'handle_download_token_generation_request' ],
-		'smliser_app_status_action'                  => [ __CLASS__, 'handle_app_status_action_request' ],
-		'smliser_save_monetization_provider_options' => [ __CLASS__, 'handle_save_provider_options_request' ],
-		'smliser_upgrade'                            => [ __CLASS__, 'handle_database_migration_request' ],
-		'smliser_publish_bulk_message'               => [ __CLASS__, 'handle_bulk_message_publish_request' ],
-		'smliser_delete_monetization_tier'           => [ __CLASS__, 'handle_monetization_tier_deletion_request' ],
-		'smliser_toggle_monetization'                => [ __CLASS__, 'handle_toggle_monetization_request' ],
-		'smliser_access_control_save'                => [ __CLASS__, 'handle_access_control_save_request' ],
-		'smliser_access_control_delete'              => [ __CLASS__, 'handle_access_control_delete_request' ],
-		'smliser_delete_org_member'                  => [ __CLASS__, 'handle_smliser_delete_org_member_request' ],
-		'smliser_admin_security_entity_search'       => [ __CLASS__, 'handle_admin_security_entity_search_request' ],
-		'smliser_save_default_email_settings'        => [ __CLASS__, 'handle_default_email_settings_request' ],
-		'smliser_send_test_email'                    => [ __CLASS__, 'handle_email_test_request' ],
-		'smliser_save_email_provider_settings'       => [ __CLASS__, 'handle_save_email_provider_request' ],
-		'smliser_save_system_options'                => [ __CLASS__, 'handle_save_system_settings_request' ],
-		'smliser_save_route_options'                 => [ __CLASS__, 'handle_save_routes_settings_request' ],
-		'smliser_toggle_email_template'              => [ __CLASS__, 'handle_save_email_template_toggle_request' ],
-		'smliser_preview_email_template'             => [ __CLASS__, 'handle_preview_email_template_request' ],
-		'smliser_save_email_template'                => [ __CLASS__, 'handle_save_email_template_request' ],
-		'smliser_reset_email_template'               => [ __CLASS__, 'handle_reset_email_template_request' ],
-		'smliser_delete_license'                     => [ __CLASS__, 'handle_license_delete_request' ],
-		
-		'smliser_save_cache_adapter_settings'  => [ __CLASS__, 'handle_save_cache_adapter_settings_request' ],
-		'smliser_test_cache_adapter_settings'  => [ __CLASS__, 'handle_test_cache_adapter_settings_request' ],
-		'smliser_cache_get_stats'              => [ __CLASS__, 'handle_get_cache_stats_request' ],
-		'smliser_cache_clear_all'              => [ __CLASS__, 'handle_clear_all_cache_request' ],
-		'smliser_cache_flush_expired'          => [ __CLASS__, 'handle_flush_expired_cache_request' ],
-		'smliser_reset_cache_adapter_settings' => [ __CLASS__, 'handle_reset_cache_adapter_settings_request' ],
+		'smliser_admin_download'                     => 'handle_admin_download_request',
+		'smliser_download_image'                     => 'handle_proxy_image_request',
+		'smliser_save_app'                           => 'handle_save_app_request',
+		'smliser_save_wpplugin'                      => 'handle_save_app_request',
+		'smliser_save_wptheme'                       => 'handle_save_app_request',
+		'smliser_save_software'                      => 'handle_save_app_request',
+		'smliser_save_license'                       => 'handle_save_license_request',
+		'smliser_remove_licensed_domain'             => 'handle_licensed_domain_removal_request',
+		'smliser_app_asset_upload'                   => 'handle_app_asset_upload_request',
+		'smliser_app_asset_delete'                   => 'handle_app_asset_delete_request',
+		'smliser_app_artifact_upload'                => 'handle_app_artifact_upload_request',
+		'smliser_delete_artifact'                    => 'handle_app_artifact_delete_request',
+		'smliser_save_monetization_tier'             => 'handle_monetization_tier_form_request',
+		'smliser_bulk_action'                        => 'handle_bulk_action_request',
+		'smliser_all_actions'                        => 'handle_bulk_action_request',
+		'smliser_generate_download_token'            => 'handle_download_token_generation_request',
+		'smliser_app_status_action'                  => 'handle_app_status_action_request',
+		'smliser_save_monetization_provider_options' => 'handle_save_provider_options_request',
+		'smliser_upgrade'                            => 'handle_database_migration_request',
+		'smliser_publish_bulk_message'               => 'handle_bulk_message_publish_request',
+		'smliser_delete_monetization_tier'           => 'handle_monetization_tier_deletion_request',
+		'smliser_toggle_monetization'                => 'handle_toggle_monetization_request',
+		'smliser_access_control_save'                => 'handle_access_control_save_request',
+		'smliser_access_control_delete'              => 'handle_access_control_delete_request',
+		'smliser_delete_org_member'                  => 'handle_smliser_delete_org_member_request',
+		'smliser_admin_security_entity_search'       => 'handle_admin_security_entity_search_request',
+		'smliser_save_default_email_settings'        => 'handle_default_email_settings_request',
+		'smliser_send_test_email'                    => 'handle_email_test_request',
+		'smliser_save_email_provider_settings'       => 'handle_save_email_provider_request',
+		'smliser_save_system_options'                => 'handle_save_system_settings_request',
+		'smliser_save_route_options'                 => 'handle_save_routes_settings_request',
+		'smliser_toggle_email_template'              => 'handle_save_email_template_toggle_request',
+		'smliser_preview_email_template'             => 'handle_preview_email_template_request',
+		'smliser_save_email_template'                => 'handle_save_email_template_request',
+		'smliser_reset_email_template'               => 'handle_reset_email_template_request',
+		'smliser_delete_license'                     => 'handle_license_delete_request',
+
+		'smliser_save_cache_adapter_settings'  => 'handle_save_cache_adapter_settings_request',
+		'smliser_test_cache_adapter_settings'  => 'handle_test_cache_adapter_settings_request',
+		'smliser_cache_get_stats'              => 'handle_get_cache_stats_request',
+		'smliser_cache_clear_all'              => 'handle_clear_all_cache_request',
+		'smliser_cache_flush_expired'          => 'handle_flush_expired_cache_request',
+		'smliser_reset_cache_adapter_settings' => 'handle_reset_cache_adapter_settings_request',
 	];
+
+	/*
+	|-----------------------------------------
+	| Routes shared with the standalone app
+	|-----------------------------------------
+	*/
+
+	/**
+	 * Serve the paths the standalone app routes and WordPress does not.
+	 *
+	 * Hooked to parse_request, so it runs before WordPress queries posts or
+	 * redirects canonical URLs. Paths outside served_prefixes() are left to
+	 * WordPress.
+	 *
+	 * @param mixed $wp The WP instance (unused).
+	 * @return void
+	 */
+	public function dispatch_routes( mixed $wp = null ) : void {
+		$path = $this->app_path();
+
+		if ( ! $this->is_served( $path ) ) {
+			return;
+		}
+
+		$admin_json = $this->admin_json_prefix();
+
+		// The admin JSON root with a legacy `action=` (the database upgrade button).
+		if ( $path === $admin_json && $this->has_legacy_action() ) {
+			$this->dispatch_legacy_action();
+			return;
+		}
+
+		foreach ( self::STANDALONE_ONLY_ADMIN_ACTIONS as $group ) {
+			if ( $this->path_in( $path, $admin_json . '/' . $group ) ) {
+				$this->finish( Response::json(
+					[
+						'success' => false,
+						'data'    => [ 'message' => smliser__( 'The requested resource could not be found.' ) ],
+					],
+					404
+				) );
+			}
+		}
+
+		$this->refresh_script_token();
+
+		$this->finish( $this->http()->dispatch( $this->request ) );
+	}
+
+	/**
+	 * The standalone dispatcher, with the standalone app's routes.
+	 *
+	 * @return HttpDispatcher
+	 */
+	protected function http() : HttpDispatcher {
+		return $this->http ??= ( new HttpDispatcher( new CoreRouter(), $this->container ) )->registerCoreRoutes();
+	}
+
+	/**
+	 * The URL prefixes served through the standalone dispatcher.
+	 *
+	 * @return string[]
+	 */
+	protected function served_prefixes() : array {
+		$urlmanager = $this->urlmanager();
+
+		return array_values( array_filter( array_map(
+			static fn( string $prefix ) : string => trim( $prefix, '/' ),
+			[
+				$urlmanager->client_dashboard_url_prefix(),
+				$this->admin_json_prefix(),
+				$urlmanager->repository_url_prefix(),
+				$urlmanager->downloads_url_prefix(),
+				$urlmanager->admin_downloads_url_prefix(),
+				$urlmanager->uploads_url_prefix(),
+				LocalProvider::PURCHASE_PATH,
+			]
+		) ) );
+	}
+
+	/**
+	 * Whether a path is served through the standalone dispatcher.
+	 *
+	 * @param string $path Path relative to the site root, without slashes around it.
+	 * @return bool
+	 */
+	protected function is_served( string $path ) : bool {
+		foreach ( $this->served_prefixes() as $prefix ) {
+			if ( $this->path_in( $path, $prefix ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * The admin JSON actions' path: <admin prefix>/admin/json.
+	 *
+	 * @return string
+	 */
+	protected function admin_json_prefix() : string {
+		return trim( $this->urlmanager()->admin_url_prefix(), '/' ) . '/admin/json';
+	}
+
+	/**
+	 * The request path relative to the site's home URL, without slashes around it.
+	 *
+	 * @return string
+	 */
+	protected function app_path() : string {
+		$path = '/' . trim( $this->request->path(), '/' );
+		$base = rtrim( (string) $this->urlmanager()->url()->get_path(), '/' );
+
+		if ( '' !== $base && ( $path === $base || str_starts_with( $path, $base . '/' ) ) ) {
+			$path = substr( $path, strlen( $base ) );
+		}
+
+		return trim( $path, '/' );
+	}
+
+	/**
+	 * Whether a path is a prefix or below it.
+	 *
+	 * @param string $path
+	 * @param string $prefix
+	 * @return bool
+	 */
+	private function path_in( string $path, string $prefix ) : bool {
+		$prefix = trim( $prefix, '/' );
+
+		return '' !== $prefix && ( $path === $prefix || str_starts_with( $path, $prefix . '/' ) );
+	}
+
+	/**
+	 * Print the CSRF token for this WordPress user on the themed pages.
+	 *
+	 * AssetsManager builds smliser_var before WordPress knows the user, so
+	 * the token (a WordPress nonce, see WPCSRFMiddleware) is set here.
+	 *
+	 * @return void
+	 */
+	protected function refresh_script_token() : void {
+		$assets = $this->container->get( AssetsManager::class );
+		$vars   = $assets->get_js_constant( 'smliser_var' ) ?? [];
+
+		$assets->unregister_js_constant( 'smliser_var' );
+		$assets->register_js_constant( 'smliser_var', array_merge( $vars, [ 'csrf_token' => WPCSRFMiddleware::token() ] ) );
+	}
+
+	/**
+	 * Send a response and end the request.
+	 *
+	 * @param Response $response
+	 * @return never
+	 */
+	protected function finish( Response $response ) : never {
+		$response->send();
+		$response->stop();
+	}
+
+	protected function urlmanager() : URLManager {
+		return $this->container->get( URLManager::class );
+	}
+
+	/*
+	|------------------------------------------------------
+	| WordPress rewrite routes and legacy form submissions
+	|------------------------------------------------------
+	*/
 
 	/**
 	 * Handle incoming requests for this application.
-	 * 
+	 *
 	 * If a request matches any of this application action or registered rewrite rules,
 	 * we pass such request to Smart License Server, prempt futher WordPress execution and
 	 * terminate the request.
 	 */
 	public function init_request() : void {
 
-		$found_page     = $this->routes_manager->get_router()->match( $this->request->uri() );
+		$found_page = $this->routes_manager->get_router()->match( $this->app_path() );
 
-		if ( $found_page ) {
+		if ( $found_page && null !== $found_page['handler'] ) {
 			$this->request->set_params( $found_page['params'] );
-			$response = $found_page['handler']( $this->request );
+			$handler = $found_page['handler'];
 
-			$response->send();
-			$response->stop();
+			// [ Dispatcher::class, 'method' ] routes run on this instance.
+			if ( is_array( $handler ) && is_string( $handler[0] ) && is_a( $handler[0], self::class, true ) ) {
+				$handler = [ $this, $handler[1] ];
+			}
+
+			$this->finish( $handler( $this->request ) );
 		}
 
-		if ( ! $this->request->hasValue( 'action' ) ) {
-			return;
+		if ( $this->has_legacy_action() ) {
+			$this->dispatch_legacy_action();
 		}
+	}
 
+	/**
+	 * Whether the request names a registered legacy `action`.
+	 *
+	 * @return bool
+	 */
+	protected function has_legacy_action() : bool {
 		$trigger = $this->request->get( 'action' );
 
-		if ( ! is_string( $trigger ) || '' === $trigger ) {
-			return;
-		}
+		return is_string( $trigger ) && isset( static::$registered_handlers[ $trigger ] );
+	}
 
-		$callback = static::$registered_handlers[ $trigger ] ?? null;
+	/**
+	 * Run the handler of the request's legacy `action` and end the request.
+	 *
+	 * @return void
+	 */
+	protected function dispatch_legacy_action() : void {
+		$method = static::$registered_handlers[ (string) $this->request->get( 'action' ) ];
 
-		if ( $callback ) {
-			
-			$callback( $this->request )->send();
-			exit;
-		}
+		$this->finish( $this->{$method}( $this->request ) );
 	}
 
 	/*
@@ -139,20 +351,31 @@ class Dispatcher implements RequestDispatcherInterface {
 	/**
 	 * Verify WordPress nonce from the request.
 	 *
-	 * Checks the `security` param first (AJAX convention), then the
-	 * `_wpnonce` param (form convention), then the X-WP-Nonce header.
+	 * Checks the X-CSRF-Token header scripts send (smliser_var.csrf_token),
+	 * the `security` param (AJAX convention), the `_wpnonce` param (form
+	 * convention), then the X-WP-Nonce header.
 	 *
 	 * @param  Request $request
 	 * @param  string  $action   Expected nonce action.
 	 * @return bool
 	 */
-	protected static function verify_nonce( Request $request, string $action = 'smliser_nonce' ) : bool {
-		$nonce = $request->get( 'security', null, false )
-			?? $request->get( 'smliser_nonce', null, false )
-			?? $request->get( '_wpnonce', null, false )
-			?? $request->get_header( 'X-WP-Nonce' );
+	protected function verify_nonce( Request $request, string $action = WPCSRFMiddleware::NONCE_ACTION ) : bool {
+		$candidates = [
+			$request->get_header( 'X-CSRF-Token' ),
+			$request->get( 'security', null, false ),
+			$request->get( 'smliser_nonce', null, false ),
+			$request->get( '_wpnonce', null, false ),
+			$request->get( '_token', null, false ),
+			$request->get_header( 'X-WP-Nonce' ),
+		];
 
-		return (bool) wp_verify_nonce( (string) $nonce, $action );
+		foreach ( $candidates as $nonce ) {
+			if ( is_string( $nonce ) && '' !== $nonce && false !== wp_verify_nonce( $nonce, $action ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
@@ -161,7 +384,7 @@ class Dispatcher implements RequestDispatcherInterface {
 	 * @param  string $capability
 	 * @return bool
 	 */
-	protected static function verify_capability( string $capability ) : bool {
+	protected function verify_capability( string $capability ) : bool {
 		if ( 'super_admin' === $capability ) {
 			return is_super_admin();
 		}
@@ -179,18 +402,29 @@ class Dispatcher implements RequestDispatcherInterface {
 	 * @param  string  $nonce_action Nonce action string.
 	 * @return void
 	 */
-	protected static function guard(
+	protected function guard(
 		Request $request,
 		string $capability = 'manage_options',
-		string $nonce_action = 'smliser_nonce'
+		string $nonce_action = WPCSRFMiddleware::NONCE_ACTION
 	) : void {
-		if ( ! static::verify_nonce( $request, $nonce_action ) ) {
+		if ( ! $this->verify_nonce( $request, $nonce_action ) ) {
 			smliser_send_json_error( [ 'message' => __( 'Security check failed.', 'smliser' ) ], 401 );
 		}
 
-		if ( ! static::verify_capability( $capability ) ) {
+		if ( ! $this->verify_capability( $capability ) ) {
 			smliser_send_json_error( [ 'message' => __( 'You do not have the required permission to perform this action.', 'smliser' ) ], 401 );
 		}
+	}
+
+	/**
+	 * Resolve a service from the container.
+	 *
+	 * @template T of object
+	 * @param class-string<T> $class
+	 * @return T
+	 */
+	protected function service( string $class ) : object {
+		return $this->container->get( $class );
 	}
 
 	/*
@@ -199,7 +433,7 @@ class Dispatcher implements RequestDispatcherInterface {
 	|----------------------------
 	*/
 
-	public static function handle_public_package_download_request( Request $request ) : Response {
+	public function handle_public_package_download_request( Request $request ) : Response {
 		$app_type = $request->get( 'download_type' );
 
 		if ( ! $request->hasValue( 'app_slug_filename' ) ) {
@@ -237,7 +471,7 @@ class Dispatcher implements RequestDispatcherInterface {
 			'authorization'  => $request->get_header( 'Authorization' ),
 		], $request->get_headers(), $request->method(), $request->uri() );
 
-		$response = FileRequestController::get_application_zip_file( $file_request );
+		$response = $this->service( FileRequestController::class )->get_application_zip_file( $file_request );
 
 		if ( $response->ok() && ! $response->is_valid_zip_file() ) {
 			$response->set_exception( new FileRequestException( 'file_corrupted' ) );
@@ -246,7 +480,7 @@ class Dispatcher implements RequestDispatcherInterface {
 		return $response;
 	}
 
-	public static function handle_public_artifact_download_request( Request $request ) : Response {
+	public function handle_public_artifact_download_request( Request $request ) : Response {
 
 		$file_request = new FileRequest(
 			$request->get_params(),
@@ -259,12 +493,10 @@ class Dispatcher implements RequestDispatcherInterface {
 
 		$file_request->remove( 'filename' );
 
-		$response = FileRequestController::get_application_artifact_file( $file_request );
-
-		return $response;
+		return $this->service( FileRequestController::class )->get_application_artifact_file( $file_request );
 	}
 
-	public static function handle_admin_download_request( Request $request ) : Response {
+	public function handle_admin_download_request( Request $request ) : Response {
 		$download_token = (string) $request->get( 'download_token', '', false );
 
 		if ( ! wp_verify_nonce( $download_token, 'smliser_download_token' ) ) {
@@ -294,22 +526,20 @@ class Dispatcher implements RequestDispatcherInterface {
 			);
 		}
 
-		if ( 'license_document' === $type ) {
-			$method = 'get_admin_license_document';
-		} else {
-			$method = 'get_admin_application_zip_file';
-		}
-
 		$file_request = new FileRequest( [
 			'app_type'   => $type,
 			'app_id'     => $id,
 			'license_id' => $id,
 		], $request->get_headers(), $request->method(), $request->uri() );
 
-		return FileRequestController::$method( $file_request );
+		$controller = $this->service( FileRequestController::class );
+
+		return 'license_document' === $type
+			? $controller->get_admin_license_document( $file_request )
+			: $controller->get_admin_application_zip_file( $file_request );
 	}
 
-	public static function handle_license_document_download_request( Request $request ) : Response {
+	public function handle_license_document_download_request( Request $request ) : Response {
 		$file_request = new FileRequest(
 			$request->get_params(),
 			$request->get_headers(),
@@ -317,21 +547,21 @@ class Dispatcher implements RequestDispatcherInterface {
 			$request->uri()
 		);
 
-		return FileRequestController::get_license_document( $file_request );
+		return $this->service( FileRequestController::class )->get_license_document( $file_request );
 	}
 
-	public static function handle_app_asset_request( Request $request ) : Response {
+	public function handle_app_asset_request( Request $request ) : Response {
 		$file_request = new FileRequest( [
 			'app_type'   => $request->get( 'app_type' ),
 			'app_slug'   => $request->get( 'app_slug' ),
 			'asset_name' => $request->get( 'asset_name' ),
 		], $request->get_headers(), $request->method(), $request->uri() );
 
-		return FileRequestController::get_app_static_asset( $file_request );
+		return $this->service( FileRequestController::class )->get_app_static_asset( $file_request );
 	}
 
-	public static function handle_uploads_dir_request( Request $request ) : Response {
-		$path = smliser_sanitize_path( get_query_var( 'smliser_upload_path' ) );
+	public function handle_uploads_dir_request( Request $request ) : Response {
+		$path = smliser_sanitize_path( (string) $request->get( 'smliser_upload_path', '' ) );
 
 		if ( $path instanceof Exception ) {
 			smliser_abort_request(
@@ -345,11 +575,11 @@ class Dispatcher implements RequestDispatcherInterface {
 			'file_path' => $path,
 		], $request->get_headers(), $request->method(), $request->uri() );
 
-		return FileRequestController::get_uploads_dir_asset( $file_request );
+		return $this->service( FileRequestController::class )->get_uploads_dir_asset( $file_request );
 	}
 
-	public static function handle_proxy_image_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options' );
+	public function handle_proxy_image_request( Request $request ) : Response {
+		$this->guard( $request, 'manage_options' );
 
 		$image_url = $request->get( 'image_url' )
 			?: smliser_abort_request( smliser__( 'Image URL is required' ) );
@@ -359,103 +589,80 @@ class Dispatcher implements RequestDispatcherInterface {
 			'asset_name' => $request->get( 'asset_name', '' ),
 		], $request->get_headers(), $request->method(), $request->uri() );
 
-		$response = FileRequestController::get_proxy_asset( $file_request );
-
-		return $response;
+		return $this->service( FileRequestController::class )->get_proxy_asset( $file_request );
 	}
 
-	public static function handle_save_app_request( Request $request ) : Response {
-		static::guard( $request, 'install_plugins' );
+	public function handle_save_app_request( Request $request ) : Response {
+		$this->guard( $request, 'install_plugins' );
 
-		return HostingController::save_app( $request );
+		return $this->service( AppManagement::class )->handle_save_app_request( $request );
 	}
 
-	public static function handle_app_asset_upload_request( Request $request ) : Response {
-		static::guard( $request, 'install_plugins' );
+	public function handle_app_asset_upload_request( Request $request ) : Response {
+		$this->guard( $request, 'install_plugins' );
 
-		if ( $request->isPatch() || $request->isPut() ) {
-			$request->get_file( 'asset_file' )?->set_new_name( (string) $request->get( 'asset_name' ) );
-		}
-
-		return HostingController::app_asset_upload( $request );
+		return $this->service( AppManagement::class )->handle_app_asset_upload_request( $request );
 	}
 
-	public static function handle_app_asset_delete_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options' );
+	public function handle_app_asset_delete_request( Request $request ) : Response {
+		$this->guard( $request, 'manage_options' );
 
-		return HostingController::app_asset_delete( $request );
+		return $this->service( AppManagement::class )->handle_app_asset_delete_request( $request );
 	}
 
-	public static function handle_app_artifact_upload_request( Request $request ) : Response {
-		static::guard( $request, 'install_plugins' );
+	public function handle_app_artifact_upload_request( Request $request ) : Response {
+		$this->guard( $request, 'install_plugins' );
 
-		return HostingController::app_artifact_upload( $request );
+		return $this->service( AppManagement::class )->handle_app_artifact_upload_request( $request );
 	}
 
-	public static function handle_app_artifact_delete_request( Request $request ) : Response {
-		static::guard( $request, 'install_plugins' );
+	public function handle_app_artifact_delete_request( Request $request ) : Response {
+		$this->guard( $request, 'install_plugins' );
 
-		return HostingController::app_artifact_delete( $request );
+		return $this->service( AppManagement::class )->handle_app_artifact_delete_request( $request );
 	}
 
-	public static function handle_save_license_request( Request $request ) : Response {
-		static::guard( $request, 'install_plugins' );
+	public function handle_save_license_request( Request $request ) : Response {
+		$this->guard( $request, 'install_plugins' );
 
-		$app_prop = (string) $request->get( 'app_prop' );
-
-		if ( str_contains( $app_prop, ':' ) ) {
-			[ $app_type, $app_slug ] = explode( ':', $app_prop, 2 );
-			$request->set( 'app_type', $app_type );
-			$request->set( 'app_slug', $app_slug );
-		}
-
-		$response = Controller::save_license( $request );
-
-		if ( $response->ok() ) {
-			$redirect_url = $response->get_header( 'Location' );
-			$response->remove_header( 'Location' );
-
-			$body                 = (array) $response->get_body();
-			$body['redirect_url'] = $redirect_url;
-			$response->set_body( $body );
-		}
-
-		return $response;
+		return $this->service( AppMonetization::class )->handle_save_license_request( $request );
 	}
 
-	public static function handle_bulk_action_request( Request $request ) : Response {
+	public function handle_bulk_action_request( Request $request ) : Response {
 		$table_nonce_verified = wp_verify_nonce( (string) $request->get( 'smliser_table_nonce', '', false ), 'smliser_table_nonce' );
-		$nonce_verified       = static::verify_nonce( $request );
 
-		if ( ! $table_nonce_verified && ! $nonce_verified ) {
-			wp_safe_redirect( wp_get_referer() );
+		if ( ! $table_nonce_verified && ! $this->verify_nonce( $request ) ) {
+			smliser_send_json_error( [ 'message' => __( 'Security check failed.', 'smliser' ) ], 401 );
+		}
 
+		if ( ! $this->verify_capability( 'manage_options' ) ) {
+			smliser_send_json_error( [ 'message' => __( 'You do not have the required permission to perform this action.', 'smliser' ) ], 401 );
 		}
 
 		$context = $request->get( 'context' )
 			?? smliser_abort_request( smliser__( 'Bulk action context is required' ), smliser__( 'Context Required' ), [ 'status_code' => 400 ] );
 
-		$handler = static::resolve_bulk_action_controller( $context );
+		$handler = $this->resolve_bulk_action_controller( $context );
 
 		if ( 'repository' === $context ) {
-			$app_ids = static::normalize_app_ids_form_input( (array) $request->get( 'ids', [] ) );
+			$app_ids = $this->normalize_app_ids_form_input( (array) $request->get( 'ids', [] ) );
 
 			$request->set( 'ids', $app_ids );
 		}
 
-		return call_user_func( $handler, $request );
+		return $handler( $request );
 	}
 
-	public static function handle_monetization_tier_form_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options' );
+	public function handle_monetization_tier_form_request( Request $request ) : Response {
+		$this->guard( $request, 'manage_options' );
 
-		return Controller::save_monetization( $request );
+		return $this->service( AppMonetization::class )->handle_monetization_tier_form_request( $request );
 	}
 
-	public static function handle_save_routes_settings_request( Request $request ) : Response {
-		static::guard( $request, 'super_admin' );
+	public function handle_save_routes_settings_request( Request $request ) : Response {
+		$this->guard( $request, 'super_admin' );
 
-		$response = SettingsController::save_routing_settings( $request );
+		$response = $this->service( SettingsController::class )->save_routing_settings( $request );
 
 		if ( $response->ok() ) {
 			\flush_rewrite_rules();
@@ -464,100 +671,94 @@ class Dispatcher implements RequestDispatcherInterface {
 		return $response;
 	}
 
-	public static function handle_save_email_template_toggle_request( Request $request ) : Response {
-		static::guard( $request, 'super_admin' );
+	public function handle_save_email_template_toggle_request( Request $request ) : Response {
+		$this->guard( $request, 'super_admin' );
 
-		return SettingsController::toggle_email_template( $request );
+		return $this->service( SettingsController::class )->toggle_email_template( $request );
 	}
 
-	public static function handle_download_token_generation_request( Request $request ) : Response {
-		static::guard( $request, 'install_plugins' );
+	public function handle_download_token_generation_request( Request $request ) : Response {
+		$this->guard( $request, 'install_plugins' );
 
-		return Controller::generate_app_download_token( $request );
-
+		return $this->service( AppMonetization::class )->handle_download_token_generation_request( $request );
 	}
 
-	public static function handle_app_status_action_request( Request $request ) : Response {
-		static::guard( $request, 'install_plugins' );
+	public function handle_app_status_action_request( Request $request ) : Response {
+		$this->guard( $request, 'install_plugins' );
 
-		return HostingController::change_app_status( $request );
+		return $this->service( AppManagement::class )->handle_app_status_action_request( $request );
 	}
 
-	public static function handle_database_migration_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options' );
+	public function handle_database_migration_request( Request $request ) : Response {
+		$this->guard( $request, 'manage_options' );
 
-		$repo_version = smliser_settings()->get( 'smliser_repo_version', 0 );
+		$settings     = $this->service( Settings::class );
+		$repo_version = (string) $settings->get( 'smliser_repo_version', '' );
 
-		if ( version_compare( $repo_version, SMLISER_VER, '>' ) ) {
+		if ( '' !== $repo_version && version_compare( $repo_version, SMLISER_VER, '>=' ) ) {
 			smliser_send_json_error( [ 'message' => smliser__( 'No upgrade needed' ) ] );
 		}
 
-		if ( Installer::install() ) {
-			Installer::db_migrate( $repo_version );
+		$installer = $this->service( Installer::class );
+		$result    = $installer->install();
+
+		if ( true === $result ) {
+			$result = $installer->db_migrate();
 		}
 
-		smliser_settings()->set( 'smliser_repo_version', SMLISER_VER );
-		
-		$data = \smliser_safe_json_encode( [
-			'message' => sprintf(
-				smliser__( 'The repository has been migrated from version "%s" to version "%s".' ),
-				$repo_version,
-				SMLISER_VER
-			)
+		if ( $result instanceof Exception ) {
+			smliser_send_json_error( [ 'message' => $result->get_error_message() ], 500 );
+		}
+
+		$settings->set( 'smliser_repo_version', SMLISER_VER );
+
+		return Response::json( [
+			'success' => true,
+			'data'    => [
+				'message' => sprintf(
+					/* translators: 1: previous version, 2: new version */
+					smliser__( 'The repository has been migrated from version "%s" to version "%s".' ),
+					$repo_version,
+					SMLISER_VER
+				),
+			],
 		] );
-		return Response::make( $data, 200 )
-			->set_header( 'Content-Type', 'application/json; charset=UTF-8' );
 	}
 
-	public static function handle_save_provider_options_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options' );
+	public function handle_save_provider_options_request( Request $request ) : Response {
+		$this->guard( $request, 'manage_options' );
 
-		return Controller::save_provider_options( $request );
+		return $this->service( AppMonetization::class )->handle_save_provider_options_request( $request );
 	}
 
-	public static function handle_toggle_monetization_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options' );
+	public function handle_toggle_monetization_request( Request $request ) : Response {
+		$this->guard( $request, 'manage_options' );
 
-		return Controller::toggle_monetization( $request );
+		return $this->service( AppMonetization::class )->handle_toggle_monetization_request( $request );
 	}
 
-	public static function handle_monetization_tier_deletion_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options' );
+	public function handle_monetization_tier_deletion_request( Request $request ) : Response {
+		$this->guard( $request, 'manage_options' );
 
-		return Controller::delete_monetization_tier( $request );
+		return $this->service( AppMonetization::class )->handle_monetization_tier_deletion_request( $request );
 	}
 
-	public static function handle_licensed_domain_removal_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options' );
+	public function handle_licensed_domain_removal_request( Request $request ) : Response {
+		$this->guard( $request, 'manage_options' );
 
-		return Controller::uninstall_domain_from_license( $request );
+		return $this->service( AppMonetization::class )->handle_licensed_domain_removal_request( $request );
 	}
 
-	public static function handle_bulk_message_publish_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options' );
+	public function handle_bulk_message_publish_request( Request $request ) : Response {
+		$this->guard( $request, 'manage_options' );
 
-		// message_body requires HTML preservation — sanitize here before passing to core.
-		$request->set( 'message_body', wp_kses_post( (string) $request->get( 'message_body', '' ) ) );
-
-		$apps = [];
-		foreach ( (array) $request->get( 'associated_apps', [] ) as $app_data ) {
-			try {
-				[ $type, $slug ] = explode( ':', $app_data );
-				if ( ! empty( $type ) && ! empty( $slug ) ) {
-					$apps[ $type ][] = $slug;
-				}
-			} catch ( \Throwable $th ) {
-			}
-		}
-
-		$request->set( 'associated_apps', $apps );
-
-		$response = MessageController::save_bulk_message( $request );
+		$response = $this->service( OtherFormsActions::class )->handle_bulk_message_publish_request( $request );
 
 		if ( $response->ok() && $response->is_json_response() ) {
-			$body                         = $response->get_body();
-			$body['data']['redirect_url'] = smliser_bulk_messages_url()
-				->add_query_params( ['tab' => 'edit', 'msg_id' => $request->get( 'message_id' )] );
+			$body                         = (array) $response->get_body();
+			$body['data']['redirect_url'] = $this->urlmanager()
+				->admin_broadcasts_page_url( 'edit', [ 'msg_id' => $request->get( 'message_id' ) ] )
+				->url();
 
 			$response->set_body( $body );
 		}
@@ -565,156 +766,129 @@ class Dispatcher implements RequestDispatcherInterface {
 		return $response;
 	}
 
-	public static function handle_access_control_save_request( Request $request ) : Response {
-		static::guard( $request, 'super_admin' );
+	public function handle_access_control_save_request( Request $request ) : Response {
+		$this->guard( $request, 'super_admin' );
 
-		$entity = $request->get( 'entity' );
+		return $this->service( AccountManagements::class )->handle_access_control_save_request( $request );
+	}
 
-		if ( ! $entity ) {
-			smliser_send_json_error( [ 'message' => smliser__( 'Please provide security entity.' ) ], 400 );
+	public function handle_access_control_delete_request( Request $request ) : Response {
+		$this->guard( $request, 'super_admin' );
+
+		return $this->service( AccountManagements::class )->handle_access_control_delete_request( $request );
+	}
+
+	public function handle_admin_security_entity_search_request( Request $request ) : Response {
+		$this->guard( $request, 'super_admin' );
+
+		return $this->service( AccountManagements::class )->handle_admin_security_entity_search_request( $request );
+	}
+
+	public function handle_smliser_delete_org_member_request( Request $request ) : Response {
+		$this->guard( $request, 'super_admin' );
+
+		return $this->service( AccountManagements::class )->handle_delete_org_memeber_request( $request );
+	}
+
+	public function handle_default_email_settings_request( Request $request ) : Response {
+		$this->guard( $request, 'super_admin' );
+
+		return $this->service( EmailRequestController::class )->save_default_email_options( $request );
+	}
+
+	public function handle_email_test_request( Request $request ) : Response {
+		$this->guard( $request, 'super_admin' );
+
+		return $this->service( EmailRequestController::class )->send_test_email( $request );
+	}
+
+	public function handle_save_email_provider_request( Request $request ) : Response {
+		$this->guard( $request, 'super_admin' );
+
+		return $this->service( EmailRequestController::class )->save_provider_settings( $request );
+	}
+
+	public function handle_save_system_settings_request( Request $request ) : Response {
+		$this->guard( $request );
+
+		return $this->service( SettingsController::class )->save_general_settings( $request );
+	}
+
+	public function handle_preview_email_template_request( Request $request ) : Response {
+		$this->guard( $request );
+
+		return $this->service( SettingsController::class )->preview_email_template( $request );
+	}
+
+	public function handle_save_email_template_request( Request $request ) : Response {
+		$this->guard( $request );
+
+		return $this->service( SettingsController::class )->save_email_template( $request );
+	}
+
+	public function handle_reset_email_template_request( Request $request ) : Response {
+		$this->guard( $request );
+
+		return $this->service( SettingsController::class )->reset_email_template( $request );
+	}
+
+	public function handle_license_delete_request( Request $request ) : Response {
+		if ( ! $this->verify_nonce( $request, 'smliser_delete_license_nonce' ) ) {
+			$this->guard( $request, 'manage_options' );
+		} elseif ( ! $this->verify_capability( 'manage_options' ) ) {
+			smliser_send_json_error( [ 'message' => __( 'You do not have the required permission to perform this action.', 'smliser' ) ], 401 );
 		}
 
-		$method   = 'organization_member' === $entity ? 'save_organization_member' : 'save_entity';
-		$response = RequestController::$method( $request );
-
-		return $response;
+		return $this->service( AppMonetization::class )->handle_license_delete_request( $request );
 	}
 
-	public static function handle_access_control_delete_request( Request $request ) : Response {
-		static::guard( $request, 'super_admin' );
+	public function handle_save_cache_adapter_settings_request( Request $request ) : Response {
+		$this->guard( $request );
 
-		if ( ! $request->hasValue( 'entity_type' ) ) {
-			smliser_send_json_error( [ 'message' => smliser__( 'Please provide security entity type.' ) ], 400 );
-		}
-
-		// Core controller expects 'entity' key.
-		$request->set( 'entity', $request->get( 'entity_type' ) );
-
-		return RequestController::delete_entity( $request );
-
+		return $this->service( CacheRequestController::class )->save_adapter_settings( $request );
 	}
 
-	public static function handle_admin_security_entity_search_request( Request $request ) : Response {
-		static::guard( $request, 'super_admin' );
+	public function handle_test_cache_adapter_settings_request( Request $request ) : Response {
+		$this->guard( $request );
 
-		$entity = $request->get( 'entity_type', 'user' );
-
-		$request->set( 'search_term', $request->get( 'search' ) );
-		$request->set( 'status',      $request->get( 'status', 'active' ) );
-		$request->set( 'types',       $request->get( 'types', Owner::get_allowed_owner_types() ) );
-
-		$response = 'owner_subjects' === $entity
-			? RequestController::search_users_orgs( $request )
-			: RequestController::search_resource_owners( $request );
-
-		return $response;
+		return $this->service( CacheRequestController::class )->test_cache_adapter_settings( $request );
 	}
 
-	public static function handle_smliser_delete_org_member_request( Request $request ) : Response {
-		static::guard( $request, 'super_admin' );
+	public function handle_get_cache_stats_request( Request $request ) : Response {
+		$this->guard( $request, 'manage_options' );
 
-		return RequestController::delete_org_member( $request );
+		return $this->service( CacheRequestController::class )->get_cache_stats( $request );
 	}
 
-	public static function handle_default_email_settings_request( Request $request ) : Response {
-		static::guard( $request, 'super_admin' );
+	public function handle_clear_all_cache_request( Request $request ) : Response {
+		$this->guard( $request, 'manage_options' );
 
-		return EmailRequestController::save_default_email_options( $request );
+		return $this->service( CacheRequestController::class )->clear_all_cache( $request );
 	}
 
-	public static function handle_email_test_request( Request $request ) : Response {
-		static::guard( $request, 'super_admin' );
+	public function handle_flush_expired_cache_request( Request $request ) : Response {
+		$this->guard( $request, 'manage_options' );
 
-		return EmailRequestController::send_test_email( $request );
+		return $this->service( CacheRequestController::class )->flush_expired_cache();
 	}
 
-	public static function handle_save_email_provider_request( Request $request ) : Response {
-		static::guard( $request, 'super_admin' );
+	public function handle_reset_cache_adapter_settings_request( Request $request ) : Response {
+		$this->guard( $request, 'manage_options' );
 
-		return EmailRequestController::save_provider_settings( $request );
+		return $this->service( CacheRequestController::class )->reset_cache_adapter_settings( $request );
 	}
 
-	public static function handle_save_system_settings_request( Request $request ) : Response {
-		static::guard( $request );
-		
-		return SettingsController::save_system_settings( $request );
-	}
+	/**
+	 * Render the client dashboard the way the standalone app does
+	 * (ClientDashboard\Page\Dispatcher, ClientDashboardRegistry, the theme).
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function render_client_dashboard( Request $request ) : Response {
+		$this->refresh_script_token();
 
-	public static function handle_preview_email_template_request( Request $request ) : Response {
-		static::guard( $request );
-		return SettingsController::preview_email_template( $request );
-	}
-
-
-	public static function handle_save_email_template_request( Request $request ) : Response {
-		static::guard( $request );
-		return SettingsController::save_email_template( $request );
-
-	}
-
-	public static function handle_reset_email_template_request( Request $request ) : Response {
-		static::guard( $request );
-		return SettingsController::reset_email_template( $request );
-
-	}
-
-	public static function handle_license_delete_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options', 'smliser_delete_license_nonce' );
-
-		return Controller::delete_license( $request );
-
-	}
-
-	public static function handle_save_cache_adapter_settings_request( Request $request ) : Response {
-		static::guard( $request );
-
-		return CacheRequestController::save_adapter_settings( $request );
-
-	}
-
-	public static function handle_test_cache_adapter_settings_request( Request $request ) : Response {
-		static::guard( $request );
-
-		return CacheRequestController::test_cache_adapter_settings( $request );
-
-	}
-
-	public static function handle_get_cache_stats_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options' );
-
-		return CacheRequestController::get_cache_stats( $request );
-
-	}
-
-	public static function handle_clear_all_cache_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options' );
-
-		return CacheRequestController::clear_all_cache( $request );
-
-	}
-
-	public static function handle_flush_expired_cache_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options' );
-
-		return CacheRequestController::flush_expired_cache();
-
-	}
-
-	public static function handle_reset_cache_adapter_settings_request( Request $request ) : Response {
-		static::guard( $request, 'manage_options' );
-
-		return CacheRequestController::reset_cache_adapter_settings( $request );
-
-	}
-
-	public static function render_client_dashboard( Request $request ) : Response {
-		$registry = smliserFrontendTemplate();
-		$locator  = smliser_template_locator();
-
-		$renderer  = new ClientDashboardRenderer( $registry, $locator );
-		$rest_base = restAPIUrl( 'client-dashboard' );
-		
-		return $renderer->asResponse ( $rest_base->url() );
+		return $this->http()->dispatch( $request );
 	}
 
 	/*
@@ -729,11 +903,11 @@ class Dispatcher implements RequestDispatcherInterface {
 	 * @param  array $app_ids
 	 * @return array
 	 */
-	protected static function normalize_app_ids_form_input( array $app_ids ) : array {
+	protected function normalize_app_ids_form_input( array $app_ids ) : array {
 		$normalized = [];
 
 		foreach ( $app_ids as $item ) {
-			[ $type, $slug ] = explode( ':', $item, 2 );
+			[ $type, $slug ] = array_pad( explode( ':', (string) $item, 2 ), 2, '' );
 
 			if ( ! empty( $type ) && ! empty( $slug ) ) {
 				$normalized[] = [ 'app_type' => $type, 'app_slug' => $slug ];
@@ -749,14 +923,14 @@ class Dispatcher implements RequestDispatcherInterface {
 	 * @param  string $context
 	 * @return callable
 	 */
-	protected static function resolve_bulk_action_controller( $context ) : callable {
+	protected function resolve_bulk_action_controller( $context ) : callable {
 		switch ( (string) $context ) {
 			case 'license':
-				return [ Controller::class, 'license_bulk_action' ];
+				return [ $this->service( Controller::class ), 'license_bulk_action' ];
 			case 'repository':
-				return [ HostingController::class, 'app_bulk_action' ];
+				return [ $this->service( HostingController::class ), 'app_bulk_action' ];
 			case 'bulk-message':
-				return [ MessageController::class, 'bulk_message_action' ];
+				return [ $this->service( MessageController::class ), 'bulk_message_action' ];
 			default:
 				return function() use ( $context ) {
 					smliser_abort_request( sprintf( smliser__( 'Bulk action cannot be handled for "%s"' ), $context ) );

@@ -82,7 +82,8 @@ final class PreferenceManagement {
 		$value = $request->get( 'value', '' );
 
 		if ( UserSettings::LOCALE === $key ) {
-			$value = self::normalize_locale( (string) $value );
+			// WordPress owns the language.
+			$value = \is_wp() ? null : self::normalize_locale( (string) $value );
 
 			if ( null === $value ) {
 				return $this->answer( false, smliser__( 'That language is not available.' ), 400 );

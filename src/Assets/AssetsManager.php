@@ -1154,6 +1154,11 @@ final class AssetsManager {
 	 * @return string
 	 */
 	private function csrf_token() : string {
+		// WordPress: the WordPress layer prints a nonce once the user is known (ScriptManager, Dispatcher).
+		if ( \is_wp() ) {
+			return '';
+		}
+
 		try {
 			return $this->csrf->token();
 		} catch ( \RuntimeException ) {

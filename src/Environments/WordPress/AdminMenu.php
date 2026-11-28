@@ -85,20 +85,23 @@ class AdminMenu {
 			$key         = substr( $page, strlen( $prefix ) );
 			$target_menu = $this->registry->get( $key );
 		} else {
-			$target_menu = $this->registry->get( 'overview' );
+			$key         = 'overview';
+			$target_menu = $this->registry->get( $key );
 		}
 
 		$routing_var = 'tab';
 
-		if ( $routing_var && $this->request->hasValue( $routing_var ) ) {
-			$submenu = $target_menu['handler']->get_submenu();
+		if ( null === $target_menu ) {
+			return;
+		}
 
-			foreach( $submenu as $subm ) {
-				if ( $this->request->get( $routing_var ) === $subm['slug'] ) {
-					$handler = $subm['callback'];
-				}
+		// The registry's submenus: those removed under WordPress (see WordPressEnvironment::boot()) are not served.
+		if ( $routing_var && $this->request->hasValue( $routing_var ) ) {
+			$submenu = $this->registry->get_submenu_by_slug( (string) ( $key ?? 'overview' ), (string) $this->request->get( $routing_var ) );
+
+			if ( null !== $submenu ) {
+				$handler = $submenu['callback'];
 			}
-			
 		}
 
 		if ( ! isset( $handler ) ) {

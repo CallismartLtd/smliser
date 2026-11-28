@@ -959,7 +959,7 @@
 			}
 
 			try {
-				const data = await smliserFetchJSON( smliserAjaxUrl( '', { action: 'smliser_upgrade' }, { nonce: true } ) );
+				const data = await smliserFetchJSON( smliserAjaxUrl( '', { action: 'smliser_upgrade' } ), { method: 'POST' } );
 
 				SmliserToast.show(
 					data.data?.message || ( data.success ? smliserI18n.__( 'Upgrade successful!' ) : smliserI18n.__( 'An error occurred' ) ),

@@ -14,7 +14,12 @@ function load_auth_template( string $template ) : string {
 	global $wp_query;
 
 	if ( isset( $wp_query->query_vars['smliser_auth'] ) ) {
-		$template = (string) \smliser_resolve_template( 'auth.auth-controller.php' );
+		// The bundled auth templates were removed; a theme may still provide them.
+		$theme_template = get_template_directory() . '/smliser/auth/auth-controller.php';
+
+		if ( file_exists( $theme_template ) ) {
+			$template = $theme_template;
+		}
 	}
 
 	return $template;
@@ -25,7 +30,10 @@ function load_auth_template( string $template ) : string {
  */
 function load_auth_header() {
 	$theme_template_dir = get_template_directory() . '/smliser/auth/auth-header.php';
-	include_once file_exists( $theme_template_dir ) ? $theme_template_dir : \smliser_resolve_template( 'auth.auth-header.php' );
+
+	if ( file_exists( $theme_template_dir ) ) {
+		include_once $theme_template_dir;
+	}
 }
 
 /**
@@ -33,7 +41,10 @@ function load_auth_header() {
  */
 function load_auth_footer() {
 	$theme_template_dir = get_template_directory() . '/smliser/auth/auth-footer.php';
-	include_once file_exists( $theme_template_dir ) ? $theme_template_dir : \smliser_resolve_template( 'auth.auth-footer.php' );
+
+	if ( file_exists( $theme_template_dir ) ) {
+		include_once $theme_template_dir;
+	}
 }
 
 function set_early_theme_attribute() {

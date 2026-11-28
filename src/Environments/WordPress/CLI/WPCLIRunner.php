@@ -21,7 +21,6 @@ use SmartLicenseServer\Console\Runners\RunnerInterface;
 use SmartLicenseServer\Console\SignalManager;
 use SmartLicenseServer\Console\Terminal;
 use SmartLicenseServer\Core\DotEnv;
-use SmartLicenseServer\Environments\CLI\CLIIdentityProvider;
 use SmartLicenseServer\Security\Context\Guard;
 use WP_CLI;
 
@@ -131,9 +130,7 @@ class WPCLIRunner extends AbstractCommandRouter implements RunnerInterface {
 			io: $io,
 			output: $output,
 			terminal: $terminal,
-			script_name: $this->get_script_name(),
-			signal: new SignalManager( $terminal ),
-			guard: $guard
+			signal: new SignalManager( $terminal )
 		);
 	}
 
@@ -289,9 +286,9 @@ class WPCLIRunner extends AbstractCommandRouter implements RunnerInterface {
 	}
 
 	protected function get_script_name() : string {
-		$tokens  = smliser_request()->server()['argv'];
-		$base    = basename( $tokens[0] ?? 'wp' );
-		$command = $tokens[1];
+		$tokens  = (array) ( $_SERVER['argv'] ?? [] );
+		$base    = basename( (string) ( $tokens[0] ?? 'wp' ) );
+		$command = (string) ( $tokens[1] ?? static::SMLISER_CLI_NAMESPACE );
 		
 		return "{$base} {$command}";
 	}

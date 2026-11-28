@@ -271,7 +271,7 @@ class RESTAPI implements RESTProviderInterface {
 		// 1. Browser session, only with a valid CSRF header.
 		$csrf_token = $request->get_header( CSRF::HEADER );
 
-		if ( '' !== $csrf_token && is_user_logged_in() && $this->csrf->verify( $csrf_token ) ) {
+		if ( '' !== $csrf_token && is_user_logged_in() && ( WPCSRFMiddleware::verify_token( $csrf_token ) || $this->csrf->verify( $csrf_token ) ) ) {
 			$principal = $this->identity->authenticate();
 
 			if ( null !== $principal ) {

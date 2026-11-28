@@ -117,7 +117,7 @@ class WordPressEnvironment extends Environment {
 			URLManagerInterface::class,
 			fn( Container $c ) : URLManagerInterface => new WPURLManager(
 				settings: $c->get( Settings::class ),
-				site_url: URL::from( site_url() ),
+				site_url: URL::from( \home_url() ),
 				admin_base_url: URL::from( admin_url() ),
 				assets_url: URL::from( \plugin_dir_url( \SMLISER_FILE ) )->append_path( 'assets' ),
 				themes_url: URL::from( \get_stylesheet_directory_uri() ),
@@ -185,7 +185,12 @@ class WordPressEnvironment extends Environment {
 	protected function registerApplicationServices() : void {
 		// The core url() helper reads the application URL from the environment.
 		if ( empty( $_ENV['SMLISER_APP_URL'] ) ) {
-			$_ENV['SMLISER_APP_URL'] = \site_url( '/' );
+			$_ENV['SMLISER_APP_URL'] = \home_url( '/' );
+		}
+
+		// A source checkout has no minified assets (the build makes them): use the sources.
+		if ( ! isset( $_ENV['SMLISER_SCRIPT_DEBUG'] ) && ! is_file( \SMLISER_RUNTIME_DIR . 'assets/js/globals.min.js' ) ) {
+			$_ENV['SMLISER_SCRIPT_DEBUG'] = 'true';
 		}
 
 		// WordPress owns the sessions: CSRF tokens are WordPress nonces.

@@ -49,6 +49,7 @@ use SmartLicenseServer\Environments\Application\Theming\View;
 use SmartLicenseServer\Exceptions\FileRequestException;
 use SmartLicenseServer\FileSystem\DownloadsApi\FileRequestController;
 use SmartLicenseServer\HostedApps\OwnerAppScope;
+use SmartLicenseServer\HostedApps\Transfers\AppTransferService;
 use SmartLicenseServer\HostedApps\WPPlugin;
 use SmartLicenseServer\Monetization\PurchaseRequestService;
 use SmartLicenseServer\Security\Accounts\AccountDeletion;
@@ -136,7 +137,7 @@ final class ContextIsolationTest extends TestCase {
 			'overview'      => new OverviewPage( $guard, $urls, new OwnerAppScope( $guard ), new AppOwnerScope( $guard ) ),
 			'licenses'      => new LicensesPage( $guard, $urls, $this->createStub( RepositoryAnalytics::class ) ),
 			'purchases'     => new PurchasesPage( $guard, $urls, $this->createStub( PurchaseRequestService::class ) ),
-			'apps'          => new AppsPage( new OwnerAppScope( $guard ), $urls, $this->bare( AppStatsSummary::class ) ),
+			'apps'          => new AppsPage( new OwnerAppScope( $guard ), $urls, $this->bare( AppStatsSummary::class ), $this->bare( AppTransferService::class ), $guard ),
 			'app-licenses'  => new AppLicensesPage( new AppOwnerScope( $guard ), $urls, $this->createStub( RepositoryAnalytics::class ) ),
 			'organizations' => new OrganizationsPage( $guard, $urls, $this->bare( OrganizationInvitations::class ) ),
 			'account'       => new AccountPage( $guard, $urls, $this->bare( AuthenticationFactorManager::class ), $this->bare( AccountDeletion::class ) ),

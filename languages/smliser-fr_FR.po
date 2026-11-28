@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-28 17:26+0000\n"
+"POT-Creation-Date: 2026-11-28 20:56+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Français (France)\n"
 "Language: fr_FR\n"
@@ -209,6 +209,12 @@ msgstr "%1$s Le statut de %2$s est passé de %3$s à %4$s."
 msgid "%1$s Verify My Email %2$s"
 msgstr "%1$s Vérifier mon e-mail %2$s"
 
+#. translators: 1: who the app was offered to, 2: app name.
+#: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:28
+#, php-format
+msgid "%1$s declined the transfer of %2$s"
+msgstr "%1$s a refusé le transfert de %2$s"
+
 #. translators: 1: Plugin name, 2: Number of affected directories
 #: src/Environments/WordPress/WordPressEnvironment.php:430
 #, php-format
@@ -255,6 +261,12 @@ msgstr "%1$s téléversé(s), %2$s en échec. Voir les détails ci-dessus."
 msgid "%1$s v%2$s"
 msgstr "%1$s v%2$s"
 
+#. translators: 1: owner offering the app, 2: app name.
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:28
+#, php-format
+msgid "%1$s wants to transfer %2$s to you"
+msgstr "%1$s souhaite vous transférer %2$s"
+
 #. translators: 1: title, 2: app
 #: src/Environments/Application/Installation/InstallerPage.php:520
 #, php-format
@@ -262,7 +274,7 @@ msgid "%1$s · %2$s installer"
 msgstr "%1$s · programme d’installation de %2$s"
 
 #. translators: 1: file size, 2: MIME type, 3: date.
-#: themes/default/templates/pages/client/app.php:212
+#: themes/default/templates/pages/client/app.php:214
 #, php-format
 msgid "%1$s · %2$s · updated %3$s"
 msgstr "%1$s · %2$s · mis à jour %3$s"
@@ -665,6 +677,12 @@ msgstr "%s n’est pas actif pour le moment."
 msgid "%s is not supported here. This address accepts %s."
 msgstr "%s n’est pas pris en charge ici. Cette adresse accepte %s."
 
+#. translators: %s: app name.
+#: src/ClientDashboard/ActionHandlers/AppTransferActions.php:121
+#, php-format
+msgid "%s is now yours."
+msgstr "%s vous appartient désormais."
+
 #: src/Environments/Application/Health/SystemHealth.php:969
 #, php-format
 msgid "%s is readable and writable."
@@ -792,6 +810,12 @@ msgstr "%s site(s)"
 msgid "%s status changed from %s to %s"
 msgstr "Statut de %s modifié de %s à %s"
 
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:35 src/Email/Templates/Apps/AppTransferExpiredEmail.php:35
+#, php-format
+msgid "%s stays yours."
+msgstr "%s reste à vous."
+
 #: src/Environments/WordPress/Installer.php:90
 #, php-format
 msgid "%s table exists, skipping"
@@ -855,7 +879,7 @@ msgstr "(Archivé)"
 msgid "(Get-Acl -LiteralPath '"
 msgstr "(Get-Acl -LiteralPath '"
 
-#: themes/default/templates/pages/client/app-new.php:40 themes/default/templates/pages/client/app.php:132 themes/default/templates/pages/client/app.php:138 themes/default/templates/pages/client/app.php:271
+#: themes/default/templates/pages/client/app-new.php:40 themes/default/templates/pages/client/app.php:134 themes/default/templates/pages/client/app.php:140 themes/default/templates/pages/client/app.php:273
 msgid "(optional)"
 msgstr "(facultatif)"
 
@@ -1080,6 +1104,10 @@ msgstr "Un paramètre a un type ou un format inattendu."
 msgid "A passkey was removed from your account. It can no longer be used to sign in."
 msgstr "Une clé d’accès a été retirée de votre compte. Elle ne peut plus être utilisée pour se connecter."
 
+#: themes/default/templates/pages/client/app.php:314
+msgid "A person, by their email address"
+msgstr "Une personne, par son adresse e-mail"
+
 #: src/Environments/Application/Update/UpdateService.php:233 src/Environments/Application/Update/Updater.php:494
 msgid "A previous update is not finished. Finish it or roll it back first."
 msgstr "Une mise à jour précédente n’est pas terminée. Terminez-la ou annulez-la d’abord."
@@ -1129,6 +1157,10 @@ msgstr "Un seul fichier ; aucun serveur de base de données requis. Idéal pour 
 #: src/Email/Templates/Apps/AppStatusChangedEmail.php:85 src/Email/Templates/Apps/AppStatusChangedEmail.php:182
 msgid "A status update for your application."
 msgstr "Une mise à jour du statut de votre application."
+
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:461
+msgid "A suspended app cannot be transferred."
+msgstr "Une application suspendue ne peut pas être transférée."
 
 #: themes/default/templates/pages/client/app-license.php:130
 msgid "A suspended or deactivated license cannot be validated or used to download the app."
@@ -1231,7 +1263,7 @@ msgstr "La clé API n’a pas été fournie."
 msgid "APP ID"
 msgstr "ID de l’application"
 
-#: themes/default/templates/pages/client/app.php:140 assets/js/admin/apps-uploader.js:1446 assets/js/manifest-editor.js:62
+#: themes/default/templates/pages/client/app.php:142 assets/js/admin/apps-uploader.js:1446 assets/js/manifest-editor.js:62
 msgid "APP JSON Editor"
 msgstr "Éditeur JSON de l’application"
 
@@ -1263,6 +1295,16 @@ msgstr "Chemin absolu du répertoire où la base de données du cache SQLite ser
 #: templates/admin/contents/options/email/editor.php:277
 msgid "Accent Color"
 msgstr "Couleur d’accent"
+
+#: themes/default/templates/pages/client/transfers.php:66 themes/default/templates/pages/client/transfers.php:69
+msgid "Accept"
+msgstr "Accepter"
+
+#. translators: %s: app name.
+#: themes/default/templates/pages/client/transfers.php:66
+#, php-format
+msgid "Accept %s? You become its owner, responsible for its files, pricing and licenses."
+msgstr "Accepter %s ? Vous en deviendrez le propriétaire, responsable de ses fichiers, tarifs et licences."
 
 #: src/Email/Templates/Accounts/OrganizationInviteEmail.php:163
 msgid "Accept Invitation"
@@ -1372,7 +1414,7 @@ msgstr "Action requise :"
 msgid "Action completed!"
 msgstr "Action effectuée !"
 
-#: templates/admin/contents/options/email/templates.php:103
+#: templates/admin/contents/options/email/templates.php:108
 msgid "Actions"
 msgstr "Actions"
 
@@ -1460,12 +1502,12 @@ msgid "Adapters"
 msgstr "Adaptateurs"
 
 #. translators: %s: kind of image, e.g. icons.
-#: templates/admin/contents/accounts/principals.php:23 themes/default/templates/pages/client/app.php:193
+#: templates/admin/contents/accounts/principals.php:23 themes/default/templates/pages/client/app.php:195
 #, php-format
 msgid "Add %s"
 msgstr "Ajouter %s"
 
-#: templates/admin/contents/repository/edit-artifacts.php:110 themes/default/templates/pages/client/app.php:278
+#: templates/admin/contents/repository/edit-artifacts.php:110 themes/default/templates/pages/client/app.php:280
 msgid "Add Artifact"
 msgstr "Ajouter un artefact"
 
@@ -1498,7 +1540,7 @@ msgstr "Ajouter une note"
 msgid "Add a passkey"
 msgstr "Ajouter une clé d’accès"
 
-#: themes/default/templates/pages/client/app.php:266
+#: themes/default/templates/pages/client/app.php:268
 msgid "Add an artifact"
 msgstr "Ajouter un artefact"
 
@@ -1510,7 +1552,7 @@ msgstr "Ajouter un élément"
 msgid "Add member"
 msgstr "Ajouter un membre"
 
-#: src/Security/Permission/Capability.php:96
+#: src/Security/Permission/Capability.php:97
 msgid "Add members to organizations"
 msgstr "Ajouter des membres aux organisations"
 
@@ -1568,7 +1610,7 @@ msgstr "Les vérifications supplémentaires ont trouvé %s problème(s)."
 msgid "Additional verification could not be started. Please try again."
 msgstr "La vérification supplémentaire n’a pas pu démarrer. Veuillez réessayer."
 
-#: src/ClientDashboard/ClientDashboardRegistry.php:102 themes/default/templates/pages/home.php:19 themes/default/templates/partials/header.php:20
+#: src/ClientDashboard/ClientDashboardRegistry.php:104 themes/default/templates/pages/home.php:19 themes/default/templates/partials/header.php:20
 msgid "Admin"
 msgstr "Admin"
 
@@ -1604,7 +1646,7 @@ msgstr "Alerte"
 msgid "Algorithm"
 msgstr "Algorithme"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:167 templates/admin/contents/options/email/templates.php:74 templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:176 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21
 #: themes/default/templates/partials/repository/toolbar.php:26
 msgid "All"
 msgstr "Tous"
@@ -1686,7 +1728,7 @@ msgstr "Toutes les tâches planifiées se sont exécutées sans erreur la derni�
 msgid "All statuses"
 msgstr "Tous les statuts"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:176 assets/js/admin/repository-browser.js:290
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:185 assets/js/admin/repository-browser.js:290
 msgid "All types"
 msgstr "Tous les types"
 
@@ -1725,6 +1767,10 @@ msgstr "Quantité de mémoire que SQLite peut utiliser pour son cache de pages. 
 #: src/Environments/Application/Auth/WebIdentityProvider.php:259
 msgid "An account with this email address already exists. Sign in, or reset your password."
 msgstr "Un compte avec cette adresse e-mail existe déjà. Connectez-vous ou réinitialisez votre mot de passe."
+
+#: themes/default/templates/pages/client/transfers.php:29
+msgid "An app changes owner only when its recipient accepts the transfer. Its files, pricing and licenses go with it, and licenses already issued stay valid."
+msgstr "Une application ne change de propriétaire que lorsque son destinataire accepte le transfert. Ses fichiers, tarifs et licences la suivent, et les licences déjà émises restent valides."
 
 #: src/HostedApps/Storage/DirectoryAppStorage.php:1273
 msgid "An app directory could not be read."
@@ -1781,7 +1827,7 @@ msgstr "Une erreur s’est produite lors de l’écriture du fichier sur le disq
 msgid "An external dependency or microservice failed to respond correctly."
 msgstr "Une dépendance externe ou un microservice n’a pas répondu correctement."
 
-#: themes/default/templates/pages/client/app.php:308
+#: themes/default/templates/pages/client/app.php:356
 msgid "An inactive app is not offered for download or sale."
 msgstr "Une application inactive n’est pas proposée au téléchargement ni à la vente."
 
@@ -1803,9 +1849,17 @@ msgstr "Une installation est déjà en cours dans un autre navigateur. Si elle a
 msgid "An invitation is on its way to %s. It is valid for %d hours."
 msgstr "Une invitation est en route vers %s. Elle est valable %d heures."
 
+#: themes/default/templates/pages/client/transfers.php:79
+msgid "An organization administrator answers this offer."
+msgstr "Un administrateur de l'organisation répond à cette offre."
+
 #: src/Admin/ContentHandlers/AccessControlPage.php:302
 msgid "An organization is an account that represents a group, business, or other entity under which users, service accounts, resources, and access policies can be managed collectively."
 msgstr "Une organisation est un compte qui représente un groupe, une entreprise ou une autre entité, sous lequel les utilisateurs, les comptes de service, les ressources et les politiques d’accès peuvent être gérés collectivement."
+
+#: themes/default/templates/pages/client/app.php:315
+msgid "An organization, by its slug"
+msgstr "Une organisation, par son slug"
 
 #: assets/js/admin/core.js:969 assets/js/admin/core.js:1447 assets/js/admin/core.js:1519 assets/js/globals.js:334
 msgid "An unexpected error occurred"
@@ -1940,6 +1994,30 @@ msgstr "Conflit de slug d’application"
 msgid "App Storage"
 msgstr "Stockage des applications"
 
+#: src/Email/Templates/Apps/AppTransferCancelledEmail.php:39
+msgid "App Transfer Cancelled"
+msgstr "Transfert d'application annulé"
+
+#: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:39
+msgid "App Transfer Declined"
+msgstr "Transfert d'application refusé"
+
+#: src/Email/Templates/Apps/AppTransferExpiredEmail.php:39
+msgid "App Transfer Expired"
+msgstr "Transfert d'application expiré"
+
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:39
+msgid "App Transfer Offer"
+msgstr "Offre de transfert d'application"
+
+#: src/Email/Templates/Apps/AppTransferRequestedEmail.php:39
+msgid "App Transfer Requested"
+msgstr "Transfert d'application demandé"
+
+#: src/Schema/Definitions/AppTransfersSchema.php:36
+msgid "App Transfers"
+msgstr "Transferts d'applications"
+
 #: templates/admin/contents/repository/index.php:146 templates/admin/contents/repository/search.php:47
 msgid "App Type"
 msgstr "Type d’application"
@@ -1969,7 +2047,7 @@ msgstr "Monétisation de l’application"
 msgid "App no longer available"
 msgstr "Application plus disponible"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:280
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:292
 msgid "App not found"
 msgstr "Application introuvable"
 
@@ -1986,6 +2064,10 @@ msgstr "Page de l'application"
 msgid "App slug is required to upload artifact."
 msgstr "Le slug de l’application est requis pour téléverser un artefact."
 
+#: src/ClientDashboard/ContentHandlers/TransfersPage.php:62
+msgid "App transfers"
+msgstr "Transferts d'applications"
+
 #: themes/default/templates/partials/repository/toolbar.php:25
 msgid "App types"
 msgstr "Types d’application"
@@ -1998,7 +2080,7 @@ msgstr "Types d’application devant être signés"
 msgid "App.json File"
 msgstr "Fichier app.json"
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:96 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:223 src/Email/Templates/Apps/AppStatusChangedEmail.php:88 src/Email/Templates/Apps/AppStatusChangedEmail.php:198
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:147 src/Email/Templates/Apps/AppStatusChangedEmail.php:88 src/Email/Templates/Apps/AppStatusChangedEmail.php:198 src/Email/Templates/Apps/AppTransferEmail.php:129
 #: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:76 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:193
 msgid "Application"
 msgstr "Application"
@@ -2015,7 +2097,7 @@ msgstr "Nom de l’application"
 msgid "Application Not Found"
 msgstr "Application introuvable"
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:182
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:106
 msgid "Application Ownership Changed"
 msgstr "Changement de propriétaire de l’application"
 
@@ -2069,7 +2151,7 @@ msgstr "Approuvées (%d)"
 msgid "Approved. License #%d was issued and is being emailed to %s."
 msgstr "Approuvée. La licence n° %d a été émise et est envoyée par e-mail à %s."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:88 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:29 templates/admin/contents/broadcasts/index.php:53
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:97 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:29 templates/admin/contents/broadcasts/index.php:53
 #: templates/admin/contents/broadcasts/search.php:40
 msgid "Apps"
 msgstr "Applications"
@@ -2157,7 +2239,7 @@ msgstr "Le fichier de l’artefact n’a pas été téléversé"
 msgid "Artifact upload request failed with an unknown error."
 msgstr "La requête de téléversement de l’artefact a échoué avec une erreur inconnue."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:360 templates/admin/contents/system/signing-key.php:141 themes/default/templates/pages/client/app.php:203 assets/js/admin/repository-browser.js:40
+#: src/Admin/ContentHandlers/RepositoryPage.php:360 templates/admin/contents/system/signing-key.php:141 themes/default/templates/pages/client/app.php:205 assets/js/admin/repository-browser.js:40
 msgid "Artifacts"
 msgstr "Artefacts"
 
@@ -2203,11 +2285,11 @@ msgstr "Type de ressource"
 msgid "Assets"
 msgstr "Ressources"
 
-#: src/Security/Permission/Capability.php:116
+#: src/Security/Permission/Capability.php:117
 msgid "Assign capabilities to roles"
 msgstr "Attribuer des capacités aux rôles"
 
-#: src/Security/Permission/Capability.php:114
+#: src/Security/Permission/Capability.php:115
 msgid "Assign roles"
 msgstr "Attribuer des rôles"
 
@@ -2307,7 +2389,7 @@ msgstr "L’enregistrement de l’application d’authentification n’a pas pu 
 msgid "Authenticator or recovery code"
 msgstr "Code d’authentification ou de récupération"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:333 themes/default/templates/pages/client/app-new.php:35
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:345 themes/default/templates/pages/client/app-new.php:35
 msgid "Author"
 msgstr "Auteur"
 
@@ -2319,7 +2401,7 @@ msgstr "Nom de l’auteur"
 msgid "Author Profile URL"
 msgstr "URL du profil de l’auteur"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:334 themes/default/templates/pages/client/app-new.php:40
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:346 themes/default/templates/pages/client/app-new.php:40
 msgid "Author profile URL"
 msgstr "URL du profil de l’auteur"
 
@@ -2669,6 +2751,16 @@ msgstr "Annuler"
 msgid "Cancel and sign in again"
 msgstr "Annuler et se reconnecter"
 
+#. translators: %s: app name.
+#: themes/default/templates/pages/client/app.php:298 themes/default/templates/pages/client/transfers.php:121
+#, php-format
+msgid "Cancel the transfer of %s?"
+msgstr "Annuler le transfert de %s ?"
+
+#: themes/default/templates/pages/client/app.php:298 themes/default/templates/pages/client/app.php:301 themes/default/templates/pages/client/transfers.php:121 themes/default/templates/pages/client/transfers.php:124
+msgid "Cancel transfer"
+msgstr "Annuler le transfert"
+
 #: src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:85 src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:221
 msgid "Cancelled On"
 msgstr "Annulé le"
@@ -2737,7 +2829,7 @@ msgstr "Changer de rôle"
 msgid "Change slug"
 msgstr "Changer le slug"
 
-#: themes/default/templates/pages/client/app.php:319
+#: themes/default/templates/pages/client/app.php:367
 msgid "Change status"
 msgstr "Changer le statut"
 
@@ -2745,7 +2837,7 @@ msgstr "Changer le statut"
 msgid "Change the filters to see more licenses."
 msgstr "Modifiez les filtres pour voir plus de licences."
 
-#: src/Security/Permission/Capability.php:47
+#: src/Security/Permission/Capability.php:48
 msgid "Change the status of app monetization"
 msgstr "Modifier le statut de la monétisation des applications"
 
@@ -2773,7 +2865,7 @@ msgstr "Vérifier"
 msgid "Check again"
 msgstr "Vérifier à nouveau"
 
-#: src/Background/Schedule/Scheduler.php:623
+#: src/Background/Schedule/Scheduler.php:631
 msgid "Check for Updates"
 msgstr "Rechercher des mises à jour"
 
@@ -2950,6 +3042,10 @@ msgstr "Choisissez le paquet du thème (.zip) à téléverser."
 msgid "Choose what to do with the license."
 msgstr "Choisissez quoi faire de la licence."
 
+#: src/HostedApps/Transfers/AppTransferService.php:489
+msgid "Choose whether to transfer the app to a person or an organization."
+msgstr "Choisissez de transférer l'application à une personne ou à une organisation."
+
 #: src/ClientDashboard/ActionHandlers/ContextSwitch.php:59
 msgid "Choose who to act for."
 msgstr "Choisissez pour qui agir."
@@ -2958,7 +3054,7 @@ msgstr "Choisissez pour qui agir."
 msgid "Clean Expired Download Tokens"
 msgstr "Nettoyer les jetons de téléchargement expirés"
 
-#: src/Background/Jobs/Purchases/CleanPurchaseReceiptsJob.php:90 src/Background/Schedule/Scheduler.php:606
+#: src/Background/Jobs/Purchases/CleanPurchaseReceiptsJob.php:90 src/Background/Schedule/Scheduler.php:614
 msgid "Clean Purchase Receipts"
 msgstr "Nettoyer les justificatifs d’achat"
 
@@ -3070,6 +3166,10 @@ msgstr "Fermer la boîte de dialogue %s"
 #: assets/js/admin/json-editor.js:1376
 msgid "Close dialog"
 msgstr "Fermer la boîte de dialogue"
+
+#: src/Background/Jobs/Apps/ExpireAppTransfersJob.php:42
+msgid "Closes app ownership transfer offers nobody answered in time and tells their senders."
+msgstr "Clôt les offres de transfert d'application restées sans réponse dans les délais et en informe leurs expéditeurs."
 
 #: assets/js/admin/json-editor.js:258
 msgid "Code"
@@ -3535,7 +3635,7 @@ msgstr "Créer un compte pour moi, afin que je puisse retrouver cette licence pl
 msgid "Create an organization"
 msgstr "Créer une organisation"
 
-#: src/Security/Permission/Capability.php:44
+#: src/Security/Permission/Capability.php:45
 msgid "Create app monetization"
 msgstr "Créer la monétisation des applications"
 
@@ -3543,11 +3643,11 @@ msgstr "Créer la monétisation des applications"
 msgid "Create hosted applications"
 msgstr "Créer des applications hébergées"
 
-#: src/Security/Permission/Capability.php:52
+#: src/Security/Permission/Capability.php:53
 msgid "Create licenses"
 msgstr "Créer des licences"
 
-#: src/Security/Permission/Capability.php:48
+#: src/Security/Permission/Capability.php:49
 msgid "Create monetization pricing tiers"
 msgstr "Créer des niveaux de tarification de monétisation"
 
@@ -3567,11 +3667,11 @@ msgstr "Créez-en une ci-dessous, ou rejoignez-en une lorsque vous êtes invité
 msgid "Create organization"
 msgstr "Créer l’organisation"
 
-#: src/Security/Permission/Capability.php:92
+#: src/Security/Permission/Capability.php:93
 msgid "Create organizations"
 msgstr "Créer des organisations"
 
-#: src/Security/Permission/Capability.php:87
+#: src/Security/Permission/Capability.php:88
 msgid "Create owners"
 msgstr "Créer des propriétaires"
 
@@ -3579,13 +3679,17 @@ msgstr "Créer des propriétaires"
 msgid "Create role"
 msgstr "Créer un rôle"
 
-#: src/Security/Permission/Capability.php:111
+#: src/Security/Permission/Capability.php:112
 msgid "Create roles"
 msgstr "Créer des rôles"
 
-#: src/Security/Permission/Capability.php:106
+#: src/Security/Permission/Capability.php:107
 msgid "Create service accounts"
 msgstr "Créer des comptes de service"
+
+#: src/Schema/Migrations/CreateAppTransfersTable.php:27
+msgid "Create the app ownership transfers table"
+msgstr "Créer la table des transferts de propriété d'applications"
 
 #: src/Environments/Application/Installation/InstallerPage.php:85
 msgid "Create the database tables"
@@ -3599,7 +3703,7 @@ msgstr "Créer les dossiers de stockage"
 msgid "Create user security, passkey, and authentication challenge tables"
 msgstr "Créer les tables de sécurité utilisateur, de clés d’accès et de défis d’authentification"
 
-#: src/Security/Permission/Capability.php:100
+#: src/Security/Permission/Capability.php:101
 msgid "Create users"
 msgstr "Créer des utilisateurs"
 
@@ -3640,7 +3744,7 @@ msgstr "Cron (smliser cron)"
 msgid "Cron URL (external service)"
 msgstr "URL cron (service externe)"
 
-#: themes/default/templates/pages/client/app.php:142
+#: themes/default/templates/pages/client/app.php:144
 msgid "Current app.json"
 msgstr "app.json actuel"
 
@@ -3666,7 +3770,7 @@ msgstr "Numéro de page actuel."
 msgid "Current password"
 msgstr "Mot de passe actuel"
 
-#: templates/admin/contents/options/email/editor.php:106 templates/admin/contents/options/email/templates.php:136
+#: templates/admin/contents/options/email/editor.php:106 templates/admin/contents/options/email/templates.php:141
 msgid "Custom"
 msgstr "Personnalisé"
 
@@ -3798,7 +3902,7 @@ msgstr "Désactiver"
 msgid "Deactivate license"
 msgstr "Désactiver la licence"
 
-#: src/Security/Permission/Capability.php:55
+#: src/Security/Permission/Capability.php:56
 msgid "Deactivate licenses"
 msgstr "Désactiver des licences"
 
@@ -3812,7 +3916,7 @@ msgstr "Désactiver la licence de %s sur tous les sites ? Seul le propriétaire 
 msgid "Deactivated Domain"
 msgstr "Domaine désactivé"
 
-#: themes/default/templates/pages/client/organizations.php:39
+#: themes/default/templates/pages/client/organizations.php:39 themes/default/templates/pages/client/transfers.php:72 themes/default/templates/pages/client/transfers.php:75
 msgid "Decline"
 msgstr "Refuser"
 
@@ -3820,6 +3924,12 @@ msgstr "Refuser"
 #, php-format
 msgid "Decline the invitation to %s?"
 msgstr "Refuser l’invitation à rejoindre %s ?"
+
+#. translators: %s: app name.
+#: themes/default/templates/pages/client/transfers.php:72
+#, php-format
+msgid "Decline the transfer of %s?"
+msgstr "Refuser le transfert de %s ?"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:340
 msgid "Default Email Provider"
@@ -3890,20 +4000,20 @@ msgid "Defines whether this repository operates in production, staging, or devel
 msgstr "Définit si ce dépôt fonctionne en mode production, préproduction ou développement."
 
 #: templates/admin/contents/accounts/access-control-form.php:217 templates/admin/contents/accounts/owners.php:70 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:61
-#: templates/admin/contents/license/purchase-request.php:201 templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:172
-#: themes/default/templates/pages/client/app.php:175 themes/default/templates/pages/client/app.php:229 themes/default/templates/pages/client/app.php:232 themes/default/templates/pages/client/organization.php:144
+#: templates/admin/contents/license/purchase-request.php:201 templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:174
+#: themes/default/templates/pages/client/app.php:177 themes/default/templates/pages/client/app.php:231 themes/default/templates/pages/client/app.php:234 themes/default/templates/pages/client/organization.php:144
 #: assets/js/admin/apps-uploader.js:1280 assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
 msgid "Delete"
 msgstr "Supprimer"
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:299
+#: themes/default/templates/pages/client/app.php:347
 #, php-format
 msgid "Delete %s for good? Its files go too, and this cannot be undone."
 msgstr "Supprimer définitivement %s ? Ses fichiers aussi, et c’est irréversible."
 
 #. translators: %s: file name.
-#: themes/default/templates/pages/client/app.php:172 themes/default/templates/pages/client/app.php:229
+#: themes/default/templates/pages/client/app.php:174 themes/default/templates/pages/client/app.php:231
 #, php-format
 msgid "Delete %s?"
 msgstr "Supprimer %s ?"
@@ -3921,7 +4031,7 @@ msgstr "Supprimer la licence"
 msgid "Delete account"
 msgstr "Supprimer le compte"
 
-#: src/Security/Permission/Capability.php:46
+#: src/Security/Permission/Capability.php:47
 msgid "Delete app monetization"
 msgstr "Supprimer la monétisation des applications"
 
@@ -3950,7 +4060,7 @@ msgstr "Échec de la suppression"
 msgid "Delete failed job records older than %d days? They are the audit trail of past failures."
 msgstr "Supprimer les enregistrements de jobs en échec de plus de %d jours ? Ils constituent l’historique des échecs passés."
 
-#: themes/default/templates/pages/client/app.php:299 themes/default/templates/pages/client/app.php:302
+#: themes/default/templates/pages/client/app.php:347 themes/default/templates/pages/client/app.php:350
 msgid "Delete for good"
 msgstr "Supprimer définitivement"
 
@@ -3962,11 +4072,11 @@ msgstr "Supprimer des applications hébergées"
 msgid "Delete license"
 msgstr "Supprimer la licence"
 
-#: src/Security/Permission/Capability.php:56
+#: src/Security/Permission/Capability.php:57
 msgid "Delete licenses"
 msgstr "Supprimer des licences"
 
-#: src/Security/Permission/Capability.php:50
+#: src/Security/Permission/Capability.php:51
 msgid "Delete monetization pricing tiers"
 msgstr "Supprimer des niveaux de tarification de monétisation"
 
@@ -3974,11 +4084,11 @@ msgstr "Supprimer des niveaux de tarification de monétisation"
 msgid "Delete my account"
 msgstr "Supprimer mon compte"
 
-#: src/Security/Permission/Capability.php:94
+#: src/Security/Permission/Capability.php:95
 msgid "Delete organizations"
 msgstr "Supprimer des organisations"
 
-#: src/Security/Permission/Capability.php:89
+#: src/Security/Permission/Capability.php:90
 msgid "Delete owners"
 msgstr "Supprimer des propriétaires"
 
@@ -4001,7 +4111,7 @@ msgstr "Supprimer la demande d’achat n° %d ? Cette action est irréversible."
 msgid "Delete request"
 msgstr "Supprimer la demande"
 
-#: src/Security/Permission/Capability.php:113
+#: src/Security/Permission/Capability.php:114
 msgid "Delete roles"
 msgstr "Supprimer des rôles"
 
@@ -4009,7 +4119,7 @@ msgstr "Supprimer des rôles"
 msgid "Delete selected ("
 msgstr "Supprimer la sélection ("
 
-#: src/Security/Permission/Capability.php:108
+#: src/Security/Permission/Capability.php:109
 msgid "Delete service accounts"
 msgstr "Supprimer des comptes de service"
 
@@ -4037,7 +4147,7 @@ msgstr "Supprimer cet élément ?"
 msgid "Delete this license permanently."
 msgstr "Supprimer définitivement cette licence."
 
-#: src/Security/Permission/Capability.php:102
+#: src/Security/Permission/Capability.php:103
 msgid "Delete users"
 msgstr "Supprimer des utilisateurs"
 
@@ -4107,7 +4217,7 @@ msgid "Deprecated"
 msgstr "Obsolète"
 
 #: src/Admin/ContentHandlers/AccessControlPage.php:851 src/Email/Templates/Monetization/PaymentFailedEmail.php:105 src/Email/Templates/Monetization/PaymentFailedEmail.php:233 src/Email/Templates/Monetization/PaymentReceivedEmail.php:83
-#: src/Email/Templates/Monetization/PaymentReceivedEmail.php:214 templates/admin/contents/options/email/templates.php:101
+#: src/Email/Templates/Monetization/PaymentReceivedEmail.php:214 templates/admin/contents/options/email/templates.php:106
 msgid "Description"
 msgstr "Description"
 
@@ -4127,7 +4237,7 @@ msgstr "Détail"
 msgid "Detail card"
 msgstr "Carte de détail"
 
-#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/repository/uploader.php:44 themes/default/templates/pages/client/app.php:115
+#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/repository/uploader.php:44 themes/default/templates/pages/client/app.php:117
 #: themes/default/templates/pages/client/licenses.php:141
 msgid "Details"
 msgstr "Détails"
@@ -4156,7 +4266,7 @@ msgstr "Répertoire introuvable"
 msgid "Directory traversal sequences are not allowed."
 msgstr "Les séquences de parcours de répertoires ne sont pas autorisées."
 
-#: src/Admin/ContentHandlers/ModulesPage.php:262 src/Admin/ContentHandlers/ModulesPage.php:489 templates/admin/contents/options/email/editor.php:130 templates/admin/contents/options/email/templates.php:185
+#: src/Admin/ContentHandlers/ModulesPage.php:262 src/Admin/ContentHandlers/ModulesPage.php:489 templates/admin/contents/options/email/editor.php:130 templates/admin/contents/options/email/templates.php:190
 #: assets/js/admin/core.js:1960 assets/js/admin/email-editor.js:987
 msgid "Disable"
 msgstr "Désactiver"
@@ -4187,11 +4297,11 @@ msgstr "Désactivez ou réinstallez cette extension avant de compter sur ses fon
 msgid "Disable the broken extension \"%s\"?"
 msgstr "Désactiver l’extension défectueuse « %s » ?"
 
-#: templates/admin/contents/options/email/templates.php:177 assets/js/admin/core.js:1960
+#: templates/admin/contents/options/email/templates.php:182 assets/js/admin/core.js:1960
 msgid "Disable this template"
 msgstr "Désactiver ce modèle"
 
-#: templates/admin/contents/options/email/editor.php:99 templates/admin/contents/options/email/templates.php:164 assets/js/admin/email-editor.js:995
+#: templates/admin/contents/options/email/editor.php:99 templates/admin/contents/options/email/templates.php:169 assets/js/admin/email-editor.js:995
 msgid "Disabled"
 msgstr "Désactivé"
 
@@ -4227,7 +4337,7 @@ msgstr "URL de téléchargement du document (publique)"
 msgid "Documentation"
 msgstr "Documentation"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:347 templates/admin/contents/repository/edit-generic.php:41 templates/admin/contents/repository/edit-software.php:54
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:359 templates/admin/contents/repository/edit-generic.php:41 templates/admin/contents/repository/edit-software.php:54
 msgid "Documentation URL"
 msgstr "URL de la documentation"
 
@@ -4252,7 +4362,7 @@ msgstr "Les segments de chemin composés uniquement de points ne sont pas autori
 msgid "Double click for fullscreen"
 msgstr "Double-cliquez pour le plein écran"
 
-#: themes/default/templates/pages/client/app.php:223 assets/js/admin/json-editor.js:1819 assets/js/admin/json-editor.js:1866 assets/js/admin/json-editor.js:1892
+#: themes/default/templates/pages/client/app.php:225 assets/js/admin/json-editor.js:1819 assets/js/admin/json-editor.js:1866 assets/js/admin/json-editor.js:1892
 #: assets/js/admin/repository-browser.js:730
 msgid "Download"
 msgstr "Télécharger"
@@ -4303,7 +4413,7 @@ msgstr "Jeton de téléchargement généré"
 msgid "Download Type Missing"
 msgstr "Type de téléchargement manquant"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:360 templates/admin/contents/repository/edit-generic.php:23 templates/admin/contents/repository/edit-software.php:28
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:372 templates/admin/contents/repository/edit-generic.php:23 templates/admin/contents/repository/edit-software.php:28
 msgid "Download URL"
 msgstr "URL de téléchargement"
 
@@ -4315,7 +4425,7 @@ msgstr "URL de téléchargement :"
 msgid "Download a JSON file with your profile, preferences, licenses, purchases, organizations and apps. It never contains passwords, keys or other secrets."
 msgstr "Téléchargez un fichier JSON contenant votre profil, vos préférences, vos licences, vos achats, vos organisations et vos applications. Il ne contient jamais de mots de passe, de clés ni d’autres secrets."
 
-#: src/Security/Permission/Capability.php:66
+#: src/Security/Permission/Capability.php:67
 msgid "Download application packages"
 msgstr "Télécharger les paquets d’application"
 
@@ -4332,7 +4442,7 @@ msgstr "Échec du téléchargement : %1$s %2$s (%3$s)"
 msgid "Download my data"
 msgstr "Télécharger mes données"
 
-#: themes/default/templates/pages/client/app.php:87
+#: themes/default/templates/pages/client/app.php:89
 msgid "Download package"
 msgstr "Télécharger le paquet"
 
@@ -4407,7 +4517,7 @@ msgid "Drag to reorder  ·  Click to edit"
 msgstr "Glisser pour réorganiser  ·  Cliquer pour modifier"
 
 #. translators: %s: kind of image, e.g. icons.
-#: themes/default/templates/pages/client/app.php:191
+#: themes/default/templates/pages/client/app.php:193
 #, php-format
 msgid "Drop %s images here, or choose them"
 msgstr "Déposez des images %s ici, ou choisissez-les"
@@ -4420,7 +4530,7 @@ msgstr "Déposez un(e)"
 msgid "Drop a file here or click to choose"
 msgstr "Déposez un fichier ici ou cliquez pour choisir"
 
-#: themes/default/templates/pages/client/app.php:143
+#: themes/default/templates/pages/client/app.php:145
 msgid "Drop an app.json file here, or choose it"
 msgstr "Déposez un fichier app.json ici, ou choisissez-le"
 
@@ -4432,15 +4542,15 @@ msgstr "Déposez le fichier ici"
 msgid "Drop files here or click to choose"
 msgstr "Déposez des fichiers ici ou cliquez pour choisir"
 
-#: themes/default/templates/pages/client/app.php:276
+#: themes/default/templates/pages/client/app.php:278
 msgid "Drop the artifact here, or choose it"
 msgstr "Déposez l’artefact ici, ou choisissez-le"
 
-#: themes/default/templates/pages/client/app.php:133
+#: themes/default/templates/pages/client/app.php:135
 msgid "Drop the new zip file here, or choose it"
 msgstr "Déposez le nouveau fichier zip ici, ou choisissez-le"
 
-#: themes/default/templates/pages/client/app.php:255
+#: themes/default/templates/pages/client/app.php:257
 msgid "Drop the replacement file here, or choose it"
 msgstr "Déposez le fichier de remplacement ici, ou choisissez-le"
 
@@ -4558,7 +4668,7 @@ msgstr "Modifier l’artefact"
 msgid "Edit license"
 msgstr "Modifier la licence"
 
-#: themes/default/templates/pages/client/app.php:141
+#: themes/default/templates/pages/client/app.php:143
 msgid "Edit the app's manifest. Fields read from the package, such as its version, cannot be overridden here."
 msgstr "Modifiez le manifeste de l’application. Les champs lus dans le paquet, comme sa version, ne peuvent pas être remplacés ici."
 
@@ -4626,6 +4736,10 @@ msgstr "Adresse e-mail"
 #: src/Email/Templates/Security/EmailChangedEmail.php:47
 msgid "Email address changed"
 msgstr "Adresse e-mail modifiée"
+
+#: themes/default/templates/pages/client/app.php:319
+msgid "Email address or organization slug"
+msgstr "Adresse e-mail ou slug de l'organisation"
 
 #: templates/admin/contents/options/email/index.php:122
 msgid "Email address to deliver the test message to."
@@ -4695,11 +4809,15 @@ msgstr "E-mail vérifié"
 msgid "Emailed to the buyer"
 msgstr "Envoyé par e-mail à l’acheteur"
 
+#: src/Background/Jobs/Apps/AppTransferEmailJob.php:78
+msgid "Emails both sides of an app ownership transfer when it is offered, accepted, declined, cancelled or expires."
+msgstr "Envoie un e-mail aux deux parties d'un transfert d'application lorsqu'il est proposé, accepté, refusé, annulé ou expiré."
+
 #: src/Background/Jobs/Updates/UpdateNotificationJob.php:123
 msgid "Emails the site administration address when an update is available, installed automatically, or failed."
 msgstr "Envoie un e-mail à l’adresse d’administration du site lorsqu’une mise à jour est disponible, installée automatiquement ou en échec."
 
-#: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:130 templates/admin/contents/options/email/templates.php:185 assets/js/admin/core.js:1962
+#: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:130 templates/admin/contents/options/email/templates.php:190 assets/js/admin/core.js:1962
 #: assets/js/admin/email-editor.js:987
 msgid "Enable"
 msgstr "Activer"
@@ -4730,11 +4848,11 @@ msgstr "Activez d’abord l’extension « %s » : « %s » en a besoin."
 msgid "Enable this extension after installing? It loads from the next request on."
 msgstr "Activer cette extension après l’installation ? Elle se charge dès la prochaine requête."
 
-#: templates/admin/contents/options/email/templates.php:177 assets/js/admin/core.js:1962
+#: templates/admin/contents/options/email/templates.php:182 assets/js/admin/core.js:1962
 msgid "Enable this template"
 msgstr "Activer ce modèle"
 
-#: templates/admin/contents/options/email/editor.php:99 templates/admin/contents/options/email/templates.php:155 themes/default/templates/pages/client/security.php:108 themes/default/templates/pages/client/security.php:153
+#: templates/admin/contents/options/email/editor.php:99 templates/admin/contents/options/email/templates.php:160 themes/default/templates/pages/client/security.php:108 themes/default/templates/pages/client/security.php:153
 #: assets/js/admin/email-editor.js:995
 msgid "Enabled"
 msgstr "Activé"
@@ -4767,7 +4885,7 @@ msgstr "Saisir l’ID de service"
 msgid "Enter a valid email address, for example you@example.com."
 msgstr "Saisissez une adresse e-mail valide, par exemple vous@exemple.com."
 
-#: src/Security/Organizations/OrganizationInvitations.php:108
+#: src/HostedApps/Transfers/AppTransferService.php:471 src/Security/Organizations/OrganizationInvitations.php:108
 msgid "Enter a valid email address."
 msgstr "Saisissez une adresse e-mail valide."
 
@@ -5000,6 +5118,10 @@ msgstr "Tout développer"
 msgid "Expand all nodes"
 msgstr "Développer tous les nœuds"
 
+#: src/Background/Schedule/Scheduler.php:606
+msgid "Expire App Transfers"
+msgstr "Expirer les transferts d'applications"
+
 #: src/Background/Schedule/Scheduler.php:558
 msgid "Expire Licenses"
 msgstr "Faire expirer les licences"
@@ -5070,7 +5192,7 @@ msgstr "URL du dépôt externe"
 msgid "External cron service"
 msgstr "Service cron externe"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:342
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:354
 msgid "External repository URL"
 msgstr "URL du dépôt externe"
 
@@ -5208,7 +5330,7 @@ msgstr "Fichier introuvable"
 msgid "File Reading Error"
 msgstr "Erreur de lecture du fichier"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:824 src/ClientDashboard/ContentHandlers/AppsPage.php:370
+#: src/Admin/ContentHandlers/RepositoryPage.php:824 src/ClientDashboard/ContentHandlers/AppsPage.php:382
 msgid "File Size"
 msgstr "Taille du fichier"
 
@@ -5236,7 +5358,7 @@ msgstr "Le fichier n’est pas un fichier téléversé par HTTP valide."
 msgid "File is too large. Maximum size is 2MB."
 msgstr "Le fichier est trop volumineux. La taille maximale est de 2 Mo."
 
-#: themes/default/templates/pages/client/app.php:271
+#: themes/default/templates/pages/client/app.php:273
 msgid "File name"
 msgstr "Nom du fichier"
 
@@ -5269,7 +5391,7 @@ msgstr "Nom du fichier"
 msgid "Files"
 msgstr "Fichiers"
 
-#: themes/default/templates/pages/client/app.php:204
+#: themes/default/templates/pages/client/app.php:206
 msgid "Files distributed beside the main package, such as checksums, signatures or other builds. The main package changes only with a new version."
 msgstr "Fichiers distribués à côté du paquet principal, comme des sommes de contrôle, des signatures ou d’autres builds. Le paquet principal ne change qu’avec une nouvelle version."
 
@@ -5289,7 +5411,7 @@ msgstr "Filtrer par statut"
 msgid "Filter by type"
 msgstr "Filtrer par type"
 
-#: templates/admin/contents/options/email/templates.php:69
+#: templates/admin/contents/options/email/templates.php:74
 msgid "Filter:"
 msgstr "Filtre :"
 
@@ -5378,7 +5500,7 @@ msgstr "Mot de passe oublié ?"
 msgid "Form fields"
 msgstr "Champs du formulaire"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:283
+#: src/Environments/Application/Web/HttpDispatcher.php:284
 msgid "Form slug or action path is required."
 msgstr "Le slug du formulaire ou le chemin de l’action est requis."
 
@@ -5398,7 +5520,7 @@ msgstr "Formater le JSON (embellir)"
 msgid "Four Hourly"
 msgstr "Toutes les quatre heures"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:371
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:383
 msgid "Free"
 msgstr "Gratuit"
 
@@ -5419,6 +5541,10 @@ msgstr "Libérer le site"
 #: src/FileSystem/WPPluginRepository.php:230
 msgid "Frequently Asked Questions"
 msgstr "Foire aux questions"
+
+#: src/Email/Templates/Apps/AppTransferEmail.php:131 themes/default/templates/pages/client/transfers.php:50
+msgid "From"
+msgstr "De"
 
 #: src/Email/Providers/AmazonSESProvider.php:118 src/Email/Providers/BrevoProvider.php:67 src/Email/Providers/MailgunProvider.php:90 src/Email/Providers/PHPMailProvider.php:41
 #: src/Email/Providers/PostmarkProvider.php:65 src/Email/Providers/ResendProvider.php:65 src/Email/Providers/SMTPProvider.php:171 src/Email/Providers/SendGridProvider.php:65
@@ -5621,13 +5747,13 @@ msgstr "En-têtes déjà envoyés"
 #. translators: %s: invitee name
 #. translators: %s: member name
 #. translators: %s: the user's display name.
-#. translators: %s: recipient name
 #. translators: %s: licensee name
+#. translators: %s: recipient name
 #: src/Email/Templates/Accounts/MfaResetEmail.php:61 src/Email/Templates/Accounts/OrganizationInviteEmail.php:75 src/Email/Templates/Accounts/OrganizationMemberRemovedEmail.php:63 src/Email/Templates/Accounts/PasswordChangedEmail.php:65
-#: src/Email/Templates/Accounts/PasswordResetEmail.php:75 src/Email/Templates/Accounts/VerifyEmailEmail.php:65 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:95 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:73
-#: src/Email/Templates/Licenses/LicenseActivatedEmail.php:68 src/Email/Templates/Licenses/LicenseDeactivatedEmail.php:66 src/Email/Templates/Licenses/LicenseExpiredEmail.php:64 src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:68
-#: src/Email/Templates/Licenses/LicenseIssuedEmail.php:69 src/Email/Templates/Licenses/LicenseRenewedEmail.php:64 src/Email/Templates/Licenses/LicenseSuspendedEmail.php:66 src/Email/Templates/Monetization/PaymentFailedEmail.php:100
-#: src/Email/Templates/Monetization/PaymentReceivedEmail.php:78 src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:81 src/Email/Templates/System/BulkMessageEmail.php:66
+#: src/Email/Templates/Accounts/PasswordResetEmail.php:75 src/Email/Templates/Accounts/VerifyEmailEmail.php:65 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:73 src/Email/Templates/Licenses/LicenseActivatedEmail.php:68
+#: src/Email/Templates/Licenses/LicenseDeactivatedEmail.php:66 src/Email/Templates/Licenses/LicenseExpiredEmail.php:64 src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:68 src/Email/Templates/Licenses/LicenseIssuedEmail.php:69
+#: src/Email/Templates/Licenses/LicenseRenewedEmail.php:64 src/Email/Templates/Licenses/LicenseSuspendedEmail.php:66 src/Email/Templates/Monetization/PaymentFailedEmail.php:100 src/Email/Templates/Monetization/PaymentReceivedEmail.php:78
+#: src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:81 src/Email/Templates/System/BulkMessageEmail.php:66
 #, php-format
 msgid "Hi %s,"
 msgstr "Bonjour %s,"
@@ -5654,8 +5780,9 @@ msgstr "Bonjour {{licensee_name}},"
 msgid "Hi {{member_name}},"
 msgstr "Bonjour {{member_name}},"
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:207 src/Email/Templates/Monetization/PaymentFailedEmail.php:215 src/Email/Templates/Monetization/PaymentReceivedEmail.php:188 src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:195
-#: src/Email/Templates/System/BulkMessageEmail.php:107
+#. translators: {{recipient_name}} is replaced with a name; keep it as is.
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:131 src/Email/Templates/Apps/AppTransferEmail.php:115 src/Email/Templates/Monetization/PaymentFailedEmail.php:215 src/Email/Templates/Monetization/PaymentReceivedEmail.php:188
+#: src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:195 src/Email/Templates/System/BulkMessageEmail.php:107
 msgid "Hi {{recipient_name}},"
 msgstr "Bonjour {{recipient_name}},"
 
@@ -5683,7 +5810,7 @@ msgstr "Taux de succès"
 msgid "Hits"
 msgstr "Succès"
 
-#: src/Admin/AdminDashboardRegistry.php:84 src/ClientDashboard/ClientDashboardRegistry.php:94 themes/default/templates/pages/errors/404.php:18 themes/default/templates/pages/errors/405.php:19
+#: src/Admin/AdminDashboardRegistry.php:84 src/ClientDashboard/ClientDashboardRegistry.php:96 themes/default/templates/pages/errors/404.php:18 themes/default/templates/pages/errors/405.php:19
 msgid "Home"
 msgstr "Accueil"
 
@@ -5691,7 +5818,7 @@ msgstr "Accueil"
 msgid "Homepage"
 msgstr "Page d’accueil"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:335 templates/admin/contents/repository/edit-generic.php:32 templates/admin/contents/repository/edit-software.php:41
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:347 templates/admin/contents/repository/edit-generic.php:32 templates/admin/contents/repository/edit-software.php:41
 msgid "Homepage URL"
 msgstr "URL de la page d’accueil"
 
@@ -5896,15 +6023,14 @@ msgstr "Si vous n’avez pas créé ce compte ou avez des inquiétudes, contacte
 msgid "If you did not create this account or have any concerns, please contact us immediately at {{support_email}}."
 msgstr "Si vous n’avez pas créé ce compte ou avez des inquiétudes, contactez-nous immédiatement à {{support_email}}."
 
-#. translators: %s: support (formatted)
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:101
-#, php-format
-msgid "If you did not expect this change or believe it was made in error, please contact us immediately at %s."
-msgstr "Si vous ne vous attendiez pas à ce changement ou pensez qu’il s’agit d’une erreur, contactez-nous immédiatement à %s."
-
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:234
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:158
 msgid "If you did not expect this change or believe it was made in error, please contact us immediately at {{support_email}}."
 msgstr "Si vous ne vous attendiez pas à ce changement ou pensez qu’il s’agit d’une erreur, contactez-nous immédiatement à {{support_email}}."
+
+#. translators: {{support_email}} is replaced with an email address; keep it as is.
+#: src/Email/Templates/Apps/AppTransferEmail.php:158
+msgid "If you did not expect this email or believe something is wrong, contact us at {{support_email}}."
+msgstr "Si vous n'attendiez pas cet e-mail ou pensez qu'il y a une erreur, contactez-nous à {{support_email}}."
 
 #. translators: %s: support (formatted)
 #: src/Email/Templates/System/TestEmail.php:69
@@ -6078,7 +6204,7 @@ msgstr "Échec de la récupération de l’image : %s"
 msgid "Image has been converted to PNG."
 msgstr "L’image a été convertie en PNG."
 
-#: themes/default/templates/pages/client/app.php:154
+#: themes/default/templates/pages/client/app.php:156
 msgid "Images"
 msgstr "Images"
 
@@ -6410,7 +6536,7 @@ msgstr "Les invitations ne peuvent pas être envoyées sur ce site pour le momen
 msgid "Invite someone"
 msgstr "Inviter quelqu’un"
 
-#: src/Security/Permission/Capability.php:104
+#: src/Security/Permission/Capability.php:105
 msgid "Invite users"
 msgstr "Inviter des utilisateurs"
 
@@ -6423,7 +6549,7 @@ msgstr "%s invité, valable jusqu’au %s"
 msgid "Is issued"
 msgstr "Est émise"
 
-#: src/Security/Permission/Capability.php:57
+#: src/Security/Permission/Capability.php:58
 msgid "Issue licenses"
 msgstr "Émettre des licences"
 
@@ -6471,8 +6597,9 @@ msgstr "JSON importé avec succès"
 msgid "JSON tree view"
 msgstr "Vue arborescente du JSON"
 
-#: src/Email/Templates/Accounts/OrganizationInviteEmail.php:141 src/Email/Templates/Accounts/OrganizationMemberRemovedEmail.php:102 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:193 src/Email/Templates/Monetization/PaymentFailedEmail.php:200
-#: src/Email/Templates/Monetization/PaymentReceivedEmail.php:174 src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:181 src/Email/Templates/Purchases/PurchaseRequestEmail.php:116 src/Email/Templates/System/BulkMessageEmail.php:96
+#: src/Email/Templates/Accounts/OrganizationInviteEmail.php:141 src/Email/Templates/Accounts/OrganizationMemberRemovedEmail.php:102 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:117 src/Email/Templates/Apps/AppTransferEmail.php:176
+#: src/Email/Templates/Monetization/PaymentFailedEmail.php:200 src/Email/Templates/Monetization/PaymentReceivedEmail.php:174 src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:181 src/Email/Templates/Purchases/PurchaseRequestEmail.php:116
+#: src/Email/Templates/System/BulkMessageEmail.php:96
 msgid "Jane Doe"
 msgstr "Jeanne Dupont"
 
@@ -6496,7 +6623,7 @@ msgstr "Jobs bloqués en cours d’exécution"
 msgid "Jobs normally run in the queue worker (`queue work`). \"Process queue\" runs them in this request; it is refused while an update is queued or being installed."
 msgstr "Les jobs s’exécutent normalement dans le worker de file d’attente (`queue work`). « Traiter la file » les exécute dans cette requête ; c’est refusé lorsqu’une mise à jour est en file d’attente ou en cours d’installation."
 
-#: src/Email/Templates/Accounts/OrganizationInviteEmail.php:141 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:193
+#: src/Email/Templates/Accounts/OrganizationInviteEmail.php:141 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:117 src/Email/Templates/Apps/AppTransferEmail.php:176
 msgid "John Smith"
 msgstr "Jean Martin"
 
@@ -6641,11 +6768,11 @@ msgstr "Laissez vide pour le port standard ("
 msgid "Leave empty for unlimited"
 msgstr "Laissez vide pour illimité"
 
-#: themes/default/templates/pages/client/app.php:134
+#: themes/default/templates/pages/client/app.php:136
 msgid "Leave empty to keep the current version."
 msgstr "Laissez vide pour conserver la version actuelle."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:364
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:376
 #, php-format
 msgid "Leave empty to serve downloads from this site, at %s"
 msgstr "Laissez vide pour servir les téléchargements depuis ce site, à l’adresse %s"
@@ -6658,7 +6785,11 @@ msgstr "Quitter le programme d’installation"
 msgid "Let app owners free the sites a license of their app is activated on"
 msgstr "Permettre aux propriétaires d'applications de libérer les sites sur lesquels une licence de leur application est activée"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:816 src/ClientDashboard/ContentHandlers/AppsPage.php:369 templates/admin/contents/license/purchase-request.php:104 themes/default/templates/pages/repository/app.php:126
+#: src/Schema/Migrations/GrantAppTransfer.php:23
+msgid "Let app owners transfer their apps to another owner"
+msgstr "Permettre aux propriétaires de transférer leurs applications à un autre propriétaire"
+
+#: src/Admin/ContentHandlers/RepositoryPage.php:816 src/ClientDashboard/ContentHandlers/AppsPage.php:381 templates/admin/contents/license/purchase-request.php:104 themes/default/templates/pages/repository/app.php:126
 msgid "License"
 msgstr "Licence"
 
@@ -6996,7 +7127,7 @@ msgstr "Identifiant du rôle lisible par une machine"
 msgid "Main %s file"
 msgstr "Fichier principal de %s"
 
-#: themes/default/templates/pages/client/app.php:215 assets/js/admin/repository-browser.js:55
+#: themes/default/templates/pages/client/app.php:217 assets/js/admin/repository-browser.js:55
 msgid "Main package"
 msgstr "Paquet principal"
 
@@ -7077,7 +7208,7 @@ msgstr "Requête mal formée"
 msgid "Malformed download token."
 msgstr "Jeton de téléchargement mal formé."
 
-#: templates/admin/contents/options/email/templates.php:192
+#: templates/admin/contents/options/email/templates.php:197
 msgid "Manage"
 msgstr "Gérer"
 
@@ -7276,7 +7407,7 @@ msgstr "Message à l’acheteur (facultatif)"
 msgid "Messages about this purchase"
 msgstr "Messages concernant cet achat"
 
-#: templates/admin/contents/options/email/templates.php:46
+#: templates/admin/contents/options/email/templates.php:51
 msgid "Messaging"
 msgstr "Messagerie"
 
@@ -7368,7 +7499,7 @@ msgid "Modules"
 msgstr "Modules"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:792 src/Admin/ContentHandlers/RepositoryPage.php:376 src/Admin/ContentHandlers/RepositoryPage.php:766 src/Admin/ContentHandlers/RepositoryPage.php:820
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:371 src/Schema/Definitions/MonetizationSchema.php:30
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:383 src/Schema/Definitions/MonetizationSchema.php:30
 msgid "Monetization"
 msgstr "Monétisation"
 
@@ -7416,7 +7547,7 @@ msgstr "Monétisations"
 msgid "Monetize App"
 msgstr "Monétiser l’application"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:371
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:383
 msgid "Monetized"
 msgstr "Monétisée"
 
@@ -7434,12 +7565,12 @@ msgid "Monthly on day(s) "
 msgstr "Mensuel, le(s) jour(s) "
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:326
+#: themes/default/templates/pages/client/app.php:374
 #, php-format
 msgid "Move %s to the trash? It stops being offered, and is deleted for good after a while unless you restore it."
 msgstr "Mettre %s à la corbeille ? Il cesse d’être proposé, puis est supprimé définitivement après un certain temps, sauf si vous le restaurez."
 
-#: themes/default/templates/pages/client/app.php:326 themes/default/templates/pages/client/app.php:329
+#: themes/default/templates/pages/client/app.php:374 themes/default/templates/pages/client/app.php:377
 msgid "Move to trash"
 msgstr "Mettre à la corbeille"
 
@@ -7471,12 +7602,12 @@ msgstr "MySQL (mysqli)"
 msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "MySQL, MariaDB, PostgreSQL et SQLite via une seule couche d’abstraction."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:608 src/ClientDashboard/ContentHandlers/AppsPage.php:332 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
+#: src/Admin/ContentHandlers/RepositoryPage.php:608 src/ClientDashboard/ContentHandlers/AppsPage.php:344 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
 #: themes/default/templates/pages/client/app-new.php:29 themes/default/templates/pages/client/organization.php:125 themes/default/templates/pages/client/organizations.php:104
 msgid "Name"
 msgstr "Nom"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:295
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:307
 #, php-format
 msgid "Name each file %s, with its image extension."
 msgstr "Nommez chaque fichier %s, avec son extension d’image."
@@ -7535,7 +7666,7 @@ msgstr "Nouvelle version de l’application disponible"
 msgid "New Expiry Date"
 msgstr "Nouvelle date d’expiration"
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:99 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:226
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:150
 msgid "New Owner"
 msgstr "Nouveau propriétaire"
 
@@ -7580,7 +7711,7 @@ msgstr "Nouveau lien de contournement créé ; les liens précédents ne fonctio
 msgid "New email address"
 msgstr "Nouvelle adresse e-mail"
 
-#: themes/default/templates/pages/client/app.php:244
+#: themes/default/templates/pages/client/app.php:246
 msgid "New file name"
 msgstr "Nouveau nom de fichier"
 
@@ -7602,7 +7733,7 @@ msgstr "Le nouveau mot de passe ne peut pas être vide."
 msgid "New purchase request #%d to review"
 msgstr "Nouvelle demande d’achat n° %d à examiner"
 
-#: themes/default/templates/pages/client/app.php:132
+#: themes/default/templates/pages/client/app.php:134
 msgid "New version"
 msgstr "Nouvelle version"
 
@@ -7671,6 +7802,10 @@ msgstr "Aucun binaire PHP en ligne de commande n’a pu être lancé (proc_open 
 msgid "No account?"
 msgstr "Pas de compte ?"
 
+#: src/HostedApps/Transfers/AppTransferService.php:593
+msgid "No active account or organization matches this recipient. Check the email address or organization slug; they need an account here before an app can be transferred to them."
+msgstr "Aucun compte ni organisation actif ne correspond à ce destinataire. Vérifiez l'adresse e-mail ou le slug de l'organisation ; il lui faut un compte ici avant de pouvoir lui transférer une application."
+
 #: themes/default/templates/pages/client/app-license.php:153
 msgid "No activity recorded for this license yet."
 msgstr "Aucune activité enregistrée pour cette licence pour le moment."
@@ -7703,6 +7838,10 @@ msgstr "Aucune application ne correspond à ces filtres."
 #: assets/js/admin/repository-browser.js:399
 msgid "No app types are stored yet."
 msgstr "Aucun type d’application n’est encore stocké."
+
+#: themes/default/templates/pages/client/transfers.php:35
+msgid "No apps are being offered to who you act for."
+msgstr "Aucune application n'est proposée à l'entité pour laquelle vous agissez."
 
 #: themes/default/templates/pages/client/apps.php:49
 msgid "No apps here"
@@ -8030,7 +8169,7 @@ msgstr "Non indiqué"
 msgid "None registered"
 msgstr "Aucun enregistré"
 
-#: themes/default/templates/pages/client/app.php:161
+#: themes/default/templates/pages/client/app.php:163
 msgid "None yet."
 msgstr "Aucun pour l’instant."
 
@@ -8038,7 +8177,7 @@ msgstr "Aucun pour l’instant."
 msgid "None. Every app type can be uploaded without a key."
 msgstr "Aucun. Tous les types d’application peuvent être téléversés sans clé."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1150
+#: src/Environments/Application/Web/HttpDispatcher.php:1172
 msgid "Not Allowed"
 msgstr "Non autorisé"
 
@@ -8066,7 +8205,7 @@ msgstr "Non disponible"
 msgid "Not enabled"
 msgstr "Non activé"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1151 themes/default/templates/pages/client/not-found.php:14
+#: src/Environments/Application/Web/HttpDispatcher.php:1173 themes/default/templates/pages/client/not-found.php:14
 msgid "Not found"
 msgstr "Introuvable"
 
@@ -8198,7 +8337,7 @@ msgstr "Nombre de jours, de mois ou d’années"
 msgid "Number of messages per page."
 msgstr "Nombre de messages par page."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:296
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:308
 msgid "Numbered in the order added; name a file screenshot-2 to give it that place."
 msgstr "Numérotés dans l’ordre d’ajout ; nommez un fichier screenshot-2 pour lui donner cette place."
 
@@ -8210,13 +8349,43 @@ msgstr "Objet"
 msgid "Occurred At"
 msgstr "Survenu le"
 
+#. translators: %d: number of days the offer stays open.
+#: themes/default/templates/pages/client/app.php:307
+#, php-format
+msgid "Offer this app to another person or organization with an account here. It moves only if they accept within %d day; its files, pricing and licenses go with it, and licenses already issued stay valid."
+msgid_plural "Offer this app to another person or organization with an account here. It moves only if they accept within %d days; its files, pricing and licenses go with it, and licenses already issued stay valid."
+msgstr[0] "Proposez cette application à une autre personne ou organisation ayant un compte ici. Elle n'est transférée que si l'offre est acceptée sous %d jour ; ses fichiers, tarifs et licences la suivent, et les licences déjà émises restent valides."
+msgstr[1] "Proposez cette application à une autre personne ou organisation ayant un compte ici. Elle n'est transférée que si l'offre est acceptée sous %d jours ; ses fichiers, tarifs et licences la suivent, et les licences déjà émises restent valides."
+
+#: themes/default/templates/pages/client/app.php:327
+msgid "Offer transfer"
+msgstr "Proposer le transfert"
+
+#: src/Email/Templates/Apps/AppTransferEmail.php:136 themes/default/templates/pages/client/transfers.php:58 themes/default/templates/pages/client/transfers.php:113
+msgid "Offer valid until"
+msgstr "Offre valable jusqu'au"
+
 #: src/Environments/Application/Installation/DatabaseSettings.php:39
 msgid "Offered by most hosting plans."
 msgstr "Proposé par la plupart des offres d’hébergement."
 
+#: themes/default/templates/pages/client/transfers.php:89
+msgid "Offered by you"
+msgstr "Proposées par vous"
+
 #: src/Email/Providers/SMTPProvider.php:545
 msgid "Offered mechanisms: "
 msgstr "Mécanismes proposés : "
+
+#. translators: 1: who the app is offered to, 2: date.
+#: themes/default/templates/pages/client/app.php:294
+#, php-format
+msgid "Offered to %1$s until %2$s. The app stays yours unless they accept."
+msgstr "Proposée à %1$s jusqu'au %2$s. L'application reste à vous sauf s'ils acceptent."
+
+#: themes/default/templates/pages/client/transfers.php:32
+msgid "Offered to you"
+msgstr "Proposées à vous"
 
 #: templates/admin/contents/system/signing-key.php:191
 msgid "On any computer with PHP, generate a key:"
@@ -8226,7 +8395,7 @@ msgstr "Sur n’importe quel ordinateur disposant de PHP, générez une clé :"
 msgid "Once it is set up, its first run shows under Live status, usually within a few minutes."
 msgstr "Une fois configuré, sa première exécution apparaît sous Statut en direct, généralement en quelques minutes."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:297
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:309
 msgid "One image; delete the current one to upload another."
 msgstr "Une image ; supprimez l’actuelle pour en téléverser une autre."
 
@@ -8320,6 +8489,10 @@ msgstr "Ouvrez l’onglet Planifications et consultez le détail de l’erreur p
 #: src/Email/Templates/System/UpdateFailedEmail.php:154 src/Email/Templates/System/UpdateInstalledEmail.php:127
 msgid "Open the Updates Page"
 msgstr "Ouvrir la page Mises à jour"
+
+#: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:62 src/Email/Templates/Apps/AppTransferExpiredEmail.php:62 src/Email/Templates/Apps/AppTransferRequestedEmail.php:62
+msgid "Open the app"
+msgstr "Ouvrir l'application"
 
 #: templates/admin/contents/system/maintenance.php:116
 msgid "Open the site to visitors again?"
@@ -8483,6 +8656,12 @@ msgstr "Aperçu"
 msgid "Overwrite"
 msgstr "Remplacer"
 
+#. translators: %s: the owner's name.
+#: themes/default/templates/pages/client/app.php:289
+#, php-format
+msgid "Owned by %s."
+msgstr "Appartient à %s."
+
 #: src/Admin/ContentHandlers/AccessControlPage.php:806 src/Admin/ContentHandlers/RepositoryPage.php:666
 msgid "Owner"
 msgstr "Propriétaire"
@@ -8503,7 +8682,23 @@ msgstr "Type de propriétaire"
 msgid "Owners"
 msgstr "Propriétaires"
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:199
+#: themes/default/templates/pages/client/app.php:287
+msgid "Ownership"
+msgstr "Propriété"
+
+#. translators: 1: app name, 2: the new owner.
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:66
+#, php-format
+msgid "Ownership of %1$s has been transferred to %2$s."
+msgstr "La propriété de %1$s a été transférée à %2$s."
+
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:52
+#, php-format
+msgid "Ownership of %s Has Been Transferred to You"
+msgstr "La propriété de %s vous a été transférée"
+
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:123
 msgid "Ownership of {{app_name}} has been transferred to {{new_owner}}. You no longer have owner-level access."
 msgstr "La propriété de {{app_name}} a été transférée à {{new_owner}}. Vous n’avez plus d’accès de niveau propriétaire."
 
@@ -8799,12 +8994,16 @@ msgstr "Jour de pic d’accès"
 msgid "Peak Day"
 msgstr "Jour de pic"
 
+#: themes/default/templates/pages/client/transfers.php:45 themes/default/templates/pages/client/transfers.php:104
+msgid "Pending"
+msgstr "En attente"
+
 #: templates/admin/contents/license/purchase-requests.php:25
 #, php-format
 msgid "Pending (%d)"
 msgstr "En attente (%d)"
 
-#: themes/default/templates/pages/client/app.php:101
+#: themes/default/templates/pages/client/app.php:103
 msgid "Performance Metrics (30 days)"
 msgstr "Indicateurs de performance (30 jours)"
 
@@ -9034,11 +9233,11 @@ msgstr "Mis en forme (indenté)"
 msgid "Preview"
 msgstr "Aperçu"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:341
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:353
 msgid "Preview URL"
 msgstr "URL d’aperçu"
 
-#: templates/admin/contents/options/email/templates.php:190
+#: templates/admin/contents/options/email/templates.php:195
 msgid "Preview and configure this template"
 msgstr "Prévisualiser et configurer ce modèle"
 
@@ -9046,7 +9245,7 @@ msgstr "Prévisualiser et configurer ce modèle"
 msgid "Previous"
 msgstr "Précédent"
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:98 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:225
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:149
 msgid "Previous Owner"
 msgstr "Propriétaire précédent"
 
@@ -9200,7 +9399,7 @@ msgstr "Purger les journaux d’activité des licences"
 msgid "Prune License Meta"
 msgstr "Purger les métadonnées de licence"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:822 src/ClientDashboard/ContentHandlers/AppsPage.php:372
+#: src/Admin/ContentHandlers/RepositoryPage.php:822 src/ClientDashboard/ContentHandlers/AppsPage.php:384
 msgid "Public Download URL"
 msgstr "URL de téléchargement publique"
 
@@ -9212,7 +9411,7 @@ msgstr "Clé publique"
 msgid "Public name of this license repository. This may appear in system emails, API responses, and administrative interfaces."
 msgstr "Nom public de ce dépôt de licences. Il peut apparaître dans les e-mails système, les réponses de l’API et les interfaces d’administration."
 
-#: templates/admin/contents/system/signing-key.php:110 themes/default/templates/pages/client/app.php:81
+#: templates/admin/contents/system/signing-key.php:110 themes/default/templates/pages/client/app.php:83
 msgid "Public page"
 msgstr "Page publique"
 
@@ -9272,11 +9471,11 @@ msgstr "Les demandes d’achat envoyées par les acheteurs pour les niveaux vend
 msgid "Purchases you paid for by transfer, and what became of them."
 msgstr "Les achats que vous avez payés par virement, et ce qu’il en est advenu."
 
-#: src/Background/Schedule/Scheduler.php:631
+#: src/Background/Schedule/Scheduler.php:639
 msgid "Purge Completed Jobs"
 msgstr "Purger les jobs terminés"
 
-#: src/Background/Schedule/Scheduler.php:639
+#: src/Background/Schedule/Scheduler.php:647
 msgid "Purge Failed Jobs"
 msgstr "Purger les jobs en échec"
 
@@ -9532,7 +9731,7 @@ msgstr "Version"
 msgid "Release Not Found"
 msgstr "Version introuvable"
 
-#: src/Background/Schedule/Scheduler.php:614
+#: src/Background/Schedule/Scheduler.php:622
 msgid "Release Stale Running Jobs"
 msgstr "Libérer les jobs bloqués en cours"
 
@@ -9576,7 +9775,7 @@ msgstr "Retirer %s de %s ?"
 msgid "Remove block"
 msgstr "Supprimer le bloc"
 
-#: src/Security/Permission/Capability.php:98
+#: src/Security/Permission/Capability.php:99
 msgid "Remove members from organizations"
 msgstr "Retirer des membres des organisations"
 
@@ -9602,7 +9801,7 @@ msgstr "Supprimer ce fichier"
 msgid "Removes license activity log entries older than the configured retention window."
 msgstr "Supprime les entrées du journal d’activité des licences plus anciennes que la durée de conservation configurée."
 
-#: themes/default/templates/pages/client/app.php:247 themes/default/templates/pages/client/organization.php:132 assets/js/admin/repository-browser.js:740
+#: themes/default/templates/pages/client/app.php:249 themes/default/templates/pages/client/organization.php:132 assets/js/admin/repository-browser.js:740
 msgid "Rename"
 msgstr "Renommer"
 
@@ -9618,7 +9817,7 @@ msgstr "Renommer l’artefact"
 msgid "Rename key"
 msgstr "Renommer la clé"
 
-#: themes/default/templates/pages/client/app.php:239
+#: themes/default/templates/pages/client/app.php:241
 msgid "Rename or replace"
 msgstr "Renommer ou remplacer"
 
@@ -9639,7 +9838,7 @@ msgstr "Convertir les pages d’un justificatif de paiement PDF en images, afin 
 msgid "Replace"
 msgstr "Remplacer"
 
-#: themes/default/templates/pages/client/app.php:257
+#: themes/default/templates/pages/client/app.php:259
 msgid "Replace file"
 msgstr "Remplacer le fichier"
 
@@ -9661,7 +9860,7 @@ msgstr "%s/ remplacé (copie précédente dans %s/%s/)."
 msgid "Replaced the %s \"%s\" %s with %s."
 msgstr "%s « %s » %s remplacé par %s."
 
-#: themes/default/templates/pages/client/app.php:144
+#: themes/default/templates/pages/client/app.php:146
 msgid "Replaces the app's manifest."
 msgstr "Remplace le manifeste de l’application."
 
@@ -9833,7 +10032,7 @@ msgstr "Propriétaire de ressources"
 msgid "Resource owners are individual users or organizations that own or host resources in this repository."
 msgstr "Les propriétaires de ressources sont des utilisateurs individuels ou des organisations qui possèdent ou hébergent des ressources dans ce dépôt."
 
-#: themes/default/templates/pages/client/app.php:294
+#: themes/default/templates/pages/client/app.php:342
 msgid "Restore"
 msgstr "Restaurer"
 
@@ -9841,6 +10040,10 @@ msgstr "Restaurer"
 #, php-format
 msgid "Restore %s"
 msgstr "Restaurer %s"
+
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:462
+msgid "Restore the app from the trash to transfer it."
+msgstr "Restaurez l'application depuis la corbeille pour la transférer."
 
 #: src/Environments/Application/Health/SystemHealth.php:1167
 msgid "Restore the file from a backup, or check its permissions. Do not delete it: it records that this site is installed."
@@ -9902,6 +10105,16 @@ msgstr "Consultez l’onglet Surveillance de la file → En échec pour diagnost
 msgid "Review the request"
 msgstr "Examiner la demande"
 
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:62
+msgid "Review the transfer"
+msgstr "Examiner le transfert"
+
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:35
+#, php-format
+msgid "Review the transfer of %s: it moves only if you accept."
+msgstr "Examinez le transfert de %s : il n'a lieu que si vous acceptez."
+
 #: templates/admin/contents/license/purchase-request.php:93
 msgid "Reviewed"
 msgstr "Examinée"
@@ -9910,7 +10123,7 @@ msgstr "Examinée"
 msgid "Revoke"
 msgstr "Révoquer"
 
-#: src/Security/Permission/Capability.php:54
+#: src/Security/Permission/Capability.php:55
 msgid "Revoke licenses"
 msgstr "Révoquer des licences"
 
@@ -10166,7 +10379,7 @@ msgstr "Enregistrer la licence"
 msgid "Save Template"
 msgstr "Enregistrer le modèle"
 
-#: templates/admin/contents/accounts/access-control-form.php:268 themes/default/templates/pages/client/app.php:147
+#: templates/admin/contents/accounts/access-control-form.php:268 themes/default/templates/pages/client/app.php:149
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
@@ -10531,7 +10744,7 @@ msgstr "Envoyez un e-mail de test via n’importe quel fournisseur configuré po
 msgid "Send again"
 msgstr "Renvoyer"
 
-#: src/Security/Permission/Capability.php:80
+#: src/Security/Permission/Capability.php:81
 msgid "Send bulk messages"
 msgstr "Envoyer des messages groupés"
 
@@ -10680,7 +10893,7 @@ msgstr "Envoyé à un acheteur lorsque sa demande d’achat est refusée, avec l
 msgid "Sent to administrators when a new user account is created."
 msgstr "Envoyé aux administrateurs lors de la création d’un nouveau compte utilisateur."
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:185
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:109
 msgid "Sent to both the previous and new owner when application ownership is transferred."
 msgstr "Envoyé à l’ancien et au nouveau propriétaire lors du transfert de propriété d’une application."
 
@@ -10708,9 +10921,29 @@ msgstr "Envoyé au propriétaire de l’application lorsqu’une nouvelle versio
 msgid "Sent to the app owner when the status of their application is changed by an administrator."
 msgstr "Envoyé au propriétaire de l’application lorsqu’un administrateur modifie le statut de son application."
 
+#: src/Email/Templates/Apps/AppTransferRequestedEmail.php:43
+msgid "Sent to the owner of an app to confirm they offered it to another owner."
+msgstr "Envoyé au propriétaire d'une application pour confirmer qu'il l'a proposée à un autre propriétaire."
+
+#: src/Email/Templates/Apps/AppTransferExpiredEmail.php:43
+msgid "Sent to the owner of an app when its transfer offer lapses without an answer."
+msgstr "Envoyé au propriétaire d'une application lorsque son offre de transfert expire sans réponse."
+
+#: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:43
+msgid "Sent to the owner of an app when the recipient declines its transfer."
+msgstr "Envoyé au propriétaire d'une application lorsque le destinataire refuse son transfert."
+
 #: src/Email/Templates/Security/EmailChangedEmail.php:63
 msgid "Sent to the previous address after a user changes the email address of their account."
 msgstr "Envoyé à l’ancienne adresse après qu’un utilisateur a modifié l’adresse e-mail de son compte."
+
+#: src/Email/Templates/Apps/AppTransferCancelledEmail.php:43
+msgid "Sent to the recipient of an app transfer when the offer is cancelled."
+msgstr "Envoyé au destinataire d'un transfert d'application lorsque l'offre est annulée."
+
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:43
+msgid "Sent to the recipient when an app owner offers them an app, with the link to accept or decline."
+msgstr "Envoyé au destinataire lorsqu'un propriétaire lui propose une application, avec le lien pour accepter ou refuser."
 
 #: src/Email/Templates/System/UpdateInstalledEmail.php:62
 msgid "Sent to the site administration email after an automatic update installed a new release."
@@ -10941,6 +11174,11 @@ msgstr "Se connecter"
 msgid "Sign in to continue."
 msgstr "Connectez-vous pour continuer."
 
+#. translators: Words in double braces, such as {{app_title}}, are replaced; keep them as is.
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:71
+msgid "Sign in to review the offer and accept or decline it. An offer to an organization is answered by one of its administrators, acting for the organization. If nobody answers by {{expires_at}}, the offer lapses and nothing changes."
+msgstr "Connectez-vous pour examiner l'offre et l'accepter ou la refuser. Une offre faite à une organisation est traitée par l'un de ses administrateurs, au nom de l'organisation. Sans réponse avant le {{expires_at}}, l'offre expire et rien ne change."
+
 #: src/Environments/Application/Auth/WebIdentityProvider.php:97
 msgid "Sign in to switch who you act for."
 msgstr "Connectez-vous pour changer l’entité pour laquelle vous agissez."
@@ -10966,7 +11204,7 @@ msgstr "Connectez-vous avec un compte utilisateur pour gérer votre compte."
 msgid "Sign in with your fingerprint, face, screen lock or a security key instead of a password. A passkey already proves it is you, so signing in with one skips the second step below."
 msgstr "Connectez-vous avec votre empreinte digitale, votre visage, le verrouillage de l’écran ou une clé de sécurité au lieu d’un mot de passe. Une clé d’accès prouve déjà votre identité ; se connecter avec elle dispense donc de la seconde étape ci-dessous."
 
-#: src/ClientDashboard/ClientDashboardRegistry.php:110 themes/default/templates/pages/client/security.php:59 themes/default/templates/partials/auth/signed-in.php:17 themes/default/templates/partials/header.php:22
+#: src/ClientDashboard/ClientDashboardRegistry.php:112 themes/default/templates/pages/client/security.php:59 themes/default/templates/partials/auth/signed-in.php:17 themes/default/templates/partials/header.php:22
 msgid "Sign out"
 msgstr "Se déconnecter"
 
@@ -11085,7 +11323,7 @@ msgid "Size:"
 msgstr "Taille :"
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:814 src/Email/Templates/Apps/AppPublishedEmail.php:72 src/Email/Templates/Apps/AppPublishedEmail.php:194 templates/admin/contents/repository/index.php:148
-#: templates/admin/contents/repository/search.php:49 themes/default/templates/pages/client/app.php:50
+#: templates/admin/contents/repository/search.php:49 themes/default/templates/pages/client/app.php:52
 msgid "Slug"
 msgstr "Slug"
 
@@ -11225,8 +11463,8 @@ msgstr "Statistiques"
 #: src/Admin/ContentHandlers/AccessControlPage.php:240 src/Admin/ContentHandlers/AccessControlPage.php:382 src/Admin/ContentHandlers/AccessControlPage.php:517 src/Admin/ContentHandlers/AccessControlPage.php:683
 #: src/Admin/ContentHandlers/AccessControlPage.php:836 src/Admin/ContentHandlers/LicensePage.php:400 src/Admin/ContentHandlers/RepositoryPage.php:681 src/Admin/ContentHandlers/RepositoryPage.php:818
 #: templates/admin/contents/accounts/owners.php:55 templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59
-#: templates/admin/contents/options/email/templates.php:102 templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144
-#: themes/default/templates/pages/client/app-license.php:129 themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:286 themes/default/templates/pages/client/app.php:312
+#: templates/admin/contents/options/email/templates.php:107 templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144
+#: themes/default/templates/pages/client/app-license.php:129 themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:334 themes/default/templates/pages/client/app.php:360
 #: themes/default/templates/pages/client/licenses.php:41 themes/default/templates/pages/client/organizations.php:72
 msgid "Status"
 msgstr "Statut"
@@ -11316,6 +11554,10 @@ msgstr "Stocke les licences avec leurs clés, identifiants de service et dates d
 #: src/Schema/Definitions/MonetizationSchema.php:37
 msgid "Stores monetization settings."
 msgstr "Stocke les paramètres de monétisation."
+
+#: src/Schema/Definitions/AppTransfersSchema.php:40
+msgid "Stores offers to transfer a hosted app to another owner, and their outcome."
+msgstr "Stocke les offres de transfert d'une application hébergée à un autre propriétaire, et leur issue."
 
 #: src/Schema/Definitions/OrganizationsSchema.php:22
 msgid "Stores organizations."
@@ -11434,7 +11676,7 @@ msgstr "E-mail d’assistance"
 msgid "Support Report"
 msgstr "Rapport d’assistance"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:351 templates/admin/contents/repository/edit-generic.php:14 templates/admin/contents/repository/edit-software.php:15
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:363 templates/admin/contents/repository/edit-generic.php:14 templates/admin/contents/repository/edit-software.php:15
 msgid "Support URL"
 msgstr "URL d’assistance"
 
@@ -11478,7 +11720,7 @@ msgstr "Passez à un compte ou à une organisation où votre rôle vous permet d
 msgid "Switch to another installed theme or reinstall this theme."
 msgstr "Passez à un autre thème installé ou réinstallez ce thème."
 
-#: themes/default/templates/pages/client/organizations.php:82
+#: themes/default/templates/pages/client/organizations.php:82 themes/default/templates/pages/client/transfers.php:24
 msgid "Switch to it"
 msgstr "Y basculer"
 
@@ -11548,7 +11790,7 @@ msgstr "Indiquez aux acheteurs comment payer ce niveau."
 msgid "Tell the buyer why the request is rejected."
 msgstr "Indiquez à l’acheteur pourquoi la demande est refusée."
 
-#: templates/admin/contents/options/email/templates.php:100
+#: templates/admin/contents/options/email/templates.php:105
 msgid "Template"
 msgstr "Modèle"
 
@@ -12026,13 +12268,31 @@ msgstr "L’adaptateur de cache actif est le cache d’exécution en mémoire : 
 msgid "The active theme \"%s\" cannot be used, so the default theme renders the public pages. The error log says why."
 msgstr "Le thème actif « %s » ne peut pas être utilisé ; le thème par défaut affiche donc les pages publiques. Le journal d’erreurs en indique la raison."
 
+#: src/HostedApps/Transfers/AppTransferService.php:148
+msgid "The app already belongs to this owner. Choose someone else."
+msgstr "L'application appartient déjà à ce propriétaire. Choisissez quelqu'un d'autre."
+
 #: src/HostedApps/HostedApplicationService.php:533
 msgid "The app could not be deleted. Please try again."
 msgstr "L’application n’a pas pu être supprimée. Veuillez réessayer."
 
+#: src/HostedApps/Transfers/DatabaseAppTransferRepository.php:185
+msgid "The app could not be saved."
+msgstr "L'application n'a pas pu être enregistrée."
+
+#: src/ClientDashboard/ActionHandlers/AppTransferActions.php:122
+msgid "The app is now yours."
+msgstr "L'application vous appartient désormais."
+
 #: src/RESTAPI/Versions/V1.php:799
 msgid "The app status to list: active, deactivated, suspended or trash. Statuses other than active are for system admins only (403 for anyone else)."
 msgstr "Le statut des applications à lister : active, deactivated, suspended ou trash. Les statuts autres que active sont réservés aux administrateurs système (403 pour les autres)."
+
+#. translators: %s: who the app is offered to.
+#: src/Email/Templates/Apps/AppTransferRequestedEmail.php:35
+#, php-format
+msgid "The app stays yours until %s accepts."
+msgstr "L'application reste à vous jusqu'à ce que %s accepte."
 
 #: src/Monetization/LicensingService.php:98
 msgid "The app this pricing tier belongs to does not exist."
@@ -12127,7 +12387,7 @@ msgstr "L’artefact est supprimé."
 msgid "The artifact is saved under this exact name, extension included (e.g. \"my-app-1.0.0.zip.sha256\"). Leave it empty to use the uploaded file's name. Unsafe characters are sanitized, e.g. \"my artifact.zip\" becomes \"my-artifact.zip\"."
 msgstr "L’artefact est enregistré sous ce nom exact, extension comprise (p. ex. « my-app-1.0.0.zip.sha256 »). Laissez vide pour utiliser le nom du fichier téléversé. Les caractères non sûrs sont nettoyés : « my artifact.zip » devient « my-artifact.zip »."
 
-#: themes/default/templates/pages/client/app.php:273
+#: themes/default/templates/pages/client/app.php:275
 msgid "The artifact is saved under this exact name, extension included. Leave it empty to use the uploaded file's name."
 msgstr "L’artefact est enregistré sous ce nom exact, extension comprise. Laissez-le vide pour utiliser le nom du fichier téléversé."
 
@@ -12822,6 +13082,22 @@ msgstr "La note n’a pas pu être enregistrée. Veuillez réessayer."
 msgid "The number of domains the license can be activated on; -1 for unlimited."
 msgstr "Le nombre de domaines sur lesquels la licence peut être activée ; -1 pour illimité."
 
+#. translators: %s: owner who offered the app.
+#: src/Email/Templates/Apps/AppTransferCancelledEmail.php:35
+#, php-format
+msgid "The offer from %s no longer stands."
+msgstr "L'offre de %s ne tient plus."
+
+#. translators: Words in double braces, such as {{app_title}}, are replaced; keep them as is.
+#: src/Email/Templates/Apps/AppTransferCancelledEmail.php:54
+msgid "The offer to transfer {{app_title}} from {{from_owner}} to {{to_owner}} was cancelled. Nothing changes for you."
+msgstr "L'offre de transfert de {{app_title}} de {{from_owner}} à {{to_owner}} a été annulée. Rien ne change pour vous."
+
+#. translators: Words in double braces, such as {{app_title}}, are replaced; keep them as is.
+#: src/Email/Templates/Apps/AppTransferExpiredEmail.php:54
+msgid "The offer to transfer {{app_title}} to {{to_owner}} lapsed on {{expires_at}} without an answer. The app stays yours; you can offer it again."
+msgstr "L'offre de transfert de {{app_title}} à {{to_owner}} a expiré le {{expires_at}} sans réponse. L'application reste à vous ; vous pouvez la proposer à nouveau."
+
 #: src/Security/Organizations/OrganizationService.php:104
 msgid "The organization could not be created. Please try again."
 msgstr "L’organisation n’a pas pu être créée. Veuillez réessayer."
@@ -12996,6 +13272,10 @@ msgstr "La préférence n’a pas pu être enregistrée."
 #, php-format
 msgid "The preference must be one of: %s."
 msgstr "La préférence doit être l’une des suivantes : %s."
+
+#: src/Background/Jobs/Apps/AppTransferEmailJob.php:259
+msgid "The previous owner"
+msgstr "Le propriétaire précédent"
 
 #: src/Monetization/Providers/RemoteProvider.php:89
 msgid "The price as buyers read it, e.g. \"$49 / year\". Shown as is."
@@ -13184,6 +13464,14 @@ msgstr ""
 "Le justificatif que vous avez envoyé est difficile à lire.\n"
 "Veuillez répondre à cet e-mail avec une copie plus nette."
 
+#: src/Background/Jobs/Apps/AppTransferEmailJob.php:271
+msgid "The recipient"
+msgstr "Le destinataire"
+
+#: src/HostedApps/Transfers/DatabaseAppTransferRepository.php:203
+msgid "The recipient of this transfer no longer exists."
+msgstr "Le destinataire de ce transfert n'existe plus."
+
 #: src/Environments/Application/Health/SiteProbe.php:144
 msgid "The redirects did not end at a page. Check for a redirect loop between the web server and the application URL."
 msgstr "Les redirections n’ont pas abouti à une page. Vérifiez s’il existe une boucle de redirection entre le serveur web et l’URL de l’application."
@@ -13229,7 +13517,7 @@ msgstr "La requête a échoué. Veuillez réessayer."
 msgid "The request format or parameters provided are improperly structured."
 msgstr "Le format ou les paramètres de la requête sont mal structurés."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1145
+#: src/Environments/Application/Web/HttpDispatcher.php:1167
 msgid "The request method is not allowed on this server."
 msgstr "La méthode de requête n’est pas autorisée sur ce serveur."
 
@@ -13281,7 +13569,7 @@ msgstr "L’application demandée n’a rien à télécharger."
 msgid "The requested range cannot be satisfied."
 msgstr "La plage demandée ne peut pas être satisfaite."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1146 themes/default/templates/pages/errors/404.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1168 themes/default/templates/pages/errors/404.php:15
 msgid "The requested resource could not be found."
 msgstr "La ressource demandée est introuvable."
 
@@ -13608,6 +13896,36 @@ msgstr "Le fichier zip du thème doit contenir un fichier style.css"
 msgid "The token is valid for 24 hours and is deleted when the installation finishes."
 msgstr "Le jeton est valable 24 heures et est supprimé à la fin de l’installation."
 
+#: src/HostedApps/Transfers/AppTransferService.php:304
+msgid "The transfer could not be completed. Nothing was changed; please try again."
+msgstr "Le transfert n'a pas pu être effectué. Rien n'a été modifié ; veuillez réessayer."
+
+#: src/ClientDashboard/ActionHandlers/AppTransferActions.php:100
+msgid "The transfer is cancelled. The app stays yours."
+msgstr "Le transfert est annulé. L'application reste à vous."
+
+#: src/ClientDashboard/ActionHandlers/AppTransferActions.php:142
+msgid "The transfer is declined."
+msgstr "Le transfert est refusé."
+
+#. translators: %s: who the app is offered to.
+#: src/ClientDashboard/ActionHandlers/AppTransferActions.php:82
+#, php-format
+msgid "The transfer is offered to %s. The app stays yours until they accept it."
+msgstr "Le transfert est proposé à %s. L'application reste à vous jusqu'à ce qu'il soit accepté."
+
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppTransferExpiredEmail.php:28
+#, php-format
+msgid "The transfer of %s expired"
+msgstr "Le transfert de %s a expiré"
+
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppTransferCancelledEmail.php:28
+#, php-format
+msgid "The transfer of %s was cancelled"
+msgstr "Le transfert de %s a été annulé"
+
 #: src/HostedApps/Storage/DirectoryAppStorage.php:208
 #, php-format
 msgid "The trash time of %s \"%s\" could not be recorded."
@@ -13912,6 +14230,10 @@ msgstr "Ces enregistrements sont automatiquement purgés après %d jours"
 msgid "They get an email with a link to join, valid for 48 hours. Someone without an account can create one from the link."
 msgstr "Ils reçoivent un e-mail avec un lien pour rejoindre, valable 48 heures. Une personne sans compte peut en créer un depuis le lien."
 
+#: themes/default/templates/pages/client/app.php:321
+msgid "They must already have an account or organization here."
+msgstr "Ils doivent déjà avoir un compte ou une organisation ici."
+
 #: src/HostedApps/AbstractHostedApp.php:1441
 #, php-format
 msgid "This %s has no package."
@@ -13940,16 +14262,20 @@ msgstr "Ce compte ne peut pas se connecter."
 msgid "This account is not active. Contact the site administrator."
 msgstr "Ce compte n’est pas actif. Contactez l’administrateur du site."
 
+#: src/HostedApps/Transfers/AppTransferService.php:585
+msgid "This app already has a pending transfer. Cancel it before offering the app to someone else."
+msgstr "Cette application a déjà un transfert en attente. Annulez-le avant de la proposer à quelqu'un d'autre."
+
 #: templates/admin/contents/repository/monetization.php:28
 #, php-format
 msgid "This app does not exist in the repository <a href=\"%s\">Back</a>"
 msgstr "Cette application n’existe pas dans le dépôt <a href=\"%s\">Retour</a>"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:274
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:286
 msgid "This app does not exist, or it belongs to someone else. Switch to its owner to manage it."
 msgstr "Cette application n’existe pas ou appartient à quelqu’un d’autre. Passez à son propriétaire pour la gérer."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:383 src/HostedApps/HostingController.php:894
+#: src/ClientDashboard/ActionHandlers/AppActions.php:383 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/HostedApps/HostingController.php:894 src/HostedApps/Transfers/AppTransferService.php:573
 msgid "This app does not exist."
 msgstr "Cette application n’existe pas."
 
@@ -13961,13 +14287,29 @@ msgstr "Cette application n’a pas encore de description."
 msgid "This app has no such pricing tier."
 msgstr "Cette application n’a pas ce niveau de tarification."
 
-#: themes/default/templates/pages/client/app.php:96
+#: themes/default/templates/pages/client/app.php:98
 msgid "This app is in the trash. It is deleted for good after a while, unless you restore it."
 msgstr "Cette application est dans la corbeille. Elle sera supprimée définitivement après un certain temps, sauf si vous la restaurez."
 
-#: themes/default/templates/pages/client/app.php:94
+#: src/HostedApps/Transfers/AppTransferService.php:128
+msgid "This app is in the trash. Restore it before transferring it."
+msgstr "Cette application est dans la corbeille. Restaurez-la avant de la transférer."
+
+#: themes/default/templates/pages/client/app.php:96
 msgid "This app is suspended by the site's administrators, so it is not offered. Contact them to have the suspension lifted."
 msgstr "Cette application est suspendue par les administrateurs du site ; elle n’est donc pas proposée. Contactez-les pour faire lever la suspension."
+
+#: src/HostedApps/Transfers/AppTransferService.php:273
+msgid "This app is suspended or in the trash, so it cannot change owner now. Try again once its owner or the site's administrators have restored it."
+msgstr "Cette application est suspendue ou dans la corbeille ; elle ne peut pas changer de propriétaire pour l'instant. Réessayez une fois que son propriétaire ou les administrateurs du site l'auront restaurée."
+
+#: src/HostedApps/Transfers/AppTransferService.php:127
+msgid "This app is suspended, so it cannot be transferred. Contact the site's administrators."
+msgstr "Cette application est suspendue ; elle ne peut pas être transférée. Contactez les administrateurs du site."
+
+#: src/HostedApps/Transfers/AppTransferService.php:269
+msgid "This app was deleted or changed owner after it was offered, so the transfer was cancelled."
+msgstr "Cette application a été supprimée ou a changé de propriétaire après l'offre ; le transfert a donc été annulé."
 
 #: src/Monetization/Providers/RemoteProvider.php:72
 msgid "This app's owner has no active service account. Create one for the owner under Accounts → Service Accounts, then reload this page."
@@ -14282,6 +14624,24 @@ msgstr "Ce site exécute %s. Vérifiez et installez %s depuis la page Mises à j
 msgid "This storage does not serve the app type \"%s\"."
 msgstr "Ce stockage ne sert pas le type d’application « %s »."
 
+#: src/HostedApps/Transfers/AppTransferService.php:577
+msgid "This transfer does not exist, or it is not addressed to who you act for."
+msgstr "Ce transfert n'existe pas, ou ne s'adresse pas à l'entité pour laquelle vous agissez."
+
+#: src/HostedApps/Transfers/AppTransferService.php:589
+msgid "This transfer is no longer pending: it was accepted, declined, cancelled or it expired."
+msgstr "Ce transfert n'est plus en attente : il a été accepté, refusé, annulé ou a expiré."
+
+#. translators: %s: an organization's name, or "yourself".
+#: themes/default/templates/pages/client/transfers.php:20
+#, php-format
+msgid "This transfer is offered to %s. Switch to it to accept or decline it, then open App transfers again."
+msgstr "Ce transfert est proposé à %s. Basculez-y pour l'accepter ou le refuser, puis rouvrez Transferts d'applications."
+
+#: themes/default/templates/pages/client/transfers.php:17
+msgid "This transfer link has expired, was already answered or cancelled, or is not for this account."
+msgstr "Ce lien de transfert a expiré, a déjà reçu une réponse ou été annulé, ou n'est pas destiné à ce compte."
+
 #: src/Security/Authentication/EmailVerificationToken.php:97
 msgid "This verification link has expired. Ask for a new one."
 msgstr "Ce lien de vérification a expiré. Demandez-en un nouveau."
@@ -14333,6 +14693,10 @@ msgstr "Niveaux"
 #: src/Email/Templates/Security/SecurityEmailTemplate.php:214 templates/admin/contents/index.php:183 assets/js/datetime-picker.js:677
 msgid "Time"
 msgstr "Heure"
+
+#: src/Email/Templates/Apps/AppTransferEmail.php:132 themes/default/templates/pages/client/transfers.php:54 themes/default/templates/pages/client/transfers.php:109
+msgid "To"
+msgstr "À"
 
 #: src/Email/Templates/Purchases/PurchaseRequestMessageEmail.php:86
 msgid "To answer, contact us at {{support_email}} and mention request #{{request_id}}."
@@ -14475,6 +14839,14 @@ msgstr "Total des requêtes"
 msgid "Transaction ID"
 msgstr "ID de transaction"
 
+#: src/Security/Permission/Capability.php:38
+msgid "Transfer hosted applications to another owner"
+msgstr "Transférer des applications hébergées à un autre propriétaire"
+
+#: themes/default/templates/pages/client/app.php:312
+msgid "Transfer to"
+msgstr "Transférer à"
+
 #: src/Email/Providers/SMTPProvider.php:155
 msgid "Transport encryption method."
 msgstr "Méthode de chiffrement du transport."
@@ -14558,8 +14930,8 @@ msgstr "L’authentification à deux facteurs par %s a été désactivée pour v
 msgid "Two-factor authentication with %s was turned on for your account."
 msgstr "L’authentification à deux facteurs par %s a été activée pour votre compte."
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:97 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:224 src/Email/Templates/Apps/AppPublishedEmail.php:70 src/Email/Templates/Apps/AppPublishedEmail.php:192
-#: src/Email/Templates/Apps/AppStatusChangedEmail.php:89 src/Email/Templates/Apps/AppStatusChangedEmail.php:199 src/Email/Templates/Apps/AppUpdatedEmail.php:74 src/Email/Templates/Apps/AppUpdatedEmail.php:195
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:148 src/Email/Templates/Apps/AppPublishedEmail.php:70 src/Email/Templates/Apps/AppPublishedEmail.php:192 src/Email/Templates/Apps/AppStatusChangedEmail.php:89
+#: src/Email/Templates/Apps/AppStatusChangedEmail.php:199 src/Email/Templates/Apps/AppTransferEmail.php:130 src/Email/Templates/Apps/AppUpdatedEmail.php:74 src/Email/Templates/Apps/AppUpdatedEmail.php:195
 #: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/owners.php:54 themes/default/templates/pages/client/app-new.php:20
 #: themes/default/templates/pages/repository/app.php:112 assets/js/admin/json-editor.js:926
 msgid "Type"
@@ -14767,7 +15139,7 @@ msgstr "Erreur inattendue lors du test du cache d’exécution — %s"
 msgid "Unfinished Update"
 msgstr "Mise à jour inachevée"
 
-#: src/Security/Permission/Capability.php:58
+#: src/Security/Permission/Capability.php:59
 msgid "Uninstall domain from license"
 msgstr "Désinstaller le domaine de la licence"
 
@@ -14951,7 +15323,7 @@ msgstr "Préparation à la mise à jour"
 msgid "Update Server Connection"
 msgstr "Connexion au serveur de mises à jour"
 
-#: src/Security/Permission/Capability.php:45
+#: src/Security/Permission/Capability.php:46
 msgid "Update app monetization"
 msgstr "Modifier la monétisation des applications"
 
@@ -14967,23 +15339,23 @@ msgstr "Modifier les détails des applications hébergées"
 msgid "Update in progress"
 msgstr "Mise à jour en cours"
 
-#: src/Security/Permission/Capability.php:53
+#: src/Security/Permission/Capability.php:54
 msgid "Update licenses"
 msgstr "Modifier les licences"
 
-#: src/Security/Permission/Capability.php:49
+#: src/Security/Permission/Capability.php:50
 msgid "Update monetization pricing tiers"
 msgstr "Modifier les niveaux de tarification"
 
-#: src/Security/Permission/Capability.php:97
+#: src/Security/Permission/Capability.php:98
 msgid "Update organization members"
 msgstr "Modifier les membres des organisations"
 
-#: src/Security/Permission/Capability.php:93
+#: src/Security/Permission/Capability.php:94
 msgid "Update organizations"
 msgstr "Modifier les organisations"
 
-#: src/Security/Permission/Capability.php:88
+#: src/Security/Permission/Capability.php:89
 msgid "Update owners"
 msgstr "Modifier les propriétaires"
 
@@ -14991,11 +15363,11 @@ msgstr "Modifier les propriétaires"
 msgid "Update queued"
 msgstr "Mise à jour en file d’attente"
 
-#: src/Security/Permission/Capability.php:112
+#: src/Security/Permission/Capability.php:113
 msgid "Update roles"
 msgstr "Modifier les rôles"
 
-#: src/Security/Permission/Capability.php:107
+#: src/Security/Permission/Capability.php:108
 msgid "Update service accounts"
 msgstr "Modifier les comptes de service"
 
@@ -15008,11 +15380,11 @@ msgstr "Mettre à jour ce message"
 msgid "Update to %s"
 msgstr "Mettre à jour vers %s"
 
-#: src/Security/Permission/Capability.php:101
+#: src/Security/Permission/Capability.php:102
 msgid "Update users"
 msgstr "Modifier les utilisateurs"
 
-#: themes/default/templates/pages/client/app.php:62 themes/default/templates/pages/repository/app.php:118
+#: themes/default/templates/pages/client/app.php:64 themes/default/templates/pages/repository/app.php:118
 msgid "Updated"
 msgstr "Mis à jour"
 
@@ -15095,7 +15467,7 @@ msgstr "Téléverser une nouvelle application"
 msgid "Upload a Hosted App"
 msgstr "Téléverser une application hébergée"
 
-#: themes/default/templates/pages/client/app.php:116
+#: themes/default/templates/pages/client/app.php:118
 msgid "Upload a new zip file to publish a new version; its version and requirements are read from the package."
 msgstr "Téléversez un nouveau fichier zip pour publier une nouvelle version ; sa version et ses exigences sont lues depuis le paquet."
 
@@ -15103,7 +15475,7 @@ msgstr "Téléversez un nouveau fichier zip pour publier une nouvelle version ; 
 msgid "Upload a plugin, theme or software package to host it here."
 msgstr "Téléversez une extension, un thème ou un paquet logiciel pour l’héberger ici."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:99 themes/default/templates/pages/client/apps.php:28
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:108 themes/default/templates/pages/client/apps.php:28
 msgid "Upload an app"
 msgstr "Téléverser une application"
 
@@ -15190,7 +15562,7 @@ msgstr "Le téléversement a échoué."
 msgid "Upload your payment receipt."
 msgstr "Téléversez votre justificatif de paiement."
 
-#: themes/default/templates/pages/client/app.php:58
+#: themes/default/templates/pages/client/app.php:60
 msgid "Uploaded"
 msgstr "Téléversé"
 
@@ -15414,7 +15786,7 @@ msgid "Verify your sign-in"
 msgstr "Vérifiez votre connexion"
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:623 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/repository/index.php:147
-#: templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app.php:54 themes/default/templates/pages/repository/app.php:115
+#: templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app.php:56 themes/default/templates/pages/repository/app.php:115
 msgid "Version"
 msgstr "Version"
 
@@ -15547,7 +15919,7 @@ msgstr "Voir l’application"
 msgid "View License"
 msgstr "Voir la licence"
 
-#: src/Security/Permission/Capability.php:73
+#: src/Security/Permission/Capability.php:74
 msgid "View analytics data"
 msgstr "Consulter les données d’analytique"
 
@@ -15567,11 +15939,11 @@ msgstr "Voir la licence"
 msgid "View logs for this license"
 msgstr "Voir les journaux de cette licence"
 
-#: src/Security/Permission/Capability.php:95
+#: src/Security/Permission/Capability.php:96
 msgid "View organizations"
 msgstr "Consulter les organisations"
 
-#: src/Security/Permission/Capability.php:90
+#: src/Security/Permission/Capability.php:91
 msgid "View owners"
 msgstr "Consulter les propriétaires"
 
@@ -15579,15 +15951,15 @@ msgstr "Consulter les propriétaires"
 msgid "View receipt"
 msgstr "Voir le justificatif"
 
-#: src/Security/Permission/Capability.php:65
+#: src/Security/Permission/Capability.php:66
 msgid "View repository contents"
 msgstr "Consulter le contenu du dépôt"
 
-#: src/Security/Permission/Capability.php:109
+#: src/Security/Permission/Capability.php:110
 msgid "View service accounts"
 msgstr "Consulter les comptes de service"
 
-#: src/Security/Permission/Capability.php:103
+#: src/Security/Permission/Capability.php:104
 msgid "View users"
 msgstr "Consulter les utilisateurs"
 
@@ -15862,6 +16234,12 @@ msgstr "Oui"
 msgid "Yes, Proceed"
 msgstr "Oui, continuer"
 
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:54
+#, php-format
+msgid "You Are No Longer the Owner of %s"
+msgstr "Vous n'êtes plus le propriétaire de %s"
+
 #: themes/default/templates/pages/client/organizations.php:62
 msgid "You act for it"
 msgstr "Vous agissez en son nom"
@@ -15883,7 +16261,13 @@ msgstr "Vous êtes sur le point de mettre ce %s à la corbeille ; il sera automa
 msgid "You are not authorized to perform this action."
 msgstr "Vous n’êtes pas autorisé à effectuer cette action."
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:198
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:64
+#, php-format
+msgid "You are now the owner of %s."
+msgstr "Vous êtes désormais le propriétaire de %s."
+
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:122
 msgid "You are now the owner of {{app_name}}. You have full control over this application."
 msgstr "Vous êtes désormais le propriétaire de {{app_name}}. Vous avez le contrôle total de cette application."
 
@@ -16024,6 +16408,17 @@ msgstr "Vous agissez désormais pour %s."
 msgid "You now act for your personal account."
 msgstr "Vous agissez désormais pour votre compte personnel."
 
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppTransferRequestedEmail.php:28
+#, php-format
+msgid "You offered %s to another owner"
+msgstr "Vous avez proposé %s à un autre propriétaire"
+
+#. translators: Words in double braces, such as {{app_title}}, are replaced; keep them as is.
+#: src/Email/Templates/Apps/AppTransferRequestedEmail.php:54
+msgid "You offered {{app_title}} to {{to_owner}}. It stays yours until they accept, and you can cancel the offer from the app's page until then."
+msgstr "Vous avez proposé {{app_title}} à {{to_owner}}. Elle reste à vous jusqu'à l'acceptation, et vous pouvez annuler l'offre depuis la page de l'application d'ici là."
+
 #. translators: %s: email address.
 #: themes/default/templates/pages/client/account.php:51
 #, php-format
@@ -16158,7 +16553,7 @@ msgstr "Le type et le slug de votre application figurent dans l’adresse de sa 
 msgid "Your application is now live."
 msgstr "Votre application est maintenant en ligne."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:276 themes/default/templates/pages/client/app.php:76
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:288 themes/default/templates/pages/client/app.php:78
 msgid "Your apps"
 msgstr "Vos applications"
 
@@ -16175,8 +16570,12 @@ msgstr "Votre carte a été refusée. Vérifiez vos informations de paiement."
 msgid "Your code is %s. It expires in %d minutes."
 msgstr "Votre code est %s. Il expire dans %d minutes."
 
+#: themes/default/templates/pages/client/app.php:324
+msgid "Your current password"
+msgstr "Votre mot de passe actuel"
+
 #: src/ClientDashboard/ActionHandlers/AccountManagement.php:431 src/ClientDashboard/ActionHandlers/SecurityManagement.php:56 src/ClientDashboard/ActionHandlers/SecurityManagement.php:106 src/ClientDashboard/ActionHandlers/SecurityManagement.php:161
-#: src/ClientDashboard/ActionHandlers/SecurityManagement.php:188 src/ClientDashboard/ActionHandlers/SecurityManagement.php:206 src/ClientDashboard/ActionHandlers/SecurityManagement.php:263
+#: src/ClientDashboard/ActionHandlers/SecurityManagement.php:188 src/ClientDashboard/ActionHandlers/SecurityManagement.php:206 src/ClientDashboard/ActionHandlers/SecurityManagement.php:263 src/HostedApps/Transfers/AppTransferService.php:118
 msgid "Your current password is incorrect."
 msgstr "Votre mot de passe actuel est incorrect."
 
@@ -16385,7 +16784,7 @@ msgstr "Votre rôle"
 msgid "Your role does not allow managing the licenses of this app."
 msgstr "Votre rôle ne permet pas de gérer les licences de cette application."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:392
+#: src/ClientDashboard/ActionHandlers/AppActions.php:392 src/HostedApps/Transfers/AppTransferService.php:581
 msgid "Your role here does not allow this."
 msgstr "Votre rôle ici ne le permet pas."
 
@@ -16850,6 +17249,10 @@ msgstr "voir"
 msgid "wp_cache_flush_group() is not available. Falling back to wp_cache_flush(), which clears the entire object cache."
 msgstr "wp_cache_flush_group() n’est pas disponible. Repli sur wp_cache_flush(), qui vide tout le cache d’objets."
 
+#: src/ClientDashboard/ContentHandlers/TransfersPage.php:170
+msgid "yourself"
+msgstr "vous-même"
+
 #: assets/js/admin/json-editor.js:1667
 msgid "{ \"key\": \"value\" }"
 msgstr "{ \"key\": \"value\" }"
@@ -16870,6 +17273,11 @@ msgstr "{{app_name}} a été mis à jour"
 msgid "{{detail}} Review the release and install it from the Updates page."
 msgstr "{{detail}} Vérifiez la version et installez-la depuis la page Mises à jour."
 
+#. translators: Words in double braces, such as {{app_title}}, are replaced; keep them as is.
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:54
+msgid "{{from_owner}} wants to transfer {{app_title}} to {{to_owner}}. Ownership moves only if the offer is accepted."
+msgstr "{{from_owner}} souhaite transférer {{app_title}} à {{to_owner}}. La propriété n'est transférée que si l'offre est acceptée."
+
 #: src/Email/Templates/Accounts/OrganizationInviteEmail.php:156
 msgid "{{inviter_name}} has invited you to join {{organization_name}}. Accept the invitation below to get started."
 msgstr "{{inviter_name}} vous a invité à rejoindre {{organization_name}}. Acceptez l’invitation ci-dessous pour commencer."
@@ -16877,6 +17285,11 @@ msgstr "{{inviter_name}} vous a invité à rejoindre {{organization_name}}. Acce
 #: src/Email/Templates/System/UpdateInstalledEmail.php:100
 msgid "{{product_name}} was updated automatically from {{current_version}} to {{new_version}}."
 msgstr "{{product_name}} a été mis à jour automatiquement de {{current_version}} vers {{new_version}}."
+
+#. translators: Words in double braces, such as {{app_title}}, are replaced; keep them as is.
+#: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:54
+msgid "{{to_owner}} declined the transfer of {{app_title}}. The app stays yours; you can offer it to someone else."
+msgstr "{{to_owner}} a refusé le transfert de {{app_title}}. L'application reste à vous ; vous pouvez la proposer à quelqu'un d'autre."
 
 #: assets/js/admin/email-editor.js:729
 msgid "{{token}} or value"

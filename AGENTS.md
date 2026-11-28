@@ -78,7 +78,9 @@ so say so when you report on database- or UI-heavy work.
 **WordPress**
 - Under WordPress, WordPress owns the locale, profile, password, sessions and site
   icon: hide those features there (`I18n::translator() instanceof WPTranslator` or
-  `is_wp()`). Client-dashboard JSON routes are currently standalone-only.
+  `is_wp()`). The WordPress `Dispatcher` serves the client dashboard, its JSON
+  actions and downloads, and the admin JSON actions through `HttpDispatcher`, with
+  `WPCSRFMiddleware` (WordPress nonces) in place of `CSRFMiddleware`.
 
 ## Translations workflow
 

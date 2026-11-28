@@ -22,7 +22,8 @@ use SmartLicenseServer\Security\OwnerSubjects\Organization;
 use SmartLicenseServer\Security\Permission\Role;
 
 /**
- * Organizations: the organizations the user belongs to (a personal page).
+ * Organizations: the organizations the user belongs to (an account-wide page,
+ * reachable in every context).
  *
  * Lists each with the user's role there, to switch to it or leave it; lets
  * a user whose own role has security.organization.create create one; and,

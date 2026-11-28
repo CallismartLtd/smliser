@@ -22,7 +22,8 @@ use SmartLicenseServer\Security\Context\Guard;
 
 /**
  * Account: the signed-in user's profile, email address, email
- * notifications, their data, and deleting the account (a personal page).
+ * notifications, their data, and deleting the account (an account-wide page,
+ * reachable in every context).
  *
  * The actions are AccountManagement's. Under WordPress, the profile, the
  * email address and the account belong to WordPress: those sections point

@@ -9,6 +9,8 @@
 namespace SmartLicenseServer\FileSystem\DownloadsApi;
 
 use SmartLicenseServer\Analytics\AppsAnalytics;
+use SmartLicenseServer\ClientDashboard\ClientContext;
+use SmartLicenseServer\ClientDashboard\LicenseHolderPolicy;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Exceptions\Exception;
@@ -24,7 +26,6 @@ use SmartLicenseServer\HostedApps\Storage\AppFile;
 use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\PurchaseRequest;
 use SmartLicenseServer\Monetization\PurchaseRequestService;
-use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\SecurityAwareTrait;
 use SmartLicenseServer\SettingsAPI\Settings;
@@ -316,12 +317,7 @@ class FileRequestController {
 	 */
 	public function get_client_licensed_app( FileRequest|Request $request ) : FileResponse {
 		try {
-			$user    = $this->guard->get_principal()?->get_actor();
-			$license = License::get_by_id( (int) $request->get( 'license_id', 0 ) );
-
-			if ( ! $user instanceof User || ! $license || ! $user->get_id() || $license->get_user_id() !== (int) $user->get_id() ) {
-				throw new FileRequestException( 'file_not_found' );
-			}
+			$license = $this->client_held_license( $request );
 
 			$licensed_app	= $license->get_app();
 			$app_slug		= $request->get( 'app_slug' );
@@ -425,12 +421,7 @@ class FileRequestController {
 	 */
 	public function get_client_license_document( FileRequest|Request $request ) : FileResponse {
 		try {
-			$user    = $this->guard->get_principal()?->get_actor();
-			$license = License::get_by_id( (int) $request->get( 'license_id', 0 ) );
-
-			if ( ! $user instanceof User || ! $license || ! $user->get_id() || $license->get_user_id() !== (int) $user->get_id() ) {
-				throw new FileRequestException( 'file_not_found' );
-			}
+			$license = $this->client_held_license( $request );
 
 			$response = new FileResponse(
 				static::generate_license_document( $license ),
@@ -448,6 +439,36 @@ class FileRequestController {
 		} catch ( FileRequestException $e ) {
 			return FileResponse::error_response( $e, $request );
 		}
+	}
+
+	/**
+	 * The license a client dashboard download names, when it is the
+	 * signed-in user's (LicenseHolderPolicy) and they act for themselves.
+	 *
+	 * My licenses is a personal page: while the user acts for an
+	 * organization its downloads are refused (403) before any license is
+	 * looked up (ClientContext). A license that is not theirs, or does not
+	 * exist, is not found (404).
+	 *
+	 * @param FileRequest|Request $request Route param license_id.
+	 * @return License
+	 * @throws FileRequestException When refused.
+	 */
+	private function client_held_license( FileRequest|Request $request ) : License {
+		$context = new ClientContext( $this->guard );
+		$denied  = $context->deny_outside_personal();
+
+		if ( null !== $denied ) {
+			throw new FileRequestException( 'user_not_authorized', $denied->get_error_message() );
+		}
+
+		$license = LicenseHolderPolicy::find( (int) $request->get( 'license_id', 0 ), $context->personal_user() );
+
+		if ( null === $license ) {
+			throw new FileRequestException( 'file_not_found' );
+		}
+
+		return $license;
 	}
 
 	/**

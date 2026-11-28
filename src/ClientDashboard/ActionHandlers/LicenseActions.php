@@ -11,6 +11,7 @@ declare( strict_types = 1 );
 namespace SmartLicenseServer\ClientDashboard\ActionHandlers;
 
 use SmartLicenseServer\Analytics\RepositoryAnalytics;
+use SmartLicenseServer\ClientDashboard\ClientContext;
 use SmartLicenseServer\ClientDashboard\LicenseHolderPolicy;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
@@ -33,7 +34,9 @@ use SmartLicenseServer\Security\Context\Guard;
  * to the licensed app's owner and the system administrators.
  *
  * Answers { success, message, redirect? } for page-forms.js. A license that
- * is not the user's is "not found" (404), whether it exists or not.
+ * is not the user's is "not found" (404), whether it exists or not. These
+ * are personal actions: while the user acts for an organization they are
+ * refused (403) before any license is looked up (ClientContext).
  */
 final class LicenseActions {
 
@@ -55,6 +58,12 @@ final class LicenseActions {
 	 * @return Response
 	 */
 	public function deactivate( Request $request ) : Response {
+		$denied = ( new ClientContext( $this->guard ) )->deny_outside_personal();
+
+		if ( null !== $denied ) {
+			return $this->failure( $denied->get_error_message(), 403 );
+		}
+
 		$user    = $this->current_user();
 		$license = LicenseHolderPolicy::find( (int) $request->get( 'license_id', 0 ), $user );
 

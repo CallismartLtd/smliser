@@ -17,10 +17,11 @@ final class AppTemplateTest extends TestCase {
 	/**
 	 * Render the app page with these actions allowed.
 	 *
-	 * @param list<string> $allowed
-	 * @param string       $status
+	 * @param list<string>              $allowed
+	 * @param string                    $status
+	 * @param array<string, mixed>|null $pending The app's pending transfer.
 	 */
-	private function render( array $allowed, string $status = 'active' ) : string {
+	private function render( array $allowed, string $status = 'active', ?array $pending = null ) : string {
 		$can = array_fill_keys( array_keys( OwnerAppScope::ACTIONS ), false );
 
 		foreach ( $allowed as $action ) {
@@ -47,9 +48,17 @@ final class AppTemplateTest extends TestCase {
 			'stats'     => $can['view_stats'] ? [ [ 'icon' => 'ti ti-download', 'label' => 'Total Downloads', 'value' => '7', 'color' => '#000' ] ] : [],
 			'max_size'  => 1024,
 			'list_url'  => 'https://example.test/apps',
+			'ownership' => [
+				'owner'        => 'Owner <i>',
+				'can_transfer' => $can['transfer'],
+				'problem'      => 'active' === $status ? '' : 'Not now.',
+				'days'         => 14,
+				'pending'      => $pending,
+			],
 			'actions'   => [
 				'save' => 'S', 'status' => 'ST', 'delete' => 'D', 'asset_upload' => 'AU', 'asset_delete' => 'AD',
 				'artifact_upload' => 'ARU', 'artifact_update' => 'ARE', 'artifact_delete' => 'ARD',
+				'transfer_request' => 'TR', 'transfer_cancel' => 'TC',
 			],
 		];
 
@@ -111,5 +120,37 @@ final class AppTemplateTest extends TestCase {
 		$this->assertStringNotContainsString( 'Demo <b>', $html );
 		$this->assertStringNotContainsString( '</textarea><script>', $html );
 		$this->assertStringContainsString( 'data-smliser-json-editor', $html );
+	}
+
+	public function test_the_transfer_form_needs_the_transfer_action() : void {
+		$this->assertStringNotContainsString( 'action="TR"', $this->render( [ 'view', 'update' ] ) );
+
+		$html = $this->render( [ 'view', 'transfer' ] );
+
+		$this->assertStringContainsString( 'action="TR"', $html );
+		$this->assertStringContainsString( 'name="password"', $html );
+		$this->assertStringContainsString( 'name="recipient_type"', $html );
+		$this->assertStringNotContainsString( 'Owner <i>', $html );
+	}
+
+	public function test_a_suspended_app_offers_no_transfer() : void {
+		$html = $this->render( [ 'view', 'transfer' ], 'suspended' );
+
+		$this->assertStringNotContainsString( 'action="TR"', $html );
+		$this->assertStringContainsString( 'Not now.', $html );
+	}
+
+	public function test_a_pending_transfer_replaces_the_form() : void {
+		$pending = [ 'id' => 12, 'to' => 'Acme <b>', 'expires' => 'soon', 'can_cancel' => true ];
+		$html    = $this->render( [ 'view', 'transfer' ], 'active', $pending );
+
+		$this->assertStringNotContainsString( 'action="TR"', $html );
+		$this->assertStringContainsString( 'action="TC"', $html );
+		$this->assertStringContainsString( 'name="transfer_id" value="12"', $html );
+		$this->assertStringNotContainsString( 'Acme <b>', $html );
+
+		$html = $this->render( [ 'view' ], 'active', [ 'can_cancel' => false ] + $pending );
+
+		$this->assertStringNotContainsString( 'action="TC"', $html );
 	}
 }

@@ -18,6 +18,7 @@ use SmartLicenseServer\ClientDashboard\ContentHandlers\OverviewPage;
 use SmartLicenseServer\ClientDashboard\ContentHandlers\PurchasesPage;
 use SmartLicenseServer\ClientDashboard\ContentHandlers\SecurityPage;
 use SmartLicenseServer\ClientDashboard\ContentHandlers\SettingsPage;
+use SmartLicenseServer\ClientDashboard\ContentHandlers\TransfersPage;
 use SmartLicenseServer\ClientDashboard\Contracts\ClientPageInterface;
 use SmartLicenseServer\Contracts\AbstractDashboardRegistry;
 use SmartLicenseServer\Core\Container\Container;
@@ -73,6 +74,7 @@ final class ClientDashboardRegistry extends AbstractDashboardRegistry {
 			PurchasesPage::class,
 			AppsPage::class,
 			AppLicensesPage::class,
+			TransfersPage::class,
 			OrganizationsPage::class,
 			OrganizationPage::class,
 			AccountPage::class,

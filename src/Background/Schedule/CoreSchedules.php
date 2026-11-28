@@ -11,6 +11,7 @@ namespace SmartLicenseServer\Background\Schedule;
 use SmartLicenseServer\Background\Jobs\Analytics\PruneAnalyticsLogsJob;
 use SmartLicenseServer\Background\Jobs\Analytics\PruneLicenseActivityLogsJob;
 use SmartLicenseServer\Background\Jobs\Apps\CleanTrashedAppsJob;
+use SmartLicenseServer\Background\Jobs\Apps\ExpireAppTransfersJob;
 use SmartLicenseServer\Background\Jobs\Licenses\ExpireLicensesJob;
 use SmartLicenseServer\Background\Jobs\Licenses\NotifyExpiringLicensesJob;
 use SmartLicenseServer\Background\Jobs\Licenses\PruneLicenseMetaJob;
@@ -133,6 +134,19 @@ final class CoreSchedules {
 			JobDTO::make(
 				job_class : CleanTrashedAppsJob::class,
 				payload   : [ 'days_in_trash' => 30, 'batch_size' => 50 ],
+				queue     : JobDTO::QUEUE_LOW,
+			)
+		);
+	}
+
+	/**
+	 * Close app transfer offers nobody answered in time — hourly.
+	 */
+	public function expireAppTransfers() : void {
+		$this->job_queue->dispatch(
+			JobDTO::make(
+				job_class : ExpireAppTransfersJob::class,
+				payload   : [ 'batch_size' => 100 ],
 				queue     : JobDTO::QUEUE_LOW,
 			)
 		);

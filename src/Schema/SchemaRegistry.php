@@ -12,7 +12,7 @@ namespace SmartLicenseServer\Schema;
 use Callismart\DBPrism\Utils\Column;
 use SmartLicenseServer\Contracts\AbstractRegistry;
 use SmartLicenseServer\Schema\Definitions\{
-	LicenseSchema, LicenseMetaSchema, LicenseActivationsSchema, PurchaseRequestsSchema, PurchaseRequestNotesSchema, AppsSchema, AppMetaSchema,
+	LicenseSchema, LicenseMetaSchema, LicenseActivationsSchema, PurchaseRequestsSchema, PurchaseRequestNotesSchema, AppsSchema, AppMetaSchema, AppTransfersSchema,
 	AnalyticsLogsSchema, AnalyticsDailySchema, AppDownloadTokenSchema,
 	MonetizationSchema, PricingTierSchema, BulkMessagesSchema,
 	BulkMessagesAppsSchema, OptionsSchema, OwnersSchema, UsersSchema,
@@ -236,6 +236,7 @@ class SchemaRegistry extends AbstractRegistry {
 			LicenseActivationsSchema::class,
 			AppsSchema::class,
 			AppMetaSchema::class,
+			AppTransfersSchema::class,
 			AnalyticsLogsSchema::class,
 			AnalyticsDailySchema::class,
 			AppDownloadTokenSchema::class,

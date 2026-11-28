@@ -46,6 +46,10 @@ use SmartLicenseServer\FileSystem\Adapters\DirectFileSystem;
 use SmartLicenseServer\FileSystem\Adapters\FileSystemAdapterInterface;
 use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
+use SmartLicenseServer\HostedApps\Transfers\AppTransferEvents;
+use SmartLicenseServer\HostedApps\Transfers\AppTransferNotifications;
+use SmartLicenseServer\HostedApps\Transfers\AppTransferRepository;
+use SmartLicenseServer\HostedApps\Transfers\DatabaseAppTransferRepository;
 use SmartLicenseServer\I18n\I18n;
 use SmartLicenseServer\I18n\Translator;
 use SmartLicenseServer\I18n\TranslatorInterface;
@@ -284,6 +288,17 @@ abstract class Environment {
 		);
 
 		$this->container->singleton( Guard::class, fn () : Guard => new Guard() );
+
+		// App ownership transfers (AppTransferService).
+		$this->container->singleton(
+			AppTransferRepository::class,
+			fn ( Container $c ) : AppTransferRepository => $c->get( DatabaseAppTransferRepository::class )
+		);
+
+		$this->container->singleton(
+			AppTransferEvents::class,
+			fn ( Container $c ) : AppTransferEvents => $c->get( AppTransferNotifications::class )
+		);
 
 		$this->container->set(
 			DatabaseJobStorageAdapter::class,

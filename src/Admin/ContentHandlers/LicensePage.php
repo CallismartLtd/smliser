@@ -165,7 +165,6 @@ class LicensePage implements AdminPageInterface {
 			$delete_url = $this->urlmanager->url( '', [
 				'action'     => 'smliser_delete_license',
 				'license_id' => $license_id,
-				// 'smliser_nonce' => wp_create_nonce( 'smliser_delete_license_nonce' )
 			] );
 
 			$vars['licensee']   = $licensee;

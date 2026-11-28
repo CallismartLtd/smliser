@@ -18,7 +18,6 @@ class AppUploader {
         CLOSE_MODAL         : 'closeModal',
         RESET_MODAL         : 'resetModal',
         UPLOAD_FROM_DEVICE  : 'uploadFromDevice',
-        UPLOAD_FROM_WP      : 'uploadFromWpGallery',
         UPLOAD_FROM_URL     : 'uploadFromUrl',
         UPLOAD_TO_REPO      : 'uploadToRepository',
         DELETE_IMAGE        : 'deleteImage',
@@ -42,7 +41,7 @@ class AppUploader {
         ZIP_FILE_INPUT          : '#smliser-file-input',
         ZIP_DROP_ZONE           : '.smliser-form-file-row',
         ZIP_CLEAR_BTN           : '.smliser-file-remove',
-        CLICKABLE_ACTIONS       : '.delete-image, .remove-modal, .clear-uploaded, #upload-image, #upload-from-device, #upload-from-wp, #upload-from-url, .smliser-uploader-add-image, .edit-image',
+        CLICKABLE_ACTIONS       : '.delete-image, .remove-modal, .clear-uploaded, #upload-image, #upload-from-device, #upload-from-url, .smliser-uploader-add-image, .edit-image',
         ARTIFACT_UPLOADER       : '.application-uploader-page.artifact-editor',
         ARTIFACT_DOWNLOAD_BTN   : '.smliser-download-artifact',
         ARTIFACT_ADD_NEW_BTN    : '.smliser-add-new-artifact',
@@ -571,13 +570,7 @@ class AppUploader {
      * Called once, the first time the modal is opened.
      */
     _createAssetModal() {
-        const hasWpMedia    = this._hasWpMedia();
-        const sources       = hasWpMedia ? 'your device, WordPress gallery, or a URL' : 'your device or a URL';
-        const galleryButton = hasWpMedia ? `
-                    <button type="button" class="button smliser-nav-btn" id="upload-from-wp" data-action="uploadFromWpGallery">
-                        <span class="ti ti-files"></span>
-                        ${ smliserI18n.esc( smliserI18n.__( 'Upload from Gallery' ) ) }
-                    </button>` : '';
+        const sources       = 'your device or a URL';
 
         const body      = document.createElement( 'div' );
         body.className  = 'app-asset-uploader';
@@ -614,7 +607,7 @@ class AppUploader {
                     <button type="button" class="button smliser-nav-btn" id="upload-from-device" data-action="uploadFromDevice">
                         <span class="ti ti-folder-open"></span>
                         ${ smliserI18n.esc( smliserI18n.__( 'Upload from device' ) ) }
-                    </button>${ galleryButton }
+                    </button>
                     <button type="button" class="button smliser-nav-btn" id="upload-from-url" data-action="uploadFromUrl">
                         <span class="ti ti-link"></span>
                         ${ smliserI18n.esc( smliserI18n.__( 'Upload from URL' ) ) }
@@ -677,7 +670,6 @@ class AppUploader {
             [ AppUploader.ACTIONS.CLOSE_MODAL       ]: () => this.closeModal(),
             [ AppUploader.ACTIONS.RESET_MODAL       ]: () => this.resetModal(),
             [ AppUploader.ACTIONS.UPLOAD_FROM_DEVICE]: () => this._uploadFromDevice(),
-            [ AppUploader.ACTIONS.UPLOAD_FROM_WP    ]: () => this._uploadFromWpGallery(),
             [ AppUploader.ACTIONS.UPLOAD_FROM_URL   ]: () => this._uploadFromUrl( config, btn ),
             [ AppUploader.ACTIONS.UPLOAD_TO_REPO    ]: () => this.uploadToRepository( config, btn ),
             [ AppUploader.ACTIONS.DELETE_IMAGE      ]: () => this._deleteImage( config, btn ),
@@ -766,46 +758,6 @@ class AppUploader {
      */
     _uploadFromDevice() {
         this.imageFileInput.click();
-    }
-
-    /**
-     * Whether the WordPress media library (wp.media) is available on this page.
-     *
-     * @return {boolean}
-     */
-    _hasWpMedia() {
-        return 'function' === typeof window.wp?.media;
-    }
-
-    /**
-     * Open the WordPress media gallery picker.
-     */
-    _uploadFromWpGallery() {
-        if ( ! this._hasWpMedia() ) return;
-
-        const frame = wp.media({
-            title   : smliserI18n.__( 'Select an Image' ),
-            button  : { text: smliserI18n.__( 'Use this image' ) },
-            library : { type: 'image' },
-            multiple: false,
-        });
-
-        frame.on( 'select', async () => {
-            const attachment = frame.state().get( 'selection' ).first().toJSON();
-
-            if ( ! attachment?.url ) {
-                SmliserToast.show( smliserI18n.__( 'No image selected' ), 5000 );
-                return;
-            }
-
-            const image = await this._processFromUrl( attachment.url );
-            if ( ! image ) return;
-
-            this.currentFiles = [ image ];
-            this._showImagePreview( image );
-        });
-
-        frame.open();
     }
 
     /**

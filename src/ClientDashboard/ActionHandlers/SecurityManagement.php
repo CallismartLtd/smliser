@@ -256,9 +256,6 @@ final class SecurityManagement {
 		if ( ! $user ) {
 			return $this->answer( false, smliser__( 'Sign in with a user account to manage security settings.' ), 403 );
 		}
-		if ( \is_wp() ) {
-			return $this->answer( false, smliser__( 'WordPress manages your password. Change it from your WordPress profile.' ), 409 );
-		}
 		if ( ! $this->password_matches( $user, (string) $request->post( 'current_password', '' ) ) ) {
 			return $this->answer( false, smliser__( 'Your current password is incorrect.' ), 403 );
 		}
@@ -297,9 +294,6 @@ final class SecurityManagement {
 		$user = $this->current_user();
 		if ( ! $user ) {
 			return $this->answer( false, smliser__( 'Sign in with a user account to manage security settings.' ), 403 );
-		}
-		if ( \is_wp() ) {
-			return $this->answer( false, smliser__( 'WordPress manages your sessions. Sign out of other sessions from your WordPress profile.' ), 409 );
 		}
 		if ( ! $this->identity->logout_other_sessions() ) {
 			return $this->answer( false, smliser__( 'Your other sessions could not be signed out. Please try again.' ), 500 );

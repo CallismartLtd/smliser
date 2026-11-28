@@ -28,7 +28,6 @@ use SmartLicenseServer\I18n\I18n;
 use SmartLicenseServer\I18n\Locale;
 use SmartLicenseServer\I18n\Translator;
 use SmartLicenseServer\I18n\TranslatorInterface;
-use SmartLicenseServer\I18n\WPTranslator;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\SettingsAPI\UserSettings;
@@ -310,10 +309,6 @@ function smliser_language_attributes() : string {
  * @return string|null A locale code, or null for "automatic".
  */
 function smliser_site_locale() : ?string {
-	if ( I18n::translator() instanceof WPTranslator ) {
-		return function_exists( 'get_locale' ) ? \get_locale() : null;
-	}
-
 	try {
 		$locale = Settings::instance()->get( Settings::SITE_LOCALE, '' );
 	} catch ( Throwable ) {
@@ -377,11 +372,11 @@ function smliser_with_locale( Locale|string|null $locale, callable $callback ) :
 
 /*
 |------------------------------------------------------------------
-| WordPress-compatible names, for the standalone environment.
+| WordPress-style names (`__()`, `_e()`, `_n()`, ...).
 |------------------------------------------------------------------
-| Under WordPress these are WordPress' own functions. Standalone, they
-| route to the application translator so code (and extensions) written
-| the WordPress way is translatable too.
+| They route to the application translator, so code (and extensions)
+| written with the familiar WordPress-style helpers is translatable too.
+| Each is defined only when no other library has defined it first.
 */
 
 if ( ! function_exists( '__' ) ) {

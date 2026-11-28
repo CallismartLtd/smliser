@@ -4,7 +4,7 @@
  *
  * ## Recommended schedule
  *
- *   Run nightly via cron or WordPress scheduled event.
+ *   Run nightly via the Scheduler.
  *
  * @author  Callistus Nwachukwu
  * @package SmartLicenseServer\Background\Jobs\Analytics

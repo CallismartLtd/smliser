@@ -17,8 +17,8 @@ use SmartLicenseServer\I18n\I18nException;
 /**
  * Loads compiled `.l10n.php` catalogs.
  *
- * This is the fastest format (served from OPcache) and is the same layout
- * WordPress 6.5+ uses, so a compiled file works in both environments:
+ * This is the fastest format (served from OPcache), in the same layout as
+ * WordPress 6.5+ `.l10n.php` files, so catalogs from that ecosystem load too:
  *
  *     return [
  *         'domain'       => 'smliser',

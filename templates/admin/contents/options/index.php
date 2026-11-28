@@ -26,10 +26,7 @@ unset( $menu_args['breadcrumbs'][0] );
                 <?php smliser_render_input_field( $field ); ?>
             <?php endforeach; ?>
 
-            <?php $favicon_field = $page_handler->favicon_field(); // Null under WordPress, which owns the site icon. ?>
-            <?php if ( null !== $favicon_field ) : ?>
-                <?php $this->render( 'admin.contents.options.favicon-field', [ 'field' => $favicon_field ] ); ?>
-            <?php endif; ?>
+            <?php $this->render( 'admin.contents.options.favicon-field', [ 'field' => $page_handler->favicon_field() ] ); ?>
         </div>
         <button type="submit" class="smliser-submit-button"><?php smliser_esc_html_e( 'Save' ); ?></button>
     </form>

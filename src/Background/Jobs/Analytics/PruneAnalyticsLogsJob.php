@@ -8,7 +8,7 @@
  *
  * ## Recommended schedule
  *
- *   Run weekly via cron or WordPress scheduled event.
+ *   Run weekly via the Scheduler.
  *
  * @author  Callistus Nwachukwu
  * @package SmartLicenseServer\Background\Jobs\Analytics

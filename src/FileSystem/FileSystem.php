@@ -2,8 +2,8 @@
 /**
  * FileSystem
  *
- * Provides a unified API for filesystem operations across different environments
- * (WordPress, Flysystem, native PHP) by proxying every call to the adapter it
+ * Provides a unified API for filesystem operations across different backends
+ * (native PHP, Flysystem, ...) by proxying every call to the adapter it
  * was built with.
  *
  * @package SmartLicenseServer\FileSystem

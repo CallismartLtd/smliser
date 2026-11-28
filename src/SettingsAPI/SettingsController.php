@@ -80,7 +80,7 @@ class SettingsController {
 				'success' => true,
 				'data'    => [
 					'message'     => smliser__( 'Settings updated successfully.' ),
-					'favicon_url' => $this->favicon->is_managed_by_wordpress() ? '' : $this->favicon->url()->url(),
+					'favicon_url' => $this->favicon->url()->url(),
 				]
 			] );
 		} catch ( RequestException $e ) {
@@ -376,18 +376,13 @@ class SettingsController {
 	/**
 	 * The site favicon posted with the general settings, validated.
 	 *
-	 * Null when no file was chosen, and always under WordPress, where the
-	 * WordPress site icon applies.
+	 * Null when no file was chosen.
 	 *
 	 * @param Request $request
 	 * @return UploadedFile|null
 	 * @throws RequestException When the file is not an acceptable icon.
 	 */
 	private function favicon_upload( Request $request ) : ?UploadedFile {
-		if ( $this->favicon->is_managed_by_wordpress() ) {
-			return null;
-		}
-
 		$file = $request->get_file( SiteFavicon::UPLOAD_FIELD );
 
 		// An empty file input is still posted, as "no file".
@@ -412,8 +407,7 @@ class SettingsController {
 	 * @return bool
 	 */
 	private function wants_favicon_removed( Request $request ) : bool {
-		return ! $this->favicon->is_managed_by_wordpress()
-			&& '1' === (string) $request->get( SiteFavicon::REMOVE_FIELD, '' );
+		return '1' === (string) $request->get( SiteFavicon::REMOVE_FIELD, '' );
 	}
 
 	/**

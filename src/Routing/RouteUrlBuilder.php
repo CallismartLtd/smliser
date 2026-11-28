@@ -12,11 +12,6 @@ namespace SmartLicenseServer\Routing;
 /**
  * Renders a route's original pattern template back into a concrete URL path
  * given parameter values. Used by Router::url().
- *
- * Same algorithm as the WordPress adapter's RouteUrlBuilder — duplicated
- * rather than shared because the two operate on different Route types
- * (this one's Route has no pagename/extraVars/priority to speak of), but the
- * template-rendering logic itself doesn't depend on any of that.
  */
 final class RouteUrlBuilder {
 

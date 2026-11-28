@@ -2,8 +2,8 @@
 /**
  * Interface for cache adapters.
  *
- * Ensures a unified API for caching across different environments
- * (WordPress, Laravel, and pure PHP memory-based cache).
+ * Ensures a unified API for caching across different backends
+ * (APCu, Redis, Memcached, SQLite and an in-memory runtime cache).
  *
  * @author Callistus Nwachukwu
  * @since 0.2.0
@@ -139,7 +139,7 @@ interface CacheAdapterInterface extends ServiceProviderInterface {
 	 * Tells whether a value written in one request can be read in the next.
 	 *
 	 * False for a cache that lives only as long as the request (the runtime
-	 * adapter, or WordPress without a persistent object cache). Anything
+	 * adapter). Anything
 	 * that must outlive the request, such as an invitation, needs true.
 	 * This says what the adapter is built to do; Site Health's probe checks
 	 * that the configured backend really keeps values.

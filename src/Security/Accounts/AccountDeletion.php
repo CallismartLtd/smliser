@@ -53,9 +53,8 @@ use Throwable;
  * the security log and job history are the site's audit trail, and refer
  * to the user only by ID and email address.
  *
- * There is no soft-delete: a "delete scheduled" status exists only for
- * WordPress users removed from WordPress, without a purge that would
- * finish the job, so deleting here is immediate and final.
+ * There is no soft-delete: the "delete scheduled" status has no purge
+ * that would finish the job, so deleting here is immediate and final.
  */
 class AccountDeletion {
 

@@ -2,10 +2,9 @@
 /**
  * The base exception class for the Smart License Server.
  *
- * A structured, throwable error container modelled after WP_Error.
+ * A structured, throwable error container.
  * Supports multiple error codes, per-code messages and data, exception
- * chaining, WP_Error interop, and environment-aware rendering for both
- * HTTP and CLI contexts.
+ * chaining, and environment-aware rendering for both HTTP and CLI contexts.
  *
  * @author  Callistus Nwachukwu <admin@callismart.com.ng>
  * @package SmartLicenseServer\Exceptions
@@ -17,7 +16,7 @@ namespace SmartLicenseServer\Exceptions;
 use Exception as PHPException;
 
 /**
- * Structured, throwable error container with WP_Error compatibility.
+ * Structured, throwable error container.
  */
 class Exception extends PHPException {
 
@@ -250,66 +249,23 @@ class Exception extends PHPException {
 	*/
 
 	/**
-	 * Merge errors from another exception or WP_Error into this instance.
+	 * Merge errors from another exception into this instance.
 	 *
-	 * @param self|\WP_Error $error
+	 * @param self $error
 	 * @return static Fluent.
 	 */
-	public function merge_from( self|\WP_Error $error ) : static {
+	public function merge_from( self $error ) : static {
 		static::copy_errors( $error, $this );
 		return $this;
 	}
 
 	/**
-	 * Export errors from this instance into another exception or WP_Error.
+	 * Export errors from this instance into another exception.
 	 *
-	 * @param self|\WP_Error $error
+	 * @param self $error
 	 */
-	public function export_to( self|\WP_Error $error ) : void {
+	public function export_to( self $error ) : void {
 		static::copy_errors( $this, $error );
-	}
-
-	/**
-	 * Create an Exception from a WP_Error.
-	 *
-	 * @param \WP_Error $wp_error
-	 * @return static
-	 */
-	public static function from_wp_error( \WP_Error $wp_error ) : static {
-		$exception = new static();
-		static::copy_errors( $wp_error, $exception );
-		return $exception;
-	}
-
-	/**
-	 * Convert this exception to a WP_Error.
-	 *
-	 * @return \WP_Error
-	 * @throws \RuntimeException In non-WordPress environments.
-	 */
-	public function to_wp_error() : \WP_Error {
-		if ( ! class_exists( \WP_Error::class ) ) {
-			throw new \RuntimeException( 'WP_Error class is not available.' );
-		}
-
-		$wp_error = new \WP_Error();
-
-		foreach ( $this->get_error_codes() as $code ) {
-			foreach ( $this->get_error_messages( $code ) as $message ) {
-				$wp_error->add( $code, $message );
-			}
-
-			foreach ( $this->get_all_error_data( $code ) as $datum ) {
-				$wp_error->add_data( $datum, $code );
-			}
-		}
-
-		// Fallback: if no structured message was set, use PHP exception message.
-		if ( empty( $wp_error->get_error_messages() ) && $this->getMessage() ) {
-			$wp_error->add( $this->get_error_code() ?: 'exception', $this->getMessage() );
-		}
-
-		return $wp_error;
 	}
 
 	/*
@@ -354,37 +310,19 @@ class Exception extends PHPException {
 	*/
 
 	/**
-	 * Copy all errors and data from one error object to another.
+	 * Copy all errors and data from one exception to another.
 	 *
-	 * Works transparently across Exception and WP_Error instances.
-	 *
-	 * @param self|\WP_Error $from
-	 * @param self|\WP_Error $to
+	 * @param self $from
+	 * @param self $to
 	 */
-	protected static function copy_errors( self|\WP_Error $from, self|\WP_Error $to ) : void {
-		$codes = method_exists( $from, 'get_error_codes' ) ? $from->get_error_codes() : [];
-
-		foreach ( $codes as $code ) {
-			$messages = method_exists( $from, 'get_error_messages' )
-				? $from->get_error_messages( $code )
-				: [];
-
-			foreach ( (array) $messages as $message ) {
-				if ( method_exists( $to, 'add' ) ) {
-					$to->add( $code, $message );
-				}
+	protected static function copy_errors( self $from, self $to ) : void {
+		foreach ( $from->get_error_codes() as $code ) {
+			foreach ( $from->get_error_messages( $code ) as $message ) {
+				$to->add( $code, $message );
 			}
 
-			$data = method_exists( $from, 'get_all_error_data' )
-				? $from->get_all_error_data( $code )
-				: ( method_exists( $from, 'get_error_data' )
-					? [ $from->get_error_data( $code ) ]
-					: [] );
-
-			foreach ( (array) $data as $datum ) {
-				if ( method_exists( $to, 'add_data' ) ) {
-					$to->add_data( $datum, $code );
-				}
+			foreach ( $from->get_all_error_data( $code ) as $datum ) {
+				$to->add_data( $datum, $code );
 			}
 		}
 	}

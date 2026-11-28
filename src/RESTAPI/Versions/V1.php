@@ -29,12 +29,10 @@ use SmartLicenseServer\RESTAPI\RESTVersionInterface;
  *
  * Route patterns use the shared SmartLicenseServer\Routing\RoutePattern DSL
  * ({name}, {name:constraint}, {name:alias}) rather than raw PCRE named-capture
- * regex — the same syntax the WordPress pretty-URL router and the standalone
- * environment's RouteManager both compile. Whichever environment registers
+ * regex — the same syntax the application router compiles. Whatever registers
  * these routes is responsible for compiling `route` into whatever its own
- * dispatch mechanism expects (e.g. RESTAPI::register_rest_routes() compiles
- * to PCRE named groups for register_rest_route()); this class carries no
- * knowledge of that translation.
+ * dispatch mechanism expects; this class carries no knowledge of that
+ * translation.
  *
  * Route description (available routes, categories, per-route OPTIONS data)
  * is handled by SmartLicenseServer\RESTAPI\RouteCatalog, which consumes
@@ -223,8 +221,7 @@ class V1 implements RESTVersionInterface {
 	 * Get all route definitions for the API.
 	 *
 	 * Returns a structured array of route configurations that can be consumed
-	 * and registered by any supported environment implementation
-	 * (WordPress, Laravel, custom PHP router, etc.).
+	 * and registered by the application router.
 	 *
 	 * Each route definition contains the following keys:
 	 *
@@ -260,9 +257,7 @@ class V1 implements RESTVersionInterface {
 	 *
 	 * - middleware (array)
 	 *      Middleware class names (MiddlewareInterface) run before the
-	 *      guard, outermost first, e.g. to rate-limit the route. Applied
-	 *      by the standalone environment; the WordPress environment does
-	 *      not run route middleware.
+	 *      guard, outermost first, e.g. to rate-limit the route.
 	 *
 	 * - args (array)
 	 *      Definition of expected route parameters including type,

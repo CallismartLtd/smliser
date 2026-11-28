@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-28 16:56+0000\n"
+"POT-Creation-Date: 2026-11-28 17:26+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Français (France)\n"
 "Language: fr_FR\n"
@@ -180,7 +180,7 @@ msgid "#ffffff"
 msgstr "#ffffff"
 
 #. translators: 1: number of sites the license is activated on, 2: number of sites it allows.
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:289 src/ClientDashboard/ContentHandlers/LicensesPage.php:334
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:289 src/ClientDashboard/ContentHandlers/LicensesPage.php:335
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d sur %2$d"
@@ -351,7 +351,7 @@ msgstr "%d sur %d tâches planifiées ont plus de %d minutes de retard : %s."
 
 #. translators: 1: sites the license is activated on, 2: the most it may be activated on.
 #. translators: %d: number of sites the license is activated on; the license allows any number.
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:289 src/ClientDashboard/ContentHandlers/LicensesPage.php:330
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:289 src/ClientDashboard/ContentHandlers/LicensesPage.php:331
 #, php-format
 msgid "%d of unlimited"
 msgstr "%d sur illimité"
@@ -441,7 +441,8 @@ msgstr "%s %s est à jour ; rien ne serait installé."
 msgid "%s (application directory only — database size could not be determined)"
 msgstr "%s (répertoire de l’application uniquement — la taille de la base de données n’a pas pu être déterminée)"
 
-#: themes/default/templates/pages/client/organization.php:27
+#. translators: %s: the signed-in user's display name, in the list of who they can act for.
+#: src/ClientDashboard/Page/Dispatcher.php:267 themes/default/templates/pages/client/organization.php:27
 #, php-format
 msgid "%s (you)"
 msgstr "%s (vous)"
@@ -1185,7 +1186,7 @@ msgstr "La lecture de test APCu a renvoyé des données inattendues — la valeu
 msgid "APCu probe write failed. Shared memory may be full or misconfigured."
 msgstr "Échec de l’écriture de test APCu. La mémoire partagée est peut-être pleine ou mal configurée."
 
-#: themes/default/templates/pages/client/overview.php:30
+#: themes/default/templates/pages/client/overview.php:58
 msgid "API"
 msgstr "API"
 
@@ -1311,7 +1312,7 @@ msgstr "Ratio accès/téléchargements :"
 msgid "Accesses"
 msgstr "Accès"
 
-#: src/ClientDashboard/ContentHandlers/AccountPage.php:56 src/ClientDashboard/ContentHandlers/AccountPage.php:129 themes/default/templates/frames/client-dashboard.php:59 themes/default/templates/pages/client/overview.php:17
+#: src/ClientDashboard/ContentHandlers/AccountPage.php:57 src/ClientDashboard/ContentHandlers/AccountPage.php:130 themes/default/templates/frames/client-dashboard.php:59 themes/default/templates/pages/client/overview.php:35
 msgid "Account"
 msgstr "Compte"
 
@@ -1355,7 +1356,7 @@ msgstr "Aperçu des comptes"
 msgid "Accounts overview"
 msgstr "Aperçu des comptes"
 
-#: themes/default/templates/frames/client-dashboard.php:75 themes/default/templates/frames/client-dashboard.php:84
+#: themes/default/templates/frames/client-dashboard.php:75 themes/default/templates/frames/client-dashboard.php:84 themes/default/templates/pages/client/overview.php:43
 msgid "Acting as"
 msgstr "Agit en tant que"
 
@@ -1956,7 +1957,7 @@ msgstr "Classe d’application introuvable pour le type « %s »."
 msgid "App data not found"
 msgstr "Données de l’application introuvables"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:75 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:341 themes/default/templates/pages/client/app-license.php:78
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:75 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:341 src/ClientDashboard/ContentHandlers/OverviewPage.php:117 themes/default/templates/pages/client/app-license.php:78
 msgid "App licenses"
 msgstr "Licences des applications"
 
@@ -1964,7 +1965,7 @@ msgstr "Licences des applications"
 msgid "App monetization"
 msgstr "Monétisation de l’application"
 
-#: src/ClientDashboard/ContentHandlers/LicensesPage.php:302 src/ClientDashboard/ContentHandlers/LicensesPage.php:389
+#: src/ClientDashboard/ContentHandlers/LicensesPage.php:303 src/ClientDashboard/ContentHandlers/LicensesPage.php:390
 msgid "App no longer available"
 msgstr "Application plus disponible"
 
@@ -2068,7 +2069,8 @@ msgstr "Approuvées (%d)"
 msgid "Approved. License #%d was issued and is being emailed to %s."
 msgstr "Approuvée. La licence n° %d a été émise et est envoyée par e-mail à %s."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:88 src/Schema/Definitions/AppsSchema.php:29 templates/admin/contents/broadcasts/index.php:53 templates/admin/contents/broadcasts/search.php:40
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:88 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:29 templates/admin/contents/broadcasts/index.php:53
+#: templates/admin/contents/broadcasts/search.php:40
 msgid "Apps"
 msgstr "Applications"
 
@@ -2143,7 +2145,7 @@ msgstr "Tableau"
 msgid "Artifact File Name:"
 msgstr "Nom du fichier de l’artefact :"
 
-#: src/FileSystem/DownloadsApi/FileRequestController.php:131
+#: src/FileSystem/DownloadsApi/FileRequestController.php:132
 msgid "Artifact file name is required."
 msgstr "Le nom du fichier de l’artefact est requis."
 
@@ -2177,7 +2179,7 @@ msgstr "Interrogation de %s pour ses applications %s."
 msgid "Asking %s for the release."
 msgstr "Interrogation de %s pour la version."
 
-#: src/FileSystem/DownloadsApi/FileRequestController.php:548
+#: src/FileSystem/DownloadsApi/FileRequestController.php:569
 msgid "Asset URL is required."
 msgstr "L’URL de la ressource est requise."
 
@@ -2590,7 +2592,7 @@ msgstr "Acheter"
 msgid "Buy %s — %s"
 msgstr "Acheter %s — %s"
 
-#: src/ClientDashboard/ContentHandlers/LicensesPage.php:371
+#: src/ClientDashboard/ContentHandlers/LicensesPage.php:372
 msgid "Buy again"
 msgstr "Racheter"
 
@@ -3197,7 +3199,7 @@ msgstr "Confirmer le mot de passe"
 msgid "Confirm password"
 msgstr "Confirmer le mot de passe"
 
-#: src/ClientDashboard/ActionHandlers/LicenseActions.php:66
+#: src/ClientDashboard/ActionHandlers/LicenseActions.php:75
 msgid "Confirm that you want to deactivate this license on every site."
 msgstr "Confirmez que vous voulez désactiver cette licence sur tous les sites."
 
@@ -4221,7 +4223,7 @@ msgstr "Nom affiché"
 msgid "Document Download URL(public)"
 msgstr "URL de téléchargement du document (publique)"
 
-#: themes/default/templates/partials/header.php:13
+#: themes/default/templates/pages/client/overview.php:60 themes/default/templates/partials/header.php:13
 msgid "Documentation"
 msgstr "Documentation"
 
@@ -5242,7 +5244,7 @@ msgstr "Nom du fichier"
 msgid "File not readable"
 msgstr "Fichier illisible"
 
-#: src/FileSystem/DownloadsApi/FileRequestController.php:584
+#: src/FileSystem/DownloadsApi/FileRequestController.php:605
 msgid "File path is required."
 msgstr "Le chemin du fichier est requis."
 
@@ -6429,7 +6431,7 @@ msgstr "Émettre des licences"
 msgid "Issued"
 msgstr "Émise"
 
-#: src/ClientDashboard/ContentHandlers/LicensesPage.php:242
+#: src/ClientDashboard/ContentHandlers/LicensesPage.php:243
 msgid "Issued directly"
 msgstr "Émise directement"
 
@@ -6824,7 +6826,7 @@ msgstr "Clé de licence"
 msgid "License key or licensee email"
 msgstr "Clé de licence ou e-mail du titulaire"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:345 src/ClientDashboard/ContentHandlers/LicensesPage.php:214
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:345 src/ClientDashboard/ContentHandlers/LicensesPage.php:215
 msgid "License not found"
 msgstr "Licence introuvable"
 
@@ -7242,7 +7244,7 @@ msgstr "Le corps du message ne peut pas être vide."
 msgid "Message for visitors"
 msgstr "Message pour les visiteurs"
 
-#: src/ClientDashboard/ContentHandlers/PurchasesPage.php:93
+#: src/ClientDashboard/ContentHandlers/PurchasesPage.php:94
 msgid "Message from the seller"
 msgstr "Message du vendeur"
 
@@ -7449,11 +7451,11 @@ msgstr "Texte atténué"
 msgid "My Awesome Plugin — Pro Plan"
 msgstr "My Awesome Plugin — Offre Pro"
 
-#: src/ClientDashboard/ContentHandlers/LicensesPage.php:93 src/ClientDashboard/ContentHandlers/LicensesPage.php:210 themes/default/templates/pages/client/license.php:105
+#: src/ClientDashboard/ContentHandlers/LicensesPage.php:94 src/ClientDashboard/ContentHandlers/LicensesPage.php:211 src/ClientDashboard/ContentHandlers/OverviewPage.php:114 themes/default/templates/pages/client/license.php:105
 msgid "My licenses"
 msgstr "Mes licences"
 
-#: src/ClientDashboard/ContentHandlers/PurchasesPage.php:50
+#: src/ClientDashboard/ContentHandlers/OverviewPage.php:115 src/ClientDashboard/ContentHandlers/PurchasesPage.php:51
 msgid "My purchases"
 msgstr "Mes achats"
 
@@ -7517,7 +7519,7 @@ msgstr "Nécessite l’application %s"
 msgid "Network Error"
 msgstr "Erreur réseau"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:306
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307
 msgid "Never"
 msgstr "Jamais"
 
@@ -8084,7 +8086,7 @@ msgstr "Non recommandé en production."
 msgid "Not reported"
 msgstr "Non communiqué"
 
-#: src/ClientDashboard/ContentHandlers/LicensesPage.php:247
+#: src/ClientDashboard/ContentHandlers/LicensesPage.php:248
 msgid "Not set"
 msgstr "Non défini"
 
@@ -8452,7 +8454,7 @@ msgid "Organization name"
 msgstr "Nom de l’organisation"
 
 #: src/Admin/ContentHandlers/AccessControlPage.php:892 src/Admin/ContentHandlers/AccessControlPage.php:931 src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/AccessControlPage.php:1002
-#: src/ClientDashboard/ContentHandlers/OrganizationsPage.php:55 src/Schema/Definitions/OrganizationsSchema.php:18
+#: src/ClientDashboard/ContentHandlers/OrganizationsPage.php:56 src/Schema/Definitions/OrganizationsSchema.php:18
 msgid "Organizations"
 msgstr "Organisations"
 
@@ -8472,8 +8474,8 @@ msgstr "Autres fichiers"
 msgid "Other files of an app are not signed by this site. Developers who want them verified sign them with their own key."
 msgstr "Les autres fichiers d’une application ne sont pas signés par ce site. Les développeurs qui souhaitent les faire vérifier les signent avec leur propre clé."
 
-#: src/Admin/ContentHandlers/DashboardPage.php:617 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:341 src/ClientDashboard/ContentHandlers/OverviewPage.php:43 templates/admin/contents/index.php:43
-#: templates/admin/contents/license/view.php:107
+#: src/Admin/ContentHandlers/DashboardPage.php:617 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:341 src/ClientDashboard/ContentHandlers/OverviewPage.php:69 src/ClientDashboard/Page/Dispatcher.php:334
+#: src/ClientDashboard/Page/Dispatcher.php:340 templates/admin/contents/index.php:43 templates/admin/contents/license/view.php:107
 msgid "Overview"
 msgstr "Aperçu"
 
@@ -9372,7 +9374,7 @@ msgstr "Prêt"
 msgid "Ready to install"
 msgstr "Prêt à installer"
 
-#: src/ClientDashboard/ContentHandlers/PurchasesPage.php:93 src/Email/Templates/Apps/AppStatusChangedEmail.php:90 src/Email/Templates/Apps/AppStatusChangedEmail.php:202 src/Email/Templates/Licenses/LicenseSuspendedEmail.php:69
+#: src/ClientDashboard/ContentHandlers/PurchasesPage.php:94 src/Email/Templates/Apps/AppStatusChangedEmail.php:90 src/Email/Templates/Apps/AppStatusChangedEmail.php:202 src/Email/Templates/Licenses/LicenseSuspendedEmail.php:69
 #: src/Email/Templates/Licenses/LicenseSuspendedEmail.php:169 src/Email/Templates/Monetization/PaymentFailedEmail.php:106 src/Email/Templates/Monetization/PaymentFailedEmail.php:234 src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:87
 #: src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:223
 msgid "Reason"
@@ -9921,7 +9923,7 @@ msgstr "Révoquer l’invitation envoyée à %s ?"
 msgid "Revoking a license needs the monetization.license.revoke capability."
 msgstr "La révocation d’une licence nécessite la capacité monetization.license.revoke."
 
-#: themes/default/templates/pages/client/organization.php:80 themes/default/templates/pages/client/overview.php:25
+#: themes/default/templates/pages/client/organization.php:80
 msgid "Role"
 msgstr "Rôle"
 
@@ -9965,6 +9967,12 @@ msgstr "Le slug du rôle doit être défini"
 #: templates/admin/contents/accounts/access-control-form.php:185
 msgid "Role:"
 msgstr "Rôle :"
+
+#. translators: %s: the user's role, e.g. "Resource owner".
+#: themes/default/templates/pages/client/overview.php:46
+#, php-format
+msgid "Role: %s"
+msgstr "Rôle : %s"
 
 #: src/Schema/Definitions/RolesSchema.php:22
 msgid "Roles"
@@ -10390,7 +10398,7 @@ msgstr "Les mises à jour de sécurité ne peuvent pas s’installer d’elles-m
 msgid "See Tools → Signing Key for how to set %s."
 msgstr "Voir Outils → Clé de signature pour savoir comment définir %s."
 
-#: src/ClientDashboard/ContentHandlers/LicensesPage.php:374 themes/default/templates/pages/repository/app.php:59
+#: src/ClientDashboard/ContentHandlers/LicensesPage.php:375 themes/default/templates/pages/repository/app.php:59
 msgid "See pricing"
 msgstr "Voir les tarifs"
 
@@ -11473,6 +11481,10 @@ msgstr "Passez à un autre thème installé ou réinstallez ce thème."
 #: themes/default/templates/pages/client/organizations.php:82
 msgid "Switch to it"
 msgstr "Y basculer"
+
+#: themes/default/templates/pages/client/overview.php:26
+msgid "Switch to my personal account"
+msgstr "Passer à mon compte personnel"
 
 #: src/ClientDashboard/ActionHandlers/OrganizationActions.php:355
 msgid "Switch to the organization first."
@@ -12596,7 +12608,7 @@ msgstr "La licence est déjà activée sur %s."
 msgid "The license is already deactivated. Its owner must resolve it."
 msgstr "La licence est déjà désactivée. Son propriétaire doit régler la situation."
 
-#: src/ClientDashboard/ActionHandlers/LicenseActions.php:94
+#: src/ClientDashboard/ActionHandlers/LicenseActions.php:103
 msgid "The license is deactivated. It is refused on every site until the app's owner or an administrator reactivates it."
 msgstr "La licence est désactivée. Elle est refusée sur tous les sites jusqu'à ce que le propriétaire de l'application ou un administrateur la réactive."
 
@@ -13020,7 +13032,7 @@ msgstr "Le programme « %s » n’a pas pu être lancé."
 msgid "The provided API key or token is incorrect or expired."
 msgstr "La clé d’API ou le jeton fourni est incorrect ou a expiré."
 
-#: src/FileSystem/DownloadsApi/FileRequestController.php:554
+#: src/FileSystem/DownloadsApi/FileRequestController.php:575
 msgid "The provided URL is not valid."
 msgstr "L’URL fournie n’est pas valide."
 
@@ -13969,6 +13981,10 @@ msgstr "Cette configuration d’authentificateur a déjà été utilisée."
 msgid "This authenticator setup has expired. Start again."
 msgstr "Cette configuration d’authentificateur a expiré. Recommencez."
 
+#: src/ClientDashboard/ClientContext.php:149
+msgid "This belongs to your personal account. Switch back to your personal account to use it."
+msgstr "Ceci appartient à votre compte personnel. Revenez à votre compte personnel pour l’utiliser."
+
 #: assets/js/admin/purchase-review.js:122
 msgid "This browser cannot show the PDF here. Use Download to open it."
 msgstr "Ce navigateur ne peut pas afficher le PDF ici. Utilisez Télécharger pour l’ouvrir."
@@ -14103,20 +14119,20 @@ msgstr "Ceci est un e-mail de test automatique envoyé depuis {{app_name}} pour 
 msgid "This license cannot be suspended."
 msgstr "Cette licence ne peut pas être suspendue."
 
-#: src/ClientDashboard/ContentHandlers/LicensesPage.php:208
+#: src/ClientDashboard/ContentHandlers/LicensesPage.php:209
 msgid "This license does not exist, or it is not linked to your account."
 msgstr "Cette licence n'existe pas ou n'est pas liée à votre compte."
 
-#: src/ClientDashboard/ActionHandlers/LicenseActions.php:62 src/ClientDashboard/AppOwnerScope.php:169 src/Monetization/Controller.php:289 src/Monetization/Controller.php:468
+#: src/ClientDashboard/ActionHandlers/LicenseActions.php:71 src/ClientDashboard/AppOwnerScope.php:169 src/Monetization/Controller.php:289 src/Monetization/Controller.php:468
 #: src/Monetization/Controller.php:515 src/Monetization/LicenseAppAccess.php:53
 msgid "This license does not exist."
 msgstr "Cette licence n’existe pas."
 
-#: src/ClientDashboard/ActionHandlers/LicenseActions.php:70
+#: src/ClientDashboard/ActionHandlers/LicenseActions.php:79
 msgid "This license is already deactivated. Only the app's owner or an administrator can reactivate it."
 msgstr "Cette licence est déjà désactivée. Seul le propriétaire de l'application ou un administrateur peut la réactiver."
 
-#: src/ClientDashboard/ActionHandlers/LicenseActions.php:74
+#: src/ClientDashboard/ActionHandlers/LicenseActions.php:83
 msgid "This license is already refused on every site, so there is nothing to deactivate. Contact the app's owner about it."
 msgstr "Cette licence est déjà refusée sur tous les sites ; il n'y a donc rien à désactiver. Contactez le propriétaire de l'application à ce sujet."
 
@@ -14629,7 +14645,7 @@ msgstr "Impossible d’inspecter"
 msgid "Unable to inspect the active database connection."
 msgstr "Impossible d’inspecter la connexion active à la base de données."
 
-#: src/ClientDashboard/ActionHandlers/LicenseActions.php:80 src/RESTAPI/Handlers/Licenses.php:269
+#: src/ClientDashboard/ActionHandlers/LicenseActions.php:89 src/RESTAPI/Handlers/Licenses.php:269
 msgid "Unable to process this request at the moment."
 msgstr "Impossible de traiter cette requête pour le moment."
 
@@ -15508,7 +15524,8 @@ msgstr "La version {{new_version}} de {{product_name}} est disponible."
 msgid "Version:"
 msgstr "Version :"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:753 templates/admin/contents/system/queues.php:191 templates/admin/contents/system/queues.php:219 assets/js/admin/repository-browser.js:726
+#: src/Admin/ContentHandlers/RepositoryPage.php:753 templates/admin/contents/system/queues.php:191 templates/admin/contents/system/queues.php:219 themes/default/templates/pages/client/overview.php:53
+#: assets/js/admin/repository-browser.js:726
 msgid "View"
 msgstr "Voir"
 
@@ -15683,7 +15700,7 @@ msgstr "Chaque semaine le "
 msgid "Welcome"
 msgstr "Bienvenue"
 
-#: src/Auth/ActionHandlers/AuthManagement.php:176 src/Auth/ActionHandlers/AuthManagement.php:305 src/Auth/ActionHandlers/AuthManagement.php:390 themes/default/templates/pages/client/overview.php:13
+#: src/Auth/ActionHandlers/AuthManagement.php:176 src/Auth/ActionHandlers/AuthManagement.php:305 src/Auth/ActionHandlers/AuthManagement.php:390 themes/default/templates/pages/client/overview.php:31
 #, php-format
 msgid "Welcome back, %s."
 msgstr "Bon retour, %s."
@@ -15997,10 +16014,15 @@ msgstr "Vous devez fournir l’ID ou le slug de l’extension."
 msgid "You must provide either the theme ID or the theme slug."
 msgstr "Vous devez fournir l’ID ou le slug du thème."
 
-#: src/ClientDashboard/ActionHandlers/ContextSwitch.php:73
+#. translators: %s: organization name.
+#: src/ClientDashboard/ActionHandlers/ContextSwitch.php:76
 #, php-format
 msgid "You now act for %s."
 msgstr "Vous agissez désormais pour %s."
+
+#: src/ClientDashboard/ActionHandlers/ContextSwitch.php:74
+msgid "You now act for your personal account."
+msgstr "Vous agissez désormais pour votre compte personnel."
 
 #. translators: %s: email address.
 #: themes/default/templates/pages/client/account.php:51
@@ -16318,6 +16340,10 @@ msgstr "Votre paiement de {{amount}} {{currency}} du {{payment_date}} n’a pas 
 msgid "Your payment receipt is being reviewed. Your license follows once the payment is confirmed."
 msgstr "Votre justificatif de paiement est en cours d’examen. Votre licence suivra une fois le paiement confirmé."
 
+#: themes/default/templates/pages/client/overview.php:44
+msgid "Your personal account"
+msgstr "Votre compte personnel"
+
 #: src/ClientDashboard/ActionHandlers/AccountManagement.php:109
 msgid "Your profile could not be saved. Please try again."
 msgstr "Votre profil n’a pas pu être enregistré. Veuillez réessayer."
@@ -16380,7 +16406,7 @@ msgstr "Votre session ou votre jeton d’authentification a expiré. Veuillez vo
 msgid "Your session security token is missing or has expired. Reload the page and try again."
 msgstr "Le jeton de sécurité de votre session est manquant ou a expiré. Rechargez la page et réessayez."
 
-#: themes/default/templates/pages/client/overview.php:31
+#: themes/default/templates/pages/client/overview.php:59
 msgid "Your software talks to this server through the REST API."
 msgstr "Votre logiciel communique avec ce serveur via l’API REST."
 
@@ -16603,7 +16629,7 @@ msgstr "est un type intégré avec une valeur par défaut"
 msgid "leads outside the app"
 msgstr "mène en dehors de l’application"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:320 src/ClientDashboard/ContentHandlers/LicensesPage.php:221
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:320 src/ClientDashboard/ContentHandlers/LicensesPage.php:222
 msgctxt "license event"
 msgid "Activated"
 msgstr "Activée"
@@ -16613,7 +16639,7 @@ msgctxt "license event"
 msgid "Deactivated"
 msgstr "Désactivée"
 
-#: src/ClientDashboard/ContentHandlers/LicensesPage.php:223
+#: src/ClientDashboard/ContentHandlers/LicensesPage.php:224
 msgctxt "license event"
 msgid "License deactivated"
 msgstr "Licence désactivée"
@@ -16628,7 +16654,7 @@ msgctxt "license event"
 msgid "Status changed"
 msgstr "Statut modifié"
 
-#: src/ClientDashboard/ContentHandlers/LicensesPage.php:222
+#: src/ClientDashboard/ContentHandlers/LicensesPage.php:223
 msgctxt "license event"
 msgid "Uninstalled"
 msgstr "Désinstallé"

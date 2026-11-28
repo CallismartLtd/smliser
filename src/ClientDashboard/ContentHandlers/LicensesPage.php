@@ -13,7 +13,7 @@ namespace SmartLicenseServer\ClientDashboard\ContentHandlers;
 use DateTimeImmutable;
 use DateTimeZone;
 use SmartLicenseServer\Analytics\RepositoryAnalytics;
-use SmartLicenseServer\ClientDashboard\Contracts\ClientPageInterface;
+use SmartLicenseServer\ClientDashboard\Contracts\PersonalOnlyPageInterface;
 use SmartLicenseServer\ClientDashboard\LicenseHolderPolicy;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URLManager;
@@ -28,7 +28,8 @@ use SmartLicenseServer\Monetization\PricingTier;
 use SmartLicenseServer\Security\Context\Guard;
 
 /**
- * My licenses: the licenses linked to the signed-in user (a personal page).
+ * My licenses: the licenses linked to the signed-in user (a personal-only
+ * page: hidden while the user acts for an organization, see ClientContext).
  *
  * Licenses are linked when issued to the account, or to the account's
  * email address once it is verified (LicenseHolderPolicy). Each has its key
@@ -43,7 +44,7 @@ use SmartLicenseServer\Security\Context\Guard;
  * Sites are read-only here: a license holder never frees a site, and
  * cannot reactivate a license. They may deactivate it (LicenseActions).
  */
-final class LicensesPage implements ClientPageInterface {
+final class LicensesPage implements PersonalOnlyPageInterface {
 	use PersonalPageTrait;
 
 	/**
@@ -94,7 +95,7 @@ final class LicensesPage implements ClientPageInterface {
 			'slug'       => 'licenses',
 			'handler'    => $this,
 			'icon'       => 'ti ti-certificate',
-			'visibility' => fn () : bool => $this->is_visible(),
+			'visibility' => fn () : bool => $this->is_personal_visible(),
 		];
 	}
 
@@ -131,7 +132,7 @@ final class LicensesPage implements ClientPageInterface {
 			return $this->license( $request );
 		}
 
-		$user     = $this->current_user();
+		$user     = $this->personal_user();
 		$verified = (bool) $user?->is_email_verified();
 		$statuses = License::get_status_labels();
 		$apps     = $verified ? $this->app_names() : [];
@@ -199,7 +200,7 @@ final class LicensesPage implements ClientPageInterface {
 	 * @return View
 	 */
 	private function license( Request $request ) : View {
-		$license = LicenseHolderPolicy::find( (int) $request->get( 'license', 0 ), $this->current_user() );
+		$license = LicenseHolderPolicy::find( (int) $request->get( 'license', 0 ), $this->personal_user() );
 
 		if ( null === $license ) {
 			return View::make(
@@ -249,7 +250,7 @@ final class LicensesPage implements ClientPageInterface {
 			'source'         => $source,
 			'reference'      => $license->get_external_ref(),
 			'app_url'        => $app instanceof AbstractHostedApp && $app->is_active() ? $app->get_url()->url() : '',
-			'can_deactivate' => LicenseHolderPolicy::can_deactivate( $license, $this->current_user() ),
+			'can_deactivate' => LicenseHolderPolicy::can_deactivate( $license, $this->personal_user() ),
 		];
 
 		return View::make(
@@ -383,7 +384,7 @@ final class LicensesPage implements ClientPageInterface {
 		if ( null === $this->app_names ) {
 			$this->app_names = [];
 
-			foreach ( License::get_app_props_for_user( (int) $this->current_user()?->get_id() ) as $prop ) {
+			foreach ( License::get_app_props_for_user( (int) $this->personal_user()?->get_id() ) as $prop ) {
 				[ $type, $slug ]           = array_pad( explode( '/', $prop, 2 ), 2, '' );
 				$app                       = '' !== $type && '' !== $slug ? HostedApplicationService::get_app_by_slug( $type, $slug ) : null;
 				$this->app_names[ $prop ]  = $app?->get_name() ?? smliser__( 'App no longer available' );

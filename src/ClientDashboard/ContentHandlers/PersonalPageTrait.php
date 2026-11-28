@@ -10,17 +10,22 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\ClientDashboard\ContentHandlers;
 
+use SmartLicenseServer\ClientDashboard\ClientContext;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Guard;
 
 /**
- * Shared by the client dashboard's personal pages.
+ * Shared by the client dashboard's pages about the signed-in person.
  *
- * A personal page shows the signed-in person's own things (their licenses,
- * their purchases) whoever they act for: the ownership context changes
- * what they manage, not what they own. It is shown to users only, not to
- * service accounts.
+ * Two kinds use it, shown to users only, not to service accounts:
+ *   - Account-wide pages (Account, Organizations): the person's account,
+ *     in every context. They read the user with current_user().
+ *   - Personal-only pages (My licenses, My purchases): what the person
+ *     holds as a buyer, in the personal context only. They implement
+ *     PersonalOnlyPageInterface, show with is_personal_visible() and read
+ *     the user with personal_user(), which is null while the user acts for
+ *     an organization (see ClientContext).
  *
  * Classes using it set $guard and $urlmanager.
  */
@@ -42,12 +47,31 @@ trait PersonalPageTrait {
 	}
 
 	/**
+	 * The signed-in user while they act for themselves; null in an
+	 * organization context, or for anyone else.
+	 *
+	 * @return User|null
+	 */
+	protected function personal_user() : ?User {
+		return ( new ClientContext( $this->guard ) )->personal_user();
+	}
+
+	/**
 	 * Whether the page shows: to signed-in users.
 	 *
 	 * @return bool
 	 */
 	public function is_visible() : bool {
 		return null !== $this->current_user();
+	}
+
+	/**
+	 * Whether a personal-only page shows: to signed-in users acting for themselves.
+	 *
+	 * @return bool
+	 */
+	public function is_personal_visible() : bool {
+		return null !== $this->personal_user();
 	}
 
 	/**

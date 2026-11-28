@@ -10,7 +10,7 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\ClientDashboard\ContentHandlers;
 
-use SmartLicenseServer\ClientDashboard\Contracts\ClientPageInterface;
+use SmartLicenseServer\ClientDashboard\Contracts\PersonalOnlyPageInterface;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Environments\Application\Theming\View;
@@ -20,7 +20,8 @@ use SmartLicenseServer\Monetization\PurchaseRequestService;
 use SmartLicenseServer\Security\Context\Guard;
 
 /**
- * My purchases: the signed-in user's purchase requests (a personal page).
+ * My purchases: the signed-in user's purchase requests (a personal-only
+ * page: hidden while the user acts for an organization, see ClientContext).
  *
  * The user's requests are those made while signed in, and, once their
  * email address is verified, those made as a guest with it
@@ -28,7 +29,7 @@ use SmartLicenseServer\Security\Context\Guard;
  * reviewer's message or reason, and the notes that were emailed to the
  * buyer; internal notes and the receipt are not shown.
  */
-final class PurchasesPage implements ClientPageInterface {
+final class PurchasesPage implements PersonalOnlyPageInterface {
 	use PersonalPageTrait;
 
 	/**
@@ -51,7 +52,7 @@ final class PurchasesPage implements ClientPageInterface {
 			'slug'       => 'purchases',
 			'handler'    => $this,
 			'icon'       => 'ti ti-receipt',
-			'visibility' => fn () : bool => $this->is_visible(),
+			'visibility' => fn () : bool => $this->is_personal_visible(),
 		];
 	}
 
@@ -78,7 +79,7 @@ final class PurchasesPage implements ClientPageInterface {
 	 * @return View
 	 */
 	public function purchases( Request $request ) : View {
-		$user   = $this->current_user();
+		$user   = $this->personal_user();
 		$result = $user ? PurchaseRequest::get_for_buyer( $user, (int) $request->get( 'paged', 1 ), 20 ) : [ 'items' => [], 'pagination' => [ 'page' => 1, 'limit' => 20, 'total' => 0, 'total_pages' => 0 ] ];
 
 		$purchases = array_map(

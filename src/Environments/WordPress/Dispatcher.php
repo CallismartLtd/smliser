@@ -189,14 +189,14 @@ class Dispatcher implements RequestDispatcherInterface {
 
 		return array_values( array_filter( array_map(
 			static fn( string $prefix ) : string => trim( $prefix, '/' ),
+			// Only routes that render no page. The client dashboard, the
+			// repository and the purchase pages are rendered by the theme
+			// system, which is the standalone app's only: not served here.
 			[
-				$urlmanager->client_dashboard_url_prefix(),
 				$this->admin_json_prefix(),
-				$urlmanager->repository_url_prefix(),
 				$urlmanager->downloads_url_prefix(),
 				$urlmanager->admin_downloads_url_prefix(),
 				$urlmanager->uploads_url_prefix(),
-				LocalProvider::PURCHASE_PATH,
 			]
 		) ) );
 	}
@@ -876,19 +876,6 @@ class Dispatcher implements RequestDispatcherInterface {
 		$this->guard( $request, 'manage_options' );
 
 		return $this->service( CacheRequestController::class )->reset_cache_adapter_settings( $request );
-	}
-
-	/**
-	 * Render the client dashboard the way the standalone app does
-	 * (ClientDashboard\Page\Dispatcher, ClientDashboardRegistry, the theme).
-	 *
-	 * @param Request $request
-	 * @return Response
-	 */
-	public function render_client_dashboard( Request $request ) : Response {
-		$this->refresh_script_token();
-
-		return $this->http()->dispatch( $request );
 	}
 
 	/*

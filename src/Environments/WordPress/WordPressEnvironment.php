@@ -358,11 +358,15 @@ class WordPressEnvironment extends Environment {
 		$this->container->get( RoutesManager::class )->register();
 
 		// Themes, extensions, updates and maintenance belong to the standalone app.
-		$admin_registry = $this->container->get( AdminDashboardRegistry::class );
-		$admin_registry->remove( 'modules' );
-		$admin_registry->remove_submenu( 'tools', 'updates' );
-		$admin_registry->remove_submenu( 'tools', 'maintenance' );
-		
+		// Deferred: building the admin registry needs WordPress' pluggable
+		// functions (wp_logout_url() -> wp_create_nonce()), loaded after plugins.
+		\add_action( 'init', function () : void {
+			$admin_registry = $this->container->get( AdminDashboardRegistry::class );
+			$admin_registry->remove( 'modules' );
+			$admin_registry->remove_submenu( 'tools', 'updates' );
+			$admin_registry->remove_submenu( 'tools', 'maintenance' );
+		}, 0 );
+
 		DataStore::set_database(
 			$this->container->get( Database::class )
 		);

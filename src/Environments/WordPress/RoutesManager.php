@@ -87,16 +87,8 @@ class RoutesManager {
 			handler: [Dispatcher::class, 'handle_uploads_dir_request']
 		);
 
-		/*
-		|------------------
-		| Client dashboard
-		|------------------
-		*/
-		$this->router->add(
-			pattern: $this->urlmanager->client_dashboard_url_prefix(),
-			pagename: $this->urlmanager->client_dashboard_url_prefix(),
-			handler: [ Dispatcher::class, 'render_client_dashboard' ]
-		);
+		// The client dashboard is rendered by the theme system, the standalone
+		// app's only: not served under WordPress.
 
 		/*
 		|-------------------------

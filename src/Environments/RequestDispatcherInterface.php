@@ -364,12 +364,4 @@ interface RequestDispatcherInterface {
 	 * @return Response
 	 */
 	public function handle_flush_expired_cache_request( Request $request ) : Response;
-
-	/**
-	 * Render the client dashboard shell.
-	 * 
-	 * @param Request $request
-	 * @return Response
-	 */
-	public function render_client_dashboard( Request $request ) : Response;
 }

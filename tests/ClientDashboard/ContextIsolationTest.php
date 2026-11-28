@@ -139,7 +139,7 @@ final class ContextIsolationTest extends TestCase {
 			'purchases'     => new PurchasesPage( $guard, $urls, $this->createStub( PurchaseRequestService::class ) ),
 			'apps'          => new AppsPage( new OwnerAppScope( $guard ), $urls, $this->bare( AppStatsSummary::class ), $this->bare( AppTransferService::class ), $guard ),
 			'app-licenses'  => new AppLicensesPage( new AppOwnerScope( $guard ), $urls, $this->createStub( RepositoryAnalytics::class ) ),
-			'organizations' => new OrganizationsPage( $guard, $urls, $this->bare( OrganizationInvitations::class ) ),
+			'organizations' => new OrganizationsPage( $guard, $urls, $this->bare( OrganizationInvitations::class ), $this->createStub( AvatarManager::class ) ),
 			'account'       => new AccountPage( $guard, $urls, $this->bare( AuthenticationFactorManager::class ), $this->bare( AccountDeletion::class ) ),
 			'security'      => $this->with_guard( SecurityPage::class, $guard ),
 			'settings'      => $this->with_guard( SettingsPage::class, $guard ),
@@ -252,7 +252,8 @@ final class ContextIsolationTest extends TestCase {
 			$this->guard( false ),
 			$this->urls(),
 			$this->bare( OrganizationService::class ),
-			$this->bare( OrganizationInvitations::class )
+			$this->bare( OrganizationInvitations::class ),
+			$this->createStub( AvatarManager::class )
 		);
 
 		$this->assertFalse( $this->visible( $page ) );

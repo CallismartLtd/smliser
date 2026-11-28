@@ -133,6 +133,66 @@
 			}
 		} );
 	}
+
+	/*
+	 * Avatar upload forms (form[data-avatar-form]): preview the chosen image
+	 * in [data-avatar-preview] before it is uploaded. The server checks the
+	 * file again; these checks only spare a round trip.
+	 */
+	const AVATAR_TYPES = [ 'image/png', 'image/jpeg', 'image/webp' ];
+
+	document.addEventListener( 'change', ( event ) => {
+		const input = event.target.closest( 'input[data-avatar-input]' );
+		const form  = input?.closest( 'form[data-avatar-form]' );
+
+		if ( ! form ) {
+			return;
+		}
+
+		const preview = form.querySelector( '[data-avatar-preview]' );
+		const message = form.querySelector( '[data-smliser-form-message]' );
+		const maxSize = Number( form.dataset.maxSize ) || 0;
+		const [ file ] = input.files || [];
+
+		const say = ( text ) => {
+			if ( message ) {
+				message.textContent   = text;
+				message.hidden        = '' === text;
+				message.dataset.state = 'error';
+			}
+		};
+
+		if ( preview?.src.startsWith( 'blob:' ) ) {
+			URL.revokeObjectURL( preview.src );
+		}
+
+		if ( preview ) {
+			preview.src = preview.dataset.currentSrc || preview.src;
+		}
+
+		say( '' );
+
+		if ( ! file ) {
+			return;
+		}
+
+		if ( ! AVATAR_TYPES.includes( file.type ) ) {
+			input.value = '';
+			say( smliserI18n.__( 'Choose a PNG, JPEG or WebP image.' ) );
+			return;
+		}
+
+		if ( maxSize && file.size > maxSize ) {
+			input.value = '';
+			// translators: %d: largest file size, in kilobytes.
+			say( smliserI18n.sprintf( smliserI18n.__( 'The avatar must be %d KB or smaller.' ), Math.floor( maxSize / 1024 ) ) );
+			return;
+		}
+
+		if ( preview ) {
+			preview.src = URL.createObjectURL( file );
+		}
+	} );
 } )();
 
 

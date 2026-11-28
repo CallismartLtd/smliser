@@ -775,6 +775,16 @@ final class HttpDispatcher {
 					);
 
 					$this->router->post(
+						pattern: 'organization/avatar',
+						handler: [OrganizationActions::class, 'update_avatar']
+					);
+
+					$this->router->post(
+						pattern: 'organization/avatar/remove',
+						handler: [OrganizationActions::class, 'remove_avatar']
+					);
+
+					$this->router->post(
 						pattern: 'organization/delete',
 						handler: [OrganizationActions::class, 'delete']
 					);

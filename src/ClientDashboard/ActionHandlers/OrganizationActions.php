@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\ClientDashboard\ActionHandlers;
 
+use SmartLicenseServer\Core\AvatarManager;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Core\URLManager;
@@ -22,6 +23,7 @@ use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\Organizations\OrganizationInvitations;
 use SmartLicenseServer\Security\Organizations\OrganizationService;
 use SmartLicenseServer\Security\OwnerSubjects\Organization;
+use SmartLicenseServer\Security\SecurityLogger;
 
 /**
  * The client dashboard's organization actions (<client dashboard prefix>/json/…).
@@ -34,6 +36,8 @@ use SmartLicenseServer\Security\OwnerSubjects\Organization;
  *
  * The organization they act for (never one named in the request):
  *   POST organization/rename                security.organization.update          ("name")
+ *   POST organization/avatar                security.organization.update          ("avatar": a file)
+ *   POST organization/avatar/remove         security.organization.update
  *   POST organization/delete                security.organization.delete
  *   POST organization/members/role          security.organization.update_members  ("user_id", "role")
  *   POST organization/members/remove        security.organization.remove_members  ("user_id")
@@ -53,6 +57,8 @@ final class OrganizationActions {
 	 * @param WebIdentityProvider     $identity      Switches who the user acts for.
 	 * @param UserAccounts            $accounts      Verifies an address on accepting.
 	 * @param URLManager              $urlmanager    Redirects.
+	 * @param AvatarManager           $avatars       The organization's avatar.
+	 * @param SecurityLogger          $logger        Security audit log.
 	 */
 	public function __construct(
 		private Guard $guard,
@@ -60,7 +66,9 @@ final class OrganizationActions {
 		private OrganizationInvitations $invitations,
 		private WebIdentityProvider $identity,
 		private UserAccounts $accounts,
-		private URLManager $urlmanager
+		private URLManager $urlmanager,
+		private AvatarManager $avatars,
+		private SecurityLogger $logger
 	) {}
 
 	/*
@@ -213,6 +221,61 @@ final class OrganizationActions {
 	}
 
 	/**
+	 * Replace the organization's avatar with an uploaded image.
+	 *
+	 * AvatarManager::store() validates it (PNG, JPEG or WebP by content,
+	 * size, dimensions, decoding) and deletes the one it replaces.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function update_avatar( Request $request ) : Response {
+		return $this->in_organization( 'security.organization.update', function ( Organization $organization, User $user ) use ( $request ) {
+			$file = $request->get_file( AvatarManager::UPLOAD_FIELD );
+
+			if ( ! $file ) {
+				return new Exception( 'avatar_missing', smliser__( 'Choose an image to upload.' ), [ 'status' => 400, 'field_id' => AvatarManager::UPLOAD_FIELD ] );
+			}
+
+			try {
+				$stored = $this->avatars->store( $file, $organization->get_type(), $organization->get_unique_identifier() );
+			} catch ( RequestException $e ) {
+				return $e;
+			}
+
+			$this->logger->info(
+				'organization_avatar_updated',
+				sprintf( 'User #%d changed the avatar of organization #%d.', $user->get_id(), $organization->get_id() ),
+				[ 'file' => $stored, 'ip' => $request->ip() ]
+			);
+
+			return smliser__( 'The avatar is updated.' );
+		} );
+	}
+
+	/**
+	 * Remove the organization's avatar; the default one applies again.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function remove_avatar( Request $request ) : Response {
+		return $this->in_organization( 'security.organization.update', function ( Organization $organization, User $user ) use ( $request ) {
+			if ( ! $this->avatars->remove( $organization->get_type(), $organization->get_unique_identifier() ) ) {
+				return smliser__( 'The organization already uses the default avatar.' );
+			}
+
+			$this->logger->info(
+				'organization_avatar_removed',
+				sprintf( 'User #%d removed the avatar of organization #%d.', $user->get_id(), $organization->get_id() ),
+				[ 'ip' => $request->ip() ]
+			);
+
+			return smliser__( 'The avatar is removed. The default one is used again.' );
+		} );
+	}
+
+	/**
 	 * Delete the organization; the user acts for themselves again.
 	 *
 	 * @param Request $request
@@ -227,6 +290,7 @@ final class OrganizationActions {
 			}
 
 			$this->act_for_self_if_in( $organization );
+			$this->avatars->remove( $organization->get_type(), $organization->get_unique_identifier() );
 
 			return [ sprintf( smliser__( '%s is deleted.' ), $organization->get_display_name() ), $this->page_url( 'organizations' ) ];
 		} );
@@ -342,21 +406,27 @@ final class OrganizationActions {
 	 * @return Response
 	 */
 	private function in_organization( string $capability, callable $action ) : Response {
-		$principal    = $this->guard->get_principal();
-		$user         = $this->user();
-		$owner        = $principal?->get_owner();
-		$organization = $owner && $owner->is_organization() ? Organization::get_by_id( $owner->get_subject_id() ) : null;
+		$principal = $this->guard->get_principal();
+		$user      = $this->user();
+		$owner     = $principal?->get_owner();
 
 		if ( ! $user ) {
 			return $this->signed_out();
 		}
 
-		if ( ! $organization ) {
-			return $this->failure( new Exception( 'no_organization', smliser__( 'Switch to the organization first.' ), [ 'status' => 409 ] ) );
+		if ( ! $owner || ! $owner->is_organization() ) {
+			return $this->no_organization();
 		}
 
+		// The role checked first: a refused request does not need the record.
 		if ( ! $principal->can( $capability ) ) {
-			return $this->failure( new Exception( 'forbidden', sprintf( smliser__( 'Your role in %s does not allow this.' ), $organization->get_display_name() ), [ 'status' => 403 ] ) );
+			return $this->failure( new Exception( 'forbidden', sprintf( smliser__( 'Your role in %s does not allow this.' ), $owner->get_name() ), [ 'status' => 403 ] ) );
+		}
+
+		$organization = Organization::get_by_id( $owner->get_subject_id() );
+
+		if ( ! $organization ) {
+			return $this->no_organization();
 		}
 
 		$result = $action( $organization, $user );
@@ -437,6 +507,13 @@ final class OrganizationActions {
 	 */
 	private function success( string $message, string $redirect ) : Response {
 		return Response::json( [ 'success' => true, 'message' => $message, 'redirect' => $redirect ], 200 );
+	}
+
+	/**
+	 * @return Response
+	 */
+	private function no_organization() : Response {
+		return $this->failure( new Exception( 'no_organization', smliser__( 'Switch to the organization first.' ), [ 'status' => 409 ] ) );
 	}
 
 	/**

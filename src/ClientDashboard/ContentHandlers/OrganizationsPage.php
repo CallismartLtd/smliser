@@ -11,6 +11,7 @@ declare( strict_types = 1 );
 namespace SmartLicenseServer\ClientDashboard\ContentHandlers;
 
 use SmartLicenseServer\ClientDashboard\Contracts\ClientPageInterface;
+use SmartLicenseServer\Core\AvatarManager;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Environments\Application\Theming\View;
@@ -37,11 +38,13 @@ final class OrganizationsPage implements ClientPageInterface {
 	 * @param Guard                   $guard       The signed-in principal.
 	 * @param URLManager              $urlmanager  URL API.
 	 * @param OrganizationInvitations $invitations Invitations.
+	 * @param AvatarManager           $avatars     Organization avatars.
 	 */
 	public function __construct(
 		Guard $guard,
 		URLManager $urlmanager,
-		private OrganizationInvitations $invitations
+		private OrganizationInvitations $invitations,
+		private AvatarManager $avatars
 	) {
 		$this->guard      = $guard;
 		$this->urlmanager = $urlmanager;
@@ -73,7 +76,7 @@ final class OrganizationsPage implements ClientPageInterface {
 	 * The page.
 	 *
 	 * View data (template client.organizations):
-	 *   list<array{id: int, name: string, role: string, status: string, current: bool,
+	 *   list<array{id: int, name: string, avatar: string, role: string, status: string, current: bool,
 	 *       can_switch: bool, context: string}> $organizations
 	 *   bool $can_create Whether the user's own role can create organizations.
 	 *   array{token: string, organization: string, role: string, inviter: string, email: string,
@@ -96,6 +99,7 @@ final class OrganizationsPage implements ClientPageInterface {
 			$rows[] = [
 				'id'         => $organization->get_id(),
 				'name'       => $organization->get_display_name(),
+				'avatar'     => $this->avatars->url( $organization->get_unique_identifier(), $organization->get_type() )->url(),
 				'role'       => ! $role ? 'No role' : ( ContextServiceProvider::is_platform_role( $role )
 					? sprintf( '%s (a platform role; it has no effect in an organization)', $role->get_label() )
 					: $role->get_label() ),

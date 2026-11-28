@@ -11,6 +11,7 @@ declare( strict_types = 1 );
 namespace SmartLicenseServer\ClientDashboard\ContentHandlers;
 
 use SmartLicenseServer\ClientDashboard\Contracts\ClientPageInterface;
+use SmartLicenseServer\Core\AvatarManager;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Environments\Application\Theming\View;
@@ -18,6 +19,7 @@ use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\Organizations\OrganizationInvitations;
 use SmartLicenseServer\Security\Organizations\OrganizationService;
+use SmartLicenseServer\Security\Owner;
 use SmartLicenseServer\Security\OwnerSubjects\Organization;
 use SmartLicenseServer\Security\Permission\Role;
 
@@ -30,7 +32,7 @@ use SmartLicenseServer\Security\Permission\Role;
  *   members' roles          security.organization.update_members
  *   removing members        security.organization.remove_members
  *   inviting                security.user.invite
- *   renaming                security.organization.update
+ *   renaming, the avatar    security.organization.update
  *   deleting                security.organization.delete
  */
 final class OrganizationPage implements ClientPageInterface {
@@ -40,12 +42,14 @@ final class OrganizationPage implements ClientPageInterface {
 	 * @param URLManager              $urlmanager    URL API.
 	 * @param OrganizationService     $organizations Organization rules.
 	 * @param OrganizationInvitations $invitations   Invitations.
+	 * @param AvatarManager           $avatars       The organization's avatar.
 	 */
 	public function __construct(
 		private Guard $guard,
 		private URLManager $urlmanager,
 		private OrganizationService $organizations,
-		private OrganizationInvitations $invitations
+		private OrganizationInvitations $invitations,
+		private AvatarManager $avatars
 	) {}
 
 	public function get_menu_key() : string {
@@ -75,14 +79,16 @@ final class OrganizationPage implements ClientPageInterface {
 	 *
 	 * View data (template client.organization):
 	 *   array{name: string, slug: string, created: string} $organization
+	 *   array{url: string, default_url: string, custom: bool, max_bytes: int, accept: string,
+	 *       min_side: int, max_side: int} $avatar The organization's avatar.
 	 *   list<array{id: int, name: string, email: string, role: string, role_label: string, joined: string, you: bool}> $members
 	 *   array<string, string> $roles Assignable roles, slug => label.
 	 *   array{update: bool, delete: bool, update_members: bool, remove_members: bool, invite: bool} $can
 	 *   bool $invitations_available Whether invitations can be kept (a persistent cache).
 	 *   string $invitations_unavailable Why not, when they cannot.
 	 *   list<array{id: string, email: string, role: string, invited: string, expires: string}> $invitations
-	 *   array<string, string> $actions Action URLs: rename, delete, member_role, member_remove,
-	 *       invite, invitation_resend, invitation_revoke.
+	 *   array<string, string> $actions Action URLs: rename, avatar, avatar_remove, delete,
+	 *       member_role, member_remove, invite, invitation_resend, invitation_revoke.
 	 *
 	 * @param Request $request
 	 * @return View
@@ -128,6 +134,7 @@ final class OrganizationPage implements ClientPageInterface {
 			: [];
 
 		$url = fn ( string $path ) : string => $this->urlmanager->client_dashboard_url( 'json/' . $path )->url();
+		$uid = (string) $organization?->get_unique_identifier();
 
 		return View::make(
 			'client.organization',
@@ -137,6 +144,15 @@ final class OrganizationPage implements ClientPageInterface {
 					'slug'    => (string) $organization?->get_slug(),
 					'created' => $date( $organization?->get_created_at() ),
 				],
+				'avatar'                  => [
+					'url'         => $this->avatars->url( $uid, Owner::TYPE_ORGANIZATION )->url(),
+					'default_url' => $this->avatars->default_url()->url(),
+					'custom'      => '' !== $uid && $this->avatars->is_custom( Owner::TYPE_ORGANIZATION, $uid ),
+					'max_bytes'   => AvatarManager::MAX_BYTES,
+					'accept'      => implode( ',', array_keys( AvatarManager::TYPES ) ),
+					'min_side'    => AvatarManager::MIN_SIDE,
+					'max_side'    => AvatarManager::MAX_SIDE,
+				],
 				'members'                 => $members,
 				'roles'                   => $roles,
 				'can'                     => $can,
@@ -145,6 +161,8 @@ final class OrganizationPage implements ClientPageInterface {
 				'invitations'             => $invitations,
 				'actions'                 => [
 					'rename'            => $url( 'organization/rename' ),
+					'avatar'            => $url( 'organization/avatar' ),
+					'avatar_remove'     => $url( 'organization/avatar/remove' ),
 					'delete'            => $url( 'organization/delete' ),
 					'member_role'       => $url( 'organization/members/role' ),
 					'member_remove'     => $url( 'organization/members/remove' ),

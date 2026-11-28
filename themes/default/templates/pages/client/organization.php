@@ -4,6 +4,7 @@
  *
  * @author Callistus Nwachukwu
  * @var array{name: string, slug: string, created: string} $organization
+ * @var array{url: string, default_url: string, custom: bool, max_bytes: int, accept: string, min_side: int, max_side: int} $avatar
  * @var list<array{id: int, name: string, email: string, role: string, role_label: string, joined: string, you: bool}> $members
  * @var array<string, string> $roles Assignable roles, slug => label.
  * @var array{update: bool, delete: bool, update_members: bool, remove_members: bool, invite: bool} $can
@@ -15,7 +16,10 @@
  */
 
 ?>
-<p class="dash-lead"><?php echo escHtml( sprintf( smliser__( 'Created %s. %d member(s).' ), $organization['created'], count( $members ) ) ); ?></p>
+<div class="org-identity">
+	<img class="org-avatar org-avatar-large" src="<?php echo escUrl( $avatar['url'] ); ?>" alt="<?php echo escAttr( sprintf( smliser__( 'Avatar of %s' ), $organization['name'] ) ); ?>" width="64" height="64">
+	<p class="dash-lead"><?php echo escHtml( sprintf( smliser__( 'Created %s. %d member(s).' ), $organization['created'], count( $members ) ) ); ?></p>
+</div>
 
 <section class="dash-section" aria-labelledby="members-title">
 	<h2 id="members-title"><?php smliser_esc_html_e( 'Members' ); ?></h2>
@@ -131,6 +135,37 @@
 			</label>
 			<button type="submit" class="btn"><?php smliser_esc_html_e( 'Rename' ); ?></button>
 		</form>
+	</section>
+<?php endif; ?>
+
+<?php if ( $can['update'] ) : ?>
+	<section class="dash-section" aria-labelledby="avatar-title">
+		<h2 id="avatar-title"><?php smliser_esc_html_e( 'Avatar' ); ?></h2>
+		<p class="muted">
+			<?php
+			/* translators: 1: largest file size, in kilobytes, 2: smallest size, 3: largest size (in pixels per side). */
+			echo escHtml( sprintf( smliser__( 'PNG, JPEG or WebP, up to %1$d KB, between %2$d and %3$d pixels per side. A square image looks best.' ), $avatar['max_bytes'] / 1024, $avatar['min_side'], $avatar['max_side'] ) );
+			?>
+		</p>
+		<form class="dash-form" method="post" action="<?php echo escUrl( $actions['avatar'] ); ?>" enctype="multipart/form-data" data-smliser-form data-avatar-form data-max-size="<?php echo escAttr( (string) $avatar['max_bytes'] ); ?>">
+			<div class="notice" data-smliser-form-message hidden></div>
+			<div class="avatar-field">
+				<img class="org-avatar org-avatar-preview" src="<?php echo escUrl( $avatar['url'] ); ?>" data-avatar-preview data-current-src="<?php echo escUrl( $avatar['url'] ); ?>" alt="<?php smliser_esc_attr_e( 'Avatar preview' ); ?>" width="96" height="96">
+				<label class="field">
+					<span class="field-label"><?php smliser_esc_html_e( 'New image' ); ?></span>
+					<input type="file" name="avatar" accept="<?php echo escAttr( $avatar['accept'] ); ?>" required data-avatar-input>
+				</label>
+			</div>
+			<button type="submit" class="btn"><?php smliser_esc_html_e( 'Upload avatar' ); ?></button>
+		</form>
+
+		<?php if ( $avatar['custom'] ) : ?>
+			<form method="post" action="<?php echo escUrl( $actions['avatar_remove'] ); ?>" data-smliser-form
+				data-confirm="<?php echo escAttr( sprintf( smliser__( 'Remove the avatar of %s? The default one is used again.' ), $organization['name'] ) ); ?>" data-confirm-label="<?php echo escAttr( smliser__( 'Remove' ) ); ?>" data-confirm-danger>
+				<div class="notice" data-smliser-form-message hidden></div>
+				<button type="submit" class="btn btn-small"><?php smliser_esc_html_e( 'Remove avatar' ); ?></button>
+			</form>
+		<?php endif; ?>
 	</section>
 <?php endif; ?>
 

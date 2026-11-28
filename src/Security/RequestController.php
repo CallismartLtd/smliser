@@ -15,6 +15,7 @@ use SmartLicenseServer\Core\AvatarManager;
 use SmartLicenseServer\Core\Collection;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
+use SmartLicenseServer\Core\UploadedFile;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\FileSystem\FileSystemHelper;
@@ -272,6 +273,9 @@ class RequestController {
 				->set_display_name( $display_name )
 				->set_status( $status );
 			
+			// Checked before anything is saved, so a refused image changes nothing.
+			$avatar_file = $this->submitted_avatar( $request );
+
 			if ( ! $user->save() ) {
 				throw new RequestException( 'database_error', smliser__( 'Unable to save user' ), ['status' => 500] );
 			}
@@ -282,11 +286,8 @@ class RequestController {
 				$this->avatar->rename( $user->get_type(), $uid, $user->get_unique_identifier() );
 			}
 
-			$avatar_file = $request->get_file( 'avatar' );
-
-			if ( $avatar_file && $avatar_file->is_upload_successful() ) {
-				$avatar_file->set_new_name( $user->get_unique_identifier() );
-				$this->avatar->upload( $avatar_file, $user->get_type() );
+			if ( null !== $avatar_file ) {
+				$this->avatar->store( $avatar_file, $user->get_type(), $user->get_unique_identifier() );
 			}
 
 			self::save_role( $user, $request );
@@ -365,6 +366,9 @@ class RequestController {
 				$this->check_permissions( 'security.service_account.create' );
 			}
 
+			// Checked before anything is saved, so a refused image changes nothing.
+			$avatar_file = $this->submitted_avatar( $request );
+
 			if ( ! $sa_acc->save() ) {
 				throw new RequestException( 'database_error', smliser__( 'Unable to save service account' ), ['status' => 500] );
 			}
@@ -375,11 +379,8 @@ class RequestController {
 				$this->avatar->rename( $sa_acc->get_type(), $uid, $sa_acc->get_unique_identifier() );
 			}
 
-			$avatar_file = $request->get_file( 'avatar' );
-
-			if ( $avatar_file && $avatar_file->is_upload_successful() ) {
-				$avatar_file->set_new_name( $sa_acc->get_unique_identifier() );
-				$this->avatar->upload( $avatar_file, $sa_acc->get_type() );
+			if ( null !== $avatar_file ) {
+				$this->avatar->store( $avatar_file, $sa_acc->get_type(), $sa_acc->get_unique_identifier() );
 			}
 
 			$request->set( 'subject', $subject );
@@ -449,6 +450,9 @@ class RequestController {
 
 			$organization->set_display_name( $display_name )->set_status( $status );
 			
+			// Checked before anything is saved, so a refused image changes nothing.
+			$avatar_file = $this->submitted_avatar( $request );
+
 			if ( ! $organization->save() ) {
 				throw new RequestException( 'database_error', smliser__( 'Unable to save organization' ), ['status' => 500] );
 			}
@@ -459,11 +463,8 @@ class RequestController {
 				$this->avatar->rename( $organization->get_type(), $uid, $organization->get_unique_identifier() );
 			}
 
-			$avatar_file = $request->get_file( 'avatar' );
-
-			if ( $avatar_file && $avatar_file->is_upload_successful() ) {
-				$avatar_file->set_new_name( $organization->get_unique_identifier() );
-				$this->avatar->upload( $avatar_file, $organization->get_type() );
+			if ( null !== $avatar_file ) {
+				$this->avatar->store( $avatar_file, $organization->get_type(), $organization->get_unique_identifier() );
 			}
 
 			return true;
@@ -487,6 +488,30 @@ class RequestController {
 				[ 'status' => 500 ]
 			);
 		}
+	}
+
+	/**
+	 * The avatar uploaded with an entity form, validated, or null when none
+	 * was chosen.
+	 *
+	 * @param Request $request
+	 * @return UploadedFile|null
+	 * @throws RequestException When an avatar was sent but is not acceptable.
+	 */
+	private function submitted_avatar( Request $request ) : ?UploadedFile {
+		$file = $request->get_file( AvatarManager::UPLOAD_FIELD );
+
+		if ( null === $file || ! $file->exists() || \UPLOAD_ERR_NO_FILE === $file->get_error_code() ) {
+			return null;
+		}
+
+		$problem = $this->avatar->validate( $file );
+
+		if ( null !== $problem ) {
+			throw $problem;
+		}
+
+		return $file;
 	}
 
 	/**

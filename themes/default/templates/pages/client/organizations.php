@@ -3,7 +3,7 @@
  * Organizations: the ones the user belongs to, creating one, and an invitation.
  *
  * @author Callistus Nwachukwu
- * @var list<array{id: int, name: string, role: string, status: string, current: bool,
+ * @var list<array{id: int, name: string, avatar: string, role: string, status: string, current: bool,
  *     can_switch: bool, context: string}> $organizations
  * @var bool $can_create Whether the user can create organizations.
  * @var array{token: string, organization: string, role: string, inviter: string, email: string,
@@ -57,7 +57,10 @@
 		<?php foreach ( $organizations as $organization ) : ?>
 			<li class="record">
 				<div class="record-head">
-					<h3><?php echo escHtml( $organization['name'] ); ?></h3>
+					<div class="record-title-with-avatar">
+						<img class="org-avatar" src="<?php echo escUrl( $organization['avatar'] ); ?>" alt="" width="40" height="40" loading="lazy">
+						<h3><?php echo escHtml( $organization['name'] ); ?></h3>
+					</div>
 					<?php if ( $organization['current'] ) : ?>
 						<span class="badge" data-tone="success"><?php smliser_esc_html_e( 'You act for it' ); ?></span>
 					<?php endif; ?>

@@ -18,6 +18,7 @@ use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\Email\Templates\EmailTemplate;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\HostedApps\WPPlugin;
+use SmartLicenseServer\Security\Actors\User;
 
 class AppOwnershipChangedEmail extends EmailTemplate {
 
@@ -29,6 +30,7 @@ class AppOwnershipChangedEmail extends EmailTemplate {
 	 * @param string              $new_owner      Name of the new owner.
 	 * @param bool                $is_new_owner   True if recipient is the new owner,
 	 *                                            false if they are the previous owner.
+	 * @param User|null           $user           The recipient's account, to write in their language.
 	 */
 	public function __construct(
 		private readonly HostedAppsInterface $app,
@@ -36,7 +38,8 @@ class AppOwnershipChangedEmail extends EmailTemplate {
 		private readonly string              $recipient_name,
 		private readonly string              $previous_owner,
 		private readonly string              $new_owner,
-		private readonly bool                $is_new_owner = true
+		private readonly bool                $is_new_owner = true,
+		private readonly ?User               $user = null
 	) {}
 
 	static public function template_key() : string {
@@ -45,8 +48,10 @@ class AppOwnershipChangedEmail extends EmailTemplate {
 
 	protected function subject() : string {
 		return $this->is_new_owner
-			? "Ownership of {$this->app->get_name()} Has Been Transferred to You"
-			: "You Are No Longer the Owner of {$this->app->get_name()}";
+			/* translators: %s: app name. */
+			? sprintf( smliser__( 'Ownership of %s Has Been Transferred to You' ), $this->app->get_name() )
+			/* translators: %s: app name. */
+			: sprintf( smliser__( 'You Are No Longer the Owner of %s' ), $this->app->get_name() );
 	}
 
 	protected function recipient() : string {
@@ -55,8 +60,17 @@ class AppOwnershipChangedEmail extends EmailTemplate {
 
 	protected function preheader() : string {
 		return $this->is_new_owner
-			? "You are now the owner of {$this->app->get_name()}."
-			: "Ownership of {$this->app->get_name()} has been transferred to {$this->new_owner}.";
+			/* translators: %s: app name. */
+			? sprintf( smliser__( 'You are now the owner of %s.' ), $this->app->get_name() )
+			/* translators: 1: app name, 2: the new owner. */
+			: sprintf( smliser__( 'Ownership of %1$s has been transferred to %2$s.' ), $this->app->get_name(), $this->new_owner );
+	}
+
+	/**
+	 * Write to the recipient in their own language, when their account is known.
+	 */
+	protected function locale() : ?string {
+		return null !== $this->user && $this->user->get_id() > 0 ? smliser_user_locale( $this->user ) : parent::locale();
 	}
 
 	protected function variables() : array {
@@ -70,112 +84,22 @@ class AppOwnershipChangedEmail extends EmailTemplate {
 		] );
 	}
 
+	/**
+	 * The body, from the template's own blocks (the same ones the email editor starts from).
+	 *
+	 * The tokens are HTML-escaped here, as they go into HTML.
+	 */
 	protected function body() : string {
-		$vars           = $this->variables();
-		$recipient_name = \escHtml( $vars['{{recipient_name}}'] );
-		$app_name       = \escHtml( $vars['{{app_name}}'] );
-		$app_type       = \escHtml( $vars['{{app_type}}'] );
-		$app_slug       = \escHtml( $vars['{{app_slug}}'] );
-		$previous_owner = \escHtml( $vars['{{previous_owner}}'] );
-		$new_owner      = \escHtml( $vars['{{new_owner}}'] );
-		$support        = \escHtml( $vars['{{support_email}}'] );
+		$vars = array_intersect_key(
+			$this->variables(),
+			array_flip( [ '{{recipient_name}}', '{{app_name}}', '{{app_type}}', '{{app_slug}}', '{{previous_owner}}', '{{new_owner}}' ] )
+		);
 
-		[ $banner_bg, $banner_border, $banner_text_color, $banner_icon, $banner_message ] = $this->is_new_owner
-			? [
-				'#f0fdf4', '#bbf7d0', '#166534', '&#10003;',
-				"You are now the owner of <strong>{$app_name}</strong>. You have full control over this application."
-			]
-			: [
-				'#fffbeb', '#fde68a', '#92400e', '&#9888;',
-				"Ownership of <strong>{$app_name}</strong> has been transferred to <strong>{$new_owner}</strong>. You no longer have owner-level access."
-			];
-
-		$i18n = [
-			/* translators: %s: recipient name */
-			sprintf( smliser_esc_html__( 'Hi %s,' ), $recipient_name ),
-			smliser_esc_html__( 'Application' ),
-			smliser_esc_html__( 'Type' ),
-			smliser_esc_html__( 'Previous Owner' ),
-			smliser_esc_html__( 'New Owner' ),
-			/* translators: %s: support (formatted) */
-			sprintf( smliser_esc_html__( 'If you did not expect this change or believe it was made in error, please contact us immediately at %s.' ), '<a href="mailto:' . $support . '" style="color:#6366f1;text-decoration:none;">' . $support . '</a>' ),
-		];
-
-		return <<<HTML
-        <p style="margin:0 0 24px;font-size:16px;font-weight:600;color:#1a1a2e;">
-            {$i18n[0]}
-        </p>
-
-        <!-- Ownership banner -->
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-               style="background-color:{$banner_bg};border:1px solid {$banner_border};
-                      border-radius:8px;margin:0 0 24px;">
-            <tr>
-                <td style="padding:16px 20px;">
-                    <p style="margin:0;font-size:14px;font-weight:600;
-                               color:{$banner_text_color};line-height:1.5;">
-                        {$banner_icon}&nbsp; {$banner_message}
-                    </p>
-                </td>
-            </tr>
-        </table>
-
-        <!-- Transfer details card -->
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-               style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;
-                      margin:0 0 24px;">
-            <tr>
-                <td style="padding:24px;">
-                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                        <tr>
-                            <td width="50%" style="padding:0 16px 16px 0;vertical-align:top;">
-                                <p style="margin:0 0 4px;font-size:11px;font-weight:700;
-                                           text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[1]}
-                                </p>
-                                <p style="margin:0;font-size:14px;color:#1a1a2e;font-weight:600;">
-                                    {$app_name}
-                                </p>
-                            </td>
-                            <td width="50%" style="padding:0 0 16px;vertical-align:top;">
-                                <p style="margin:0 0 4px;font-size:11px;font-weight:700;
-                                           text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[2]}
-                                </p>
-                                <p style="margin:0;font-size:14px;color:#1a1a2e;font-weight:600;">
-                                    {$app_type}
-                                </p>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td width="50%" style="padding:0 16px 0 0;vertical-align:top;">
-                                <p style="margin:0 0 4px;font-size:11px;font-weight:700;
-                                           text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[3]}
-                                </p>
-                                <p style="margin:0;font-size:14px;color:#334155;font-weight:600;">
-                                    {$previous_owner}
-                                </p>
-                            </td>
-                            <td width="50%" style="vertical-align:top;">
-                                <p style="margin:0 0 4px;font-size:11px;font-weight:700;
-                                           text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[4]}
-                                </p>
-                                <p style="margin:0;font-size:14px;color:#1a1a2e;font-weight:700;">
-                                    {$new_owner}
-                                </p>
-                            </td>
-                        </tr>
-                    </table>
-                </td>
-            </tr>
-        </table>
-
-        <p style="margin:0 0 16px;font-size:14px;color:#64748b;line-height:1.6;">
-            {$i18n[5]}
-        </p>
-        HTML;
+		return str_replace(
+			array_keys( $vars ),
+			array_map( static fn ( $value ) : string => \escHtml( (string) $value ), array_values( $vars ) ),
+			$this->render_blocks( $this->get_blocks() )
+		);
 	}
 
 	public function label() : string {

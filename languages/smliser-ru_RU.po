@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-28 16:56+0000\n"
+"POT-Creation-Date: 2026-11-28 17:39+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Русский (Россия)\n"
 "Language: ru_RU\n"
@@ -209,6 +209,12 @@ msgstr "%1$s Статус %2$s изменён с %3$s на %4$s."
 msgid "%1$s Verify My Email %2$s"
 msgstr "%1$s Подтвердить email %2$s"
 
+#. translators: 1: who the app was offered to, 2: app name.
+#: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:28
+#, php-format
+msgid "%1$s declined the transfer of %2$s"
+msgstr "%1$s отклонил(а) передачу %2$s"
+
 #. translators: 1: Plugin name, 2: Number of affected directories
 #: src/Environments/WordPress/WordPressEnvironment.php:430
 #, php-format
@@ -256,6 +262,12 @@ msgstr "Загружено: %1$s, с ошибкой: %2$s. Подробност�
 msgid "%1$s v%2$s"
 msgstr "%1$s v%2$s"
 
+#. translators: 1: owner offering the app, 2: app name.
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:28
+#, php-format
+msgid "%1$s wants to transfer %2$s to you"
+msgstr "%1$s хочет передать вам %2$s"
+
 #. translators: 1: title, 2: app
 #: src/Environments/Application/Installation/InstallerPage.php:520
 #, php-format
@@ -263,7 +275,7 @@ msgid "%1$s · %2$s installer"
 msgstr "%1$s · установщик %2$s"
 
 #. translators: 1: file size, 2: MIME type, 3: date.
-#: themes/default/templates/pages/client/app.php:212
+#: themes/default/templates/pages/client/app.php:214
 #, php-format
 msgid "%1$s · %2$s · updated %3$s"
 msgstr "%1$s · %2$s · обновлено %3$s"
@@ -666,6 +678,12 @@ msgstr "%s сейчас не активен."
 msgid "%s is not supported here. This address accepts %s."
 msgstr "%s здесь не поддерживается. Этот адрес принимает %s."
 
+#. translators: %s: app name.
+#: src/ClientDashboard/ActionHandlers/AppTransferActions.php:121
+#, php-format
+msgid "%s is now yours."
+msgstr "%s теперь ваше."
+
 #: src/Environments/Application/Health/SystemHealth.php:969
 #, php-format
 msgid "%s is readable and writable."
@@ -793,6 +811,12 @@ msgstr "Сайтов: %s"
 msgid "%s status changed from %s to %s"
 msgstr "Статус %s изменён с %s на %s"
 
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:35 src/Email/Templates/Apps/AppTransferExpiredEmail.php:35
+#, php-format
+msgid "%s stays yours."
+msgstr "%s остаётся вашим."
+
 #: src/Environments/WordPress/Installer.php:90
 #, php-format
 msgid "%s table exists, skipping"
@@ -856,7 +880,7 @@ msgstr "(В архиве)"
 msgid "(Get-Acl -LiteralPath '"
 msgstr "(Get-Acl -LiteralPath '"
 
-#: themes/default/templates/pages/client/app-new.php:40 themes/default/templates/pages/client/app.php:132 themes/default/templates/pages/client/app.php:138 themes/default/templates/pages/client/app.php:271
+#: themes/default/templates/pages/client/app-new.php:40 themes/default/templates/pages/client/app.php:134 themes/default/templates/pages/client/app.php:140 themes/default/templates/pages/client/app.php:273
 msgid "(optional)"
 msgstr "(необязательно)"
 
@@ -1081,6 +1105,10 @@ msgstr "Параметр имеет неожиданный тип или фор�
 msgid "A passkey was removed from your account. It can no longer be used to sign in."
 msgstr "Ключ доступа (passkey) удалён из вашего аккаунта. Его больше нельзя использовать для входа."
 
+#: themes/default/templates/pages/client/app.php:314
+msgid "A person, by their email address"
+msgstr "Человек — по адресу электронной почты"
+
 #: src/Environments/Application/Update/UpdateService.php:233 src/Environments/Application/Update/Updater.php:494
 msgid "A previous update is not finished. Finish it or roll it back first."
 msgstr "Предыдущее обновление не завершено. Сначала завершите или откатите его."
@@ -1130,6 +1158,10 @@ msgstr "Один файл; сервер базы данных не нужен. �
 #: src/Email/Templates/Apps/AppStatusChangedEmail.php:85 src/Email/Templates/Apps/AppStatusChangedEmail.php:182
 msgid "A status update for your application."
 msgstr "Обновление статуса вашего приложения."
+
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:461
+msgid "A suspended app cannot be transferred."
+msgstr "Приостановленное приложение нельзя передать."
 
 #: themes/default/templates/pages/client/app-license.php:130
 msgid "A suspended or deactivated license cannot be validated or used to download the app."
@@ -1232,7 +1264,7 @@ msgstr "API-ключ не указан."
 msgid "APP ID"
 msgstr "ID приложения"
 
-#: themes/default/templates/pages/client/app.php:140 assets/js/admin/apps-uploader.js:1446 assets/js/manifest-editor.js:62
+#: themes/default/templates/pages/client/app.php:142 assets/js/admin/apps-uploader.js:1446 assets/js/manifest-editor.js:62
 msgid "APP JSON Editor"
 msgstr "JSON-редактор приложения"
 
@@ -1264,6 +1296,16 @@ msgstr "Абсолютный путь к каталогу, где будет х�
 #: templates/admin/contents/options/email/editor.php:277
 msgid "Accent Color"
 msgstr "Акцентный цвет"
+
+#: themes/default/templates/pages/client/transfers.php:66 themes/default/templates/pages/client/transfers.php:69
+msgid "Accept"
+msgstr "Принять"
+
+#. translators: %s: app name.
+#: themes/default/templates/pages/client/transfers.php:66
+#, php-format
+msgid "Accept %s? You become its owner, responsible for its files, pricing and licenses."
+msgstr "Принять %s? Вы станете владельцем и будете отвечать за его файлы, цены и лицензии."
 
 #: src/Email/Templates/Accounts/OrganizationInviteEmail.php:163
 msgid "Accept Invitation"
@@ -1373,7 +1415,7 @@ msgstr "Требуется действие:"
 msgid "Action completed!"
 msgstr "Действие выполнено!"
 
-#: templates/admin/contents/options/email/templates.php:103
+#: templates/admin/contents/options/email/templates.php:108
 msgid "Actions"
 msgstr "Действия"
 
@@ -1461,12 +1503,12 @@ msgid "Adapters"
 msgstr "Адаптеры"
 
 #. translators: %s: kind of image, e.g. icons.
-#: templates/admin/contents/accounts/principals.php:23 themes/default/templates/pages/client/app.php:193
+#: templates/admin/contents/accounts/principals.php:23 themes/default/templates/pages/client/app.php:195
 #, php-format
 msgid "Add %s"
 msgstr "Добавить %s"
 
-#: templates/admin/contents/repository/edit-artifacts.php:110 themes/default/templates/pages/client/app.php:278
+#: templates/admin/contents/repository/edit-artifacts.php:110 themes/default/templates/pages/client/app.php:280
 msgid "Add Artifact"
 msgstr "Добавить артефакт"
 
@@ -1499,7 +1541,7 @@ msgstr "Добавить заметку"
 msgid "Add a passkey"
 msgstr "Добавить ключ доступа"
 
-#: themes/default/templates/pages/client/app.php:266
+#: themes/default/templates/pages/client/app.php:268
 msgid "Add an artifact"
 msgstr "Добавить артефакт"
 
@@ -1511,7 +1553,7 @@ msgstr "Добавить элемент"
 msgid "Add member"
 msgstr "Добавить участника"
 
-#: src/Security/Permission/Capability.php:96
+#: src/Security/Permission/Capability.php:97
 msgid "Add members to organizations"
 msgstr "Добавление участников в организации"
 
@@ -1569,7 +1611,7 @@ msgstr "Дополнительные проверки обнаружили пр�
 msgid "Additional verification could not be started. Please try again."
 msgstr "Не удалось начать дополнительную проверку. Попробуйте ещё раз."
 
-#: src/ClientDashboard/ClientDashboardRegistry.php:102 themes/default/templates/pages/home.php:19 themes/default/templates/partials/header.php:20
+#: src/ClientDashboard/ClientDashboardRegistry.php:104 themes/default/templates/pages/home.php:19 themes/default/templates/partials/header.php:20
 msgid "Admin"
 msgstr "Админ"
 
@@ -1605,7 +1647,7 @@ msgstr "Оповещение"
 msgid "Algorithm"
 msgstr "Алгоритм"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:167 templates/admin/contents/options/email/templates.php:74 templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:176 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21
 #: themes/default/templates/partials/repository/toolbar.php:26
 msgid "All"
 msgstr "Все"
@@ -1687,7 +1729,7 @@ msgstr "Все запланированные задачи при последн
 msgid "All statuses"
 msgstr "Все статусы"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:176 assets/js/admin/repository-browser.js:290
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:185 assets/js/admin/repository-browser.js:290
 msgid "All types"
 msgstr "Все типы"
 
@@ -1726,6 +1768,10 @@ msgstr "Объём памяти, который SQLite может использ
 #: src/Environments/Application/Auth/WebIdentityProvider.php:259
 msgid "An account with this email address already exists. Sign in, or reset your password."
 msgstr "Аккаунт с этим адресом электронной почты уже существует. Войдите или сбросьте пароль."
+
+#: themes/default/templates/pages/client/transfers.php:29
+msgid "An app changes owner only when its recipient accepts the transfer. Its files, pricing and licenses go with it, and licenses already issued stay valid."
+msgstr "Приложение меняет владельца только тогда, когда получатель принимает передачу. Файлы, цены и лицензии переходят вместе с ним, а уже выданные лицензии остаются действительными."
 
 #: src/HostedApps/Storage/DirectoryAppStorage.php:1273
 msgid "An app directory could not be read."
@@ -1782,7 +1828,7 @@ msgstr "Произошла ошибка при записи файла на ди
 msgid "An external dependency or microservice failed to respond correctly."
 msgstr "Внешняя зависимость или микросервис ответили некорректно."
 
-#: themes/default/templates/pages/client/app.php:308
+#: themes/default/templates/pages/client/app.php:356
 msgid "An inactive app is not offered for download or sale."
 msgstr "Неактивное приложение не предлагается для загрузки или продажи."
 
@@ -1804,9 +1850,17 @@ msgstr "Установка уже выполняется в другом бра�
 msgid "An invitation is on its way to %s. It is valid for %d hours."
 msgstr "Приглашение отправляется на %s. Оно действительно %d ч."
 
+#: themes/default/templates/pages/client/transfers.php:79
+msgid "An organization administrator answers this offer."
+msgstr "На это предложение отвечает администратор организации."
+
 #: src/Admin/ContentHandlers/AccessControlPage.php:302
 msgid "An organization is an account that represents a group, business, or other entity under which users, service accounts, resources, and access policies can be managed collectively."
 msgstr "Организация — это аккаунт, представляющий группу, компанию или иную структуру, в рамках которой можно совместно управлять пользователями, сервисными аккаунтами, ресурсами и политиками доступа."
+
+#: themes/default/templates/pages/client/app.php:315
+msgid "An organization, by its slug"
+msgstr "Организация — по её slug"
 
 #: assets/js/admin/core.js:969 assets/js/admin/core.js:1447 assets/js/admin/core.js:1519 assets/js/globals.js:334
 msgid "An unexpected error occurred"
@@ -1941,6 +1995,30 @@ msgstr "Конфликт ярлыков приложения"
 msgid "App Storage"
 msgstr "Хранилище приложений"
 
+#: src/Email/Templates/Apps/AppTransferCancelledEmail.php:39
+msgid "App Transfer Cancelled"
+msgstr "Передача приложения отменена"
+
+#: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:39
+msgid "App Transfer Declined"
+msgstr "Передача приложения отклонена"
+
+#: src/Email/Templates/Apps/AppTransferExpiredEmail.php:39
+msgid "App Transfer Expired"
+msgstr "Срок передачи приложения истёк"
+
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:39
+msgid "App Transfer Offer"
+msgstr "Предложение передачи приложения"
+
+#: src/Email/Templates/Apps/AppTransferRequestedEmail.php:39
+msgid "App Transfer Requested"
+msgstr "Запрошена передача приложения"
+
+#: src/Schema/Definitions/AppTransfersSchema.php:36
+msgid "App Transfers"
+msgstr "Передачи приложений"
+
 #: templates/admin/contents/repository/index.php:146 templates/admin/contents/repository/search.php:47
 msgid "App Type"
 msgstr "Тип приложения"
@@ -1970,7 +2048,7 @@ msgstr "Монетизация приложения"
 msgid "App no longer available"
 msgstr "Приложение больше не доступно"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:280
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:292
 msgid "App not found"
 msgstr "Приложение не найдено"
 
@@ -1987,6 +2065,10 @@ msgstr "Страница приложения"
 msgid "App slug is required to upload artifact."
 msgstr "Для загрузки артефакта нужен ярлык приложения."
 
+#: src/ClientDashboard/ContentHandlers/TransfersPage.php:62
+msgid "App transfers"
+msgstr "Передачи приложений"
+
 #: themes/default/templates/partials/repository/toolbar.php:25
 msgid "App types"
 msgstr "Типы приложений"
@@ -1999,7 +2081,7 @@ msgstr "Типы приложений, которые должны быть по
 msgid "App.json File"
 msgstr "Файл app.json"
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:96 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:223 src/Email/Templates/Apps/AppStatusChangedEmail.php:88 src/Email/Templates/Apps/AppStatusChangedEmail.php:198
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:147 src/Email/Templates/Apps/AppStatusChangedEmail.php:88 src/Email/Templates/Apps/AppStatusChangedEmail.php:198 src/Email/Templates/Apps/AppTransferEmail.php:129
 #: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:76 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:193
 msgid "Application"
 msgstr "Приложение"
@@ -2016,7 +2098,7 @@ msgstr "Название приложения"
 msgid "Application Not Found"
 msgstr "Приложение не найдено"
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:182
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:106
 msgid "Application Ownership Changed"
 msgstr "Владелец приложения изменён"
 
@@ -2070,7 +2152,7 @@ msgstr "Одобрено (%d)"
 msgid "Approved. License #%d was issued and is being emailed to %s."
 msgstr "Одобрено. Лицензия №%d выдана и отправляется по почте на %s."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:88 src/Schema/Definitions/AppsSchema.php:29 templates/admin/contents/broadcasts/index.php:53 templates/admin/contents/broadcasts/search.php:40
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:97 src/Schema/Definitions/AppsSchema.php:29 templates/admin/contents/broadcasts/index.php:53 templates/admin/contents/broadcasts/search.php:40
 msgid "Apps"
 msgstr "Приложения"
 
@@ -2157,7 +2239,7 @@ msgstr "Файл артефакта не был загружен"
 msgid "Artifact upload request failed with an unknown error."
 msgstr "Запрос на загрузку артефакта завершился неизвестной ошибкой."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:360 templates/admin/contents/system/signing-key.php:141 themes/default/templates/pages/client/app.php:203 assets/js/admin/repository-browser.js:40
+#: src/Admin/ContentHandlers/RepositoryPage.php:360 templates/admin/contents/system/signing-key.php:141 themes/default/templates/pages/client/app.php:205 assets/js/admin/repository-browser.js:40
 msgid "Artifacts"
 msgstr "Артефакты"
 
@@ -2203,11 +2285,11 @@ msgstr "Тип ресурса"
 msgid "Assets"
 msgstr "Ресурсы"
 
-#: src/Security/Permission/Capability.php:116
+#: src/Security/Permission/Capability.php:117
 msgid "Assign capabilities to roles"
 msgstr "Назначение прав ролям"
 
-#: src/Security/Permission/Capability.php:114
+#: src/Security/Permission/Capability.php:115
 msgid "Assign roles"
 msgstr "Назначение ролей"
 
@@ -2307,7 +2389,7 @@ msgstr "Не удалось начать подключение аутентиф
 msgid "Authenticator or recovery code"
 msgstr "Код аутентификатора или восстановления"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:333 themes/default/templates/pages/client/app-new.php:35
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:345 themes/default/templates/pages/client/app-new.php:35
 msgid "Author"
 msgstr "Автор"
 
@@ -2319,7 +2401,7 @@ msgstr "Имя автора"
 msgid "Author Profile URL"
 msgstr "URL профиля автора"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:334 themes/default/templates/pages/client/app-new.php:40
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:346 themes/default/templates/pages/client/app-new.php:40
 msgid "Author profile URL"
 msgstr "URL профиля автора"
 
@@ -2669,6 +2751,16 @@ msgstr "Отмена"
 msgid "Cancel and sign in again"
 msgstr "Отменить и войти снова"
 
+#. translators: %s: app name.
+#: themes/default/templates/pages/client/app.php:298 themes/default/templates/pages/client/transfers.php:121
+#, php-format
+msgid "Cancel the transfer of %s?"
+msgstr "Отменить передачу %s?"
+
+#: themes/default/templates/pages/client/app.php:298 themes/default/templates/pages/client/app.php:301 themes/default/templates/pages/client/transfers.php:121 themes/default/templates/pages/client/transfers.php:124
+msgid "Cancel transfer"
+msgstr "Отменить передачу"
+
 #: src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:85 src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:221
 msgid "Cancelled On"
 msgstr "Отменено"
@@ -2737,7 +2829,7 @@ msgstr "Сменить роль"
 msgid "Change slug"
 msgstr "Изменить ярлык"
 
-#: themes/default/templates/pages/client/app.php:319
+#: themes/default/templates/pages/client/app.php:367
 msgid "Change status"
 msgstr "Изменить статус"
 
@@ -2745,7 +2837,7 @@ msgstr "Изменить статус"
 msgid "Change the filters to see more licenses."
 msgstr "Измените фильтры, чтобы увидеть больше лицензий."
 
-#: src/Security/Permission/Capability.php:47
+#: src/Security/Permission/Capability.php:48
 msgid "Change the status of app monetization"
 msgstr "Изменение статуса монетизации приложений"
 
@@ -2773,7 +2865,7 @@ msgstr "Проверить"
 msgid "Check again"
 msgstr "Проверить снова"
 
-#: src/Background/Schedule/Scheduler.php:623
+#: src/Background/Schedule/Scheduler.php:631
 msgid "Check for Updates"
 msgstr "Проверить обновления"
 
@@ -2950,6 +3042,10 @@ msgstr "Выберите пакет темы (.zip) для загрузки."
 msgid "Choose what to do with the license."
 msgstr "Выберите, что сделать с лицензией."
 
+#: src/HostedApps/Transfers/AppTransferService.php:489
+msgid "Choose whether to transfer the app to a person or an organization."
+msgstr "Выберите, кому передать приложение: человеку или организации."
+
 #: src/ClientDashboard/ActionHandlers/ContextSwitch.php:59
 msgid "Choose who to act for."
 msgstr "Выберите, от чьего имени действовать."
@@ -2958,7 +3054,7 @@ msgstr "Выберите, от чьего имени действовать."
 msgid "Clean Expired Download Tokens"
 msgstr "Очистка просроченных токенов загрузки"
 
-#: src/Background/Jobs/Purchases/CleanPurchaseReceiptsJob.php:90 src/Background/Schedule/Scheduler.php:606
+#: src/Background/Jobs/Purchases/CleanPurchaseReceiptsJob.php:90 src/Background/Schedule/Scheduler.php:614
 msgid "Clean Purchase Receipts"
 msgstr "Очистка квитанций о покупке"
 
@@ -3070,6 +3166,10 @@ msgstr "Закрыть диалог «%s»"
 #: assets/js/admin/json-editor.js:1376
 msgid "Close dialog"
 msgstr "Закрыть диалог"
+
+#: src/Background/Jobs/Apps/ExpireAppTransfersJob.php:42
+msgid "Closes app ownership transfer offers nobody answered in time and tells their senders."
+msgstr "Закрывает предложения о передаче приложений, оставшиеся без ответа, и уведомляет отправителей."
 
 #: assets/js/admin/json-editor.js:258
 msgid "Code"
@@ -3535,7 +3635,7 @@ msgstr "Создать для меня аккаунт, чтобы я мог на
 msgid "Create an organization"
 msgstr "Создать организацию"
 
-#: src/Security/Permission/Capability.php:44
+#: src/Security/Permission/Capability.php:45
 msgid "Create app monetization"
 msgstr "Создание монетизации приложений"
 
@@ -3543,11 +3643,11 @@ msgstr "Создание монетизации приложений"
 msgid "Create hosted applications"
 msgstr "Создание размещённых приложений"
 
-#: src/Security/Permission/Capability.php:52
+#: src/Security/Permission/Capability.php:53
 msgid "Create licenses"
 msgstr "Создание лицензий"
 
-#: src/Security/Permission/Capability.php:48
+#: src/Security/Permission/Capability.php:49
 msgid "Create monetization pricing tiers"
 msgstr "Создание ценовых уровней монетизации"
 
@@ -3567,11 +3667,11 @@ msgstr "Создайте её ниже или присоединитесь к с
 msgid "Create organization"
 msgstr "Создать организацию"
 
-#: src/Security/Permission/Capability.php:92
+#: src/Security/Permission/Capability.php:93
 msgid "Create organizations"
 msgstr "Создание организаций"
 
-#: src/Security/Permission/Capability.php:87
+#: src/Security/Permission/Capability.php:88
 msgid "Create owners"
 msgstr "Создание владельцев"
 
@@ -3579,13 +3679,17 @@ msgstr "Создание владельцев"
 msgid "Create role"
 msgstr "Создать роль"
 
-#: src/Security/Permission/Capability.php:111
+#: src/Security/Permission/Capability.php:112
 msgid "Create roles"
 msgstr "Создание ролей"
 
-#: src/Security/Permission/Capability.php:106
+#: src/Security/Permission/Capability.php:107
 msgid "Create service accounts"
 msgstr "Создание сервисных аккаунтов"
+
+#: src/Schema/Migrations/CreateAppTransfersTable.php:27
+msgid "Create the app ownership transfers table"
+msgstr "Создать таблицу передач владения приложениями"
 
 #: src/Environments/Application/Installation/InstallerPage.php:85
 msgid "Create the database tables"
@@ -3599,7 +3703,7 @@ msgstr "Создать папки хранилища"
 msgid "Create user security, passkey, and authentication challenge tables"
 msgstr "Создать таблицы безопасности пользователей, ключей доступа и запросов аутентификации"
 
-#: src/Security/Permission/Capability.php:100
+#: src/Security/Permission/Capability.php:101
 msgid "Create users"
 msgstr "Создание пользователей"
 
@@ -3640,7 +3744,7 @@ msgstr "Cron (smliser cron)"
 msgid "Cron URL (external service)"
 msgstr "URL cron (внешний сервис)"
 
-#: themes/default/templates/pages/client/app.php:142
+#: themes/default/templates/pages/client/app.php:144
 msgid "Current app.json"
 msgstr "Текущий app.json"
 
@@ -3666,7 +3770,7 @@ msgstr "Номер текущей страницы."
 msgid "Current password"
 msgstr "Текущий пароль"
 
-#: templates/admin/contents/options/email/editor.php:106 templates/admin/contents/options/email/templates.php:136
+#: templates/admin/contents/options/email/editor.php:106 templates/admin/contents/options/email/templates.php:141
 msgid "Custom"
 msgstr "Пользовательский"
 
@@ -3798,7 +3902,7 @@ msgstr "Деактивировать"
 msgid "Deactivate license"
 msgstr "Деактивировать лицензию"
 
-#: src/Security/Permission/Capability.php:55
+#: src/Security/Permission/Capability.php:56
 msgid "Deactivate licenses"
 msgstr "Деактивация лицензий"
 
@@ -3812,7 +3916,7 @@ msgstr "Деактивировать лицензию для %s на всех с
 msgid "Deactivated Domain"
 msgstr "Деактивированный домен"
 
-#: themes/default/templates/pages/client/organizations.php:39
+#: themes/default/templates/pages/client/organizations.php:39 themes/default/templates/pages/client/transfers.php:72 themes/default/templates/pages/client/transfers.php:75
 msgid "Decline"
 msgstr "Отклонить"
 
@@ -3820,6 +3924,12 @@ msgstr "Отклонить"
 #, php-format
 msgid "Decline the invitation to %s?"
 msgstr "Отклонить приглашение в %s?"
+
+#. translators: %s: app name.
+#: themes/default/templates/pages/client/transfers.php:72
+#, php-format
+msgid "Decline the transfer of %s?"
+msgstr "Отклонить передачу %s?"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:340
 msgid "Default Email Provider"
@@ -3890,20 +4000,20 @@ msgid "Defines whether this repository operates in production, staging, or devel
 msgstr "Определяет, работает ли этот репозиторий в режиме production, staging или разработки."
 
 #: templates/admin/contents/accounts/access-control-form.php:217 templates/admin/contents/accounts/owners.php:70 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:61
-#: templates/admin/contents/license/purchase-request.php:201 templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:172
-#: themes/default/templates/pages/client/app.php:175 themes/default/templates/pages/client/app.php:229 themes/default/templates/pages/client/app.php:232 themes/default/templates/pages/client/organization.php:144
+#: templates/admin/contents/license/purchase-request.php:201 templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:174
+#: themes/default/templates/pages/client/app.php:177 themes/default/templates/pages/client/app.php:231 themes/default/templates/pages/client/app.php:234 themes/default/templates/pages/client/organization.php:144
 #: assets/js/admin/apps-uploader.js:1280 assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
 msgid "Delete"
 msgstr "Удалить"
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:299
+#: themes/default/templates/pages/client/app.php:347
 #, php-format
 msgid "Delete %s for good? Its files go too, and this cannot be undone."
 msgstr "Удалить %s навсегда? Его файлы тоже будут удалены, и это нельзя отменить."
 
 #. translators: %s: file name.
-#: themes/default/templates/pages/client/app.php:172 themes/default/templates/pages/client/app.php:229
+#: themes/default/templates/pages/client/app.php:174 themes/default/templates/pages/client/app.php:231
 #, php-format
 msgid "Delete %s?"
 msgstr "Удалить %s?"
@@ -3921,7 +4031,7 @@ msgstr "Удалить лицензию"
 msgid "Delete account"
 msgstr "Удалить учётную запись"
 
-#: src/Security/Permission/Capability.php:46
+#: src/Security/Permission/Capability.php:47
 msgid "Delete app monetization"
 msgstr "Удаление монетизации приложений"
 
@@ -3950,7 +4060,7 @@ msgstr "Не удалось удалить"
 msgid "Delete failed job records older than %d days? They are the audit trail of past failures."
 msgstr "Удалить записи неудачных заданий старше %d дн.? Это журнал прошлых сбоев."
 
-#: themes/default/templates/pages/client/app.php:299 themes/default/templates/pages/client/app.php:302
+#: themes/default/templates/pages/client/app.php:347 themes/default/templates/pages/client/app.php:350
 msgid "Delete for good"
 msgstr "Удалить навсегда"
 
@@ -3962,11 +4072,11 @@ msgstr "Удаление размещённых приложений"
 msgid "Delete license"
 msgstr "Удалить лицензию"
 
-#: src/Security/Permission/Capability.php:56
+#: src/Security/Permission/Capability.php:57
 msgid "Delete licenses"
 msgstr "Удаление лицензий"
 
-#: src/Security/Permission/Capability.php:50
+#: src/Security/Permission/Capability.php:51
 msgid "Delete monetization pricing tiers"
 msgstr "Удаление ценовых уровней монетизации"
 
@@ -3974,11 +4084,11 @@ msgstr "Удаление ценовых уровней монетизации"
 msgid "Delete my account"
 msgstr "Удалить мою учётную запись"
 
-#: src/Security/Permission/Capability.php:94
+#: src/Security/Permission/Capability.php:95
 msgid "Delete organizations"
 msgstr "Удаление организаций"
 
-#: src/Security/Permission/Capability.php:89
+#: src/Security/Permission/Capability.php:90
 msgid "Delete owners"
 msgstr "Удаление владельцев"
 
@@ -4001,7 +4111,7 @@ msgstr "Удалить запрос на покупку №%d? Это нельз
 msgid "Delete request"
 msgstr "Удалить запрос"
 
-#: src/Security/Permission/Capability.php:113
+#: src/Security/Permission/Capability.php:114
 msgid "Delete roles"
 msgstr "Удаление ролей"
 
@@ -4009,7 +4119,7 @@ msgstr "Удаление ролей"
 msgid "Delete selected ("
 msgstr "Удалить выбранные ("
 
-#: src/Security/Permission/Capability.php:108
+#: src/Security/Permission/Capability.php:109
 msgid "Delete service accounts"
 msgstr "Удаление сервисных аккаунтов"
 
@@ -4037,7 +4147,7 @@ msgstr "Удалить этот элемент?"
 msgid "Delete this license permanently."
 msgstr "Удалить эту лицензию навсегда."
 
-#: src/Security/Permission/Capability.php:102
+#: src/Security/Permission/Capability.php:103
 msgid "Delete users"
 msgstr "Удаление пользователей"
 
@@ -4107,7 +4217,7 @@ msgid "Deprecated"
 msgstr "Устарело"
 
 #: src/Admin/ContentHandlers/AccessControlPage.php:851 src/Email/Templates/Monetization/PaymentFailedEmail.php:105 src/Email/Templates/Monetization/PaymentFailedEmail.php:233 src/Email/Templates/Monetization/PaymentReceivedEmail.php:83
-#: src/Email/Templates/Monetization/PaymentReceivedEmail.php:214 templates/admin/contents/options/email/templates.php:101
+#: src/Email/Templates/Monetization/PaymentReceivedEmail.php:214 templates/admin/contents/options/email/templates.php:106
 msgid "Description"
 msgstr "Описание"
 
@@ -4127,7 +4237,7 @@ msgstr "Подробности"
 msgid "Detail card"
 msgstr "Карточка подробностей"
 
-#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/repository/uploader.php:44 themes/default/templates/pages/client/app.php:115
+#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/repository/uploader.php:44 themes/default/templates/pages/client/app.php:117
 #: themes/default/templates/pages/client/licenses.php:141
 msgid "Details"
 msgstr "Подробности"
@@ -4156,7 +4266,7 @@ msgstr "Каталог не найден"
 msgid "Directory traversal sequences are not allowed."
 msgstr "Последовательности обхода каталогов не допускаются."
 
-#: src/Admin/ContentHandlers/ModulesPage.php:262 src/Admin/ContentHandlers/ModulesPage.php:489 templates/admin/contents/options/email/editor.php:130 templates/admin/contents/options/email/templates.php:185
+#: src/Admin/ContentHandlers/ModulesPage.php:262 src/Admin/ContentHandlers/ModulesPage.php:489 templates/admin/contents/options/email/editor.php:130 templates/admin/contents/options/email/templates.php:190
 #: assets/js/admin/core.js:1960 assets/js/admin/email-editor.js:987
 msgid "Disable"
 msgstr "Отключить"
@@ -4187,11 +4297,11 @@ msgstr "Отключите или переустановите это расши
 msgid "Disable the broken extension \"%s\"?"
 msgstr "Отключить неисправное расширение «%s»?"
 
-#: templates/admin/contents/options/email/templates.php:177 assets/js/admin/core.js:1960
+#: templates/admin/contents/options/email/templates.php:182 assets/js/admin/core.js:1960
 msgid "Disable this template"
 msgstr "Отключить этот шаблон"
 
-#: templates/admin/contents/options/email/editor.php:99 templates/admin/contents/options/email/templates.php:164 assets/js/admin/email-editor.js:995
+#: templates/admin/contents/options/email/editor.php:99 templates/admin/contents/options/email/templates.php:169 assets/js/admin/email-editor.js:995
 msgid "Disabled"
 msgstr "Отключено"
 
@@ -4227,7 +4337,7 @@ msgstr "URL загрузки документа (публичный)"
 msgid "Documentation"
 msgstr "Документация"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:347 templates/admin/contents/repository/edit-generic.php:41 templates/admin/contents/repository/edit-software.php:54
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:359 templates/admin/contents/repository/edit-generic.php:41 templates/admin/contents/repository/edit-software.php:54
 msgid "Documentation URL"
 msgstr "URL документации"
 
@@ -4252,7 +4362,7 @@ msgstr "Сегменты пути, состоящие только из точе
 msgid "Double click for fullscreen"
 msgstr "Двойной щелчок — полноэкранный режим"
 
-#: themes/default/templates/pages/client/app.php:223 assets/js/admin/json-editor.js:1819 assets/js/admin/json-editor.js:1866 assets/js/admin/json-editor.js:1892
+#: themes/default/templates/pages/client/app.php:225 assets/js/admin/json-editor.js:1819 assets/js/admin/json-editor.js:1866 assets/js/admin/json-editor.js:1892
 #: assets/js/admin/repository-browser.js:730
 msgid "Download"
 msgstr "Скачать"
@@ -4303,7 +4413,7 @@ msgstr "Токен загрузки создан"
 msgid "Download Type Missing"
 msgstr "Не указан тип загрузки"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:360 templates/admin/contents/repository/edit-generic.php:23 templates/admin/contents/repository/edit-software.php:28
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:372 templates/admin/contents/repository/edit-generic.php:23 templates/admin/contents/repository/edit-software.php:28
 msgid "Download URL"
 msgstr "URL загрузки"
 
@@ -4315,7 +4425,7 @@ msgstr "URL загрузки:"
 msgid "Download a JSON file with your profile, preferences, licenses, purchases, organizations and apps. It never contains passwords, keys or other secrets."
 msgstr "Скачайте JSON-файл с вашим профилем, настройками, лицензиями, покупками, организациями и приложениями. В нём никогда нет паролей, ключей или других секретов."
 
-#: src/Security/Permission/Capability.php:66
+#: src/Security/Permission/Capability.php:67
 msgid "Download application packages"
 msgstr "Загрузка пакетов приложений"
 
@@ -4332,7 +4442,7 @@ msgstr "Загрузка не удалась: %1$s %2$s (%3$s)"
 msgid "Download my data"
 msgstr "Скачать мои данные"
 
-#: themes/default/templates/pages/client/app.php:87
+#: themes/default/templates/pages/client/app.php:89
 msgid "Download package"
 msgstr "Скачать пакет"
 
@@ -4407,7 +4517,7 @@ msgid "Drag to reorder  ·  Click to edit"
 msgstr "Перетащите, чтобы изменить порядок  ·  Нажмите, чтобы изменить"
 
 #. translators: %s: kind of image, e.g. icons.
-#: themes/default/templates/pages/client/app.php:191
+#: themes/default/templates/pages/client/app.php:193
 #, php-format
 msgid "Drop %s images here, or choose them"
 msgstr "Перетащите сюда изображения %s или выберите их"
@@ -4420,7 +4530,7 @@ msgstr "Перетащите"
 msgid "Drop a file here or click to choose"
 msgstr "Перетащите файл сюда или нажмите, чтобы выбрать"
 
-#: themes/default/templates/pages/client/app.php:143
+#: themes/default/templates/pages/client/app.php:145
 msgid "Drop an app.json file here, or choose it"
 msgstr "Перетащите сюда файл app.json или выберите его"
 
@@ -4432,15 +4542,15 @@ msgstr "Перетащите файл сюда"
 msgid "Drop files here or click to choose"
 msgstr "Перетащите файлы сюда или нажмите, чтобы выбрать"
 
-#: themes/default/templates/pages/client/app.php:276
+#: themes/default/templates/pages/client/app.php:278
 msgid "Drop the artifact here, or choose it"
 msgstr "Перетащите сюда артефакт или выберите его"
 
-#: themes/default/templates/pages/client/app.php:133
+#: themes/default/templates/pages/client/app.php:135
 msgid "Drop the new zip file here, or choose it"
 msgstr "Перетащите сюда новый zip-файл или выберите его"
 
-#: themes/default/templates/pages/client/app.php:255
+#: themes/default/templates/pages/client/app.php:257
 msgid "Drop the replacement file here, or choose it"
 msgstr "Перетащите сюда файл для замены или выберите его"
 
@@ -4558,7 +4668,7 @@ msgstr "Изменить артефакт"
 msgid "Edit license"
 msgstr "Изменить лицензию"
 
-#: themes/default/templates/pages/client/app.php:141
+#: themes/default/templates/pages/client/app.php:143
 msgid "Edit the app's manifest. Fields read from the package, such as its version, cannot be overridden here."
 msgstr "Измените манифест приложения. Поля, которые читаются из пакета, например версия, здесь переопределить нельзя."
 
@@ -4626,6 +4736,10 @@ msgstr "Адрес электронной почты"
 #: src/Email/Templates/Security/EmailChangedEmail.php:47
 msgid "Email address changed"
 msgstr "Адрес электронной почты изменён"
+
+#: themes/default/templates/pages/client/app.php:319
+msgid "Email address or organization slug"
+msgstr "Адрес эл. почты или slug организации"
 
 #: templates/admin/contents/options/email/index.php:122
 msgid "Email address to deliver the test message to."
@@ -4695,11 +4809,15 @@ msgstr "Email подтверждён"
 msgid "Emailed to the buyer"
 msgstr "Отправлено покупателю по почте"
 
+#: src/Background/Jobs/Apps/AppTransferEmailJob.php:78
+msgid "Emails both sides of an app ownership transfer when it is offered, accepted, declined, cancelled or expires."
+msgstr "Отправляет письма обеим сторонам передачи приложения при предложении, принятии, отклонении, отмене или истечении срока."
+
 #: src/Background/Jobs/Updates/UpdateNotificationJob.php:123
 msgid "Emails the site administration address when an update is available, installed automatically, or failed."
 msgstr "Отправляет письмо на административный адрес сайта, когда обновление доступно, установлено автоматически или завершилось ошибкой."
 
-#: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:130 templates/admin/contents/options/email/templates.php:185 assets/js/admin/core.js:1962
+#: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:130 templates/admin/contents/options/email/templates.php:190 assets/js/admin/core.js:1962
 #: assets/js/admin/email-editor.js:987
 msgid "Enable"
 msgstr "Включить"
@@ -4730,11 +4848,11 @@ msgstr "Сначала включите расширение «%s»: оно ну
 msgid "Enable this extension after installing? It loads from the next request on."
 msgstr "Включить это расширение после установки? Оно загружается со следующего запроса."
 
-#: templates/admin/contents/options/email/templates.php:177 assets/js/admin/core.js:1962
+#: templates/admin/contents/options/email/templates.php:182 assets/js/admin/core.js:1962
 msgid "Enable this template"
 msgstr "Включить этот шаблон"
 
-#: templates/admin/contents/options/email/editor.php:99 templates/admin/contents/options/email/templates.php:155 themes/default/templates/pages/client/security.php:108 themes/default/templates/pages/client/security.php:153
+#: templates/admin/contents/options/email/editor.php:99 templates/admin/contents/options/email/templates.php:160 themes/default/templates/pages/client/security.php:108 themes/default/templates/pages/client/security.php:153
 #: assets/js/admin/email-editor.js:995
 msgid "Enabled"
 msgstr "Включено"
@@ -4767,7 +4885,7 @@ msgstr "Введите ID сервиса"
 msgid "Enter a valid email address, for example you@example.com."
 msgstr "Введите действительный адрес электронной почты, например you@example.com."
 
-#: src/Security/Organizations/OrganizationInvitations.php:108
+#: src/HostedApps/Transfers/AppTransferService.php:471 src/Security/Organizations/OrganizationInvitations.php:108
 msgid "Enter a valid email address."
 msgstr "Введите действительный адрес электронной почты."
 
@@ -5000,6 +5118,10 @@ msgstr "Развернуть всё"
 msgid "Expand all nodes"
 msgstr "Развернуть все узлы"
 
+#: src/Background/Schedule/Scheduler.php:606
+msgid "Expire App Transfers"
+msgstr "Истечение передач приложений"
+
 #: src/Background/Schedule/Scheduler.php:558
 msgid "Expire Licenses"
 msgstr "Истечение лицензий"
@@ -5070,7 +5192,7 @@ msgstr "URL внешнего репозитория"
 msgid "External cron service"
 msgstr "Внешний cron-сервис"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:342
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:354
 msgid "External repository URL"
 msgstr "URL внешнего репозитория"
 
@@ -5208,7 +5330,7 @@ msgstr "Файл не найден"
 msgid "File Reading Error"
 msgstr "Ошибка чтения файла"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:824 src/ClientDashboard/ContentHandlers/AppsPage.php:370
+#: src/Admin/ContentHandlers/RepositoryPage.php:824 src/ClientDashboard/ContentHandlers/AppsPage.php:382
 msgid "File Size"
 msgstr "Размер файла"
 
@@ -5236,7 +5358,7 @@ msgstr "Файл не является корректно загруженным
 msgid "File is too large. Maximum size is 2MB."
 msgstr "Файл слишком большой. Максимальный размер — 2 МБ."
 
-#: themes/default/templates/pages/client/app.php:271
+#: themes/default/templates/pages/client/app.php:273
 msgid "File name"
 msgstr "Имя файла"
 
@@ -5269,7 +5391,7 @@ msgstr "Имя файла"
 msgid "Files"
 msgstr "Файлы"
 
-#: themes/default/templates/pages/client/app.php:204
+#: themes/default/templates/pages/client/app.php:206
 msgid "Files distributed beside the main package, such as checksums, signatures or other builds. The main package changes only with a new version."
 msgstr "Файлы, распространяемые вместе с основным пакетом: контрольные суммы, подписи или другие сборки. Основной пакет меняется только с новой версией."
 
@@ -5289,7 +5411,7 @@ msgstr "Фильтр по статусу"
 msgid "Filter by type"
 msgstr "Фильтр по типу"
 
-#: templates/admin/contents/options/email/templates.php:69
+#: templates/admin/contents/options/email/templates.php:74
 msgid "Filter:"
 msgstr "Фильтр:"
 
@@ -5379,7 +5501,7 @@ msgstr "Забыли пароль?"
 msgid "Form fields"
 msgstr "Поля формы"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:283
+#: src/Environments/Application/Web/HttpDispatcher.php:284
 msgid "Form slug or action path is required."
 msgstr "Требуется ярлык формы или путь действия."
 
@@ -5399,7 +5521,7 @@ msgstr "Форматировать JSON (красиво)"
 msgid "Four Hourly"
 msgstr "Каждые четыре часа"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:371
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:383
 msgid "Free"
 msgstr "Бесплатно"
 
@@ -5420,6 +5542,10 @@ msgstr "Освободить сайт"
 #: src/FileSystem/WPPluginRepository.php:230
 msgid "Frequently Asked Questions"
 msgstr "Часто задаваемые вопросы"
+
+#: src/Email/Templates/Apps/AppTransferEmail.php:131 themes/default/templates/pages/client/transfers.php:50
+msgid "From"
+msgstr "От"
 
 #: src/Email/Providers/AmazonSESProvider.php:118 src/Email/Providers/BrevoProvider.php:67 src/Email/Providers/MailgunProvider.php:90 src/Email/Providers/PHPMailProvider.php:41
 #: src/Email/Providers/PostmarkProvider.php:65 src/Email/Providers/ResendProvider.php:65 src/Email/Providers/SMTPProvider.php:171 src/Email/Providers/SendGridProvider.php:65
@@ -5622,13 +5748,13 @@ msgstr "Заголовки уже отправлены"
 #. translators: %s: invitee name
 #. translators: %s: member name
 #. translators: %s: the user's display name.
-#. translators: %s: recipient name
 #. translators: %s: licensee name
+#. translators: %s: recipient name
 #: src/Email/Templates/Accounts/MfaResetEmail.php:61 src/Email/Templates/Accounts/OrganizationInviteEmail.php:75 src/Email/Templates/Accounts/OrganizationMemberRemovedEmail.php:63 src/Email/Templates/Accounts/PasswordChangedEmail.php:65
-#: src/Email/Templates/Accounts/PasswordResetEmail.php:75 src/Email/Templates/Accounts/VerifyEmailEmail.php:65 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:95 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:73
-#: src/Email/Templates/Licenses/LicenseActivatedEmail.php:68 src/Email/Templates/Licenses/LicenseDeactivatedEmail.php:66 src/Email/Templates/Licenses/LicenseExpiredEmail.php:64 src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:68
-#: src/Email/Templates/Licenses/LicenseIssuedEmail.php:69 src/Email/Templates/Licenses/LicenseRenewedEmail.php:64 src/Email/Templates/Licenses/LicenseSuspendedEmail.php:66 src/Email/Templates/Monetization/PaymentFailedEmail.php:100
-#: src/Email/Templates/Monetization/PaymentReceivedEmail.php:78 src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:81 src/Email/Templates/System/BulkMessageEmail.php:66
+#: src/Email/Templates/Accounts/PasswordResetEmail.php:75 src/Email/Templates/Accounts/VerifyEmailEmail.php:65 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:73 src/Email/Templates/Licenses/LicenseActivatedEmail.php:68
+#: src/Email/Templates/Licenses/LicenseDeactivatedEmail.php:66 src/Email/Templates/Licenses/LicenseExpiredEmail.php:64 src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:68 src/Email/Templates/Licenses/LicenseIssuedEmail.php:69
+#: src/Email/Templates/Licenses/LicenseRenewedEmail.php:64 src/Email/Templates/Licenses/LicenseSuspendedEmail.php:66 src/Email/Templates/Monetization/PaymentFailedEmail.php:100 src/Email/Templates/Monetization/PaymentReceivedEmail.php:78
+#: src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:81 src/Email/Templates/System/BulkMessageEmail.php:66
 #, php-format
 msgid "Hi %s,"
 msgstr "Здравствуйте, %s!"
@@ -5655,8 +5781,9 @@ msgstr "Здравствуйте, {{licensee_name}}!"
 msgid "Hi {{member_name}},"
 msgstr "Здравствуйте, {{member_name}}!"
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:207 src/Email/Templates/Monetization/PaymentFailedEmail.php:215 src/Email/Templates/Monetization/PaymentReceivedEmail.php:188 src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:195
-#: src/Email/Templates/System/BulkMessageEmail.php:107
+#. translators: {{recipient_name}} is replaced with a name; keep it as is.
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:131 src/Email/Templates/Apps/AppTransferEmail.php:115 src/Email/Templates/Monetization/PaymentFailedEmail.php:215 src/Email/Templates/Monetization/PaymentReceivedEmail.php:188
+#: src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:195 src/Email/Templates/System/BulkMessageEmail.php:107
 msgid "Hi {{recipient_name}},"
 msgstr "Здравствуйте, {{recipient_name}}!"
 
@@ -5684,7 +5811,7 @@ msgstr "Доля попаданий"
 msgid "Hits"
 msgstr "Попадания"
 
-#: src/Admin/AdminDashboardRegistry.php:84 src/ClientDashboard/ClientDashboardRegistry.php:94 themes/default/templates/pages/errors/404.php:18 themes/default/templates/pages/errors/405.php:19
+#: src/Admin/AdminDashboardRegistry.php:84 src/ClientDashboard/ClientDashboardRegistry.php:96 themes/default/templates/pages/errors/404.php:18 themes/default/templates/pages/errors/405.php:19
 msgid "Home"
 msgstr "Главная"
 
@@ -5692,7 +5819,7 @@ msgstr "Главная"
 msgid "Homepage"
 msgstr "Домашняя страница"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:335 templates/admin/contents/repository/edit-generic.php:32 templates/admin/contents/repository/edit-software.php:41
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:347 templates/admin/contents/repository/edit-generic.php:32 templates/admin/contents/repository/edit-software.php:41
 msgid "Homepage URL"
 msgstr "URL домашней страницы"
 
@@ -5897,15 +6024,14 @@ msgstr "Если вы не создавали этот аккаунт или у 
 msgid "If you did not create this account or have any concerns, please contact us immediately at {{support_email}}."
 msgstr "Если вы не создавали этот аккаунт или у вас есть сомнения, немедленно свяжитесь с нами: {{support_email}}."
 
-#. translators: %s: support (formatted)
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:101
-#, php-format
-msgid "If you did not expect this change or believe it was made in error, please contact us immediately at %s."
-msgstr "Если вы не ожидали этого изменения или считаете его ошибкой, немедленно свяжитесь с нами: %s."
-
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:234
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:158
 msgid "If you did not expect this change or believe it was made in error, please contact us immediately at {{support_email}}."
 msgstr "Если вы не ожидали этого изменения или считаете его ошибкой, немедленно свяжитесь с нами: {{support_email}}."
+
+#. translators: {{support_email}} is replaced with an email address; keep it as is.
+#: src/Email/Templates/Apps/AppTransferEmail.php:158
+msgid "If you did not expect this email or believe something is wrong, contact us at {{support_email}}."
+msgstr "Если вы не ожидали это письмо или считаете, что что-то не так, напишите нам: {{support_email}}."
 
 #. translators: %s: support (formatted)
 #: src/Email/Templates/System/TestEmail.php:69
@@ -6079,7 +6205,7 @@ msgstr "Не удалось получить изображение: %s"
 msgid "Image has been converted to PNG."
 msgstr "Изображение преобразовано в PNG."
 
-#: themes/default/templates/pages/client/app.php:154
+#: themes/default/templates/pages/client/app.php:156
 msgid "Images"
 msgstr "Изображения"
 
@@ -6411,7 +6537,7 @@ msgstr "Сейчас на этом сайте нельзя отправлять 
 msgid "Invite someone"
 msgstr "Пригласить"
 
-#: src/Security/Permission/Capability.php:104
+#: src/Security/Permission/Capability.php:105
 msgid "Invite users"
 msgstr "Приглашение пользователей"
 
@@ -6424,7 +6550,7 @@ msgstr "Приглашён %s, действительно до %s"
 msgid "Is issued"
 msgstr "Выдана"
 
-#: src/Security/Permission/Capability.php:57
+#: src/Security/Permission/Capability.php:58
 msgid "Issue licenses"
 msgstr "Выдача лицензий"
 
@@ -6472,8 +6598,9 @@ msgstr "JSON успешно импортирован"
 msgid "JSON tree view"
 msgstr "Древовидный вид JSON"
 
-#: src/Email/Templates/Accounts/OrganizationInviteEmail.php:141 src/Email/Templates/Accounts/OrganizationMemberRemovedEmail.php:102 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:193 src/Email/Templates/Monetization/PaymentFailedEmail.php:200
-#: src/Email/Templates/Monetization/PaymentReceivedEmail.php:174 src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:181 src/Email/Templates/Purchases/PurchaseRequestEmail.php:116 src/Email/Templates/System/BulkMessageEmail.php:96
+#: src/Email/Templates/Accounts/OrganizationInviteEmail.php:141 src/Email/Templates/Accounts/OrganizationMemberRemovedEmail.php:102 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:117 src/Email/Templates/Apps/AppTransferEmail.php:176
+#: src/Email/Templates/Monetization/PaymentFailedEmail.php:200 src/Email/Templates/Monetization/PaymentReceivedEmail.php:174 src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:181 src/Email/Templates/Purchases/PurchaseRequestEmail.php:116
+#: src/Email/Templates/System/BulkMessageEmail.php:96
 msgid "Jane Doe"
 msgstr "Анна Иванова"
 
@@ -6497,7 +6624,7 @@ msgstr "Зависшие задания"
 msgid "Jobs normally run in the queue worker (`queue work`). \"Process queue\" runs them in this request; it is refused while an update is queued or being installed."
 msgstr "Обычно задания выполняются обработчиком очереди (`queue work`). «Обработать очередь» выполняет их в этом запросе; это запрещено, пока обновление в очереди или устанавливается."
 
-#: src/Email/Templates/Accounts/OrganizationInviteEmail.php:141 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:193
+#: src/Email/Templates/Accounts/OrganizationInviteEmail.php:141 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:117 src/Email/Templates/Apps/AppTransferEmail.php:176
 msgid "John Smith"
 msgstr "Иван Иванов"
 
@@ -6642,11 +6769,11 @@ msgstr "Оставьте пустым для стандартного порта
 msgid "Leave empty for unlimited"
 msgstr "Оставьте пустым для неограниченного"
 
-#: themes/default/templates/pages/client/app.php:134
+#: themes/default/templates/pages/client/app.php:136
 msgid "Leave empty to keep the current version."
 msgstr "Оставьте пустым, чтобы сохранить текущую версию."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:364
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:376
 #, php-format
 msgid "Leave empty to serve downloads from this site, at %s"
 msgstr "Оставьте пустым, чтобы раздавать загрузки с этого сайта по адресу %s"
@@ -6655,11 +6782,15 @@ msgstr "Оставьте пустым, чтобы раздавать загру�
 msgid "Leave the installer"
 msgstr "Выйти из установщика"
 
-#: src/Schema/Migrations/GrantLicenseSiteRemoval.php:40
+#: src/Schema/Migrations/GrantLicenseSiteRemoval.php:26
 msgid "Let app owners free the sites a license of their app is activated on"
 msgstr "Разрешить владельцам приложений освобождать сайты, на которых активирована лицензия их приложения"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:816 src/ClientDashboard/ContentHandlers/AppsPage.php:369 templates/admin/contents/license/purchase-request.php:104 themes/default/templates/pages/repository/app.php:126
+#: src/Schema/Migrations/GrantAppTransfer.php:23
+msgid "Let app owners transfer their apps to another owner"
+msgstr "Разрешить владельцам передавать приложения другому владельцу"
+
+#: src/Admin/ContentHandlers/RepositoryPage.php:816 src/ClientDashboard/ContentHandlers/AppsPage.php:381 templates/admin/contents/license/purchase-request.php:104 themes/default/templates/pages/repository/app.php:126
 msgid "License"
 msgstr "Лицензия"
 
@@ -6997,7 +7128,7 @@ msgstr "Машиночитаемый идентификатор роли"
 msgid "Main %s file"
 msgstr "Основной файл %s"
 
-#: themes/default/templates/pages/client/app.php:215 assets/js/admin/repository-browser.js:55
+#: themes/default/templates/pages/client/app.php:217 assets/js/admin/repository-browser.js:55
 msgid "Main package"
 msgstr "Основной пакет"
 
@@ -7078,7 +7209,7 @@ msgstr "Некорректный запрос"
 msgid "Malformed download token."
 msgstr "Некорректный токен загрузки."
 
-#: templates/admin/contents/options/email/templates.php:192
+#: templates/admin/contents/options/email/templates.php:197
 msgid "Manage"
 msgstr "Управлять"
 
@@ -7277,7 +7408,7 @@ msgstr "Сообщение покупателю (необязательно)"
 msgid "Messages about this purchase"
 msgstr "Сообщения об этой покупке"
 
-#: templates/admin/contents/options/email/templates.php:46
+#: templates/admin/contents/options/email/templates.php:51
 msgid "Messaging"
 msgstr "Сообщения"
 
@@ -7369,7 +7500,7 @@ msgid "Modules"
 msgstr "Модули"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:792 src/Admin/ContentHandlers/RepositoryPage.php:376 src/Admin/ContentHandlers/RepositoryPage.php:766 src/Admin/ContentHandlers/RepositoryPage.php:820
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:371 src/Schema/Definitions/MonetizationSchema.php:30
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:383 src/Schema/Definitions/MonetizationSchema.php:30
 msgid "Monetization"
 msgstr "Монетизация"
 
@@ -7417,7 +7548,7 @@ msgstr "Монетизации"
 msgid "Monetize App"
 msgstr "Монетизировать приложение"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:371
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:383
 msgid "Monetized"
 msgstr "Монетизировано"
 
@@ -7435,12 +7566,12 @@ msgid "Monthly on day(s) "
 msgstr "Ежемесячно, числа: "
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:326
+#: themes/default/templates/pages/client/app.php:374
 #, php-format
 msgid "Move %s to the trash? It stops being offered, and is deleted for good after a while unless you restore it."
 msgstr "Переместить %s в корзину? Оно перестанет предлагаться и через некоторое время будет удалено навсегда, если вы его не восстановите."
 
-#: themes/default/templates/pages/client/app.php:326 themes/default/templates/pages/client/app.php:329
+#: themes/default/templates/pages/client/app.php:374 themes/default/templates/pages/client/app.php:377
 msgid "Move to trash"
 msgstr "Переместить в корзину"
 
@@ -7472,12 +7603,12 @@ msgstr "MySQL (mysqli)"
 msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "MySQL, MariaDB, PostgreSQL и SQLite через единый уровень абстракции."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:608 src/ClientDashboard/ContentHandlers/AppsPage.php:332 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
+#: src/Admin/ContentHandlers/RepositoryPage.php:608 src/ClientDashboard/ContentHandlers/AppsPage.php:344 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
 #: themes/default/templates/pages/client/app-new.php:29 themes/default/templates/pages/client/organization.php:125 themes/default/templates/pages/client/organizations.php:104
 msgid "Name"
 msgstr "Имя"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:295
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:307
 #, php-format
 msgid "Name each file %s, with its image extension."
 msgstr "Назовите каждый файл %s, с расширением изображения."
@@ -7536,7 +7667,7 @@ msgstr "Доступна новая версия приложения"
 msgid "New Expiry Date"
 msgstr "Новая дата окончания"
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:99 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:226
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:150
 msgid "New Owner"
 msgstr "Новый владелец"
 
@@ -7581,7 +7712,7 @@ msgstr "Создана новая обходная ссылка; прежние 
 msgid "New email address"
 msgstr "Новый адрес электронной почты"
 
-#: themes/default/templates/pages/client/app.php:244
+#: themes/default/templates/pages/client/app.php:246
 msgid "New file name"
 msgstr "Новое имя файла"
 
@@ -7603,7 +7734,7 @@ msgstr "Новый пароль не может быть пустым."
 msgid "New purchase request #%d to review"
 msgstr "Новый запрос на покупку №%d ожидает рассмотрения"
 
-#: themes/default/templates/pages/client/app.php:132
+#: themes/default/templates/pages/client/app.php:134
 msgid "New version"
 msgstr "Новая версия"
 
@@ -7672,6 +7803,10 @@ msgstr "Не удалось запустить исполняемый файл P
 msgid "No account?"
 msgstr "Нет аккаунта?"
 
+#: src/HostedApps/Transfers/AppTransferService.php:593
+msgid "No active account or organization matches this recipient. Check the email address or organization slug; they need an account here before an app can be transferred to them."
+msgstr "Нет активной учётной записи или организации, соответствующей получателю. Проверьте адрес эл. почты или slug организации: у получателя должна быть учётная запись здесь."
+
 #: themes/default/templates/pages/client/app-license.php:153
 msgid "No activity recorded for this license yet."
 msgstr "Для этой лицензии пока не зарегистрировано активности."
@@ -7704,6 +7839,10 @@ msgstr "Нет приложений, соответствующих этим ф�
 #: assets/js/admin/repository-browser.js:399
 msgid "No app types are stored yet."
 msgstr "Типы приложений пока не сохранены."
+
+#: themes/default/templates/pages/client/transfers.php:35
+msgid "No apps are being offered to who you act for."
+msgstr "Тому, от чьего имени вы действуете, приложения не предлагаются."
 
 #: themes/default/templates/pages/client/apps.php:49
 msgid "No apps here"
@@ -8031,7 +8170,7 @@ msgstr "Не указано"
 msgid "None registered"
 msgstr "Не зарегистрировано"
 
-#: themes/default/templates/pages/client/app.php:161
+#: themes/default/templates/pages/client/app.php:163
 msgid "None yet."
 msgstr "Пока нет."
 
@@ -8039,7 +8178,7 @@ msgstr "Пока нет."
 msgid "None. Every app type can be uploaded without a key."
 msgstr "Нет. Любой тип приложения можно загружать без ключа."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1150
+#: src/Environments/Application/Web/HttpDispatcher.php:1172
 msgid "Not Allowed"
 msgstr "Не разрешено"
 
@@ -8067,7 +8206,7 @@ msgstr "Недоступно"
 msgid "Not enabled"
 msgstr "Не включено"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1151 themes/default/templates/pages/client/not-found.php:14
+#: src/Environments/Application/Web/HttpDispatcher.php:1173 themes/default/templates/pages/client/not-found.php:14
 msgid "Not found"
 msgstr "Не найдено"
 
@@ -8199,7 +8338,7 @@ msgstr "Количество дней, месяцев или лет"
 msgid "Number of messages per page."
 msgstr "Количество сообщений на странице."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:296
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:308
 msgid "Numbered in the order added; name a file screenshot-2 to give it that place."
 msgstr "Нумеруются в порядке добавления; назовите файл screenshot-2, чтобы поставить его на это место."
 
@@ -8211,13 +8350,44 @@ msgstr "Объект"
 msgid "Occurred At"
 msgstr "Произошло"
 
+#. translators: %d: number of days the offer stays open.
+#: themes/default/templates/pages/client/app.php:307
+#, php-format
+msgid "Offer this app to another person or organization with an account here. It moves only if they accept within %d day; its files, pricing and licenses go with it, and licenses already issued stay valid."
+msgid_plural "Offer this app to another person or organization with an account here. It moves only if they accept within %d days; its files, pricing and licenses go with it, and licenses already issued stay valid."
+msgstr[0] "Предложите это приложение другому человеку или организации с учётной записью здесь. Оно перейдёт, только если предложение примут в течение %d дня; файлы, цены и лицензии переходят вместе с ним, а выданные лицензии остаются действительными."
+msgstr[1] "Предложите это приложение другому человеку или организации с учётной записью здесь. Оно перейдёт, только если предложение примут в течение %d дней; файлы, цены и лицензии переходят вместе с ним, а выданные лицензии остаются действительными."
+msgstr[2] "Предложите это приложение другому человеку или организации с учётной записью здесь. Оно перейдёт, только если предложение примут в течение %d дней; файлы, цены и лицензии переходят вместе с ним, а выданные лицензии остаются действительными."
+
+#: themes/default/templates/pages/client/app.php:327
+msgid "Offer transfer"
+msgstr "Предложить передачу"
+
+#: src/Email/Templates/Apps/AppTransferEmail.php:136 themes/default/templates/pages/client/transfers.php:58 themes/default/templates/pages/client/transfers.php:113
+msgid "Offer valid until"
+msgstr "Предложение действует до"
+
 #: src/Environments/Application/Installation/DatabaseSettings.php:39
 msgid "Offered by most hosting plans."
 msgstr "Есть в большинстве тарифов хостинга."
 
+#: themes/default/templates/pages/client/transfers.php:89
+msgid "Offered by you"
+msgstr "Предложено вами"
+
 #: src/Email/Providers/SMTPProvider.php:545
 msgid "Offered mechanisms: "
 msgstr "Предлагаемые механизмы: "
+
+#. translators: 1: who the app is offered to, 2: date.
+#: themes/default/templates/pages/client/app.php:294
+#, php-format
+msgid "Offered to %1$s until %2$s. The app stays yours unless they accept."
+msgstr "Предложено %1$s до %2$s. Приложение остаётся вашим, пока предложение не примут."
+
+#: themes/default/templates/pages/client/transfers.php:32
+msgid "Offered to you"
+msgstr "Предложено вам"
 
 #: templates/admin/contents/system/signing-key.php:191
 msgid "On any computer with PHP, generate a key:"
@@ -8227,7 +8397,7 @@ msgstr "На любом компьютере с PHP сгенерируйте к�
 msgid "Once it is set up, its first run shows under Live status, usually within a few minutes."
 msgstr "После настройки его первый запуск появится в разделе «Текущий статус», обычно в течение нескольких минут."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:297
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:309
 msgid "One image; delete the current one to upload another."
 msgstr "Одно изображение; удалите текущее, чтобы загрузить другое."
 
@@ -8321,6 +8491,10 @@ msgstr "Откройте вкладку «Расписания» и посмот
 #: src/Email/Templates/System/UpdateFailedEmail.php:154 src/Email/Templates/System/UpdateInstalledEmail.php:127
 msgid "Open the Updates Page"
 msgstr "Открыть страницу «Обновления»"
+
+#: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:62 src/Email/Templates/Apps/AppTransferExpiredEmail.php:62 src/Email/Templates/Apps/AppTransferRequestedEmail.php:62
+msgid "Open the app"
+msgstr "Открыть приложение"
 
 #: templates/admin/contents/system/maintenance.php:116
 msgid "Open the site to visitors again?"
@@ -8484,6 +8658,12 @@ msgstr "Обзор"
 msgid "Overwrite"
 msgstr "Перезаписать"
 
+#. translators: %s: the owner's name.
+#: themes/default/templates/pages/client/app.php:289
+#, php-format
+msgid "Owned by %s."
+msgstr "Владелец: %s."
+
 #: src/Admin/ContentHandlers/AccessControlPage.php:806 src/Admin/ContentHandlers/RepositoryPage.php:666
 msgid "Owner"
 msgstr "Владелец"
@@ -8504,7 +8684,23 @@ msgstr "Тип владельца"
 msgid "Owners"
 msgstr "Владельцы"
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:199
+#: themes/default/templates/pages/client/app.php:287
+msgid "Ownership"
+msgstr "Владение"
+
+#. translators: 1: app name, 2: the new owner.
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:66
+#, php-format
+msgid "Ownership of %1$s has been transferred to %2$s."
+msgstr "Владение %1$s передано %2$s."
+
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:52
+#, php-format
+msgid "Ownership of %s Has Been Transferred to You"
+msgstr "Вам передано владение %s"
+
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:123
 msgid "Ownership of {{app_name}} has been transferred to {{new_owner}}. You no longer have owner-level access."
 msgstr "Права владения {{app_name}} переданы {{new_owner}}. У вас больше нет доступа уровня владельца."
 
@@ -8800,12 +8996,16 @@ msgstr "День пиковых обращений"
 msgid "Peak Day"
 msgstr "Пиковый день"
 
+#: themes/default/templates/pages/client/transfers.php:45 themes/default/templates/pages/client/transfers.php:104
+msgid "Pending"
+msgstr "Ожидает"
+
 #: templates/admin/contents/license/purchase-requests.php:25
 #, php-format
 msgid "Pending (%d)"
 msgstr "Ожидают (%d)"
 
-#: themes/default/templates/pages/client/app.php:101
+#: themes/default/templates/pages/client/app.php:103
 msgid "Performance Metrics (30 days)"
 msgstr "Показатели эффективности (30 дней)"
 
@@ -9035,11 +9235,11 @@ msgstr "Отформатированный (с отступами)"
 msgid "Preview"
 msgstr "Предпросмотр"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:341
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:353
 msgid "Preview URL"
 msgstr "URL предпросмотра"
 
-#: templates/admin/contents/options/email/templates.php:190
+#: templates/admin/contents/options/email/templates.php:195
 msgid "Preview and configure this template"
 msgstr "Просмотреть и настроить этот шаблон"
 
@@ -9047,7 +9247,7 @@ msgstr "Просмотреть и настроить этот шаблон"
 msgid "Previous"
 msgstr "Назад"
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:98 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:225
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:149
 msgid "Previous Owner"
 msgstr "Предыдущий владелец"
 
@@ -9201,7 +9401,7 @@ msgstr "Очистка журналов активности лицензий"
 msgid "Prune License Meta"
 msgstr "Очистка метаданных лицензий"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:822 src/ClientDashboard/ContentHandlers/AppsPage.php:372
+#: src/Admin/ContentHandlers/RepositoryPage.php:822 src/ClientDashboard/ContentHandlers/AppsPage.php:384
 msgid "Public Download URL"
 msgstr "Публичный URL загрузки"
 
@@ -9213,7 +9413,7 @@ msgstr "Открытый ключ"
 msgid "Public name of this license repository. This may appear in system emails, API responses, and administrative interfaces."
 msgstr "Публичное название этого репозитория лицензий. Может отображаться в системных письмах, ответах API и административных интерфейсах."
 
-#: templates/admin/contents/system/signing-key.php:110 themes/default/templates/pages/client/app.php:81
+#: templates/admin/contents/system/signing-key.php:110 themes/default/templates/pages/client/app.php:83
 msgid "Public page"
 msgstr "Публичная страница"
 
@@ -9273,11 +9473,11 @@ msgstr "Здесь появятся запросы на покупку, кото
 msgid "Purchases you paid for by transfer, and what became of them."
 msgstr "Покупки, оплаченные переводом, и их итог."
 
-#: src/Background/Schedule/Scheduler.php:631
+#: src/Background/Schedule/Scheduler.php:639
 msgid "Purge Completed Jobs"
 msgstr "Очистить завершённые задания"
 
-#: src/Background/Schedule/Scheduler.php:639
+#: src/Background/Schedule/Scheduler.php:647
 msgid "Purge Failed Jobs"
 msgstr "Очистить неудачные задания"
 
@@ -9533,7 +9733,7 @@ msgstr "Релиз"
 msgid "Release Not Found"
 msgstr "Релиз не найден"
 
-#: src/Background/Schedule/Scheduler.php:614
+#: src/Background/Schedule/Scheduler.php:622
 msgid "Release Stale Running Jobs"
 msgstr "Освободить зависшие выполняемые задания"
 
@@ -9577,7 +9777,7 @@ msgstr "Удалить %s из %s?"
 msgid "Remove block"
 msgstr "Удалить блок"
 
-#: src/Security/Permission/Capability.php:98
+#: src/Security/Permission/Capability.php:99
 msgid "Remove members from organizations"
 msgstr "Удаление участников из организаций"
 
@@ -9603,7 +9803,7 @@ msgstr "Удалить этот файл"
 msgid "Removes license activity log entries older than the configured retention window."
 msgstr "Удаляет записи журнала активности лицензий старше настроенного срока хранения."
 
-#: themes/default/templates/pages/client/app.php:247 themes/default/templates/pages/client/organization.php:132 assets/js/admin/repository-browser.js:740
+#: themes/default/templates/pages/client/app.php:249 themes/default/templates/pages/client/organization.php:132 assets/js/admin/repository-browser.js:740
 msgid "Rename"
 msgstr "Переименовать"
 
@@ -9619,7 +9819,7 @@ msgstr "Переименовать артефакт"
 msgid "Rename key"
 msgstr "Переименовать ключ"
 
-#: themes/default/templates/pages/client/app.php:239
+#: themes/default/templates/pages/client/app.php:241
 msgid "Rename or replace"
 msgstr "Переименовать или заменить"
 
@@ -9640,7 +9840,7 @@ msgstr "Преобразует страницы PDF-квитанции об оп
 msgid "Replace"
 msgstr "Заменить"
 
-#: themes/default/templates/pages/client/app.php:257
+#: themes/default/templates/pages/client/app.php:259
 msgid "Replace file"
 msgstr "Заменить файл"
 
@@ -9662,7 +9862,7 @@ msgstr "Заменено %s/ (предыдущая копия в %s/%s/)."
 msgid "Replaced the %s \"%s\" %s with %s."
 msgstr "%s «%s» %s заменено на %s."
 
-#: themes/default/templates/pages/client/app.php:144
+#: themes/default/templates/pages/client/app.php:146
 msgid "Replaces the app's manifest."
 msgstr "Заменяет манифест приложения."
 
@@ -9834,7 +10034,7 @@ msgstr "Владелец ресурсов"
 msgid "Resource owners are individual users or organizations that own or host resources in this repository."
 msgstr "Владельцы ресурсов — это отдельные пользователи или организации, которые владеют ресурсами или размещают их в этом репозитории."
 
-#: themes/default/templates/pages/client/app.php:294
+#: themes/default/templates/pages/client/app.php:342
 msgid "Restore"
 msgstr "Восстановить"
 
@@ -9842,6 +10042,10 @@ msgstr "Восстановить"
 #, php-format
 msgid "Restore %s"
 msgstr "Восстановить %s"
+
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:462
+msgid "Restore the app from the trash to transfer it."
+msgstr "Восстановите приложение из корзины, чтобы передать его."
 
 #: src/Environments/Application/Health/SystemHealth.php:1167
 msgid "Restore the file from a backup, or check its permissions. Do not delete it: it records that this site is installed."
@@ -9903,6 +10107,16 @@ msgstr "Откройте вкладку «Монитор очереди → Не
 msgid "Review the request"
 msgstr "Рассмотреть запрос"
 
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:62
+msgid "Review the transfer"
+msgstr "Рассмотреть передачу"
+
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:35
+#, php-format
+msgid "Review the transfer of %s: it moves only if you accept."
+msgstr "Рассмотрите передачу %s: она произойдёт, только если вы примете."
+
 #: templates/admin/contents/license/purchase-request.php:93
 msgid "Reviewed"
 msgstr "Рассмотрено"
@@ -9911,7 +10125,7 @@ msgstr "Рассмотрено"
 msgid "Revoke"
 msgstr "Отозвать"
 
-#: src/Security/Permission/Capability.php:54
+#: src/Security/Permission/Capability.php:55
 msgid "Revoke licenses"
 msgstr "Отзыв лицензий"
 
@@ -10161,7 +10375,7 @@ msgstr "Сохранить лицензию"
 msgid "Save Template"
 msgstr "Сохранить шаблон"
 
-#: templates/admin/contents/accounts/access-control-form.php:268 themes/default/templates/pages/client/app.php:147
+#: templates/admin/contents/accounts/access-control-form.php:268 themes/default/templates/pages/client/app.php:149
 msgid "Save changes"
 msgstr "Сохранить изменения"
 
@@ -10526,7 +10740,7 @@ msgstr "Отправьте тестовое письмо через любого
 msgid "Send again"
 msgstr "Отправить снова"
 
-#: src/Security/Permission/Capability.php:80
+#: src/Security/Permission/Capability.php:81
 msgid "Send bulk messages"
 msgstr "Отправить массовую рассылку"
 
@@ -10675,7 +10889,7 @@ msgstr "Отправляется покупателю при отклонени�
 msgid "Sent to administrators when a new user account is created."
 msgstr "Отправляется администраторам при создании нового аккаунта пользователя."
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:185
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:109
 msgid "Sent to both the previous and new owner when application ownership is transferred."
 msgstr "Отправляется прежнему и новому владельцу при передаче прав на приложение."
 
@@ -10703,9 +10917,29 @@ msgstr "Отправляется владельцу приложения при 
 msgid "Sent to the app owner when the status of their application is changed by an administrator."
 msgstr "Отправляется владельцу приложения, когда администратор меняет статус его приложения."
 
+#: src/Email/Templates/Apps/AppTransferRequestedEmail.php:43
+msgid "Sent to the owner of an app to confirm they offered it to another owner."
+msgstr "Отправляется владельцу приложения для подтверждения, что он предложил его другому владельцу."
+
+#: src/Email/Templates/Apps/AppTransferExpiredEmail.php:43
+msgid "Sent to the owner of an app when its transfer offer lapses without an answer."
+msgstr "Отправляется владельцу приложения, когда предложение о передаче истекает без ответа."
+
+#: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:43
+msgid "Sent to the owner of an app when the recipient declines its transfer."
+msgstr "Отправляется владельцу приложения, когда получатель отклоняет передачу."
+
 #: src/Email/Templates/Security/EmailChangedEmail.php:63
 msgid "Sent to the previous address after a user changes the email address of their account."
 msgstr "Отправляется на прежний адрес после того, как пользователь изменил адрес электронной почты своей учётной записи."
+
+#: src/Email/Templates/Apps/AppTransferCancelledEmail.php:43
+msgid "Sent to the recipient of an app transfer when the offer is cancelled."
+msgstr "Отправляется получателю передачи приложения при отмене предложения."
+
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:43
+msgid "Sent to the recipient when an app owner offers them an app, with the link to accept or decline."
+msgstr "Отправляется получателю, когда владелец предлагает ему приложение, со ссылкой для принятия или отклонения."
 
 #: src/Email/Templates/System/UpdateInstalledEmail.php:62
 msgid "Sent to the site administration email after an automatic update installed a new release."
@@ -10936,6 +11170,11 @@ msgstr "Войти"
 msgid "Sign in to continue."
 msgstr "Войдите, чтобы продолжить."
 
+#. translators: Words in double braces, such as {{app_title}}, are replaced; keep them as is.
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:71
+msgid "Sign in to review the offer and accept or decline it. An offer to an organization is answered by one of its administrators, acting for the organization. If nobody answers by {{expires_at}}, the offer lapses and nothing changes."
+msgstr "Войдите, чтобы рассмотреть предложение и принять или отклонить его. На предложение организации отвечает один из её администраторов от имени организации. Если до {{expires_at}} никто не ответит, предложение истечёт и ничего не изменится."
+
 #: src/Environments/Application/Auth/WebIdentityProvider.php:97
 msgid "Sign in to switch who you act for."
 msgstr "Войдите, чтобы сменить, от чьего имени вы действуете."
@@ -10961,7 +11200,7 @@ msgstr "Войдите с учётной записью пользователя
 msgid "Sign in with your fingerprint, face, screen lock or a security key instead of a password. A passkey already proves it is you, so signing in with one skips the second step below."
 msgstr "Входите с помощью отпечатка пальца, лица, блокировки экрана или ключа безопасности вместо пароля. Ключ доступа уже подтверждает, что это вы, поэтому при входе с ним второй шаг ниже пропускается."
 
-#: src/ClientDashboard/ClientDashboardRegistry.php:110 themes/default/templates/pages/client/security.php:59 themes/default/templates/partials/auth/signed-in.php:17 themes/default/templates/partials/header.php:22
+#: src/ClientDashboard/ClientDashboardRegistry.php:112 themes/default/templates/pages/client/security.php:59 themes/default/templates/partials/auth/signed-in.php:17 themes/default/templates/partials/header.php:22
 msgid "Sign out"
 msgstr "Выйти"
 
@@ -11080,7 +11319,7 @@ msgid "Size:"
 msgstr "Размер:"
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:814 src/Email/Templates/Apps/AppPublishedEmail.php:72 src/Email/Templates/Apps/AppPublishedEmail.php:194 templates/admin/contents/repository/index.php:148
-#: templates/admin/contents/repository/search.php:49 themes/default/templates/pages/client/app.php:50
+#: templates/admin/contents/repository/search.php:49 themes/default/templates/pages/client/app.php:52
 msgid "Slug"
 msgstr "Slug"
 
@@ -11220,8 +11459,8 @@ msgstr "Статистика"
 #: src/Admin/ContentHandlers/AccessControlPage.php:240 src/Admin/ContentHandlers/AccessControlPage.php:382 src/Admin/ContentHandlers/AccessControlPage.php:517 src/Admin/ContentHandlers/AccessControlPage.php:683
 #: src/Admin/ContentHandlers/AccessControlPage.php:836 src/Admin/ContentHandlers/LicensePage.php:400 src/Admin/ContentHandlers/RepositoryPage.php:681 src/Admin/ContentHandlers/RepositoryPage.php:818
 #: templates/admin/contents/accounts/owners.php:55 templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59
-#: templates/admin/contents/options/email/templates.php:102 templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144
-#: themes/default/templates/pages/client/app-license.php:129 themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:286 themes/default/templates/pages/client/app.php:312
+#: templates/admin/contents/options/email/templates.php:107 templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144
+#: themes/default/templates/pages/client/app-license.php:129 themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:334 themes/default/templates/pages/client/app.php:360
 #: themes/default/templates/pages/client/licenses.php:41 themes/default/templates/pages/client/organizations.php:72
 msgid "Status"
 msgstr "Статус"
@@ -11311,6 +11550,10 @@ msgstr "Хранит записи лицензий с ключами, идент
 #: src/Schema/Definitions/MonetizationSchema.php:37
 msgid "Stores monetization settings."
 msgstr "Хранит настройки монетизации."
+
+#: src/Schema/Definitions/AppTransfersSchema.php:40
+msgid "Stores offers to transfer a hosted app to another owner, and their outcome."
+msgstr "Хранит предложения о передаче размещённого приложения другому владельцу и их результат."
 
 #: src/Schema/Definitions/OrganizationsSchema.php:22
 msgid "Stores organizations."
@@ -11429,7 +11672,7 @@ msgstr "Email поддержки"
 msgid "Support Report"
 msgstr "Отчёт для поддержки"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:351 templates/admin/contents/repository/edit-generic.php:14 templates/admin/contents/repository/edit-software.php:15
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:363 templates/admin/contents/repository/edit-generic.php:14 templates/admin/contents/repository/edit-software.php:15
 msgid "Support URL"
 msgstr "URL поддержки"
 
@@ -11473,7 +11716,7 @@ msgstr "Переключитесь на аккаунт или организац
 msgid "Switch to another installed theme or reinstall this theme."
 msgstr "Переключитесь на другую установленную тему или переустановите эту."
 
-#: themes/default/templates/pages/client/organizations.php:82
+#: themes/default/templates/pages/client/organizations.php:82 themes/default/templates/pages/client/transfers.php:24
 msgid "Switch to it"
 msgstr "Переключиться"
 
@@ -11539,7 +11782,7 @@ msgstr "Расскажите покупателям, как оплатить э�
 msgid "Tell the buyer why the request is rejected."
 msgstr "Объясните покупателю, почему запрос отклонён."
 
-#: templates/admin/contents/options/email/templates.php:100
+#: templates/admin/contents/options/email/templates.php:105
 msgid "Template"
 msgstr "Шаблон"
 
@@ -12017,13 +12260,31 @@ msgstr "Активный адаптер кэша — это кэш времен�
 msgid "The active theme \"%s\" cannot be used, so the default theme renders the public pages. The error log says why."
 msgstr "Активную тему «%s» нельзя использовать, поэтому публичные страницы отображаются темой по умолчанию. Причина указана в журнале ошибок."
 
+#: src/HostedApps/Transfers/AppTransferService.php:148
+msgid "The app already belongs to this owner. Choose someone else."
+msgstr "Приложение уже принадлежит этому владельцу. Выберите другого."
+
 #: src/HostedApps/HostedApplicationService.php:533
 msgid "The app could not be deleted. Please try again."
 msgstr "Не удалось удалить приложение. Повторите попытку."
 
+#: src/HostedApps/Transfers/DatabaseAppTransferRepository.php:185
+msgid "The app could not be saved."
+msgstr "Не удалось сохранить приложение."
+
+#: src/ClientDashboard/ActionHandlers/AppTransferActions.php:122
+msgid "The app is now yours."
+msgstr "Теперь приложение ваше."
+
 #: src/RESTAPI/Versions/V1.php:799
 msgid "The app status to list: active, deactivated, suspended or trash. Statuses other than active are for system admins only (403 for anyone else)."
 msgstr "Статус приложений для вывода: active, deactivated, suspended или trash. Статусы, кроме active, доступны только системным администраторам (остальным — 403)."
+
+#. translators: %s: who the app is offered to.
+#: src/Email/Templates/Apps/AppTransferRequestedEmail.php:35
+#, php-format
+msgid "The app stays yours until %s accepts."
+msgstr "Приложение остаётся вашим, пока %s не примет его."
 
 #: src/Monetization/LicensingService.php:98
 msgid "The app this pricing tier belongs to does not exist."
@@ -12118,7 +12379,7 @@ msgstr "Артефакт удалён."
 msgid "The artifact is saved under this exact name, extension included (e.g. \"my-app-1.0.0.zip.sha256\"). Leave it empty to use the uploaded file's name. Unsafe characters are sanitized, e.g. \"my artifact.zip\" becomes \"my-artifact.zip\"."
 msgstr "Артефакт сохраняется точно под этим именем, включая расширение (например, «my-app-1.0.0.zip.sha256»). Оставьте пустым, чтобы использовать имя загруженного файла. Небезопасные символы заменяются, например «my artifact.zip» становится «my-artifact.zip»."
 
-#: themes/default/templates/pages/client/app.php:273
+#: themes/default/templates/pages/client/app.php:275
 msgid "The artifact is saved under this exact name, extension included. Leave it empty to use the uploaded file's name."
 msgstr "Артефакт сохраняется точно под этим именем, включая расширение. Оставьте поле пустым, чтобы использовать имя загруженного файла."
 
@@ -12813,6 +13074,22 @@ msgstr "Не удалось сохранить заметку. Повторит�
 msgid "The number of domains the license can be activated on; -1 for unlimited."
 msgstr "Число доменов, на которых можно активировать лицензию; -1 — без ограничений."
 
+#. translators: %s: owner who offered the app.
+#: src/Email/Templates/Apps/AppTransferCancelledEmail.php:35
+#, php-format
+msgid "The offer from %s no longer stands."
+msgstr "Предложение от %s больше не действует."
+
+#. translators: Words in double braces, such as {{app_title}}, are replaced; keep them as is.
+#: src/Email/Templates/Apps/AppTransferCancelledEmail.php:54
+msgid "The offer to transfer {{app_title}} from {{from_owner}} to {{to_owner}} was cancelled. Nothing changes for you."
+msgstr "Предложение передать {{app_title}} от {{from_owner}} к {{to_owner}} отменено. Для вас ничего не меняется."
+
+#. translators: Words in double braces, such as {{app_title}}, are replaced; keep them as is.
+#: src/Email/Templates/Apps/AppTransferExpiredEmail.php:54
+msgid "The offer to transfer {{app_title}} to {{to_owner}} lapsed on {{expires_at}} without an answer. The app stays yours; you can offer it again."
+msgstr "Предложение передать {{app_title}} к {{to_owner}} истекло {{expires_at}} без ответа. Приложение остаётся вашим; вы можете предложить его снова."
+
 #: src/Security/Organizations/OrganizationService.php:104
 msgid "The organization could not be created. Please try again."
 msgstr "Не удалось создать организацию. Повторите попытку."
@@ -12987,6 +13264,10 @@ msgstr "Не удалось сохранить настройку."
 #, php-format
 msgid "The preference must be one of: %s."
 msgstr "Настройка должна быть одной из: %s."
+
+#: src/Background/Jobs/Apps/AppTransferEmailJob.php:259
+msgid "The previous owner"
+msgstr "Предыдущий владелец"
 
 #: src/Monetization/Providers/RemoteProvider.php:89
 msgid "The price as buyers read it, e.g. \"$49 / year\". Shown as is."
@@ -13175,6 +13456,14 @@ msgstr ""
 "Присланную вами квитанцию трудно прочитать.\n"
 "Ответьте на это письмо, приложив более чёткую копию."
 
+#: src/Background/Jobs/Apps/AppTransferEmailJob.php:271
+msgid "The recipient"
+msgstr "Получатель"
+
+#: src/HostedApps/Transfers/DatabaseAppTransferRepository.php:203
+msgid "The recipient of this transfer no longer exists."
+msgstr "Получатель этой передачи больше не существует."
+
 #: src/Environments/Application/Health/SiteProbe.php:144
 msgid "The redirects did not end at a page. Check for a redirect loop between the web server and the application URL."
 msgstr "Перенаправления не привели к странице. Проверьте, нет ли цикла перенаправлений между веб-сервером и URL приложения."
@@ -13220,7 +13509,7 @@ msgstr "Запрос не выполнен. Повторите попытку."
 msgid "The request format or parameters provided are improperly structured."
 msgstr "Формат или параметры запроса имеют неверную структуру."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1145
+#: src/Environments/Application/Web/HttpDispatcher.php:1167
 msgid "The request method is not allowed on this server."
 msgstr "Метод запроса не разрешён на этом сервере."
 
@@ -13272,7 +13561,7 @@ msgstr "У запрошенного приложения нечего загру
 msgid "The requested range cannot be satisfied."
 msgstr "Запрошенный диапазон недостижим."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1146 themes/default/templates/pages/errors/404.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1168 themes/default/templates/pages/errors/404.php:15
 msgid "The requested resource could not be found."
 msgstr "Запрошенный ресурс не найден."
 
@@ -13599,6 +13888,36 @@ msgstr "ZIP-файл темы должен содержать файл style.css
 msgid "The token is valid for 24 hours and is deleted when the installation finishes."
 msgstr "Токен действует 24 часа и удаляется после завершения установки."
 
+#: src/HostedApps/Transfers/AppTransferService.php:304
+msgid "The transfer could not be completed. Nothing was changed; please try again."
+msgstr "Не удалось завершить передачу. Ничего не изменено; попробуйте снова."
+
+#: src/ClientDashboard/ActionHandlers/AppTransferActions.php:100
+msgid "The transfer is cancelled. The app stays yours."
+msgstr "Передача отменена. Приложение остаётся вашим."
+
+#: src/ClientDashboard/ActionHandlers/AppTransferActions.php:142
+msgid "The transfer is declined."
+msgstr "Передача отклонена."
+
+#. translators: %s: who the app is offered to.
+#: src/ClientDashboard/ActionHandlers/AppTransferActions.php:82
+#, php-format
+msgid "The transfer is offered to %s. The app stays yours until they accept it."
+msgstr "Передача предложена %s. Приложение остаётся вашим, пока её не примут."
+
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppTransferExpiredEmail.php:28
+#, php-format
+msgid "The transfer of %s expired"
+msgstr "Срок передачи %s истёк"
+
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppTransferCancelledEmail.php:28
+#, php-format
+msgid "The transfer of %s was cancelled"
+msgstr "Передача %s отменена"
+
 #: src/HostedApps/Storage/DirectoryAppStorage.php:208
 #, php-format
 msgid "The trash time of %s \"%s\" could not be recorded."
@@ -13903,6 +14222,10 @@ msgstr "Эти записи автоматически удаляются чер
 msgid "They get an email with a link to join, valid for 48 hours. Someone without an account can create one from the link."
 msgstr "Они получат письмо со ссылкой для вступления, действительной 48 часов. Тот, у кого нет аккаунта, может создать его по ссылке."
 
+#: themes/default/templates/pages/client/app.php:321
+msgid "They must already have an account or organization here."
+msgstr "У получателя уже должна быть учётная запись или организация здесь."
+
 #: src/HostedApps/AbstractHostedApp.php:1441
 #, php-format
 msgid "This %s has no package."
@@ -13931,16 +14254,20 @@ msgstr "Этот аккаунт не может войти."
 msgid "This account is not active. Contact the site administrator."
 msgstr "Этот аккаунт не активен. Обратитесь к администратору сайта."
 
+#: src/HostedApps/Transfers/AppTransferService.php:585
+msgid "This app already has a pending transfer. Cancel it before offering the app to someone else."
+msgstr "У этого приложения уже есть ожидающая передача. Отмените её, прежде чем предлагать приложение другому."
+
 #: templates/admin/contents/repository/monetization.php:28
 #, php-format
 msgid "This app does not exist in the repository <a href=\"%s\">Back</a>"
 msgstr "Этого приложения нет в репозитории <a href=\"%s\">Назад</a>"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:274
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:286
 msgid "This app does not exist, or it belongs to someone else. Switch to its owner to manage it."
 msgstr "Это приложение не существует или принадлежит другому владельцу. Переключитесь на владельца, чтобы управлять им."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:383 src/HostedApps/HostingController.php:894
+#: src/ClientDashboard/ActionHandlers/AppActions.php:383 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/HostedApps/HostingController.php:894 src/HostedApps/Transfers/AppTransferService.php:573
 msgid "This app does not exist."
 msgstr "Это приложение не существует."
 
@@ -13952,13 +14279,29 @@ msgstr "У этого приложения пока нет описания."
 msgid "This app has no such pricing tier."
 msgstr "У этого приложения нет такого ценового уровня."
 
-#: themes/default/templates/pages/client/app.php:96
+#: themes/default/templates/pages/client/app.php:98
 msgid "This app is in the trash. It is deleted for good after a while, unless you restore it."
 msgstr "Это приложение в корзине. Через некоторое время оно будет удалено окончательно, если вы его не восстановите."
 
-#: themes/default/templates/pages/client/app.php:94
+#: src/HostedApps/Transfers/AppTransferService.php:128
+msgid "This app is in the trash. Restore it before transferring it."
+msgstr "Это приложение в корзине. Восстановите его перед передачей."
+
+#: themes/default/templates/pages/client/app.php:96
 msgid "This app is suspended by the site's administrators, so it is not offered. Contact them to have the suspension lifted."
 msgstr "Это приложение приостановлено администраторами сайта, поэтому не предлагается. Свяжитесь с ними, чтобы снять приостановку."
+
+#: src/HostedApps/Transfers/AppTransferService.php:273
+msgid "This app is suspended or in the trash, so it cannot change owner now. Try again once its owner or the site's administrators have restored it."
+msgstr "Это приложение приостановлено или в корзине, поэтому сейчас не может сменить владельца. Повторите попытку, когда владелец или администраторы сайта восстановят его."
+
+#: src/HostedApps/Transfers/AppTransferService.php:127
+msgid "This app is suspended, so it cannot be transferred. Contact the site's administrators."
+msgstr "Это приложение приостановлено, поэтому его нельзя передать. Свяжитесь с администраторами сайта."
+
+#: src/HostedApps/Transfers/AppTransferService.php:269
+msgid "This app was deleted or changed owner after it was offered, so the transfer was cancelled."
+msgstr "Это приложение удалено или сменило владельца после предложения, поэтому передача отменена."
 
 #: src/Monetization/Providers/RemoteProvider.php:72
 msgid "This app's owner has no active service account. Create one for the owner under Accounts → Service Accounts, then reload this page."
@@ -14269,6 +14612,24 @@ msgstr "На этом сайте работает %s. Проверьте и ус
 msgid "This storage does not serve the app type \"%s\"."
 msgstr "Это хранилище не обслуживает тип приложения «%s»."
 
+#: src/HostedApps/Transfers/AppTransferService.php:577
+msgid "This transfer does not exist, or it is not addressed to who you act for."
+msgstr "Эта передача не существует или адресована не тому, от чьего имени вы действуете."
+
+#: src/HostedApps/Transfers/AppTransferService.php:589
+msgid "This transfer is no longer pending: it was accepted, declined, cancelled or it expired."
+msgstr "Эта передача больше не ожидает ответа: она принята, отклонена, отменена или истекла."
+
+#. translators: %s: an organization's name, or "yourself".
+#: themes/default/templates/pages/client/transfers.php:20
+#, php-format
+msgid "This transfer is offered to %s. Switch to it to accept or decline it, then open App transfers again."
+msgstr "Эта передача предложена: %s. Переключитесь туда, чтобы принять или отклонить её, затем снова откройте «Передачи приложений»."
+
+#: themes/default/templates/pages/client/transfers.php:17
+msgid "This transfer link has expired, was already answered or cancelled, or is not for this account."
+msgstr "Срок действия этой ссылки истёк, на неё уже ответили или её отменили, либо она не для этой учётной записи."
+
 #: src/Security/Authentication/EmailVerificationToken.php:97
 msgid "This verification link has expired. Ask for a new one."
 msgstr "Срок действия ссылки подтверждения истёк. Запросите новую."
@@ -14320,6 +14681,10 @@ msgstr "Уровни"
 #: src/Email/Templates/Security/SecurityEmailTemplate.php:214 templates/admin/contents/index.php:183 assets/js/datetime-picker.js:677
 msgid "Time"
 msgstr "Время"
+
+#: src/Email/Templates/Apps/AppTransferEmail.php:132 themes/default/templates/pages/client/transfers.php:54 themes/default/templates/pages/client/transfers.php:109
+msgid "To"
+msgstr "Кому"
 
 #: src/Email/Templates/Purchases/PurchaseRequestMessageEmail.php:86
 msgid "To answer, contact us at {{support_email}} and mention request #{{request_id}}."
@@ -14462,6 +14827,14 @@ msgstr "Всего запросов"
 msgid "Transaction ID"
 msgstr "ID транзакции"
 
+#: src/Security/Permission/Capability.php:38
+msgid "Transfer hosted applications to another owner"
+msgstr "Передавать размещённые приложения другому владельцу"
+
+#: themes/default/templates/pages/client/app.php:312
+msgid "Transfer to"
+msgstr "Передать"
+
 #: src/Email/Providers/SMTPProvider.php:155
 msgid "Transport encryption method."
 msgstr "Метод шифрования соединения."
@@ -14545,8 +14918,8 @@ msgstr "Двухфакторная аутентификация через %s о
 msgid "Two-factor authentication with %s was turned on for your account."
 msgstr "Двухфакторная аутентификация через %s включена для вашего аккаунта."
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:97 src/Email/Templates/Apps/AppOwnershipChangedEmail.php:224 src/Email/Templates/Apps/AppPublishedEmail.php:70 src/Email/Templates/Apps/AppPublishedEmail.php:192
-#: src/Email/Templates/Apps/AppStatusChangedEmail.php:89 src/Email/Templates/Apps/AppStatusChangedEmail.php:199 src/Email/Templates/Apps/AppUpdatedEmail.php:74 src/Email/Templates/Apps/AppUpdatedEmail.php:195
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:148 src/Email/Templates/Apps/AppPublishedEmail.php:70 src/Email/Templates/Apps/AppPublishedEmail.php:192 src/Email/Templates/Apps/AppStatusChangedEmail.php:89
+#: src/Email/Templates/Apps/AppStatusChangedEmail.php:199 src/Email/Templates/Apps/AppTransferEmail.php:130 src/Email/Templates/Apps/AppUpdatedEmail.php:74 src/Email/Templates/Apps/AppUpdatedEmail.php:195
 #: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/owners.php:54 themes/default/templates/pages/client/app-new.php:20
 #: themes/default/templates/pages/repository/app.php:112 assets/js/admin/json-editor.js:926
 msgid "Type"
@@ -14754,7 +15127,7 @@ msgstr "Непредвиденная ошибка при проверке кэш
 msgid "Unfinished Update"
 msgstr "Незавершённое обновление"
 
-#: src/Security/Permission/Capability.php:58
+#: src/Security/Permission/Capability.php:59
 msgid "Uninstall domain from license"
 msgstr "Удалить домен из лицензии"
 
@@ -14938,7 +15311,7 @@ msgstr "Готовность к обновлению"
 msgid "Update Server Connection"
 msgstr "Подключение к серверу обновлений"
 
-#: src/Security/Permission/Capability.php:45
+#: src/Security/Permission/Capability.php:46
 msgid "Update app monetization"
 msgstr "Изменение монетизации приложений"
 
@@ -14954,23 +15327,23 @@ msgstr "Изменение сведений о размещённых прило
 msgid "Update in progress"
 msgstr "Идёт обновление"
 
-#: src/Security/Permission/Capability.php:53
+#: src/Security/Permission/Capability.php:54
 msgid "Update licenses"
 msgstr "Изменение лицензий"
 
-#: src/Security/Permission/Capability.php:49
+#: src/Security/Permission/Capability.php:50
 msgid "Update monetization pricing tiers"
 msgstr "Изменение ценовых уровней"
 
-#: src/Security/Permission/Capability.php:97
+#: src/Security/Permission/Capability.php:98
 msgid "Update organization members"
 msgstr "Изменение участников организаций"
 
-#: src/Security/Permission/Capability.php:93
+#: src/Security/Permission/Capability.php:94
 msgid "Update organizations"
 msgstr "Изменение организаций"
 
-#: src/Security/Permission/Capability.php:88
+#: src/Security/Permission/Capability.php:89
 msgid "Update owners"
 msgstr "Изменение владельцев"
 
@@ -14978,11 +15351,11 @@ msgstr "Изменение владельцев"
 msgid "Update queued"
 msgstr "Обновление поставлено в очередь"
 
-#: src/Security/Permission/Capability.php:112
+#: src/Security/Permission/Capability.php:113
 msgid "Update roles"
 msgstr "Изменение ролей"
 
-#: src/Security/Permission/Capability.php:107
+#: src/Security/Permission/Capability.php:108
 msgid "Update service accounts"
 msgstr "Изменение сервисных аккаунтов"
 
@@ -14995,11 +15368,11 @@ msgstr "Обновить это сообщение"
 msgid "Update to %s"
 msgstr "Обновить до %s"
 
-#: src/Security/Permission/Capability.php:101
+#: src/Security/Permission/Capability.php:102
 msgid "Update users"
 msgstr "Изменение пользователей"
 
-#: themes/default/templates/pages/client/app.php:62 themes/default/templates/pages/repository/app.php:118
+#: themes/default/templates/pages/client/app.php:64 themes/default/templates/pages/repository/app.php:118
 msgid "Updated"
 msgstr "Обновлено"
 
@@ -15082,7 +15455,7 @@ msgstr "Загрузить новое приложение"
 msgid "Upload a Hosted App"
 msgstr "Загрузить размещаемое приложение"
 
-#: themes/default/templates/pages/client/app.php:116
+#: themes/default/templates/pages/client/app.php:118
 msgid "Upload a new zip file to publish a new version; its version and requirements are read from the package."
 msgstr "Загрузите новый zip-файл, чтобы опубликовать новую версию; версия и требования считываются из пакета."
 
@@ -15090,7 +15463,7 @@ msgstr "Загрузите новый zip-файл, чтобы опублико�
 msgid "Upload a plugin, theme or software package to host it here."
 msgstr "Загрузите плагин, тему или пакет ПО, чтобы разместить его здесь."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:99 themes/default/templates/pages/client/apps.php:28
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:108 themes/default/templates/pages/client/apps.php:28
 msgid "Upload an app"
 msgstr "Загрузить приложение"
 
@@ -15177,7 +15550,7 @@ msgstr "Загрузка не удалась."
 msgid "Upload your payment receipt."
 msgstr "Загрузите квитанцию об оплате."
 
-#: themes/default/templates/pages/client/app.php:58
+#: themes/default/templates/pages/client/app.php:60
 msgid "Uploaded"
 msgstr "Загружено"
 
@@ -15401,7 +15774,7 @@ msgid "Verify your sign-in"
 msgstr "Подтвердите вход"
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:623 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/repository/index.php:147
-#: templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app.php:54 themes/default/templates/pages/repository/app.php:115
+#: templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app.php:56 themes/default/templates/pages/repository/app.php:115
 msgid "Version"
 msgstr "Версия"
 
@@ -15533,7 +15906,7 @@ msgstr "Посмотреть приложение"
 msgid "View License"
 msgstr "Посмотреть лицензию"
 
-#: src/Security/Permission/Capability.php:73
+#: src/Security/Permission/Capability.php:74
 msgid "View analytics data"
 msgstr "Просмотр данных аналитики"
 
@@ -15553,11 +15926,11 @@ msgstr "Посмотреть лицензию"
 msgid "View logs for this license"
 msgstr "Посмотреть журналы этой лицензии"
 
-#: src/Security/Permission/Capability.php:95
+#: src/Security/Permission/Capability.php:96
 msgid "View organizations"
 msgstr "Просмотр организаций"
 
-#: src/Security/Permission/Capability.php:90
+#: src/Security/Permission/Capability.php:91
 msgid "View owners"
 msgstr "Просмотр владельцев"
 
@@ -15565,15 +15938,15 @@ msgstr "Просмотр владельцев"
 msgid "View receipt"
 msgstr "Посмотреть квитанцию"
 
-#: src/Security/Permission/Capability.php:65
+#: src/Security/Permission/Capability.php:66
 msgid "View repository contents"
 msgstr "Просмотр содержимого репозитория"
 
-#: src/Security/Permission/Capability.php:109
+#: src/Security/Permission/Capability.php:110
 msgid "View service accounts"
 msgstr "Просмотр сервисных аккаунтов"
 
-#: src/Security/Permission/Capability.php:103
+#: src/Security/Permission/Capability.php:104
 msgid "View users"
 msgstr "Просмотр пользователей"
 
@@ -15848,6 +16221,12 @@ msgstr "Да"
 msgid "Yes, Proceed"
 msgstr "Да, продолжить"
 
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:54
+#, php-format
+msgid "You Are No Longer the Owner of %s"
+msgstr "Вы больше не владелец %s"
+
 #: themes/default/templates/pages/client/organizations.php:62
 msgid "You act for it"
 msgstr "Вы действуете от её имени"
@@ -15869,7 +16248,13 @@ msgstr "Вы собираетесь переместить этот %s в кор
 msgid "You are not authorized to perform this action."
 msgstr "У вас нет прав на это действие."
 
-#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:198
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:64
+#, php-format
+msgid "You are now the owner of %s."
+msgstr "Теперь вы владелец %s."
+
+#: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:122
 msgid "You are now the owner of {{app_name}}. You have full control over this application."
 msgstr "Теперь вы владелец {{app_name}}. Вы полностью управляете этим приложением."
 
@@ -16006,6 +16391,17 @@ msgstr "Укажите ID или slug темы."
 msgid "You now act for %s."
 msgstr "Теперь вы действуете от имени %s."
 
+#. translators: %s: app name.
+#: src/Email/Templates/Apps/AppTransferRequestedEmail.php:28
+#, php-format
+msgid "You offered %s to another owner"
+msgstr "Вы предложили %s другому владельцу"
+
+#. translators: Words in double braces, such as {{app_title}}, are replaced; keep them as is.
+#: src/Email/Templates/Apps/AppTransferRequestedEmail.php:54
+msgid "You offered {{app_title}} to {{to_owner}}. It stays yours until they accept, and you can cancel the offer from the app's page until then."
+msgstr "Вы предложили {{app_title}} получателю {{to_owner}}. Приложение остаётся вашим, пока предложение не примут; до этого его можно отменить на странице приложения."
+
 #. translators: %s: email address.
 #: themes/default/templates/pages/client/account.php:51
 #, php-format
@@ -16140,7 +16536,7 @@ msgstr "Тип и slug вашего приложения есть в адрес�
 msgid "Your application is now live."
 msgstr "Ваше приложение опубликовано."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:276 themes/default/templates/pages/client/app.php:76
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:288 themes/default/templates/pages/client/app.php:78
 msgid "Your apps"
 msgstr "Ваши приложения"
 
@@ -16157,8 +16553,12 @@ msgstr "Ваша карта отклонена. Проверьте платёж�
 msgid "Your code is %s. It expires in %d minutes."
 msgstr "Ваш код: %s. Он истечёт через %d мин."
 
+#: themes/default/templates/pages/client/app.php:324
+msgid "Your current password"
+msgstr "Ваш текущий пароль"
+
 #: src/ClientDashboard/ActionHandlers/AccountManagement.php:431 src/ClientDashboard/ActionHandlers/SecurityManagement.php:56 src/ClientDashboard/ActionHandlers/SecurityManagement.php:106 src/ClientDashboard/ActionHandlers/SecurityManagement.php:161
-#: src/ClientDashboard/ActionHandlers/SecurityManagement.php:188 src/ClientDashboard/ActionHandlers/SecurityManagement.php:206 src/ClientDashboard/ActionHandlers/SecurityManagement.php:263
+#: src/ClientDashboard/ActionHandlers/SecurityManagement.php:188 src/ClientDashboard/ActionHandlers/SecurityManagement.php:206 src/ClientDashboard/ActionHandlers/SecurityManagement.php:263 src/HostedApps/Transfers/AppTransferService.php:118
 msgid "Your current password is incorrect."
 msgstr "Текущий пароль неверен."
 
@@ -16363,7 +16763,7 @@ msgstr "Ваша роль"
 msgid "Your role does not allow managing the licenses of this app."
 msgstr "Ваша роль не позволяет управлять лицензиями этого приложения."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:392
+#: src/ClientDashboard/ActionHandlers/AppActions.php:392 src/HostedApps/Transfers/AppTransferService.php:581
 msgid "Your role here does not allow this."
 msgstr "Ваша роль здесь этого не позволяет."
 
@@ -16829,6 +17229,10 @@ msgstr "просмотр"
 msgid "wp_cache_flush_group() is not available. Falling back to wp_cache_flush(), which clears the entire object cache."
 msgstr "wp_cache_flush_group() недоступна. Используется wp_cache_flush(), которая очищает весь объектный кэш."
 
+#: src/ClientDashboard/ContentHandlers/TransfersPage.php:170
+msgid "yourself"
+msgstr "вас лично"
+
 #: assets/js/admin/json-editor.js:1667
 msgid "{ \"key\": \"value\" }"
 msgstr "{ \"key\": \"value\" }"
@@ -16849,6 +17253,11 @@ msgstr "{{app_name}} обновлено"
 msgid "{{detail}} Review the release and install it from the Updates page."
 msgstr "{{detail}} Проверьте выпуск и установите его на странице «Обновления»."
 
+#. translators: Words in double braces, such as {{app_title}}, are replaced; keep them as is.
+#: src/Email/Templates/Apps/AppTransferOfferEmail.php:54
+msgid "{{from_owner}} wants to transfer {{app_title}} to {{to_owner}}. Ownership moves only if the offer is accepted."
+msgstr "{{from_owner}} хочет передать {{app_title}} к {{to_owner}}. Владение перейдёт, только если предложение примут."
+
 #: src/Email/Templates/Accounts/OrganizationInviteEmail.php:156
 msgid "{{inviter_name}} has invited you to join {{organization_name}}. Accept the invitation below to get started."
 msgstr "{{inviter_name}} приглашает вас в {{organization_name}}. Примите приглашение ниже, чтобы начать."
@@ -16856,6 +17265,11 @@ msgstr "{{inviter_name}} приглашает вас в {{organization_name}}. �
 #: src/Email/Templates/System/UpdateInstalledEmail.php:100
 msgid "{{product_name}} was updated automatically from {{current_version}} to {{new_version}}."
 msgstr "{{product_name}} автоматически обновлён с {{current_version}} до {{new_version}}."
+
+#. translators: Words in double braces, such as {{app_title}}, are replaced; keep them as is.
+#: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:54
+msgid "{{to_owner}} declined the transfer of {{app_title}}. The app stays yours; you can offer it to someone else."
+msgstr "{{to_owner}} отклонил(а) передачу {{app_title}}. Приложение остаётся вашим; вы можете предложить его другому."
 
 #: assets/js/admin/email-editor.js:729
 msgid "{{token}} or value"

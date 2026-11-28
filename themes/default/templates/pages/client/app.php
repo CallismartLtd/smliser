@@ -1,7 +1,7 @@
 <?php
 /**
  * One app of the current owner: its details, manifest, a new version, its
- * images, artifacts, figures and status.
+ * images, artifacts, figures, ownership and status.
  *
  * @author Callistus Nwachukwu
  * @var array{id: int, type: string, type_label: string, name: string, slug: string, version: string,
@@ -17,6 +17,8 @@
  * @var list<array{icon: string, label: string, value: string, color: string, subtitle?: string, highlight?: bool}> $stats
  * @var int $max_size Largest upload, in bytes.
  * @var string $list_url The list of apps.
+ * @var array{owner: string, can_transfer: bool, problem: string, days: int,
+ *     pending: array{id: int, to: string, expires: string, can_cancel: bool}|null} $ownership
  * @var array<string, string> $actions
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
@@ -280,6 +282,52 @@ $app_ref = [ 'app_type' => $app['type'], 'app_slug' => $app['slug'] ];
 		<?php endif; ?>
 	</section>
 <?php endif; ?>
+
+<section class="dash-section" aria-labelledby="ownership-title">
+	<h2 id="ownership-title"><?php smliser_esc_html_e( 'Ownership' ); ?></h2>
+	<?php if ( '' !== $ownership['owner'] ) : ?>
+		<p><?php /* translators: %s: the owner's name. */ echo escHtml( sprintf( smliser__( 'Owned by %s.' ), $ownership['owner'] ) ); ?></p>
+	<?php endif; ?>
+
+	<?php if ( null !== $ownership['pending'] ) : ?>
+		<div class="notice" role="status">
+			<?php /* translators: 1: who the app is offered to, 2: date. */ echo escHtml( sprintf( smliser__( 'Offered to %1$s until %2$s. The app stays yours unless they accept.' ), $ownership['pending']['to'], $ownership['pending']['expires'] ) ); ?>
+		</div>
+		<?php if ( $ownership['pending']['can_cancel'] ) : ?>
+			<form method="post" action="<?php echo escUrl( $actions['transfer_cancel'] ); ?>" data-smliser-form
+				data-confirm="<?php /* translators: %s: app name. */ echo escAttr( sprintf( smliser__( 'Cancel the transfer of %s?' ), $app['name'] ) ); ?>" data-confirm-label="<?php smliser_esc_attr_e( 'Cancel transfer' ); ?>" data-confirm-danger>
+				<?php $hidden( [ 'transfer_id' => $ownership['pending']['id'] ] ); ?>
+				<div class="notice" data-smliser-form-message hidden></div>
+				<button type="submit" class="btn btn-small"><?php smliser_esc_html_e( 'Cancel transfer' ); ?></button>
+			</form>
+		<?php endif; ?>
+	<?php elseif ( $ownership['can_transfer'] && '' !== $ownership['problem'] ) : ?>
+		<p class="muted"><?php echo escHtml( $ownership['problem'] ); ?></p>
+	<?php elseif ( $ownership['can_transfer'] ) : ?>
+		<p class="muted"><?php /* translators: %d: number of days the offer stays open. */ echo escHtml( sprintf( smliser_n( 'Offer this app to another person or organization with an account here. It moves only if they accept within %d day; its files, pricing and licenses go with it, and licenses already issued stay valid.', 'Offer this app to another person or organization with an account here. It moves only if they accept within %d days; its files, pricing and licenses go with it, and licenses already issued stay valid.', $ownership['days'] ), $ownership['days'] ) ); ?></p>
+		<form class="dash-form" method="post" action="<?php echo escUrl( $actions['transfer_request'] ); ?>" data-smliser-form autocomplete="off">
+			<?php $hidden( $app_ref ); ?>
+			<div class="notice" data-smliser-form-message hidden></div>
+			<label class="field">
+				<span class="field-label"><?php smliser_esc_html_e( 'Transfer to' ); ?></span>
+				<select name="recipient_type" id="recipient_type">
+					<option value="user"><?php smliser_esc_html_e( 'A person, by their email address' ); ?></option>
+					<option value="organization"><?php smliser_esc_html_e( 'An organization, by its slug' ); ?></option>
+				</select>
+			</label>
+			<label class="field">
+				<span class="field-label"><?php smliser_esc_html_e( 'Email address or organization slug' ); ?></span>
+				<input type="text" name="recipient" id="recipient" required autocomplete="off" spellcheck="false">
+				<span class="field-hint"><?php smliser_esc_html_e( 'They must already have an account or organization here.' ); ?></span>
+			</label>
+			<label class="field">
+				<span class="field-label"><?php smliser_esc_html_e( 'Your current password' ); ?></span>
+				<input type="password" name="password" id="password" required autocomplete="current-password">
+			</label>
+			<button type="submit" class="btn"><?php smliser_esc_html_e( 'Offer transfer' ); ?></button>
+		</form>
+	<?php endif; ?>
+</section>
 
 <?php if ( ! $suspended && ( $can['change_status'] || $can['delete'] ) ) : ?>
 	<section class="dash-section dash-danger" aria-labelledby="status-title">

@@ -24,6 +24,11 @@ use SmartLicenseServer\Email\Templates\Accounts\WelcomeEmail;
 use SmartLicenseServer\Email\Templates\Apps\AppOwnershipChangedEmail;
 use SmartLicenseServer\Email\Templates\Apps\AppPublishedEmail;
 use SmartLicenseServer\Email\Templates\Apps\AppStatusChangedEmail;
+use SmartLicenseServer\Email\Templates\Apps\AppTransferCancelledEmail;
+use SmartLicenseServer\Email\Templates\Apps\AppTransferDeclinedEmail;
+use SmartLicenseServer\Email\Templates\Apps\AppTransferExpiredEmail;
+use SmartLicenseServer\Email\Templates\Apps\AppTransferOfferEmail;
+use SmartLicenseServer\Email\Templates\Apps\AppTransferRequestedEmail;
 use SmartLicenseServer\Email\Templates\Apps\AppUpdatedEmail;
 use SmartLicenseServer\Email\Templates\Licenses\LicenseActivatedEmail;
 use SmartLicenseServer\Email\Templates\Licenses\LicenseDeactivatedEmail;
@@ -143,6 +148,11 @@ class EmailTemplateRegistry {
 			NewAppVersionNotificationEmail::class,
 			AppStatusChangedEmail::class,
 			AppOwnershipChangedEmail::class,
+			AppTransferOfferEmail::class,
+			AppTransferRequestedEmail::class,
+			AppTransferDeclinedEmail::class,
+			AppTransferCancelledEmail::class,
+			AppTransferExpiredEmail::class,
 
 			// Monetization
 			PurchaseRequestReceivedEmail::class,

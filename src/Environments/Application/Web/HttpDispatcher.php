@@ -29,6 +29,7 @@ use SmartLicenseServer\Auth\ActionHandlers\AuthManagement;
 use SmartLicenseServer\Auth\ContentHandlers\AuthPages;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\ContextSwitch;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\AppActions;
+use SmartLicenseServer\ClientDashboard\ActionHandlers\AppTransferActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\LicenseActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\AppLicenseActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\OrganizationActions;
@@ -843,6 +844,27 @@ final class HttpDispatcher {
 					$this->router->post(
 						pattern: 'apps/artifacts/delete',
 						handler: [AppActions::class, 'delete_artifact']
+					);
+
+					// Offering an app to another owner, and answering offers (AppTransferActions).
+					$this->router->post(
+						pattern: 'apps/transfer/request',
+						handler: [AppTransferActions::class, 'request']
+					);
+
+					$this->router->post(
+						pattern: 'apps/transfer/cancel',
+						handler: [AppTransferActions::class, 'cancel']
+					);
+
+					$this->router->post(
+						pattern: 'transfers/accept',
+						handler: [AppTransferActions::class, 'accept']
+					);
+
+					$this->router->post(
+						pattern: 'transfers/decline',
+						handler: [AppTransferActions::class, 'decline']
 					);
 
 					// The signed-in user's own licenses (LicenseActions). A holder can only

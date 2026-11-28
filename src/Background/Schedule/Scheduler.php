@@ -597,6 +597,14 @@ class Scheduler {
 			->weekly_on( 'sunday', '05:00' )
 			->label( smliser__( 'Clean Trashed Apps' ) );
 
+		// Close app transfer offers nobody answered in time - hourly.
+		$this->call(
+			'expire_app_transfers',
+			[ $this->core_schedules, 'expireAppTransfers' ]
+		)
+			->every_hours( 1 )
+			->label( smliser__( 'Expire App Transfers' ) );
+
 		// Delete purchase receipts past their retention, and orphaned ones - daily.
 		$this->call(
 			'clean_purchase_receipts',

@@ -59,6 +59,7 @@ final class DefaultRoles {
 				'hosted_apps.edit_assets',
 				'hosted_apps.delete_assets',
 				'hosted_apps.access_files',
+				'hosted_apps.transfer',
 
 				// Monetization.
 				'monetization.create',
@@ -118,6 +119,7 @@ final class DefaultRoles {
 				'hosted_apps.edit_assets',
 				'hosted_apps.delete_assets',
 				'hosted_apps.access_files',
+				'hosted_apps.transfer',
 
 				// Monetization.
 				'monetization.create',

@@ -30,8 +30,12 @@ It ships with a UI and tooling to monitor app usage and licensing, monetize your
 - **License management** — issue, validate, and revoke licenses for your software, plugins, and themes.
 - **Update & distribution control** — privately host and serve updates for your own apps, WP plugins, and themes.
 - **Usage monitoring** — a built-in UI to track app usage and licensing activity.
-- **Monetization-ready** — includes a built-in WooCommerce provider, with a pluggable interface for connecting other monetization platforms.
-- **Client dashboard** — a dedicated portal for your customers with its own signup, login, password reset, and two-factor authentication.
+- **Monetization-ready** — sell licenses with manual payment (local provider) or through any external store, such as WooCommerce, that issues licenses via the REST Licensing API (remote provider); other platforms plug in through a provider interface.
+- **Client dashboard** — a dedicated portal for your customers and app owners, with its own signup, login, password reset, two-factor authentication and passkeys:
+  - **License holders** see their licenses, keys, service IDs, activated sites and activation history, and can deactivate a compromised license.
+  - **App owners** manage their hosted apps (versions, manifest, assets, artifacts, stats), manage the licenses sold for them (free sites, suspend, reactivate), and transfer app ownership to another user or organization.
+  - **Organizations** switch context to manage organization-owned apps, with members, roles, invitations and an organization avatar.
+  - **Account** settings cover profile, email and password changes, sign-out of other sessions, email preferences, data export, account deletion, language and theme.
 - **Role-based access control** — fine-grained roles and capabilities govern what admins, organization members, and service accounts can do.
 - **Multi-tenant organizations** — group users into organizations with their own members and ownership boundaries.
 - **Background job processing** — a queue, worker, and scheduler handle emails, notifications, analytics pruning, and other async work without blocking requests.
@@ -109,7 +113,7 @@ Configuration details (database connection, cache adapter selection, email provi
 
 ## Translations
 
-The interface can be translated into any language with standard gettext tools (Poedit, Weblate, Crowdin, Loco Translate). Administrators pick the site language under **Settings → General**, and each user can choose their own from the language picker. To add a language:
+The interface ships in English, Arabic, Chinese (Simplified), French, German, Italian, Portuguese (Brazil), Russian and Spanish, and can be translated into any other language with standard gettext tools (Poedit, Weblate, Crowdin). Administrators pick the site language under **Settings → General**, and each user can choose their own under **Settings → Language** in the client dashboard. To add a language:
 
 ```bash
 smliser i18n make-pot
@@ -127,4 +131,4 @@ See the [`LICENSE`](LICENSE) file for the full license text.
 ---
 
 **Author:** Callistus Nwachukwu ([admin@callismart.com.ng](mailto:admin@callismart.com.ng))
-**Repository:** [github.com/CallismartLtd/smart-license-server](https://github.com/CallismartLtd/smart-license-server)
+**Repository:** [github.com/CallismartLtd/smliser](https://github.com/CallismartLtd/smliser)

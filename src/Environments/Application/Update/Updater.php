@@ -157,8 +157,12 @@ final class Updater {
 				throw new UpdateException( sprintf( smliser__( '%s is not a release package (it has no %s).' ), basename( $zip ), ReleaseManifest::FILE ) );
 			}
 
-			if ( UpdateServer::APP_SLUG !== $manifest->name || UpdateServer::TARGET !== $manifest->target ) {
-				throw new UpdateException( sprintf( smliser__( 'The package is %s for "%s"; this installation needs %s for "%s".' ), $manifest->name, $manifest->target, UpdateServer::APP_SLUG, UpdateServer::TARGET ) );
+			if ( UpdateServer::APP_SLUG !== $manifest->name ) {
+				throw new UpdateException( sprintf( smliser__( 'The package is %1$s; this installation needs %2$s.' ), $manifest->name, UpdateServer::APP_SLUG ) );
+			}
+
+			if ( ! $manifest->has_supported_target() ) {
+				throw new UpdateException( sprintf( smliser__( 'The package was built for "%s", which this installation cannot run.' ), $manifest->target ) );
 			}
 
 			if ( null !== $expected_version && $expected_version !== $manifest->version ) {
@@ -187,7 +191,7 @@ final class Updater {
 				throw new UpdateException( smliser__( 'The package contents do not match its manifest: ' ) . implode( ' ', $check->messages( 5 ) ) );
 			}
 
-			$this->report( $progress, 'stage', self::STATUS_OK, sprintf( smliser__( 'Staged %s %s for %s: requirements met, every file matches the package manifest.' ), $manifest->name, $manifest->version, $manifest->target ) );
+			$this->report( $progress, 'stage', self::STATUS_OK, sprintf( smliser__( 'Staged %1$s %2$s: requirements met, every file matches the package manifest.' ), $manifest->name, $manifest->version ) );
 		} catch ( Throwable $e ) {
 			$this->remove( $staging );
 

@@ -1,20 +1,17 @@
 <?php
 /**
- * Standalone build target class file.
+ * Build layout class file.
  *
  * @author  Callistus Nwachukwu
- * @package SmartLicenseServer\Build\Targets
+ * @package SmartLicenseServer\Build
  */
 
 declare( strict_types = 1 );
 
-namespace SmartLicenseServer\Build\Targets;
-
-use SmartLicenseServer\Build\BuildContext;
-use SmartLicenseServer\Build\BuildException;
+namespace SmartLicenseServer\Build;
 
 /**
- * Builds Smart License Server as a standalone PHP application.
+ * Where everything goes in a build of Smart License Server.
  *
  * Layout:
  *   bootstrap.php, smliser, public/index.php  (generated)
@@ -22,58 +19,115 @@ use SmartLicenseServer\Build\BuildException;
  *                                             where the document root is this folder (Apache).
  *   server/nginx.conf, server/Caddyfile, server/apache.conf, server/server.php  (generated)
  *   manifest.json                             (written last, by the builder)
- *   system/smliser/, system/templates/, system/assets/, system/themes/, system/vendor/
+ *   system/smliser/, system/templates/, system/assets/, system/themes/,
+ *   system/languages/, system/vendor/
  *
  * storage/, .env, public/.htaccess and the public/assets and
  * public/themes/default symlinks are created by the application at
  * install, update or upgrade time.
+ *
+ * Runtime layout constraint: the core, templates, assets, composer.json and
+ * vendor/ always sit side by side under RUNTIME_DIR, because the core
+ * Autoloader requires `__DIR__ . '/../vendor/autoload.php'`.
  */
-class StandaloneTarget extends AbstractTarget {
+final class Layout {
 
 	/**
-	 * {@inheritdoc}
+	 * Directory name the repository src/ is copied to, inside RUNTIME_DIR.
+	 *
+	 * Fixed for every release: installations and updates locate the core by
+	 * this name, so it must never vary between builds.
 	 */
-	public function name() : string {
-		return 'standalone';
-	}
+	public const CORE_DIR = 'smliser';
 
 	/**
-	 * {@inheritdoc}
+	 * Build-relative runtime directory.
 	 */
-	public function environment() : string {
-		return 'Application';
-	}
+	public const RUNTIME_DIR = 'system';
 
 	/**
-	 * {@inheritdoc}
+	 * Value of "target" in manifest.json, kept for installations of 0.4.9
+	 * and older: their updater refuses a package whose manifest names any
+	 * other target. Releases have no targets any more; drop this once no
+	 * such installation is left (and the updater no longer reads it).
 	 */
-	public function runtime_path() : string {
-		return 'system';
-	}
+	public const LEGACY_MANIFEST_TARGET = 'standalone';
 
 	/**
-	 * {@inheritdoc}
+	 * Suffix of the legacy update package names ("<name>-<version>-standalone.zip"),
+	 * the only names installations of 0.4.9 and older ask the update server for.
+	 */
+	public const LEGACY_PACKAGE_SUFFIX = '-standalone';
+
+	/**
+	 * Repository files copied as-is, repository-relative => build-relative.
+	 *
+	 * @return array<string, string>
 	 */
 	public function root_files() : array {
-		return array_merge(
-			parent::root_files(),
-			[
-				'readme.md'         => 'readme.md',
-				'.env.example'      => '.env.example',
-				'.htaccess.example' => '.htaccess.example',
-			]
-		);
+		return [
+			'LICENSE'           => 'LICENSE',
+			'changelog.md'      => 'changelog.md',
+			'readme.md'         => 'readme.md',
+			'.env.example'      => '.env.example',
+			'.htaccess.example' => '.htaccess.example',
+		];
 	}
 
 	/**
-	 * {@inheritdoc}
+	 * Build-relative destination of each copied repository directory.
+	 *
+	 * @return array<string, string> Repository directory => build-relative directory.
+	 */
+	public function source_dirs() : array {
+		return [
+			'src'       => $this->core_path(),
+			'templates' => $this->runtime( 'templates' ),
+			'assets'    => $this->assets_path(),
+			'themes'    => $this->runtime( 'themes' ),
+			'languages' => $this->runtime( 'languages' ),
+		];
+	}
+
+	/**
+	 * Build-relative core directory.
+	 *
+	 * @return string
+	 */
+	public function core_path() : string {
+		return $this->runtime( self::CORE_DIR );
+	}
+
+	/**
+	 * Build-relative assets directory.
+	 *
+	 * @return string
+	 */
+	public function assets_path() : string {
+		return $this->runtime( 'assets' );
+	}
+
+	/**
+	 * Build-relative directory holding composer.json, composer.lock and vendor/.
+	 *
+	 * @return string
+	 */
+	public function composer_path() : string {
+		return self::RUNTIME_DIR;
+	}
+
+	/**
+	 * Entry files generated for the build.
+	 *
+	 * @param BuildContext $context Build context.
+	 * @return array<string, array{contents: string, mode: int}> Build-relative path => file.
 	 */
 	public function generated_files( BuildContext $context ) : array {
 		$core = '/' . $this->core_path();
 
 		return [
 			'bootstrap.php' => [
-				'contents' => strtr( self::BOOTSTRAP, [ '{{CORE}}' => $core, '{{RUNTIME}}' => '/' . $this->runtime_path() . '/' ] ),
+				'contents' => strtr( self::BOOTSTRAP, [ '{{CORE}}' => $core, '{{RUNTIME}}' => '/' . self::RUNTIME_DIR . '/' ] ),
 				'mode'     => 0644,
 			],
 			'smliser' => [
@@ -92,17 +146,27 @@ class StandaloneTarget extends AbstractTarget {
 	}
 
 	/**
-	 * Contents of a template in tools/build/stubs/standalone/.
+	 * A path inside the runtime directory.
+	 *
+	 * @param string $relative Runtime-relative path.
+	 * @return string Build-relative path.
+	 */
+	private function runtime( string $relative ) : string {
+		return BuildContext::join( self::RUNTIME_DIR, $relative );
+	}
+
+	/**
+	 * Contents of a template in tools/build/stubs/.
 	 *
 	 * @param string $name Template path, relative to that folder.
 	 * @return string
 	 * @throws BuildException When the template is missing.
 	 */
 	private function stub( string $name ) : string {
-		$path = dirname( __DIR__, 2 ) . '/stubs/standalone/' . $name;
+		$path = dirname( __DIR__ ) . '/stubs/' . $name;
 
 		if ( ! is_file( $path ) ) {
-			throw new BuildException( "Template {$name} not found in tools/build/stubs/standalone/." );
+			throw new BuildException( "Template {$name} not found in tools/build/stubs/." );
 		}
 
 		return (string) file_get_contents( $path );

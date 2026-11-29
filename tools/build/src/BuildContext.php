@@ -11,7 +11,7 @@ declare( strict_types = 1 );
 namespace SmartLicenseServer\Build;
 
 /**
- * Immutable values shared by the builder and every target.
+ * Immutable values shared by the builders and the release steps.
  */
 final class BuildContext {
 
@@ -29,6 +29,7 @@ final class BuildContext {
 	 * @param string|null $sign_key       Ed25519 signing key file; null builds an unsigned release.
 	 * @param bool        $allow_unsigned Allow a build without a signing key (local testing only).
 	 * @param bool        $production     Whether to use production build settings.
+	 * @param bool        $legacy_package Also write the update package under the names installations of 0.4.9 and older ask for.
 	 */
 	public function __construct(
 		public readonly string $repo_root,
@@ -41,7 +42,8 @@ final class BuildContext {
 		public readonly string $node = 'node',
 		public readonly ?string $sign_key = null,
 		public readonly bool $allow_unsigned = false,
-		public readonly bool $production = false
+		public readonly bool $production = false,
+		public readonly bool $legacy_package = false
 	) {}
 
 	/**

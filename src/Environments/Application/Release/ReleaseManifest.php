@@ -30,6 +30,10 @@ use SmartLicenseServer\FileSystem\FileSystem;
  *
  * Only the files listed are checked. Files the release does not contain
  * (.env, storage, uploads, published assets) are not its concern.
+ *
+ * Releases have no build targets any more. "target" is still written as
+ * "standalone", because installations of 0.4.9 and older refuse a package
+ * without it; this class accepts that value or none at all.
  */
 final class ReleaseManifest {
 
@@ -41,9 +45,27 @@ final class ReleaseManifest {
 	public const FILE = 'manifest.json';
 
 	/**
+	 * The only "target" a release manifest names, kept for installations of
+	 * 0.4.9 and older.
+	 *
+	 * @var string
+	 */
+	public const LEGACY_TARGET = 'standalone';
+
+	/**
+	 * Whether the manifest's target is one this application accepts:
+	 * the legacy "standalone", or none.
+	 *
+	 * @return bool
+	 */
+	public function has_supported_target() : bool {
+		return '' === $this->target || self::LEGACY_TARGET === $this->target;
+	}
+
+	/**
 	 * @param string                $name     Package name.
 	 * @param string                $version  Release version.
-	 * @param string                $target   Build target, e.g. "standalone".
+	 * @param string                $target   Legacy build target: "standalone", or "" when absent.
 	 * @param string                $built_at Build time, ISO 8601 UTC.
 	 * @param array<string, mixed>  $requires Requirements: "php" constraint and "extensions".
 	 * @param array<string, string> $files    Relative path => SHA-256.

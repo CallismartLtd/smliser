@@ -10,18 +10,24 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Build;
 
-use SmartLicenseServer\Build\Targets\AbstractTarget;
-
 /**
  * Packages a finished build into the release artifacts.
  *
- * Every release has the same set, named <name>-<version>-<target>:
- *  - .zip           For File Manager / FTP uploads and Windows.
+ * Every release has the same set, named <name>-<version>:
+ *  - .zip           For File Manager / FTP uploads and Windows; also the
+ *                   package installations update from.
  *  - .tar.gz        For servers with a shell; keeps file permissions.
  *  - -setup.php     Single-file installer: the .zip appended to a PHP script
  *                   that unpacks it on the server (see tools/build/stubs/setup.php).
  *  - .sha256        SHA-256 checksums of the three files above, in the
  *                   format `sha256sum -c` reads.
+ *  - .sha256.sig    Signature of the checksums (signed builds).
+ *
+ * With --legacy-package, also the legacy update package, for installations
+ * of 0.4.9 and older (test sites): they only ask for
+ * "<name>-<version>-standalone.zip" and check it against
+ * "<name>-<version>-standalone.sha256" (and its .sig), which must list that
+ * name. The zip is a byte-for-byte copy of the main one.
  *
  * Both archives hold the build in one top-level folder named <name>, so
  * extracting never spills files into the current directory. Unix permissions
@@ -44,12 +50,11 @@ final class ReleasePackager {
 	/**
 	 * Write every release artifact for a finished build.
 	 *
-	 * @param AbstractTarget $target Target.
-	 * @param int            $time   Build time (Unix timestamp), stored as every entry's modification time.
+	 * @param int $time Build time (Unix timestamp), stored as every entry's modification time.
 	 * @return void
 	 * @throws BuildException When an artifact cannot be written.
 	 */
-	public function run( AbstractTarget $target, int $time ) : void {
+	public function run( int $time ) : void {
 		$this->console->step( 'Packaging release' );
 		$this->check_extensions();
 
@@ -60,7 +65,7 @@ final class ReleasePackager {
 		}
 
 		$project = $this->context->project;
-		$base    = "{$project->name}-{$project->version}-{$target->name()}";
+		$base    = "{$project->name}-{$project->version}";
 		$files   = ReleaseManifest::files( $this->context->out_dir );
 		$dirs    = $this->directories( $this->context->out_dir );
 
@@ -75,7 +80,37 @@ final class ReleasePackager {
 
 		( new ReleaseSigner( $this->context, $this->console ) )->sign( "{$dir}/{$base}.sha256" );
 
+		if ( $this->context->legacy_package ) {
+			$this->legacy_package( $dir, $base, $artifacts[0] );
+		}
+
 		$this->console->info( "Release artifacts in {$dir}" );
+	}
+
+	/**
+	 * Write the legacy update package: a copy of the zip under the name
+	 * installations of 0.4.9 and older ask for, with checksums (and a
+	 * signature) that list that name.
+	 *
+	 * @param string $dir  Release directory.
+	 * @param string $base Artifact base name, "<name>-<version>".
+	 * @param string $zip  The main zip.
+	 * @return void
+	 * @throws BuildException When a file cannot be written.
+	 */
+	private function legacy_package( string $dir, string $base, string $zip ) : void {
+		$legacy = $base . Layout::LEGACY_PACKAGE_SUFFIX;
+
+		if ( ! @copy( $zip, "{$dir}/{$legacy}.zip" ) ) {
+			throw new BuildException( "Could not write {$dir}/{$legacy}.zip." );
+		}
+
+		$this->report( "{$dir}/{$legacy}.zip" );
+		$this->checksums( "{$dir}/{$legacy}.sha256", [ "{$dir}/{$legacy}.zip" ] );
+
+		( new ReleaseSigner( $this->context, $this->console ) )->sign( "{$dir}/{$legacy}.sha256" );
+
+		$this->console->info( 'Legacy update package written for installations of 0.4.9 and older (--legacy-package).' );
 	}
 
 	/**

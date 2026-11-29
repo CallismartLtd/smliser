@@ -26,9 +26,11 @@ use Throwable;
  * Two kinds of package, each checked against its own pinned keys:
  *
  *  - This application (download()): the build of a version, published as
- *    the artifact "smart-license-server-<version>-standalone.zip" with the
- *    release's own .sha256 and .sha256.sig artifacts, verified with the
- *    release keys (ReleaseSignature::PUBLIC_KEYS).
+ *    the artifact "smart-license-server-<version>.zip" with the release's
+ *    own .sha256 and .sha256.sig artifacts, verified with the release keys
+ *    (ReleaseSignature::PUBLIC_KEYS). Installations of 0.4.9 and older ask
+ *    for "smart-license-server-<version>-standalone.zip" instead, which the
+ *    build writes only with --legacy-package (see tools/build, ReleasePackager).
  *  - Marketplace modules (download_module()): a theme's or extension's main
  *    package, verified against the hosting attestation of the official
  *    marketplace (HostingAttestation::MARKETPLACE_PUBLIC_KEY), which also
@@ -67,13 +69,6 @@ final class UpdateServer {
 	 * @var string
 	 */
 	public const APP_SLUG = 'smart-license-server';
-
-	/**
-	 * Build target this installation runs.
-	 *
-	 * @var string
-	 */
-	public const TARGET = 'standalone';
 
 	/**
 	 * Seconds allowed for the release request.
@@ -329,10 +324,10 @@ final class UpdateServer {
 	 * Release artifact base name of a version of this application.
 	 *
 	 * @param string $version Version.
-	 * @return string E.g. "smart-license-server-1.2.0-standalone".
+	 * @return string E.g. "smart-license-server-1.2.0".
 	 */
 	public static function package_base( string $version ) : string {
-		return self::APP_SLUG . '-' . $version . '-' . self::TARGET;
+		return self::APP_SLUG . '-' . $version;
 	}
 
 	/**

@@ -70,6 +70,7 @@ trait CommandHelpTrait {
 		$this->output->writeln( '  -h, --help            Show this help, or help for a specific command' );
 		$this->output->writeln( '      --version         Show version information' );
 		$this->output->writeln( '      --info            Show system and session information' );
+		$this->output->writeln( '      --allow-root      ' . smliser__( 'Allow running as root (not recommended)' ) );
 		$this->output->newline();
 		$this->output->writeln( 'Run `smliser help <command>` for detailed usage of any command.' );
 	}

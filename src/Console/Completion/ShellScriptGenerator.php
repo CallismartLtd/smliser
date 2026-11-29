@@ -296,7 +296,7 @@ ZSH;
 				);
 			}
 
-			foreach ( [ 'interactive', 'version', 'info', 'help', 'verbose', 'quiet' ] as $flag ) {
+			foreach ( [ 'allow-root', 'interactive', 'version', 'info', 'help', 'verbose', 'quiet' ] as $flag ) {
 				$lines[] = sprintf( 'complete -c %s -l %s', $c, $flag );
 			}
 

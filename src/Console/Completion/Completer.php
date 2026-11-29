@@ -39,7 +39,7 @@ final class Completer {
 	/**
 	 * Options accepted in place of a command.
 	 */
-	public const GLOBAL_FLAGS = [ '--help', '--info', '--quiet', '--verbose', '--version' ];
+	public const GLOBAL_FLAGS = [ '--allow-root', '--help', '--info', '--quiet', '--verbose', '--version' ];
 
 	/**
 	 * Pseudo-commands handled by the router itself, not the registry.

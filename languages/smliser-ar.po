@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-29 18:00+0000\n"
+"POT-Creation-Date: 2026-11-29 17:33+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: العربية\n"
 "Language: ar\n"
@@ -1706,6 +1706,10 @@ msgstr "كل الحالات"
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:185 assets/js/admin/repository-browser.js:290
 msgid "All types"
 msgstr "جميع الأنواع"
+
+#: src/Console/Traits/CommandHelpTrait.php:73
+msgid "Allow running as root (not recommended)"
+msgstr "السماح بالتشغيل بصلاحيات root (غير مستحسن)"
 
 #: src/Auth/ActionHandlers/AuthManagement.php:436 src/Auth/ActionHandlers/AuthManagement.php:461
 msgid "Already logged out"
@@ -5014,6 +5018,10 @@ msgstr ""
 "Error: SQLSTATE[HY000] [2002] Connection refused\n"
 "#0 /var/www/html/Database.php(42)"
 
+#: src/Console/RootGuard.php:136
+msgid "Error: do not run this console as root."
+msgstr "خطأ: لا تشغّل وحدة التحكم هذه بصلاحيات root."
+
 #: templates/admin/contents/index.php:184
 msgid "Event"
 msgstr "الحدث"
@@ -5365,6 +5373,10 @@ msgstr "الملفات"
 #: themes/default/templates/pages/client/app.php:206
 msgid "Files distributed beside the main package, such as checksums, signatures or other builds. The main package changes only with a new version."
 msgstr "ملفات تُوزَّع إلى جانب الحزمة الرئيسية، مثل المجاميع الاختبارية أو التواقيع أو إصدارات بناء أخرى. لا تتغير الحزمة الرئيسية إلا بإصدار جديد."
+
+#: src/Console/RootGuard.php:137
+msgid "Files it creates would belong to root, and the web server could no longer read or update them."
+msgstr "ستكون الملفات التي تنشئها مملوكة لـ root، ولن يتمكن خادم الويب بعد ذلك من قراءتها أو تحديثها."
 
 #: src/Exceptions/FileRequestException.php:200 src/Exceptions/RequestException.php:247
 msgid "Filesystem Error"
@@ -10207,6 +10219,12 @@ msgstr "تشغيل المهام المستحقة"
 #: templates/admin/contents/system/index.php:44
 msgid "Run every task that is due now? Each runs in this request."
 msgstr "تشغيل كل المهام المستحقة الآن؟ تعمل كل مهمة ضمن هذا الطلب."
+
+#. translators: 1: example command, e.g. sudo -u www-data php smliser. 2: the --allow-root flag. 3: the SMLISER_ALLOW_ROOT environment variable.
+#: src/Console/RootGuard.php:140
+#, php-format
+msgid "Run it as the user that owns the application files (for example: %1$s), or pass %2$s or set %3$s=1 if you really must."
+msgstr "شغّلها باسم المستخدم المالك لملفات التطبيق (مثال: %1$s)، أو مرّر %2$s أو اضبط %3$s=1 إذا كان ذلك ضروريًا حقًا."
 
 #: templates/admin/contents/system/index.php:89
 msgid "Run now"
@@ -15980,6 +15998,10 @@ msgstr "تحذير المطورين أولًا"
 #: src/Exceptions/AbstractErrorHandler.php:780 templates/admin/contents/options/email/editor.php:382 templates/admin/contents/system/health.php:34
 msgid "Warning"
 msgstr "تحذير"
+
+#: src/Console/RootGuard.php:154
+msgid "Warning: running as root. Files created now belong to root; give them back to the web server user afterwards."
+msgstr "تحذير: التشغيل بصلاحيات root. الملفات التي تُنشأ الآن مملوكة لـ root؛ أعد ملكيتها إلى مستخدم خادم الويب بعد ذلك."
 
 #: templates/admin/contents/system/health.php:33
 msgid "Warnings"

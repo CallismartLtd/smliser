@@ -172,14 +172,14 @@ final class CatalogCompiler {
 		$t_table     = '';
 
 		foreach ( array_keys( $strings ) as $original ) {
-			$o_table   .= pack( 'VV', strlen( (string) $original ), $data_start + strlen( $originals ) );
+			$o_table .= pack( 'VV', strlen( (string) $original ), $data_start + strlen( $originals ) );
 			$originals .= $original . "\0";
 		}
 
 		$t_start = $data_start + strlen( $originals );
 
 		foreach ( $strings as $translation ) {
-			$t_table    .= pack( 'VV', strlen( $translation ), $t_start + strlen( $translated ) );
+			$t_table .= pack( 'VV', strlen( $translation ), $t_start + strlen( $translated ) );
 			$translated .= $translation . "\0";
 		}
 

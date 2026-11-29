@@ -134,14 +134,14 @@ $status_form = function ( string $action, string $label, string $question = '' )
 				$status_form( 'reactivate', smliser__( 'Reactivate' ) );
 			}
 
-			if ( $can['unsuspend'] ) {
-				$status_form( 'unsuspend', smliser__( 'Unsuspend' ) );
-			}
+	if ( $can['unsuspend'] ) {
+		$status_form( 'unsuspend', smliser__( 'Unsuspend' ) );
+	}
 
-			if ( $can['suspend'] ) {
-				$status_form( 'suspend', smliser__( 'Suspend' ), smliser__( 'Suspend this license? It stops working on every site until you unsuspend it.' ) );
-			}
-			?>
+	if ( $can['suspend'] ) {
+		$status_form( 'suspend', smliser__( 'Suspend' ), smliser__( 'Suspend this license? It stops working on every site until you unsuspend it.' ) );
+	}
+	?>
 		</div>
 	</section>
 <?php endif; ?>

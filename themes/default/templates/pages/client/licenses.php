@@ -128,7 +128,7 @@ $inline_sites = 3;
 									<?php
 									/* translators: %d: number of other activated sites not listed. */
 									echo escHtml( sprintf( smliser_n( 'and %d more', 'and %d more', $more ), $more ) );
-									?>
+							?>
 								</a>
 							</li>
 						<?php endif; ?>
@@ -151,7 +151,7 @@ $inline_sites = 3;
 								<?php
 								/* translators: %s: app name. */
 								echo escHtml( sprintf( smliser__( 'Download %s' ), $license['app'] ) );
-								?>
+						?>
 							</span>
 						</a>
 					<?php endif; ?>

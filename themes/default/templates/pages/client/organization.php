@@ -145,7 +145,7 @@
 			<?php
 			/* translators: 1: largest file size, in kilobytes, 2: smallest size, 3: largest size (in pixels per side). */
 			echo escHtml( sprintf( smliser__( 'PNG, JPEG or WebP, up to %1$d KB, between %2$d and %3$d pixels per side. A square image looks best.' ), $avatar['max_bytes'] / 1024, $avatar['min_side'], $avatar['max_side'] ) );
-			?>
+	?>
 		</p>
 		<form class="dash-form" method="post" action="<?php echo escUrl( $actions['avatar'] ); ?>" enctype="multipart/form-data" data-smliser-form data-avatar-form data-max-size="<?php echo escAttr( (string) $avatar['max_bytes'] ); ?>">
 			<div class="notice" data-smliser-form-message hidden></div>

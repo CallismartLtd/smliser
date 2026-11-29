@@ -44,7 +44,7 @@ final class PoDocument {
 		}
 
 		$existing                     = $this->entries[ $key ];
-		$existing->plural           ??= $entry->plural;
+		$existing->plural ??= $entry->plural;
 		$existing->references         = array_values( array_unique( [ ...$existing->references, ...$entry->references ] ) );
 		$existing->extracted_comments = array_values( array_unique( [ ...$existing->extracted_comments, ...$entry->extracted_comments ] ) );
 

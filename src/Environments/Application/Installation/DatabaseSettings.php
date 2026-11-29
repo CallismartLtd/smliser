@@ -33,7 +33,7 @@ final class DatabaseSettings {
 	 * Unicode; its "utf8" lacks emoji), PostgreSQL "UTF8". SQLite has none.
 	 */
 	public static function drivers() : array {
-			return [
+		return [
 			'mysql' => [
 				'label'   => 'MySQL / MariaDB',
 				'help'    => smliser__( 'Offered by most hosting plans.' ),

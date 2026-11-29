@@ -77,7 +77,7 @@ $tones = [
 						<?php
 						/* translators: %s: the seller's reference for the sale, e.g. an order number. */
 						echo escHtml( sprintf( smliser__( 'Reference: %s' ), $license['reference'] ) );
-						?>
+					?>
 					</span>
 				<?php endif; ?>
 			</dd>
@@ -115,7 +115,7 @@ $tones = [
 					<?php
 					/* translators: %s: app name. */
 					echo escHtml( sprintf( smliser__( 'Download %s' ), $license['app'] ) );
-					?>
+			?>
 				</span>
 			</a>
 		<?php endif; ?>
@@ -152,9 +152,9 @@ $tones = [
 						<code><?php echo escHtml( $site['host'] ); ?></code>
 						<span class="muted">
 							<?php
-							/* translators: %s: date and time the license was activated on the site. */
-							echo escHtml( sprintf( smliser__( 'Activated %s' ), $site['activated'] ) );
-							?>
+					/* translators: %s: date and time the license was activated on the site. */
+					echo escHtml( sprintf( smliser__( 'Activated %s' ), $site['activated'] ) );
+				?>
 						</span>
 					</div>
 				</li>

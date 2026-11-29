@@ -52,10 +52,10 @@ if ( null !== $this->principal() ) {
 			<span>
 				<?php
 				$terms   = '' !== $terms_url ? sprintf( '<a href="%s" target="_blank" rel="noopener">%s</a>', escUrl( $terms_url ), smliser_esc_html__( 'terms' ) ) : smliser_esc_html__( 'terms' );
-				$privacy = '' !== $privacy_url ? sprintf( '<a href="%s" target="_blank" rel="noopener">%s</a>', escUrl( $privacy_url ), smliser_esc_html__( 'privacy policy' ) ) : smliser_esc_html__( 'privacy policy' );
-				/* translators: 1: "terms" (linked), 2: "privacy policy" (linked). */
-				printf( smliser_esc_html__( 'I agree to the %1$s and the %2$s.' ), $terms, $privacy ); // phpcs:ignore -- escaped above.
-				?>
+$privacy = '' !== $privacy_url ? sprintf( '<a href="%s" target="_blank" rel="noopener">%s</a>', escUrl( $privacy_url ), smliser_esc_html__( 'privacy policy' ) ) : smliser_esc_html__( 'privacy policy' );
+/* translators: 1: "terms" (linked), 2: "privacy policy" (linked). */
+printf( smliser_esc_html__( 'I agree to the %1$s and the %2$s.' ), $terms, $privacy ); // phpcs:ignore -- escaped above.
+?>
 			</span>
 		</label>
 		<button type="submit" class="btn btn-accent btn-block"><?php smliser_esc_html_e( 'Create account' ); ?></button>

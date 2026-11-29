@@ -83,6 +83,24 @@ interface FileSystemAdapterInterface {
 	public function put_contents( string $path, string $contents, int|false|null $mode = null ) : bool;
 
 	/**
+	 * Append contents to the end of a file, creating it (and missing
+	 * parent directories) when it does not exist.
+	 *
+	 * Unlike put_contents(), existing contents are kept. Concurrent
+	 * appends must not interleave: each call's bytes land as one block.
+	 *
+	 * @param string $path Absolute path to the file.
+	 * @param string $contents Data to append.
+	 * @param int|false|null $mode Optional permissions, applied only when the
+	 *                              file is created. Null (default) applies the
+	 *                              adapter's configured file permission; false
+	 *                              skips chmod entirely; an explicit int applies
+	 *                              that mode.
+	 * @return bool True when every byte was written, false otherwise.
+	 */
+	public function append_contents( string $path, string $contents, int|false|null $mode = null ) : bool;
+
+	/**
 	 * Open a file for reading as a stream.
 	 *
 	 * The stream is opened in binary read mode and positioned at the start

@@ -78,6 +78,11 @@ class HistoryAwareInput implements InputInterface {
 	private const SESSION_MARKER_PREFIX = '# smliser-session: ';
 
 	/**
+	 * Permissions of a newly created history file: owner read/write only.
+	 */
+	private const HISTORY_FILE_MODE = 0600;
+
+	/**
 	 * In-memory recall buffer for the current session — entries
 	 * loaded from disk plus everything submitted so far this session.
 	 * Oldest entry at index 0, newest at the end. No size cap —
@@ -720,11 +725,17 @@ class HistoryAwareInput implements InputInterface {
 
 		$this->history_loaded = true;
 
-		if ( ! is_readable( $this->history_path ) ) {
+		if ( ! $this->fs->is_file( $this->history_path ) || ! $this->fs->is_readable( $this->history_path ) ) {
 			return;
 		}
 
-		$lines = @file( $this->history_path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES ) ?: [];
+		$contents = $this->fs->get_contents( $this->history_path );
+
+		if ( ! is_string( $contents ) || '' === $contents ) {
+			return;
+		}
+
+		$lines = preg_split( '/\R/', $contents, -1, PREG_SPLIT_NO_EMPTY ) ?: [];
 
 		foreach ( $lines as $line ) {
 			// Marker lines are timestamp headers, not commands —
@@ -752,7 +763,8 @@ class HistoryAwareInput implements InputInterface {
 	 * (e.g. before a long-running command) if that's ever useful.
 	 *
 	 * No-op if there's nothing pending, or if the containing
-	 * directory isn't writable.
+	 * directory isn't writable. Entries stay pending when the append
+	 * fails, so a later flush can retry them.
 	 *
 	 * @return void
 	 */
@@ -763,7 +775,7 @@ class HistoryAwareInput implements InputInterface {
 
 		$dir = dirname( $this->history_path );
 
-		if ( ! is_dir( $dir ) || ! is_writable( $dir ) ) {
+		if ( ! $this->fs->is_dir( $dir ) || ! $this->fs->is_writable( $dir ) ) {
 			return;
 		}
 
@@ -772,9 +784,12 @@ class HistoryAwareInput implements InputInterface {
 		$block = self::SESSION_MARKER_PREFIX . date( 'Y-m-d H:i:s' ) . PHP_EOL
 			. implode( PHP_EOL, $sanitized ) . PHP_EOL;
 
-		$this->fs->put_contents( $this->history_path, $block );
-
-		$this->pending_entries = [];
+		// Append, never replace: earlier sessions stay in the file. A new
+		// file is created owner-only, since commands can name accounts,
+		// keys and paths the rest of the server has no business reading.
+		if ( $this->fs->append_contents( $this->history_path, $block, self::HISTORY_FILE_MODE ) ) {
+			$this->pending_entries = [];
+		}
 	}
 
 	/**

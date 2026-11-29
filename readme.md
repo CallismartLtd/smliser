@@ -114,7 +114,7 @@ Every release is published in three forms (`<version>` is the release number, e.
 | `smart-license-server-<version>-standalone.tar.gz` | You have a shell; keeps file permissions. |
 | `smart-license-server-<version>-standalone.sha256` | Checksums: `sha256sum -c smart-license-server-<version>-standalone.sha256`. |
 
-Download: `https://apiv1.callismart.com.ng/downloads/software/smliser-installer.zip`
+Download the latest release: [smliser.callismart.com.ng/downloads/smart-license-server.zip](https://smliser.callismart.com.ng/downloads/smart-license-server.zip)
 
 ### 2. Put the files on the server
 

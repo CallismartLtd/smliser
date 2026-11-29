@@ -14,7 +14,7 @@
  * @var bool $collapsed
  * @var \SmartLicenseServer\Admin\AdminDashboardRegistry $registry
  * @var \SmartLicenseServer\Assets\AssetsManager $assets_manager
- * @var \SmartLicenseServer\Core\SiteFavicon|null $favicon The site icon; its tag is empty under WordPress.
+ * @var \SmartLicenseServer\Core\SiteFavicon|null $favicon The site icon.
  */
 
 use SmartLicenseServer\Assets\AssetsManager;

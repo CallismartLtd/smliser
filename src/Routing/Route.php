@@ -12,12 +12,8 @@ namespace SmartLicenseServer\Routing;
 /**
  * A single registered route: pattern, HTTP method(s), and a handler.
  *
- * This is the environment-agnostic counterpart to
- * SmartLicenseServer\Environments\WordPress\Routing\Route, which carries
- * `pagename`/`extraVars`/`priority` — WordPress-rewrite-rule concepts this
- * class has no reason to know about. This one exists for environments (like
- * a standalone PHP app) that dispatch by (method, path) directly rather than
- * through WordPress' query-var indirection.
+ * Routes are dispatched by (method, path) directly; every web request
+ * goes through HttpDispatcher.
  */
 final class Route {
 

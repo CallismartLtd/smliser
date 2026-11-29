@@ -422,7 +422,7 @@ interface HostedAppsInterface {
 	/**
 	 * Save or update the application data.
 	 * 
-	 * @return true|Exception True on success, WordPress Error on failure
+	 * @return true|Exception True on success, an Exception on failure.
 	 */
 	public function save();
 

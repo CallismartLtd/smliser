@@ -29,7 +29,7 @@
 ( function ( window, document ) {
 	'use strict';
 
-	// Printed as a top-level `const` (standalone) or `var` (WordPress).
+	// Printed as a top-level `const`.
 	/* global smliser_i18n, smliser_var */
 	const data = ( typeof smliser_i18n === 'object' && smliser_i18n ) || window.smliser_i18n || {};
 	const messages = data.messages || {};

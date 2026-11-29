@@ -21,8 +21,8 @@ use SmartLicenseServer\Security\Permission\Role;
 /**
  * Account operations shared by every password identity provider.
  *
- * The standalone and WordPress identity providers differ in how they keep
- * a user signed in, not in what a Smart License Server account is. Creating
+ * Identity providers differ in how they keep a user signed in, not in
+ * what a Smart License Server account is. Creating
  * a user, giving a new account its role and changing a password live here
  * once, so the providers only add their own session handling.
  */

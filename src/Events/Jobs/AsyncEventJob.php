@@ -123,7 +123,7 @@ class AsyncEventJob implements JobHandlerInterface {
 	 * @return void
 	 * @throws RuntimeException If the event class is missing or not hydratable.
 	 */
-	public function handle( array $payload ) : mixed {
+	public function handle( array $payload = [] ) : mixed {
 		$event_class = $payload['event_class'] ?? null;
 		$event_data  = $payload['event_data'] ?? [];
 

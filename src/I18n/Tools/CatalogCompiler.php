@@ -20,9 +20,8 @@ use SmartLicenseServer\I18n\Po\PoEntry;
  * Compiles PO files into the runtime formats:
  *
  * - `{domain}-{locale}.l10n.php` — every string; fastest to load (OPcache)
- *   and also read natively by WordPress 6.5+.
- * - `{domain}-{locale}.mo` — every string; for WordPress before 6.5 and
- *   other gettext tools.
+ *   (the same layout as WordPress 6.5+ `.l10n.php` files).
+ * - `{domain}-{locale}.mo` — every string; for other gettext tools.
  * - `{domain}-js-{locale}.l10n.php` — only the strings used by JavaScript,
  *   so pages ship a small payload to the browser.
  */
@@ -173,14 +172,14 @@ final class CatalogCompiler {
 		$t_table     = '';
 
 		foreach ( array_keys( $strings ) as $original ) {
-			$o_table   .= pack( 'VV', strlen( (string) $original ), $data_start + strlen( $originals ) );
+			$o_table .= pack( 'VV', strlen( (string) $original ), $data_start + strlen( $originals ) );
 			$originals .= $original . "\0";
 		}
 
 		$t_start = $data_start + strlen( $originals );
 
 		foreach ( $strings as $translation ) {
-			$t_table    .= pack( 'VV', strlen( $translation ), $t_start + strlen( $translated ) );
+			$t_table .= pack( 'VV', strlen( $translation ), $t_start + strlen( $translated ) );
 			$translated .= $translation . "\0";
 		}
 

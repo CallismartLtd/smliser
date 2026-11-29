@@ -23,15 +23,33 @@ final class EmailPreferencesTest extends TestCase {
 
 		return new class( $to ) extends EmailTemplate {
 			public function __construct( private string $to ) {}
-			public static function template_key() : string { return $GLOBALS['smliser_test_template_key']; }
-			protected function subject() : string { return 'Subject'; }
-			protected function recipient() : string { return $this->to; }
-			protected function body() : string { return 'Body'; }
-			public function label() : string { return 'Label'; }
-			public function description() : string { return 'Description'; }
-			public static function preview() : static { throw new \LogicException( 'unused' ); }
-			public function get_blocks() : array { return []; }
-			public function is_enabled() : bool { return true; }
+			public static function template_key() : string {
+				return $GLOBALS['smliser_test_template_key'];
+			}
+			protected function subject() : string {
+				return 'Subject';
+			}
+			protected function recipient() : string {
+				return $this->to;
+			}
+			protected function body() : string {
+				return 'Body';
+			}
+			public function label() : string {
+				return 'Label';
+			}
+			public function description() : string {
+				return 'Description';
+			}
+			public static function preview() : static {
+				throw new \LogicException( 'unused' );
+			}
+			public function get_blocks() : array {
+				return [];
+			}
+			public function is_enabled() : bool {
+				return true;
+			}
 		};
 	}
 

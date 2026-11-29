@@ -93,7 +93,7 @@ interface WorkerInterface {
 	/**
 	 * Process jobs until the time budget is exhausted.
 	 *
-	 * Designed for WordPress cron and web-triggered workers where
+	 * Designed for web-triggered workers (such as the public cron URL) where
 	 * execution time is constrained. Stops cleanly before the budget
 	 * runs out — never mid-job.
 	 *

@@ -3,8 +3,8 @@
  * Email template editor page.
  *
  * Full-page visual editor for a single email template type.
- * Replaces the WordPress admin layout entirely — rendered as a
- * standalone HTML document so the editor can occupy the full viewport.
+ * Replaces the admin layout entirely — rendered as a standalone
+ * HTML document so the editor can occupy the full viewport.
  *
  * Variables available from OptionsPage::email_template_detail():
  * @var array $entry        — array   from EmailTemplateRegistry::entry()
@@ -50,8 +50,8 @@ $assets = $assets_manager->get_email_editor_assets();
          * on init — no AJAX round trip needed to get initial state.
          *
          * ajaxURL and nonce are embedded here because smliser_var is
-         * printed by wp_localize_script which only fires inside the
-         * normal WordPress admin shell — not on this standalone page.
+         * printed only inside the normal admin shell — not on this
+         * standalone page.
          */
         window.smliserEmailEditor = {
             key:        <?php echo smliser_safe_json_encode( $key ); ?>,

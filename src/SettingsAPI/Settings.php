@@ -61,7 +61,6 @@ class Settings {
 	/**
 	 * The option name for the site favicon: the file name of the uploaded
 	 * icon in SiteFavicon::directory(). Empty means "use the default icon".
-	 * Not used under WordPress, where the WordPress site icon applies.
 	 */
 	public const SITE_FAVICON = 'site_favicon';
 

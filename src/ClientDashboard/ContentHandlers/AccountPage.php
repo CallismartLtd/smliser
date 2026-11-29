@@ -25,9 +25,7 @@ use SmartLicenseServer\Security\Context\Guard;
  * notifications, their data, and deleting the account (an account-wide page,
  * reachable in every context).
  *
- * The actions are AccountManagement's. Under WordPress, the profile, the
- * email address and the account belong to WordPress: those sections point
- * to the WordPress profile instead.
+ * The actions are AccountManagement's.
  */
 final class AccountPage implements ClientPageInterface {
 	use PersonalPageTrait;
@@ -74,8 +72,6 @@ final class AccountPage implements ClientPageInterface {
 	 * The page.
 	 *
 	 * View data (template client.account):
-	 *   bool   $wordpress        Whether WordPress manages the profile and account.
-	 *   string $wordpress_url    The WordPress profile, under WordPress.
 	 *   string $display_name, $email
 	 *   bool   $email_verified
 	 *   string $email_challenge  A pending email change's token, for the code form.
@@ -109,8 +105,6 @@ final class AccountPage implements ClientPageInterface {
 		$url = fn ( string $path ) : string => $this->urlmanager->client_dashboard_url( $path )->url();
 
 		return View::make( 'client.account', [
-			'wordpress'         => \is_wp(),
-			'wordpress_url'     => \is_wp() && function_exists( 'get_edit_profile_url' ) ? (string) \get_edit_profile_url() : '',
 			'display_name'      => $user->get_display_name(),
 			'email'             => $user->get_email(),
 			'email_verified'    => $user->is_email_verified(),

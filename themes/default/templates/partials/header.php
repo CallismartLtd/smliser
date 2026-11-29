@@ -38,5 +38,5 @@ if ( null === $principal ) {
 	<?php
 	// Signed-in users also save the choice to their account.
 	echo smliser_language_switcher( null === $principal ? '' : $this->urls()->client_dashboard_url( 'json/preferences' )->url(), 'site-language' ); // phpcs:ignore -- escaped.
-	?>
+?>
 </header>

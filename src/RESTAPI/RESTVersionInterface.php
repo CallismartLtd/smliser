@@ -16,8 +16,7 @@ interface RESTVersionInterface {
 	 * Get all route definitions for the API.
 	 *
 	 * Returns a structured array of route configurations that can be consumed
-	 * and registered by any supported environment implementation
-	 * (WordPress, Laravel, custom PHP router, etc.).
+	 * and registered by the application router.
 	 *
 	 * Each route definition contains the following keys:
 	 *
@@ -52,9 +51,7 @@ interface RESTVersionInterface {
 	 *
 	 * - middleware (array)
 	 *      Middleware class names (MiddlewareInterface) run before the
-	 *      guard, outermost first, e.g. to rate-limit the route. Applied
-	 *      by the standalone environment; the WordPress environment does
-	 *      not run route middleware.
+	 *      guard, outermost first, e.g. to rate-limit the route.
 	 *
 	 * - args (array)
 	 *      The route's parameters by name: required, type (string,

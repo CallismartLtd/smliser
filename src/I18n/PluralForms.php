@@ -233,7 +233,7 @@ final class PluralForms {
 
 			if ( in_array( $two, [ '==', '!=', '<=', '>=', '&&', '||' ], true ) ) {
 				$tokens[] = $two;
-				$i       += 2;
+				$i += 2;
 				continue;
 			}
 

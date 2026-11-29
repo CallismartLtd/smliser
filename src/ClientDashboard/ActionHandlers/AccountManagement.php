@@ -44,9 +44,6 @@ use SmartLicenseServer\Security\SecurityLogger;
  *   GET  account/export/download    The export file ("token").
  *   POST account/delete             Delete the account ("password", "confirm_email").
  *
- * Under WordPress, WordPress owns the profile, email address and the
- * account itself: those actions are refused there.
- *
  * Answer: { success, message, redirect? } for page-forms.js.
  */
 final class AccountManagement {
@@ -92,9 +89,6 @@ final class AccountManagement {
 		if ( ! $user ) {
 			return $this->signed_out();
 		}
-		if ( \is_wp() ) {
-			return $this->managed_by_wordpress();
-		}
 
 		$name = trim( (string) $request->post( 'display_name', '' ) );
 		if ( '' === $name ) {
@@ -128,9 +122,6 @@ final class AccountManagement {
 		$user = $this->current_user();
 		if ( ! $user ) {
 			return $this->signed_out();
-		}
-		if ( \is_wp() ) {
-			return $this->managed_by_wordpress();
 		}
 		if ( ! PasswordConfirmation::matches( $user, (string) $request->post( 'password', '' ) ) ) {
 			return $this->wrong_password();
@@ -191,9 +182,6 @@ final class AccountManagement {
 		$token = trim( (string) $request->post( 'challenge', '' ) );
 		if ( ! $user ) {
 			return $this->signed_out();
-		}
-		if ( \is_wp() ) {
-			return $this->managed_by_wordpress();
 		}
 
 		$pending = $this->factors->get_challenge( $token, self::CHANGE_EMAIL );
@@ -368,9 +356,6 @@ final class AccountManagement {
 		if ( ! $user ) {
 			return $this->signed_out();
 		}
-		if ( \is_wp() ) {
-			return $this->managed_by_wordpress();
-		}
 		if ( ! PasswordConfirmation::matches( $user, (string) $request->post( 'password', '' ) ) ) {
 			return $this->wrong_password();
 		}
@@ -429,10 +414,6 @@ final class AccountManagement {
 
 	private function wrong_password() : Response {
 		return $this->answer( false, smliser__( 'Your current password is incorrect.' ), 403 );
-	}
-
-	private function managed_by_wordpress() : Response {
-		return $this->answer( false, smliser__( 'WordPress manages this account. Make this change from your WordPress profile.' ), 409 );
 	}
 
 	private function answer( bool $success, string $message, int $status, string $redirect = '' ) : Response {

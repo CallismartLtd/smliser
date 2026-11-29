@@ -16,7 +16,6 @@ use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Environments\Application\Theming\View;
 use SmartLicenseServer\I18n\I18n;
-use SmartLicenseServer\I18n\WPTranslator;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\SettingsAPI\UserSettings;
@@ -27,8 +26,7 @@ use Throwable;
  *
  *  - Language: the language the dashboards, emails and pages are shown in
  *    (UserSettings::LOCALE), or automatic. Offered when more than one
- *    language is installed, and not under WordPress, where each user's
- *    language is set in their WordPress profile.
+ *    language is installed.
  *  - Theme: light, dark or the system's (UserSettings::DASHBOARD_THEME_NAME),
  *    the same preference the admin dashboard's theme toggle changes.
  *
@@ -75,7 +73,7 @@ final class SettingsPage implements ClientPageInterface {
 	 * @return bool
 	 */
 	public static function has_language_tab() : bool {
-		return ! I18n::translator() instanceof WPTranslator && count( I18n::language_options() ) > 1;
+		return count( I18n::language_options() ) > 1;
 	}
 
 	/**

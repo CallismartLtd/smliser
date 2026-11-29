@@ -24,7 +24,6 @@ use SmartLicenseServer\Email\EmailProviderIcons;
 use SmartLicenseServer\Email\EmailProvidersRegistry;
 use SmartLicenseServer\Email\Templates\EmailTemplateRegistry;
 use SmartLicenseServer\I18n\I18n;
-use SmartLicenseServer\I18n\WPTranslator;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateLocator;
@@ -191,11 +190,6 @@ class OptionsPage implements AdminPageInterface {
 	private function email_template_editor( Request $request ) : void {
 		$key   = $request->get( 'template' );
 		$entry = EmailTemplateRegistry::entry( $key );
-
-		// if ( ! $entry ) {
-		//     wp_safe_redirect( remove_query_arg( 'template' ) );
-		//     exit;
-		// }
 
 		$preview        = EmailTemplateRegistry::preview( $key );
 		$preview_html   = $preview?->render();
@@ -497,8 +491,6 @@ class OptionsPage implements AdminPageInterface {
 	 * admin.contents.options.favicon-field template and saved by
 	 * SettingsController::save_general_settings() through SiteFavicon.
 	 *
-	 * Under WordPress the WordPress site icon applies, so there is no field.
-	 *
 	 * @return array{
 	 *     label: string,
 	 *     help: string,
@@ -509,13 +501,9 @@ class OptionsPage implements AdminPageInterface {
 	 *     is_custom: bool,
 	 *     accept: string,
 	 *     max_bytes: int
-	 * }|null
+	 * }
 	 */
-	public function favicon_field() : ?array {
-		if ( $this->favicon->is_managed_by_wordpress() ) {
-			return null;
-		}
-
+	public function favicon_field() : array {
 		return [
 			'label'       => smliser__( 'Site Favicon' ),
 			'help'        => sprintf(
@@ -584,16 +572,11 @@ class OptionsPage implements AdminPageInterface {
 	}
 
 	/**
-	 * The site language field. Under WordPress the language comes from
-	 * WordPress' own settings, so the field is not offered.
+	 * The site language field.
 	 *
 	 * @return array<int, array<string, mixed>>
 	 */
 	private function site_language_fields() : array {
-		if ( I18n::translator() instanceof WPTranslator ) {
-			return [];
-		}
-
 		return [
 			[
 				'label' => smliser__( 'Site Language' ),

@@ -3,9 +3,7 @@
  * Clean expired tokens job class file.
  *
  * Deletes expired download tokens from the token table.
- * Replaces the WordPress smliser_clean cron hook for this specific
- * operation — runs in the background job queue so it works across
- * all environments, not just WordPress.
+ * Runs in the background job queue.
  *
  * Designed to run every 4 hours via the Scheduler.
  *

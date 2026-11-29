@@ -27,17 +27,6 @@ if ( ! function_exists( 'is_json' ) ) {
 	}
 }
 
-if ( ! function_exists( 'is_wp' ) ) {
-	/**
-	 * Tells whether this app is running on WordPress.
-	 * 
-	 * @return bool
-	 */
-	function is_wp() : bool {
-		return function_exists( 'wp_die' );
-	}
-}
-
 if ( ! function_exists( 'is_base64_encoded' ) ) {
 	/**
 	 * Check if a string is base64 encoded.
@@ -68,16 +57,10 @@ if ( ! function_exists( 'is_base64_encoded' ) ) {
  * @param mixed $value The value to check.
  * @return bool True if the value is an instance of a known error class, false otherwise.
  * 
- * @phpstan-assert-if-true Exception|WP_Error $value
- * @psalm-assert-if-true Exception|WP_Error $value
+ * @phpstan-assert-if-true Exception $value
+ * @psalm-assert-if-true Exception $value
  */
 function is_smliser_error( $value ) : bool {
-	if ( function_exists( 'is_wp_error' ) && is_wp_error( $value ) ) {
-		return true;
-	} elseif ( class_exists( WP_Error::class ) && $value instanceof \WP_Error ) {
-		return true;
-	}
-
 	return ( $value instanceof Exception );
 }
 

@@ -13,8 +13,6 @@ namespace SmartLicenseServer\Core;
 use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\FileSystem\FileSystemHelper;
-use SmartLicenseServer\I18n\I18n;
-use SmartLicenseServer\I18n\WPTranslator;
 use SmartLicenseServer\SettingsAPI\Settings;
 use Throwable;
 
@@ -33,10 +31,6 @@ use Throwable;
  * uploads directory is served from the site's own origin, so an SVG icon
  * opened directly would run them. There is no SVG sanitizer in the
  * codebase, and PNG and ICO cover every browser.
- *
- * Under WordPress the WordPress site icon applies (Settings → General →
- * Site Icon, printed by wp_head()): nothing is printed and nothing can be
- * uploaded here.
  */
 class SiteFavicon {
 
@@ -111,15 +105,6 @@ class SiteFavicon {
 		protected FileSystem $fs,
 		protected URLManager $urlmanager
 	) {}
-
-	/**
-	 * Whether WordPress owns the site icon (the WordPress environment).
-	 *
-	 * @return bool
-	 */
-	public function is_managed_by_wordpress() : bool {
-		return I18n::translator() instanceof WPTranslator;
-	}
 
 	/**
 	 * Absolute path of the directory uploaded icons are kept in, with a trailing slash.
@@ -204,15 +189,9 @@ class SiteFavicon {
 	/**
 	 * The <link rel="icon"> tag for a page's <head>.
 	 *
-	 * Empty under WordPress, where wp_head() prints the WordPress site icon.
-	 *
 	 * @return string
 	 */
 	public function link_tag() : string {
-		if ( $this->is_managed_by_wordpress() ) {
-			return '';
-		}
-
 		return sprintf(
 			'<link rel="icon" href="%1$s" type="%2$s">' . "\n",
 			\escUrl( $this->url()->url() ),

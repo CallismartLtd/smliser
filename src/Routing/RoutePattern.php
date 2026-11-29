@@ -49,11 +49,8 @@ namespace SmartLicenseServer\Routing;
  * This class is environment-agnostic by design: it only knows how to turn a
  * pattern string into a regex, param names, and a template for URL building.
  * It does not validate param names against any particular host environment's
- * reserved words (e.g. WordPress' own query vars) — that validation belongs
- * to whichever environment adapter calls this, since "reserved" is only ever
- * true relative to a specific environment. See
- * SmartLicenseServer\Environments\WordPress\Routing\Router for where that
- * WordPress-specific check now lives.
+ * reserved words: "reserved" is only ever true relative to a specific
+ * environment, so that check belongs to the caller.
  */
 final class RoutePattern {
 
@@ -252,7 +249,7 @@ final class RoutePattern {
 	/**
 	 * Environment-agnostic name validation only: duplicate params within one
 	 * pattern are a routing bug in any environment. Anything environment-
-	 * specific (e.g. WordPress' reserved query vars) does not belong here —
+	 * specific (e.g. a host's reserved words) does not belong here —
 	 * see this class' docblock.
 	 *
 	 * @param string[] $seenParams

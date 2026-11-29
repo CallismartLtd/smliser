@@ -10,8 +10,6 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Build;
 
-use SmartLicenseServer\Build\Targets\AbstractTarget;
-
 /**
  * Builds a run folder that executes the repository's own files.
  *
@@ -32,11 +30,6 @@ use SmartLicenseServer\Build\Targets\AbstractTarget;
 final class LinkedBuilder {
 
 	/**
-	 * Repository directories linked into the runtime directory.
-	 */
-	private const SOURCE_DIRS = [ 'src', 'templates', 'assets', 'themes', 'languages' ];
-
-	/**
 	 * Constructor.
 	 *
 	 * @param BuildContext $context Build context.
@@ -48,22 +41,22 @@ final class LinkedBuilder {
 	) {}
 
 	/**
-	 * Link the given target's layout to this checkout.
+	 * Link the release layout to this checkout.
 	 *
-	 * @param AbstractTarget $target Target.
+	 * @param Layout $layout Build layout.
 	 * @throws BuildException On any failure.
 	 */
-	public function run( AbstractTarget $target ) : void {
+	public function run( Layout $layout ) : void {
 		$started = microtime( true );
 
 		$this->console->write(
-			sprintf( 'Linking %s %s for %s to %s', $this->context->project->name, $this->context->project->version, $target->name(), $this->context->repo_root )
+			sprintf( 'Linking %s %s to %s', $this->context->project->name, $this->context->project->version, $this->context->repo_root )
 		);
 
-		$this->validate( $target );
+		$this->validate( $layout );
 		$this->ensure_dependencies();
-		$this->link_sources( $target );
-		$this->write_generated_files( $target );
+		$this->link_sources( $layout );
+		$this->write_generated_files( $layout );
 
 		$this->console->write(
 			sprintf( '%sDone in %.1fs → %s', PHP_EOL, microtime( true ) - $started, $this->context->out_dir )
@@ -81,21 +74,18 @@ final class LinkedBuilder {
 	/**
 	 * Check the sources exist and the output path cannot damage them.
 	 *
-	 * @param AbstractTarget $target Target.
+	 * @param Layout $layout Build layout.
 	 * @throws BuildException When something is missing or the output path is unsafe.
 	 */
-	private function validate( AbstractTarget $target ) : void {
+	private function validate( Layout $layout ) : void {
 		$this->console->step( 'Validating' );
 
-		foreach ( self::SOURCE_DIRS as $dir ) {
+		$source_dirs = array_keys( $layout->source_dirs() );
+
+		foreach ( $source_dirs as $dir ) {
 			if ( ! is_dir( $this->context->source( $dir ) ) ) {
 				throw new BuildException( "Source directory {$dir}/ not found in {$this->context->repo_root}." );
 			}
-		}
-
-		$environment = 'src/Environments/' . $target->environment();
-		if ( ! is_dir( $this->context->source( $environment ) ) ) {
-			throw new BuildException( "Target environment {$environment}/ not found." );
 		}
 
 		$out  = $this->normalize( $this->context->out_dir );
@@ -105,7 +95,7 @@ final class LinkedBuilder {
 			throw new BuildException( 'Output directory must not be the repository root or one of its parents.' );
 		}
 
-		foreach ( [ ...self::SOURCE_DIRS, 'vendor' ] as $dir ) {
+		foreach ( [ ...$source_dirs, 'vendor' ] as $dir ) {
 			$source = $root . '/' . $dir;
 			if ( $out === $source || str_starts_with( $out . '/', $source . '/' ) ) {
 				throw new BuildException( "Output directory must not be inside {$dir}/." );
@@ -166,25 +156,20 @@ final class LinkedBuilder {
 	*/
 
 	/**
-	 * Link the repository into the target's layout.
+	 * Link the repository into the release layout.
 	 *
-	 * @param AbstractTarget $target Target.
+	 * @param Layout $layout Build layout.
 	 * @throws BuildException When a link cannot be made.
 	 */
-	private function link_sources( AbstractTarget $target ) : void {
+	private function link_sources( Layout $layout ) : void {
 		$this->console->step( 'Linking sources' );
 
-		$links = [
-			$target->core_path()      => 'src',
-			$target->templates_path() => 'templates',
-			$target->assets_path()    => 'assets',
-			$target->themes_path()    => 'themes',
-			$target->languages_path() => 'languages',
-			BuildContext::join( $target->composer_path(), 'vendor' ) => 'vendor',
-		];
+		$links = array_flip( $layout->source_dirs() );
+
+		$links[ BuildContext::join( $layout->composer_path(), 'vendor' ) ] = 'vendor';
 
 		// The installer looks for .env.example and .htaccess.example next to the application.
-		foreach ( $target->root_files() as $source => $destination ) {
+		foreach ( $layout->root_files() as $source => $destination ) {
 			$links[ $destination ] = $source;
 		}
 
@@ -241,17 +226,17 @@ final class LinkedBuilder {
 	*/
 
 	/**
-	 * Write the target's entry points and server configurations.
+	 * Write the entry points and server configurations.
 	 *
-	 * These come from the target, so they are the files a release contains.
+	 * These come from the layout, so they are the files a release contains.
 	 *
-	 * @param AbstractTarget $target Target.
+	 * @param Layout $layout Build layout.
 	 * @throws BuildException When a file cannot be written.
 	 */
-	private function write_generated_files( AbstractTarget $target ) : void {
+	private function write_generated_files( Layout $layout ) : void {
 		$this->console->step( 'Generating files' );
 
-		foreach ( $target->generated_files( $this->context ) as $relative => $file ) {
+		foreach ( $layout->generated_files( $this->context ) as $relative => $file ) {
 			$path = $this->context->target( $relative );
 			$this->make_dir( dirname( $path ) );
 

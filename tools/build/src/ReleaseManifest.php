@@ -10,8 +10,6 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Build;
 
-use SmartLicenseServer\Build\Targets\AbstractTarget;
-
 /**
  * Writes manifest.json at the root of the build.
  *
@@ -29,7 +27,9 @@ use SmartLicenseServer\Build\Targets\AbstractTarget;
  *         "files": { "bootstrap.php": "<sha256>", … }
  *     }
  *
- * The manifest does not list itself.
+ * The manifest does not list itself. "target" is always "standalone": it is
+ * kept only because installations of 0.4.9 and older refuse a package
+ * without it (see Layout::LEGACY_MANIFEST_TARGET).
  */
 final class ReleaseManifest {
 
@@ -52,12 +52,11 @@ final class ReleaseManifest {
 	/**
 	 * Hash every file in the build and write the manifest.
 	 *
-	 * @param AbstractTarget $target Target.
-	 * @param int            $time   Build time (Unix timestamp).
+	 * @param int $time Build time (Unix timestamp).
 	 * @return void
 	 * @throws BuildException When a file cannot be read or the manifest cannot be written.
 	 */
-	public function write( AbstractTarget $target, int $time ) : void {
+	public function write( int $time ) : void {
 		$this->console->step( 'Writing release manifest' );
 
 		$files = [];
@@ -80,7 +79,7 @@ final class ReleaseManifest {
 		$manifest = [
 			'name'     => $project->name,
 			'version'  => $project->version,
-			'target'   => $target->name(),
+			'target'   => Layout::LEGACY_MANIFEST_TARGET,
 			'built_at' => gmdate( 'Y-m-d\TH:i:s\Z', $time ),
 			'requires' => [
 				'php'        => $project->php,

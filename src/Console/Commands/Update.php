@@ -211,7 +211,7 @@ class Update extends AbstractCommand {
 			$manifest = $prepared['manifest'];
 
 			$this->print_package( $prepared['package'] );
-			$this->output->success( sprintf( 'Package verified: %s %s for %s.', $manifest->name, $manifest->version, $manifest->target ) );
+			$this->output->success( sprintf( 'Package verified: %s %s.', $manifest->name, $manifest->version ) );
 
 			if ( ! $yes && ! $this->io->confirm( sprintf( 'Update from %s to %s now? The site is unavailable for the few seconds it takes. Back up your database first.', \SMLISER_VER, $manifest->version ), false ) ) {
 				return false;

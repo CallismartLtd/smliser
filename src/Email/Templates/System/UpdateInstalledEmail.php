@@ -74,7 +74,7 @@ class UpdateInstalledEmail extends UpdateEmail {
 			'https://example.com/admin/tools/updates',
 			'',
 			[
-				'source'    => 'https://updates.example.com/downloads/software/smart-license-server/artifacts/smart-license-server-0.4.2-standalone.zip',
+				'source'    => 'https://updates.example.com/downloads/software/smart-license-server/artifacts/smart-license-server-0.4.2.zip',
 				'sha256'    => str_repeat( 'a1b2c3d4', 8 ),
 				'signed_by' => 'release',
 			]

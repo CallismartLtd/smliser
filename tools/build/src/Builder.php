@@ -10,10 +10,8 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Build;
 
-use SmartLicenseServer\Build\Targets\AbstractTarget;
-
 /**
- * Runs the steps shared by every build target.
+ * Builds the application and its release artifacts.
  */
 final class Builder {
 
@@ -41,34 +39,30 @@ final class Builder {
 	) {}
 
 	/**
-	 * Build the given target.
+	 * Build the application into the given layout, then package it.
 	 *
-	 * @param AbstractTarget $target Target.
+	 * @param Layout $layout Build layout.
 	 * @throws BuildException On any failure.
 	 */
-	public function run( AbstractTarget $target ) : void {
+	public function run( Layout $layout ) : void {
 		$started = microtime( true );
 
 		$this->console->write(
-			sprintf( 'Building %s %s for %s (core: %s)', $this->context->project->name, $this->context->project->version, $target->name(), $target->core_path() )
+			sprintf( 'Building %s %s (core: %s)', $this->context->project->name, $this->context->project->version, $layout->core_path() )
 		);
 
-		$this->validate( $target );
+		$this->validate( $layout );
 		$this->prepare_output();
-		$this->copy_sources( $target );
-		$this->configure_update_server( $target );
-		$this->copy_root_files( $target );
+		$this->copy_sources( $layout );
+		$this->configure_update_server( $layout );
+		$this->copy_root_files( $layout );
 
-		if ( $this->context->minify && $target->minify_assets() ) {
-			( new AssetMinifier( $this->context, $this->console ) )->run( $this->context->target( $target->assets_path() ) );
+		if ( $this->context->minify ) {
+			( new AssetMinifier( $this->context, $this->console ) )->run( $this->context->target( $layout->assets_path() ) );
 		}
 
-		if ( $target->installs_dependencies() ) {
-			$this->install_dependencies( $target );
-		}
-
-		$this->write_generated_files( $target );
-		$target->after_build( $this->context, $this->console );
+		$this->install_dependencies( $layout );
+		$this->write_generated_files( $layout );
 
 		// One timestamp for the manifest and every zip entry. SOURCE_DATE_EPOCH
 		// (reproducible-builds.org) pins it, so rebuilding the same source can
@@ -79,8 +73,8 @@ final class Builder {
 		$this->console->step( 'Checking release keys' );
 		( new ReleaseKeyGuard( $this->context, $this->console ) )->check( $this->context->out_dir, 'Build' );
 
-		( new ReleaseManifest( $this->context, $this->console ) )->write( $target, $time );
-		( new ReleasePackager( $this->context, $this->console ) )->run( $target, $time );
+		( new ReleaseManifest( $this->context, $this->console ) )->write( $time );
+		( new ReleasePackager( $this->context, $this->console ) )->run( $time );
 
 		$this->console->write(
 			sprintf( '%sDone in %.1fs → %s', PHP_EOL, microtime( true ) - $started, $this->context->out_dir )
@@ -92,15 +86,15 @@ final class Builder {
 	 *
 	 * The repository source stays configured for local development.
 	 *
-	 * @param AbstractTarget $target
+	 * @param Layout $layout Build layout.
 	 * @throws BuildException When the copied UpdateServer source cannot be updated.
 	 */
-	private function configure_update_server( AbstractTarget $target ) : void {
+	private function configure_update_server( Layout $layout ) : void {
 		if ( ! $this->context->production ) {
 			return;
 		}
 
-		$path	= $this->context->target( $target->core_path() . '/Environments/Application/Update/UpdateServer.php' );
+		$path	= $this->context->target( $layout->core_path() . '/Environments/Application/Update/UpdateServer.php' );
 
 		$source = @file_get_contents( $path );
 
@@ -130,10 +124,10 @@ final class Builder {
 	/**
 	 * Check sources and the output path before touching anything.
 	 *
-	 * @param AbstractTarget $target Target.
+	 * @param Layout $layout Build layout.
 	 * @throws BuildException When a precondition fails.
 	 */
-	private function validate( AbstractTarget $target ) : void {
+	private function validate( Layout $layout ) : void {
 		$this->console->step( 'Validating' );
 
 		foreach ( self::SOURCE_DIRS as $dir ) {
@@ -142,18 +136,13 @@ final class Builder {
 			}
 		}
 
-		$environment = 'src/Environments/' . $target->environment();
-		if ( ! is_dir( $this->context->source( $environment ) ) ) {
-			throw new BuildException( "Target environment {$environment}/ not found." );
-		}
-
-		foreach ( array_keys( $target->root_files() ) as $file ) {
+		foreach ( array_keys( $layout->root_files() ) as $file ) {
 			if ( ! is_file( $this->context->source( $file ) ) ) {
 				throw new BuildException( "Root file {$file} not found." );
 			}
 		}
 
-		if ( $target->installs_dependencies() && ! is_file( $this->context->source( 'composer.json' ) ) ) {
+		if ( ! is_file( $this->context->source( 'composer.json' ) ) ) {
 			throw new BuildException( 'composer.json not found.' );
 		}
 
@@ -214,67 +203,32 @@ final class Builder {
 	 *
 	 * Theme assets are not minified: a theme ships its files as written.
 	 *
-	 * @param AbstractTarget $target Target.
+	 * @param Layout $layout Build layout.
 	 * @throws BuildException When a copy fails.
 	 */
-	private function copy_sources( AbstractTarget $target ) : void {
+	private function copy_sources( Layout $layout ) : void {
 		$this->console->step( 'Copying sources' );
 
-		$destinations = [
-			'src'       => $target->core_path(),
-			'templates' => $target->templates_path(),
-			'assets'    => $target->assets_path(),
-			'themes'    => $target->themes_path(),
-			'languages' => $target->languages_path(),
-		];
+		foreach ( $layout->source_dirs() as $source => $destination ) {
+			$before = $this->copied;
 
-		foreach ( $destinations as $source => $destination ) {
-			$before  = $this->copied;
-			$exclude = 'src' === $source ? $this->excluded_environments( $target ) : [];
-
-			$this->copy_tree( $this->context->source( $source ), $this->context->target( $destination ), $exclude );
+			$this->copy_tree( $this->context->source( $source ), $this->context->target( $destination ) );
 
 			$this->console->success( sprintf( '%s/ → %s/ (%d files)', $source, $destination, $this->copied - $before ) );
 		}
-
-		$kept = 'Environments/' . $target->environment();
-		$this->console->info( "Kept {$kept}/; excluded: " . ( implode( ', ', $this->excluded_environments( $target ) ) ?: 'none' ) );
 	}
 
-	/**
-	 * src-relative Environments subdirectories that do not belong to the target.
-	 *
-	 * @param AbstractTarget $target Target.
-	 * @return string[]
-	 */
-	private function excluded_environments( AbstractTarget $target ) : array {
-		$excluded = [];
-		$entries  = scandir( $this->context->source( 'src/Environments' ) ) ?: [];
-
-		foreach ( $entries as $entry ) {
-			if ( '.' === $entry || '..' === $entry || $entry === $target->environment() ) {
-				continue;
-			}
-
-			if ( is_dir( $this->context->source( 'src/Environments/' . $entry ) ) ) {
-				$excluded[] = 'Environments/' . $entry;
-			}
-		}
-
-		sort( $excluded );
-		return $excluded;
-	}
 
 	/**
-	 * Copy the target's root files.
+	 * Copy the root files (licence, changelog, readme, example configurations).
 	 *
-	 * @param AbstractTarget $target Target.
+	 * @param Layout $layout Build layout.
 	 * @throws BuildException When a copy fails.
 	 */
-	private function copy_root_files( AbstractTarget $target ) : void {
+	private function copy_root_files( Layout $layout ) : void {
 		$this->console->step( 'Copying root files' );
 
-		foreach ( $target->root_files() as $source => $destination ) {
+		foreach ( $layout->root_files() as $source => $destination ) {
 			$this->copy_file( $this->context->source( $source ), $this->context->target( $destination ) );
 			$this->console->success( $destination );
 		}
@@ -289,22 +243,22 @@ final class Builder {
 	/**
 	 * Write the rewritten composer.json, copy composer.lock and run composer install.
 	 *
-	 * @param AbstractTarget $target Target.
+	 * @param Layout $layout Build layout.
 	 * @throws BuildException When Composer fails.
 	 */
-	private function install_dependencies( AbstractTarget $target ) : void {
+	private function install_dependencies( Layout $layout ) : void {
 		$this->console->step( 'Installing dependencies' );
 
-		$composer_dir = $this->context->target( $target->composer_path() );
+		$composer_dir = $this->context->target( $layout->composer_path() );
 		$this->make_dir( $composer_dir );
 
 		file_put_contents( $composer_dir . '/composer.json', $this->composer_json() );
-		$this->console->success( BuildContext::join( $target->composer_path(), 'composer.json' ) );
+		$this->console->success( BuildContext::join( $layout->composer_path(), 'composer.json' ) );
 
 		$lock = $this->context->source( 'composer.lock' );
 		if ( is_file( $lock ) ) {
 			$this->copy_file( $lock, $composer_dir . '/composer.lock' );
-			$this->console->success( BuildContext::join( $target->composer_path(), 'composer.lock' ) );
+			$this->console->success( BuildContext::join( $layout->composer_path(), 'composer.lock' ) );
 		} else {
 			$this->console->warn( 'composer.lock not found; Composer will resolve versions fresh.' );
 		}
@@ -329,7 +283,7 @@ final class Builder {
 			throw new BuildException( "composer install exited with code {$code}." );
 		}
 
-		$this->console->success( BuildContext::join( $target->composer_path(), 'vendor' ) . '/ installed' );
+		$this->console->success( BuildContext::join( $layout->composer_path(), 'vendor' ) . '/ installed' );
 	}
 
 	/**
@@ -348,7 +302,7 @@ final class Builder {
 			throw new BuildException( 'composer.json is not valid JSON: ' . $e->getMessage() );
 		}
 
-		$core = AbstractTarget::CORE_DIR;
+		$core = Layout::CORE_DIR;
 
 		if ( 'src' !== $core && isset( $data->autoload->{'psr-4'} ) ) {
 			$remap = static fn ( string $path ) : string => ( 'src' === rtrim( $path, '/' ) || str_starts_with( $path, 'src/' ) )
@@ -371,15 +325,15 @@ final class Builder {
 	*/
 
 	/**
-	 * Write the target's generated files (entry points, server configurations).
+	 * Write the generated files (entry points, server configurations).
 	 *
-	 * @param AbstractTarget $target Target.
+	 * @param Layout $layout Build layout.
 	 * @throws BuildException When a file cannot be written.
 	 */
-	private function write_generated_files( AbstractTarget $target ) : void {
+	private function write_generated_files( Layout $layout ) : void {
 		$this->console->step( 'Generating files' );
 
-		foreach ( $target->generated_files( $this->context ) as $relative => $file ) {
+		foreach ( $layout->generated_files( $this->context ) as $relative => $file ) {
 			$path = $this->context->target( $relative );
 			$this->make_dir( dirname( $path ) );
 

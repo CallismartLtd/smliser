@@ -6,15 +6,15 @@ Guidance for AI coding agents (and humans) working on this repository.
 
 Smart License Server (`callismart/smart-license-server`): a PHP 8.4+ app that hosts
 WordPress plugins, themes and other software, and issues, activates and
-monetizes licenses for them. It runs **standalone** or as a **WordPress plugin**.
+monetizes licenses for them. It runs **standalone**; other hosts plug in through
+the `Environment` abstraction (see "Host environments" below).
 Code is PSR-4 under `SmartLicenseServer\` → `src/`.
 
 | Area | Where |
 |---|---|
 | Admin dashboard | `src/Admin/` (pages in `ContentHandlers/`), templates in `templates/admin/` |
 | Client dashboard | `src/ClientDashboard/` (pages in `ContentHandlers/`, JSON actions in `ActionHandlers/`, menu in `ClientDashboardRegistry.php`), templates in `themes/default/templates/pages/client/` |
-| Standalone routes | `src/Environments/Application/Web/HttpDispatcher.php` |
-| WordPress glue | `src/Environments/WordPress/` |
+| Routes (every web request) | `src/Environments/Application/Web/HttpDispatcher.php` |
 | Hosted apps | `src/HostedApps/` (`HostedAppsRegistry`, `HostingController`, `OwnerAppScope`) |
 | Licenses, pricing | `src/Monetization/` (`License`, `LicensingService`, `Controller`) |
 | Public REST API | `src/RESTAPI/` (`Versions/V1.php`, `Handlers/`) |
@@ -75,10 +75,14 @@ so say so when you report on database- or UI-heavy work.
 - Organization `viewer` and `analyst` roles get read-only access to their
   organization's apps.
 
-**WordPress**
-- Under WordPress, WordPress owns the locale, profile, password, sessions and site
-  icon: hide those features there (`I18n::translator() instanceof WPTranslator` or
-  `is_wp()`). Client-dashboard JSON routes are currently standalone-only.
+## Host environments
+
+The WordPress host was removed (last version: tag `v0.4.9-wordpress-final`);
+hosting WordPress plugins and themes as app types stays a core feature. Hosts
+extend `src/Environment.php` and provide infrastructure through container
+bindings, **never routes or pages**: every web request goes through
+`HttpDispatcher`. Don't branch application code on the host. The contract is in
+`docs/host-environments.md` and checked by `tests/Environment/HostContractTest.php`.
 
 ## Translations workflow
 

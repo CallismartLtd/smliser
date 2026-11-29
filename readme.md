@@ -17,8 +17,6 @@ It ships with a UI and tooling to monitor app usage and licensing, monetize your
 - [Email Service Providers](#email-service-providers)
 - [Cache Adapters](#cache-adapters)
 - [Installation](#installation)
-  - [As a WordPress Plugin](#as-a-wordpress-plugin)
-  - [As a Standalone Application](#as-a-standalone-application)
 - [Configuration](#configuration)
 - [Translations](#translations)
 - [License](#license)
@@ -28,7 +26,7 @@ It ships with a UI and tooling to monitor app usage and licensing, monetize your
 ## Features
 
 - **Database-agnostic** — runs on MySQL, MariaDB, PostgreSQL, or SQLite with no code changes.
-- **Environment-agnostic** — deploy as a WordPress plugin, a standalone web app, or a CLI tool.
+- **Standalone and pluggable** — runs as a standalone web app and CLI tool; other hosts can plug it in through the `Environment` abstraction (see [docs/host-environments.md](docs/host-environments.md)).
 - **License management** — issue, validate, and revoke licenses for your software, plugins, and themes.
 - **Update & distribution control** — privately host and serve updates for your own apps, WP plugins, and themes.
 - **Usage monitoring** — a built-in UI to track app usage and licensing activity.
@@ -97,24 +95,7 @@ Choose from any of the following, or fall back to PHP's native mail function:
 
 ## Installation
 
-Smart License Server can be installed as a WordPress plugin or as a standalone application.
-
-### As a WordPress Plugin
-
-**Option A — Standard WordPress install:**
-
-1. Download the plugin zip: `https://apiv1.callismart.com.ng/downloads/wpplugin/smart-license-server.zip`
-2. In your WordPress dashboard, go to **Plugins → Add New → Upload Plugin**.
-3. Upload the zip file and click **Install Now**.
-4. Activate the plugin.
-
-**Option B — WP-CLI (advanced):**
-
-```bash
-wp plugin install https://apiv1.callismart.com.ng/downloads/wpplugin/smart-license-server.zip --activate
-```
-
-### As a Standalone Application
+Smart License Server is a standalone application. (The WordPress plugin edition ended with `v0.4.9-wordpress-final`; hosting WordPress plugins and themes is still fully supported.)
 
 1. Download the installer: `https://apiv1.callismart.com.ng/downloads/software/smliser-installer.zip`
 2. Unzip the installer.

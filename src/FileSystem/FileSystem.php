@@ -30,6 +30,7 @@ use SmartLicenseServer\FileSystem\Adapters\FileSystemAdapterInterface;
  * @method bool is_stream( mixed $thing ) Determine if the given input is a stream wrapper.
  * @method string|false get_contents( string $file ) Retrieve the contents of a file.
  * @method bool put_contents( string $path, string $contents, int|false|null $mode = null ) Write contents to a file.
+ * @method bool append_contents( string $path, string $contents, int|false|null $mode = null ) Append contents to a file, creating it when missing.
  * @method resource|false read_stream( string $path ) Open a file for reading as a stream.
  * @method bool write_stream( string $path, mixed $stream, int|false|null $mode = null ) Write a stream's contents to a file.
  * @method bool delete( string $file, bool $recursive = false, string|false $type = false ) Delete a file or directory.

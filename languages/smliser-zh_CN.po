@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-29 18:38+0000\n"
+"POT-Creation-Date: 2026-11-29 19:00+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -1702,6 +1702,10 @@ msgstr "所有状态"
 msgid "All types"
 msgstr "所有类型"
 
+#: src/Console/Traits/CommandHelpTrait.php:73
+msgid "Allow running as root (not recommended)"
+msgstr "允许以 root 身份运行（不推荐）"
+
 #: src/Auth/ActionHandlers/AuthManagement.php:436 src/Auth/ActionHandlers/AuthManagement.php:461
 msgid "Already logged out"
 msgstr "已经注销"
@@ -3177,6 +3181,10 @@ msgstr "命令"
 msgid "Command line"
 msgstr "命令行"
 
+#: src/Console/Commands/CompletionCommand.php:77
+msgid "Command name to complete, comma-separated for several."
+msgstr "要补全的命令名称，多个名称用逗号分隔。"
+
 #: templates/admin/contents/license/logs.php:45
 msgid "Comment"
 msgstr "评论"
@@ -3204,6 +3212,10 @@ msgstr "编译错误"
 #: src/Exceptions/AbstractErrorHandler.php:786
 msgid "Compile Warning"
 msgstr "编译警告"
+
+#: src/Console/Commands/CompletionCommand.php:86
+msgid "Completion works when the program is run by its name, not through \"php\": make it executable or add an alias."
+msgstr "仅当通过程序名称运行（而不是通过“php”）时补全才会生效：请将其设为可执行文件或添加别名。"
 
 #: src/Admin/ContentHandlers/BulkMessagePage.php:115
 msgid "Compose Bulk Message"
@@ -3552,6 +3564,12 @@ msgstr "无法在 %2$s:%3$d 上选择 Redis 数据库 %1$d。数据库索引可�
 #: src/Environments/Application/ApplicationEnvironment.php:386
 msgid "Could not verify an existing installation: "
 msgstr "无法验证现有安装： "
+
+#. translators: %s: file path.
+#: src/Console/Commands/CompletionCommand.php:196
+#, php-format
+msgid "Could not write %s."
+msgstr "无法写入 %s。"
 
 #: src/Environments/Application/Extensions/ExtensionManager.php:406 src/Environments/Application/Theming/ThemeManager.php:300 src/Environments/Application/Theming/ThemeManager.php:319
 #, php-format
@@ -3964,6 +3982,12 @@ msgstr "默认发件人邮箱。必须是 SendGrid 中已验证的发件人身�
 #: src/Email/Providers/PHPMailProvider.php:49
 msgid "Default sender name."
 msgstr "默认发件人名称。"
+
+#. translators: 1: script name, e.g. smliser. 2: the same name run from the current directory, e.g. ./smliser.
+#: src/Console/Commands/CompletionCommand.php:80
+#, php-format
+msgid "Default: %1$s and %2$s."
+msgstr "默认：%1$s 和 %2$s。"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:459
 msgid "Defines whether this repository operates in production, staging, or development mode."
@@ -4989,6 +5013,10 @@ msgstr ""
 "Error: SQLSTATE[HY000] [2002] Connection refused\n"
 "#0 /var/www/html/Database.php(42)"
 
+#: src/Console/RootGuard.php:136
+msgid "Error: do not run this console as root."
+msgstr "错误：请勿以 root 身份运行此控制台。"
+
 #: templates/admin/contents/index.php:184
 msgid "Event"
 msgstr "事件"
@@ -5341,6 +5369,10 @@ msgstr "文件"
 msgid "Files distributed beside the main package, such as checksums, signatures or other builds. The main package changes only with a new version."
 msgstr "与主软件包一同分发的文件，例如校验和、签名或其他构建。主软件包只会随新版本更改。"
 
+#: src/Console/RootGuard.php:137
+msgid "Files it creates would belong to root, and the web server could no longer read or update them."
+msgstr "它创建的文件将归 root 所有，Web 服务器将无法再读取或更新这些文件。"
+
 #: src/Exceptions/FileRequestException.php:200 src/Exceptions/RequestException.php:247
 msgid "Filesystem Error"
 msgstr "文件系统错误"
@@ -5381,6 +5413,10 @@ msgstr "正在使用新版本完成（%s %ssmliser update finish）。"
 #: src/Environments/Application/Installation/InstallerPage.php:411
 msgid "Finishing&hellip;"
 msgstr "正在完成&hellip;"
+
+#: src/Console/Commands/CompletionCommand.php:259
+msgid "Fish loads it from ~/.config/fish/completions automatically; open a new shell."
+msgstr "fish 会自动从 ~/.config/fish/completions 加载它；请打开一个新的 shell。"
 
 #: assets/js/admin/purchase-review.js:188
 msgid "Fit width"
@@ -5602,6 +5638,10 @@ msgstr "Ghostscript 耗时超过 %d 秒。"
 #: src/Core/Pdf/Rasterizers/GhostscriptRasterizer.php:92
 msgid "Ghostscript wrote no pages."
 msgstr "Ghostscript 未写入任何页面。"
+
+#: src/Console/Commands/CompletionCommand.php:188
+msgid "Give a file path with --output=<file>."
+msgstr "请使用 --output=<file> 指定文件路径。"
 
 #: src/RESTAPI/Handlers/Licensing.php:186
 msgid "Give the external_ref of the sale."
@@ -6990,6 +7030,12 @@ msgstr "管理和客户仪表板使用浅色或深色。选择“跟随系统”
 #: templates/admin/contents/system/background.php:52
 msgid "Live status"
 msgstr "实时状态"
+
+#. translators: %s: shell command that loads the script, e.g. source /path/file.
+#: src/Console/Commands/CompletionCommand.php:256
+#, php-format
+msgid "Load it from ~/.bashrc with: %s"
+msgstr "在 ~/.bashrc 中使用以下命令加载：%s"
 
 #: assets/js/admin/modules.js:312
 msgid "Loading the marketplace…"
@@ -9206,6 +9252,22 @@ msgstr "用于接收系统通知、错误报告和管理警报的主邮箱地址
 msgid "Principal must either be a valid resource owner or be acting for a resource owner."
 msgstr "主体必须是有效的资源所有者或代表资源所有者操作。"
 
+#: src/Console/Commands/CompletionCommand.php:58
+msgid "Print or save a Tab-completion script for bash, zsh or fish."
+msgstr "输出或保存适用于 bash、zsh 或 fish 的 Tab 补全脚本。"
+
+#: src/Console/Commands/CompletionCommand.php:70
+msgid "Print the bash completion script."
+msgstr "输出 bash 补全脚本。"
+
+#: src/Console/Commands/CompletionCommand.php:72
+msgid "Print the fish completion script."
+msgstr "输出 fish 补全脚本。"
+
+#: src/Console/Commands/CompletionCommand.php:71
+msgid "Print the zsh completion script."
+msgstr "输出 zsh 补全脚本。"
+
 #: templates/admin/contents/system/queues.php:138
 msgid "Priority"
 msgstr "优先级"
@@ -9396,6 +9458,12 @@ msgstr "已清理 %d 个超过 %d 天的已完成任务。"
 #, php-format
 msgid "Purged %d failed job record(s) older than %d day(s)."
 msgstr "已清理 %d 条超过 %d 天的失败任务记录。"
+
+#. translators: %s: shell command that loads the script, e.g. source /path/file.
+#: src/Console/Commands/CompletionCommand.php:258
+#, php-format
+msgid "Put its folder in $fpath before compinit in ~/.zshrc, or load it after compinit with: %s"
+msgstr "在 ~/.zshrc 中于 compinit 之前将其所在文件夹加入 $fpath，或在 compinit 之后使用以下命令加载：%s"
 
 #: templates/admin/contents/system/queues.php:110
 msgid "Put jobs that have been running for more than 5 minutes back in the queue? Only do this if no worker is still running them."
@@ -10137,6 +10205,12 @@ msgstr "运行到期任务"
 msgid "Run every task that is due now? Each runs in this request."
 msgstr "立即运行所有到期任务？每个任务都会在此请求中运行。"
 
+#. translators: 1: example command, e.g. sudo -u www-data php smliser. 2: the --allow-root flag. 3: the SMLISER_ALLOW_ROOT environment variable.
+#: src/Console/RootGuard.php:140
+#, php-format
+msgid "Run it as the user that owns the application files (for example: %1$s), or pass %2$s or set %3$s=1 if you really must."
+msgstr "请以拥有应用程序文件的用户身份运行（例如：%1$s）；如确有必要，请传入 %2$s 或设置 %3$s=1。"
+
 #: templates/admin/contents/system/index.php:89
 msgid "Run now"
 msgstr "立即运行"
@@ -10304,6 +10378,10 @@ msgstr "保存语言"
 msgid "Save profile"
 msgstr "保存个人资料"
 
+#: src/Console/Commands/CompletionCommand.php:76
+msgid "Save the script to this file instead of printing it."
+msgstr "将脚本保存到此文件，而不是输出。"
+
 #: src/Environments/Application/Installation/InstallerPage.php:82
 msgid "Save the site address"
 msgstr "保存站点地址"
@@ -10328,6 +10406,12 @@ msgstr "已保存"
 #: src/Email/RequestController.php:85
 msgid "Saved successfully."
 msgstr "保存成功。"
+
+#. translators: 1: shell name, e.g. bash. 2: file path.
+#: src/Console/Commands/CompletionCommand.php:201
+#, php-format
+msgid "Saved the %1$s completion script to %2$s."
+msgstr "已将 %1$s 补全脚本保存到 %2$s。"
 
 #: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:115 assets/js/admin/updates.js:100 assets/js/i18n.js:287
 msgid "Saved."
@@ -11057,6 +11141,10 @@ msgstr "显示区块"
 #: assets/js/admin/core.js:280
 msgid "Show password"
 msgstr "显示密码"
+
+#: src/Console/Commands/CompletionCommand.php:73
+msgid "Show this help message."
+msgstr "显示此帮助信息。"
 
 #: assets/js/admin/json-editor.js:2072
 msgid "Show toolbar"
@@ -13524,6 +13612,10 @@ msgstr "回滚未完成。请查看“更新”页面。"
 msgid "The scheduler runs scheduled tasks, but no queue worker processes dispatched jobs: start the queue worker below."
 msgstr "调度器会运行计划任务，但没有队列工作进程处理已分派的任务：请启动下方的队列工作进程。"
 
+#: src/Console/Commands/CompletionCommand.php:85
+msgid "The script lists the commands installed now. Generate it again after adding commands or extensions."
+msgstr "该脚本列出当前已安装的命令。添加命令或扩展后请重新生成。"
+
 #: src/RESTAPI/Versions/V1.php:766
 msgid "The search term"
 msgstr "搜索词"
@@ -15518,6 +15610,10 @@ msgstr "使用 %s 占位符或完整 URL。"
 msgid "Use an app such as 1Password, Google Authenticator, or Microsoft Authenticator."
 msgstr "使用 1Password、Google Authenticator 或 Microsoft Authenticator 等应用。"
 
+#: src/Console/Commands/CompletionCommand.php:173
+msgid "Use letters, digits, \".\", \"_\", \"-\" and \"/\" in --name."
+msgstr "--name 中只能使用字母、数字、“.”、“_”、“-”和“/”。"
+
 #: templates/admin/contents/repository/edit-wpplugin.php:30
 msgid "Use plugin readme.txt file to edit the minimum WordPress version required to install this plugin"
 msgstr "使用插件的 readme.txt 文件编辑安装此插件所需的最低 WordPress 版本"
@@ -15892,6 +15988,10 @@ msgstr "先通知开发者"
 #: src/Exceptions/AbstractErrorHandler.php:780 templates/admin/contents/options/email/editor.php:382 templates/admin/contents/system/health.php:34
 msgid "Warning"
 msgstr "警告"
+
+#: src/Console/RootGuard.php:154
+msgid "Warning: running as root. Files created now belong to root; give them back to the web server user afterwards."
+msgstr "警告：正在以 root 身份运行。现在创建的文件归 root 所有；之后请将其所有权交还给 Web 服务器用户。"
 
 #: templates/admin/contents/system/health.php:33
 msgid "Warnings"

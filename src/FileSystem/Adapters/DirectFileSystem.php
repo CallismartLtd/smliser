@@ -157,6 +157,72 @@ class DirectFileSystem implements FileSystemAdapterInterface {
 	}
 
 	/**
+	 * Append contents to the end of a file.
+	 *
+	 * Opens the file in append mode under an exclusive lock, so two
+	 * processes appending at once each write their block whole.
+	 *
+	 * @param string $path Absolute path to the file.
+	 * @param string $contents Data to append.
+	 * @param int|false|null $mode Optional permissions, applied only when the
+	 *                              file is created. Null (default) applies the
+	 *                              adapter's configured file permission; false
+	 *                              skips chmod entirely; an explicit int applies
+	 *                              that mode.
+	 * @return bool True when every byte was written, false otherwise.
+	 */
+	public function append_contents( string $path, string $contents, int|false|null $mode = null ) : bool {
+		if ( '' === $path || $this->is_dir( $path ) ) {
+			return false;
+		}
+
+		if ( ! $this->mkdir( dirname( $path ) ) ) {
+			return false;
+		}
+
+		$created = ! $this->exists( $path );
+		$handle  = @fopen( $path, 'ab' );
+
+		if ( false === $handle ) {
+			return false;
+		}
+
+		$written = 0;
+		$length  = strlen( $contents );
+
+		try {
+			if ( ! flock( $handle, LOCK_EX ) ) {
+				return false;
+			}
+
+			while ( $written < $length ) {
+				$bytes = @fwrite( $handle, substr( $contents, $written ) );
+
+				if ( false === $bytes || 0 === $bytes ) {
+					break;
+				}
+
+				$written += $bytes;
+			}
+
+			fflush( $handle );
+			flock( $handle, LOCK_UN );
+		} finally {
+			fclose( $handle );
+		}
+
+		if ( $created ) {
+			$mode ??= $this->file_permission;
+
+			if ( false !== $mode ) {
+				$this->chmod( $path, $mode );
+			}
+		}
+
+		return $written === $length;
+	}
+
+	/**
 	 * Open a file for reading as a stream.
 	 *
 	 * The stream is opened in binary read mode and positioned at the start

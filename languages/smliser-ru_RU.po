@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-29 18:38+0000\n"
+"POT-Creation-Date: 2026-11-29 19:00+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Русский (Россия)\n"
 "Language: ru_RU\n"
@@ -1704,6 +1704,10 @@ msgstr "Все статусы"
 msgid "All types"
 msgstr "Все типы"
 
+#: src/Console/Traits/CommandHelpTrait.php:73
+msgid "Allow running as root (not recommended)"
+msgstr "Разрешить запуск от имени root (не рекомендуется)"
+
 #: src/Auth/ActionHandlers/AuthManagement.php:436 src/Auth/ActionHandlers/AuthManagement.php:461
 msgid "Already logged out"
 msgstr "Вы уже вышли"
@@ -3179,6 +3183,10 @@ msgstr "Команда"
 msgid "Command line"
 msgstr "Командная строка"
 
+#: src/Console/Commands/CompletionCommand.php:77
+msgid "Command name to complete, comma-separated for several."
+msgstr "Имя команды для автодополнения; несколько имён через запятую."
+
 #: templates/admin/contents/license/logs.php:45
 msgid "Comment"
 msgstr "Комментарий"
@@ -3206,6 +3214,10 @@ msgstr "Ошибка компиляции"
 #: src/Exceptions/AbstractErrorHandler.php:786
 msgid "Compile Warning"
 msgstr "Предупреждение компиляции"
+
+#: src/Console/Commands/CompletionCommand.php:86
+msgid "Completion works when the program is run by its name, not through \"php\": make it executable or add an alias."
+msgstr "Автодополнение работает, когда программа запускается по имени, а не через «php»: сделайте её исполняемой или добавьте псевдоним."
 
 #: src/Admin/ContentHandlers/BulkMessagePage.php:115
 msgid "Compose Bulk Message"
@@ -3554,6 +3566,12 @@ msgstr "Не удалось выбрать базу данных Redis %d на %
 #: src/Environments/Application/ApplicationEnvironment.php:386
 msgid "Could not verify an existing installation: "
 msgstr "Не удалось проверить существующую установку: "
+
+#. translators: %s: file path.
+#: src/Console/Commands/CompletionCommand.php:196
+#, php-format
+msgid "Could not write %s."
+msgstr "Не удалось записать %s."
 
 #: src/Environments/Application/Extensions/ExtensionManager.php:406 src/Environments/Application/Theming/ThemeManager.php:300 src/Environments/Application/Theming/ThemeManager.php:319
 #, php-format
@@ -3966,6 +3984,12 @@ msgstr "Адрес отправителя по умолчанию. Должен 
 #: src/Email/Providers/PHPMailProvider.php:49
 msgid "Default sender name."
 msgstr "Имя отправителя по умолчанию."
+
+#. translators: 1: script name, e.g. smliser. 2: the same name run from the current directory, e.g. ./smliser.
+#: src/Console/Commands/CompletionCommand.php:80
+#, php-format
+msgid "Default: %1$s and %2$s."
+msgstr "По умолчанию: %1$s и %2$s."
 
 #: src/Admin/ContentHandlers/OptionsPage.php:459
 msgid "Defines whether this repository operates in production, staging, or development mode."
@@ -4991,6 +5015,10 @@ msgstr ""
 "Error: SQLSTATE[HY000] [2002] Connection refused\n"
 "#0 /var/www/html/Database.php(42)"
 
+#: src/Console/RootGuard.php:136
+msgid "Error: do not run this console as root."
+msgstr "Ошибка: не запускайте эту консоль от имени root."
+
 #: templates/admin/contents/index.php:184
 msgid "Event"
 msgstr "Событие"
@@ -5343,6 +5371,10 @@ msgstr "Файлы"
 msgid "Files distributed beside the main package, such as checksums, signatures or other builds. The main package changes only with a new version."
 msgstr "Файлы, распространяемые вместе с основным пакетом: контрольные суммы, подписи или другие сборки. Основной пакет меняется только с новой версией."
 
+#: src/Console/RootGuard.php:137
+msgid "Files it creates would belong to root, and the web server could no longer read or update them."
+msgstr "Созданные ею файлы будут принадлежать root, и веб-сервер больше не сможет их читать или обновлять."
+
 #: src/Exceptions/FileRequestException.php:200 src/Exceptions/RequestException.php:247
 msgid "Filesystem Error"
 msgstr "Ошибка файловой системы"
@@ -5383,6 +5415,10 @@ msgstr "Завершение с новой версией (%s %ssmliser update f
 #: src/Environments/Application/Installation/InstallerPage.php:411
 msgid "Finishing&hellip;"
 msgstr "Завершение&hellip;"
+
+#: src/Console/Commands/CompletionCommand.php:259
+msgid "Fish loads it from ~/.config/fish/completions automatically; open a new shell."
+msgstr "Fish загружает его автоматически из ~/.config/fish/completions; откройте новую оболочку."
 
 #: assets/js/admin/purchase-review.js:188
 msgid "Fit width"
@@ -5606,6 +5642,10 @@ msgstr "Ghostscript работал дольше %d с."
 #: src/Core/Pdf/Rasterizers/GhostscriptRasterizer.php:92
 msgid "Ghostscript wrote no pages."
 msgstr "Ghostscript не записал ни одной страницы."
+
+#: src/Console/Commands/CompletionCommand.php:188
+msgid "Give a file path with --output=<file>."
+msgstr "Укажите путь к файлу с помощью --output=<file>."
 
 #: src/RESTAPI/Handlers/Licensing.php:186
 msgid "Give the external_ref of the sale."
@@ -6994,6 +7034,12 @@ msgstr "Светлые или тёмные цвета для панелей ад
 #: templates/admin/contents/system/background.php:52
 msgid "Live status"
 msgstr "Текущий статус"
+
+#. translators: %s: shell command that loads the script, e.g. source /path/file.
+#: src/Console/Commands/CompletionCommand.php:256
+#, php-format
+msgid "Load it from ~/.bashrc with: %s"
+msgstr "Подключите его в ~/.bashrc командой: %s"
 
 #: assets/js/admin/modules.js:312
 msgid "Loading the marketplace…"
@@ -9212,6 +9258,22 @@ msgstr "Основной адрес для системных уведомлен
 msgid "Principal must either be a valid resource owner or be acting for a resource owner."
 msgstr "Субъект должен быть действительным владельцем ресурсов или действовать от имени владельца ресурсов."
 
+#: src/Console/Commands/CompletionCommand.php:58
+msgid "Print or save a Tab-completion script for bash, zsh or fish."
+msgstr "Вывести или сохранить скрипт автодополнения по Tab для bash, zsh или fish."
+
+#: src/Console/Commands/CompletionCommand.php:70
+msgid "Print the bash completion script."
+msgstr "Вывести скрипт автодополнения для bash."
+
+#: src/Console/Commands/CompletionCommand.php:72
+msgid "Print the fish completion script."
+msgstr "Вывести скрипт автодополнения для fish."
+
+#: src/Console/Commands/CompletionCommand.php:71
+msgid "Print the zsh completion script."
+msgstr "Вывести скрипт автодополнения для zsh."
+
 #: templates/admin/contents/system/queues.php:138
 msgid "Priority"
 msgstr "Приоритет"
@@ -9402,6 +9464,12 @@ msgstr "Удалено завершённых заданий старше %2$d �
 #, php-format
 msgid "Purged %d failed job record(s) older than %d day(s)."
 msgstr "Удалено записей неудачных заданий старше %2$d дн.: %1$d."
+
+#. translators: %s: shell command that loads the script, e.g. source /path/file.
+#: src/Console/Commands/CompletionCommand.php:258
+#, php-format
+msgid "Put its folder in $fpath before compinit in ~/.zshrc, or load it after compinit with: %s"
+msgstr "Добавьте его папку в $fpath до compinit в ~/.zshrc или подключите его после compinit командой: %s"
 
 #: templates/admin/contents/system/queues.php:110
 msgid "Put jobs that have been running for more than 5 minutes back in the queue? Only do this if no worker is still running them."
@@ -10143,6 +10211,12 @@ msgstr "Запустить назначенные задачи"
 msgid "Run every task that is due now? Each runs in this request."
 msgstr "Запустить сейчас все задачи, срок которых наступил? Каждая выполняется в этом запросе."
 
+#. translators: 1: example command, e.g. sudo -u www-data php smliser. 2: the --allow-root flag. 3: the SMLISER_ALLOW_ROOT environment variable.
+#: src/Console/RootGuard.php:140
+#, php-format
+msgid "Run it as the user that owns the application files (for example: %1$s), or pass %2$s or set %3$s=1 if you really must."
+msgstr "Запустите её от имени пользователя, которому принадлежат файлы приложения (например: %1$s), или передайте %2$s либо задайте %3$s=1, если это действительно необходимо."
+
 #: templates/admin/contents/system/index.php:89
 msgid "Run now"
 msgstr "Запустить сейчас"
@@ -10310,6 +10384,10 @@ msgstr "Сохранить язык"
 msgid "Save profile"
 msgstr "Сохранить профиль"
 
+#: src/Console/Commands/CompletionCommand.php:76
+msgid "Save the script to this file instead of printing it."
+msgstr "Сохранить скрипт в этот файл вместо вывода."
+
 #: src/Environments/Application/Installation/InstallerPage.php:82
 msgid "Save the site address"
 msgstr "Сохранить адрес сайта"
@@ -10334,6 +10412,12 @@ msgstr "Сохранено"
 #: src/Email/RequestController.php:85
 msgid "Saved successfully."
 msgstr "Успешно сохранено."
+
+#. translators: 1: shell name, e.g. bash. 2: file path.
+#: src/Console/Commands/CompletionCommand.php:201
+#, php-format
+msgid "Saved the %1$s completion script to %2$s."
+msgstr "Скрипт автодополнения %1$s сохранён в %2$s."
 
 #: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:115 assets/js/admin/updates.js:100 assets/js/i18n.js:287
 msgid "Saved."
@@ -11063,6 +11147,10 @@ msgstr "Показать блок"
 #: assets/js/admin/core.js:280
 msgid "Show password"
 msgstr "Показать пароль"
+
+#: src/Console/Commands/CompletionCommand.php:73
+msgid "Show this help message."
+msgstr "Показать эту справку."
 
 #: assets/js/admin/json-editor.js:2072
 msgid "Show toolbar"
@@ -13530,6 +13618,10 @@ msgstr "Откат не завершён. Проверьте страницу «
 msgid "The scheduler runs scheduled tasks, but no queue worker processes dispatched jobs: start the queue worker below."
 msgstr "Планировщик запускает запланированные задачи, но ни один обработчик очереди не обрабатывает отправленные задания: запустите обработчик очереди ниже."
 
+#: src/Console/Commands/CompletionCommand.php:85
+msgid "The script lists the commands installed now. Generate it again after adding commands or extensions."
+msgstr "Скрипт содержит команды, установленные сейчас. Создайте его заново после добавления команд или расширений."
+
 #: src/RESTAPI/Versions/V1.php:766
 msgid "The search term"
 msgstr "Поисковый запрос"
@@ -15524,6 +15616,10 @@ msgstr "Используйте заполнитель %s или полный URL
 msgid "Use an app such as 1Password, Google Authenticator, or Microsoft Authenticator."
 msgstr "Используйте приложение, например 1Password, Google Authenticator или Microsoft Authenticator."
 
+#: src/Console/Commands/CompletionCommand.php:173
+msgid "Use letters, digits, \".\", \"_\", \"-\" and \"/\" in --name."
+msgstr "Используйте в --name буквы, цифры, «.», «_», «-» и «/»."
+
 #: templates/admin/contents/repository/edit-wpplugin.php:30
 msgid "Use plugin readme.txt file to edit the minimum WordPress version required to install this plugin"
 msgstr "Используйте файл readme.txt плагина, чтобы изменить минимальную версию WordPress для его установки"
@@ -15898,6 +15994,10 @@ msgstr "Сначала предупредить разработчиков"
 #: src/Exceptions/AbstractErrorHandler.php:780 templates/admin/contents/options/email/editor.php:382 templates/admin/contents/system/health.php:34
 msgid "Warning"
 msgstr "Предупреждение"
+
+#: src/Console/RootGuard.php:154
+msgid "Warning: running as root. Files created now belong to root; give them back to the web server user afterwards."
+msgstr "Предупреждение: запуск от имени root. Создаваемые сейчас файлы принадлежат root; затем верните их пользователю веб-сервера."
 
 #: templates/admin/contents/system/health.php:33
 msgid "Warnings"

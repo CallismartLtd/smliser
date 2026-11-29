@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-29 18:38+0000\n"
+"POT-Creation-Date: 2026-11-29 19:00+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Deutsch (Deutschland)\n"
 "Language: de_DE\n"
@@ -1703,6 +1703,10 @@ msgstr "Alle Status"
 msgid "All types"
 msgstr "Alle Typen"
 
+#: src/Console/Traits/CommandHelpTrait.php:73
+msgid "Allow running as root (not recommended)"
+msgstr "Ausführung als root erlauben (nicht empfohlen)"
+
 #: src/Auth/ActionHandlers/AuthManagement.php:436 src/Auth/ActionHandlers/AuthManagement.php:461
 msgid "Already logged out"
 msgstr "Bereits abgemeldet"
@@ -3178,6 +3182,10 @@ msgstr "Befehl"
 msgid "Command line"
 msgstr "Kommandozeile"
 
+#: src/Console/Commands/CompletionCommand.php:77
+msgid "Command name to complete, comma-separated for several."
+msgstr "Befehlsname, der vervollständigt werden soll; mehrere durch Kommas getrennt."
+
 #: templates/admin/contents/license/logs.php:45
 msgid "Comment"
 msgstr "Kommentar"
@@ -3205,6 +3213,10 @@ msgstr "Kompilierfehler"
 #: src/Exceptions/AbstractErrorHandler.php:786
 msgid "Compile Warning"
 msgstr "Kompilierwarnung"
+
+#: src/Console/Commands/CompletionCommand.php:86
+msgid "Completion works when the program is run by its name, not through \"php\": make it executable or add an alias."
+msgstr "Die Vervollständigung funktioniert, wenn das Programm über seinen Namen gestartet wird, nicht über „php“: Machen Sie es ausführbar oder legen Sie einen Alias an."
 
 #: src/Admin/ContentHandlers/BulkMessagePage.php:115
 msgid "Compose Bulk Message"
@@ -3553,6 +3565,12 @@ msgstr "Redis-Datenbank %d auf %s:%d konnte nicht ausgewählt werden. Der Datenb
 #: src/Environments/Application/ApplicationEnvironment.php:386
 msgid "Could not verify an existing installation: "
 msgstr "Eine vorhandene Installation konnte nicht überprüft werden: "
+
+#. translators: %s: file path.
+#: src/Console/Commands/CompletionCommand.php:196
+#, php-format
+msgid "Could not write %s."
+msgstr "%s konnte nicht geschrieben werden."
 
 #: src/Environments/Application/Extensions/ExtensionManager.php:406 src/Environments/Application/Theming/ThemeManager.php:300 src/Environments/Application/Theming/ThemeManager.php:319
 #, php-format
@@ -3965,6 +3983,12 @@ msgstr "Standard-Absender-E-Mail. Muss eine bestätigte Absenderidentität in Se
 #: src/Email/Providers/PHPMailProvider.php:49
 msgid "Default sender name."
 msgstr "Standard-Absendername."
+
+#. translators: 1: script name, e.g. smliser. 2: the same name run from the current directory, e.g. ./smliser.
+#: src/Console/Commands/CompletionCommand.php:80
+#, php-format
+msgid "Default: %1$s and %2$s."
+msgstr "Standard: %1$s und %2$s."
 
 #: src/Admin/ContentHandlers/OptionsPage.php:459
 msgid "Defines whether this repository operates in production, staging, or development mode."
@@ -4990,6 +5014,10 @@ msgstr ""
 "Error: SQLSTATE[HY000] [2002] Connection refused\n"
 "#0 /var/www/html/Database.php(42)"
 
+#: src/Console/RootGuard.php:136
+msgid "Error: do not run this console as root."
+msgstr "Fehler: Führen Sie diese Konsole nicht als root aus."
+
 #: templates/admin/contents/index.php:184
 msgid "Event"
 msgstr "Ereignis"
@@ -5342,6 +5370,10 @@ msgstr "Dateien"
 msgid "Files distributed beside the main package, such as checksums, signatures or other builds. The main package changes only with a new version."
 msgstr "Dateien, die neben dem Hauptpaket verteilt werden, etwa Prüfsummen, Signaturen oder andere Builds. Das Hauptpaket ändert sich nur mit einer neuen Version."
 
+#: src/Console/RootGuard.php:137
+msgid "Files it creates would belong to root, and the web server could no longer read or update them."
+msgstr "Die erstellten Dateien würden root gehören, und der Webserver könnte sie nicht mehr lesen oder aktualisieren."
+
 #: src/Exceptions/FileRequestException.php:200 src/Exceptions/RequestException.php:247
 msgid "Filesystem Error"
 msgstr "Dateisystemfehler"
@@ -5382,6 +5414,10 @@ msgstr "Abschluss mit der neuen Version (%s %ssmliser update finish)."
 #: src/Environments/Application/Installation/InstallerPage.php:411
 msgid "Finishing&hellip;"
 msgstr "Wird abgeschlossen&hellip;"
+
+#: src/Console/Commands/CompletionCommand.php:259
+msgid "Fish loads it from ~/.config/fish/completions automatically; open a new shell."
+msgstr "Fish lädt es automatisch aus ~/.config/fish/completions; öffnen Sie eine neue Shell."
 
 #: assets/js/admin/purchase-review.js:188
 msgid "Fit width"
@@ -5604,6 +5640,10 @@ msgstr "Ghostscript hat länger als %d Sekunden gebraucht."
 #: src/Core/Pdf/Rasterizers/GhostscriptRasterizer.php:92
 msgid "Ghostscript wrote no pages."
 msgstr "Ghostscript hat keine Seiten geschrieben."
+
+#: src/Console/Commands/CompletionCommand.php:188
+msgid "Give a file path with --output=<file>."
+msgstr "Geben Sie mit --output=<file> einen Dateipfad an."
 
 #: src/RESTAPI/Handlers/Licensing.php:186
 msgid "Give the external_ref of the sale."
@@ -6992,6 +7032,12 @@ msgstr "Helle oder dunkle Farben für die Admin- und Kunden-Dashboards. „Syste
 #: templates/admin/contents/system/background.php:52
 msgid "Live status"
 msgstr "Live-Status"
+
+#. translators: %s: shell command that loads the script, e.g. source /path/file.
+#: src/Console/Commands/CompletionCommand.php:256
+#, php-format
+msgid "Load it from ~/.bashrc with: %s"
+msgstr "Laden Sie es in ~/.bashrc mit: %s"
 
 #: assets/js/admin/modules.js:312
 msgid "Loading the marketplace…"
@@ -9209,6 +9255,22 @@ msgstr "Primäre E-Mail-Adresse für Systembenachrichtigungen, Fehlerberichte un
 msgid "Principal must either be a valid resource owner or be acting for a resource owner."
 msgstr "Der Prinzipal muss ein gültiger Ressourceninhaber sein oder für einen Ressourceninhaber handeln."
 
+#: src/Console/Commands/CompletionCommand.php:58
+msgid "Print or save a Tab-completion script for bash, zsh or fish."
+msgstr "Ein Tab-Vervollständigungsskript für bash, zsh oder fish ausgeben oder speichern."
+
+#: src/Console/Commands/CompletionCommand.php:70
+msgid "Print the bash completion script."
+msgstr "Das Vervollständigungsskript für bash ausgeben."
+
+#: src/Console/Commands/CompletionCommand.php:72
+msgid "Print the fish completion script."
+msgstr "Das Vervollständigungsskript für fish ausgeben."
+
+#: src/Console/Commands/CompletionCommand.php:71
+msgid "Print the zsh completion script."
+msgstr "Das Vervollständigungsskript für zsh ausgeben."
+
 #: templates/admin/contents/system/queues.php:138
 msgid "Priority"
 msgstr "Priorität"
@@ -9399,6 +9461,12 @@ msgstr "%d abgeschlossene(n) Job(s) älter als %d Tag(e) bereinigt."
 #, php-format
 msgid "Purged %d failed job record(s) older than %d day(s)."
 msgstr "%d Datensatz/Datensätze fehlgeschlagener Jobs älter als %d Tag(e) bereinigt."
+
+#. translators: %s: shell command that loads the script, e.g. source /path/file.
+#: src/Console/Commands/CompletionCommand.php:258
+#, php-format
+msgid "Put its folder in $fpath before compinit in ~/.zshrc, or load it after compinit with: %s"
+msgstr "Nehmen Sie den Ordner in ~/.zshrc vor compinit in $fpath auf, oder laden Sie es nach compinit mit: %s"
 
 #: templates/admin/contents/system/queues.php:110
 msgid "Put jobs that have been running for more than 5 minutes back in the queue? Only do this if no worker is still running them."
@@ -10140,6 +10208,12 @@ msgstr "Fällige Aufgaben ausführen"
 msgid "Run every task that is due now? Each runs in this request."
 msgstr "Alle jetzt fälligen Aufgaben ausführen? Jede läuft in dieser Anfrage."
 
+#. translators: 1: example command, e.g. sudo -u www-data php smliser. 2: the --allow-root flag. 3: the SMLISER_ALLOW_ROOT environment variable.
+#: src/Console/RootGuard.php:140
+#, php-format
+msgid "Run it as the user that owns the application files (for example: %1$s), or pass %2$s or set %3$s=1 if you really must."
+msgstr "Führen Sie sie als der Benutzer aus, dem die Anwendungsdateien gehören (zum Beispiel: %1$s), oder übergeben Sie %2$s bzw. setzen Sie %3$s=1, wenn es wirklich sein muss."
+
 #: templates/admin/contents/system/index.php:89
 msgid "Run now"
 msgstr "Jetzt ausführen"
@@ -10307,6 +10381,10 @@ msgstr "Sprache speichern"
 msgid "Save profile"
 msgstr "Profil speichern"
 
+#: src/Console/Commands/CompletionCommand.php:76
+msgid "Save the script to this file instead of printing it."
+msgstr "Das Skript in dieser Datei speichern, statt es auszugeben."
+
 #: src/Environments/Application/Installation/InstallerPage.php:82
 msgid "Save the site address"
 msgstr "Website-Adresse speichern"
@@ -10331,6 +10409,12 @@ msgstr "Gespeichert"
 #: src/Email/RequestController.php:85
 msgid "Saved successfully."
 msgstr "Erfolgreich gespeichert."
+
+#. translators: 1: shell name, e.g. bash. 2: file path.
+#: src/Console/Commands/CompletionCommand.php:201
+#, php-format
+msgid "Saved the %1$s completion script to %2$s."
+msgstr "Das %1$s-Vervollständigungsskript wurde in %2$s gespeichert."
 
 #: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:115 assets/js/admin/updates.js:100 assets/js/i18n.js:287
 msgid "Saved."
@@ -11060,6 +11144,10 @@ msgstr "Block anzeigen"
 #: assets/js/admin/core.js:280
 msgid "Show password"
 msgstr "Passwort anzeigen"
+
+#: src/Console/Commands/CompletionCommand.php:73
+msgid "Show this help message."
+msgstr "Diese Hilfe anzeigen."
 
 #: assets/js/admin/json-editor.js:2072
 msgid "Show toolbar"
@@ -13527,6 +13615,10 @@ msgstr "Das Zurücksetzen wurde nicht abgeschlossen. Prüfen Sie die Seite „Up
 msgid "The scheduler runs scheduled tasks, but no queue worker processes dispatched jobs: start the queue worker below."
 msgstr "Der Scheduler führt geplante Aufgaben aus, aber kein Warteschlangen-Worker verarbeitet die eingereihten Jobs: Starten Sie unten den Warteschlangen-Worker."
 
+#: src/Console/Commands/CompletionCommand.php:85
+msgid "The script lists the commands installed now. Generate it again after adding commands or extensions."
+msgstr "Das Skript enthält die derzeit installierten Befehle. Erzeugen Sie es nach dem Hinzufügen von Befehlen oder Erweiterungen erneut."
+
 #: src/RESTAPI/Versions/V1.php:766
 msgid "The search term"
 msgstr "Der Suchbegriff"
@@ -15521,6 +15613,10 @@ msgstr "Verwenden Sie einen %s-Platzhalter oder eine vollständige URL."
 msgid "Use an app such as 1Password, Google Authenticator, or Microsoft Authenticator."
 msgstr "Verwenden Sie eine App wie 1Password, Google Authenticator oder Microsoft Authenticator."
 
+#: src/Console/Commands/CompletionCommand.php:173
+msgid "Use letters, digits, \".\", \"_\", \"-\" and \"/\" in --name."
+msgstr "Verwenden Sie in --name Buchstaben, Ziffern, „.“, „_“, „-“ und „/“."
+
 #: templates/admin/contents/repository/edit-wpplugin.php:30
 msgid "Use plugin readme.txt file to edit the minimum WordPress version required to install this plugin"
 msgstr "Verwenden Sie die readme.txt des Plugins, um die für die Installation mindestens erforderliche WordPress-Version zu bearbeiten"
@@ -15895,6 +15991,10 @@ msgstr "Zuerst Entwickler warnen"
 #: src/Exceptions/AbstractErrorHandler.php:780 templates/admin/contents/options/email/editor.php:382 templates/admin/contents/system/health.php:34
 msgid "Warning"
 msgstr "Warnung"
+
+#: src/Console/RootGuard.php:154
+msgid "Warning: running as root. Files created now belong to root; give them back to the web server user afterwards."
+msgstr "Warnung: Ausführung als root. Jetzt erstellte Dateien gehören root; geben Sie sie anschließend dem Benutzer des Webservers zurück."
 
 #: templates/admin/contents/system/health.php:33
 msgid "Warnings"

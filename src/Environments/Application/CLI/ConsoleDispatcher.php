@@ -16,6 +16,7 @@ use SmartLicenseServer\Console\ConsoleInput;
 use SmartLicenseServer\Console\ConsoleOutput;
 use SmartLicenseServer\Console\HistoryAwareInput;
 use SmartLicenseServer\Console\LogoMode;
+use SmartLicenseServer\Console\RootGuard;
 use SmartLicenseServer\Console\Runners\InteractiveShell;
 use SmartLicenseServer\Console\Runners\NonInteractiveRunner;
 use SmartLicenseServer\Console\Runners\RunnerInterface;
@@ -89,7 +90,9 @@ class ConsoleDispatcher {
 		protected Database $db,
 		protected FileSystem $fs
 	) {
-		$this->tokens = $_SERVER['argv'] ?? [];
+		// ConsoleKernel has already acted on --allow-root; commands must
+		// not see it as one of their own options.
+		$this->tokens = RootGuard::strip_flag( $_SERVER['argv'] ?? [] );
 	}
 
 	/**

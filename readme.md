@@ -181,7 +181,7 @@ Both installers ask only for what is missing, skip steps that are already done, 
 
 **From the command line**
 
-Run it from the application folder, as the user that owns the files (not as root):
+Run it from the application folder, as the user that owns the files. The console refuses to run as root, because files it created would then belong to root; `--allow-root` (or `SMLISER_ALLOW_ROOT=1`) overrides that, with a warning.
 
 ```bash
 cd /path/to/smart-license-server
@@ -241,6 +241,8 @@ smart-license-server/
 **Hosting attestation (optional).** To sign the packages you host, set `SMLISER_ATTESTATION_SIGNING_KEY` in `.env`. **Tools → Signing Key** explains how to create one.
 
 **Health.** **Tools → Site Health** and **Tools → System Diagnostics** check the setup; from a shell, run `php smliser installer check`.
+
+**Tab completion (optional).** `php smliser completion bash` (or `zsh`, `fish`) prints a completion script for your shell; `php smliser completion help` explains how to install it. Inside the interactive shell (`php smliser -i`), Tab completes commands, subcommands and options.
 
 **Updates.** Run `php smliser update check`, then `php smliser update run`. It verifies the release, backs up the current version, and `php smliser update rollback` restores it as long as no database migration has run. For automatic updates, run `php smliser update auto --mode=off|security|all`, or use **Tools → Updates**.
 

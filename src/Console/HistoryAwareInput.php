@@ -11,6 +11,7 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Console;
 
+use SmartLicenseServer\Console\Completion\Completer;
 use SmartLicenseServer\Console\Contracts\InputInterface;
 use SmartLicenseServer\FileSystem\FileSystem;
 
@@ -52,7 +53,8 @@ use SmartLicenseServer\FileSystem\FileSystem;
  *
  *  Tier 2 — POSIX with stty available: raw-mode key handler. ↑/↓
  *           navigate the in-memory recall buffer; Backspace/Delete
- *           work; Enter submits.
+ *           work; Tab completes the word under the cursor when a
+ *           Completer is attached (see set_completer()); Enter submits.
  *
  *  Tier 3 — Windows, or POSIX without stty (piped / minimal
  *           environments): falls through to the wrapped input's plain
@@ -76,6 +78,11 @@ class HistoryAwareInput implements InputInterface {
 	 * recall entry.
 	 */
 	private const SESSION_MARKER_PREFIX = '# smliser-session: ';
+
+	/**
+	 * Permissions of a newly created history file: owner read/write only.
+	 */
+	private const HISTORY_FILE_MODE = 0600;
 
 	/**
 	 * In-memory recall buffer for the current session — entries
@@ -114,6 +121,13 @@ class HistoryAwareInput implements InputInterface {
 	 * @var int|null
 	 */
 	private ?int $term_width = null;
+
+	/**
+	 * Completes the word under the cursor on Tab, when attached.
+	 *
+	 * @var Completer|null
+	 */
+	private ?Completer $completer = null;
 
 	/**
 	 * @param InputInterface $inner_io	Wrapped input — read_line()
@@ -199,6 +213,21 @@ class HistoryAwareInput implements InputInterface {
 		}
 
 		return $this->inner_io->read_line( $prompt );
+	}
+
+	/**
+	 * Attach (or, with null, detach) the completer Tab uses.
+	 *
+	 * Only read_line() completes; prompt(), confirm(), choice() and
+	 * secret() never do.
+	 *
+	 * @param Completer|null $completer
+	 * @return static
+	 */
+	public function set_completer( ?Completer $completer ) : static {
+		$this->completer = $completer;
+
+		return $this;
 	}
 
 	/*
@@ -305,6 +334,12 @@ class HistoryAwareInput implements InputInterface {
 				fwrite( $this->stdout, PHP_EOL );
 				$result = '';
 				break;
+			}
+
+			// Tab — complete the word under the cursor.
+			if ( 9 === $byte ) {
+				[ $buffer, $cursor ] = $this->complete_at_cursor( $buffer, $cursor, $prompt );
+				continue;
 			}
 
 			// Ctrl-D — EOF when buffer empty, otherwise ignore.
@@ -540,6 +575,128 @@ class HistoryAwareInput implements InputInterface {
 		return [ $entry, $hist_idx ];
 	}
 
+	/*
+	|--------------------------------------------
+	| TAB COMPLETION
+	|--------------------------------------------
+	*/
+
+	/**
+	 * Complete the word under the cursor and redraw what changed.
+	 *
+	 * One candidate replaces the word and adds a space (none after an
+	 * option that takes a value, "--slug="). Several candidates extend
+	 * the word to their longest common prefix; when that adds nothing,
+	 * they are listed below the line and the prompt is drawn again.
+	 * No candidate rings the bell.
+	 *
+	 * @param string $buffer Current buffer contents.
+	 * @param int    $cursor Buffer offset of the cursor.
+	 * @param string $prompt The full prompt string (ANSI codes are fine).
+	 * @return array{string, int} [$new_buffer, $new_cursor]
+	 */
+	private function complete_at_cursor( string $buffer, int $cursor, string $prompt ) : array {
+		if ( null === $this->completer ) {
+			return [ $buffer, $cursor ];
+		}
+
+		try {
+			$result = $this->completer->complete( $buffer, $cursor );
+		} catch ( \Throwable ) {
+			$result = null;
+		}
+
+		if ( null === $result || $result->is_empty() ) {
+			fwrite( $this->stdout, "\x07" );
+			return [ $buffer, $cursor ];
+		}
+
+		if ( 1 === count( $result->candidates ) ) {
+			$insert = $result->candidates[0];
+			$next   = $buffer[ $cursor ] ?? '';
+
+			if ( ! str_ends_with( $insert, '=' ) && ' ' !== $next ) {
+				$insert .= ' ';
+			}
+
+			return $this->replace_word( $buffer, $cursor, $result->start, $insert, $prompt );
+		}
+
+		$prefix = $result->common_prefix();
+
+		if ( strlen( $prefix ) > strlen( $result->word ) ) {
+			return $this->replace_word( $buffer, $cursor, $result->start, $prefix, $prompt );
+		}
+
+		$this->list_candidates( $result->candidates, $buffer, $cursor, $prompt );
+
+		return [ $buffer, $cursor ];
+	}
+
+	/**
+	 * Replace the text between $start and the cursor, then redraw from
+	 * $start to the end of the line and put the cursor after the
+	 * inserted text.
+	 *
+	 * @param string $buffer
+	 * @param int    $cursor
+	 * @param int    $start
+	 * @param string $insert
+	 * @param string $prompt
+	 * @return array{string, int} [$new_buffer, $new_cursor]
+	 */
+	private function replace_word( string $buffer, int $cursor, int $start, string $insert, string $prompt ) : array {
+		$new_buffer = substr( $buffer, 0, $start ) . $insert . substr( $buffer, $cursor );
+		$new_cursor = $start + strlen( $insert );
+
+		$this->move_cursor( $cursor, $start, $prompt );
+		fwrite( $this->stdout, "\033[J" . substr( $new_buffer, $start ) );
+		$this->move_cursor( strlen( $new_buffer ), $new_cursor, $prompt );
+
+		return [ $new_buffer, $new_cursor ];
+	}
+
+	/**
+	 * Print the candidates in columns below the line, then draw the
+	 * prompt and line again with the cursor where it was.
+	 *
+	 * @param string[] $candidates
+	 * @param string   $buffer
+	 * @param int      $cursor
+	 * @param string   $prompt
+	 * @return void
+	 */
+	private function list_candidates( array $candidates, string $buffer, int $cursor, string $prompt ) : void {
+		$width     = max( 1, $this->terminal_width() );
+		$col_width = max( array_map( 'strlen', $candidates ) ) + 2;
+		$columns   = max( 1, intdiv( $width, $col_width ) );
+		$rows      = (int) ceil( count( $candidates ) / $columns );
+
+		$this->move_cursor( $cursor, strlen( $buffer ), $prompt );
+
+		$out = PHP_EOL;
+
+		// Column-major order, like bash: read down, then across.
+		for ( $row = 0; $row < $rows; $row++ ) {
+			$line = '';
+
+			for ( $col = 0; $col < $columns; $col++ ) {
+				$index = $col * $rows + $row;
+
+				if ( ! isset( $candidates[ $index ] ) ) {
+					continue;
+				}
+
+				$line .= str_pad( $candidates[ $index ], $col_width );
+			}
+
+			$out .= rtrim( $line ) . PHP_EOL;
+		}
+
+		fwrite( $this->stdout, $out . $prompt . $buffer );
+		$this->move_cursor( strlen( $buffer ), $cursor, $prompt );
+	}
+
 	/**
 	 * Replace the currently-displayed line with new content, wrapping
 	 * correctly across terminal rows regardless of how many rows the
@@ -720,11 +877,17 @@ class HistoryAwareInput implements InputInterface {
 
 		$this->history_loaded = true;
 
-		if ( ! is_readable( $this->history_path ) ) {
+		if ( ! $this->fs->is_file( $this->history_path ) || ! $this->fs->is_readable( $this->history_path ) ) {
 			return;
 		}
 
-		$lines = @file( $this->history_path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES ) ?: [];
+		$contents = $this->fs->get_contents( $this->history_path );
+
+		if ( ! is_string( $contents ) || '' === $contents ) {
+			return;
+		}
+
+		$lines = preg_split( '/\R/', $contents, -1, PREG_SPLIT_NO_EMPTY ) ?: [];
 
 		foreach ( $lines as $line ) {
 			// Marker lines are timestamp headers, not commands —
@@ -752,7 +915,8 @@ class HistoryAwareInput implements InputInterface {
 	 * (e.g. before a long-running command) if that's ever useful.
 	 *
 	 * No-op if there's nothing pending, or if the containing
-	 * directory isn't writable.
+	 * directory isn't writable. Entries stay pending when the append
+	 * fails, so a later flush can retry them.
 	 *
 	 * @return void
 	 */
@@ -763,7 +927,7 @@ class HistoryAwareInput implements InputInterface {
 
 		$dir = dirname( $this->history_path );
 
-		if ( ! is_dir( $dir ) || ! is_writable( $dir ) ) {
+		if ( ! $this->fs->is_dir( $dir ) || ! $this->fs->is_writable( $dir ) ) {
 			return;
 		}
 
@@ -772,9 +936,12 @@ class HistoryAwareInput implements InputInterface {
 		$block = self::SESSION_MARKER_PREFIX . date( 'Y-m-d H:i:s' ) . PHP_EOL
 			. implode( PHP_EOL, $sanitized ) . PHP_EOL;
 
-		$this->fs->put_contents( $this->history_path, $block );
-
-		$this->pending_entries = [];
+		// Append, never replace: earlier sessions stay in the file. A new
+		// file is created owner-only, since commands can name accounts,
+		// keys and paths the rest of the server has no business reading.
+		if ( $this->fs->append_contents( $this->history_path, $block, self::HISTORY_FILE_MODE ) ) {
+			$this->pending_entries = [];
+		}
 	}
 
 	/**

@@ -101,11 +101,114 @@ Choose from any of the following, or fall back to PHP's native mail function:
 
 Smart License Server is a standalone application. (The WordPress plugin edition ended with `v0.4.9-wordpress-final`; hosting WordPress plugins and themes is still fully supported.)
 
-1. Download the installer: `https://apiv1.callismart.com.ng/downloads/software/smliser-installer.zip`
-2. Unzip the installer.
-3. Run it through the web or via CLI.
+Installation has two stages: **put the files on the server**, then **run the installer**, which writes the configuration, creates the database tables and the first administrator.
 
-> **Note:** Detailed standalone installer instructions (web and CLI flows) are coming in a future update to this document.
+### 1. Download a release
+
+Every release is published in three forms (`<version>` is the release number, e.g. `0.4.9`):
+
+| File | Use it when |
+|---|---|
+| `smart-license-server-<version>-standalone-setup.php` | You only have a file manager or FTP: one file that unpacks itself on the server. |
+| `smart-license-server-<version>-standalone.zip` | You prefer to unzip yourself (file manager, Windows). |
+| `smart-license-server-<version>-standalone.tar.gz` | You have a shell; keeps file permissions. |
+| `smart-license-server-<version>-standalone.sha256` | Checksums: `sha256sum -c smart-license-server-<version>-standalone.sha256`. |
+
+Download: `https://apiv1.callismart.com.ng/downloads/software/smliser-installer.zip`
+
+### 2. Put the files on the server
+
+The application keeps its code, settings (`.env`) and data (`storage/`) **outside** the web root. Only its `public/` folder should be reachable from the web:
+
+```
+smart-license-server/
+├── public/        ← the web server's document root
+├── system/        application code
+├── storage/       uploads, hosted apps, logs, cache (created by the installer)
+├── server/        ready-made nginx, Caddy and Apache configurations
+├── .env           settings (created by the installer)
+├── .htaccess      sends every request into public/ (Apache, LiteSpeed)
+└── smliser        command-line tool
+```
+
+**With the single-file installer** (`…-setup.php`):
+
+1. Upload it to the folder your domain serves, then open it in the browser (`https://your-domain/…-setup.php`), or run it with `php …-setup.php`.
+2. It checks the PHP version and extensions, and offers where to unpack:
+   - **One level up** (offered when the file is in a folder named `public`, recommended): the application goes into the parent folder and this folder becomes its `public/` folder, so nothing but `public/` is served.
+   - **Into this folder**: the application goes here, with its own `public/` inside.
+3. Anything already in the way is moved into a `setup-backup-<date>` folder, never deleted. Placeholder pages such as `index.html` are moved aside so they don't hide the app.
+4. The file deletes itself when it's done (delete it yourself if it says it couldn't).
+
+From a shell, without questions: `php …-setup.php --target=parent --replace-all --yes` (`--help` lists every option).
+
+**With the archive:** extract it, and move the `smart-license-server` folder where you want the application to live.
+
+**Point the web server at `public/`:**
+
+- **nginx, Caddy:** use `server/nginx.conf` or `server/Caddyfile` and set the document root to `…/smart-license-server/public`. These servers don't read `.htaccess`, so **don't run the installer until the document root is `public/`**: otherwise `.env` could be downloaded.
+- **Apache, LiteSpeed:** set the document root to `public/` when you can (`server/apache.conf`). If you can't, keep the shipped `.htaccess` in the application folder: it sends every request into `public/` and blocks everything else.
+- **Local development:** `php smliser server` runs the app on PHP's built-in web server.
+
+### 3. Run the installer
+
+Both installers ask only for what is missing, skip steps that are already done, and can be stopped and run again at any time. Use whichever suits you.
+
+**In the browser**
+
+1. Open `https://your-domain/install` (or `https://your-domain/?install` before rewrites work).
+2. Enter the **setup token**. It proves you have access to the server: read it from `storage/setup/setup-token.json`, or print it with `php smliser installer token`. Whoever claims the installer first owns it; everyone else sees a "setting things up" page until the installation is finished.
+3. Follow the steps (a language picker is on every page; the choice becomes the site language):
+   1. **Database**: MySQL/MariaDB, PostgreSQL or SQLite. The connection is tested, then saved to `.env` together with a generated `SMLISER_SECRET` and `SMLISER_SALT`.
+   2. **Setup**: saves the site address, creates the storage folders, publishes the public assets, creates the database tables and the default roles, and writes `.htaccess`.
+   3. **Administrator**: the first system administrator account.
+   4. **Finish**: verifies the installation and deletes the setup token.
+
+**From the command line**
+
+Run it from the application folder, as the user that owns the files:
+
+```bash
+cd /path/to/smart-license-server
+php smliser installer run
+```
+
+Everything can be answered in advance, for scripted installs:
+
+```bash
+php smliser installer run \
+  --app-url=https://licenses.example.com \
+  --db-driver=mysql --host=localhost --dbname=smliser --username=smliser --password='…' \
+  --admin-name='Jane Doe' --admin-email=jane@example.com --admin-password='…' \
+  --lang=en_US
+```
+
+While no account exists, only the owner of the application folder can create the first administrator from the console. Other useful commands:
+
+| Command | What it does |
+|---|---|
+| `php smliser installer check` | Checks the server and verifies the files against the release manifest. |
+| `php smliser installer test:db` | Tests the database connection in `.env` (`--manual` to test options instead). |
+| `php smliser installer token` | Prints the setup token for the web installer. |
+| `php smliser installer help` | Lists every step (`make:dotenv`, `make:tables`, `make:admin`, …) and option. |
+
+### 4. After installation
+
+**Background processing.** Emails, notifications, license expiry reminders and clean-up run in the background. Choose one way to run them; **Tools → Background Processing** in the admin dashboard shows the exact lines for your server and whether they are working:
+
+| Hosting | Set up |
+|---|---|
+| VPS or dedicated server | A crontab line running `php smliser schedule run` every minute, plus a queue worker (`php smliser queue work`) kept alive by systemd or supervisord. Jobs start at once. |
+| Shared hosting with a cron panel (cPanel, Plesk, DirectAdmin) | One cron job every minute (or every 5): `cd /path/to/smart-license-server && php smliser cron` |
+| No cron at all | An external cron service (cron-job.org, for example) requesting the cron URL shown on that page every 5–10 minutes. |
+
+**Email.** Pick a provider and fill in its `SMLISER_*` settings in `.env` (see [Email Service Providers](#email-service-providers)); until then, PHP's `mail()` is used.
+
+**Hosting attestation (optional).** To sign the packages you host, set `SMLISER_ATTESTATION_SIGNING_KEY` in `.env`; **Tools → Signing Key** explains how to create one.
+
+**Health.** **Tools → Site Health** and **Tools → System Diagnostics** check the setup; from a shell, `php smliser installer check`.
+
+**Updates.** `php smliser update check`, then `php smliser update run` (it verifies the release, backs up the previous version, and `php smliser update rollback` restores it while no database migration has run). Automatic updates: `php smliser update auto --mode=off|security|all`, or **Tools → Updates**.
 
 ## Configuration
 

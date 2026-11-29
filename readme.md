@@ -17,6 +17,7 @@ It ships with a UI and tooling to monitor app usage and licensing, monetize your
 - [Email Service Providers](#email-service-providers)
 - [Cache Adapters](#cache-adapters)
 - [Installation](#installation)
+- [Building a release](#building-a-release)
 - [Configuration](#configuration)
 - [Translations](#translations)
 - [License](#license)
@@ -105,16 +106,27 @@ Installation has two stages: **put the files on the server**, then **run the ins
 
 ### 1. Download a release
 
-Every release is published in three forms (`<version>` is the release number, e.g. `0.4.9`):
+**Latest release:** [smart-license-server.zip](https://smliser.callismart.com.ng/downloads/smart-license-server.zip) (`https://smliser.callismart.com.ng/downloads/smart-license-server.zip`).
+
+Each release is also published as versioned artifacts at `https://smliser.callismart.com.ng/downloads/smart-license-server/artifacts/<file>`. The build names them `smart-license-server-<version>-standalone<suffix>`, where `<version>` is the release number (e.g. `0.4.9`):
 
 | File | Use it when |
 |---|---|
 | `smart-license-server-<version>-standalone-setup.php` | You only have a file manager or FTP: one file that unpacks itself on the server. |
-| `smart-license-server-<version>-standalone.zip` | You prefer to unzip yourself (file manager, Windows). |
+| `smart-license-server-<version>-standalone.zip` | You prefer to unzip yourself (file manager, Windows). Same contents as the latest-release zip. |
 | `smart-license-server-<version>-standalone.tar.gz` | You have a shell; keeps file permissions. |
-| `smart-license-server-<version>-standalone.sha256` | Checksums: `sha256sum -c smart-license-server-<version>-standalone.sha256`. |
+| `smart-license-server-<version>-standalone.sha256` | SHA-256 checksums of the three files above. |
+| `smart-license-server-<version>-standalone.sha256.sig` | Ed25519 signature of the checksums file (signed releases). |
 
-Download the latest release: [smliser.callismart.com.ng/downloads/smart-license-server.zip](https://smliser.callismart.com.ng/downloads/smart-license-server.zip)
+For example, the single-file installer of 0.4.9 is `https://smliser.callismart.com.ng/downloads/smart-license-server/artifacts/smart-license-server-0.4.9-standalone-setup.php`.
+
+**Check a download.** Download the `.sha256` file next to the versioned artifacts and run:
+
+```bash
+sha256sum -c --ignore-missing smart-license-server-<version>-standalone.sha256
+```
+
+The checksums list the versioned names, so to check the latest-release zip compare its hash by hand: `sha256sum smart-license-server.zip` must match the line for `smart-license-server-<version>-standalone.zip`. Installed copies verify updates themselves: the updater checks the signature on the checksums, then the downloaded zip against them, before opening anything.
 
 ### 2. Put the files on the server
 
@@ -209,6 +221,28 @@ While no account exists, only the owner of the application folder can create the
 **Health.** **Tools → Site Health** and **Tools → System Diagnostics** check the setup; from a shell, `php smliser installer check`.
 
 **Updates.** `php smliser update check`, then `php smliser update run` (it verifies the release, backs up the previous version, and `php smliser update rollback` restores it while no database migration has run). Automatic updates: `php smliser update auto --mode=off|security|all`, or **Tools → Updates**.
+
+## Building a release
+
+Releases are built from a checkout with `tools/build/build.php` (PHP CLI with the `zip` and `zlib` extensions; Composer, and Node.js/npm for minifying assets):
+
+```bash
+php tools/build/build.php standalone --production --sign-key=/secure/path/release.key
+```
+
+It writes the application to `dist/standalone/` (with `server/` configurations and `manifest.json`) and the artifacts listed in [Download a release](#1-download-a-release) to `dist/release/`.
+
+| Option | Purpose |
+|---|---|
+| `--production` | Build with the production update server URL. |
+| `--sign-key=<path>` | Ed25519 key that signs the `.sha256` checksums (default: `SMLISER_SIGNING_KEY`). Its public key must be listed in `ReleaseSignature::PUBLIC_KEYS`, so every release can verify the next one. |
+| `--generate-key=<path>` | Create a signing key and print its public key (no build). Keep the key outside the repository. |
+| `--allow-unsigned` | Build without a signing key, for local testing only; installations refuse the build. |
+| `--out=<dir>` | Output directory (default `dist/standalone`). |
+| `--no-minify` | Skip the minified `*.min.js` / `*.min.css` assets. |
+| `--link` | Development: link the output to this checkout instead of copying it, so edits are live (default `dist/dev`). |
+| `--composer=`, `--npm=`, `--node=` | Paths to those binaries. |
+| `--help` | All options. |
 
 ## Configuration
 

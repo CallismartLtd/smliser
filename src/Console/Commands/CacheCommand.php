@@ -14,6 +14,7 @@ namespace SmartLicenseServer\Console\Commands;
 use SmartLicenseServer\Cache\Cache;
 use SmartLicenseServer\Cache\CacheAdapterRegistry;
 use SmartLicenseServer\Console\CommandInput;
+use SmartLicenseServer\Console\Completion\CompletableCommandInterface;
 use SmartLicenseServer\Console\Contracts\InputInterface;
 use SmartLicenseServer\Console\Contracts\OutputInterface;
 use SmartLicenseServer\Console\ScriptName;
@@ -36,7 +37,7 @@ use SmartLicenseServer\Utils\Stopwatch;
  *   smliser cache use-adapter <adapter_id>
  *   smliser cache help
  */
-class CacheCommand extends AbstractCommand {
+class CacheCommand extends AbstractCommand implements CompletableCommandInterface {
 	public function __construct(
 		protected Cache $cache,
 		protected CacheAdapterRegistry $cache_adapter_registry,
@@ -131,6 +132,26 @@ class CacheCommand extends AbstractCommand {
 		) );
 
 		return 0;
+	}
+
+	/**
+	 * {@inheritdoc}
+	 *
+	 * Suggests registered adapter IDs for test-adapter and use-adapter.
+	 */
+	public function complete( ?string $subcommand, array $arguments, string $current ) : array {
+		if ( ! in_array( $subcommand, [ 'test-adapter', 'use-adapter' ], true ) ) {
+			return [];
+		}
+
+		// One adapter ID only.
+		foreach ( $arguments as $argument ) {
+			if ( ! str_starts_with( (string) $argument, '-' ) ) {
+				return [];
+			}
+		}
+
+		return array_map( 'strval', array_keys( $this->cache_adapter_registry->all() ) );
 	}
 
 	/*

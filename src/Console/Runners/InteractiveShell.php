@@ -26,6 +26,10 @@
  *
  *   smliser > app search "my plugin"
  *
+ * Tab completes command names, subcommands, options and (for commands
+ * implementing CompletableCommandInterface) argument values, when the
+ * terminal supports raw-mode input. See attach_completer().
+ *
  * @author  Callistus Nwachukwu
  * @package SmartLicenseServer\Console\Runners
  * @since   0.2.0
@@ -40,6 +44,8 @@ use SmartLicenseServer\Console\AbstractCommandRouter;
 use SmartLicenseServer\Console\AsciiLogo;
 use SmartLicenseServer\Console\CommandInput;
 use SmartLicenseServer\Console\CommandRegistry;
+use SmartLicenseServer\Console\Completion\CommandCatalog;
+use SmartLicenseServer\Console\Completion\Completer;
 use SmartLicenseServer\Console\ConsoleOutput;
 use SmartLicenseServer\Console\Contracts\InputInterface;
 use SmartLicenseServer\Console\Contracts\OutputInterface;
@@ -66,6 +72,11 @@ class InteractiveShell extends AbstractCommandRouter implements RunnerInterface 
 	 * Input tokens that end the session.
 	 */
 	private const EXIT_TOKENS = [ 'exit', 'quit', '\q' ];
+
+	/**
+	 * Input tokens that clear the screen.
+	 */
+	private const CLEAR_TOKENS = [ 'clear', 'cls' ];
 
 	/**
 	 * Shell session start time (Unix timestamp).
@@ -134,6 +145,7 @@ class InteractiveShell extends AbstractCommandRouter implements RunnerInterface 
 		$this->started_at = time();
 
 		$this->register_signal_handlers();
+		$this->attach_completer();
 		$this->print_banner();
 
 		while ( true ) {
@@ -239,6 +251,35 @@ class InteractiveShell extends AbstractCommandRouter implements RunnerInterface 
 	*/
 
 	/**
+	 * Give the line editor a completer over the registered commands and
+	 * the shell built-ins, so Tab completes them.
+	 *
+	 * The catalog is built from the registry on the first Tab press, not
+	 * here, so commands registered after the shell starts still appear
+	 * and starting the shell instantiates nothing extra.
+	 *
+	 * @return void
+	 */
+	private function attach_completer() : void {
+		if ( ! $this->io instanceof HistoryAwareInput ) {
+			return;
+		}
+
+		$registry = $this->registry;
+		$builtins = array_merge(
+			array_filter( self::EXIT_TOKENS, static fn( string $token ) : bool => (bool) preg_match( '/^\w+$/', $token ) ),
+			self::CLEAR_TOKENS
+		);
+
+		$this->io->set_completer(
+			new Completer(
+				static fn() : CommandCatalog => new CommandCatalog( $registry->get_commands() ),
+				$builtins
+			)
+		);
+	}
+
+	/**
 	 * Build the colored prompt string for the current session.
 	 *
 	 * @return string
@@ -268,7 +309,7 @@ class InteractiveShell extends AbstractCommandRouter implements RunnerInterface 
 	private function dispatch( string $line ) : void {
 		$tokens = $this->tokenize( $line );
 
-		if ( in_array( $tokens[0] ?? null, [ 'clear', 'cls' ], true ) ) {
+		if ( in_array( $tokens[0] ?? null, self::CLEAR_TOKENS, true ) ) {
 			$this->clear_screen();
 			return;
 		}

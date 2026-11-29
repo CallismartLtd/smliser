@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-28 22:13+0000\n"
+"POT-Creation-Date: 2026-11-29 18:00+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: العربية\n"
 "Language: ar\n"
@@ -3182,6 +3182,10 @@ msgstr "الأمر"
 msgid "Command line"
 msgstr "سطر الأوامر"
 
+#: src/Console/Commands/CompletionCommand.php:77
+msgid "Command name to complete, comma-separated for several."
+msgstr "اسم الأمر المراد إكماله، مفصولًا بفواصل عند وجود أكثر من اسم."
+
 #: templates/admin/contents/license/logs.php:45
 msgid "Comment"
 msgstr "تعليق"
@@ -3209,6 +3213,10 @@ msgstr "خطأ في الترجمة البرمجية"
 #: src/Exceptions/AbstractErrorHandler.php:786
 msgid "Compile Warning"
 msgstr "تحذير في الترجمة البرمجية"
+
+#: src/Console/Commands/CompletionCommand.php:86
+msgid "Completion works when the program is run by its name, not through \"php\": make it executable or add an alias."
+msgstr "يعمل الإكمال عند تشغيل البرنامج باسمه، وليس عبر \"php\": اجعله قابلًا للتنفيذ أو أضف اسمًا مستعارًا."
 
 #: src/Admin/ContentHandlers/BulkMessagePage.php:115
 msgid "Compose Bulk Message"
@@ -3557,6 +3565,12 @@ msgstr "تعذّر اختيار قاعدة بيانات Redis رقم %d على %
 #: src/Environments/Application/ApplicationEnvironment.php:386
 msgid "Could not verify an existing installation: "
 msgstr "تعذّر التحقق من تثبيت موجود: "
+
+#. translators: %s: file path.
+#: src/Console/Commands/CompletionCommand.php:196
+#, php-format
+msgid "Could not write %s."
+msgstr "تعذّرت كتابة %s."
 
 #: src/Environments/Application/Extensions/ExtensionManager.php:406 src/Environments/Application/Theming/ThemeManager.php:300 src/Environments/Application/Theming/ThemeManager.php:319
 #, php-format
@@ -3969,6 +3983,12 @@ msgstr "بريد المرسل الافتراضي. يجب أن يكون هوية 
 #: src/Email/Providers/PHPMailProvider.php:49
 msgid "Default sender name."
 msgstr "اسم المرسل الافتراضي."
+
+#. translators: 1: script name, e.g. smliser. 2: the same name run from the current directory, e.g. ./smliser.
+#: src/Console/Commands/CompletionCommand.php:80
+#, php-format
+msgid "Default: %1$s and %2$s."
+msgstr "الافتراضي: %1$s و%2$s."
 
 #: src/Admin/ContentHandlers/OptionsPage.php:459
 msgid "Defines whether this repository operates in production, staging, or development mode."
@@ -5387,6 +5407,10 @@ msgstr "جارٍ الإنهاء بالإصدار الجديد (%s %ssmliser upda
 msgid "Finishing&hellip;"
 msgstr "جارٍ الإنهاء&hellip;"
 
+#: src/Console/Commands/CompletionCommand.php:259
+msgid "Fish loads it from ~/.config/fish/completions automatically; open a new shell."
+msgstr "يحمّله fish تلقائيًا من ~/.config/fish/completions؛ افتح جلسة طرفية جديدة."
+
 #: assets/js/admin/purchase-review.js:188
 msgid "Fit width"
 msgstr "ملاءمة العرض"
@@ -5612,6 +5636,10 @@ msgstr "استغرق Ghostscript أكثر من %d ثانية."
 #: src/Core/Pdf/Rasterizers/GhostscriptRasterizer.php:92
 msgid "Ghostscript wrote no pages."
 msgstr "لم يكتب Ghostscript أي صفحات."
+
+#: src/Console/Commands/CompletionCommand.php:188
+msgid "Give a file path with --output=<file>."
+msgstr "حدّد مسار ملف باستخدام --output=<file>."
 
 #: src/RESTAPI/Handlers/Licensing.php:186
 msgid "Give the external_ref of the sale."
@@ -7000,6 +7028,12 @@ msgstr "ألوان فاتحة أو داكنة للوحتي تحكم المسؤو
 #: templates/admin/contents/system/background.php:52
 msgid "Live status"
 msgstr "الحالة المباشرة"
+
+#. translators: %s: shell command that loads the script, e.g. source /path/file.
+#: src/Console/Commands/CompletionCommand.php:256
+#, php-format
+msgid "Load it from ~/.bashrc with: %s"
+msgstr "حمّله من ~/.bashrc باستخدام: %s"
 
 #: assets/js/admin/modules.js:312
 msgid "Loading the marketplace…"
@@ -9221,6 +9255,22 @@ msgstr "عنوان البريد الأساسي لتلقي إشعارات الن�
 msgid "Principal must either be a valid resource owner or be acting for a resource owner."
 msgstr "يجب أن تكون الجهة الفاعلة مالك موارد صالحًا أو أن تعمل نيابةً عن مالك موارد."
 
+#: src/Console/Commands/CompletionCommand.php:58
+msgid "Print or save a Tab-completion script for bash, zsh or fish."
+msgstr "اطبع أو احفظ نص إكمال بمفتاح Tab لـ bash أو zsh أو fish."
+
+#: src/Console/Commands/CompletionCommand.php:70
+msgid "Print the bash completion script."
+msgstr "اطبع نص الإكمال لـ bash."
+
+#: src/Console/Commands/CompletionCommand.php:72
+msgid "Print the fish completion script."
+msgstr "اطبع نص الإكمال لـ fish."
+
+#: src/Console/Commands/CompletionCommand.php:71
+msgid "Print the zsh completion script."
+msgstr "اطبع نص الإكمال لـ zsh."
+
 #: templates/admin/contents/system/queues.php:138
 msgid "Priority"
 msgstr "الأولوية"
@@ -9411,6 +9461,12 @@ msgstr "تم حذف %d مهمة مكتملة أقدم من %d يوم."
 #, php-format
 msgid "Purged %d failed job record(s) older than %d day(s)."
 msgstr "تم حذف %d سجل مهمة فاشلة أقدم من %d يوم."
+
+#. translators: %s: shell command that loads the script, e.g. source /path/file.
+#: src/Console/Commands/CompletionCommand.php:258
+#, php-format
+msgid "Put its folder in $fpath before compinit in ~/.zshrc, or load it after compinit with: %s"
+msgstr "أضف مجلده إلى $fpath قبل compinit في ~/.zshrc، أو حمّله بعد compinit باستخدام: %s"
 
 #: templates/admin/contents/system/queues.php:110
 msgid "Put jobs that have been running for more than 5 minutes back in the queue? Only do this if no worker is still running them."
@@ -10319,6 +10375,10 @@ msgstr "حفظ اللغة"
 msgid "Save profile"
 msgstr "حفظ الملف الشخصي"
 
+#: src/Console/Commands/CompletionCommand.php:76
+msgid "Save the script to this file instead of printing it."
+msgstr "احفظ النص في هذا الملف بدلًا من طباعته."
+
 #: src/Environments/Application/Installation/InstallerPage.php:82
 msgid "Save the site address"
 msgstr "حفظ عنوان الموقع"
@@ -10343,6 +10403,12 @@ msgstr "تم الحفظ"
 #: src/Email/RequestController.php:85
 msgid "Saved successfully."
 msgstr "تم الحفظ بنجاح."
+
+#. translators: 1: shell name, e.g. bash. 2: file path.
+#: src/Console/Commands/CompletionCommand.php:201
+#, php-format
+msgid "Saved the %1$s completion script to %2$s."
+msgstr "تم حفظ نص الإكمال لـ %1$s في %2$s."
 
 #: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:115 assets/js/admin/updates.js:100 assets/js/i18n.js:287
 msgid "Saved."
@@ -11072,6 +11138,10 @@ msgstr "إظهار الكتلة"
 #: assets/js/admin/core.js:280
 msgid "Show password"
 msgstr "إظهار كلمة المرور"
+
+#: src/Console/Commands/CompletionCommand.php:73
+msgid "Show this help message."
+msgstr "اعرض رسالة المساعدة هذه."
 
 #: assets/js/admin/json-editor.js:2072
 msgid "Show toolbar"
@@ -13534,6 +13604,10 @@ msgstr "لم يكتمل التراجع. راجع صفحة التحديثات."
 msgid "The scheduler runs scheduled tasks, but no queue worker processes dispatched jobs: start the queue worker below."
 msgstr "يشغّل المجدول المهام المجدولة، لكن لا يوجد عامل قائمة انتظار يعالج المهام المرسلة: شغّل عامل قائمة الانتظار أدناه."
 
+#: src/Console/Commands/CompletionCommand.php:85
+msgid "The script lists the commands installed now. Generate it again after adding commands or extensions."
+msgstr "يسرد النص الأوامر المثبتة حاليًا. أنشئه مجددًا بعد إضافة أوامر أو إضافات."
+
 #: src/RESTAPI/Versions/V1.php:766
 msgid "The search term"
 msgstr "عبارة البحث"
@@ -15527,6 +15601,10 @@ msgstr "استخدم عنصرًا نائبًا %s أو رابطًا كاملًا
 #: themes/default/templates/pages/client/security.php:141
 msgid "Use an app such as 1Password, Google Authenticator, or Microsoft Authenticator."
 msgstr "استخدم تطبيقًا مثل 1Password أو Google Authenticator أو Microsoft Authenticator."
+
+#: src/Console/Commands/CompletionCommand.php:173
+msgid "Use letters, digits, \".\", \"_\", \"-\" and \"/\" in --name."
+msgstr "استخدم الحروف والأرقام و\".\" و\"_\" و\"-\" و\"/\" في --name."
 
 #: templates/admin/contents/repository/edit-wpplugin.php:30
 msgid "Use plugin readme.txt file to edit the minimum WordPress version required to install this plugin"

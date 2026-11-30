@@ -15,6 +15,9 @@ use SmartLicenseServer\Console\Commands\AbstractCommand;
 use SmartLicenseServer\Console\Commands\CompletionCommand;
 use SmartLicenseServer\Console\ScriptName;
 
+// help() calls is_interactive_shell(); the full app bootstrap is not loaded here.
+require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/conditional-functions.php';
+
 final class CompletionCommandTest extends TestCase {
 
 	private function command( string $script = 'smliser' ) : CompletionCommand {
@@ -79,5 +82,26 @@ final class CompletionCommandTest extends TestCase {
 				$this->assertStringNotContainsString( 'smliser', $line );
 			}
 		}
+	}
+
+	public function test_help_starts_with_the_users_shell() : void {
+		$command = new class () extends CompletionCommand {
+			public string|false $shell = '/bin/bash';
+
+			public function __construct() {}
+
+			protected function login_shell() : string|false {
+				return $this->shell;
+			}
+		};
+		( new \ReflectionProperty( AbstractCommand::class, 'script_name' ) )->setValue( $command, new ScriptName( 'smliser' ) );
+
+		$help = $command->help();
+		$this->assertStringStartsWith( 'Your shell is bash.', $help );
+		$this->assertStringContainsString( 'sudo tee /etc/bash_completion.d/smliser', $help );
+
+		$command->shell = '/bin/sh';
+		$this->assertStringStartsWith( 'Could not tell which shell you use', $command->help() );
+		$this->assertStringNotContainsString( 'sudo tee', $command->help() );
 	}
 }

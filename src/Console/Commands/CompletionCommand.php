@@ -23,9 +23,10 @@ use SmartLicenseServer\FileSystem\FileSystem;
 /**
  * Print or save a Tab-completion script for bash, zsh or fish.
  *
- * Without a subcommand (or with `help`) it reads $SHELL and starts
- * with the commands that enable completion for that shell: for this
- * session, for the current user, and for every user of the machine.
+ * Its help (`completion`, `completion help`, `completion --help` and
+ * `help completion`) reads $SHELL and starts with the commands that
+ * enable completion for that shell: for this session, for the current
+ * user, and for every user of the machine.
  *
  * Usage:
  *   smliser completion bash
@@ -75,6 +76,8 @@ class CompletionCommand extends AbstractCommand {
 		$script = (string) $this->script_name;
 
 		return implode( PHP_EOL, [
+			...$this->shell_section(),
+			'',
 			'Subcommands:',
 			'  bash                    ' . smliser__( 'Print the bash completion script.' ),
 			'  zsh                     ' . smliser__( 'Print the zsh completion script.' ),
@@ -124,31 +127,29 @@ class CompletionCommand extends AbstractCommand {
 	}
 
 	/**
-	 * {@inheritdoc}
+	 * How to enable completion in the user's own shell, as help lines.
 	 *
-	 * Starts with how to enable completion in the user's own shell.
+	 * @return string[]
 	 */
-	public function handle_help() : int {
+	public function shell_section() : array {
 		$shell = self::shell_from_path( $this->login_shell() );
 
 		if ( null === $shell ) {
-			$this->output->info( smliser__( 'Could not tell which shell you use ($SHELL is not bash, zsh or fish). The examples below cover all three.' ) );
-		} else {
-			/* translators: %s: shell name, e.g. bash. */
-			$this->output->info( sprintf( smliser__( 'Your shell is %s. To enable Tab completion:' ), $shell ) );
+			return [ smliser__( 'Could not tell which shell you use ($SHELL is not bash, zsh or fish). The examples below cover all three.' ) ];
+		}
 
-			foreach ( $this->enable_steps( $shell ) as [ $label, $command ] ) {
-				$this->output->writeln( '  ' . $label );
+		/* translators: %s: shell name, e.g. bash. */
+		$lines = [ sprintf( smliser__( 'Your shell is %s. To enable Tab completion:' ), $shell ) ];
 
-				if ( '' !== $command ) {
-					$this->output->writeln( '    ' . $command );
-				}
+		foreach ( $this->enable_steps( $shell ) as [ $label, $command ] ) {
+			$lines[] = '  ' . $label;
+
+			if ( '' !== $command ) {
+				$lines[] = '    ' . $command;
 			}
 		}
 
-		$this->output->newline();
-
-		return parent::handle_help();
+		return $lines;
 	}
 
 	/**

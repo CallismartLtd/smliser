@@ -67,6 +67,7 @@ use SmartLicenseServer\RESTAPI\RESTProviderInterface;
 use SmartLicenseServer\Routing\DispatchStatus;
 use SmartLicenseServer\Routing\Router as CoreRouter;
 use SmartLicenseServer\SettingsAPI\SettingsController;
+use SmartLicenseServer\Sitemap\SitemapController;
 
 /**
  * Class HttpDispatcher
@@ -149,6 +150,16 @@ final class HttpDispatcher {
 		} );
 
 		$this->pages->get( CorePages::SIGNING_KEY_PATH, [CorePages::class, 'signing_key'] );
+
+		/*
+		|----------------------------------------------------------------
+		| XML sitemap: an index plus one sitemap per kind of public page.
+		| The handlers return their own XML Response (not themed).
+		|----------------------------------------------------------------
+		*/
+		$this->router->get( 'sitemap.xml', [SitemapController::class, 'index'] );
+		$this->router->get( 'sitemap-pages.xml', [SitemapController::class, 'pages'] );
+		$this->router->get( 'sitemap-{app_type:slug}-{page:int}.xml', [SitemapController::class, 'apps'] );
 
 		$urlmanager = $this->container->get( URLManager::class );
 

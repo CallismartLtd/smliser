@@ -5,17 +5,19 @@
  * Sends emails using PHP's native mail() function.
  * Supports attachments, HTML, and plain text.
  *
- * @package SmartLicenseServer\Email\Providers
- * @since 0.2.0
+ * @package Callismart\MailClient\Providers
+ * @since 1.0.0
  */
 
 declare( strict_types = 1 );
 
-namespace SmartLicenseServer\Email\Providers;
+namespace Callismart\MailClient\Providers;
 
-use SmartLicenseServer\Email\EmailMessage;
-use SmartLicenseServer\Email\EmailResponse;
-use SmartLicenseServer\Exceptions\EmailTransportException;
+use Callismart\MailClient\Translation;
+
+use Callismart\MailClient\EmailMessage;
+use Callismart\MailClient\EmailResponse;
+use Callismart\MailClient\Exceptions\EmailTransportException;
 
 class PHPMailProvider implements EmailProviderInterface {
 
@@ -31,22 +33,22 @@ class PHPMailProvider implements EmailProviderInterface {
 	}
 
 	public static function get_name() : string {
-		return smliser__( 'PHP Mail' );
+		return Translation::__( 'PHP Mail' );
 	}
 
 	public static function get_settings_schema() : array {
 		return [
 			'from_email' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'From Email' ),
+				'label'       => Translation::__( 'From Email' ),
 				'required'    => true,
-				'description' => smliser__( 'Default sender email address.' ),
+				'description' => Translation::__( 'Default sender email address.' ),
 			],
 			'from_name' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'From Name' ),
+				'label'       => Translation::__( 'From Name' ),
 				'required'    => false,
-				'description' => smliser__( 'Default sender name.' ),
+				'description' => Translation::__( 'Default sender name.' ),
 			],
 		];
 	}
@@ -65,7 +67,7 @@ class PHPMailProvider implements EmailProviderInterface {
 
 	public function send( EmailMessage $message ) : EmailResponse {
 		if ( ! \function_exists( 'mail' ) ) {
-			throw new EmailTransportException( smliser__( 'Cannot send email. The function "mail()" does not exist.' ) );
+			throw new EmailTransportException( Translation::__( 'Cannot send email. The function "mail()" does not exist.' ) );
 		}
 
 		$to      = $this->sanitize_address_list( $message->get( 'to', [] ) );
@@ -73,7 +75,7 @@ class PHPMailProvider implements EmailProviderInterface {
 		$body    = $message->get( 'body', '' );
 
 		if ( '' === $to ) {
-			throw new EmailTransportException( smliser__( 'Cannot send email. No valid "to" recipient was provided.' ) );
+			throw new EmailTransportException( Translation::__( 'Cannot send email. No valid "to" recipient was provided.' ) );
 		}
 
 		// Resolve sender — message-level 'from' takes precedence over settings.
@@ -82,7 +84,7 @@ class PHPMailProvider implements EmailProviderInterface {
 		$from_name  = ( $from['name'] ?? $this->settings['from_name'] ) ?: $this->default_sender_name;
 
 		if ( ! filter_var( $from_email, FILTER_VALIDATE_EMAIL ) ) {
-			throw new EmailTransportException( smliser__( 'Cannot send email. The resolved "from" address is invalid.' ) );
+			throw new EmailTransportException( Translation::__( 'Cannot send email. The resolved "from" address is invalid.' ) );
 		}
 
 		$attachments = $message->get( 'attachments', [] );
@@ -94,7 +96,7 @@ class PHPMailProvider implements EmailProviderInterface {
 			: $body;
 
 		if ( ! mail( $to, $subject, $mime_body, implode( "\r\n", $headers ) ) ) {
-			throw new EmailTransportException( smliser__( 'Failed to send email via PHP mail().' ) );
+			throw new EmailTransportException( Translation::__( 'Failed to send email via PHP mail().' ) );
 		}
 
 		return EmailResponse::ok( '' );

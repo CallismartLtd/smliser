@@ -6,18 +6,20 @@
  * Uses the POST /v3/mail/send endpoint.
  *
  * @see     https://docs.sendgrid.com/api-reference/mail-send/mail-send
- * @package SmartLicenseServer\Email\Providers
- * @since   0.2.0
+ * @package Callismart\MailClient\Providers
+ * @since    1.0.0
  */
 
 declare( strict_types = 1 );
 
-namespace SmartLicenseServer\Email\Providers;
+namespace Callismart\MailClient\Providers;
+
+use Callismart\MailClient\Translation;
 
 use Callismart\Http\HttpClient;
-use SmartLicenseServer\Email\EmailMessage;
-use SmartLicenseServer\Email\EmailResponse;
-use SmartLicenseServer\Exceptions\EmailTransportException;
+use Callismart\MailClient\EmailMessage;
+use Callismart\MailClient\EmailResponse;
+use Callismart\MailClient\Exceptions\EmailTransportException;
 use Callismart\Http\HttpRequest;
 use Callismart\Http\HttpResponse;
 use InvalidArgumentException;
@@ -56,21 +58,21 @@ class SendGridProvider extends AbstractRestEmailProvider {
 		return [
 			'api_key' => [
 				'type'        => 'password',
-				'label'       => smliser__( 'API Key' ),
+				'label'       => Translation::__( 'API Key' ),
 				'required'    => true,
-				'description' => smliser__( 'Your SendGrid API key. Requires Mail Send permission.' ),
+				'description' => Translation::__( 'Your SendGrid API key. Requires Mail Send permission.' ),
 			],
 			'from_email' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'From Email' ),
+				'label'       => Translation::__( 'From Email' ),
 				'required'    => true,
-				'description' => smliser__( 'Default sender email. Must be a verified sender identity in SendGrid.' ),
+				'description' => Translation::__( 'Default sender email. Must be a verified sender identity in SendGrid.' ),
 			],
 			'from_name' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'From Name' ),
+				'label'       => Translation::__( 'From Name' ),
 				'required'    => false,
-				'description' => smliser__( 'Default sender display name.' ),
+				'description' => Translation::__( 'Default sender display name.' ),
 			],
 		];
 	}
@@ -305,10 +307,12 @@ class SendGridProvider extends AbstractRestEmailProvider {
 			$errors = $data['errors'] ?? [];
 			$error  = ! empty( $errors )
 				? implode( ' | ', array_column( $errors, 'message' ) )
-				: smliser__( 'Unknown SendGrid API error.' );
+				: Translation::__( 'Unknown SendGrid API error.' );
 
 			throw new EmailTransportException(
-				"SendGridProvider: API returned HTTP {$response->status_code} — {$error}"
+				"SendGridProvider: API returned HTTP {$response->status_code} — {$error}",
+				0,
+				429 === $response->status_code || $response->status_code >= 500
 			);
 		}
 

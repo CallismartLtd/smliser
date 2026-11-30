@@ -6,18 +6,20 @@
  * Uses the POST /emails endpoint.
  *
  * @see     https://resend.com/docs/api-reference/emails/send-email
- * @package SmartLicenseServer\Email\Providers
- * @since   0.2.0
+ * @package Callismart\MailClient\Providers
+ * @since    1.0.0
  */
 
 declare( strict_types = 1 );
 
-namespace SmartLicenseServer\Email\Providers;
+namespace Callismart\MailClient\Providers;
+
+use Callismart\MailClient\Translation;
 
 use Callismart\Http\HttpClient;
-use SmartLicenseServer\Email\EmailMessage;
-use SmartLicenseServer\Email\EmailResponse;
-use SmartLicenseServer\Exceptions\EmailTransportException;
+use Callismart\MailClient\EmailMessage;
+use Callismart\MailClient\EmailResponse;
+use Callismart\MailClient\Exceptions\EmailTransportException;
 use Callismart\Http\HttpRequest;
 use Callismart\Http\HttpResponse;
 use InvalidArgumentException;
@@ -56,21 +58,21 @@ class ResendProvider extends AbstractRestEmailProvider {
 		return [
 			'api_key' => [
 				'type'        => 'password',
-				'label'       => smliser__( 'API Key' ),
+				'label'       => Translation::__( 'API Key' ),
 				'required'    => true,
-				'description' => smliser__( 'Your Resend API key. Found under API Keys in your Resend dashboard.' ),
+				'description' => Translation::__( 'Your Resend API key. Found under API Keys in your Resend dashboard.' ),
 			],
 			'from_email' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'From Email' ),
+				'label'       => Translation::__( 'From Email' ),
 				'required'    => false,
-				'description' => smliser__( 'Default sender email address(Must be from a verified domain in Resend). Leave blank to use the global from email.' ),
+				'description' => Translation::__( 'Default sender email address(Must be from a verified domain in Resend). Leave blank to use the global from email.' ),
 			],
 			'from_name' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'From Name' ),
+				'label'       => Translation::__( 'From Name' ),
 				'required'    => false,
-				'description' => smliser__( 'Sender display name. Leave blank to use the global from name' ),
+				'description' => Translation::__( 'Sender display name. Leave blank to use the global from name' ),
 			],
 		];
 	}
@@ -271,9 +273,11 @@ class ResendProvider extends AbstractRestEmailProvider {
 
 		if ( $response->is_error() ) {
 			$name    = $data['name'] ?? 'Error';
-			$message = $data['message'] ?? smliser__( 'Unknown Resend API error.' );
+			$message = $data['message'] ?? Translation::__( 'Unknown Resend API error.' );
 			throw new EmailTransportException(
-				"ResendProvider: API returned HTTP {$response->status_code} ({$name}) — {$message}"
+				"ResendProvider: API returned HTTP {$response->status_code} ({$name}) — {$message}",
+				0,
+				429 === $response->status_code || $response->status_code >= 500
 			);
 		}
 

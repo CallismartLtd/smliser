@@ -4,19 +4,32 @@
  *
  * Defines the contract that all email service providers must implement.
  *
- * @package SmartLicenseServer\Email
- * @since 0.2.0
+ * @package Callismart\MailClient\Providers
+ * @since   1.0.0
  */
 declare( strict_types = 1 );
 
-namespace SmartLicenseServer\Email\Providers;
+namespace Callismart\MailClient\Providers;
 
-use SmartLicenseServer\Contracts\ServiceProviderInterface;
-use SmartLicenseServer\Email\EmailMessage;
-use SmartLicenseServer\Email\EmailResponse;
-use SmartLicenseServer\Exceptions\EmailTransportException;
+use Callismart\MailClient\EmailMessage;
+use Callismart\MailClient\EmailResponse;
+use Callismart\MailClient\Exceptions\EmailTransportException;
 
-interface EmailProviderInterface extends ServiceProviderInterface {
+interface EmailProviderInterface {
+
+	/**
+	 * Unique, stable provider ID, e.g. "smtp". Used as the settings storage key.
+	 *
+	 * @return string
+	 */
+	public static function get_id() : string;
+
+	/**
+	 * Human-readable provider name.
+	 *
+	 * @return string
+	 */
+	public static function get_name() : string;
 
 	/**
 	 * Return required configuration fields.

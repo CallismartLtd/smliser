@@ -19,21 +19,20 @@
  *  - dispatch()             — build and send the HttpRequest
  *  - parse_response()       — map HttpResponse → EmailResponse
  *
- * @package SmartLicenseServer\Email\Providers
- * @since 0.2.0
+ * @package Callismart\MailClient\Providers
+ * @since 1.0.0
  */
 
 declare( strict_types = 1 );
 
-namespace SmartLicenseServer\Email\Providers;
+namespace Callismart\MailClient\Providers;
 
-use SmartLicenseServer\Email\EmailMessage;
-use SmartLicenseServer\Email\EmailResponse;
-use SmartLicenseServer\Exceptions\EmailTransportException;
+use Callismart\MailClient\EmailMessage;
+use Callismart\MailClient\EmailResponse;
+use Callismart\MailClient\Exceptions\EmailTransportException;
 use Callismart\Http\HttpClient;
 use Callismart\Http\HttpResponse;
 use InvalidArgumentException;
-use SmartLicenseServer\Email\EmailProvidersRegistry;
 
 abstract class AbstractRestEmailProvider implements EmailProviderInterface {
 

@@ -8,17 +8,19 @@
  * Authenticates using AWS Signature Version 4 — no SDK required.
  *
  * @see     https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendEmail.html
- * @package SmartLicenseServer\Email\Providers
- * @since   0.2.0
+ * @package Callismart\MailClient\Providers
+ * @since    1.0.0
  */
 
 declare( strict_types = 1 );
 
-namespace SmartLicenseServer\Email\Providers;
+namespace Callismart\MailClient\Providers;
 
-use SmartLicenseServer\Email\EmailMessage;
-use SmartLicenseServer\Email\EmailResponse;
-use SmartLicenseServer\Exceptions\EmailTransportException;
+use Callismart\MailClient\Translation;
+
+use Callismart\MailClient\EmailMessage;
+use Callismart\MailClient\EmailResponse;
+use Callismart\MailClient\Exceptions\EmailTransportException;
 use Callismart\Http\AwsSignatureV4;
 use Callismart\Http\HttpClient;
 use Callismart\Http\HttpRequest;
@@ -77,7 +79,7 @@ class AmazonSESProvider extends AbstractRestEmailProvider {
 	}
 
 	public static function get_name() : string {
-		return smliser__( 'Amazon SES' );
+		return Translation::__( 'Amazon SES' );
 	}
 
 	/*
@@ -90,21 +92,21 @@ class AmazonSESProvider extends AbstractRestEmailProvider {
 		return [
 			'access_key' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'AWS Access Key ID' ),
+				'label'       => Translation::__( 'AWS Access Key ID' ),
 				'required'    => true,
-				'description' => smliser__( 'Your AWS IAM Access Key ID with SES send permissions.' ),
+				'description' => Translation::__( 'Your AWS IAM Access Key ID with SES send permissions.' ),
 			],
 			'secret_key' => [
 				'type'        => 'password',
-				'label'       => smliser__( 'AWS Secret Access Key' ),
+				'label'       => Translation::__( 'AWS Secret Access Key' ),
 				'required'    => true,
-				'description' => smliser__( 'Your AWS IAM Secret Access Key.' ),
+				'description' => Translation::__( 'Your AWS IAM Secret Access Key.' ),
 			],
 			'region' => [
 				'type'        => 'select',
-				'label'       => smliser__( 'AWS Region' ),
+				'label'       => Translation::__( 'AWS Region' ),
 				'required'    => true,
-				'description' => smliser__( 'AWS region where your SES is configured. e.g. us-east-1' ),
+				'description' => Translation::__( 'AWS region where your SES is configured. e.g. us-east-1' ),
 				'options'     => \array_combine(
 					static::SUPPORTED_REGIONS,
 					array_map(
@@ -115,21 +117,21 @@ class AmazonSESProvider extends AbstractRestEmailProvider {
 			],
 			'from_email' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'From Email' ),
+				'label'       => Translation::__( 'From Email' ),
 				'required'    => false,
-				'description' => smliser__( 'Default sender email address(must be verified in Amazon SES). Leave blank to use the global from email.' ),
+				'description' => Translation::__( 'Default sender email address(must be verified in Amazon SES). Leave blank to use the global from email.' ),
 			],
 			'from_name' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'From Name' ),
+				'label'       => Translation::__( 'From Name' ),
 				'required'    => false,
-				'description' => smliser__( 'Sender display name. Leave blank to use the global from name' ),
+				'description' => Translation::__( 'Sender display name. Leave blank to use the global from name' ),
 			],
 			'configuration_set' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'Configuration Set Name' ),
+				'label'       => Translation::__( 'Configuration Set Name' ),
 				'required'    => false,
-				'description' => smliser__( 'Optional SES configuration set for tracking and event publishing.' ),
+				'description' => Translation::__( 'Optional SES configuration set for tracking and event publishing.' ),
 			],
 		];
 	}
@@ -453,9 +455,11 @@ class AmazonSESProvider extends AbstractRestEmailProvider {
 		if ( $response->is_error() ) {
 			// SES v2 error shape: {'__type': 'ErrorType', 'message': '...'}
 			$type    = $data['__type'] ?? 'Error';
-			$message = $data['message'] ?? smliser__( 'Unknown Amazon SES error.' );
+			$message = $data['message'] ?? Translation::__( 'Unknown Amazon SES error.' );
 			throw new EmailTransportException(
-				"AmazonSESProvider: API returned HTTP {$response->status_code} ({$type}) — {$message}"
+				"AmazonSESProvider: API returned HTTP {$response->status_code} ({$type}) — {$message}",
+				0,
+				429 === $response->status_code || $response->status_code >= 500
 			);
 		}
 

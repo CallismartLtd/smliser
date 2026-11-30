@@ -2,41 +2,37 @@
 /**
  * Mailer class file.
  *
- * Central email API for SmartLicenseServer.
- * Wraps the active email provider and exposes a clean sending interface.
+ * Wraps an email provider and exposes a small sending interface.
  *
- * Basic usage — send via default provider:
+ * Send a prepared message:
  *
- *   Mailer::instance()->send(
- *       new EmailMessage([
+ *   ( new Mailer( $provider ) )->send(
+ *       new EmailMessage( [
  *           'to'      => 'user@example.com',
  *           'subject' => 'Your license key',
  *           'body'    => '<p>Here is your key...</p>',
- *       ])
+ *       ] )
  *   );
  *
  * Fluent usage:
  *
- *   Mailer::instance()
+ *   Mailer::with_provider( $provider )
  *       ->to( 'user@example.com' )
  *       ->subject( 'Your license key' )
  *       ->body( '<p>Here is your key...</p>' )
+ *       ->text( 'Here is your key...' )
  *       ->send();
  *
- * Using a specific provider:
- *
- *   Mailer::instance()->with_provider( 'sendgrid' )->send( $message );
- *
- * @package SmartLicenseServer\Email
- * @since   0.2.0
+ * @package Callismart\MailClient
+ * @since   1.0.0
  */
 
 declare( strict_types = 1 );
 
-namespace SmartLicenseServer\Email;
+namespace Callismart\MailClient;
 
-use SmartLicenseServer\Email\Providers\EmailProviderInterface;
-use SmartLicenseServer\Exceptions\EmailTransportException;
+use Callismart\MailClient\Providers\EmailProviderInterface;
+use Callismart\MailClient\Exceptions\EmailTransportException;
 use InvalidArgumentException;
 use RuntimeException;
 
@@ -101,11 +97,9 @@ class Mailer {
 	}
 
 	/**
-	 * Return the currently active provider, resolving from the collection
-	 * if none has been set explicitly.
+	 * Return the provider messages are sent with.
 	 *
 	 * @return ?EmailProviderInterface
-	 * @throws RuntimeException If no provider is configured.
 	 */
 	public function get_provider() : ?EmailProviderInterface {
 		return $this->provider;
@@ -186,6 +180,17 @@ class Mailer {
 	}
 
 	/**
+	 * Set the plain-text alternative of the body.
+	 *
+	 * @param string $text
+	 * @return static Fluent.
+	 */
+	public function text( string $text ) : static {
+		$this->pending['text'] = $text;
+		return $this;
+	}
+
+	/**
 	 * Set the reply-to address.
 	 *
 	 * @param string|array<string,string> $reply_to
@@ -253,7 +258,11 @@ class Mailer {
 		}
 
 		try {
-			return $this->get_provider()->send( $message );
+			if ( null === $this->provider ) {
+				throw new RuntimeException( 'Mailer: no email provider is configured.' );
+			}
+
+			return $this->provider->send( $message );
 		} finally {
 			// Always reset the fluent builder, even if send() throws.
 			$this->pending = [];

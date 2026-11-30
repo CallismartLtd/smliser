@@ -4,12 +4,12 @@
  *
  * Represents a normalized response from an email provider.
  *
- * @package SmartLicenseServer\Email
- * @since 0.2.0
+ * @package Callismart\MailClient
+ * @since 1.0.0
  */
 declare( strict_types = 1 );
 
-namespace SmartLicenseServer\Email;
+namespace Callismart\MailClient;
 
 use Callismart\DTO\DTO;
 use InvalidArgumentException;

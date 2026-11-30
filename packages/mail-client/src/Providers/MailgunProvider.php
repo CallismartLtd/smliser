@@ -6,18 +6,20 @@
  * Uses the POST /v3/{domain}/messages endpoint.
  *
  * @see     https://documentation.mailgun.com/docs/mailgun/api-reference/openapi-final/tag/Messages
- * @package SmartLicenseServer\Email\Providers
- * @since   0.2.0
+ * @package Callismart\MailClient\Providers
+ * @since    1.0.0
  */
 
 declare( strict_types = 1 );
 
-namespace SmartLicenseServer\Email\Providers;
+namespace Callismart\MailClient\Providers;
+
+use Callismart\MailClient\Translation;
 
 use Callismart\Http\HttpClient;
-use SmartLicenseServer\Email\EmailMessage;
-use SmartLicenseServer\Email\EmailResponse;
-use SmartLicenseServer\Exceptions\EmailTransportException;
+use Callismart\MailClient\EmailMessage;
+use Callismart\MailClient\EmailResponse;
+use Callismart\MailClient\Exceptions\EmailTransportException;
 use Callismart\Http\HttpRequest;
 use Callismart\Http\HttpResponse;
 use InvalidArgumentException;
@@ -65,37 +67,37 @@ class MailgunProvider extends AbstractRestEmailProvider {
 		return [
 			'api_key' => [
 				'type'        => 'password',
-				'label'       => smliser__( 'API Key' ),
+				'label'       => Translation::__( 'API Key' ),
 				'required'    => true,
-				'description' => smliser__( 'Your Mailgun private API key. Found under API Security in your Mailgun account.' ),
+				'description' => Translation::__( 'Your Mailgun private API key. Found under API Security in your Mailgun account.' ),
 			],
 			'domain' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'Sending Domain' ),
+				'label'       => Translation::__( 'Sending Domain' ),
 				'required'    => true,
-				'description' => smliser__( 'Your verified Mailgun sending domain. e.g. mg.yourdomain.com' ),
+				'description' => Translation::__( 'Your verified Mailgun sending domain. e.g. mg.yourdomain.com' ),
 			],
 			'region' => [
 				'type'     => 'select',
-				'label'    => smliser__( 'API Region' ),
+				'label'    => Translation::__( 'API Region' ),
 				'required' => false,
 				'options'  => [
-					'us' => smliser__( 'US (default)' ),
+					'us' => Translation::__( 'US (default)' ),
 					'eu' => 'EU',
 				],
-				'description' => smliser__( 'Use EU region if your Mailgun account is hosted in Europe.' ),
+				'description' => Translation::__( 'Use EU region if your Mailgun account is hosted in Europe.' ),
 			],
 			'from_email' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'From Email' ),
+				'label'       => Translation::__( 'From Email' ),
 				'required'    => false,
-				'description' => smliser__( 'Sender email address. Leave blank to use the global from email.' ),
+				'description' => Translation::__( 'Sender email address. Leave blank to use the global from email.' ),
 			],
 			'from_name' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'From Name' ),
+				'label'       => Translation::__( 'From Name' ),
 				'required'    => false,
-				'description' => smliser__( 'Sender display name. Leave blank to use the global from name.' ),
+				'description' => Translation::__( 'Sender display name. Leave blank to use the global from name.' ),
 			],
 		];
 	}
@@ -326,9 +328,11 @@ class MailgunProvider extends AbstractRestEmailProvider {
 		$data = $response->json() ?? [ 'message' => $response->body ];
 
 		if ( $response->is_error() ) {
-			$error = $data['message'] ?? smliser__( 'Unknown Mailgun API error.' );
+			$error = $data['message'] ?? Translation::__( 'Unknown Mailgun API error.' );
 			throw new EmailTransportException(
-				"MailgunProvider: API returned HTTP {$response->status_code} — {$error}"
+				"MailgunProvider: API returned HTTP {$response->status_code} — {$error}",
+				0,
+				429 === $response->status_code || $response->status_code >= 500
 			);
 		}
 

@@ -986,6 +986,36 @@ abstract class Repository {
 	}
 
 	/**
+	 * The SHA-256 of a stored artifact, or null when there is no such artifact.
+	 *
+	 * Lets an upload that repeats the stored file be recognised as a no-op.
+	 *
+	 * @param string $app_slug
+	 * @param string $artifact_filename
+	 * @return string|null Lowercase hex digest.
+	 */
+	public function artifact_sha256( string $app_slug, string $artifact_filename ) : ?string {
+		if ( null === $this->get_artifact( $app_slug, $artifact_filename ) ) {
+			return null;
+		}
+
+		try {
+			$stream = $this->storage->read_stream( AppFile::artifact( $this->app_type(), $app_slug, $artifact_filename ) );
+		} catch ( StorageException ) {
+			return null;
+		}
+
+		$context = hash_init( 'sha256' );
+		hash_update_stream( $context, $stream );
+
+		if ( is_resource( $stream ) ) {
+			fclose( $stream );
+		}
+
+		return hash_final( $context );
+	}
+
+	/**
 	 * Upload a new artifact or replace an existing one.
 	 *
 	 * The artifact is stored under `new_filename` exactly as given; the

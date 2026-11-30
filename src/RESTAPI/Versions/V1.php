@@ -51,7 +51,7 @@ class V1 implements RESTVersionInterface {
 	/**
 	 * App type route pattern, restricted to the three known app types.
 	 */
-	private const APP_TYPE_PATTERN = '{app_type:wpplugin|wptheme|software}';
+	private const APP_TYPE_PATTERN = '{app_type:slug}';
 
 	/**
 	 * Asset type route pattern, restricted to the four known asset types
@@ -184,6 +184,24 @@ class V1 implements RESTVersionInterface {
 	 * 
 	 * @var string
 	 */
+	/**
+	 * An app's distributable artifacts (files besides its main package).
+	 *
+	 *  POST   /repository/software/acme/artifacts
+	 *  PUT    /repository/software/acme/artifacts/acme-1.2.0.zip.sha256
+	 *  DELETE /repository/software/acme/artifacts/acme-1.2.0.zip.sha256
+	 *
+	 * @var string
+	 */
+	const APP_ARTIFACTS_ROUTE = self::REPOSITORY_APP_ROUTE . '/artifacts';
+
+	/**
+	 * A single artifact, by file name.
+	 *
+	 * @var string
+	 */
+	const APP_ARTIFACT_ROUTE = self::APP_ARTIFACTS_ROUTE . '/{artifact_filename:[A-Za-z0-9][A-Za-z0-9._+-]*}';
+
 	private const DOWNLOAD_TOKEN_REAUTH = 'download-token-reauthentication/' . self::APP_ROUTE_PATTERN;
 
 	/**
@@ -457,6 +475,37 @@ class V1 implements RESTVersionInterface {
 					'args'     => [],
 					'category' => 'repository',
 					'name'     => 'Delete App Asset'
+				],
+
+				// App artifact routes.
+				[
+					'route'    => self::APP_ARTIFACTS_ROUTE,
+					'methods'  => [ 'POST' ],
+					'handler'  => [ HostedApps::class, 'upload_app_artifact' ],
+					'guard'    => [ HostedApps::class, 'artifacts_management_guard' ],
+					'args'     => self::get_app_artifact_args(),
+					'category' => 'repository',
+					'name'     => 'Upload an App Artifact'
+				],
+
+				[
+					'route'    => self::APP_ARTIFACT_ROUTE,
+					'methods'  => [ 'PUT' ],
+					'handler'  => [ HostedApps::class, 'put_app_artifact' ],
+					'guard'    => [ HostedApps::class, 'artifacts_management_guard' ],
+					'args'     => self::get_app_artifact_args(),
+					'category' => 'repository',
+					'name'     => 'Create or Replace an App Artifact'
+				],
+
+				[
+					'route'    => self::APP_ARTIFACT_ROUTE,
+					'methods'  => [ 'DELETE' ],
+					'handler'  => [ HostedApps::class, 'delete_app_artifact' ],
+					'guard'    => [ HostedApps::class, 'artifacts_management_guard' ],
+					'args'     => [],
+					'category' => 'repository',
+					'name'     => 'Delete an App Artifact'
 				],
 
 				// Download Token Reauthentication Route
@@ -886,6 +935,11 @@ class V1 implements RESTVersionInterface {
 				'description' => smliser__( 'Submit a zip file for the app, keyed in with this argument in a multipart/form-data request. This is required for new applications.' )
 			
 			],
+			'force' => [
+				'required'    => false,
+				'type'        => 'string',
+				'description' => smliser__( 'Set to "true" to upload a package whose app_version is older than the current version. Without it, such an upload is refused.' )
+			],
 			'app_json_file' => [
 				'required'    => false,
 				'type'        => 'binary',
@@ -900,6 +954,26 @@ class V1 implements RESTVersionInterface {
 	 */
 	private static function get_app_delete_args() {
 		return [];
+	}
+
+	/**
+	 * Get app artifact upload arguments.
+	 *
+	 * @return array
+	 */
+	private static function get_app_artifact_args() {
+		return [
+			'artifact_file' => [
+				'required'    => false,
+				'type'        => 'binary',
+				'description' => smliser__( 'The artifact file, keyed in with this argument in a multipart/form-data request. Required to upload; without it, PUT only renames the artifact to canonical_filename.' )
+			],
+			'canonical_filename' => [
+				'required'    => false,
+				'type'        => 'string',
+				'description' => smliser__( 'Name to store the artifact under, e.g. "acme-1.2.0.zip". Defaults to the uploaded file name (POST) or the name in the route (PUT).' )
+			],
+		];
 	}
 	/**
 	 * Get download reauthentication route arguments.

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3a2d0fdec19b3d60bb1589a18d82fdb9",
+    "content-hash": "baf874b764b9da25d409eb9f338ab7b7",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -279,12 +279,12 @@
             "time": "2026-08-28T19:41:33+00:00"
         },
         {
-            "name": "callismart/mail-client",
+            "name": "callismart/mail",
             "version": "1.0.0",
             "dist": {
                 "type": "path",
-                "url": "packages/mail-client",
-                "reference": "c798704609b0340eed13e96964f35c0360710596"
+                "url": "packages/mail",
+                "reference": "ff5b42295904d0ac17dcbfc4d4e039fdcc950fd4"
             },
             "require": {
                 "callismart/dto": "^1.0",
@@ -292,25 +292,37 @@
                 "php": ">=8.1"
             },
             "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.64",
                 "phpunit/phpunit": "^10.5 || ^11 || ^12"
             },
             "suggest": {
                 "ext-openssl": "Required for SMTP over TLS (STARTTLS and implicit TLS)."
             },
             "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.0.x-dev"
+                }
+            },
             "autoload": {
                 "psr-4": {
-                    "Callismart\\MailClient\\": "src/"
+                    "Callismart\\Mail\\": "src/"
                 }
             },
             "autoload-dev": {
                 "psr-4": {
-                    "Callismart\\MailClient\\Tests\\": "tests/"
+                    "Callismart\\Mail\\Tests\\": "tests/"
                 }
             },
             "scripts": {
                 "test": [
                     "phpunit"
+                ],
+                "cs:check": [
+                    "php-cs-fixer fix --dry-run --diff"
+                ],
+                "cs:fix": [
+                    "php-cs-fixer fix"
                 ]
             },
             "license": [
@@ -322,7 +334,8 @@
                     "email": "admin@callismart.com.ng"
                 }
             ],
-            "description": "Send email over SMTP, PHP mail() or the Brevo, SendGrid, Mailgun, Postmark, Resend and Amazon SES APIs, with one message and provider interface.",
+            "description": "Lightweight PHP 8.1+ email client: SMTP with STARTTLS/implicit TLS and PLAIN/LOGIN/CRAM-MD5/XOAUTH2 login, PHP mail(), and the Brevo, SendGrid, Mailgun, Postmark, Resend and Amazon SES APIs, behind one message and provider interface.",
+            "homepage": "https://github.com/CallismartLtd/Mail",
             "keywords": [
                 "brevo",
                 "email",
@@ -335,6 +348,10 @@
                 "ses",
                 "smtp"
             ],
+            "support": {
+                "issues": "https://github.com/CallismartLtd/Mail/issues",
+                "source": "https://github.com/CallismartLtd/Mail"
+            },
             "transport-options": {
                 "relative": true
             }

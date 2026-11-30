@@ -1,6 +1,6 @@
 <?php
 /**
- * Translations for the callismart/mail-client library.
+ * Translations for the callismart/mail library.
  *
  * @package SmartLicenseServer\Email
  * @since   0.5.0
@@ -10,7 +10,7 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Email;
 
-use Callismart\MailClient\Translation;
+use Callismart\Mail\Translation;
 use SmartLicenseServer\I18n\I18n;
 use SmartLicenseServer\I18n\TranslatorInterface;
 

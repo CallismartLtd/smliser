@@ -14,16 +14,16 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Email;
 
-use Callismart\MailClient\Exceptions\EmailTransportException;
-use Callismart\MailClient\Providers\AmazonSESProvider;
-use Callismart\MailClient\Providers\BrevoProvider;
-use Callismart\MailClient\Providers\EmailProviderInterface;
-use Callismart\MailClient\Providers\MailgunProvider;
-use Callismart\MailClient\Providers\PHPMailProvider;
-use Callismart\MailClient\Providers\PostmarkProvider;
-use Callismart\MailClient\Providers\ResendProvider;
-use Callismart\MailClient\Providers\SendGridProvider;
-use Callismart\MailClient\Providers\SMTPProvider;
+use Callismart\Mail\Exceptions\EmailTransportException;
+use Callismart\Mail\Providers\AmazonSESProvider;
+use Callismart\Mail\Providers\BrevoProvider;
+use Callismart\Mail\Providers\EmailProviderInterface;
+use Callismart\Mail\Providers\MailgunProvider;
+use Callismart\Mail\Providers\PHPMailProvider;
+use Callismart\Mail\Providers\PostmarkProvider;
+use Callismart\Mail\Providers\ResendProvider;
+use Callismart\Mail\Providers\SendGridProvider;
+use Callismart\Mail\Providers\SMTPProvider;
 use InvalidArgumentException;
 use Override;
 use SmartLicenseServer\Contracts\AbstractRegistry;
@@ -35,7 +35,7 @@ use SmartLicenseServer\SettingsAPI\Settings;
  * Email service provider registry.
  *
  * Holds the class string of available email provider and manages their
- * settings. The providers themselves come from callismart/mail-client.
+ * settings. The providers themselves come from callismart/mail.
  * 
  * @method class-string<EmailProviderInterface>|null get( string $provider_id ) Get the class string of
  *  a registered email provider.

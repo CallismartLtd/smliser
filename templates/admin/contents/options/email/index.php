@@ -4,7 +4,7 @@
  *
  * @package SmartLicenseServer\templates
  * @since   0.2.0
- * @var array<string, Callismart\MailClient\Providers\EmailProviderInterface> $providers
+ * @var array<string, Callismart\Mail\Providers\EmailProviderInterface> $providers
  * @var string|null $default_provider
  * @var array<int, array> $email_fields
  * @var \SmartLicenseServer\Core\Request $request

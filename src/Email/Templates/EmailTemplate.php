@@ -35,7 +35,7 @@ declare( strict_types=1 );
 
 namespace SmartLicenseServer\Email\Templates;
 
-use Callismart\MailClient\EmailMessage;
+use Callismart\Mail\EmailMessage;
 use SmartLicenseServer\Email\EmailPreferences;
 use SmartLicenseServer\SettingsAPI\Settings;
 

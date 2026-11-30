@@ -69,7 +69,7 @@ without them.
 | `Cache\Adapters\CacheAdapterInterface` | Chosen by `Cache\CacheAdapterRegistry` (APCu, Redis, Memcached, SQLite, runtime) from the settings. Wrapped by `Cache\Cache`. |
 | `Core\Request` | `Request::createFromGlobals()`. |
 | `Background\Queue\Adapters\JobStorageAdapterInterface` | `DatabaseJobStorageAdapter`. Wrapped by `JobQueue`, run by `QueueWorker`. |
-| `Callismart\MailClient\Mailer` (its `EmailProviderInterface`) | The provider selected in `Email\EmailProvidersRegistry`. The providers come from `callismart/mail-client` (`packages/mail-client/`). |
+| `Callismart\Mail\Mailer` (its `EmailProviderInterface`) | The provider selected in `Email\EmailProvidersRegistry`. The providers come from `callismart/mail` (`packages/mail/`). |
 | `HostedApps\Transfers\AppTransferRepository` | `DatabaseAppTransferRepository`. |
 | `HostedApps\Transfers\AppTransferEvents` | `AppTransferNotifications`. |
 | `Templates\TemplateLocator`, `Templates\TemplateDiscovery` | Core template lookup. |

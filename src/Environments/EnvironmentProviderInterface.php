@@ -17,7 +17,7 @@ use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URL;
 use Callismart\DBPrism\Database;
 use SmartLicenseServer\Email\EmailProvidersRegistry;
-use Callismart\MailClient\Mailer;
+use Callismart\Mail\Mailer;
 use SmartLicenseServer\FileSystem\FileSystem;
 use Callismart\Http\HttpClient;
 use SmartLicenseServer\Monetization\MonetizationRegistry;

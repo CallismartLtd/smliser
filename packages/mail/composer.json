@@ -1,0 +1,65 @@
+{
+    "name": "callismart/mail",
+    "description": "Lightweight PHP 8.1+ email client: SMTP with STARTTLS/implicit TLS and PLAIN/LOGIN/CRAM-MD5/XOAUTH2 login, PHP mail(), and the Brevo, SendGrid, Mailgun, Postmark, Resend and Amazon SES APIs, behind one message and provider interface.",
+    "type": "library",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "email",
+        "mail",
+        "smtp",
+        "mailer",
+        "ses",
+        "sendgrid",
+        "mailgun",
+        "postmark",
+        "brevo",
+        "resend"
+    ],
+    "homepage": "https://github.com/CallismartLtd/Mail",
+    "authors": [
+        {
+            "name": "Callistus Nwachukwu",
+            "email": "admin@callismart.com.ng"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/CallismartLtd/Mail/issues",
+        "source": "https://github.com/CallismartLtd/Mail"
+    },
+    "require": {
+        "php": ">=8.1",
+        "callismart/dto": "^1.0",
+        "callismart/http": "^1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpunit/phpunit": "^10.5 || ^11 || ^12"
+    },
+    "suggest": {
+        "ext-openssl": "Required for SMTP over TLS (STARTTLS and implicit TLS)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Callismart\\Mail\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Callismart\\Mail\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs:check": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

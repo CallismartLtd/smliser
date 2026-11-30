@@ -18,7 +18,7 @@ Code is PSR-4 under `SmartLicenseServer\` → `src/`.
 | Hosted apps | `src/HostedApps/` (`HostedAppsRegistry`, `HostingController`, `OwnerAppScope`) |
 | Licenses, pricing | `src/Monetization/` (`License`, `LicensingService`, `Controller`) |
 | Public REST API | `src/RESTAPI/` (`Versions/V1.php`, `Handlers/`) |
-| Email | Transport (`Mailer`, providers, SMTP) is the `callismart/mail-client` library in `packages/mail-client/`; the app keeps `src/Email/` (`EmailProvidersRegistry`, templates, preferences) |
+| Email | Transport (`Mailer`, providers, SMTP) is the `callismart/mail` library ([CallismartLtd/Mail](https://github.com/CallismartLtd/Mail)), installed from the copy in `packages/mail/` until it is on Packagist: change both together. The app keeps `src/Email/` (`EmailProvidersRegistry`, templates, preferences) |
 | Security | `src/Security/` (`SecurityAwareTrait`, `Permission/DefaultRoles.php`, sessions) |
 | Settings | `src/SettingsAPI/` (`Settings` site-wide, `UserSettings` per user) |
 | Translations | `src/I18n/`, catalogs in `languages/`, guide in `docs/i18n.md` |
@@ -29,7 +29,7 @@ Code is PSR-4 under `SmartLicenseServer\` → `src/`.
 ```bash
 composer install
 vendor/bin/phpunit              # PHP tests (no database needed)
-vendor/bin/phpunit -c packages/mail-client/phpunit.xml.dist   # mail client library
+vendor/bin/phpunit -c packages/mail/phpunit.xml.dist   # mail client library
 node tests/js/i18n.test.js      # JS translation helpers
 composer cs:check               # code style (php-cs-fixer); cs:fix to apply
 php -l path/to/File.php         # lint every PHP file you change
@@ -99,8 +99,8 @@ After adding or changing strings:
    ru_RU, zh_CN, reusing each catalog's existing wording. Catalogs must stay 100%.
 4. `CatalogCompiler::compile()` each `.po` (writes `.l10n.php`, `.mo` and `smliser-js-*`).
 
-The mail client library (`packages/mail-client/`) translates through
-`Callismart\MailClient\Translation::__()`, which the extractor does not read. When
+The mail client library (`packages/mail/`) translates through
+`Callismart\Mail\Translation::__()`, which the extractor does not read. When
 you add or change one of those strings, list it in
 `src/Email/MailClientTranslations::strings()` too (`MailClientTranslationsTest` fails
 until you do), then follow the steps above.

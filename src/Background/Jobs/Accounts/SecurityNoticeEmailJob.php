@@ -13,7 +13,7 @@ namespace SmartLicenseServer\Background\Jobs\Accounts;
 
 use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\Core\URLManager;
-use Callismart\MailClient\Mailer;
+use Callismart\Mail\Mailer;
 use SmartLicenseServer\Email\Templates\Accounts\PasswordChangedEmail;
 use SmartLicenseServer\Email\Templates\EmailTemplate;
 use SmartLicenseServer\Email\Templates\Security\EmailChangedEmail;

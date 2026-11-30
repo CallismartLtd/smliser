@@ -306,7 +306,7 @@ final class Builder {
 	}
 
 	/**
-	 * Copy the packages of "path" repositories (e.g. packages/mail-client) next
+	 * Copy the packages of "path" repositories (e.g. packages/mail) next
 	 * to the build's composer.json, so their relative URLs resolve there.
 	 *
 	 * Composer mirrors them into vendor/; the copies are removed afterwards.

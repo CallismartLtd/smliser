@@ -35,7 +35,7 @@ use Callismart\DBPrism\Database;
 use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\Background\Queue\QueueAwareTrait;
 use SmartLicenseServer\Core\Dates\TimestampValue;
-use Callismart\MailClient\Mailer;
+use Callismart\Mail\Mailer;
 use SmartLicenseServer\Email\Templates\Licenses\LicenseExpiryReminderEmail;
 use SmartLicenseServer\Monetization\License;
 

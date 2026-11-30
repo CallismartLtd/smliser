@@ -12,7 +12,7 @@ declare( strict_types = 1 );
 namespace SmartLicenseServer\Background\Jobs\Accounts;
 
 use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
-use Callismart\MailClient\Mailer;
+use Callismart\Mail\Mailer;
 use SmartLicenseServer\Email\Templates\Accounts\AdminNewUserNotificationEmail;
 use SmartLicenseServer\Email\Templates\Accounts\WelcomeEmail;
 use SmartLicenseServer\Security\Actors\User;

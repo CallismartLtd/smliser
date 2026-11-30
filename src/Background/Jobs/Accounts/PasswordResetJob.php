@@ -13,7 +13,7 @@ namespace SmartLicenseServer\Background\Jobs\Accounts;
 
 use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\Core\URLManager;
-use Callismart\MailClient\Mailer;
+use Callismart\Mail\Mailer;
 use SmartLicenseServer\Email\Templates\Accounts\PasswordResetEmail;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Authentication\PasswordResetToken;

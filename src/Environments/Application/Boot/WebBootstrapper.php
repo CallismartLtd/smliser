@@ -74,6 +74,11 @@ class WebBootstrapper implements BootstrapperInterface {
 	 */
 	public function register( Container $container ) : void {
 
+		// One router per request: the one HttpDispatcher serves from is the
+		// one extensions add their routes to. Unbound, the container built a
+		// new, empty router on every get(), so extension routes went nowhere.
+		$container->singleton( Router::class );
+
 		$container->singleton(
 			HttpDispatcher::class,
 			fn ( Container $c ) : HttpDispatcher => new HttpDispatcher(

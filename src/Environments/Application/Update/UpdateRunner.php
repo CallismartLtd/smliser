@@ -10,6 +10,7 @@ declare( strict_types=1 );
 
 namespace SmartLicenseServer\Environments\Application\Update;
 
+use SmartLicenseServer\Core\Process\PhpCli;
 use SmartLicenseServer\Environments\Application\Installation\AppInstaller;
 use Throwable;
 
@@ -179,7 +180,12 @@ final class UpdateRunner {
 		$php = PhpCli::find();
 
 		if ( null === $php ) {
-			$this->report( $progress, 'finish', self::STATUS_WARNING, smliser__( 'This server cannot start a new PHP process; the update finishes on the next request to the site.' ) );
+			$this->report(
+				$progress,
+				'finish',
+				self::STATUS_WARNING,
+				trim( smliser__( 'This server cannot start a new PHP process; the update finishes on the next request to the site.' ) . ' ' . ( PhpCli::failure_reason() ?? '' ) )
+			);
 
 			return [ 'status' => self::PENDING, 'finish' => [ 'method' => 'next_boot' ] ];
 		}

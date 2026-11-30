@@ -191,7 +191,12 @@ class RequestController {
 				);
 			}
 
-			EmailProvidersRegistry::update_provider_settings( $provider_id, $posted_schema );
+			// Secrets go to .env; say so when it cannot be written, rather than fail silently.
+			try {
+				EmailProvidersRegistry::update_provider_settings( $provider_id, $posted_schema );
+			} catch ( \RuntimeException $e ) {
+				throw new RequestException( 'filesystem_error', $e->getMessage() );
+			}
 
 			// Optionally promote this provider to the system default.
 			if ( (bool) $request->get( 'set_as_default', false ) ) {

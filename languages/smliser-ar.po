@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-30 09:56+0000\n"
+"POT-Creation-Date: 2026-11-30 11:41+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: العربية\n"
 "Language: ar\n"
@@ -131,7 +131,7 @@ msgstr "«%s» ليس معرّف تطبيق صالحًا."
 msgid "\"%s\" is not a valid app type."
 msgstr "«%s» ليس نوع تطبيق صالحًا."
 
-#: src/Email/RequestController.php:251
+#: src/Email/RequestController.php:256
 #, php-format
 msgid "\"%s\" is not a valid email address."
 msgstr "«%s» ليس عنوان بريد إلكتروني صالحًا."
@@ -247,6 +247,12 @@ msgstr "%1$s أكبر من %2$s."
 #, javascript-format
 msgid "%1$s is not an accepted type (%2$s)."
 msgstr "%1$s ليس نوعًا مقبولًا (%2$s)."
+
+#. translators: 1: environment variable name, 2: configured path, 3: PHP version such as 8.4
+#: src/Core/Process/PhpCli.php:125
+#, php-format
+msgid "%1$s is set to \"%2$s\", but that is not a PHP %3$s command-line binary."
+msgstr "قيمة %1$s هي «%2$s»، لكنه ليس ملفًا تنفيذيًا لسطر أوامر PHP %3$s."
 
 #. translators: 1: database name. 2: PHP extension names.
 #: src/Environments/Application/Installation/AppInstaller.php:361
@@ -402,7 +408,7 @@ msgstr "%d مسجّلة"
 msgid "%d scheduled task(s) recorded an error on their last run."
 msgstr "سجّلت %d مهمة مجدولة خطأً في آخر تشغيل لها."
 
-#: src/Background/BackgroundSetup.php:516
+#: src/Background/BackgroundSetup.php:524
 #, php-format
 msgid "%d task(s), %d job(s) in %ss"
 msgstr "%d مهمة، %d عملية خلال %s ثانية"
@@ -772,7 +778,7 @@ msgstr "يمتلك %s عدد %d من التطبيقات، بما في ذلك م�
 msgid "%s renamed from \"%s\" to \"%s\"."
 msgstr "تمت إعادة تسمية %s من «%s» إلى «%s»."
 
-#: src/Email/EmailProvidersRegistry.php:117
+#: src/Email/EmailProvidersRegistry.php:128
 #, php-format
 msgid "%s requires %s on first bootstrap."
 msgstr "يتطلب %s وجود %s عند التشغيل الأول."
@@ -792,7 +798,7 @@ msgstr "تم حفظ %s بنجاح."
 msgid "%s settings reset successfully."
 msgstr "تمت إعادة تعيين إعدادات %s بنجاح."
 
-#: src/Cache/CacheRequestController.php:80 src/Email/RequestController.php:204
+#: src/Cache/CacheRequestController.php:80 src/Email/RequestController.php:209
 #, php-format
 msgid "%s settings saved successfully."
 msgstr "تم حفظ إعدادات %s بنجاح."
@@ -1117,7 +1123,7 @@ msgstr "يحتاج مرجع المزوّد إلى معرّف المزوّد."
 msgid "A purchase request for this option from this email address is already awaiting review. You will get an email once it is reviewed."
 msgstr "يوجد بالفعل طلب شراء لهذا الخيار من عنوان البريد هذا قيد المراجعة. ستتلقى رسالة بريد إلكتروني بمجرد مراجعته."
 
-#: src/Email/RequestController.php:244
+#: src/Email/RequestController.php:249
 msgid "A recipient email address is required to send a test email."
 msgstr "يلزم عنوان بريد المستلم لإرسال رسالة اختبار."
 
@@ -1947,7 +1953,7 @@ msgstr "يجري تثبيت %s آخر أو تحديثه أو إزالته؛ حا
 msgid "Another browser claimed the installer a moment ago."
 msgstr "استولى متصفح آخر على المثبّت قبل لحظات."
 
-#: src/Environments/Application/Update/UpdateRunner.php:344
+#: src/Environments/Application/Update/UpdateRunner.php:350
 msgid "Another update is running. Try again once it has ended."
 msgstr "يجري تحديث آخر. حاول مرة أخرى بعد انتهائه."
 
@@ -5524,7 +5530,7 @@ msgstr "إنهاء"
 msgid "Finish installation"
 msgstr "إنهاء التثبيت"
 
-#: src/Environments/Application/Update/UpdateRunner.php:187
+#: src/Environments/Application/Update/UpdateRunner.php:193
 #, php-format
 msgid "Finishing with the new version (%s %ssmliser update finish)."
 msgstr "جارٍ الإنهاء بالإصدار الجديد (%s %ssmliser update finish)."
@@ -6565,7 +6571,7 @@ msgstr "توقيع رمز التنزيل غير صالح."
 msgid "Invalid duration"
 msgstr "مدة غير صالحة"
 
-#: src/Email/RequestController.php:58 src/Email/RequestController.php:131 src/Email/RequestController.php:260
+#: src/Email/RequestController.php:58 src/Email/RequestController.php:131 src/Email/RequestController.php:265
 msgid "Invalid email provider."
 msgstr "مزوّد بريد غير صالح."
 
@@ -7895,6 +7901,12 @@ msgstr "لا تتوفر بيانات ملخص للحسابات"
 msgid "No PDF renderer is available: install the Imagick extension, Ghostscript or Poppler (pdftoppm)."
 msgstr "لا يتوفر عارض PDF: ثبّت إضافة Imagick أو Ghostscript أو Poppler (pdftoppm)."
 
+#. translators: 1: PHP version such as 8.4, 2: environment variable name
+#: src/Core/Process/PhpCli.php:132
+#, php-format
+msgid "No PHP %1$s command-line binary was found. Set %2$s in .env to its full path, e.g. the path \"which php\" prints over SSH."
+msgstr "لم يُعثر على ملف تنفيذي لسطر أوامر PHP %1$s. اضبط %2$s في ملف .env على مساره الكامل، مثل المسار الذي يطبعه الأمر «which php» عبر SSH."
+
 #: src/Server/DevServer.php:533
 msgid "No PHP command-line binary could be started (proc_open may be disabled)."
 msgstr "تعذّر تشغيل أي برنامج PHP لسطر الأوامر (قد تكون proc_open معطلة)."
@@ -8093,7 +8105,7 @@ msgstr "لا توجد تراخيص مطابقة"
 msgid "No messages found."
 msgstr "لم يتم العثور على رسائل."
 
-#: src/Environments/Application/Update/UpdateRunner.php:421
+#: src/Environments/Application/Update/UpdateRunner.php:427
 msgid "No migration was pending: the database already has every registered migration."
 msgstr "لا توجد عمليات ترحيل معلّقة: تحتوي قاعدة البيانات بالفعل على كل عمليات الترحيل المسجلة."
 
@@ -8820,6 +8832,12 @@ msgstr "PHP Mail"
 msgid "PHP cannot connect to any supported database. Enable one of these extensions: mysqli (MySQL / MariaDB), pdo_pgsql (PostgreSQL) or sqlite3 (SQLite)."
 msgstr "لا يستطيع PHP الاتصال بأي قاعدة بيانات مدعومة. فعّل أحد هذه الامتدادات: mysqli (MySQL / MariaDB) أو pdo_pgsql (PostgreSQL) أو sqlite3 (SQLite)."
 
+#. translators: %s: comma-separated PHP function names
+#: src/Core/Process/PhpCli.php:120
+#, php-format
+msgid "PHP cannot start programs on this server: enable %s in php.ini (disable_functions)."
+msgstr "لا يستطيع PHP تشغيل البرامج على هذا الخادم: فعّل %s في php.ini ‏(disable_functions)."
+
 #: src/Environments/Application/Update/UpdateService.php:220
 #, php-format
 msgid "PHP cannot write to %s; the files are owned by another user."
@@ -9461,7 +9479,7 @@ msgstr "الإنتاج"
 msgid "Profile"
 msgstr "الملف الشخصي"
 
-#: src/Core/Process/Process.php:90
+#: src/Core/Process/Process.php:148
 msgid "Programs cannot be started from this PHP (proc_open is unavailable)."
 msgstr "لا يمكن لهذا الـ PHP تشغيل البرامج (proc_open غير متاحة)."
 
@@ -9485,7 +9503,7 @@ msgstr "المزوّد"
 msgid "Provider ID"
 msgstr "معرّف المزوّد"
 
-#: src/Email/RequestController.php:122 src/Email/RequestController.php:237
+#: src/Email/RequestController.php:122 src/Email/RequestController.php:242
 msgid "Provider ID is required."
 msgstr "معرّف المزوّد مطلوب."
 
@@ -12033,7 +12051,7 @@ msgstr "بريد اختباري — مزوّد البريد لديك يعمل"
 msgid "Test connection and continue"
 msgstr "اختبار الاتصال والمتابعة"
 
-#: src/Email/RequestController.php:274
+#: src/Email/RequestController.php:279
 #, php-format
 msgid "Test email sent successfully to %s via %s."
 msgstr "تم إرسال البريد الاختباري بنجاح إلى %s عبر %s."
@@ -12899,6 +12917,18 @@ msgstr "تم تغيير عنوان البريد الإلكتروني لحساب�
 msgid "The email provider \"%s\" does not exists. <a href=\"%s\">Go Back</a>"
 msgstr "مزوّد البريد «%s» غير موجود. <a href=\"%s\">رجوع</a>"
 
+#. translators: %s: path of the .env file
+#: src/Email/EmailProvidersRegistry.php:548
+#, php-format
+msgid "The email provider secrets could not be saved: the .env file \"%s\" does not exist."
+msgstr "تعذّر حفظ بيانات الاعتماد السرية لمزوّد البريد: ملف .env ‏«%s» غير موجود."
+
+#. translators: %s: path of the .env file
+#: src/Email/EmailProvidersRegistry.php:564
+#, php-format
+msgid "The email provider secrets could not be saved: the web server cannot write to \"%s\"."
+msgstr "تعذّر حفظ بيانات الاعتماد السرية لمزوّد البريد: لا يستطيع خادم الويب الكتابة في «%s»."
+
 #: src/Admin/ContentHandlers/OptionsPage.php:335
 msgid "The email provider used for all outgoing system emails. Configure individual providers using the cards below."
 msgstr "مزوّد البريد المستخدم لكل رسائل النظام الصادرة. اضبط كل مزوّد باستخدام البطاقات أدناه."
@@ -13055,7 +13085,7 @@ msgstr "واجهت عملية رفع الملف خطأً غير متوقع."
 msgid "The files of version %s, from %s. Kept for %d days, until the next update, or until you delete it."
 msgstr "ملفات الإصدار %s، من %s. تُحفظ لمدة %d يومًا، حتى التحديث التالي، أو حتى تحذفها."
 
-#: src/Environments/Application/Update/UpdateRunner.php:377
+#: src/Environments/Application/Update/UpdateRunner.php:383
 msgid "The finish process could not be started."
 msgstr "تعذر بدء عملية الإنهاء."
 
@@ -13626,7 +13656,7 @@ msgstr "فئة التسعير غير موجودة."
 msgid "The pricing tier of this request was deleted, so no license can be issued from it. Reject the request instead."
 msgstr "تم حذف فئة التسعير الخاصة بهذا الطلب، لذا لا يمكن إصدار ترخيص منها. ارفض الطلب بدلًا من ذلك."
 
-#: src/Core/Process/Process.php:97
+#: src/Core/Process/Process.php:155
 #, php-format
 msgid "The program \"%s\" could not be started."
 msgstr "تعذر تشغيل البرنامج «%s»."
@@ -13685,7 +13715,7 @@ msgstr "المزوّد «%s» غير مدعوم."
 msgid "The public assets are not published: %s"
 msgstr "الأصول العامة غير منشورة: %s"
 
-#: src/Environments/Application/Update/UpdateRunner.php:448
+#: src/Environments/Application/Update/UpdateRunner.php:454
 #, php-format
 msgid "The public assets could not be republished: %s Run `smliser installer link:assets --force`."
 msgstr "تعذرت إعادة نشر الأصول العامة: %s شغّل `smliser installer link:assets --force`."
@@ -14906,7 +14936,7 @@ msgstr "هذا المورد غير موجود."
 msgid "This server can use: %s."
 msgstr "يمكن لهذا الخادم استخدام: %s."
 
-#: src/Environments/Application/Update/UpdateRunner.php:182
+#: src/Environments/Application/Update/UpdateRunner.php:187
 msgid "This server cannot start a new PHP process; the update finishes on the next request to the site."
 msgstr "لا يمكن لهذا الخادم بدء عملية PHP جديدة؛ سينتهي التحديث عند الطلب التالي إلى الموقع."
 

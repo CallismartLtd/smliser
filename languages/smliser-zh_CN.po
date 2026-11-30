@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-30 09:56+0000\n"
+"POT-Creation-Date: 2026-11-30 11:41+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -131,7 +131,7 @@ msgstr "“%s”不是有效的应用别名。"
 msgid "\"%s\" is not a valid app type."
 msgstr "“%s”不是有效的应用类型。"
 
-#: src/Email/RequestController.php:251
+#: src/Email/RequestController.php:256
 #, php-format
 msgid "\"%s\" is not a valid email address."
 msgstr "“%s”不是有效的电子邮件地址。"
@@ -247,6 +247,12 @@ msgstr "%1$s 大于 %2$s。"
 #, javascript-format
 msgid "%1$s is not an accepted type (%2$s)."
 msgstr "%1$s 不是可接受的类型（%2$s）。"
+
+#. translators: 1: environment variable name, 2: configured path, 3: PHP version such as 8.4
+#: src/Core/Process/PhpCli.php:125
+#, php-format
+msgid "%1$s is set to \"%2$s\", but that is not a PHP %3$s command-line binary."
+msgstr "%1$s 设置为“%2$s”，但它不是 PHP %3$s 命令行程序。"
 
 #. translators: 1: database name. 2: PHP extension names.
 #: src/Environments/Application/Installation/AppInstaller.php:361
@@ -397,7 +403,7 @@ msgstr "已注册 %d 个"
 msgid "%d scheduled task(s) recorded an error on their last run."
 msgstr "%d 个计划任务在上次运行时记录了错误。"
 
-#: src/Background/BackgroundSetup.php:516
+#: src/Background/BackgroundSetup.php:524
 #, php-format
 msgid "%d task(s), %d job(s) in %ss"
 msgstr "%d 个计划任务，%d 个任务，用时 %ss"
@@ -767,7 +773,7 @@ msgstr "%s 拥有 %d 个应用（包括回收站中的应用）。请在删除�
 msgid "%s renamed from \"%s\" to \"%s\"."
 msgstr "%s 已从“%s”重命名为“%s”。"
 
-#: src/Email/EmailProvidersRegistry.php:117
+#: src/Email/EmailProvidersRegistry.php:128
 #, php-format
 msgid "%s requires %s on first bootstrap."
 msgstr "%s 在首次引导时需要 %s。"
@@ -787,7 +793,7 @@ msgstr "%s 已成功保存。"
 msgid "%s settings reset successfully."
 msgstr "%s 设置已成功重置。"
 
-#: src/Cache/CacheRequestController.php:80 src/Email/RequestController.php:204
+#: src/Cache/CacheRequestController.php:80 src/Email/RequestController.php:209
 #, php-format
 msgid "%s settings saved successfully."
 msgstr "%s 设置已成功保存。"
@@ -1112,7 +1118,7 @@ msgstr "提供商引用需要提供商 ID。"
 msgid "A purchase request for this option from this email address is already awaiting review. You will get an email once it is reviewed."
 msgstr "来自此电子邮件地址的此选项购买请求已在等待审核。审核后您将收到一封电子邮件。"
 
-#: src/Email/RequestController.php:244
+#: src/Email/RequestController.php:249
 msgid "A recipient email address is required to send a test email."
 msgstr "发送测试邮件需要收件人电子邮件地址。"
 
@@ -1942,7 +1948,7 @@ msgstr "另一个 %s 正在安装、更新或移除；请稍后再试。"
 msgid "Another browser claimed the installer a moment ago."
 msgstr "另一个浏览器刚刚接管了安装程序。"
 
-#: src/Environments/Application/Update/UpdateRunner.php:344
+#: src/Environments/Application/Update/UpdateRunner.php:350
 msgid "Another update is running. Try again once it has ended."
 msgstr "另一个更新正在运行。请在其结束后再试。"
 
@@ -5519,7 +5525,7 @@ msgstr "完成"
 msgid "Finish installation"
 msgstr "完成安装"
 
-#: src/Environments/Application/Update/UpdateRunner.php:187
+#: src/Environments/Application/Update/UpdateRunner.php:193
 #, php-format
 msgid "Finishing with the new version (%s %ssmliser update finish)."
 msgstr "正在使用新版本完成（%s %ssmliser update finish）。"
@@ -6555,7 +6561,7 @@ msgstr "下载令牌签名无效。"
 msgid "Invalid duration"
 msgstr "无效的时长"
 
-#: src/Email/RequestController.php:58 src/Email/RequestController.php:131 src/Email/RequestController.php:260
+#: src/Email/RequestController.php:58 src/Email/RequestController.php:131 src/Email/RequestController.php:265
 msgid "Invalid email provider."
 msgstr "无效的电子邮件提供商。"
 
@@ -7885,6 +7891,12 @@ msgstr "暂无账户摘要数据"
 msgid "No PDF renderer is available: install the Imagick extension, Ghostscript or Poppler (pdftoppm)."
 msgstr "没有可用的 PDF 渲染器：请安装 Imagick 扩展、Ghostscript 或 Poppler（pdftoppm）。"
 
+#. translators: 1: PHP version such as 8.4, 2: environment variable name
+#: src/Core/Process/PhpCli.php:132
+#, php-format
+msgid "No PHP %1$s command-line binary was found. Set %2$s in .env to its full path, e.g. the path \"which php\" prints over SSH."
+msgstr "未找到 PHP %1$s 命令行程序。请在 .env 中将 %2$s 设为其完整路径，例如通过 SSH 运行“which php”输出的路径。"
+
 #: src/Server/DevServer.php:533
 msgid "No PHP command-line binary could be started (proc_open may be disabled)."
 msgstr "无法启动 PHP 命令行程序（proc_open 可能已被禁用）。"
@@ -8083,7 +8095,7 @@ msgstr "没有匹配的许可证"
 msgid "No messages found."
 msgstr "未找到消息。"
 
-#: src/Environments/Application/Update/UpdateRunner.php:421
+#: src/Environments/Application/Update/UpdateRunner.php:427
 msgid "No migration was pending: the database already has every registered migration."
 msgstr "没有待处理的迁移：数据库已包含所有已注册的迁移。"
 
@@ -8805,6 +8817,12 @@ msgstr "PHP Mail"
 msgid "PHP cannot connect to any supported database. Enable one of these extensions: mysqli (MySQL / MariaDB), pdo_pgsql (PostgreSQL) or sqlite3 (SQLite)."
 msgstr "PHP 无法连接到任何受支持的数据库。请启用以下扩展之一：mysqli（MySQL / MariaDB）、pdo_pgsql（PostgreSQL）或 sqlite3（SQLite）。"
 
+#. translators: %s: comma-separated PHP function names
+#: src/Core/Process/PhpCli.php:120
+#, php-format
+msgid "PHP cannot start programs on this server: enable %s in php.ini (disable_functions)."
+msgstr "此服务器上的 PHP 无法启动程序：请在 php.ini 中启用 %s（disable_functions）。"
+
 #: src/Environments/Application/Update/UpdateService.php:220
 #, php-format
 msgid "PHP cannot write to %s; the files are owned by another user."
@@ -9446,7 +9464,7 @@ msgstr "生产"
 msgid "Profile"
 msgstr "个人资料"
 
-#: src/Core/Process/Process.php:90
+#: src/Core/Process/Process.php:148
 msgid "Programs cannot be started from this PHP (proc_open is unavailable)."
 msgstr "此 PHP 无法启动程序（proc_open 不可用）。"
 
@@ -9470,7 +9488,7 @@ msgstr "提供商"
 msgid "Provider ID"
 msgstr "提供商 ID"
 
-#: src/Email/RequestController.php:122 src/Email/RequestController.php:237
+#: src/Email/RequestController.php:122 src/Email/RequestController.php:242
 msgid "Provider ID is required."
 msgstr "提供商 ID 为必填项。"
 
@@ -12018,7 +12036,7 @@ msgstr "测试邮件 — 您的邮件提供商工作正常"
 msgid "Test connection and continue"
 msgstr "测试连接并继续"
 
-#: src/Email/RequestController.php:274
+#: src/Email/RequestController.php:279
 #, php-format
 msgid "Test email sent successfully to %s via %s."
 msgstr "测试邮件已通过 %2$s 成功发送至 %1$s。"
@@ -12884,6 +12902,18 @@ msgstr "您账户的电子邮件地址已更改为 %s。有关您账户的电子
 msgid "The email provider \"%s\" does not exists. <a href=\"%s\">Go Back</a>"
 msgstr "邮件提供商“%s”不存在。<a href=\"%s\">返回</a>"
 
+#. translators: %s: path of the .env file
+#: src/Email/EmailProvidersRegistry.php:548
+#, php-format
+msgid "The email provider secrets could not be saved: the .env file \"%s\" does not exist."
+msgstr "无法保存邮件服务商的密钥：.env 文件“%s”不存在。"
+
+#. translators: %s: path of the .env file
+#: src/Email/EmailProvidersRegistry.php:564
+#, php-format
+msgid "The email provider secrets could not be saved: the web server cannot write to \"%s\"."
+msgstr "无法保存邮件服务商的密钥：Web 服务器无法写入“%s”。"
+
 #: src/Admin/ContentHandlers/OptionsPage.php:335
 msgid "The email provider used for all outgoing system emails. Configure individual providers using the cards below."
 msgstr "用于所有外发系统邮件的邮件提供商。请使用下方卡片配置各个提供商。"
@@ -13040,7 +13070,7 @@ msgstr "文件上传过程中出现意外错误。"
 msgid "The files of version %s, from %s. Kept for %d days, until the next update, or until you delete it."
 msgstr "版本 %s 的文件，来自 %s。保留 %d 天，直到下次更新或您将其删除。"
 
-#: src/Environments/Application/Update/UpdateRunner.php:377
+#: src/Environments/Application/Update/UpdateRunner.php:383
 msgid "The finish process could not be started."
 msgstr "无法启动完成流程。"
 
@@ -13611,7 +13641,7 @@ msgstr "定价层级不存在。"
 msgid "The pricing tier of this request was deleted, so no license can be issued from it. Reject the request instead."
 msgstr "此请求的定价层级已被删除，因此无法据此签发许可证。请改为拒绝该请求。"
 
-#: src/Core/Process/Process.php:97
+#: src/Core/Process/Process.php:155
 #, php-format
 msgid "The program \"%s\" could not be started."
 msgstr "无法启动程序“%s”。"
@@ -13670,7 +13700,7 @@ msgstr "不支持提供商“%s”。"
 msgid "The public assets are not published: %s"
 msgstr "公共资源未发布：%s"
 
-#: src/Environments/Application/Update/UpdateRunner.php:448
+#: src/Environments/Application/Update/UpdateRunner.php:454
 #, php-format
 msgid "The public assets could not be republished: %s Run `smliser installer link:assets --force`."
 msgstr "无法重新发布公共资源：%s 请运行 `smliser installer link:assets --force`。"
@@ -14891,7 +14921,7 @@ msgstr "此资源不存在。"
 msgid "This server can use: %s."
 msgstr "此服务器可以使用：%s。"
 
-#: src/Environments/Application/Update/UpdateRunner.php:182
+#: src/Environments/Application/Update/UpdateRunner.php:187
 msgid "This server cannot start a new PHP process; the update finishes on the next request to the site."
 msgstr "此服务器无法启动新的 PHP 进程；更新将在下一次访问站点时完成。"
 

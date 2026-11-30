@@ -11,7 +11,7 @@ declare( strict_types=1 );
 namespace SmartLicenseServer\Background;
 
 use SmartLicenseServer\Core\URL;
-use SmartLicenseServer\Environments\Application\Update\PhpCli;
+use SmartLicenseServer\Core\Process\PhpCli;
 
 /**
  * How background work can run on this server, which way it runs now, and
@@ -476,7 +476,7 @@ final class BackgroundSetup {
 			return [ sprintf( smliser__( '%s is the PHP %s command-line binary on this server, the same version this site runs on.' ), $env['php'], $version ) ];
 		}
 
-		return [
+		$notes = [
 			sprintf(
 				smliser__( 'The PHP %s command-line binary could not be located from here, so the commands use "php". If "php -v" on this server shows another version, replace it with the path your host gives for PHP %s (for example /usr/local/bin/ea-php%d%d on cPanel).' ),
 				$version,
@@ -485,6 +485,14 @@ final class BackgroundSetup {
 				PHP_MINOR_VERSION
 			),
 		];
+
+		$reason = PhpCli::failure_reason();
+
+		if ( null !== $reason ) {
+			$notes[] = $reason;
+		}
+
+		return $notes;
 	}
 
 	/**

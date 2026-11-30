@@ -13,7 +13,7 @@ namespace SmartLicenseServer\Server;
 
 use SmartLicenseServer\Core\Process\PhpRuntime;
 use SmartLicenseServer\Core\Process\Process;
-use SmartLicenseServer\Environments\Application\Update\PhpCli;
+use SmartLicenseServer\Core\Process\PhpCli;
 use SmartLicenseServer\Exceptions\ServerException;
 use SmartLicenseServer\FileSystem\FileSystem;
 
@@ -530,7 +530,7 @@ final class DevServer {
 		$php = PhpCli::find();
 
 		if ( null === $php ) {
-			throw new ServerException( smliser__( 'No PHP command-line binary could be started (proc_open may be disabled).' ) );
+			throw new ServerException( PhpCli::failure_reason() ?? smliser__( 'No PHP command-line binary could be started (proc_open may be disabled).' ) );
 		}
 
 		return $php;

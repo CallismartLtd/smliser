@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-30 09:56+0000\n"
+"POT-Creation-Date: 2026-11-30 11:41+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Italiano (Italia)\n"
 "Language: it_IT\n"
@@ -131,7 +131,7 @@ msgstr "\"%s\" non è uno slug di app valido."
 msgid "\"%s\" is not a valid app type."
 msgstr "\"%s\" non è un tipo di app valido."
 
-#: src/Email/RequestController.php:251
+#: src/Email/RequestController.php:256
 #, php-format
 msgid "\"%s\" is not a valid email address."
 msgstr "\"%s\" non è un indirizzo email valido."
@@ -247,6 +247,12 @@ msgstr "%1$s è più grande di %2$s."
 #, javascript-format
 msgid "%1$s is not an accepted type (%2$s)."
 msgstr "%1$s non è un tipo accettato (%2$s)."
+
+#. translators: 1: environment variable name, 2: configured path, 3: PHP version such as 8.4
+#: src/Core/Process/PhpCli.php:125
+#, php-format
+msgid "%1$s is set to \"%2$s\", but that is not a PHP %3$s command-line binary."
+msgstr "%1$s è impostato su \"%2$s\", ma non è un binario da riga di comando di PHP %3$s."
 
 #. translators: 1: database name. 2: PHP extension names.
 #: src/Environments/Application/Installation/AppInstaller.php:361
@@ -398,7 +404,7 @@ msgstr "%d registrati"
 msgid "%d scheduled task(s) recorded an error on their last run."
 msgstr "%d attività pianificate hanno registrato un errore nell’ultima esecuzione."
 
-#: src/Background/BackgroundSetup.php:516
+#: src/Background/BackgroundSetup.php:524
 #, php-format
 msgid "%d task(s), %d job(s) in %ss"
 msgstr "%d attività, %d job in %ss"
@@ -768,7 +774,7 @@ msgstr "%s possiede %d app, comprese quelle nel cestino. Eliminale o spostale a 
 msgid "%s renamed from \"%s\" to \"%s\"."
 msgstr "%s rinominato da \"%s\" a \"%s\"."
 
-#: src/Email/EmailProvidersRegistry.php:117
+#: src/Email/EmailProvidersRegistry.php:128
 #, php-format
 msgid "%s requires %s on first bootstrap."
 msgstr "%s richiede %s al primo avvio."
@@ -788,7 +794,7 @@ msgstr "%s salvato correttamente."
 msgid "%s settings reset successfully."
 msgstr "Impostazioni di %s reimpostate correttamente."
 
-#: src/Cache/CacheRequestController.php:80 src/Email/RequestController.php:204
+#: src/Cache/CacheRequestController.php:80 src/Email/RequestController.php:209
 #, php-format
 msgid "%s settings saved successfully."
 msgstr "Impostazioni di %s salvate correttamente."
@@ -1113,7 +1119,7 @@ msgstr "Un riferimento al provider richiede un ID provider."
 msgid "A purchase request for this option from this email address is already awaiting review. You will get an email once it is reviewed."
 msgstr "Una richiesta di acquisto per questa opzione da questo indirizzo email è già in attesa di revisione. Riceverai un’email una volta esaminata."
 
-#: src/Email/RequestController.php:244
+#: src/Email/RequestController.php:249
 msgid "A recipient email address is required to send a test email."
 msgstr "Per inviare un’email di prova è necessario un indirizzo email del destinatario."
 
@@ -1943,7 +1949,7 @@ msgstr "Un altro %s è in fase di installazione, aggiornamento o rimozione; ripr
 msgid "Another browser claimed the installer a moment ago."
 msgstr "Un altro browser ha preso il controllo dell’installazione poco fa."
 
-#: src/Environments/Application/Update/UpdateRunner.php:344
+#: src/Environments/Application/Update/UpdateRunner.php:350
 msgid "Another update is running. Try again once it has ended."
 msgstr "È in corso un altro aggiornamento. Riprova quando sarà terminato."
 
@@ -5520,7 +5526,7 @@ msgstr "Fine"
 msgid "Finish installation"
 msgstr "Completa installazione"
 
-#: src/Environments/Application/Update/UpdateRunner.php:187
+#: src/Environments/Application/Update/UpdateRunner.php:193
 #, php-format
 msgid "Finishing with the new version (%s %ssmliser update finish)."
 msgstr "Completamento con la nuova versione (%s %ssmliser update finish)."
@@ -6557,7 +6563,7 @@ msgstr "Firma del token di download non valida."
 msgid "Invalid duration"
 msgstr "Durata non valida"
 
-#: src/Email/RequestController.php:58 src/Email/RequestController.php:131 src/Email/RequestController.php:260
+#: src/Email/RequestController.php:58 src/Email/RequestController.php:131 src/Email/RequestController.php:265
 msgid "Invalid email provider."
 msgstr "Provider email non valido."
 
@@ -7887,6 +7893,12 @@ msgstr "Nessun dato di riepilogo dell’account disponibile"
 msgid "No PDF renderer is available: install the Imagick extension, Ghostscript or Poppler (pdftoppm)."
 msgstr "Nessun renderer PDF disponibile: installa l’estensione Imagick, Ghostscript o Poppler (pdftoppm)."
 
+#. translators: 1: PHP version such as 8.4, 2: environment variable name
+#: src/Core/Process/PhpCli.php:132
+#, php-format
+msgid "No PHP %1$s command-line binary was found. Set %2$s in .env to its full path, e.g. the path \"which php\" prints over SSH."
+msgstr "Nessun binario da riga di comando di PHP %1$s trovato. Imposta %2$s nel file .env con il suo percorso completo, ad esempio quello che \"which php\" mostra via SSH."
+
 #: src/Server/DevServer.php:533
 msgid "No PHP command-line binary could be started (proc_open may be disabled)."
 msgstr "Impossibile avviare un binario PHP da riga di comando (proc_open potrebbe essere disattivato)."
@@ -8085,7 +8097,7 @@ msgstr "Nessuna licenza corrispondente"
 msgid "No messages found."
 msgstr "Nessun messaggio trovato."
 
-#: src/Environments/Application/Update/UpdateRunner.php:421
+#: src/Environments/Application/Update/UpdateRunner.php:427
 msgid "No migration was pending: the database already has every registered migration."
 msgstr "Nessuna migrazione in sospeso: il database ha già tutte le migrazioni registrate."
 
@@ -8808,6 +8820,12 @@ msgstr "PHP Mail"
 msgid "PHP cannot connect to any supported database. Enable one of these extensions: mysqli (MySQL / MariaDB), pdo_pgsql (PostgreSQL) or sqlite3 (SQLite)."
 msgstr "PHP non riesce a connettersi a nessun database supportato. Abilita una di queste estensioni: mysqli (MySQL / MariaDB), pdo_pgsql (PostgreSQL) o sqlite3 (SQLite)."
 
+#. translators: %s: comma-separated PHP function names
+#: src/Core/Process/PhpCli.php:120
+#, php-format
+msgid "PHP cannot start programs on this server: enable %s in php.ini (disable_functions)."
+msgstr "PHP non può avviare programmi su questo server: abilita %s in php.ini (disable_functions)."
+
 #: src/Environments/Application/Update/UpdateService.php:220
 #, php-format
 msgid "PHP cannot write to %s; the files are owned by another user."
@@ -9449,7 +9467,7 @@ msgstr "Produzione"
 msgid "Profile"
 msgstr "Profilo"
 
-#: src/Core/Process/Process.php:90
+#: src/Core/Process/Process.php:148
 msgid "Programs cannot be started from this PHP (proc_open is unavailable)."
 msgstr "Questo PHP non può avviare programmi (proc_open non è disponibile)."
 
@@ -9473,7 +9491,7 @@ msgstr "Provider"
 msgid "Provider ID"
 msgstr "ID provider"
 
-#: src/Email/RequestController.php:122 src/Email/RequestController.php:237
+#: src/Email/RequestController.php:122 src/Email/RequestController.php:242
 msgid "Provider ID is required."
 msgstr "L’ID del provider è obbligatorio."
 
@@ -12021,7 +12039,7 @@ msgstr "Email di prova — Il tuo provider email funziona"
 msgid "Test connection and continue"
 msgstr "Testa la connessione e continua"
 
-#: src/Email/RequestController.php:274
+#: src/Email/RequestController.php:279
 #, php-format
 msgid "Test email sent successfully to %s via %s."
 msgstr "Email di prova inviata correttamente a %s tramite %s."
@@ -12887,6 +12905,18 @@ msgstr "L’indirizzo email del tuo account è stato cambiato in %s. Le email su
 msgid "The email provider \"%s\" does not exists. <a href=\"%s\">Go Back</a>"
 msgstr "Il provider email \"%s\" non esiste. <a href=\"%s\">Torna indietro</a>"
 
+#. translators: %s: path of the .env file
+#: src/Email/EmailProvidersRegistry.php:548
+#, php-format
+msgid "The email provider secrets could not be saved: the .env file \"%s\" does not exist."
+msgstr "Impossibile salvare i segreti del provider email: il file .env \"%s\" non esiste."
+
+#. translators: %s: path of the .env file
+#: src/Email/EmailProvidersRegistry.php:564
+#, php-format
+msgid "The email provider secrets could not be saved: the web server cannot write to \"%s\"."
+msgstr "Impossibile salvare i segreti del provider email: il server web non può scrivere in \"%s\"."
+
 #: src/Admin/ContentHandlers/OptionsPage.php:335
 msgid "The email provider used for all outgoing system emails. Configure individual providers using the cards below."
 msgstr "Il provider email usato per tutte le email di sistema in uscita. Configura i singoli provider con le schede qui sotto."
@@ -13043,7 +13073,7 @@ msgstr "Il caricamento del file ha riscontrato un errore imprevisto."
 msgid "The files of version %s, from %s. Kept for %d days, until the next update, or until you delete it."
 msgstr "I file della versione %s, del %s. Conservati per %d giorni, fino al prossimo aggiornamento o finché non li elimini."
 
-#: src/Environments/Application/Update/UpdateRunner.php:377
+#: src/Environments/Application/Update/UpdateRunner.php:383
 msgid "The finish process could not be started."
 msgstr "Impossibile avviare il processo di completamento."
 
@@ -13614,7 +13644,7 @@ msgstr "Il livello di prezzo non esiste."
 msgid "The pricing tier of this request was deleted, so no license can be issued from it. Reject the request instead."
 msgstr "Il livello di prezzo di questa richiesta è stato eliminato, quindi non può essere emessa alcuna licenza. Rifiuta invece la richiesta."
 
-#: src/Core/Process/Process.php:97
+#: src/Core/Process/Process.php:155
 #, php-format
 msgid "The program \"%s\" could not be started."
 msgstr "Impossibile avviare il programma \"%s\"."
@@ -13673,7 +13703,7 @@ msgstr "Il provider \"%s\" non è supportato."
 msgid "The public assets are not published: %s"
 msgstr "Le risorse pubbliche non sono pubblicate: %s"
 
-#: src/Environments/Application/Update/UpdateRunner.php:448
+#: src/Environments/Application/Update/UpdateRunner.php:454
 #, php-format
 msgid "The public assets could not be republished: %s Run `smliser installer link:assets --force`."
 msgstr "Impossibile ripubblicare le risorse pubbliche: %s Esegui `smliser installer link:assets --force`."
@@ -14894,7 +14924,7 @@ msgstr "Questa risorsa non esiste."
 msgid "This server can use: %s."
 msgstr "Questo server può usare: %s."
 
-#: src/Environments/Application/Update/UpdateRunner.php:182
+#: src/Environments/Application/Update/UpdateRunner.php:187
 msgid "This server cannot start a new PHP process; the update finishes on the next request to the site."
 msgstr "Questo server non può avviare un nuovo processo PHP; l’aggiornamento terminerà alla prossima richiesta al sito."
 

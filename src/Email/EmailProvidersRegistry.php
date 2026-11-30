@@ -28,7 +28,10 @@ use InvalidArgumentException;
 use Override;
 use SmartLicenseServer\Contracts\AbstractRegistry;
 use SmartLicenseServer\Core\Container\Container;
+use SmartLicenseServer\Core\DotEnv;
 use SmartLicenseServer\Core\URLManager;
+use SmartLicenseServer\Environments\Application\Installation\EnvFileWriter;
+use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\SettingsAPI\Settings;
 
 /**
@@ -49,6 +52,13 @@ class EmailProvidersRegistry  extends AbstractRegistry {
 	protected Settings $settings;
 
 	protected URLManager $urlmanager;
+
+	/**
+	 * Filesystem API, for writing .env.
+	 *
+	 * @var FileSystem
+	 */
+	protected FileSystem $filesystem;
 
 	/**
 	 * Singleton instance.
@@ -95,6 +105,7 @@ class EmailProvidersRegistry  extends AbstractRegistry {
 	private function __construct( protected Container $container ) {
 		$this->settings   = $container->get( Settings::class );
 		$this->urlmanager = $container->get( URLManager::class );
+		$this->filesystem = $container->get( FileSystem::class );
 
 	}
 
@@ -230,13 +241,152 @@ class EmailProvidersRegistry  extends AbstractRegistry {
 	|---------------------
 	| OPTIONS PERSISTENCE
 	|---------------------
+	|
+	| Secrets (passwords, API keys, tokens, AWS keys) live in the .env file,
+	| written with EnvFileWriter under the names .env.example documents, so
+	| they are never stored in the database. Everything else is stored in
+	| the settings table; a setting that was never saved there falls back
+	| to its .env entry, so a site configured through .env works as is.
+	|
+	| .env is read again from disk (once per request) rather than taken from
+	| $_ENV: DotEnv::load() puts values into the process environment, which
+	| PHP-FPM workers keep between requests, so a key just saved would
+	| otherwise only reach some workers.
 	*/
 
 	/**
-	 * Return a persisted option value for a provider.
+	 * .env names of the settings .env.example documents, by provider ID.
 	 *
-	 * Results are cached in memory for the duration of the request.
-	 * The cache is keyed by provider ID and busted on write.
+	 * @var array<string, array<string, string>>
+	 */
+	const ENV_KEYS = [
+		'smtp'       => [
+			'host'       => 'SMLISER_SMTP_HOST',
+			'port'       => 'SMLISER_SMTP_PORT',
+			'username'   => 'SMLISER_SMTP_USERNAME',
+			'password'   => 'SMLISER_SMTP_PASSWORD',
+			'encryption' => 'SMLISER_SMTP_ENCRYPTION',
+			'from_email' => 'SMLISER_SMTP_FROM_ADDRESS',
+			'from_name'  => 'SMLISER_SMTP_FROM_NAME',
+		],
+		'brevo'      => [ 'api_key' => 'SMLISER_BREVO_API_KEY' ],
+		'sendgrid'   => [ 'api_key' => 'SMLISER_SENDGRID_API_KEY' ],
+		'mailgun'    => [
+			'api_key' => 'SMLISER_MAILGUN_API_KEY',
+			'domain'  => 'SMLISER_MAILGUN_DOMAIN',
+		],
+		'postmark'   => [ 'server_token' => 'SMLISER_POSTMARK_SERVER_TOKEN' ],
+		'resend'     => [ 'api_key' => 'SMLISER_RESEND_API_KEY' ],
+		'amazon_ses' => [
+			'access_key' => 'SMLISER_AWS_ACCESS_KEY_ID',
+			'secret_key' => 'SMLISER_AWS_SECRET_ACCESS_KEY',
+			'region'     => 'SMLISER_AWS_DEFAULT_REGION',
+		],
+	];
+
+	/**
+	 * Settings that are secrets besides the "password" fields of a schema.
+	 *
+	 * @var array<string, list<string>>
+	 */
+	const EXTRA_SECRETS = [
+		'amazon_ses' => [ 'access_key' ],
+	];
+
+	/**
+	 * Path of the .env file secrets are written to.
+	 *
+	 * @var string
+	 */
+	protected string $env_file = '';
+
+	/**
+	 * Parsed .env values for this request; null until read.
+	 *
+	 * @var array<string, mixed>|null
+	 */
+	protected ?array $env_values = null;
+
+	/**
+	 * Use another .env file (tests, hosts that keep it elsewhere).
+	 *
+	 * @param string $path
+	 * @return static
+	 */
+	public function use_env_file( string $path ) : static {
+		$this->env_file   = $path;
+		$this->env_values = null;
+
+		return $this;
+	}
+
+	/**
+	 * The .env file secrets are written to.
+	 *
+	 * @return string
+	 */
+	public function env_file() : string {
+		if ( '' === $this->env_file && \defined( 'SMLISER_ROOT' ) ) {
+			$this->env_file = \SMLISER_ROOT . '.env';
+		}
+
+		return $this->env_file;
+	}
+
+	/**
+	 * Whether a provider setting is a secret kept in .env.
+	 *
+	 * @param string $provider_id
+	 * @param string $option_name
+	 * @return bool
+	 */
+	public static function is_secret( string $provider_id, string $option_name ) : bool {
+		if ( in_array( $option_name, static::EXTRA_SECRETS[ $provider_id ] ?? [], true ) ) {
+			return true;
+		}
+
+		$class = static::instance()->get( $provider_id );
+
+		if ( null === $class ) {
+			return false;
+		}
+
+		return 'password' === ( $class::get_settings_schema()[ $option_name ]['type'] ?? null );
+	}
+
+	/**
+	 * The .env name of a provider setting, or null when it has none.
+	 *
+	 * Secrets of providers .env.example does not list (third-party
+	 * providers) get SMLISER_EMAIL_<PROVIDER>_<SETTING>.
+	 *
+	 * @param string $provider_id
+	 * @param string $option_name
+	 * @return string|null
+	 */
+	public static function env_key( string $provider_id, string $option_name ) : ?string {
+		$known = static::ENV_KEYS[ $provider_id ][ $option_name ] ?? null;
+
+		if ( null !== $known ) {
+			return $known;
+		}
+
+		if ( ! static::is_secret( $provider_id, $option_name ) ) {
+			return null;
+		}
+
+		$name = strtoupper( (string) preg_replace( '/[^A-Za-z0-9]+/', '_', $provider_id . '_' . $option_name ) );
+
+		return 'SMLISER_EMAIL_' . trim( $name, '_' );
+	}
+
+	/**
+	 * Return a provider setting.
+	 *
+	 * Secrets come from .env, or from the database for a site that saved
+	 * them there before they moved to .env (the next save moves them).
+	 * Other settings come from the database, or from .env when they were
+	 * never saved.
 	 *
 	 * @param string $provider_id
 	 * @param string $option_name
@@ -244,58 +394,222 @@ class EmailProvidersRegistry  extends AbstractRegistry {
 	 * @return mixed
 	 */
 	public static function get_option( string $provider_id, string $option_name, $default = null ) : mixed {
-		if ( ! isset( static::$settings_store[ $provider_id ] ) ) {
-			$all_options                            = static::instance()->settings->get( static::SETTINGS_KEY, [] );
-			static::$settings_store[ $provider_id ] = $all_options[ $provider_id ] ?? [];
+		$stored  = static::stored_options( $provider_id );
+		$env_key = static::env_key( $provider_id, $option_name );
+		$env     = null === $env_key ? null : static::instance()->env_value( $env_key );
+
+		if ( static::is_secret( $provider_id, $option_name ) ) {
+			if ( null !== $env && '' !== $env ) {
+				return $env;
+			}
+
+			return $stored[ $option_name ] ?? $default;
 		}
 
-		return static::$settings_store[$provider_id][ $option_name ] ?? $default;
+		if ( array_key_exists( $option_name, $stored ) ) {
+			return $stored[ $option_name ];
+		}
+
+		if ( null !== $env && '' !== $env ) {
+			return static::from_env( $provider_id, $option_name, $env );
+		}
+
+		return $default;
 	}
 
 	/**
-	 * Persist an option value for a provider.
+	 * Persist one provider setting.
 	 *
 	 * @param string $provider_id
 	 * @param string $option_name
 	 * @param mixed  $value
 	 * @return bool
+	 * @throws \RuntimeException When a secret cannot be written to .env.
 	 */
 	public static function update_option( string $provider_id, string $option_name, mixed $value ) : bool {
-		$settings    = static::instance()->settings;
-		$all_options = $settings->get( static::SETTINGS_KEY, [] );
+		$settings = static::stored_options( $provider_id );
 
-		if ( ! is_array( $all_options ) ) {
-			$all_options = [];
+		if ( static::is_secret( $provider_id, $option_name ) ) {
+			static::instance()->write_env( [ static::env_key( $provider_id, $option_name ) => static::to_env_string( $value ) ] );
+			unset( $settings[ $option_name ] );
+		} else {
+			$settings[ $option_name ] = $value;
 		}
 
-		$all_options[ $provider_id ][ $option_name ] = $value;
-
-		$saved = $settings->set( static::SETTINGS_KEY, $all_options );
-
-		if ( $saved ) {
-			// Bust the cache for this adapter so the next get_option() reads fresh data.
-			unset( static::$settings_store[ $provider_id ] );
-		}
-
-		return $saved;
+		return static::store_options( $provider_id, $settings );
 	}
 
 	/**
-	 * Persist all settings for a provider at once.
+	 * Persist all settings for a provider at once: secrets to .env, the rest to the database.
 	 *
-	 * More efficient than calling update_option() per key when saving
-	 * an entire settings form submission.
+	 * Secrets are written first; when .env cannot be written nothing is saved.
+	 *
+	 * @param string               $provider_id
+	 * @param array<string, mixed> $settings
+	 * @return bool
+	 * @throws \RuntimeException When the secrets cannot be written to .env.
+	 */
+	public static function update_provider_settings( string $provider_id, array $settings ) : bool {
+		$secrets = [];
+
+		foreach ( $settings as $key => $value ) {
+			if ( static::is_secret( $provider_id, (string) $key ) ) {
+				$secrets[ (string) static::env_key( $provider_id, (string) $key ) ] = static::to_env_string( $value );
+				unset( $settings[ $key ] );
+			}
+		}
+
+		if ( [] !== $secrets ) {
+			static::instance()->write_env( $secrets );
+		}
+
+		return static::store_options( $provider_id, $settings );
+	}
+
+	/**
+	 * A provider's settings as stored in the database.
+	 *
+	 * Cached in memory for the request; busted on write.
+	 *
+	 * @param string $provider_id
+	 * @return array<string, mixed>
+	 */
+	protected static function stored_options( string $provider_id ) : array {
+		if ( ! isset( static::$settings_store[ $provider_id ] ) ) {
+			$all_options                            = static::instance()->settings->get( static::SETTINGS_KEY, [] );
+			static::$settings_store[ $provider_id ] = is_array( $all_options[ $provider_id ] ?? null ) ? $all_options[ $provider_id ] : [];
+		}
+
+		return static::$settings_store[ $provider_id ];
+	}
+
+	/**
+	 * Replace a provider's settings in the database.
 	 *
 	 * @param string               $provider_id
 	 * @param array<string, mixed> $settings
 	 * @return bool
 	 */
-	public static function update_provider_settings( string $provider_id, array $settings ) : bool {
-		$storage                     = static::instance()->settings;
-		$all_options                 = (array) $storage->get( static::SETTINGS_KEY, [] );
+	protected static function store_options( string $provider_id, array $settings ) : bool {
+		$storage     = static::instance()->settings;
+		$all_options = $storage->get( static::SETTINGS_KEY, [] );
+
+		if ( ! is_array( $all_options ) ) {
+			$all_options = [];
+		}
+
 		$all_options[ $provider_id ] = $settings;
-		
-		return $storage->set( static::SETTINGS_KEY, $all_options );
+
+		$saved = $storage->set( static::SETTINGS_KEY, $all_options );
+
+		// Bust the cache so the next read sees what was written.
+		unset( static::$settings_store[ $provider_id ] );
+
+		return $saved;
+	}
+
+	/**
+	 * A value from .env, falling back to the process environment.
+	 *
+	 * @param string $key
+	 * @return string|null Null when it is set nowhere.
+	 */
+	protected function env_value( string $key ) : ?string {
+		if ( null === $this->env_values ) {
+			$file             = $this->env_file();
+			$this->env_values = ( '' !== $file && is_file( $file ) )
+				? ( new DotEnv( dirname( $file ) ) )->parse( basename( $file ) )
+				: [];
+		}
+
+		if ( array_key_exists( $key, $this->env_values ) ) {
+			return static::to_env_string( $this->env_values[ $key ] );
+		}
+
+		$value = $_ENV[ $key ] ?? getenv( $key );
+
+		return false === $value || null === $value ? null : static::to_env_string( $value );
+	}
+
+	/**
+	 * Write values to .env, keeping its comments and order, and to this process's environment.
+	 *
+	 * @param array<string, string> $values .env name => value.
+	 * @return void
+	 * @throws \RuntimeException When .env does not exist or cannot be written.
+	 */
+	protected function write_env( array $values ) : void {
+		$file = $this->env_file();
+
+		if ( '' === $file || ! $this->filesystem->is_file( $file ) ) {
+			throw new \RuntimeException(
+				sprintf(
+					/* translators: %s: path of the .env file */
+					smliser__( 'The email provider secrets could not be saved: the .env file "%s" does not exist.' ),
+					$file
+				)
+			);
+		}
+
+		try {
+			$saved = ( new EnvFileWriter( $file, $this->filesystem ) )->set_multiple( $values )->save();
+		} catch ( \RuntimeException ) {
+			$saved = false;
+		}
+
+		if ( ! $saved ) {
+			throw new \RuntimeException(
+				sprintf(
+					/* translators: %s: path of the .env file */
+					smliser__( 'The email provider secrets could not be saved: the web server cannot write to "%s".' ),
+					$file
+				)
+			);
+		}
+
+		foreach ( $values as $key => $value ) {
+			$_ENV[ $key ]    = $value;
+			$_SERVER[ $key ] = $value;
+			putenv( "{$key}={$value}" );
+		}
+
+		$this->env_values = null;
+	}
+
+	/**
+	 * Turn an .env value into a provider setting.
+	 *
+	 * @param string $provider_id
+	 * @param string $option_name
+	 * @param string $value
+	 * @return mixed
+	 */
+	protected static function from_env( string $provider_id, string $option_name, string $value ) : mixed {
+		if ( 'smtp' === $provider_id && 'encryption' === $option_name && 'none' === strtolower( $value ) ) {
+			return '';
+		}
+
+		if ( 'smtp' === $provider_id && 'port' === $option_name ) {
+			return (int) $value;
+		}
+
+		return $value;
+	}
+
+	/**
+	 * A setting or parsed .env value as the string .env holds.
+	 *
+	 * @param mixed $value
+	 * @return string
+	 */
+	protected static function to_env_string( mixed $value ) : string {
+		return match ( true ) {
+			true === $value  => 'true',
+			false === $value => 'false',
+			null === $value  => '',
+			is_scalar( $value ) => (string) $value,
+			default          => '',
+		};
 	}
 
 	/**

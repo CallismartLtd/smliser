@@ -30,24 +30,48 @@ final class Process {
 	private const COMMON_DIRS = [ '/usr/local/bin', '/usr/bin', '/bin', '/opt/homebrew/bin', '/opt/local/bin' ];
 
 	/**
-	 * Whether this PHP can start programs at all (proc_open() exists and is not disabled).
+	 * Functions run() needs. Hosting panels disable them as a group
+	 * (DirectAdmin's PHP hardening lists proc_open and proc_close), and since
+	 * PHP 8 a disabled function does not exist, so calling it is a fatal
+	 * error: every one must be there, not just proc_open.
+	 *
+	 * @var list<string>
+	 */
+	private const REQUIRED_FUNCTIONS = [ 'proc_open', 'proc_close', 'proc_get_status', 'proc_terminate' ];
+
+	/**
+	 * Whether this PHP can start programs at all (every function run() needs exists and is not disabled).
 	 *
 	 * @return bool
 	 */
 	public static function can_run() : bool {
-		if ( ! function_exists( 'proc_open' ) ) {
-			return false;
+		return [] === self::missing_functions();
+	}
+
+	/**
+	 * The functions run() needs that are missing or disabled.
+	 *
+	 * @return list<string>
+	 */
+	public static function missing_functions() : array {
+		$disabled = array_map( 'trim', explode( ',', (string) ini_get( 'disable_functions' ) ) );
+		$missing  = [];
+
+		foreach ( self::REQUIRED_FUNCTIONS as $function ) {
+			if ( ! function_exists( $function ) || in_array( $function, $disabled, true ) ) {
+				$missing[] = $function;
+			}
 		}
 
-		$disabled = array_map( 'trim', explode( ',', (string) ini_get( 'disable_functions' ) ) );
-
-		return ! in_array( 'proc_open', $disabled, true );
+		return $missing;
 	}
 
 	/**
 	 * The path of the first program found by one of the names.
 	 *
-	 * Searches PATH, then COMMON_DIRS. On Windows a name is also tried with ".exe".
+	 * Searches PATH, then COMMON_DIRS. On Windows a name is also tried with
+	 * ".exe". Under open_basedir the file checks fail even for programs that
+	 * exist, so "which" (which open_basedir does not limit) is asked instead.
 	 *
 	 * @param string ...$names Program names, most preferred first, e.g. "gs".
 	 * @return string|null Null when none is found or programs cannot be run.
@@ -57,18 +81,52 @@ final class Process {
 			return null;
 		}
 
-		$dirs = array_unique( array_filter( array_merge( explode( PATH_SEPARATOR, (string) getenv( 'PATH' ) ), self::COMMON_DIRS ) ) );
+		$path = (string) ( getenv( 'PATH' ) ?: ( $_SERVER['PATH'] ?? '' ) );
+		$dirs = array_unique( array_filter( array_merge( explode( PATH_SEPARATOR, $path ), self::COMMON_DIRS ) ) );
 
 		foreach ( $names as $name ) {
 			foreach ( $dirs as $dir ) {
 				foreach ( '\\' === DIRECTORY_SEPARATOR ? [ $name . '.exe', $name ] : [ $name ] as $file ) {
-					$path = rtrim( $dir, '/\\' ) . DIRECTORY_SEPARATOR . $file;
+					$candidate = rtrim( $dir, '/\\' ) . DIRECTORY_SEPARATOR . $file;
 
-					if ( @is_file( $path ) && @is_executable( $path ) ) {
-						return $path;
+					if ( @is_file( $candidate ) && @is_executable( $candidate ) ) {
+						return $candidate;
 					}
 				}
 			}
+		}
+
+		if ( '' !== (string) ini_get( 'open_basedir' ) && '\\' !== DIRECTORY_SEPARATOR ) {
+			foreach ( $names as $name ) {
+				$found = self::which( $name, $dirs );
+
+				if ( null !== $found ) {
+					return $found;
+				}
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Ask "which" for a program's path, searching the given directories.
+	 *
+	 * @param string   $name Program name.
+	 * @param string[] $dirs Directories to search.
+	 * @return string|null
+	 */
+	private static function which( string $name, array $dirs ) : ?string {
+		if ( 1 !== preg_match( '/^[A-Za-z0-9._+-]+$/', $name ) ) {
+			return null;
+		}
+
+		// env sets PATH for "which" (FPM's own PATH is often empty) and finds it there.
+		$result = self::run( [ '/usr/bin/env', 'PATH=' . implode( ':', $dirs ), 'which', $name ], 5 );
+		$found  = trim( strtok( $result['output'], "\n" ) ?: '' );
+
+		if ( 0 === $result['exit_code'] && str_starts_with( $found, '/' ) ) {
+			return $found;
 		}
 
 		return null;

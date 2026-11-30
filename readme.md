@@ -328,8 +328,11 @@ Keep `.env` out of version control and readable only by the user that runs the a
 | Errors | `SMLISER_DEBUG`, `SMLISER_DISPLAY_ERRORS`, `SMLISER_ERROR_LOG_PATH` | Keep debug and displayed errors off in production. The log defaults to `storage/logs/error.log`. |
 | | `SMLISER_SCRIPT_DEBUG` | Serves the readable JS/CSS instead of the minified copies. Set it to `true` when running from an unbuilt source checkout, where the minified files don't exist. |
 | CLI | `SMLISER_CLI_LOGO` | Banner logo: `auto` (default), `large`, `monospaced`, `short` or `none`. |
+| PHP | `SMLISER_PHP_BINARY` | Full path to the PHP command-line binary used for updates, the queue worker and the dev server. Leave blank to find it automatically; set it when **Tools → Background Processing** or the update page says none was found (e.g. `/usr/local/php84/bin/php` on DirectAdmin). It must be the version the site runs on. Starting it needs `proc_open`, `proc_close`, `proc_get_status` and `proc_terminate` enabled. |
 
 The email provider and cache adapter in `.env` are the startup defaults and the fallback: administrators can choose others under **Settings → Email** and **Settings → Cache**, and the `.env` values are used again if those stop working.
+
+Saving an email provider under **Settings → Email** writes its secrets (password, API key, token, AWS keys) to `.env`, never to the database, so the web server must be able to write `.env`. Its other settings go to the database; until they are first saved, the provider's `.env` entries above are used.
 
 ### Admin settings
 

@@ -220,6 +220,31 @@ class CommandRegistry extends AbstractRegistry {
 	 * @param array<class-string<CommandInterface>> $classes
 	 * @return static Fluent.
 	 */
+	/**
+	 * Register a custom command under its name().
+	 *
+	 * AbstractRegistry::add() keys entries by get_id(), which commands do not
+	 * have, so every custom registration failed. Core commands still win
+	 * over a custom one of the same name.
+	 *
+	 * @param class-string<CommandInterface> $class_string
+	 * @return static
+	 * @throws InvalidArgumentException When the class is not a command.
+	 */
+	#[\Override]
+	public function add( string $class_string ) : static {
+		$this->ensure_core();
+		$this->assert_implements_interface( $class_string );
+
+		$name = $class_string::name();
+
+		if ( ! isset( $this->core[ $name ] ) ) {
+			$this->custom[ $name ] = $class_string;
+		}
+
+		return $this;
+	}
+
 	public function register_many( array $classes ) : static {
 		foreach ( $classes as $class ) {
 			$this->add( $class );

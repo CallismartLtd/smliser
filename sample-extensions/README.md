@@ -1,41 +1,82 @@
-# Sample marketplace extensions
+# Example extensions
 
-These two extensions are intentionally small and safe to use for marketplace
-testing. Each package has a unique route so you can confirm when it is enabled.
+Two small extensions that show how a Smart License Server extension is built,
+and let you try installing, enabling, depending on, disabling and removing
+one. They change no data.
 
-## Publish
+| Extension | What it adds |
+|---|---|
+| [`example-greeter`](example-greeter) | A public text page at `/example-greeter/hello`. |
+| [`example-greeter-addon`](example-greeter-addon) | A page at `/example-greeter/addon` that uses a class from `example-greeter`, which it declares in `depends`. |
 
-Create two hosted apps with app type `smliser-extension`, using the matching
-slugs below. Upload the package ZIP from `packages/` and its matching
-`app.json` from `marketplace-metadata/<slug>/`:
+## How an extension is laid out
 
-- `marketplace-test-greeter` — standalone extension.
-- `marketplace-test-greeter-addon` — depends on the greeter extension.
+```
+example-greeter/
+  extension.json   slug, name, version, entry class, PSR-4 namespace, source folder
+  src/             PHP classes; the entry class implements ExtensionInterface
+```
 
-The ZIP contains a single top-level folder named after its slug, as required by
-the extension installer. Keep that folder name and the manifest slug unchanged.
+The folder name must equal the slug. The entry class gets two calls on every
+request while the extension is enabled: `register()` for every enabled
+extension first (bind services), then `boot()` (use them, e.g. add routes to
+`SmartLicenseServer\Routing\Router`). Extensions listed in `depends` are
+loaded first.
+
+## Build
+
+```sh
+sample-extensions/build
+```
+
+Writes `sample-extensions/dist/<slug>-1.0.0.zip` for each one. A ZIP holds a
+single folder named after the slug, which the installer requires.
 
 ## Install and try them
 
+The ZIPs are not signed, so confirm that you trust them: in **Admin →
+Extensions** when uploading, or with `--trust-unsigned`:
+
 ```sh
-smliser extension install marketplace-test-greeter
-smliser extension install marketplace-test-greeter-addon
+smliser extension install sample-extensions/dist/example-greeter-1.0.0.zip --trust-unsigned
+smliser extension install sample-extensions/dist/example-greeter-addon-1.0.0.zip --trust-unsigned
 smliser extension list
 ```
 
-Installing does not enable either extension. Enabling the add-on before its
-dependency should fail. Then enable both:
+Installing does not enable them. Enable the add-on first to see it refused,
+then enable both:
 
 ```sh
-smliser extension enable marketplace-test-greeter
-smliser extension enable marketplace-test-greeter-addon
+smliser extension enable example-greeter-addon   # refused: needs example-greeter
+smliser extension enable example-greeter
+smliser extension enable example-greeter-addon
 ```
 
-Visit `/sample-extensions/hello` and `/sample-extensions/companion` to confirm
-their routes are active. The add-on route uses a class provided by the greeter,
-so it also demonstrates dependency load order. Disabling the greeter while the
-add-on remains enabled should be refused.
+Open `/example-greeter/hello` and `/example-greeter/addon`. Then:
 
-You can also use `smliser extension check`, `update <slug>`, `remove <slug>`, and
-`publish` to try the other management paths. `update` is useful after publishing
-a higher package version for either slug.
+```sh
+smliser extension disable example-greeter        # refused: the add-on needs it
+smliser extension disable example-greeter-addon
+smliser extension disable example-greeter
+smliser extension remove example-greeter-addon
+smliser extension remove example-greeter
+```
+
+To try an update, raise `version` in an `extension.json`, build again and
+install the new ZIP with `--trust-unsigned --replace`.
+
+## Publish them on a marketplace
+
+On a server running the
+[Smliser Official Marketplace](https://github.com/CallismartLtd/smliser-marketplace)
+extension, add each as a hosted app of the type **Smliser Extensions**, with
+its slug as the app slug, and upload its ZIP. The server signs the package
+with its `SMLISER_ATTESTATION_SIGNING_KEY`; installations then install them by
+slug:
+
+```sh
+smliser extension install example-greeter
+```
+
+An installation accepts them only when that key is the one it trusts for the
+marketplace.

@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Build an installable ZIP of each example extension in this folder:
+#   sample-extensions/dist/<slug>-<version>.zip
+#
+# Each ZIP holds one top-level folder named after the extension slug, as the
+# Smart License Server extension installer requires.
+set -euo pipefail
+
+cd "$(dirname "$0")"
+mkdir -p dist
+
+for manifest in */extension.json; do
+	dir=$(dirname "$manifest")
+	slug=$(php -r '$m = json_decode( file_get_contents( $argv[1] ), true ); echo $m["slug"] ?? "";' "$manifest")
+	version=$(php -r '$m = json_decode( file_get_contents( $argv[1] ), true ); echo $m["version"] ?? "";' "$manifest")
+
+	if [ "$slug" != "$dir" ] || [ -z "$version" ]; then
+		echo "$manifest: the slug must equal the folder name, and a version is required." >&2
+		exit 1
+	fi
+
+	for file in $(find "$dir" -name '*.php'); do
+		php -l "$file" > /dev/null
+	done
+
+	out="dist/${slug}-${version}.zip"
+	rm -f "./${out:?}"
+	zip -qr "$out" "$dir" -x '*.DS_Store'
+	echo "Built sample-extensions/$out"
+done

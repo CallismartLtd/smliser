@@ -23,6 +23,10 @@ use SmartLicenseServer\FileSystem\FileSystem;
 /**
  * Print or save a Tab-completion script for bash, zsh or fish.
  *
+ * Without a subcommand (or with `help`) it reads $SHELL and starts
+ * with the commands that enable completion for that shell: for this
+ * session, for the current user, and for every user of the machine.
+ *
  * Usage:
  *   smliser completion bash
  *   smliser completion zsh --output=~/.zsh/completions/_smliser
@@ -30,6 +34,11 @@ use SmartLicenseServer\FileSystem\FileSystem;
  *   smliser completion help
  */
 class CompletionCommand extends AbstractCommand {
+
+	/**
+	 * Shells a script can be generated for.
+	 */
+	public const SHELLS = [ 'bash', 'zsh', 'fish' ];
 
 	/**
 	 * Constructor.
@@ -112,6 +121,112 @@ class CompletionCommand extends AbstractCommand {
 	 */
 	public function run( CommandInput $input ) : int {
 		return $this->handle_help();
+	}
+
+	/**
+	 * {@inheritdoc}
+	 *
+	 * Starts with how to enable completion in the user's own shell.
+	 */
+	public function handle_help() : int {
+		$shell = self::shell_from_path( $this->login_shell() );
+
+		if ( null === $shell ) {
+			$this->output->info( smliser__( 'Could not tell which shell you use ($SHELL is not bash, zsh or fish). The examples below cover all three.' ) );
+		} else {
+			/* translators: %s: shell name, e.g. bash. */
+			$this->output->info( sprintf( smliser__( 'Your shell is %s. To enable Tab completion:' ), $shell ) );
+
+			foreach ( $this->enable_steps( $shell ) as [ $label, $command ] ) {
+				$this->output->writeln( '  ' . $label );
+
+				if ( '' !== $command ) {
+					$this->output->writeln( '    ' . $command );
+				}
+			}
+		}
+
+		$this->output->newline();
+
+		return parent::handle_help();
+	}
+
+	/**
+	 * The commands that enable completion in a shell.
+	 *
+	 * Each step is [label, command]; a note has an empty command. The commands always use the
+	 * script name, even inside the interactive shell, because they are
+	 * typed at the system shell prompt.
+	 *
+	 * @param string $shell One of SHELLS.
+	 * @return array<int, array{0: string, 1: string}>
+	 */
+	public function enable_steps( string $shell ) : array {
+		$script  = (string) $this->script_name;
+		$program = $script . ' ' . static::name() . ' ' . $shell;
+
+		[ $now, $user, $system, $note ] = match ( $shell ) {
+			'bash' => [
+				"source <({$program})",
+				"{$program} --output=~/.local/share/bash-completion/completions/{$script}",
+				"{$program} | sudo tee /etc/bash_completion.d/{$script} > /dev/null",
+				'',
+			],
+			'zsh'  => [
+				"source <({$program})",
+				"{$program} --output=~/.zsh/completions/_{$script}",
+				"{$program} | sudo tee /usr/local/share/zsh/site-functions/_{$script} > /dev/null",
+				sprintf(
+					/* translators: 1: line to add to ~/.zshrc, e.g. fpath=(~/.zsh/completions $fpath). */
+					smliser__( 'Then add %1$s before compinit in ~/.zshrc.' ),
+					'fpath=(~/.zsh/completions $fpath)'
+				),
+			],
+			default => [
+				"{$program} | source",
+				"{$program} --output=~/.config/fish/completions/{$script}.fish",
+				"{$program} | sudo tee /etc/fish/completions/{$script}.fish > /dev/null",
+				'',
+			],
+		};
+
+		$steps = [
+			[ smliser__( 'Try it in this terminal only:' ), $now ],
+			[ smliser__( 'Keep it for your user (open a new terminal afterwards):' ), $user ],
+		];
+
+		if ( '' !== $note ) {
+			$steps[] = [ $note, '' ];
+		}
+
+		$steps[] = [ smliser__( 'Or install it for every user of this machine (asks for your password):' ), $system ];
+
+		return $steps;
+	}
+
+	/**
+	 * The shell named by a $SHELL path, if completion supports it.
+	 *
+	 * @param string|false $path E.g. /bin/bash, /usr/bin/zsh.
+	 * @return string|null One of SHELLS, or null.
+	 */
+	public static function shell_from_path( string|false $path ) : ?string {
+		if ( ! is_string( $path ) || '' === trim( $path ) ) {
+			return null;
+		}
+
+		$name = basename( trim( $path ) );
+
+		return in_array( $name, self::SHELLS, true ) ? $name : null;
+	}
+
+	/**
+	 * The user's login shell, from $SHELL.
+	 *
+	 * @return string|false
+	 */
+	protected function login_shell() : string|false {
+		return getenv( 'SHELL' );
 	}
 
 	/*

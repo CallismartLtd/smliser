@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-30 12:25+0000\n"
+"POT-Creation-Date: 2026-11-30 12:50+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -3258,7 +3258,7 @@ msgstr "命令"
 msgid "Command line"
 msgstr "命令行"
 
-#: src/Console/Commands/CompletionCommand.php:77
+#: src/Console/Commands/CompletionCommand.php:86
 msgid "Command name to complete, comma-separated for several."
 msgstr "要补全的命令名称，多个名称用逗号分隔。"
 
@@ -3290,7 +3290,7 @@ msgstr "编译错误"
 msgid "Compile Warning"
 msgstr "编译警告"
 
-#: src/Console/Commands/CompletionCommand.php:86
+#: src/Console/Commands/CompletionCommand.php:95
 msgid "Completion works when the program is run by its name, not through \"php\": make it executable or add an alias."
 msgstr "仅当通过程序名称运行（而不是通过“php”）时补全才会生效：请将其设为可执行文件或添加别名。"
 
@@ -3654,12 +3654,16 @@ msgstr "无法删除 %s；请检查存储文件夹的权限。"
 msgid "Could not select Redis database %d on %s:%d. The database index may be out of range."
 msgstr "无法在 %2$s:%3$d 上选择 Redis 数据库 %1$d。数据库索引可能超出范围。"
 
+#: src/Console/Commands/CompletionCommand.php:135
+msgid "Could not tell which shell you use ($SHELL is not bash, zsh or fish). The examples below cover all three."
+msgstr "无法判断你使用的 shell（$SHELL 不是 bash、zsh 或 fish）。下面的示例涵盖这三种。"
+
 #: src/Environments/Application/ApplicationEnvironment.php:386
 msgid "Could not verify an existing installation: "
 msgstr "无法验证现有安装： "
 
 #. translators: %s: file path.
-#: src/Console/Commands/CompletionCommand.php:196
+#: src/Console/Commands/CompletionCommand.php:311
 #, php-format
 msgid "Could not write %s."
 msgstr "无法写入 %s。"
@@ -4103,7 +4107,7 @@ msgid "Default sender name."
 msgstr "默认发件人名称。"
 
 #. translators: 1: script name, e.g. smliser. 2: the same name run from the current directory, e.g. ./smliser.
-#: src/Console/Commands/CompletionCommand.php:80
+#: src/Console/Commands/CompletionCommand.php:89
 #, php-format
 msgid "Default: %1$s and %2$s."
 msgstr "默认：%1$s 和 %2$s。"
@@ -5547,7 +5551,7 @@ msgstr "正在使用新版本完成（%s %ssmliser update finish）。"
 msgid "Finishing&hellip;"
 msgstr "正在完成&hellip;"
 
-#: src/Console/Commands/CompletionCommand.php:259
+#: src/Console/Commands/CompletionCommand.php:374
 msgid "Fish loads it from ~/.config/fish/completions automatically; open a new shell."
 msgstr "fish 会自动从 ~/.config/fish/completions 加载它；请打开一个新的 shell。"
 
@@ -5770,7 +5774,7 @@ msgstr "Ghostscript 耗时超过 %d 秒。"
 msgid "Ghostscript wrote no pages."
 msgstr "Ghostscript 未写入任何页面。"
 
-#: src/Console/Commands/CompletionCommand.php:188
+#: src/Console/Commands/CompletionCommand.php:303
 msgid "Give a file path with --output=<file>."
 msgstr "请使用 --output=<file> 指定文件路径。"
 
@@ -6748,6 +6752,10 @@ msgstr "加入 %s"
 msgid "Keep background work running"
 msgstr "保持后台工作运行"
 
+#: src/Console/Commands/CompletionCommand.php:195
+msgid "Keep it for your user (open a new terminal afterwards):"
+msgstr "为你的用户保留（之后打开一个新终端）："
+
 #: templates/admin/contents/system/signing-key.php:199
 msgid "Keep it secret"
 msgstr "请保密"
@@ -7167,7 +7175,7 @@ msgid "Live status"
 msgstr "实时状态"
 
 #. translators: %s: shell command that loads the script, e.g. source /path/file.
-#: src/Console/Commands/CompletionCommand.php:256
+#: src/Console/Commands/CompletionCommand.php:371
 #, php-format
 msgid "Load it from ~/.bashrc with: %s"
 msgstr "在 ~/.bashrc 中使用以下命令加载：%s"
@@ -8723,6 +8731,10 @@ msgstr "选项"
 msgid "Or %1$sopen the authenticator app%2$s on this device."
 msgstr "或在此设备上%1$s打开身份验证器应用%2$s。"
 
+#: src/Console/Commands/CompletionCommand.php:202
+msgid "Or install it for every user of this machine (asks for your password):"
+msgstr "或为本机所有用户安装（会要求输入密码）："
+
 #: src/Background/BackgroundSetup.php:347
 msgid "Or supervisord: /etc/supervisor/conf.d/smliser-worker.conf"
 msgstr "或 supervisord：/etc/supervisor/conf.d/smliser-worker.conf"
@@ -9436,19 +9448,19 @@ msgstr "用于接收系统通知、错误报告和管理警报的主邮箱地址
 msgid "Principal must either be a valid resource owner or be acting for a resource owner."
 msgstr "主体必须是有效的资源所有者或代表资源所有者操作。"
 
-#: src/Console/Commands/CompletionCommand.php:58
+#: src/Console/Commands/CompletionCommand.php:67
 msgid "Print or save a Tab-completion script for bash, zsh or fish."
 msgstr "输出或保存适用于 bash、zsh 或 fish 的 Tab 补全脚本。"
 
-#: src/Console/Commands/CompletionCommand.php:70
+#: src/Console/Commands/CompletionCommand.php:79
 msgid "Print the bash completion script."
 msgstr "输出 bash 补全脚本。"
 
-#: src/Console/Commands/CompletionCommand.php:72
+#: src/Console/Commands/CompletionCommand.php:81
 msgid "Print the fish completion script."
 msgstr "输出 fish 补全脚本。"
 
-#: src/Console/Commands/CompletionCommand.php:71
+#: src/Console/Commands/CompletionCommand.php:80
 msgid "Print the zsh completion script."
 msgstr "输出 zsh 补全脚本。"
 
@@ -9644,7 +9656,7 @@ msgid "Purged %d failed job record(s) older than %d day(s)."
 msgstr "已清理 %d 条超过 %d 天的失败任务记录。"
 
 #. translators: %s: shell command that loads the script, e.g. source /path/file.
-#: src/Console/Commands/CompletionCommand.php:258
+#: src/Console/Commands/CompletionCommand.php:373
 #, php-format
 msgid "Put its folder in $fpath before compinit in ~/.zshrc, or load it after compinit with: %s"
 msgstr "在 ~/.zshrc 中于 compinit 之前将其所在文件夹加入 $fpath，或在 compinit 之后使用以下命令加载：%s"
@@ -10628,7 +10640,7 @@ msgstr "保存语言"
 msgid "Save profile"
 msgstr "保存个人资料"
 
-#: src/Console/Commands/CompletionCommand.php:76
+#: src/Console/Commands/CompletionCommand.php:85
 msgid "Save the script to this file instead of printing it."
 msgstr "将脚本保存到此文件，而不是输出。"
 
@@ -10658,7 +10670,7 @@ msgid "Saved successfully."
 msgstr "保存成功。"
 
 #. translators: 1: shell name, e.g. bash. 2: file path.
-#: src/Console/Commands/CompletionCommand.php:201
+#: src/Console/Commands/CompletionCommand.php:316
 #, php-format
 msgid "Saved the %1$s completion script to %2$s."
 msgstr "已将 %1$s 补全脚本保存到 %2$s。"
@@ -11388,7 +11400,7 @@ msgstr "显示区块"
 msgid "Show password"
 msgstr "显示密码"
 
-#: src/Console/Commands/CompletionCommand.php:73
+#: src/Console/Commands/CompletionCommand.php:82
 msgid "Show this help message."
 msgstr "显示此帮助信息。"
 
@@ -13982,7 +13994,7 @@ msgstr "回滚未完成。请查看“更新”页面。"
 msgid "The scheduler runs scheduled tasks, but no queue worker processes dispatched jobs: start the queue worker below."
 msgstr "调度器会运行计划任务，但没有队列工作进程处理已分派的任务：请启动下方的队列工作进程。"
 
-#: src/Console/Commands/CompletionCommand.php:85
+#: src/Console/Commands/CompletionCommand.php:94
 msgid "The script lists the commands installed now. Generate it again after adding commands or extensions."
 msgstr "该脚本列出当前已安装的命令。添加命令或扩展后请重新生成。"
 
@@ -14543,6 +14555,12 @@ msgstr "主题"
 #: templates/admin/contents/modules/themes.php:127
 msgid "Themes change how the public pages look."
 msgstr "主题可改变公共页面的外观。"
+
+#. translators: 1: line to add to ~/.zshrc, e.g. fpath=(~/.zsh/completions $fpath).
+#: src/Console/Commands/CompletionCommand.php:181
+#, php-format
+msgid "Then add %1$s before compinit in ~/.zshrc."
+msgstr "然后在 ~/.zshrc 中的 compinit 之前添加 %1$s。"
 
 #: templates/admin/contents/system/signing-key.php:193
 msgid "Then open the .env file in your host's File Manager and set:"
@@ -15270,6 +15288,10 @@ msgstr "在没有有效签名的情况下信任此软件包（仅适用于您自
 #: templates/admin/contents/modules/extensions.php:72
 msgid "Trust this package without a valid signature (only for a package you built or received directly: once enabled, its PHP runs on every request)"
 msgstr "在没有有效签名的情况下信任此软件包（仅适用于您自己构建或直接收到的软件包：启用后，其 PHP 会在每个请求中运行）"
+
+#: src/Console/Commands/CompletionCommand.php:194
+msgid "Try it in this terminal only:"
+msgstr "仅在当前终端中试用："
 
 #: src/Environments/Application/Health/SystemHealth.php:1218
 msgid "Turn maintenance mode off once the work is done: Tools > Maintenance, or `smliser maintenance off`."
@@ -16002,7 +16024,7 @@ msgstr "使用 %s 占位符或完整 URL。"
 msgid "Use an app such as 1Password, Google Authenticator, or Microsoft Authenticator."
 msgstr "使用 1Password、Google Authenticator 或 Microsoft Authenticator 等应用。"
 
-#: src/Console/Commands/CompletionCommand.php:173
+#: src/Console/Commands/CompletionCommand.php:288
 msgid "Use letters, digits, \".\", \"_\", \"-\" and \"/\" in --name."
 msgstr "--name 中只能使用字母、数字、“.”、“_”、“-”和“/”。"
 
@@ -17209,6 +17231,12 @@ msgstr "您的会话或身份验证令牌已过期。请重新登录。"
 #: src/Environments/Application/Middlewares/CSRFMiddleware.php:60
 msgid "Your session security token is missing or has expired. Reload the page and try again."
 msgstr "会话安全令牌缺失或已过期。请重新加载页面后重试。"
+
+#. translators: %s: shell name, e.g. bash.
+#: src/Console/Commands/CompletionCommand.php:138
+#, php-format
+msgid "Your shell is %s. To enable Tab completion:"
+msgstr "你的 shell 是 %s。启用 Tab 补全的方法："
 
 #: themes/default/templates/pages/client/overview.php:59
 msgid "Your software talks to this server through the REST API."

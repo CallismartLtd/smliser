@@ -102,13 +102,79 @@ final class PhpRequirements {
 	 *
 	 * @var Closure(string): bool
 	 */
+	/**
+	 * Recommended extensions only the command line uses: pcntl serves the
+	 * queue worker and the interactive shell. Most builds leave it out of
+	 * PHP-FPM, LiteSpeed and mod_php on purpose, so checking it in a web
+	 * request reports it missing even where the command line has it; it is
+	 * checked in the PHP command-line binary instead (see PhpCli).
+	 *
+	 * @var list<string>
+	 */
+	public const COMMAND_LINE_ONLY = [ 'pcntl' ];
+
+	/**
+	 * Recommended extensions that only help web requests: OPcache matters
+	 * where the site is served, and the command line normally runs without
+	 * it (opcache.enable_cli=0), so it is not judged from there.
+	 *
+	 * @var list<string>
+	 */
+	public const WEB_ONLY = [ 'Zend OPcache' ];
+
+	/**
+	 * Functions an extension must also offer to be usable: hosts disable
+	 * them in disable_functions while leaving the extension loaded.
+	 *
+	 * @var array<string, list<string>>
+	 */
+	private const FUNCTIONS = [
+		'pcntl' => [ 'pcntl_signal', 'pcntl_async_signals' ],
+	];
+
+	/**
+	 * Result of the command-line probe, by extension; null before probing.
+	 *
+	 * @var array<string, bool>|false|null
+	 */
+	private static array|false|null $command_line = null;
+
 	private Closure $loaded;
+
+	/**
+	 * The SAPI of this process.
+	 *
+	 * @var string
+	 */
+	private string $sapi;
+
+	/**
+	 * Asks the PHP command-line binary which extensions are usable there.
+	 *
+	 * @var Closure(list<string>): (array<string, bool>|null)
+	 */
+	private Closure $command_line_probe;
+
+	/**
+	 * Reads a php.ini setting.
+	 *
+	 * @var Closure(string): (string|false)
+	 */
+	private Closure $ini;
 
 	/**
 	 * @param Closure(string): bool|null $loaded Extension check; extension_loaded() by default.
 	 */
-	public function __construct( ?Closure $loaded = null ) {
-		$this->loaded = $loaded ?? static fn( string $extension ) : bool => \extension_loaded( $extension );
+	public function __construct(
+		?Closure $loaded = null,
+		?string $sapi = null,
+		?Closure $command_line_probe = null,
+		?Closure $ini = null
+	) {
+		$this->loaded             = $loaded ?? static fn( string $extension ) : bool => \extension_loaded( $extension );
+		$this->sapi               = $sapi ?? PHP_SAPI;
+		$this->command_line_probe = $command_line_probe ?? static fn( array $extensions ) : ?array => self::probe_command_line( $extensions );
+		$this->ini                = $ini ?? static fn( string $option ) : string|false => \ini_get( $option );
 	}
 
 	/**
@@ -129,6 +195,117 @@ final class PhpRequirements {
 	 */
 	public function missing( array $extensions ) : array {
 		return array_values( array_filter( $extensions, fn( string $extension ) : bool => ! $this->is_loaded( $extension ) ) );
+	}
+
+	/**
+	 * Whether a recommended extension does its job where the application uses it.
+	 *
+	 * - pcntl is checked in the PHP command-line binary, which the queue
+	 *   worker and the shell run on, also when asked from a web request.
+	 * - OPcache must be loaded and switched on (opcache.enable). From the
+	 *   command line the web server's setting cannot be seen, so the
+	 *   answer is null there.
+	 * - Others must be loaded in this process, and functions the
+	 *   application calls must not be disabled.
+	 *
+	 * @param string $extension
+	 * @return bool|null Null when it cannot be told from here.
+	 */
+	public function is_available( string $extension ) : ?bool {
+		if ( in_array( $extension, self::COMMAND_LINE_ONLY, true ) && 'cli' !== $this->sapi ) {
+			$result = ( $this->command_line_probe )( self::COMMAND_LINE_ONLY );
+
+			return null === $result ? null : (bool) ( $result[ $extension ] ?? false );
+		}
+
+		if ( in_array( $extension, self::WEB_ONLY, true ) && 'cli' === $this->sapi ) {
+			return null;
+		}
+
+		if ( ! $this->is_loaded( $extension ) ) {
+			return false;
+		}
+
+		if ( 'Zend OPcache' === $extension ) {
+			return self::ini_on( ( $this->ini )( 'opcache.enable' ) );
+		}
+
+		foreach ( self::FUNCTIONS[ $extension ] ?? [] as $function ) {
+			if ( ! self::function_usable( $function ) ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Where is_available() checks an extension, for labels: "command line", "web" or "".
+	 *
+	 * @param string $extension
+	 * @return string
+	 */
+	public function checked_in( string $extension ) : string {
+		if ( in_array( $extension, self::COMMAND_LINE_ONLY, true ) ) {
+			return 'command line';
+		}
+
+		return in_array( $extension, self::WEB_ONLY, true ) ? 'web' : '';
+	}
+
+	/**
+	 * Ask the PHP command-line binary which of the extensions it can use.
+	 *
+	 * Runs once per process. Null when there is no command-line binary to ask.
+	 *
+	 * @param list<string> $extensions
+	 * @return array<string, bool>|null
+	 */
+	private static function probe_command_line( array $extensions ) : ?array {
+		if ( null === self::$command_line ) {
+			self::$command_line = false;
+			$php                = Process\PhpCli::find();
+
+			if ( null !== $php ) {
+				$functions = array_intersect_key( self::FUNCTIONS, array_flip( $extensions ) );
+				$code      = sprintf(
+					'$f = %s; $d = array_map( "trim", explode( ",", (string) ini_get( "disable_functions" ) ) ); $r = []; foreach ( %s as $e ) { $r[ $e ] = extension_loaded( $e ); foreach ( $f[ $e ] ?? [] as $fn ) { $r[ $e ] = $r[ $e ] && function_exists( $fn ) && ! in_array( $fn, $d, true ); } } echo "SMLISER-EXT:", json_encode( $r ), "\n";',
+					var_export( $functions, true ),
+					var_export( array_values( $extensions ), true )
+				);
+
+				$run = Process\Process::run( [ $php, '-d', 'display_errors=stderr', '-r', $code ], 10 );
+
+				if ( 1 === preg_match( '/^SMLISER-EXT:(\{.*\})$/m', $run['output'], $match ) ) {
+					$decoded            = json_decode( $match[1], true );
+					self::$command_line = is_array( $decoded ) ? array_map( 'boolval', $decoded ) : false;
+				}
+			}
+		}
+
+		return false === self::$command_line ? null : self::$command_line;
+	}
+
+	/**
+	 * Whether a function exists and is not in disable_functions.
+	 *
+	 * @param string $function
+	 * @return bool
+	 */
+	private static function function_usable( string $function ) : bool {
+		$disabled = array_map( 'trim', explode( ',', strtolower( (string) ini_get( 'disable_functions' ) ) ) );
+
+		return function_exists( $function ) && ! in_array( strtolower( $function ), $disabled, true );
+	}
+
+	/**
+	 * Whether a php.ini flag is on ("1", "On", "yes", "true").
+	 *
+	 * @param string|false $value
+	 * @return bool
+	 */
+	public static function ini_on( string|false $value ) : bool {
+		return in_array( strtolower( trim( (string) $value ) ), [ '1', 'on', 'yes', 'true' ], true );
 	}
 
 	/**

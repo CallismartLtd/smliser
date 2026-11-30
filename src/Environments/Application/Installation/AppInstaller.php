@@ -240,8 +240,10 @@ class AppInstaller {
 		$this->report_cache_support( $requirements, $report );
 
 		// Recommended extensions: only the missing ones, with what is lost.
+		// Each is checked where it is used (pcntl in the command-line PHP,
+		// OPcache in web requests); null means it cannot be told from here.
 		foreach ( PhpRequirements::RECOMMENDED as $extension => $level ) {
-			if ( $requirements->is_loaded( $extension ) ) {
+			if ( false !== $requirements->is_available( $extension ) ) {
 				continue;
 			}
 

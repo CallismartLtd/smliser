@@ -79,6 +79,76 @@ final class PhpRequirementsTest extends TestCase {
 		$this->assertNull( PhpRequirements::database_extensions( \stdClass::class, 'mysql' ) );
 	}
 
+	/*
+	|--------------------------------------
+	| Checked where the extension is used
+	|--------------------------------------
+	*/
+
+	public function test_pcntl_is_checked_in_the_command_line_php_from_a_web_request() : void {
+		$asked        = [];
+		$requirements = new PhpRequirements(
+			static fn( string $extension ) : bool => false, // Not in PHP-FPM, as usual.
+			'fpm-fcgi',
+			static function ( array $extensions ) use ( &$asked ) : ?array {
+				$asked = $extensions;
+				return [ 'pcntl' => true ];
+			}
+		);
+
+		$this->assertTrue( $requirements->is_available( 'pcntl' ) );
+		$this->assertSame( [ 'pcntl' ], $asked );
+		$this->assertSame( 'command line', $requirements->checked_in( 'pcntl' ) );
+	}
+
+	public function test_pcntl_is_unknown_without_a_command_line_php() : void {
+		$requirements = new PhpRequirements( static fn() : bool => true, 'fpm-fcgi', static fn() : ?array => null );
+
+		$this->assertNull( $requirements->is_available( 'pcntl' ) );
+	}
+
+	public function test_pcntl_missing_from_the_command_line_php() : void {
+		$requirements = new PhpRequirements( static fn() : bool => true, 'litespeed', static fn() : ?array => [ 'pcntl' => false ] );
+
+		$this->assertFalse( $requirements->is_available( 'pcntl' ) );
+	}
+
+	public function test_opcache_must_be_switched_on_not_only_loaded() : void {
+		$loaded = static fn( string $extension ) : bool => 'Zend OPcache' === $extension;
+
+		$on  = new PhpRequirements( $loaded, 'fpm-fcgi', null, static fn( string $option ) : string => 'opcache.enable' === $option ? '1' : '' );
+		$off = new PhpRequirements( $loaded, 'fpm-fcgi', null, static fn( string $option ) : string => '0' );
+		$no  = new PhpRequirements( static fn() : bool => false, 'fpm-fcgi', null, static fn() : string => '1' );
+
+		$this->assertTrue( $on->is_available( 'Zend OPcache' ) );
+		$this->assertFalse( $off->is_available( 'Zend OPcache' ) );
+		$this->assertFalse( $no->is_available( 'Zend OPcache' ) );
+	}
+
+	public function test_opcache_is_not_judged_from_the_command_line() : void {
+		$requirements = new PhpRequirements( static fn() : bool => false, 'cli' );
+
+		$this->assertNull( $requirements->is_available( 'Zend OPcache' ) );
+	}
+
+	public function test_other_extensions_are_checked_in_this_process() : void {
+		$requirements = new PhpRequirements( static fn( string $extension ) : bool => 'intl' === $extension, 'fpm-fcgi', static fn() : ?array => [ 'intl' => false ] );
+
+		$this->assertTrue( $requirements->is_available( 'intl' ) );
+		$this->assertFalse( $requirements->is_available( 'gd' ) );
+		$this->assertSame( '', $requirements->checked_in( 'intl' ) );
+	}
+
+	public function test_ini_flags() : void {
+		foreach ( [ '1', 'On', 'yes', 'true' ] as $on ) {
+			$this->assertTrue( PhpRequirements::ini_on( $on ), $on );
+		}
+
+		foreach ( [ '0', 'Off', '', false ] as $off ) {
+			$this->assertFalse( PhpRequirements::ini_on( $off ), var_export( $off, true ) );
+		}
+	}
+
 	public function test_missing_uses_the_given_check() : void {
 		$requirements = new PhpRequirements( static fn( string $extension ) : bool => 'zip' === $extension );
 

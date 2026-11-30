@@ -652,8 +652,20 @@ class SystemHealth {
 		}
 
 		foreach ( array_keys( PhpRequirements::RECOMMENDED ) as $extension ) {
+			$available = $requirements->is_available( $extension );
+
+			$value = match ( true ) {
+				'command line' === $requirements->checked_in( $extension ) => match ( $available ) {
+					true    => smliser__( 'Yes (PHP command line)' ),
+					false   => smliser__( 'No (PHP command line)' ),
+					default => smliser__( 'Unknown: no PHP command-line binary was found to check' ),
+				},
+				null === $available => smliser__( 'Not checked from the command line; open Site Health in the browser' ),
+				default             => Format::yes_no( $available ),
+			};
+
 			/* translators: %s: PHP extension name. */
-			$rows[ sprintf( smliser__( 'Recommended: %s' ), $extension ) ] = Format::yes_no( $requirements->is_loaded( $extension ) );
+			$rows[ sprintf( smliser__( 'Recommended: %s' ), $extension ) ] = $value;
 		}
 
 		foreach ( PhpRequirements::CACHE_EXTENSIONS as $adapter => $extension ) {
@@ -771,20 +783,42 @@ class SystemHealth {
 	}
 
 	/**
-	 * Gather OPcache status and statistics, when the extension is
-	 * loaded and enabled.
+	 * Gather OPcache status and statistics.
+	 *
+	 * Whether OPcache is on comes from its settings, not from
+	 * opcache_get_status(): hosts often restrict that function
+	 * (opcache.restrict_api) or disable it, which only hides the
+	 * statistics. On the command line OPcache is normally off
+	 * (opcache.enable_cli=0), which says nothing about web requests.
 	 *
 	 * @return array<string, string>
 	 */
 	private function collect_opcache_diagnostics() : array {
-		if ( ! \function_exists( 'opcache_get_status' ) ) {
+		if ( ! \extension_loaded( 'Zend OPcache' ) ) {
 			return [ 'OPcache' => smliser__( 'Not available' ) ];
 		}
 
-		$status = @\opcache_get_status( false );
+		$cli = 'cli' === \PHP_SAPI;
 
-		if ( false === $status || empty( $status['opcache_enabled'] ) ) {
-			return [ 'OPcache' => 'Disabled' ];
+		if ( ! PhpRequirements::ini_on( \ini_get( 'opcache.enable' ) ) ) {
+			return [ 'OPcache' => 'Disabled (opcache.enable=0)' ];
+		}
+
+		if ( $cli && ! PhpRequirements::ini_on( \ini_get( 'opcache.enable_cli' ) ) ) {
+			return [ 'OPcache' => smliser__( 'Off on the command line (opcache.enable_cli=0), which is normal; open Site Health in the browser for web requests' ) ];
+		}
+
+		$status = \function_exists( 'opcache_get_status' ) ? @\opcache_get_status( false ) : false;
+
+		if ( false === $status ) {
+			return [
+				'OPcache'            => 'Enabled',
+				'OPcache Statistics' => smliser__( 'Not available: opcache_get_status() is restricted (opcache.restrict_api) or disabled on this server' ),
+			];
+		}
+
+		if ( empty( $status['opcache_enabled'] ) ) {
+			return [ 'OPcache' => smliser__( 'Enabled in php.ini but not running (it may have failed to start; check the PHP error log)' ) ];
 		}
 
 		$memory = $status['memory_usage'] ?? [];

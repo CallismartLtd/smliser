@@ -19,6 +19,7 @@ use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\Monetization\Monetization;
+use SmartLicenseServer\Utils\Format;
 
 /**
  * The public repository: one route and one theme template per page.
@@ -26,6 +27,7 @@ use SmartLicenseServer\Monetization\Monetization;
  *   GET <repository prefix>/                       index     'repository.index'
  *   GET <repository prefix>/{app_type}/            app_type  'repository.type'
  *   GET <repository prefix>/{app_type}/{app_slug}/ app       'repository.app'
+ *   GET <downloads prefix>/{app_type}/{app_slug}   downloads 'repository.downloads'
  *
  * Every page is built from HostedAppsRegistry::app_types(), so an app type
  * registered with HostedAppsRegistry::register() is listed, browsed and
@@ -240,6 +242,7 @@ final class RepositoryPages {
 			->set( 'sections', $sections )
 			->set( 'screenshots', $this->screenshots( $app ) )
 			->set( 'download', [ 'url' => $app->get_download_url()->url(), 'monetized' => $app->is_monetized() ] )
+			->set( 'downloads_url', $this->downloads_page_url( $app ) )
 			->set( 'pricing', $this->pricing( $app ) )
 			->set(
 				'links',
@@ -259,11 +262,94 @@ final class RepositoryPages {
 			);
 	}
 
+	/**
+	 * GET <downloads prefix>/{app_type}/{app_slug} — an app's downloadable files.
+	 *
+	 * Template 'repository.downloads'. Data: $types, $search (always empty), and
+	 *   array $type  The type's summary (as in $types).
+	 *   array $card  The app's card.
+	 *   list<array{name: string, label: string, size: string, main: bool, url: string}> $files
+	 *         The main package first, then the artifacts. Every URL is an
+	 *         existing download endpoint, which does its own license checks.
+	 *   bool  $premium  Whether the app is monetized (a license is needed to download).
+	 *   list<array> $pricing As on the app page; empty when not for sale.
+	 *
+	 * An unregistered type, or an app that does not exist or is not active,
+	 * is the theme's 404 page.
+	 *
+	 * @param Request $request
+	 * @return View
+	 */
+	public function downloads( Request $request ) : View {
+		$types = $this->types();
+		$type  = $this->find_type( $types, (string) $request->route_param( 'app_type', '' ) );
+		$app   = null === $type ? null : HostedApplicationService::get_app_by_slug( $type['slug'], (string) $request->route_param( 'app_slug', '' ) );
+
+		if ( null === $app || ! $app->is_active() ) {
+			return $this->core_pages->not_found( $request );
+		}
+
+		$repo  = $this->registry->get_app_type_directory_class( $app->get_type() );
+		$card  = $this->card( $app );
+		$files = self::download_files(
+			$repo ? $repo->get_artifacts( $app->get_slug() ) : [],
+			$app->get_download_url()->url(),
+			fn ( string $filename ) : string => $this->urls->app_artifact_download_url( $app->get_type(), $app->get_slug(), $filename )->url()
+		);
+
+		return View::make( 'repository.downloads' )
+			/* translators: %s: app name. */
+			->set_title( sprintf( smliser__( 'Download %s' ), $card['name'] ) )
+			->set_description( $card['summary'] )
+			->set( 'types', $types )
+			->set( 'search', '' )
+			->set( 'type', $type )
+			->set( 'card', $card )
+			->set( 'files', $files )
+			->set( 'premium', $app->is_monetized() )
+			->set( 'pricing', $this->pricing( $app ) );
+	}
+
+	/**
+	 * The rows of the downloads page from a repository's artifact list.
+	 *
+	 * @param list<array{slug: string, size: int, filename: string}> $artifacts From Repository::get_artifacts(), main package first.
+	 * @param string   $package_url  The app's package download URL.
+	 * @param callable $artifact_url fn( string $filename ) : string, an artifact's download URL.
+	 * @return list<array{name: string, label: string, size: string, main: bool, url: string}>
+	 */
+	public static function download_files( array $artifacts, string $package_url, callable $artifact_url ) : array {
+		$files = [];
+
+		foreach ( $artifacts as $artifact ) {
+			$main    = 'main' === $artifact['slug'];
+			$files[] = [
+				'name'  => (string) $artifact['filename'],
+				'label' => $main ? smliser__( 'Main package' ) : (string) $artifact['slug'],
+				'size'  => Format::bytes( (int) $artifact['size'] ),
+				'main'  => $main,
+				'url'   => $main ? $package_url : (string) $artifact_url( (string) $artifact['filename'] ),
+			];
+		}
+
+		return $files;
+	}
+
 	/*
 	|---------
 	| HELPERS
 	|---------
 	*/
+
+	/**
+	 * The URL of an app's downloads page.
+	 *
+	 * @param AbstractHostedApp $app
+	 * @return string
+	 */
+	private function downloads_page_url( AbstractHostedApp $app ) : string {
+		return $this->urls->downloads_url( $app->get_type() )->append_path( $app->get_slug() )->url();
+	}
 
 	/**
 	 * What buyers can buy for an app: its active pricing tiers as buyers see them.

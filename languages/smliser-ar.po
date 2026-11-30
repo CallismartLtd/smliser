@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-30 17:31+0000\n"
+"POT-Creation-Date: 2026-11-30 17:41+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: العربية\n"
 "Language: ar\n"
@@ -25,15 +25,15 @@ msgstr " (إصدار أمني)"
 msgid " An update started; the remaining tasks stay due."
 msgstr " بدأ تحديث؛ تظل المهام المتبقية مستحقة."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:295
+#: src/Admin/ActionHandlers/ExtensionManagement.php:302
 msgid " It is enabled and loads from the next request on."
 msgstr " تم تفعيلها وسيتم تحميلها بدءًا من الطلب التالي."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:267
+#: src/Admin/ActionHandlers/ThemeManagement.php:274
 msgid " It now renders the public pages."
 msgstr " يعرض الآن الصفحات العامة."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:297
+#: src/Admin/ActionHandlers/ExtensionManagement.php:304
 msgid " It was not enabled: "
 msgstr " لم يتم تفعيلها: "
 
@@ -111,7 +111,12 @@ msgstr "تعذّرت قراءة «%s»."
 msgid "\"%s\" has been converted to PNG."
 msgstr "تم تحويل «%s» إلى PNG."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:900
+#: src/Environments/Application/Update/UpdateServer.php:352
+#, php-format
+msgid "\"%s\" is a paid module: enter its license key to install it."
+msgstr "\"%s\" وحدة مدفوعة: أدخل مفتاح ترخيصها لتثبيتها."
+
+#: src/Environments/Application/Modules/ModuleInstaller.php:978
 #, php-format
 msgid "\"%s\" is not a %s slug: use lowercase letters, digits and hyphens."
 msgstr "«%s» ليس معرّفًا صالحًا لـ %s: استخدم أحرفًا صغيرة وأرقامًا وشرطات."
@@ -324,7 +329,7 @@ msgstr "%1$sبدء الإعداد%2$s"
 msgid "%d already existed"
 msgstr "%d موجودة مسبقًا"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:174
+#: src/Admin/ActionHandlers/ExtensionManagement.php:176
 #, php-format
 msgid "%d extension update(s) available."
 msgstr "%d تحديث (تحديثات) متاحة للإضافات."
@@ -413,7 +418,7 @@ msgstr "سجّلت %d مهمة مجدولة خطأً في آخر تشغيل له
 msgid "%d task(s), %d job(s) in %ss"
 msgstr "%d مهمة، %d عملية خلال %s ثانية"
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:150
+#: src/Admin/ActionHandlers/ThemeManagement.php:152
 #, php-format
 msgid "%d theme update(s) available."
 msgstr "%d تحديث (تحديثات) متاحة للقوالب."
@@ -615,6 +620,12 @@ msgstr "لا يحتوي %s على ملف مجاميع اختبارية (مقبو
 msgid "%s invited %s to join %s as %s. The invitation is valid until %s."
 msgstr "دعا %s المستخدم %s للانضمام إلى %s بصفة %s. الدعوة صالحة حتى %s."
 
+#. translators: %s: module name
+#: assets/js/admin/modules.js:166
+#, javascript-format
+msgid "%s is a paid module. Enter its license key to download it from the marketplace."
+msgstr "%s وحدة مدفوعة. أدخل مفتاح ترخيصها لتنزيلها من المتجر."
+
 #: src/Security/Organizations/OrganizationInvitations.php:116
 #, php-format
 msgid "%s is already a member of %s."
@@ -758,7 +769,7 @@ msgstr "تم التحقق من %s."
 msgid "%s matches its published SHA-256 %s."
 msgstr "يطابق %s قيمة SHA-256 المنشورة %s."
 
-#: src/Environments/Application/Update/UpdateServer.php:364
+#: src/Environments/Application/Update/UpdateServer.php:400
 #, php-format
 msgid "%s needs a download token, which this installation cannot send yet."
 msgstr "يحتاج %s إلى رمز تنزيل، ولا يمكن لهذا التثبيت إرساله بعد."
@@ -965,7 +976,7 @@ msgstr "؟ لا يمكن التراجع عن هذا الإجراء."
 msgid "A %s file has no name."
 msgstr "ملف %s بلا اسم."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:688
+#: src/Environments/Application/Modules/ModuleInstaller.php:766
 #, php-format
 msgid "A %s package holds 1 to %d entries; this one holds %d."
 msgstr "تحتوي حزمة %s على 1 إلى %d إدخال؛ وهذه تحتوي على %d."
@@ -1692,6 +1703,10 @@ msgstr "كل التطبيقات"
 msgid "All critical and warning checks passed."
 msgstr "نجحت جميع الفحوصات الحرجة والتحذيرية."
 
+#: themes/default/templates/pages/repository/app.php:66
+msgid "All downloads"
+msgstr "جميع التنزيلات"
+
 #: templates/admin/contents/options/cache/stats.php:181 assets/js/admin/cache-stats.js:171
 msgid "All entries live"
 msgstr "جميع الإدخالات سارية"
@@ -1953,7 +1968,7 @@ msgstr "Android WebView"
 msgid "Announcements"
 msgstr "الإعلانات"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:954
+#: src/Environments/Application/Modules/ModuleInstaller.php:1032
 #, php-format
 msgid "Another %s is being installed, updated or removed; try again in a moment."
 msgstr "يجري تثبيت %s آخر أو تحديثه أو إزالته؛ حاول مرة أخرى بعد لحظة."
@@ -2054,6 +2069,10 @@ msgstr "لم يتم العثور على فئة التطبيق للنوع «%s».
 #: assets/js/admin/core.js:982
 msgid "App data not found"
 msgstr "لم يتم العثور على بيانات التطبيق"
+
+#: themes/default/templates/pages/repository/downloads.php:45
+msgid "App details"
+msgstr "تفاصيل التطبيق"
 
 #: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:75 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:341 src/ClientDashboard/ContentHandlers/OverviewPage.php:117 themes/default/templates/pages/client/app-license.php:78
 msgid "App licenses"
@@ -2271,12 +2290,12 @@ msgstr "طلب رابط جديد"
 msgid "Ask visitors to retry after (seconds)"
 msgstr "اطلب من الزوار إعادة المحاولة بعد (ثوانٍ)"
 
-#: src/Environments/Application/Update/UpdateServer.php:239
+#: src/Environments/Application/Update/UpdateServer.php:263
 #, php-format
 msgid "Asking %s for its %s apps."
 msgstr "جارٍ سؤال %s عن تطبيقاته من نوع %s."
 
-#: src/Environments/Application/Update/UpdateServer.php:134
+#: src/Environments/Application/Update/UpdateServer.php:155
 #, php-format
 msgid "Asking %s for the release."
 msgstr "جارٍ سؤال %s عن الإصدار."
@@ -2636,7 +2655,7 @@ msgstr "منطقي"
 msgid "Bought"
 msgstr "تم الشراء"
 
-#: themes/default/templates/pages/repository/app.php:28
+#: themes/default/templates/pages/repository/app.php:29 themes/default/templates/pages/repository/downloads.php:20
 msgid "Breadcrumb"
 msgstr "مسار التنقل"
 
@@ -2648,7 +2667,7 @@ msgstr "البث"
 msgid "Browse files…"
 msgstr "استعراض الملفات…"
 
-#: src/HostedApps/ContentHandlers/RepositoryPages.php:110 src/HostedApps/ContentHandlers/RepositoryPages.php:175
+#: src/HostedApps/ContentHandlers/RepositoryPages.php:112 src/HostedApps/ContentHandlers/RepositoryPages.php:177
 #, php-format
 msgid "Browse the %s hosted on this server."
 msgstr "استعرض %s المستضافة على هذا الخادم."
@@ -2706,6 +2725,10 @@ msgstr "شراء"
 msgid "Buy %s — %s"
 msgstr "شراء %s — %s"
 
+#: themes/default/templates/pages/repository/downloads.php:42
+msgid "Buy a license"
+msgstr "شراء ترخيص"
+
 #: src/ClientDashboard/ContentHandlers/LicensesPage.php:372
 msgid "Buy again"
 msgstr "شراء مرة أخرى"
@@ -2718,7 +2741,7 @@ msgstr "المشتري"
 msgid "Buyer's note"
 msgstr "ملاحظة المشتري"
 
-#: themes/default/templates/pages/repository/app.php:42
+#: themes/default/templates/pages/repository/app.php:43
 msgid "By"
 msgstr "بواسطة"
 
@@ -3078,7 +3101,7 @@ msgstr "اختر أحد هذه الأدوار: %s."
 msgid "Choose the app type you want to upload to this repository. Before you proceed, there are a couple of things to keep in mind."
 msgstr "اختر نوع التطبيق الذي تريد رفعه إلى هذا المستودع. قبل المتابعة، هناك بعض الأمور التي يجب مراعاتها."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:123
+#: src/Admin/ActionHandlers/ExtensionManagement.php:124
 msgid "Choose the extension package (.zip) to upload."
 msgstr "اختر حزمة الإضافة (.zip) لرفعها."
 
@@ -3094,7 +3117,7 @@ msgstr "اختر مدة الترخيص"
 msgid "Choose the optional emails you receive. Emails about your account security, purchases, payments, license keys and invitations are always sent."
 msgstr "اختر رسائل البريد الإلكتروني الاختيارية التي تتلقاها. تُرسَل دائمًا الرسائل المتعلقة بأمان حسابك والمشتريات والمدفوعات ومفاتيح التراخيص والدعوات."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:99
+#: src/Admin/ActionHandlers/ThemeManagement.php:100
 msgid "Choose the theme package (.zip) to upload."
 msgstr "اختر حزمة القالب (.zip) لرفعها."
 
@@ -3214,7 +3237,7 @@ msgstr "تم رفض الوصول إلى الحافظة — الصق يدويًا
 msgid "Clipboard permission blocked. Please allow access or paste manually."
 msgstr "تم حظر إذن الحافظة. يرجى السماح بالوصول أو اللصق يدويًا."
 
-#: templates/admin/contents/options/email/editor.php:355 assets/js/admin/repository-browser.js:1175 assets/js/modal.js:1388
+#: templates/admin/contents/options/email/editor.php:355 assets/js/admin/modules.js:824 assets/js/admin/repository-browser.js:1175 assets/js/modal.js:1388
 msgid "Close"
 msgstr "إغلاق"
 
@@ -3428,7 +3451,7 @@ msgstr "المحتوى"
 msgid "Content-Type header value must be multipart/form-data."
 msgstr "يجب أن تكون قيمة ترويسة Content-Type هي multipart/form-data."
 
-#: themes/default/templates/partials/auth/signed-in.php:16
+#: themes/default/templates/partials/auth/signed-in.php:16 assets/js/admin/modules.js:173
 msgid "Continue"
 msgstr "متابعة"
 
@@ -3440,7 +3463,7 @@ msgstr "يحوّل ترميزات النصوص، مثلًا في رموز QR ل�
 msgid "Copied"
 msgstr "تم النسخ"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:591
+#: src/Environments/Application/Modules/ModuleInstaller.php:669
 msgid "Copied in"
 msgstr "تم النسخ في"
 
@@ -3543,7 +3566,7 @@ msgstr "تعذّر نسخ %s احتياطيًا."
 msgid "Could not check for updates"
 msgstr "تعذّر التحقق من التحديثات"
 
-#: assets/js/admin/modules.js:181
+#: assets/js/admin/modules.js:274
 #, javascript-format
 msgid "Could not check: %s"
 msgstr "تعذّر التحقق: %s"
@@ -3570,12 +3593,12 @@ msgstr "تعذّر الاتصال بخادم SMTP ‏%1$s:%2$d: %3$s"
 msgid "Could not create %s; check the permissions of the application folder."
 msgstr "تعذّر إنشاء %s؛ تحقق من أذونات مجلد التطبيق."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:987
+#: src/Environments/Application/Modules/ModuleInstaller.php:1065
 #, php-format
 msgid "Could not create %s; check the permissions of the storage folder."
 msgstr "تعذّر إنشاء %s؛ تحقق من أذونات مجلد التخزين."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:949
+#: src/Environments/Application/Modules/ModuleInstaller.php:1027
 #, php-format
 msgid "Could not create the %s lock; check the permissions of the storage folder."
 msgstr "تعذّر إنشاء قفل %s؛ تحقق من أذونات مجلد التخزين."
@@ -3599,12 +3622,12 @@ msgstr "تعذّر حذف مفتاح الاختبار من Redis على %s:%d."
 msgid "Could not establish a connection to %s. Please check your settings and try again."
 msgstr "تعذّر إنشاء اتصال بـ %s. يرجى التحقق من إعداداتك والمحاولة مرة أخرى."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:725 src/Environments/Application/Update/Updater.php:795
+#: src/Environments/Application/Modules/ModuleInstaller.php:803 src/Environments/Application/Update/Updater.php:795
 #, php-format
 msgid "Could not extract %s; check the free disk space."
 msgstr "تعذّر استخراج %s؛ تحقق من مساحة القرص الحرة."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:820
+#: src/Environments/Application/Modules/ModuleInstaller.php:898
 #, php-format
 msgid "Could not install the %s, nor put the previous one back: it is in %s. Move it back to %s by hand."
 msgstr "تعذّر تثبيت %s، ولا إعادة السابق: إنه في %s. انقله يدويًا إلى %s."
@@ -3614,17 +3637,17 @@ msgstr "تعذّر تثبيت %s، ولا إعادة السابق: إنه في %
 msgid "Could not move %s to %s."
 msgstr "تعذّر نقل %s إلى %s."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:823
+#: src/Environments/Application/Modules/ModuleInstaller.php:901
 #, php-format
 msgid "Could not move the %s into %s; check the permissions of the storage folder. The previous files are back."
 msgstr "تعذّر نقل %s إلى %s؛ تحقق من أذونات مجلد التخزين. تمت استعادة الملفات السابقة."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:815
+#: src/Environments/Application/Modules/ModuleInstaller.php:893
 #, php-format
 msgid "Could not move the installed %s out of %s; check the permissions of the storage folder."
 msgstr "تعذّر نقل %s المثبت خارج %s؛ تحقق من أذونات مجلد التخزين."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:683 src/Environments/Application/Update/Updater.php:775
+#: src/Environments/Application/Modules/ModuleInstaller.php:761 src/Environments/Application/Update/Updater.php:775
 #, php-format
 msgid "Could not open %s as a zip archive."
 msgstr "تعذّر فتح %s كأرشيف zip."
@@ -3638,7 +3661,7 @@ msgstr "تعذّر فتح قاعدة بيانات SQLite."
 msgid "Could not reach the update server %s (%s), so automatic updates will fail: %s"
 msgstr "تعذّر الوصول إلى خادم التحديثات %s (%s)، لذا ستفشل التحديثات التلقائية: %s"
 
-#: src/Environments/Application/Update/UpdateServer.php:146 src/Environments/Application/Update/UpdateServer.php:251
+#: src/Environments/Application/Update/UpdateServer.php:167 src/Environments/Application/Update/UpdateServer.php:275
 #, php-format
 msgid "Could not reach the update server: %s"
 msgstr "تعذّر الوصول إلى خادم التحديثات: %s"
@@ -3657,7 +3680,7 @@ msgstr "تعذّرت قراءة مفتاح الاختبار من Redis على %s
 msgid "Could not record the update progress: "
 msgstr "تعذّر تسجيل تقدّم التحديث: "
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:513
+#: src/Environments/Application/Modules/ModuleInstaller.php:591
 #, php-format
 msgid "Could not remove %s; check the permissions of the storage folder."
 msgstr "تعذّرت إزالة %s؛ تحقق من أذونات مجلد التخزين."
@@ -3691,7 +3714,7 @@ msgstr "تعذّرت كتابة %s؛ تحقق من أذونات مجلد الت�
 msgid "Could not write probe key to Redis at %s:%d. The server may be read-only or out of memory."
 msgstr "تعذّرت كتابة مفتاح الاختبار في Redis على %s:%d. قد يكون الخادم للقراءة فقط أو نفدت ذاكرته."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:645
+#: src/Environments/Application/Modules/ModuleInstaller.php:723
 msgid "Could not write the package record; check the permissions of the storage folder."
 msgstr "تعذّرت كتابة سجل الحزمة؛ تحقق من أذونات مجلد التخزين."
 
@@ -4480,7 +4503,7 @@ msgid "Done"
 msgstr "تم"
 
 #: src/ClientDashboard/ActionHandlers/AppActions.php:356 assets/js/admin/background.js:71 assets/js/admin/maintenance.js:96 assets/js/admin/maintenance.js:113
-#: assets/js/admin/modules.js:90 assets/js/admin/modules.js:152 assets/js/page-forms.js:94
+#: assets/js/admin/modules.js:144 assets/js/admin/modules.js:231 assets/js/page-forms.js:94
 msgid "Done."
 msgstr "تم."
 
@@ -4492,13 +4515,14 @@ msgstr "لا يُسمح بمقاطع المسار المكوّنة من نقاط
 msgid "Double click for fullscreen"
 msgstr "انقر مرتين لملء الشاشة"
 
-#: themes/default/templates/pages/client/app.php:225 assets/js/admin/json-editor.js:1819 assets/js/admin/json-editor.js:1866 assets/js/admin/json-editor.js:1892
-#: assets/js/admin/repository-browser.js:730
+#: themes/default/templates/pages/client/app.php:225 themes/default/templates/pages/repository/downloads.php:67 assets/js/admin/json-editor.js:1819 assets/js/admin/json-editor.js:1866
+#: assets/js/admin/json-editor.js:1892 assets/js/admin/repository-browser.js:730
 msgid "Download"
 msgstr "تنزيل"
 
 #. translators: %s: app name.
-#: src/Admin/ContentHandlers/RepositoryPage.php:394 themes/default/templates/pages/client/license.php:117 themes/default/templates/pages/client/licenses.php:153 themes/default/templates/pages/repository/app.php:62
+#: src/Admin/ContentHandlers/RepositoryPage.php:394 src/HostedApps/ContentHandlers/RepositoryPages.php:302 themes/default/templates/pages/client/license.php:117 themes/default/templates/pages/client/licenses.php:153
+#: themes/default/templates/pages/repository/app.php:63 themes/default/templates/pages/repository/downloads.php:32
 #, php-format
 msgid "Download %s"
 msgstr "تنزيل %s"
@@ -4600,7 +4624,7 @@ msgstr "لم يتم العثور على سجل رمز التنزيل."
 msgid "Download tokens allow clients to download the application monetized under this license without exposing the primary license key. If expiry is not set, the token will be valid for 24 hours by default."
 msgstr "تتيح رموز التنزيل للعملاء تنزيل التطبيق الذي يُحقَّق منه الدخل بموجب هذا الترخيص دون كشف مفتاح الترخيص الرئيسي. إذا لم تُحدَّد مدة الصلاحية، يكون الرمز صالحًا لمدة 24 ساعة افتراضيًا."
 
-#: src/Environments/Application/Update/UpdateServer.php:391
+#: src/Environments/Application/Update/UpdateServer.php:436
 #, php-format
 msgid "Downloaded %s (%s) to %s."
 msgstr "تم تنزيل %s (%s) إلى %s."
@@ -5205,11 +5229,11 @@ msgstr "كل حزمة تطبيق تُرفع من الآن فصاعدًا تُو�
 msgid "Every hour"
 msgstr "كل ساعة"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:175
+#: src/Admin/ActionHandlers/ExtensionManagement.php:177
 msgid "Every marketplace extension is up to date."
 msgstr "جميع إضافات المتجر محدّثة."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:151
+#: src/Admin/ActionHandlers/ThemeManagement.php:153
 msgid "Every marketplace theme is up to date."
 msgstr "جميع قوالب المتجر محدّثة."
 
@@ -5309,7 +5333,7 @@ msgstr "فشل التصدير."
 msgid "Extension Unavailable: %s"
 msgstr "الإضافة غير متاحة: %s"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:245
+#: src/Admin/ActionHandlers/ExtensionManagement.php:248
 msgid "Extension assets published: "
 msgstr "تم نشر أصول الإضافات: "
 
@@ -5520,7 +5544,7 @@ msgstr "تعارض في مزامنة الملفات: تم اكتشاف عدم ت
 msgid "Filename"
 msgstr "اسم الملف"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:370
+#: src/Admin/ContentHandlers/RepositoryPage.php:370 themes/default/templates/pages/repository/downloads.php:51
 msgid "Files"
 msgstr "الملفات"
 
@@ -5645,7 +5669,7 @@ msgstr "نسيت كلمة المرور؟"
 msgid "Form fields"
 msgstr "حقول النموذج"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:284
+#: src/Environments/Application/Web/HttpDispatcher.php:295
 msgid "Form slug or action path is required."
 msgstr "معرّف النموذج أو مسار الإجراء مطلوب."
 
@@ -5661,7 +5685,7 @@ msgstr "تنسيق JSON"
 msgid "Format JSON (prettify)"
 msgstr "تنسيق JSON (تجميل)"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:383
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:383 assets/js/admin/modules.js:770
 msgid "Free"
 msgstr "مجاني"
 
@@ -5961,7 +5985,7 @@ msgstr "الإصابات"
 msgid "Home"
 msgstr "الرئيسية"
 
-#: themes/default/templates/pages/repository/app.php:66
+#: themes/default/templates/pages/repository/app.php:69
 msgid "Homepage"
 msgstr "الصفحة الرئيسية"
 
@@ -6401,7 +6425,7 @@ msgstr "معلومات"
 msgid "Input"
 msgstr "الإدخال"
 
-#: assets/js/admin/modules.js:441
+#: assets/js/admin/modules.js:577
 msgid "Install"
 msgstr "تثبيت"
 
@@ -6418,7 +6442,7 @@ msgstr "تثبيت %s"
 msgid "Install a compatible theme or switch to another installed theme."
 msgstr "ثبّت قالبًا متوافقًا أو انتقل إلى قالب آخر مثبت."
 
-#: assets/js/admin/modules.js:115
+#: assets/js/admin/modules.js:194
 msgid "Install anyway"
 msgstr "التثبيت على أي حال"
 
@@ -6451,11 +6475,16 @@ msgstr "حالة التثبيت"
 msgid "Installation complete"
 msgstr "اكتمل التثبيت"
 
-#: src/Email/Templates/System/UpdateAvailableEmail.php:106 templates/admin/contents/system/updates.php:113
+#: src/Email/Templates/System/UpdateAvailableEmail.php:106 templates/admin/contents/system/updates.php:113 assets/js/admin/modules.js:590
 msgid "Installed"
 msgstr "مثبت"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:288 src/Admin/ActionHandlers/ThemeManagement.php:262
+#: assets/js/admin/modules.js:579 assets/js/admin/modules.js:771
+#, javascript-format
+msgid "Installed %s"
+msgstr "المثبّت %s"
+
+#: src/Admin/ActionHandlers/ExtensionManagement.php:295 src/Admin/ActionHandlers/ThemeManagement.php:269
 #, php-format
 msgid "Installed %s %s."
 msgstr "تم تثبيت %s %s."
@@ -6474,7 +6503,16 @@ msgstr "الإضافات والقوالب المثبتة صالحة؛ يتم ت�
 msgid "Installed languages: %s."
 msgstr "اللغات المثبتة: %s."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:657
+#: assets/js/admin/modules.js:292
+msgid "Installed manually; the marketplace publishes this version."
+msgstr "مثبّتة يدويًا؛ ينشر المتجر هذا الإصدار."
+
+#: assets/js/admin/modules.js:291
+#, javascript-format
+msgid "Installed manually; the marketplace publishes version %s."
+msgstr "مثبّتة يدويًا؛ ينشر المتجر الإصدار %s."
+
+#: src/Environments/Application/Modules/ModuleInstaller.php:735
 #, php-format
 msgid "Installed the %s \"%s\" %s."
 msgstr "تم تثبيت %s «%s» %s."
@@ -6932,7 +6970,7 @@ msgstr "السماح لمالكي التطبيقات بتحرير المواقع
 msgid "Let app owners transfer their apps to another owner"
 msgstr "السماح لمالكي التطبيقات بنقلها إلى مالك آخر"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:857 src/ClientDashboard/ContentHandlers/AppsPage.php:381 templates/admin/contents/license/purchase-request.php:104 themes/default/templates/pages/repository/app.php:126
+#: src/Admin/ContentHandlers/RepositoryPage.php:857 src/ClientDashboard/ContentHandlers/AppsPage.php:381 templates/admin/contents/license/purchase-request.php:104 themes/default/templates/pages/repository/app.php:129
 msgid "License"
 msgstr "الترخيص"
 
@@ -7092,13 +7130,17 @@ msgstr "الترخيص غير صادر لأي تطبيق."
 msgid "License issued to: %s"
 msgstr "صدر الترخيص لـ: %s"
 
-#: themes/default/templates/pages/client/app-license.php:58 themes/default/templates/pages/client/license.php:46 themes/default/templates/pages/client/licenses.php:96
+#: themes/default/templates/pages/client/app-license.php:58 themes/default/templates/pages/client/license.php:46 themes/default/templates/pages/client/licenses.php:96 assets/js/admin/modules.js:172
 msgid "License key"
 msgstr "مفتاح الترخيص"
 
 #: themes/default/templates/pages/client/app-licenses.php:50
 msgid "License key or licensee email"
 msgstr "مفتاح الترخيص أو بريد المرخّص له"
+
+#: assets/js/admin/modules.js:170
+msgid "License key required"
+msgstr "مفتاح الترخيص مطلوب"
 
 #: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:345 src/ClientDashboard/ContentHandlers/LicensesPage.php:215
 msgid "License not found"
@@ -7207,7 +7249,7 @@ msgstr "الحالة المباشرة"
 msgid "Load it from ~/.bashrc with: %s"
 msgstr "حمّله من ~/.bashrc باستخدام: %s"
 
-#: assets/js/admin/modules.js:312
+#: assets/js/admin/modules.js:444
 msgid "Loading the marketplace…"
 msgstr "جارٍ تحميل المتجر…"
 
@@ -7272,7 +7314,7 @@ msgstr "معرّف الدور المقروء آليًا"
 msgid "Main %s file"
 msgstr "الملف الرئيسي لـ %s"
 
-#: themes/default/templates/pages/client/app.php:217 assets/js/admin/repository-browser.js:55
+#: src/HostedApps/ContentHandlers/RepositoryPages.php:328 themes/default/templates/pages/client/app.php:217 assets/js/admin/repository-browser.js:55
 msgid "Main package"
 msgstr "الحزمة الرئيسية"
 
@@ -7407,7 +7449,7 @@ msgstr "يربط الأدوار بالجهات الفاعلة."
 msgid "Marketplace"
 msgstr "المتجر"
 
-#: src/Environments/Application/Update/UpdateServer.php:317
+#: src/Environments/Application/Update/UpdateServer.php:346
 #, php-format
 msgid "Marketplace modules install from their main package, not from %s."
 msgstr "تُثبَّت وحدات المتجر من حزمتها الرئيسية، وليس من %s."
@@ -7765,7 +7807,7 @@ msgstr "الاسم على الترخيص"
 msgid "Name the artifact as it will be downloaded."
 msgstr "سمِّ الحزمة كما ستُنزَّل."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:315
+#: src/Admin/ActionHandlers/ExtensionManagement.php:322
 msgid "Name the extension (its slug)."
 msgstr "حدد الإضافة (معرّفها)."
 
@@ -7773,7 +7815,7 @@ msgstr "حدد الإضافة (معرّفها)."
 msgid "Name the server certificate is issued to, when it differs from the SMTP host (for example when connecting by IP address). Leave blank to use the host."
 msgstr "الاسم الذي صدرت له شهادة الخادم، عندما يختلف عن مضيف SMTP (مثلًا عند الاتصال بعنوان IP). اتركه فارغًا لاستخدام المضيف."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:284
+#: src/Admin/ActionHandlers/ThemeManagement.php:291
 msgid "Name the theme (its slug)."
 msgstr "حدد القالب (معرّفه)."
 
@@ -7890,7 +7932,7 @@ msgstr "إصدار جديد"
 msgid "News and messages the site sends to its customers."
 msgstr "الأخبار والرسائل التي يرسلها الموقع إلى عملائه."
 
-#: themes/default/templates/partials/repository/pagination.php:22 assets/js/admin/modules.js:419
+#: themes/default/templates/partials/repository/pagination.php:22 assets/js/admin/modules.js:551
 msgid "Next"
 msgstr "التالي"
 
@@ -7910,7 +7952,7 @@ msgstr "الصفحة التالية"
 msgid "No"
 msgstr "لا"
 
-#: assets/js/admin/modules.js:396
+#: assets/js/admin/modules.js:528
 #, javascript-format
 msgid "No %1$s matches \"%2$s\"."
 msgstr "لا يوجد %1$s يطابق «%2$s»."
@@ -8051,7 +8093,7 @@ msgstr "لا تتوفر بيانات تشخيصية."
 msgid "No expired entries found."
 msgstr "لم يتم العثور على إدخالات منتهية."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:245
+#: src/Admin/ActionHandlers/ExtensionManagement.php:248
 msgid "No extension is installed."
 msgstr "لا توجد إضافات مثبتة."
 
@@ -8092,14 +8134,6 @@ msgstr "لا تتوفر فحوصات صحة."
 #: assets/js/admin/apps-uploader.js:586
 msgid "No image selected"
 msgstr "لم يتم اختيار صورة"
-
-#: src/Admin/ActionHandlers/ExtensionManagement.php:172
-msgid "No installed extension comes from the marketplace."
-msgstr "لا توجد إضافة مثبتة من المتجر."
-
-#: src/Admin/ActionHandlers/ThemeManagement.php:148
-msgid "No installed theme comes from the marketplace."
-msgstr "لا يوجد قالب مثبت من المتجر."
 
 #: src/Environments/Application/Health/SystemHealth.php:1250
 msgid "No job has been waiting to run for more than "
@@ -8274,7 +8308,7 @@ msgstr "لا يوجد قالب في سلسلة «%s» يحتوي على الأص
 msgid "No theme in the chain of \"%s\" has the template \"%s\"."
 msgstr "لا يوجد قالب في سلسلة «%s» يحتوي على القالب الجزئي «%s»."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:221
+#: src/Admin/ActionHandlers/ThemeManagement.php:224
 msgid "No theme is installed."
 msgstr "لا يوجد قالب مثبت."
 
@@ -8332,7 +8366,7 @@ msgstr "لا شيء بعد."
 msgid "None. Every app type can be uploaded without a key."
 msgstr "لا شيء. يمكن رفع كل أنواع التطبيقات دون مفتاح."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1182
+#: src/Environments/Application/Web/HttpDispatcher.php:1196
 msgid "Not Allowed"
 msgstr "غير مسموح"
 
@@ -8374,7 +8408,7 @@ msgstr "لا يُفحص من سطر الأوامر؛ افتح «صحة المو�
 msgid "Not enabled"
 msgstr "غير مفعّل"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1183 themes/default/templates/pages/client/not-found.php:14
+#: src/Environments/Application/Web/HttpDispatcher.php:1197 themes/default/templates/pages/client/not-found.php:14
 msgid "Not found"
 msgstr "غير موجود"
 
@@ -8605,11 +8639,11 @@ msgstr "لا يمكن حذف تطبيق نهائيًا إلا إذا كان في
 msgid "Only system administrators can list applications that are not active."
 msgstr "لا يمكن إلا لمسؤولي النظام سرد التطبيقات غير النشطة."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:265
+#: src/Admin/ActionHandlers/ExtensionManagement.php:268
 msgid "Only system administrators can manage extensions."
 msgstr "لا يمكن إلا لمسؤولي النظام إدارة الإضافات."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:241
+#: src/Admin/ActionHandlers/ThemeManagement.php:244
 msgid "Only system administrators can manage themes."
 msgstr "لا يمكن إلا لمسؤولي النظام إدارة القوالب."
 
@@ -8943,7 +8977,7 @@ msgstr "الحزم موقّعة"
 msgid "Packages downloaded from this site carry no signature, so an app cannot check that a download came from this site unchanged."
 msgstr "الحزم المنزّلة من هذا الموقع لا تحمل توقيعًا، لذا لا يمكن للتطبيق التحقق من أن التنزيل جاء من هذا الموقع دون تغيير."
 
-#: assets/js/admin/modules.js:416 assets/js/admin/purchase-review.js:212 assets/js/admin/purchase-review.js:240
+#: assets/js/admin/modules.js:548 assets/js/admin/purchase-review.js:212 assets/js/admin/purchase-review.js:240
 #, javascript-format
 msgid "Page %1$s of %2$s"
 msgstr "الصفحة %1$s من %2$s"
@@ -8975,9 +9009,17 @@ msgstr "الصفحة غير موجودة"
 msgid "Page number for pagination."
 msgstr "رقم الصفحة للتصفح."
 
-#: themes/default/templates/partials/repository/pagination.php:14 assets/js/admin/modules.js:410
+#: themes/default/templates/partials/repository/pagination.php:14 assets/js/admin/modules.js:542
 msgid "Pages"
 msgstr "الصفحات"
+
+#: assets/js/admin/modules.js:573
+msgid "Paid"
+msgstr "مدفوعة"
+
+#: assets/js/admin/modules.js:770
+msgid "Paid: installing needs a license key."
+msgstr "مدفوعة: يتطلب التثبيت مفتاح ترخيص."
 
 #: src/Admin/ContentHandlers/ModulesPage.php:410
 #, php-format
@@ -9391,6 +9433,10 @@ msgstr "فشل الشرط المسبق"
 msgid "Prefix automatically added to generated license keys (e.g., SMLISER-XXXX-XXXX). Helps identify the issuing system."
 msgstr "بادئة تُضاف تلقائيًا إلى مفاتيح الترخيص المُنشأة (مثل SMLISER-XXXX-XXXX). تساعد على تحديد النظام المُصدِر."
 
+#: themes/default/templates/pages/repository/downloads.php:40
+msgid "Premium"
+msgstr "مميز"
+
 #: templates/admin/contents/repository/upload.php:52
 msgid "Prepare the app package (WordPress plugins, themes, or any registered application type) you want to upload and compress it into a ZIP file."
 msgstr "جهّز حزمة التطبيق (إضافات WordPress أو القوالب أو أي نوع تطبيق مسجّل) التي تريد رفعها واضغطها في ملف ZIP."
@@ -9403,7 +9449,7 @@ msgstr "جهّز التطبيق"
 msgid "Pretty-printed (indented)"
 msgstr "منسّق (بمسافات بادئة)"
 
-#: templates/admin/contents/options/email/editor.php:456 templates/admin/contents/repository/preview.php:105 assets/js/admin/json-editor.js:1853
+#: templates/admin/contents/options/email/editor.php:456 templates/admin/contents/repository/preview.php:105 assets/js/admin/json-editor.js:1853 assets/js/admin/modules.js:593
 msgid "Preview"
 msgstr "معاينة"
 
@@ -9415,7 +9461,7 @@ msgstr "رابط المعاينة"
 msgid "Preview and configure this template"
 msgstr "معاينة هذا القالب وإعداده"
 
-#: themes/default/templates/partials/repository/pagination.php:16 assets/js/admin/modules.js:413
+#: themes/default/templates/partials/repository/pagination.php:16 assets/js/admin/modules.js:545
 msgid "Previous"
 msgstr "السابق"
 
@@ -10075,12 +10121,17 @@ msgstr "استبدال الإضافة المثبتة ذات المعرّف نف�
 msgid "Replace the installed theme of the same slug (same or newer version; downgrades are refused)"
 msgstr "استبدال القالب المثبت ذي المعرّف نفسه (الإصدار نفسه أو أحدث؛ يُرفض الرجوع إلى إصدار أقدم)"
 
+#: assets/js/admin/modules.js:313
+#, javascript-format
+msgid "Replace the installed version %1$s with version %2$s from the marketplace? Its files are replaced, and updates then come from the marketplace."
+msgstr "استبدال الإصدار المثبّت %1$s بالإصدار %2$s من المتجر؟ تُستبدل ملفاته، وتأتي التحديثات بعد ذلك من المتجر."
+
 #: src/Environments/Application/Update/Updater.php:272
 #, php-format
 msgid "Replaced %s/ (previous copy in %s/%s/)."
 msgstr "تم استبدال %s/ (النسخة السابقة في %s/%s/)."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:658
+#: src/Environments/Application/Modules/ModuleInstaller.php:736
 #, php-format
 msgid "Replaced the %s \"%s\" %s with %s."
 msgstr "تم استبدال %s «%s» %s بـ %s."
@@ -10107,8 +10158,8 @@ msgstr "تم إنشاء التقرير. اضغط Ctrl+C (Cmd+C) لنسخ الن�
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:86 src/Admin/ContentHandlers/RepositoryPage.php:147 src/Admin/ContentHandlers/RepositoryPage.php:148 src/Admin/ContentHandlers/RepositoryPage.php:191
 #: src/Admin/ContentHandlers/RepositoryPage.php:192 src/Admin/ContentHandlers/RepositoryPage.php:354 src/Admin/ContentHandlers/RepositoryPage.php:511 src/Admin/ContentHandlers/RepositoryPage.php:764
-#: src/Admin/ContentHandlers/RepositoryPage.php:1058 src/HostedApps/ContentHandlers/RepositoryPages.php:109 templates/admin/contents/repository/index.php:28 templates/admin/contents/repository/index.php:29
-#: templates/admin/contents/repository/upload.php:20 themes/default/templates/pages/repository/app.php:29 themes/default/templates/partials/header.php:12
+#: src/Admin/ContentHandlers/RepositoryPage.php:1058 src/HostedApps/ContentHandlers/RepositoryPages.php:111 templates/admin/contents/repository/index.php:28 templates/admin/contents/repository/index.php:29
+#: templates/admin/contents/repository/upload.php:20 themes/default/templates/pages/repository/app.php:30 themes/default/templates/pages/repository/downloads.php:21 themes/default/templates/partials/header.php:12
 msgid "Repository"
 msgstr "المستودع"
 
@@ -10211,7 +10262,7 @@ msgstr "المتطلبات"
 msgid "Requires PHP:"
 msgstr "يتطلب PHP:"
 
-#: themes/default/templates/pages/repository/app.php:57
+#: themes/default/templates/pages/repository/app.php:58
 msgid "Requires a license"
 msgstr "يتطلب ترخيصًا"
 
@@ -10772,7 +10823,8 @@ msgstr "الجداول"
 msgid "Screenshot"
 msgstr "لقطة شاشة"
 
-#: templates/admin/contents/repository/edit-generic.php:84 templates/admin/contents/repository/edit-software.php:104 templates/admin/contents/repository/edit-wpplugin.php:135 themes/default/templates/pages/repository/app.php:84
+#: templates/admin/contents/repository/edit-generic.php:84 templates/admin/contents/repository/edit-software.php:104 templates/admin/contents/repository/edit-wpplugin.php:135 themes/default/templates/pages/repository/app.php:87
+#: assets/js/admin/modules.js:819
 msgid "Screenshots"
 msgstr "لقطات الشاشة"
 
@@ -10814,7 +10866,7 @@ msgstr "البحث في التطبيقات"
 msgid "Search by license key or app name"
 msgstr "البحث بمفتاح الترخيص أو اسم التطبيق"
 
-#: templates/admin/contents/modules/marketplace.php:40 assets/js/admin/modules.js:264
+#: templates/admin/contents/modules/marketplace.php:40 assets/js/admin/modules.js:396
 msgid "Search by name, slug or author"
 msgstr "البحث بالاسم أو المعرّف أو المؤلف"
 
@@ -10846,7 +10898,7 @@ msgstr "البحث عن تراخيص..."
 msgid "Search messages"
 msgstr "البحث في الرسائل"
 
-#: src/HostedApps/ContentHandlers/RepositoryPages.php:122
+#: src/HostedApps/ContentHandlers/RepositoryPages.php:124
 #, php-format
 msgid "Search results for \"%s\""
 msgstr "نتائج البحث عن «%s»"
@@ -10906,7 +10958,7 @@ msgstr "لا يمكن لتحديثات الأمان تثبيت نفسها في �
 msgid "See Tools → Signing Key for how to set %s."
 msgstr "راجع الأدوات ← مفتاح التوقيع لمعرفة كيفية ضبط %s."
 
-#: src/ClientDashboard/ContentHandlers/LicensesPage.php:375 themes/default/templates/pages/repository/app.php:59
+#: src/ClientDashboard/ContentHandlers/LicensesPage.php:375 themes/default/templates/pages/repository/app.php:60
 msgid "See pricing"
 msgstr "عرض الأسعار"
 
@@ -11953,7 +12005,7 @@ msgstr "تمت المصادقة بنجاح."
 msgid "Sucessfully deleted."
 msgstr "تم الحذف بنجاح."
 
-#: themes/default/templates/pages/repository/app.php:70
+#: themes/default/templates/pages/repository/app.php:73
 msgid "Support"
 msgstr "الدعم"
 
@@ -12059,7 +12111,7 @@ msgstr "اسم شهادة TLS"
 msgid "Table prefix"
 msgstr "بادئة الجداول"
 
-#: themes/default/templates/pages/repository/app.php:139
+#: themes/default/templates/pages/repository/app.php:142
 msgid "Tags"
 msgstr "الوسوم"
 
@@ -12306,7 +12358,7 @@ msgstr "يحتوي الحقل «depends» للإضافة «%s» على معرّ�
 msgid "The \"depends\" of the extension \"%s\" must be a list of extension slugs."
 msgstr "يجب أن يكون الحقل «depends» للإضافة «%s» قائمة بمعرّفات الإضافات."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:755
+#: src/Environments/Application/Modules/ModuleInstaller.php:833
 #, php-format
 msgid "The %s \"%s\" %s requires app version %s or later; this is %s."
 msgstr "يتطلب %s «%s» %s إصدار التطبيق %s أو أحدث؛ والإصدار الحالي %s."
@@ -12351,22 +12403,22 @@ msgstr "لا يحتوي %s «%s» على حزمة للتنزيل."
 msgid "The %s \"%s\" holds a file named \"%s.zip\"."
 msgstr "يحتوي %s «%s» على ملف باسم «%s.zip»."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:634
+#: src/Environments/Application/Modules/ModuleInstaller.php:712
 #, php-format
 msgid "The %s \"%s\" is already installed (%s); update it, or replace it with this package."
 msgstr "%s «%s» مثبت بالفعل (%s)؛ حدّثه أو استبدله بهذه الحزمة."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:394 src/Environments/Application/Modules/ModuleInstaller.php:504
+#: src/Environments/Application/Modules/ModuleInstaller.php:400 src/Environments/Application/Modules/ModuleInstaller.php:582
 #, php-format
 msgid "The %s \"%s\" is not installed."
 msgstr "%s «%s» غير مثبت."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:348
+#: src/Environments/Application/Modules/ModuleInstaller.php:353
 #, php-format
 msgid "The %s \"%s\" is up to date (%s)."
 msgstr "%s «%s» محدّث (%s)."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:398
+#: src/Environments/Application/Modules/ModuleInstaller.php:404
 #, php-format
 msgid "The %s \"%s\" was not installed from the marketplace; install a newer package of it to update it."
 msgstr "لم يُثبَّت %s «%s» من المتجر؛ ثبّت حزمة أحدث منه لتحديثه."
@@ -12376,7 +12428,7 @@ msgstr "لم يُثبَّت %s «%s» من المتجر؛ ثبّت حزمة أح
 msgid "The %s already has the slug \"%s\"."
 msgstr "لدى %s المعرّف «%s» بالفعل."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:841
+#: src/Environments/Application/Modules/ModuleInstaller.php:919
 #, php-format
 msgid "The %s assets could not be published: %s %s once the public folder is writable."
 msgstr "تعذر نشر أصول %s: %s %s بعد أن يصبح المجلد العام قابلًا للكتابة."
@@ -12977,12 +13029,12 @@ msgstr "النطاق المراد ربط سجل تفعيل الترخيص به."
 msgid "The domain where the plugin is installed."
 msgstr "النطاق الذي ثُبّتت عليه الإضافة."
 
-#: src/Environments/Application/Update/UpdateServer.php:388
+#: src/Environments/Application/Update/UpdateServer.php:433
 #, php-format
 msgid "The download of %s failed with HTTP %d."
 msgstr "فشل تنزيل %s مع رمز HTTP %d."
 
-#: src/Environments/Application/Update/UpdateServer.php:383
+#: src/Environments/Application/Update/UpdateServer.php:423
 #, php-format
 msgid "The download of %s failed: %s"
 msgstr "فشل تنزيل %s: %s"
@@ -13051,7 +13103,7 @@ msgstr "لا تحتوي الإضافة «%s» على مجلد المصدر «%s�
 msgid "The extension \"%s\" has no %s."
 msgstr "لا تحتوي الإضافة «%s» على %s."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:100
+#: src/Admin/ActionHandlers/ExtensionManagement.php:101
 #, php-format
 msgid "The extension \"%s\" is already the latest version."
 msgstr "الإضافة «%s» على أحدث إصدار بالفعل."
@@ -13081,7 +13133,7 @@ msgstr "الإضافة «%s» جزء من حلقة تبعيات أو تعتمد 
 msgid "The extension \"%s\" is required by %s; disable that first."
 msgstr "الإضافة «%s» مطلوبة من %s؛ عطّل تلك أولًا."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:152
+#: src/Admin/ActionHandlers/ExtensionManagement.php:153
 #, php-format
 msgid "The extension \"%s\" is up to date."
 msgstr "الإضافة «%s» محدّثة."
@@ -13096,7 +13148,7 @@ msgstr "تتطلب الإضافة «%s» ‏«%s»، وهي غير مفعّلة 
 msgid "The extension \"%s\" requires app version %s or later; this is %s."
 msgstr "تتطلب الإضافة «%s» إصدار التطبيق %s أو أحدث؛ والإصدار الحالي %s."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:224
+#: src/Admin/ActionHandlers/ExtensionManagement.php:227
 #, php-format
 msgid "The extension \"%s\" was removed."
 msgstr "تمت إزالة الإضافة «%s»."
@@ -13402,27 +13454,45 @@ msgstr "لا يمكن حذف حزمة التطبيق الرئيسية كعنصر
 msgid "The main application package cannot be renamed as an artifact."
 msgstr "لا يمكن إعادة تسمية حزمة التطبيق الرئيسية كعنصر."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:751
+#: src/Environments/Application/Modules/ModuleInstaller.php:829
 #, php-format
 msgid "The marketplace announced \"%s\" %s, but the package holds \"%s\" %s. Nothing was installed."
 msgstr "أعلن المتجر عن «%s» %s، لكن الحزمة تحتوي على «%s» %s. لم يُثبَّت شيء."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:173
+#: src/Admin/ActionHandlers/ExtensionManagement.php:175
 #, php-format
 msgid "The marketplace could not be asked about %d extension(s); see the status of each card."
 msgstr "تعذر الاستعلام من المتجر عن %d إضافة؛ راجع حالة كل بطاقة."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:149
+#: src/Admin/ActionHandlers/ThemeManagement.php:151
 #, php-format
 msgid "The marketplace could not be asked about %d theme(s); see the Version column."
 msgstr "تعذر الاستعلام من المتجر عن %d قالب؛ راجع عمود الإصدار."
 
-#: assets/js/admin/modules.js:396
+#: assets/js/admin/modules.js:468
+#, javascript-format
+msgid "The marketplace could not be read: %s"
+msgstr "تعذّرت قراءة المتجر: %s"
+
+#: assets/js/admin/modules.js:528
 #, javascript-format
 msgid "The marketplace publishes no %ss yet."
 msgstr "لا ينشر المتجر أي %s بعد."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:202 src/Admin/ActionHandlers/ThemeManagement.php:178
+#: src/Admin/ActionHandlers/ExtensionManagement.php:174
+msgid "The marketplace publishes none of the installed extensions."
+msgstr "لا ينشر المتجر أيًّا من الإضافات المثبّتة."
+
+#: src/Admin/ActionHandlers/ThemeManagement.php:150
+msgid "The marketplace publishes none of the installed themes."
+msgstr "لا ينشر المتجر أيًّا من القوالب المثبّتة."
+
+#: src/Environments/Application/Update/UpdateServer.php:428
+#, php-format
+msgid "The marketplace refused the license key for %s (HTTP %d): check that the key is right, active, and issued for this module."
+msgstr "رفض المتجر مفتاح الترخيص لـ %s (HTTP %d): تحقّق من أن المفتاح صحيح ونشط وصادر لهذه الوحدة."
+
+#: src/Admin/ActionHandlers/ExtensionManagement.php:205 src/Admin/ActionHandlers/ThemeManagement.php:181
 msgid "The marketplace was read."
 msgstr "تمت قراءة المتجر."
 
@@ -13451,11 +13521,11 @@ msgstr "نص الرسالة مطلوب."
 msgid "The message subject is required."
 msgstr "موضوع الرسالة مطلوب."
 
-#: assets/js/admin/modules.js:130
+#: assets/js/admin/modules.js:209
 msgid "The module could not be installed."
 msgstr "تعذر تثبيت الوحدة."
 
-#: src/Environments/Application/Update/UpdateServer.php:311
+#: src/Environments/Application/Update/UpdateServer.php:340
 msgid "The module release is not a release from release()."
 msgstr "إصدار الوحدة ليس إصدارًا من release()."
 
@@ -13567,17 +13637,17 @@ msgstr "لا تحتوي الحزمة على ملف مجاميع اختبارية
 msgid "The package has no system/ directory."
 msgstr "لا تحتوي الحزمة على مجلد system/."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:648
+#: src/Environments/Application/Modules/ModuleInstaller.php:726
 #, php-format
 msgid "The package holds %s %s; every check passed."
 msgstr "تحتوي الحزمة على %s %s؛ ونجحت كل الفحوصات."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:714
+#: src/Environments/Application/Modules/ModuleInstaller.php:792
 #, php-format
 msgid "The package holds a link (%s); links are not allowed in a %s package."
 msgstr "تحتوي الحزمة على رابط (%s)؛ الروابط غير مسموحة في حزمة %s."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:708
+#: src/Environments/Application/Modules/ModuleInstaller.php:786
 #, php-format
 msgid "The package holds an unexpected path (%s): a %s package holds one folder named after the %s. Nothing was installed."
 msgstr "تحتوي الحزمة على مسار غير متوقع (%s): تحتوي حزمة %s على مجلد واحد باسم %s. لم يُثبَّت شيء."
@@ -13587,7 +13657,7 @@ msgstr "تحتوي الحزمة على مسار غير متوقع (%s): تحتو
 msgid "The package holds an unexpected path (%s); it was not extracted."
 msgstr "تحتوي الحزمة على مسار غير متوقع (%s)؛ ولم يتم استخراجه."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:792
+#: src/Environments/Application/Modules/ModuleInstaller.php:870
 #, php-format
 msgid "The package holds the PHP file %s in assets/; assets are served as they are, so PHP is not allowed there."
 msgstr "تحتوي الحزمة على ملف PHP ‏%s في assets/؛ تُقدَّم الأصول كما هي، لذا لا يُسمح بـ PHP هناك."
@@ -13597,7 +13667,7 @@ msgstr "تحتوي الحزمة على ملف PHP ‏%s في assets/؛ تُقد�
 msgid "The package holds the PHP file %s outside templates/; PHP runs only from templates/."
 msgstr "تحتوي الحزمة على ملف PHP ‏%s خارج templates/؛ لا يعمل PHP إلا من templates/."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:788
+#: src/Environments/Application/Modules/ModuleInstaller.php:866
 #, php-format
 msgid "The package holds the server configuration file %s in assets/; assets are served as they are, so it is not allowed."
 msgstr "تحتوي الحزمة على ملف إعدادات الخادم %s في assets/؛ تُقدَّم الأصول كما هي، لذا فهو غير مسموح."
@@ -13607,7 +13677,7 @@ msgstr "تحتوي الحزمة على ملف إعدادات الخادم %s ف�
 msgid "The package is %1$s; this installation needs %2$s."
 msgstr "الحزمة هي %1$s؛ ويحتاج هذا التثبيت إلى %2$s."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:638
+#: src/Environments/Application/Modules/ModuleInstaller.php:716
 #, php-format
 msgid "The package is version %s of \"%s\", older than the installed %s. Downgrades are not supported."
 msgstr "الحزمة هي الإصدار %s من «%s»، وهو أقدم من المثبت %s. الرجوع إلى إصدار أقدم غير مدعوم."
@@ -13635,7 +13705,7 @@ msgstr "توقيع الحزمة مفقود أو غير صالح؛ قد لا تك
 msgid "The package signature was not verified (--trust-unsigned)."
 msgstr "لم يتم التحقق من توقيع الحزمة (--trust-unsigned)."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:720
+#: src/Environments/Application/Modules/ModuleInstaller.php:798
 #, php-format
 msgid "The package unpacks to more than %d MB; a %s package must be smaller."
 msgstr "يتجاوز حجم الحزمة بعد فك الضغط %d ميغابايت؛ يجب أن تكون حزمة %s أصغر."
@@ -13654,7 +13724,7 @@ msgstr "تم تنزيل الحزمة من {{package_source}} والتحقق من
 msgid "The package was stored but its attestation could not be updated: %s"
 msgstr "تم تخزين الحزمة لكن تعذر تحديث شهادتها: %s"
 
-#: assets/js/admin/modules.js:114
+#: assets/js/admin/modules.js:193
 msgid "The package will be installed even if its signature is missing or invalid. Continue only for a package you built or received directly."
 msgstr "سيتم تثبيت الحزمة حتى لو كان توقيعها مفقودًا أو غير صالح. لا تتابع إلا مع حزمة أنشأتها أو استلمتها مباشرة."
 
@@ -13817,7 +13887,7 @@ msgstr "تعذرت إعادة نشر الأصول العامة: %s شغّل `sml
 msgid "The public key apps use to check that the packages they download from this site are genuine."
 msgstr "المفتاح العام الذي تستخدمه التطبيقات للتحقق من أن الحزم التي تنزّلها من هذا الموقع أصلية."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:861
+#: src/Environments/Application/Modules/ModuleInstaller.php:939
 #, php-format
 msgid "The published assets in public/%s could not be removed: %s"
 msgstr "تعذرت إزالة الأصول المنشورة في public/%s: %s"
@@ -13946,7 +14016,7 @@ msgstr "تعذر رفض الطلب. يرجى المحاولة مجددًا."
 msgid "The request did not come from this site. Reload the page and try again."
 msgstr "لم يأتِ الطلب من هذا الموقع. أعد تحميل الصفحة وحاول مجددًا."
 
-#: assets/js/admin/background.js:71 assets/js/admin/maintenance.js:100 assets/js/admin/modules.js:97 assets/js/admin/updates.js:81
+#: assets/js/admin/background.js:71 assets/js/admin/maintenance.js:100 assets/js/admin/modules.js:151 assets/js/admin/updates.js:81
 msgid "The request failed."
 msgstr "فشل الطلب."
 
@@ -13958,7 +14028,7 @@ msgstr "فشل الطلب. يرجى المحاولة مجددًا."
 msgid "The request format or parameters provided are improperly structured."
 msgstr "تنسيق الطلب أو معاملاته غير منظمة بشكل صحيح."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1177
+#: src/Environments/Application/Web/HttpDispatcher.php:1191
 msgid "The request method is not allowed on this server."
 msgstr "طريقة الطلب غير مسموحة على هذا الخادم."
 
@@ -14010,7 +14080,7 @@ msgstr "التطبيق المطلوب لا يحتوي على شيء للتنزي
 msgid "The requested range cannot be satisfied."
 msgstr "لا يمكن تلبية النطاق المطلوب."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1178 themes/default/templates/pages/errors/404.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1192 themes/default/templates/pages/errors/404.php:15
 msgid "The requested resource could not be found."
 msgstr "تعذر العثور على المورد المطلوب."
 
@@ -14288,7 +14358,7 @@ msgstr "لا يحتوي القالب «%s» على مجلد templates."
 msgid "The theme \"%s\" is active; activate another theme before removing it."
 msgstr "القالب «%s» نشط؛ فعّل قالبًا آخر قبل إزالته."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:76
+#: src/Admin/ActionHandlers/ThemeManagement.php:77
 #, php-format
 msgid "The theme \"%s\" is already the latest version."
 msgstr "القالب «%s» على أحدث إصدار بالفعل."
@@ -14303,7 +14373,7 @@ msgstr "القالب «%s» غير مثبت."
 msgid "The theme \"%s\" is the parent of %s; remove those first."
 msgstr "القالب «%s» هو القالب الأب لـ %s؛ أزل تلك أولًا."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:128
+#: src/Admin/ActionHandlers/ThemeManagement.php:129
 #, php-format
 msgid "The theme \"%s\" is up to date."
 msgstr "القالب «%s» محدّث."
@@ -14318,7 +14388,7 @@ msgstr "يحتاج القالب «%s» إلى قالبه الأب «%s»؛ ثب�
 msgid "The theme \"%s\" requires app version %s or later; this is %s."
 msgstr "يتطلب القالب «%s» إصدار التطبيق %s أو أحدث؛ والإصدار الحالي %s."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:200
+#: src/Admin/ActionHandlers/ThemeManagement.php:203
 #, php-format
 msgid "The theme \"%s\" was removed."
 msgstr "تمت إزالة القالب «%s»."
@@ -14419,47 +14489,47 @@ msgstr "يمكن الوصول إلى خادم التحديثات %s لكنه ل�
 msgid "The update server announced %s, but the package contains %s. Nothing was changed."
 msgstr "أعلن خادم التحديثات عن %s، لكن الحزمة تحتوي على %s. لم يتغير شيء."
 
-#: src/Environments/Application/Update/UpdateServer.php:160 src/Environments/Application/Update/UpdateServer.php:255
+#: src/Environments/Application/Update/UpdateServer.php:182 src/Environments/Application/Update/UpdateServer.php:279
 #, php-format
 msgid "The update server answered with HTTP %d; try again later."
 msgstr "أجاب خادم التحديثات برمز HTTP %d؛ حاول لاحقًا."
 
-#: src/Environments/Application/Update/UpdateServer.php:172
+#: src/Environments/Application/Update/UpdateServer.php:194
 msgid "The update server described a different release than the one asked for."
 msgstr "وصف خادم التحديثات إصدارًا مختلفًا عن المطلوب."
 
-#: src/Environments/Application/Update/UpdateServer.php:262
+#: src/Environments/Application/Update/UpdateServer.php:286
 msgid "The update server did not answer with a repository listing; try again later."
 msgstr "لم يُجب خادم التحديثات بقائمة المستودع؛ حاول لاحقًا."
 
-#: src/Environments/Application/Update/UpdateServer.php:167
+#: src/Environments/Application/Update/UpdateServer.php:189
 msgid "The update server did not describe a release; try again later."
 msgstr "لم يصف خادم التحديثات أي إصدار؛ حاول لاحقًا."
 
-#: src/Environments/Application/Update/UpdateServer.php:344
+#: src/Environments/Application/Update/UpdateServer.php:379
 msgid "The update server did not report a valid version; try again later."
 msgstr "لم يُبلغ خادم التحديثات عن إصدار صالح؛ حاول لاحقًا."
 
-#: src/Environments/Application/Update/UpdateServer.php:155
+#: src/Environments/Application/Update/UpdateServer.php:176
 #, php-format
 msgid "The update server does not publish \"%s\"."
 msgstr "لا ينشر خادم التحديثات «%s»."
 
-#: src/Environments/Application/Update/UpdateServer.php:152
+#: src/Environments/Application/Update/UpdateServer.php:173
 #, php-format
 msgid "The update server does not publish %s yet; try again later."
 msgstr "لا ينشر خادم التحديثات %s بعد؛ حاول لاحقًا."
 
-#: src/Environments/Application/Update/UpdateServer.php:154
+#: src/Environments/Application/Update/UpdateServer.php:175
 msgid "The update server does not publish this application."
 msgstr "لا ينشر خادم التحديثات هذا التطبيق."
 
-#: src/Environments/Application/Update/UpdateServer.php:206
+#: src/Environments/Application/Update/UpdateServer.php:229
 #, php-format
 msgid "The update server publishes %s %s (security release)."
 msgstr "ينشر خادم التحديثات %s %s (إصدار أمني)."
 
-#: src/Environments/Application/Update/UpdateServer.php:206
+#: src/Environments/Application/Update/UpdateServer.php:229
 #, php-format
 msgid "The update server publishes %s %s."
 msgstr "ينشر خادم التحديثات %s %s."
@@ -14495,7 +14565,7 @@ msgstr "يتجاوز الملف المرفوع الحجم الأقصى المس�
 msgid "The uploaded or requested file has an unsupported or mismatched file extension."
 msgstr "الملف المرفوع أو المطلوب له امتداد غير مدعوم أو غير مطابق."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:315
+#: src/Environments/Application/Modules/ModuleInstaller.php:318
 msgid "The uploaded package could not be stored; check the permissions of the storage folder."
 msgstr "تعذر تخزين الحزمة المرفوعة؛ تحقق من صلاحيات مجلد التخزين."
 
@@ -14559,7 +14629,7 @@ msgstr "يقدّم خادم الويب %s، لذا لا يمكن الوصول إ
 msgid "The zip PHP extension is needed to apply updates."
 msgstr "امتداد PHP ‏zip مطلوب لتطبيق التحديثات."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:677
+#: src/Environments/Application/Modules/ModuleInstaller.php:755
 #, php-format
 msgid "The zip PHP extension is needed to install %ss."
 msgstr "امتداد PHP ‏zip مطلوب لتثبيت %s."
@@ -14584,7 +14654,7 @@ msgstr "رابط معاينة القالب"
 msgid "Theme Support URL"
 msgstr "رابط دعم القالب"
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:221
+#: src/Admin/ActionHandlers/ThemeManagement.php:224
 msgid "Theme assets published: "
 msgstr "تم نشر أصول القالب: "
 
@@ -14726,9 +14796,13 @@ msgstr "هذا التطبيق غير موجود، أو يخص شخصًا آخر.
 msgid "This app does not exist."
 msgstr "هذا التطبيق غير موجود."
 
-#: themes/default/templates/pages/repository/app.php:106
+#: themes/default/templates/pages/repository/app.php:109
 msgid "This app has no description yet."
 msgstr "ليس لهذا التطبيق وصف بعد."
+
+#: themes/default/templates/pages/repository/downloads.php:58
+msgid "This app has no files to download yet."
+msgstr "لا يحتوي هذا التطبيق على ملفات للتنزيل بعد."
 
 #: src/Monetization/Controller.php:98 src/Monetization/Controller.php:190
 msgid "This app has no such pricing tier."
@@ -14753,6 +14827,10 @@ msgstr "هذا التطبيق معلّق أو في سلة المهملات، ل�
 #: src/HostedApps/Transfers/AppTransferService.php:127
 msgid "This app is suspended, so it cannot be transferred. Contact the site's administrators."
 msgstr "هذا التطبيق معلّق، لذا لا يمكن نقله. تواصل مع مسؤولي الموقع."
+
+#: themes/default/templates/pages/repository/downloads.php:54
+msgid "This app requires a license: downloads need a valid license download token."
+msgstr "يتطلب هذا التطبيق ترخيصًا: تحتاج التنزيلات إلى رمز تنزيل صالح للترخيص."
 
 #: src/HostedApps/Transfers/AppTransferService.php:269
 msgid "This app was deleted or changed owner after it was offered, so the transfer was cancelled."
@@ -15321,7 +15399,7 @@ msgstr "عرض شجري"
 msgid "Trust Package"
 msgstr "الوثوق بالحزمة"
 
-#: assets/js/admin/modules.js:113
+#: assets/js/admin/modules.js:192
 msgid "Trust an unsigned package"
 msgstr "الوثوق بحزمة غير موقّعة"
 
@@ -15390,7 +15468,7 @@ msgstr "تم تشغيل المصادقة الثنائية عبر %s لحسابك
 #: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:148 src/Email/Templates/Apps/AppPublishedEmail.php:70 src/Email/Templates/Apps/AppPublishedEmail.php:192 src/Email/Templates/Apps/AppStatusChangedEmail.php:89
 #: src/Email/Templates/Apps/AppStatusChangedEmail.php:199 src/Email/Templates/Apps/AppTransferEmail.php:130 src/Email/Templates/Apps/AppUpdatedEmail.php:74 src/Email/Templates/Apps/AppUpdatedEmail.php:195
 #: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/owners.php:54 themes/default/templates/pages/client/app-new.php:20
-#: themes/default/templates/pages/repository/app.php:112 assets/js/admin/json-editor.js:926
+#: themes/default/templates/pages/repository/app.php:115 assets/js/admin/json-editor.js:926
 msgid "Type"
 msgstr "النوع"
 
@@ -15736,7 +15814,7 @@ msgstr "رفع التعليق"
 msgid "Up to date"
 msgstr "محدّث"
 
-#: assets/js/admin/modules.js:182
+#: assets/js/admin/modules.js:275
 msgid "Up to date."
 msgstr "محدّث."
 
@@ -15744,7 +15822,7 @@ msgstr "محدّث."
 msgid "Update"
 msgstr "تحديث"
 
-#: assets/js/admin/modules.js:448
+#: assets/js/admin/modules.js:585
 #, javascript-format
 msgid "Update %1$s from %2$s to %3$s? Its files are replaced."
 msgstr "تحديث %1$s من %2$s إلى %3$s؟ سيتم استبدال ملفاته."
@@ -15831,20 +15909,25 @@ msgstr "تعديل حسابات الخدمة"
 msgid "Update this message"
 msgstr "تحديث هذه الرسالة"
 
-#: assets/js/admin/modules.js:446
+#: assets/js/admin/modules.js:582
 #, javascript-format
 msgid "Update to %s"
 msgstr "التحديث إلى %s"
+
+#: assets/js/admin/modules.js:314
+#, javascript-format
+msgid "Update to %s from the marketplace"
+msgstr "التحديث إلى %s من المتجر"
 
 #: src/Security/Permission/Capability.php:102
 msgid "Update users"
 msgstr "تعديل المستخدمين"
 
-#: themes/default/templates/pages/client/app.php:64 themes/default/templates/pages/repository/app.php:118
+#: themes/default/templates/pages/client/app.php:64 themes/default/templates/pages/repository/app.php:121
 msgid "Updated"
 msgstr "تم التحديث"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:289 src/Admin/ActionHandlers/ThemeManagement.php:263
+#: src/Admin/ActionHandlers/ExtensionManagement.php:296 src/Admin/ActionHandlers/ThemeManagement.php:270
 #, php-format
 msgid "Updated %s from %s to %s."
 msgstr "تم تحديث %s من %s إلى %s."
@@ -15886,11 +15969,11 @@ msgstr "رفع"
 msgid "Upload %s Zip File"
 msgstr "رفع ملف ZIP لـ %s"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:594
+#: src/Environments/Application/Modules/ModuleInstaller.php:672
 msgid "Upload (signed)"
 msgstr "رفع (موقّع)"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:593
+#: src/Environments/Application/Modules/ModuleInstaller.php:671
 msgid "Upload (unsigned, trusted)"
 msgstr "رفع (غير موقّع، موثوق)"
 
@@ -15993,7 +16076,7 @@ msgstr "ارفع إضافات لمواقع WordPress."
 msgid "Upload request failed."
 msgstr "فشل طلب الرفع."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:304
+#: src/Environments/Application/Modules/ModuleInstaller.php:307
 #, php-format
 msgid "Upload the %s package as a .zip file whose name uses letters, digits, dots, hyphens and underscores."
 msgstr "ارفع حزمة %s كملف .zip يتكون اسمه من حروف وأرقام ونقاط وشرطات وشرطات سفلية."
@@ -16254,7 +16337,7 @@ msgid "Verify your sign-in"
 msgstr "تحقق من تسجيل دخولك"
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:664 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/repository/index.php:147
-#: templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app.php:56 themes/default/templates/pages/repository/app.php:115
+#: templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app.php:56 themes/default/templates/pages/repository/app.php:118
 msgid "Version"
 msgstr "الإصدار"
 
@@ -16277,6 +16360,11 @@ msgstr "تم تنزيل الإصدار %1$s من %2$s والتحقق منه (م�
 #, php-format
 msgid "Version %1$s is downloaded from %2$s, verified and ready to install."
 msgstr "تم تنزيل الإصدار %1$s من %2$s والتحقق منه وهو جاهز للتثبيت."
+
+#: assets/js/admin/modules.js:768
+#, javascript-format
+msgid "Version %s"
+msgstr "الإصدار %s"
 
 #: src/Environments/Application/Update/Updater.php:459
 #, php-format
@@ -16303,7 +16391,7 @@ msgstr "الإصدار %s مثبت بالفعل. استخدم --reinstall لاس
 msgid "Version %s is available"
 msgstr "الإصدار %s متاح"
 
-#: src/Admin/ActionHandlers/UpdateManagement.php:83 assets/js/admin/modules.js:182
+#: src/Admin/ActionHandlers/UpdateManagement.php:83 assets/js/admin/modules.js:275
 #, php-format, javascript-format
 msgid "Version %s is available."
 msgstr "الإصدار %s متاح."
@@ -16411,6 +16499,10 @@ msgstr "عرض الترخيص"
 #: templates/admin/contents/license/view.php:32
 msgid "View logs for this license"
 msgstr "عرض سجلات هذا الترخيص"
+
+#: assets/js/admin/modules.js:834
+msgid "View on the marketplace"
+msgstr "عرض في المتجر"
 
 #: src/Security/Permission/Capability.php:96
 msgid "View organizations"
@@ -17635,12 +17727,12 @@ msgstr "سياسة الخصوصية"
 msgid "provided explicitly through a factory."
 msgstr "مقدَّم صراحةً عبر مصنع (factory)."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:845
+#: src/Environments/Application/Modules/ModuleInstaller.php:923
 #, php-format
 msgid "public/%s holds files that were not published by this application, so the %s assets were not published there. Remove them and %s."
 msgstr "يحتوي public/%s على ملفات لم ينشرها هذا التطبيق، لذا لم تُنشر أصول %s هناك. أزلها ثم %s."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:865
+#: src/Environments/Application/Modules/ModuleInstaller.php:943
 #, php-format
 msgid "public/%s holds files that were not published by this application; they were left in place."
 msgstr "يحتوي public/%s على ملفات لم ينشرها هذا التطبيق؛ وقد تُركت في مكانها."
@@ -17677,7 +17769,7 @@ msgstr "systemd: /etc/systemd/system/smliser-worker.service"
 msgid "terms"
 msgstr "الشروط"
 
-#: assets/js/admin/modules.js:336
+#: assets/js/admin/modules.js:468
 msgid "the request failed."
 msgstr "فشل الطلب."
 

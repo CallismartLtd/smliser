@@ -982,6 +982,9 @@ final class HttpDispatcher {
 					pattern: "{app_type:{$app_types}}/{app_slug}/artifacts/{artifact_filename:.+}",
 					handler: [FileRequestController::class, 'get_application_artifact_file']
 				);
+
+				// An app's downloads page: its package and artifacts, linking to the routes above.
+				$this->pages->get( "{app_type:{$app_types}}/{app_slug:slug}", [RepositoryPages::class, 'downloads'] );
 			},
 			middleware: []
 		);

@@ -14,6 +14,7 @@
  * @var array<string, string> $sections Heading => readme HTML.
  * @var list<array{src: string, caption: string}> $screenshots
  * @var array{url: string, monetized: bool} $download
+ * @var string $downloads_url The app's downloads page.
  * @var list<array{id: int, name: string, term_label: string, max_sites: int, features: list<string>, price: string, checkout_url: string}> $pricing
  *      Active pricing tiers; empty when the app is not for sale.
  * @var array{homepage: string, support: string, author: string} $links
@@ -61,6 +62,8 @@ $details_partial = 'repository.details-' . $type['slug'];
 			<?php else : ?>
 				<a class="btn btn-accent" href="<?php echo escUrl( $download['url'] ); ?>"><?php echo escHtml( '' !== $card['version'] ? sprintf( smliser__( 'Download %s' ), $card['version'] ) : 'Download' ); ?></a>
 			<?php endif; ?>
+
+			<a class="btn" href="<?php echo escUrl( $downloads_url ); ?>"><?php smliser_esc_html_e( 'All downloads' ); ?></a>
 
 			<?php if ( '' !== $links['homepage'] && $links['homepage'] !== $card['url'] ) : ?>
 				<a class="btn" href="<?php echo escUrl( $links['homepage'] ); ?>" rel="noopener"><?php smliser_esc_html_e( 'Homepage' ); ?></a>

@@ -8,10 +8,11 @@
 declare( strict_types = 1 );
 namespace SmartLicenseServer\Email;
 
+use Callismart\Mail\Exceptions\EmailTransportException;
+use Callismart\Mail\Mailer;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Email\Templates\System\TestEmail;
-use SmartLicenseServer\Exceptions\EmailTransportException;
 use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\SecurityAwareTrait;

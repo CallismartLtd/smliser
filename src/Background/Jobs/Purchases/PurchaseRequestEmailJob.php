@@ -12,7 +12,7 @@ namespace SmartLicenseServer\Background\Jobs\Purchases;
 
 use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\Core\URLManager;
-use SmartLicenseServer\Email\Mailer;
+use Callismart\Mail\Mailer;
 use SmartLicenseServer\Email\Templates\EmailTemplate;
 use SmartLicenseServer\Email\Templates\Purchases\AdminPurchaseRequestEmail;
 use SmartLicenseServer\Email\Templates\Purchases\PurchaseRequestApprovedEmail;

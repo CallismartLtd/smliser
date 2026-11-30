@@ -12,7 +12,7 @@ namespace SmartLicenseServer\Background\Jobs\Updates;
 
 use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\Core\URLManager;
-use SmartLicenseServer\Email\Mailer;
+use Callismart\Mail\Mailer;
 use SmartLicenseServer\Email\Templates\System\UpdateAvailableEmail;
 use SmartLicenseServer\Email\Templates\System\UpdateEmail;
 use SmartLicenseServer\Email\Templates\System\UpdateFailedEmail;

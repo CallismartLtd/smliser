@@ -9,7 +9,7 @@
  * @var \SmartLicenseServer\Core\Request $request
  * @var array $schema
  * @var array $saved_settings
- * @var class-string<\SmartLicenseServer\Email\Providers\EmailProviderInterface>|null $provider
+ * @var class-string<\Callismart\Mail\Providers\EmailProviderInterface>|null $provider
  * @var \SmartLicenseServer\Admin\ContentHandlers\OptionsPage $page_handler
  * @var \SmartLicenseServer\Core\URLManager $urlmanager
  * @package SmartLicenseServer\templates

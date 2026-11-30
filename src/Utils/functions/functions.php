@@ -10,7 +10,7 @@
 use SmartLicenseServer\Environment;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Email\EmailProvidersRegistry;
-use SmartLicenseServer\Email\Mailer;
+use Callismart\Mail\Mailer;
 use SmartLicenseServer\Exceptions\Exception;
 use Callismart\Http\HttpClient;
 use SmartLicenseServer\Core\UserAgent;

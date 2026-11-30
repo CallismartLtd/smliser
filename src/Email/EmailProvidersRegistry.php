@@ -14,29 +14,28 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Email;
 
-use Callismart\Http\HttpClient;
-use SmartLicenseServer\Email\Providers\EmailProviderInterface;
-use SmartLicenseServer\Email\Providers\PHPMailProvider;
-use SmartLicenseServer\Email\Providers\SMTPProvider;
-use SmartLicenseServer\Email\Providers\BrevoProvider;
-use SmartLicenseServer\Email\Providers\SendGridProvider;
-use SmartLicenseServer\Email\Providers\MailgunProvider;
-use SmartLicenseServer\Email\Providers\PostmarkProvider;
-use SmartLicenseServer\Email\Providers\ResendProvider;
-use SmartLicenseServer\Email\Providers\AmazonSESProvider;
+use Callismart\Mail\Exceptions\EmailTransportException;
+use Callismart\Mail\Providers\AmazonSESProvider;
+use Callismart\Mail\Providers\BrevoProvider;
+use Callismart\Mail\Providers\EmailProviderInterface;
+use Callismart\Mail\Providers\MailgunProvider;
+use Callismart\Mail\Providers\PHPMailProvider;
+use Callismart\Mail\Providers\PostmarkProvider;
+use Callismart\Mail\Providers\ResendProvider;
+use Callismart\Mail\Providers\SendGridProvider;
+use Callismart\Mail\Providers\SMTPProvider;
 use InvalidArgumentException;
 use Override;
 use SmartLicenseServer\Contracts\AbstractRegistry;
 use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Core\URLManager;
-use SmartLicenseServer\Exceptions\EmailTransportException;
 use SmartLicenseServer\SettingsAPI\Settings;
 
 /**
  * Email service provider registry.
- * 
+ *
  * Holds the class string of available email provider and manages their
- * settings.
+ * settings. The providers themselves come from callismart/mail.
  * 
  * @method class-string<EmailProviderInterface>|null get( string $provider_id ) Get the class string of
  *  a registered email provider.
@@ -335,6 +334,28 @@ class EmailProvidersRegistry  extends AbstractRegistry {
 	 */
 	public function set_default_sender_email( string $email ) : bool {
 		return $this->settings->set( static::DEFAULT_SENDER_EMAIL_KEY, $email );
+	}
+
+	/**
+	 * Providers implement the mail client's EmailProviderInterface, which has
+	 * the get_id() / get_name() pair but not the app's ServiceProviderInterface.
+	 *
+	 * @param string $class_string
+	 * @throws InvalidArgumentException When the class is missing or not an email provider.
+	 */
+	#[Override]
+	protected function assert_implements_interface( string $class_string ) : void {
+		if ( ! class_exists( $class_string ) ) {
+			throw new InvalidArgumentException(
+				sprintf( '%s: class "%s" does not exist.', static::class, $class_string )
+			);
+		}
+
+		if ( ! is_subclass_of( $class_string, EmailProviderInterface::class ) ) {
+			throw new InvalidArgumentException(
+				sprintf( '%s: "%s" must implement %s.', static::class, $class_string, EmailProviderInterface::class )
+			);
+		}
 	}
 
 	/*

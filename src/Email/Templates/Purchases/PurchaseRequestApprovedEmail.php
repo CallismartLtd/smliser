@@ -10,7 +10,7 @@ declare( strict_types=1 );
 
 namespace SmartLicenseServer\Email\Templates\Purchases;
 
-use SmartLicenseServer\Email\EmailMessage;
+use Callismart\Mail\EmailMessage;
 use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\PurchaseRequest;
 

@@ -32,17 +32,18 @@ use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Email\EmailProviderIcons;
 use SmartLicenseServer\Email\EmailProvidersRegistry;
-use SmartLicenseServer\Email\Mailer;
+use SmartLicenseServer\Email\MailClientTranslations;
+use Callismart\Mail\Mailer;
 use SmartLicenseServer\Exceptions\DatabaseException;
 use SmartLicenseServer\Exceptions\EnvironmentBootstrapException;
-use SmartLicenseServer\Email\Providers\AmazonSESProvider;
-use SmartLicenseServer\Email\Providers\BrevoProvider;
-use SmartLicenseServer\Email\Providers\MailgunProvider;
-use SmartLicenseServer\Email\Providers\PHPMailProvider;
-use SmartLicenseServer\Email\Providers\PostmarkProvider;
-use SmartLicenseServer\Email\Providers\ResendProvider;
-use SmartLicenseServer\Email\Providers\SendGridProvider;
-use SmartLicenseServer\Email\Providers\SMTPProvider;
+use Callismart\Mail\Providers\AmazonSESProvider;
+use Callismart\Mail\Providers\BrevoProvider;
+use Callismart\Mail\Providers\MailgunProvider;
+use Callismart\Mail\Providers\PHPMailProvider;
+use Callismart\Mail\Providers\PostmarkProvider;
+use Callismart\Mail\Providers\ResendProvider;
+use Callismart\Mail\Providers\SendGridProvider;
+use Callismart\Mail\Providers\SMTPProvider;
 use SmartLicenseServer\Environments\Application\Health\HostResources;
 use SmartLicenseServer\FileSystem\Adapters\DirectFileSystem;
 use SmartLicenseServer\FileSystem\Adapters\FileSystemAdapterInterface;
@@ -106,6 +107,9 @@ abstract class Environment {
 
 		// The global translation helpers use the environment's translator.
 		I18n::set_translator( $this->container->get( TranslatorInterface::class ) );
+
+		// So does the mail client library (provider settings and errors).
+		MailClientTranslations::install();
 	}
 
 	/**

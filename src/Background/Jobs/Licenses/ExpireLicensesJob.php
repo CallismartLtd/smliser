@@ -26,7 +26,7 @@ use Callismart\DBPrism\Database;
 use Callismart\DBPrism\Query\QueryIntents\SelectionIntent;
 use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\Background\Queue\QueueAwareTrait;
-use SmartLicenseServer\Email\Mailer;
+use Callismart\Mail\Mailer;
 use SmartLicenseServer\Email\Templates\Licenses\LicenseExpiredEmail;
 use SmartLicenseServer\Monetization\License;
 

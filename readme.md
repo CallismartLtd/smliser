@@ -60,6 +60,7 @@ Smart License Server also depends on the following Callismart Composer packages,
 - [`callismart/dbprism`](https://packagist.org/packages/callismart/dbprism) — multi-adapter database abstraction layer
 - [`callismart/dto`](https://packagist.org/packages/callismart/dto) — data transfer object library
 - [`callismart/http`](https://packagist.org/packages/callismart/http) — HTTP abstraction layer
+- [`callismart/mail`](https://packagist.org/packages/callismart/mail) — email over SMTP, PHP mail() and the major email APIs
 - [`league/commonmark`](https://packagist.org/packages/league/commonmark) — Markdown parsing
 
 ## Supported Databases

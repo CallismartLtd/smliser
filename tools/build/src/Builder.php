@@ -263,8 +263,6 @@ final class Builder {
 			$this->console->warn( 'composer.lock not found; Composer will resolve versions fresh.' );
 		}
 
-		$staged = $this->stage_path_repositories( $composer_dir );
-
 		$command = [
 			$this->context->composer,
 			'install',
@@ -275,69 +273,17 @@ final class Builder {
 			'--working-dir=' . $composer_dir,
 		];
 
-		// Path repositories are copied into vendor/, not symlinked: the release
-		// must not point back into the repository.
-		$env                               = getenv();
-		$env['COMPOSER_MIRROR_PATH_REPOS'] = '1';
-
-		$process = @proc_open( $command, [ 0 => STDIN, 1 => STDOUT, 2 => STDERR ], $pipes, $composer_dir, $env );
+		$process = @proc_open( $command, [ 0 => STDIN, 1 => STDOUT, 2 => STDERR ], $pipes, $composer_dir );
 		if ( ! is_resource( $process ) ) {
 			throw new BuildException( "Could not start Composer ({$this->context->composer}). Pass --composer=<path>." );
 		}
 
 		$code = proc_close( $process );
-
-		foreach ( $staged as $dir ) {
-			$this->remove_tree( $dir );
-
-			// Drop parents left empty (e.g. packages/), up to the composer directory.
-			for ( $parent = dirname( $dir ); $parent !== $composer_dir && str_starts_with( $parent, $composer_dir ); $parent = dirname( $parent ) ) {
-				if ( ! @rmdir( $parent ) ) {
-					break;
-				}
-			}
-		}
-
 		if ( 0 !== $code ) {
 			throw new BuildException( "composer install exited with code {$code}." );
 		}
 
 		$this->console->success( BuildContext::join( $layout->composer_path(), 'vendor' ) . '/ installed' );
-	}
-
-	/**
-	 * Copy the packages of "path" repositories (e.g. packages/mail) next
-	 * to the build's composer.json, so their relative URLs resolve there.
-	 *
-	 * Composer mirrors them into vendor/; the copies are removed afterwards.
-	 *
-	 * @param string $composer_dir Build directory holding composer.json.
-	 * @return string[] Directories that were staged.
-	 * @throws BuildException When a repository path is not inside the repository.
-	 */
-	private function stage_path_repositories( string $composer_dir ) : array {
-		$data   = json_decode( (string) file_get_contents( $this->context->source( 'composer.json' ) ), true );
-		$staged = [];
-
-		foreach ( (array) ( $data['repositories'] ?? [] ) as $repository ) {
-			if ( 'path' !== ( $repository['type'] ?? '' ) || ! is_string( $repository['url'] ?? null ) ) {
-				continue;
-			}
-
-			$url = trim( str_replace( '\\', '/', $repository['url'] ), '/' );
-
-			if ( '' === $url || str_starts_with( $url, '/' ) || preg_match( '#(^|/)\.\.(/|$)|[*?]#', $url ) || ! is_dir( $this->context->source( $url ) ) ) {
-				throw new BuildException( "Path repository \"{$repository['url']}\" must be a directory inside the repository." );
-			}
-
-			$target = $composer_dir . '/' . $url;
-			$this->copy_tree( $this->context->source( $url ), $target, [ 'vendor', 'tests', '.phpunit.cache', 'composer.lock' ] );
-			$staged[] = $target;
-
-			$this->console->success( "{$url}/ staged for Composer" );
-		}
-
-		return $staged;
 	}
 
 	/**

@@ -63,7 +63,7 @@ final class MailClientTranslationsTest extends TestCase {
 
 	public function test_every_library_string_is_listed_for_extraction() : void {
 		$root    = dirname( __DIR__, 2 );
-		$library = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $root . '/packages/mail/src', \FilesystemIterator::SKIP_DOTS ) );
+		$library = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $root . '/vendor/callismart/mail/src', \FilesystemIterator::SKIP_DOTS ) );
 		$files   = [];
 
 		foreach ( $library as $file ) {

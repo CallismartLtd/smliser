@@ -60,9 +60,10 @@ class ThemeManagement {
 	/**
 	 * POST themes/install
 	 *
-	 * Install a theme from the marketplace, or update it when it is installed.
+	 * Install a theme from the marketplace, or update it when it is installed
+	 * (however it was installed).
 	 *
-	 * Fields: slug, activate ("1" activates it once installed).
+	 * Fields: license_key (a paid theme's license key), slug, activate ("1" activates it once installed).
 	 *
 	 * @param Request $request
 	 * @return Response
@@ -70,7 +71,7 @@ class ThemeManagement {
 	public function install( Request $request ) : Response {
 		return $this->run( function () use ( $request ) : Response {
 			$slug   = $this->slug( $request );
-			$result = $this->installer->install_from_marketplace( $slug );
+			$result = $this->installer->install_from_marketplace( $slug, null, $this->license_key( $request ) );
 
 			if ( null === $result ) {
 				return $this->ok( \sprintf( smliser__( 'The theme "%s" is already the latest version.' ), $slug ) );
@@ -114,7 +115,7 @@ class ThemeManagement {
 	/**
 	 * POST themes/update
 	 *
-	 * Fields: slug.
+	 * Fields: slug, license_key (a paid theme's license key).
 	 *
 	 * @param Request $request
 	 * @return Response
@@ -122,7 +123,7 @@ class ThemeManagement {
 	public function update( Request $request ) : Response {
 		return $this->run( function () use ( $request ) : Response {
 			$slug   = $this->slug( $request );
-			$result = $this->installer->update( $slug );
+			$result = $this->installer->update( $slug, null, $this->license_key( $request ) );
 
 			return null === $result
 				? $this->ok( \sprintf( smliser__( 'The theme "%s" is up to date.' ), $slug ) )
@@ -133,10 +134,11 @@ class ThemeManagement {
 	/**
 	 * POST themes/check
 	 *
-	 * Ask the marketplace for the latest version of every theme installed from it.
+	 * Ask the marketplace for the latest version of every installed theme it
+	 * publishes (see ModuleInstaller::check_updates()).
 	 *
 	 * @param Request $request
-	 * @return Response data.updates: { slug: { installed, latest, update, error } }
+	 * @return Response data.updates: { slug: { installed, latest, update, error, marketplace, paid } }
 	 */
 	public function check( Request $request ) : Response {
 		return $this->run( function () : Response {
@@ -145,7 +147,7 @@ class ThemeManagement {
 			$failed    = \count( \array_filter( $updates, static fn ( array $u ) : bool => null !== $u['error'] ) );
 
 			$message = match ( true ) {
-				[] === $updates => smliser__( 'No installed theme comes from the marketplace.' ),
+				[] === $updates => smliser__( 'The marketplace publishes none of the installed themes.' ),
 				$failed > 0     => \sprintf( smliser__( 'The marketplace could not be asked about %d theme(s); see the Version column.' ), $failed ),
 				$available > 0  => \sprintf( smliser__( '%d theme update(s) available.' ), $available ),
 				default         => smliser__( 'Every marketplace theme is up to date.' ),
@@ -164,7 +166,8 @@ class ThemeManagement {
 	 * Fields: search (matched against the theme's slug, name and author; optional), paged (page number, from 1).
 	 *
 	 * @param Request $request
-	 * @return Response data.modules: list of {slug, name, version, summary, author, icon, homepage, installed, update};
+	 * @return Response data.modules: list of {slug, name, version, summary, author, icon, homepage, installed, update,
+	 *                  paid, description, cover, screenshots};
 	 *                  data.pagination: {total, page, limit, total_pages}
 	 */
 	public function marketplace( Request $request ) : Response {
@@ -244,6 +247,10 @@ class ThemeManagement {
 		try {
 			return $action();
 		} catch ( ThemeException $e ) {
+			if ( ThemeInstaller::needs_license( $e ) ) {
+				return $this->fail( $e->getMessage(), 402, 'license_required' );
+			}
+
 			return $this->fail( $e->getMessage(), 400 );
 		}
 	}
@@ -288,6 +295,18 @@ class ThemeManagement {
 	}
 
 	/**
+	 * The license_key field: a paid module's license key; null when empty.
+	 *
+	 * @param Request $request
+	 * @return string|null
+	 */
+	private function license_key( Request $request ) : ?string {
+		$key = \trim( (string) $request->get( 'license_key', '' ) );
+
+		return '' === $key ? null : $key;
+	}
+
+	/**
 	 * A success response.
 	 *
 	 * @param string               $message
@@ -301,11 +320,18 @@ class ThemeManagement {
 	/**
 	 * A failure response.
 	 *
-	 * @param string $message
-	 * @param int    $status
+	 * @param string      $message
+	 * @param int         $status
+	 * @param string|null $code    Machine-readable reason, e.g. "license_required" (modules.js asks for the key).
 	 * @return Response
 	 */
-	private function fail( string $message, int $status ) : Response {
-		return Response::json( data: [ 'success' => false, 'data' => [ 'message' => $message ] ], status_code: $status );
+	private function fail( string $message, int $status, ?string $code = null ) : Response {
+		$data = [ 'message' => $message ];
+
+		if ( null !== $code ) {
+			$data['code'] = $code;
+		}
+
+		return Response::json( data: [ 'success' => false, 'data' => $data ], status_code: $status );
 	}
 }

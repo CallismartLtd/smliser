@@ -57,6 +57,27 @@ final class UpdateServer {
 	public const API_PATH = '/smliser/v1';
 
 	/**
+	 * Exception code: the update server does not publish the app asked for.
+	 *
+	 * @var int
+	 */
+	public const NOT_PUBLISHED = 404;
+
+	/**
+	 * Exception code: the module is paid for, and its download needs a license key.
+	 *
+	 * @var int
+	 */
+	public const LICENSE_REQUIRED = 402;
+
+	/**
+	 * Header carrying the license key of a paid marketplace module with its download.
+	 *
+	 * @var string
+	 */
+	public const LICENSE_KEY_HEADER = 'X-Smliser-License-Key';
+
+	/**
 	 * Hosted app type of this application on the update server.
 	 *
 	 * @var string
@@ -152,7 +173,8 @@ final class UpdateServer {
 					? sprintf( smliser__( 'The update server does not publish %s yet; try again later.' ), $artifact )
 					: ( self::APP_TYPE === $app_type && self::APP_SLUG === $app_slug
 						? smliser__( 'The update server does not publish this application.' )
-						: sprintf( smliser__( 'The update server does not publish "%s".' ), $app_slug ) )
+						: sprintf( smliser__( 'The update server does not publish "%s".' ), $app_slug ) ),
+				self::NOT_PUBLISHED
 			);
 		}
 
@@ -196,8 +218,9 @@ final class UpdateServer {
 	 * @param string        $app_type Hosted app type on the update server.
 	 * @param string        $app_slug Hosted app slug on the update server.
 	 * @param callable|null $progress Progress callback, see UpdateProgressTrait.
-	 * @return array{version: string, security: bool, source: string}
-	 * @throws UpdateException When the server cannot be reached, does not publish the app, or does not answer as expected.
+	 * @return array{version: string, security: bool, source: string, requires_token: bool}
+	 *         requires_token: the app is paid for (its download needs a license).
+	 * @throws UpdateException When the server cannot be reached, does not publish the app (code NOT_PUBLISHED), or does not answer as expected.
 	 */
 	public function latest_of( string $app_type, string $app_slug, ?callable $progress = null ) : array {
 		$release = $this->release( $app_type, $app_slug, null, $progress );
@@ -209,6 +232,7 @@ final class UpdateServer {
 			'version'  => $version,
 			'security' => true === $release['security'],
 			'source'   => $release['source'],
+			'requires_token' => $release['requires_token'],
 		];
 	}
 
@@ -300,13 +324,18 @@ final class UpdateServer {
 	 * Download a marketplace module's main package and verify its hosting
 	 * attestation with the pinned marketplace key.
 	 *
-	 * @param array         $release  The module's release, from release() with no artifact.
-	 * @param string        $dir      Existing, writable directory to download into.
-	 * @param callable|null $progress Progress callback, see UpdateProgressTrait.
+	 * A paid module (requires_token) is downloaded with its license key, sent
+	 * in the LICENSE_KEY_HEADER header; the marketplace checks it.
+	 *
+	 * @param array         $release     The module's release, from release() with no artifact.
+	 * @param string        $dir         Existing, writable directory to download into.
+	 * @param callable|null $progress    Progress callback, see UpdateProgressTrait.
+	 * @param string|null   $license_key License key of a paid module; null or empty for a free one.
 	 * @return array{zip: string, source: string, sha256: string, signed_by: ?string, warnings: string[]}
-	 * @throws UpdateException When the download or a check fails; nothing downloaded is kept.
+	 * @throws UpdateException When the download or a check fails (code LICENSE_REQUIRED: a paid module
+	 *                         without a license key); nothing downloaded is kept.
 	 */
-	public function download_module( array $release, string $dir, ?callable $progress = null ) : array {
+	public function download_module( array $release, string $dir, ?callable $progress = null, ?string $license_key = null ) : array {
 		if ( ! self::is_release( $release ) ) {
 			throw new UpdateException( smliser__( 'The module release is not a release from release().' ) );
 		}
@@ -317,7 +346,13 @@ final class UpdateServer {
 			throw new UpdateException( sprintf( smliser__( 'Marketplace modules install from their main package, not from %s.' ), $release['package']['name'] ) );
 		}
 
-		return $this->fetch_verified( $release, $dir, $this->marketplace_verifier, false, $identity, $progress );
+		$license_key = trim( (string) $license_key );
+
+		if ( $release['requires_token'] && '' === $license_key ) {
+			throw new UpdateException( sprintf( smliser__( '"%s" is a paid module: enter its license key to install it.' ), $release['slug'] ), self::LICENSE_REQUIRED );
+		}
+
+		return $this->fetch_verified( $release, $dir, $this->marketplace_verifier, false, $identity, $progress, $release['requires_token'] ? $license_key : null );
 	}
 
 	/**
@@ -356,16 +391,23 @@ final class UpdateServer {
 	 * @param bool                 $trust_unsigned Accept a package without a valid signature.
 	 * @param array|null           $identity       Attestation identity the checksums must name; null for none.
 	 * @param callable|null        $progress       Progress callback, see UpdateProgressTrait.
+	 * @param string|null          $license_key    License key sent with a paid package's download; null for none.
 	 * @return array{zip: string, source: string, sha256: string, signed_by: ?string, warnings: string[]}
 	 * @throws UpdateException When the download or a check fails; nothing downloaded is kept.
 	 */
-	private function fetch_verified( array $release, string $dir, PackageVerifier $verifier, bool $trust_unsigned, ?array $identity, ?callable $progress ) : array {
-		if ( $release['requires_token'] ) {
+	private function fetch_verified( array $release, string $dir, PackageVerifier $verifier, bool $trust_unsigned, ?array $identity, ?callable $progress, ?string $license_key = null ) : array {
+		if ( $release['requires_token'] && null === $license_key ) {
 			throw new UpdateException( sprintf( smliser__( '%s needs a download token, which this installation cannot send yet.' ), $release['package']['name'] ) );
 		}
 
 		$url = $release['package']['url'];
 		$zip = rtrim( $dir, '/\\' ) . '/' . $release['package']['name'];
+
+		$headers = [ 'User-Agent' => \smliser_http_ua( true ) ];
+
+		if ( null !== $license_key ) {
+			$headers[ self::LICENSE_KEY_HEADER ] = $license_key;
+		}
 
 		$this->report( $progress, 'download', self::STATUS_INFO, sprintf( 'Downloading %s.', $url ) );
 
@@ -373,14 +415,17 @@ final class UpdateServer {
 			$response = $this->http->download(
 				url: $url,
 				destination: $zip,
-				headers: [
-					'User-Agent' => \smliser_http_ua( true ),
-				],
+				headers: $headers,
 				options: [ 'timeout' => self::DOWNLOAD_TIMEOUT ]
 			);
 		} catch ( Throwable $e ) {
 			$this->discard( $zip );
 			throw new UpdateException( sprintf( smliser__( 'The download of %s failed: %s' ), basename( $zip ), $e->getMessage() ), 0, $e );
+		}
+
+		if ( null !== $license_key && in_array( $response->status_code, [ 401, 402, 403 ], true ) ) {
+			$this->discard( $zip );
+			throw new UpdateException( sprintf( smliser__( 'The marketplace refused the license key for %s (HTTP %d): check that the key is right, active, and issued for this module.' ), $release['slug'], $response->status_code ), self::LICENSE_REQUIRED );
 		}
 
 		if ( ! $response->is_success() ) {

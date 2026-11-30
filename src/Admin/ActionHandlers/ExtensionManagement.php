@@ -84,9 +84,10 @@ class ExtensionManagement {
 	/**
 	 * POST extensions/install
 	 *
-	 * Install an extension from the marketplace, or update it when it is installed.
+	 * Install an extension from the marketplace, or update it when it is installed
+	 * (however it was installed).
 	 *
-	 * Fields: slug, enable ("1" enables it once installed).
+	 * Fields: license_key (a paid extension's license key), slug, enable ("1" enables it once installed).
 	 *
 	 * @param Request $request
 	 * @return Response
@@ -94,7 +95,7 @@ class ExtensionManagement {
 	public function install( Request $request ) : Response {
 		return $this->run( function () use ( $request ) : Response {
 			$slug   = $this->slug( $request );
-			$result = $this->installer->install_from_marketplace( $slug );
+			$result = $this->installer->install_from_marketplace( $slug, null, $this->license_key( $request ) );
 
 			if ( null === $result ) {
 				return $this->ok( \sprintf( smliser__( 'The extension "%s" is already the latest version.' ), $slug ) );
@@ -138,7 +139,7 @@ class ExtensionManagement {
 	/**
 	 * POST extensions/update
 	 *
-	 * Fields: slug.
+	 * Fields: slug, license_key (a paid extension's license key).
 	 *
 	 * @param Request $request
 	 * @return Response
@@ -146,7 +147,7 @@ class ExtensionManagement {
 	public function update( Request $request ) : Response {
 		return $this->run( function () use ( $request ) : Response {
 			$slug   = $this->slug( $request );
-			$result = $this->installer->update( $slug );
+			$result = $this->installer->update( $slug, null, $this->license_key( $request ) );
 
 			return null === $result
 				? $this->ok( \sprintf( smliser__( 'The extension "%s" is up to date.' ), $slug ) )
@@ -157,10 +158,11 @@ class ExtensionManagement {
 	/**
 	 * POST extensions/check
 	 *
-	 * Ask the marketplace for the latest version of every extension installed from it.
+	 * Ask the marketplace for the latest version of every installed extension it
+	 * publishes (see ModuleInstaller::check_updates()).
 	 *
 	 * @param Request $request
-	 * @return Response data.updates: { slug: { installed, latest, update, error } }
+	 * @return Response data.updates: { slug: { installed, latest, update, error, marketplace, paid } }
 	 */
 	public function check( Request $request ) : Response {
 		return $this->run( function () : Response {
@@ -169,7 +171,7 @@ class ExtensionManagement {
 			$failed    = \count( \array_filter( $updates, static fn ( array $u ) : bool => null !== $u['error'] ) );
 
 			$message = match ( true ) {
-				[] === $updates => smliser__( 'No installed extension comes from the marketplace.' ),
+				[] === $updates => smliser__( 'The marketplace publishes none of the installed extensions.' ),
 				$failed > 0     => \sprintf( smliser__( 'The marketplace could not be asked about %d extension(s); see the status of each card.' ), $failed ),
 				$available > 0  => \sprintf( smliser__( '%d extension update(s) available.' ), $available ),
 				default         => smliser__( 'Every marketplace extension is up to date.' ),
@@ -188,7 +190,8 @@ class ExtensionManagement {
 	 * Fields: search (matched against the extension's slug, name and author; optional), paged (page number, from 1).
 	 *
 	 * @param Request $request
-	 * @return Response data.modules: list of {slug, name, version, summary, author, icon, homepage, installed, update};
+	 * @return Response data.modules: list of {slug, name, version, summary, author, icon, homepage, installed, update,
+	 *                  paid, description, cover, screenshots};
 	 *                  data.pagination: {total, page, limit, total_pages}
 	 */
 	public function marketplace( Request $request ) : Response {
@@ -268,6 +271,10 @@ class ExtensionManagement {
 		try {
 			return $action();
 		} catch ( ExtensionException $e ) {
+			if ( ExtensionInstaller::needs_license( $e ) ) {
+				return $this->fail( $e->getMessage(), 402, 'license_required' );
+			}
+
 			return $this->fail( $e->getMessage(), 400 );
 		}
 	}
@@ -319,6 +326,18 @@ class ExtensionManagement {
 	}
 
 	/**
+	 * The license_key field: a paid module's license key; null when empty.
+	 *
+	 * @param Request $request
+	 * @return string|null
+	 */
+	private function license_key( Request $request ) : ?string {
+		$key = \trim( (string) $request->get( 'license_key', '' ) );
+
+		return '' === $key ? null : $key;
+	}
+
+	/**
 	 * A success response.
 	 *
 	 * @param string               $message
@@ -332,11 +351,18 @@ class ExtensionManagement {
 	/**
 	 * A failure response.
 	 *
-	 * @param string $message
-	 * @param int    $status
+	 * @param string      $message
+	 * @param int         $status
+	 * @param string|null $code    Machine-readable reason, e.g. "license_required" (modules.js asks for the key).
 	 * @return Response
 	 */
-	private function fail( string $message, int $status ) : Response {
-		return Response::json( data: [ 'success' => false, 'data' => [ 'message' => $message ] ], status_code: $status );
+	private function fail( string $message, int $status, ?string $code = null ) : Response {
+		$data = [ 'message' => $message ];
+
+		if ( null !== $code ) {
+			$data['code'] = $code;
+		}
+
+		return Response::json( data: [ 'success' => false, 'data' => $data ], status_code: $status );
 	}
 }

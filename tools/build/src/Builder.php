@@ -107,12 +107,12 @@ final class Builder {
 			throw new BuildException( 'Could not find exactly one local UpdateServer::HOST declaration to replace.' );
 		}
 
-		$production_host = "public const HOST = 'https://apiv1.callismart.com.ng';";
+		$production_host = "public const HOST = 'https://smliser.callismart.com.ng';";
 		if ( false === file_put_contents( $path, str_replace( $local_host, $production_host, $source ) ) ) {
 			throw new BuildException( 'Could not write the production UpdateServer::HOST declaration.' );
 		}
 
-		$this->console->success( 'Update server URL set to https://apiv1.callismart.com.ng' );
+		$this->console->success( 'Update server URL set to https://smliser.callismart.com.ng' );
 	}
 
 	/*

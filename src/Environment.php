@@ -27,12 +27,14 @@ use SmartLicenseServer\Cache\Cache;
 use SmartLicenseServer\Cache\CacheAdapterRegistry;
 use SmartLicenseServer\Core\CallableResolver;
 use SmartLicenseServer\Core\Container\Container;
+use SmartLicenseServer\Core\PhpRequirements;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Email\EmailProviderIcons;
 use SmartLicenseServer\Email\EmailProvidersRegistry;
 use SmartLicenseServer\Email\Mailer;
 use SmartLicenseServer\Exceptions\DatabaseException;
+use SmartLicenseServer\Exceptions\EnvironmentBootstrapException;
 use SmartLicenseServer\Email\Providers\AmazonSESProvider;
 use SmartLicenseServer\Email\Providers\BrevoProvider;
 use SmartLicenseServer\Email\Providers\MailgunProvider;
@@ -248,6 +250,24 @@ abstract class Environment {
 
 				$registry = $c->get( DatabaseAdapterRegistry::class );
 				$adapter  = $registry->select( $config->driver );
+
+				// Without its extension the adapter fails deep inside its first
+				// query (e.g. "Undefined constant SQLITE3_TEXT"); say what is missing instead.
+				$missing = ( new PhpRequirements() )->missing(
+					PhpRequirements::database_extensions( $adapter, (string) $config->driver ) ?? []
+				);
+
+				if ( [] !== $missing ) {
+					throw new EnvironmentBootstrapException(
+						'misconfiguration',
+						sprintf(
+							/* translators: 1: database driver from .env, e.g. sqlite. 2: PHP extension names. */
+							smliser__( 'The database in .env (%1$s) needs the PHP extension %2$s, which is not loaded. Enable it in your PHP configuration or hosting control panel.' ),
+							$config->driver,
+							implode( ', ', $missing )
+						)
+					);
+				}
 
 				return $c->get( $adapter );
 			}

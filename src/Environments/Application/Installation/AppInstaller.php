@@ -20,7 +20,9 @@ use Callismart\DBPrism\Utils\Table;
 use SmartLicenseServer\Background\Jobs\Accounts\SignupEmailJob;
 use SmartLicenseServer\Background\Queue\JobDTO;
 use SmartLicenseServer\Background\Queue\JobQueue;
+use SmartLicenseServer\Cache\CacheAdapterRegistry;
 use SmartLicenseServer\Core\DotEnv;
+use SmartLicenseServer\Core\PhpRequirements;
 use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Environments\Application\Assets\PublicAssets;
 use SmartLicenseServer\Environments\Application\Boot\InstallationState;
@@ -201,81 +203,261 @@ class AppInstaller {
 			'CRITICAL'
 		);
 
-		// Package Management & Updates
-		$report(
-			'Zip Extension',
-			extension_loaded( 'zip' ),
-			extension_loaded( 'zip' )
-				? 'ZipArchive loaded for software updates, themes, and package extraction.'
-				: 'The "zip" extension is missing. Package uploads and updates will fail.',
-			'CRITICAL'
-		);
+		$requirements = new PhpRequirements();
 
-		// Database Engine Breakdown
-		$db_extensions = [
-			'mysqli'     => extension_loaded( 'mysqli' ),
-			'sqlite3'    => extension_loaded( 'sqlite3' ),
-			'pdo'        => extension_loaded( 'pdo' ),
-			'pdo_mysql'  => extension_loaded( 'pdo_mysql' ),
-			'pdo_pgsql'  => extension_loaded( 'pdo_pgsql' ),
-			'pdo_sqlite' => extension_loaded( 'pdo_sqlite' ),
-		];
+		// Required extensions: one row when all are there, one per missing extension otherwise.
+		$missing = $requirements->missing( PhpRequirements::REQUIRED );
 
-		$has_any_db = array_reduce( $db_extensions, fn( $carry, $status ) => $carry || $status, false );
-
-		$report(
-			'Database Availability',
-			$has_any_db,
-			$has_any_db
-				? 'At least one supported database extension is loaded.'
-				: 'No supported database drivers found (mysqli, sqlite3, or pdo extensions missing).',
-			'CRITICAL'
-		);
-
-		// Detailed Database Driver Recommendations & Remarks
-		if ( $db_extensions['mysqli'] ) {
-			$report( 'DB: mysqli (MySQL)', true, 'Native mysqli driver loaded. Preferred for low-overhead MySQL connections.', 'RECOMMENDATION' );
-		} elseif ( $db_extensions['pdo_mysql'] ) {
-			$report( 'DB: pdo_mysql', true, 'PDO MySQL loaded. Consider enabling native "mysqli" for better performance and speed.', 'RECOMMENDATION' );
-		}
-
-		if ( $db_extensions['sqlite3'] ) {
-			$report( 'DB: SQLite3', true, 'Native SQLite3 driver loaded. Preferred for light, zero-config file databases.', 'RECOMMENDATION' );
-		} elseif ( $db_extensions['pdo_sqlite'] ) {
-			$report( 'DB: pdo_sqlite', true, 'PDO SQLite loaded.', 'RECOMMENDATION' );
-		}
-
-		if ( $db_extensions['pdo_pgsql'] ) {
-			$report( 'DB: PostgreSQL (PDO)', true, 'pdo_pgsql loaded for PostgreSQL connections.', 'RECOMMENDATION' );
-		}
-
-		// Cache Adapters & Security Persistence Check
-		$cache_adapters = [
-			'redis'     => extension_loaded( 'redis' ),
-			'memcached' => extension_loaded( 'memcached' ),
-			'apcu'      => extension_loaded( 'apcu' ),
-			'sqlite3'   => extension_loaded( 'sqlite3' ),
-		];
-
-		$active_persistent_caches = array_keys( array_filter( $cache_adapters ) );
-
-		if ( ! empty( $active_persistent_caches ) ) {
+		if ( [] === $missing ) {
 			$report(
-				'Persistent Cache',
+				smliser__( 'PHP Extensions' ),
 				true,
-				sprintf( 'Persistent cache available via [%s]. MFA tokens, reset tokens, and brute-force tracking will persist accurately.', implode( ', ', $active_persistent_caches ) ),
-				'RECOMMENDATION'
+				sprintf(
+					/* translators: %s: comma-separated list of PHP extension names. */
+					smliser__( 'Every required extension is loaded: %s.' ),
+					implode( ', ', PhpRequirements::REQUIRED )
+				),
+				'CRITICAL'
 			);
-		} else {
+		}
+
+		foreach ( $missing as $extension ) {
 			$report(
-				'Persistent Cache',
+				/* translators: %s: PHP extension name, e.g. sodium. */
+				sprintf( smliser__( 'PHP Extension: %s' ), $extension ),
 				false,
-				'No persistent cache extension (redis, memcached, apcu, sqlite3) found. Defaulting to in-memory array cache. CAUTION: Password resets, MFA tokens, and rate-limiting counters will NOT persist across process restarts!',
-				'WARNING'
+				sprintf(
+					/* translators: 1: PHP extension name. 2: what the application uses it for. */
+					smliser__( 'The "%1$s" extension is missing. %2$s Enable it in your PHP configuration or hosting control panel.' ),
+					$extension,
+					PhpRequirements::required_purpose( $extension )
+				),
+				'CRITICAL'
+			);
+		}
+
+		$this->report_database_support( $report );
+		$this->report_cache_support( $requirements, $report );
+
+		// Recommended extensions: only the missing ones, with what is lost.
+		foreach ( PhpRequirements::RECOMMENDED as $extension => $level ) {
+			if ( $requirements->is_loaded( $extension ) ) {
+				continue;
+			}
+
+			$report(
+				/* translators: %s: PHP extension name, e.g. intl. */
+				sprintf( smliser__( 'PHP Extension: %s' ), $extension ),
+				false,
+				PhpRequirements::recommended_purpose( $extension ),
+				PhpRequirements::LEVEL_WARNING === $level ? 'WARNING' : 'RECOMMENDATION'
 			);
 		}
 
 		return $results;
+	}
+
+	/**
+	 * Which databases this server can use, and what each one needs.
+	 *
+	 * Once a database is configured (SMLISER_DB_DRIVER in .env), only that
+	 * engine is reported: the others are irrelevant. Before that, every
+	 * engine is, so the person installing knows which ones they can pick.
+	 * The extensions are those of the adapter the application would use for
+	 * the engine (DatabaseAdapterRegistry), not every driver PHP offers:
+	 * MySQL needs mysqli, PostgreSQL pdo_pgsql, SQLite sqlite3.
+	 *
+	 * @return array<string, array{label: string, configured: bool, extensions: string[]|null, missing: string[]}>
+	 *         By engine. "extensions" is null for an adapter whose needs are unknown
+	 *         (registered by an extension); "missing" is then empty.
+	 */
+	public function database_support() : array {
+		$configured   = $this->configured_driver();
+		$drivers      = DatabaseSettings::drivers();
+		$engines      = '' !== $configured ? [ $configured ] : array_keys( $drivers );
+		$requirements = new PhpRequirements();
+		$support      = [];
+
+		foreach ( $engines as $engine ) {
+			try {
+				$extensions = PhpRequirements::database_extensions( $this->adapters->select( $engine ), $engine );
+			} catch ( \Throwable ) {
+				$extensions = null;
+			}
+
+			$support[ $engine ] = [
+				'label'      => (string) ( $drivers[ $engine ]['label'] ?? $engine ),
+				'configured' => $engine === $configured,
+				'extensions' => $extensions,
+				'missing'    => null === $extensions ? [] : $requirements->missing( $extensions ),
+			];
+		}
+
+		return $support;
+	}
+
+	/**
+	 * The database engine configured in .env, or "" when none is.
+	 *
+	 * @return string
+	 */
+	protected function configured_driver() : string {
+		try {
+			return (string) $this->read_database_config()->driver;
+		} catch ( \Throwable ) {
+			return '';
+		}
+	}
+
+	/**
+	 * Report the database extensions, for the configured engine or, before
+	 * one is configured, for every engine.
+	 *
+	 * @param callable(string, bool, string, string): void $report
+	 * @return void
+	 */
+	private function report_database_support( callable $report ) : void {
+		$support = $this->database_support();
+		$entry   = reset( $support );
+
+		if ( false !== $entry && $entry['configured'] ) {
+			$extensions = implode( ', ', (array) $entry['extensions'] );
+
+			$report(
+				/* translators: %s: database name, e.g. MySQL / MariaDB. */
+				sprintf( smliser__( 'Database Driver (%s)' ), $entry['label'] ),
+				[] === $entry['missing'],
+				match ( true ) {
+					null === $entry['extensions'] => smliser__( 'The database adapter was added by an extension; check its documentation for what it needs.' ),
+					[] === $entry['missing']      => sprintf(
+						/* translators: 1: database name. 2: PHP extension names. */
+						smliser__( '%1$s is configured and its PHP extension is loaded (%2$s).' ),
+						$entry['label'],
+						$extensions
+					),
+					default => sprintf(
+						/* translators: 1: database name. 2: PHP extension names. */
+						smliser__( '%1$s is configured, but PHP cannot connect to it: enable the %2$s extension.' ),
+						$entry['label'],
+						implode( ', ', $entry['missing'] )
+					),
+				},
+				'CRITICAL'
+			);
+
+			return;
+		}
+
+		$usable   = [];
+		$unusable = [];
+
+		foreach ( $support as $engine ) {
+			if ( [] === $engine['missing'] ) {
+				$usable[] = null === $engine['extensions']
+					? $engine['label']
+					: sprintf( '%s (%s)', $engine['label'], implode( ', ', $engine['extensions'] ) );
+			} else {
+				/* translators: 1: database name. 2: PHP extension names. */
+				$unusable[] = sprintf( smliser__( '%1$s needs %2$s' ), $engine['label'], implode( ', ', $engine['missing'] ) );
+			}
+		}
+
+		$message = [] === $usable
+			? smliser__( 'PHP cannot connect to any supported database. Enable one of these extensions: mysqli (MySQL / MariaDB), pdo_pgsql (PostgreSQL) or sqlite3 (SQLite).' )
+			: sprintf(
+				/* translators: %s: comma-separated list of databases, each with its PHP extension. */
+				smliser__( 'This server can use: %s.' ),
+				implode( ', ', $usable )
+			);
+
+		if ( [] !== $usable && [] !== $unusable ) {
+			$message .= ' ' . sprintf(
+				/* translators: %s: semicolon-separated list such as "PostgreSQL needs pdo_pgsql". */
+				smliser__( 'Not available: %s.' ),
+				implode( '; ', $unusable )
+			);
+		}
+
+		$report( smliser__( 'Database Drivers' ), [] !== $usable, $message, 'CRITICAL' );
+	}
+
+	/**
+	 * Report the cache: the adapter in use once installed, otherwise the
+	 * persistent caches this server could use.
+	 *
+	 * The in-memory cache loses password-reset and two-factor tokens and
+	 * brute-force counters when the process ends, so a persistent one is
+	 * recommended; only the adapter actually selected matters.
+	 *
+	 * @param PhpRequirements                               $requirements
+	 * @param callable(string, bool, string, string): void $report
+	 * @return void
+	 */
+	private function report_cache_support( PhpRequirements $requirements, callable $report ) : void {
+		$active = null;
+
+		if ( $this->has_database_connection() ) {
+			try {
+				$active = CacheAdapterRegistry::get_default_adapter_id();
+			} catch ( \Throwable ) {
+				$active = null;
+			}
+		}
+
+		$label = smliser__( 'Persistent Cache' );
+
+		if ( null !== $active && isset( PhpRequirements::CACHE_EXTENSIONS[ $active ] ) ) {
+			$extension = PhpRequirements::CACHE_EXTENSIONS[ $active ];
+
+			if ( $requirements->is_loaded( $extension ) ) {
+				/* translators: %s: cache adapter ID, e.g. redis. */
+				$report( $label, true, sprintf( smliser__( 'The "%s" cache is in use; tokens and brute-force counters persist between requests.' ), $active ), 'CRITICAL' );
+			} else {
+				$report(
+					$label,
+					false,
+					sprintf(
+						/* translators: 1: cache adapter ID. 2: PHP extension name. */
+						smliser__( 'The "%1$s" cache is selected, but the %2$s extension is not loaded. Enable it, or choose another cache with "php smliser cache use-adapter".' ),
+						$active,
+						$extension
+					),
+					'WARNING'
+				);
+			}
+
+			return;
+		}
+
+		// The in-memory cache is in use, or nothing is installed yet.
+		$available = array_keys( array_filter(
+			PhpRequirements::CACHE_EXTENSIONS,
+			static fn( string $extension ) : bool => $requirements->is_loaded( $extension )
+		) );
+
+		if ( [] === $available ) {
+			$report(
+				$label,
+				false,
+				smliser__( 'No persistent cache is available (redis, memcached, apcu or sqlite3 extension). The in-memory cache forgets password-reset and two-factor tokens and brute-force counters when each request ends.' ),
+				'WARNING'
+			);
+
+			return;
+		}
+
+		$report(
+			$label,
+			false,
+			sprintf(
+				/* translators: %s: comma-separated cache adapter IDs. */
+				null === $active
+					? smliser__( 'Choose a persistent cache after installation, so tokens and brute-force counters persist between requests. Available on this server: %s.' )
+					: smliser__( 'The in-memory cache is in use: tokens and brute-force counters are forgotten when each request ends. Available on this server: %s. Switch with "php smliser cache use-adapter <id>".' ),
+				implode( ', ', $available )
+			),
+			'RECOMMENDATION'
+		);
 	}
 
 	/**

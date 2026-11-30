@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-30 12:13+0000\n"
+"POT-Creation-Date: 2026-11-30 12:25+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: العربية\n"
 "Language: ar\n"
@@ -356,7 +356,7 @@ msgstr[3] "رُفعت %d صور."
 msgstr[4] "رُفعت %d صورة."
 msgstr[5] "رُفعت %d صورة."
 
-#: src/Environments/Application/Health/SystemHealth.php:1257
+#: src/Environments/Application/Health/SystemHealth.php:1258
 #, php-format
 msgid "%d job(s) are ready to run but have not been picked up; the oldest has waited since %s. Emails, notifications and updates are delayed until a worker takes them."
 msgstr "%d مهمة (مهام) جاهزة للتشغيل لكن لم يتم التقاطها؛ أقدمها ينتظر منذ %s. تتأخر الرسائل والإشعارات والتحديثات حتى يتولاها عامل معالجة."
@@ -376,7 +376,7 @@ msgstr "%d مهمة (مهام) جاهزة للتشغيل؛ أقدمها منذ %
 msgid "%d of %d missing (%s)"
 msgstr "%d من %d مفقودة (%s)"
 
-#: src/Environments/Application/Health/SystemHealth.php:1283
+#: src/Environments/Application/Health/SystemHealth.php:1284
 #, php-format
 msgid "%d of %d scheduled tasks are more than %d minutes overdue: %s."
 msgstr "%d من %d مهام مجدولة متأخرة بأكثر من %d دقيقة: %s."
@@ -438,7 +438,7 @@ msgstr ""
 msgid "%s %s is available"
 msgstr "%s %s متاح"
 
-#: src/Environments/Application/Health/SystemHealth.php:1455
+#: src/Environments/Application/Health/SystemHealth.php:1456
 #, php-format
 msgid "%s %s is the latest version (checked %s)."
 msgstr "%s %s هو أحدث إصدار (تم التحقق %s)."
@@ -620,7 +620,7 @@ msgstr "دعا %s المستخدم %s للانضمام إلى %s بصفة %s. ا
 msgid "%s is already a member of %s."
 msgstr "%s عضو بالفعل في %s."
 
-#: src/Environments/Application/Update/Updater.php:434
+#: src/Environments/Application/Update/Updater.php:537
 #, php-format
 msgid "%s is being restored. Please try again in a few minutes."
 msgstr "تجري استعادة %s. يرجى المحاولة مرة أخرى بعد بضع دقائق."
@@ -634,6 +634,11 @@ msgstr "يجري تحديث %s. يرجى المحاولة مرة أخرى بعد
 #, php-format
 msgid "%s is created. You now act for it."
 msgstr "تم إنشاء %s. أنت تعمل الآن نيابةً عنه."
+
+#: src/Environments/Application/Update/Updater.php:423
+#, php-format
+msgid "%s is damaged or unreadable, so the installed version cannot be recorded."
+msgstr "الملف %s تالف أو غير قابل للقراءة، لذا لا يمكن تسجيل الإصدار المثبّت."
 
 #: src/Environments/Application/Health/SystemHealth.php:1196
 #, php-format
@@ -783,7 +788,7 @@ msgstr "تمت إعادة تسمية %s من «%s» إلى «%s»."
 msgid "%s requires %s on first bootstrap."
 msgstr "يتطلب %s وجود %s عند التشغيل الأول."
 
-#: src/Environments/Application/Health/SystemHealth.php:1360
+#: src/Environments/Application/Health/SystemHealth.php:1361
 #, php-format
 msgid "%s runs background work; it last ran %s ago."
 msgstr "يشغّل %s الأعمال في الخلفية؛ آخر تشغيل كان قبل %s."
@@ -1107,7 +1112,7 @@ msgstr "تمت إزالة مفتاح مرور من حسابك. لم يعد با�
 msgid "A person, by their email address"
 msgstr "شخص، عبر بريده الإلكتروني"
 
-#: src/Environments/Application/Update/UpdateService.php:233 src/Environments/Application/Update/Updater.php:498
+#: src/Environments/Application/Update/UpdateService.php:233 src/Environments/Application/Update/Updater.php:601
 msgid "A previous update is not finished. Finish it or roll it back first."
 msgstr "لم يكتمل تحديث سابق. أكمله أو تراجع عنه أولًا."
 
@@ -1571,12 +1576,12 @@ msgstr "إضافة عضو جديد إلى المؤسسة"
 msgid "Add note"
 msgstr "إضافة ملاحظة"
 
-#: src/Environments/Application/Health/SystemHealth.php:1337
+#: src/Environments/Application/Health/SystemHealth.php:1338
 #, php-format
 msgid "Add the scheduler cron job shown in %s under \"Server cron and queue worker\"."
 msgstr "أضف مهمة cron الخاصة بالمجدول المعروضة في %s ضمن «cron الخادم وعامل قائمة الانتظار»."
 
-#: src/Environments/Application/Health/SystemHealth.php:1316
+#: src/Environments/Application/Health/SystemHealth.php:1317
 msgid "Add the scheduler cron job shown in Tools > Background Processing, or use the combined `smliser cron` command."
 msgstr "أضف مهمة cron الخاصة بالمجدول المعروضة في الأدوات > المعالجة في الخلفية، أو استخدم الأمر المجمّع `smliser cron`."
 
@@ -1842,7 +1847,7 @@ msgstr "فشل اعتماد خارجي أو خدمة مصغّرة في الاس�
 msgid "An inactive app is not offered for download or sale."
 msgstr "لا يُعرض التطبيق غير النشط للتنزيل أو البيع."
 
-#: src/Environments/Application/Health/SystemHealth.php:1451
+#: src/Environments/Application/Health/SystemHealth.php:1452
 msgid "An install is queued; make sure the queue worker is running."
 msgstr "يوجد تثبيت في قائمة الانتظار؛ تأكد من تشغيل عامل قائمة الانتظار."
 
@@ -1920,6 +1925,10 @@ msgstr "يتوفر تحديث لـ {{app_name}}"
 msgid "An update is being installed."
 msgstr "يجري تثبيت تحديث."
 
+#: src/Environments/Application/Update/Updater.php:439
+msgid "An update is in progress. Finish it or roll it back first."
+msgstr "يوجد تحديث قيد التنفيذ. أكمله أو تراجع عنه أولًا."
+
 #: src/Admin/ActionHandlers/BackgroundManagement.php:161
 msgid "An update is queued. It can only be installed by the queue worker running from the console (`queue work`), so the queue is not processed from here until it has run."
 msgstr "يوجد تحديث في قائمة الانتظار. لا يمكن تثبيته إلا بواسطة عامل قائمة الانتظار الذي يعمل من الطرفية (`queue work`)، لذا لا تتم معالجة قائمة الانتظار من هنا حتى يتم تشغيله."
@@ -1953,7 +1962,7 @@ msgstr "يجري تثبيت %s آخر أو تحديثه أو إزالته؛ حا
 msgid "Another browser claimed the installer a moment ago."
 msgstr "استولى متصفح آخر على المثبّت قبل لحظات."
 
-#: src/Environments/Application/Update/UpdateRunner.php:350
+#: src/Environments/Application/Update/UpdateRunner.php:374
 msgid "Another update is running. Try again once it has ended."
 msgstr "يجري تحديث آخر. حاول مرة أخرى بعد انتهائه."
 
@@ -2444,7 +2453,7 @@ msgstr "تلقائي (افتراضي الموقع)"
 msgid "Automatic Calculation"
 msgstr "الحساب التلقائي"
 
-#: src/Environments/Application/Health/SystemHealth.php:1473
+#: src/Environments/Application/Health/SystemHealth.php:1474
 msgid "Automatic Updates"
 msgstr "التحديثات التلقائية"
 
@@ -2474,7 +2483,7 @@ msgstr "التحديثات التلقائية معطلة على هذا المو�
 msgid "Automatic updates are off on this site."
 msgstr "التحديثات التلقائية معطلة على هذا الموقع."
 
-#: src/Environments/Application/Health/SystemHealth.php:1475
+#: src/Environments/Application/Health/SystemHealth.php:1476
 msgid "Automatic updates are off, so security releases are only installed when an administrator does it."
 msgstr "التحديثات التلقائية معطلة، لذا لا تُثبَّت الإصدارات الأمنية إلا عندما يقوم بذلك مسؤول."
 
@@ -2553,25 +2562,25 @@ msgstr "الخلفية"
 msgid "Background Jobs"
 msgstr "المهام في الخلفية"
 
-#: src/Admin/ContentHandlers/ToolsPage.php:304 src/Admin/ContentHandlers/ToolsPage.php:355 src/Environments/Application/Health/SystemHealth.php:1318 src/Environments/Application/Health/SystemHealth.php:1324
-#: src/Environments/Application/Health/SystemHealth.php:1334 src/Environments/Application/Health/SystemHealth.php:1343 src/Environments/Application/Health/SystemHealth.php:1357
+#: src/Admin/ContentHandlers/ToolsPage.php:304 src/Admin/ContentHandlers/ToolsPage.php:355 src/Environments/Application/Health/SystemHealth.php:1319 src/Environments/Application/Health/SystemHealth.php:1325
+#: src/Environments/Application/Health/SystemHealth.php:1335 src/Environments/Application/Health/SystemHealth.php:1344 src/Environments/Application/Health/SystemHealth.php:1358
 msgid "Background Processing"
 msgstr "المعالجة في الخلفية"
 
-#: src/Environments/Application/Health/SystemHealth.php:1369
+#: src/Environments/Application/Health/SystemHealth.php:1370
 msgid "Background Processing Reliability"
 msgstr "موثوقية المعالجة في الخلفية"
 
-#: src/Environments/Application/Health/SystemHealth.php:1326
+#: src/Environments/Application/Health/SystemHealth.php:1327
 msgid "Background processing has never run on this site. Update checks, security updates, license expiry, emails and clean-up wait until an administrator runs them."
 msgstr "لم تعمل المعالجة في الخلفية على هذا الموقع قط. تنتظر عمليات التحقق من التحديثات والتحديثات الأمنية وانتهاء التراخيص والرسائل والتنظيف حتى يشغّلها مسؤول."
 
-#: src/Environments/Application/Health/SystemHealth.php:1346
+#: src/Environments/Application/Health/SystemHealth.php:1347
 #, php-format
 msgid "Background processing stopped: it last ran %s ago (%s). Scheduled tasks and queued jobs are waiting."
 msgstr "توقفت المعالجة في الخلفية: آخر تشغيل كان قبل %s (%s). المهام المجدولة والمهام في قائمة الانتظار بانتظار التنفيذ."
 
-#: src/Environments/Application/Health/SystemHealth.php:1371
+#: src/Environments/Application/Health/SystemHealth.php:1372
 msgid "Background work runs only when the external cron service calls the cron URL. If that service stops, so do updates and emails, and each call is limited like any web request."
 msgstr "لا يعمل العمل في الخلفية إلا عندما تستدعي خدمة cron الخارجية رابط cron. إذا توقفت تلك الخدمة توقفت التحديثات والرسائل أيضًا، وكل استدعاء محدود مثل أي طلب ويب."
 
@@ -2914,7 +2923,7 @@ msgstr "التحقق من التحديثات"
 msgid "Check now"
 msgstr "تحقق الآن"
 
-#: src/Environments/Application/Health/SystemHealth.php:1426
+#: src/Environments/Application/Health/SystemHealth.php:1427
 msgid "Check outbound HTTPS access to the update server (see \"Update Server Connection\"), then use \"Check now\" on the Updates page."
 msgstr "تحقق من وصول HTTPS الصادر إلى خادم التحديثات (راجع «الاتصال بخادم التحديثات»)، ثم استخدم «تحقق الآن» في صفحة التحديثات."
 
@@ -2922,7 +2931,7 @@ msgstr "تحقق من وصول HTTPS الصادر إلى خادم التحديث
 msgid "Check outbound HTTPS access, DNS resolution, and the server's CA certificate bundle."
 msgstr "تحقق من وصول HTTPS الصادر وتحليل DNS وحزمة شهادات CA على الخادم."
 
-#: src/Environments/Application/Health/SystemHealth.php:1350
+#: src/Environments/Application/Health/SystemHealth.php:1351
 #, php-format
 msgid "Check that the cron job or external service still runs. %s shows each runner's last run and the configuration for this server."
 msgstr "تحقق من أن مهمة cron أو الخدمة الخارجية لا تزال تعمل. يعرض %s آخر تشغيل لكل مشغّل والإعداد الخاص بهذا الخادم."
@@ -3403,7 +3412,7 @@ msgstr "جارٍ الاتصال&hellip;"
 msgid "Connection Timeout (seconds)"
 msgstr "مهلة الاتصال (بالثواني)"
 
-#: src/Environments/Application/Health/SystemHealth.php:1476
+#: src/Environments/Application/Health/SystemHealth.php:1477
 msgid "Consider installing security releases automatically (Updates page)."
 msgstr "فكّر في تثبيت الإصدارات الأمنية تلقائيًا (صفحة التحديثات)."
 
@@ -3548,7 +3557,7 @@ msgstr "تعذّر الاتصال بخادم SMTP ‏%1$s:%2$d."
 msgid "Could not connect to the SMTP server %1$s:%2$d: %3$s"
 msgstr "تعذّر الاتصال بخادم SMTP ‏%1$s:%2$d: %3$s"
 
-#: src/Environments/Application/Update/Updater.php:741
+#: src/Environments/Application/Update/Updater.php:844
 #, php-format
 msgid "Could not create %s; check the permissions of the application folder."
 msgstr "تعذّر إنشاء %s؛ تحقق من أذونات مجلد التطبيق."
@@ -3563,7 +3572,7 @@ msgstr "تعذّر إنشاء %s؛ تحقق من أذونات مجلد التخ�
 msgid "Could not create the %s lock; check the permissions of the storage folder."
 msgstr "تعذّر إنشاء قفل %s؛ تحقق من أذونات مجلد التخزين."
 
-#: src/Environments/Application/Update/Updater.php:786
+#: src/Environments/Application/Update/Updater.php:889
 msgid "Could not create the update lock; check the permissions of the application folder."
 msgstr "تعذّر إنشاء قفل التحديث؛ تحقق من أذونات مجلد التطبيق."
 
@@ -3582,7 +3591,7 @@ msgstr "تعذّر حذف مفتاح الاختبار من Redis على %s:%d."
 msgid "Could not establish a connection to %s. Please check your settings and try again."
 msgstr "تعذّر إنشاء اتصال بـ %s. يرجى التحقق من إعداداتك والمحاولة مرة أخرى."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:725 src/Environments/Application/Update/Updater.php:692
+#: src/Environments/Application/Modules/ModuleInstaller.php:725 src/Environments/Application/Update/Updater.php:795
 #, php-format
 msgid "Could not extract %s; check the free disk space."
 msgstr "تعذّر استخراج %s؛ تحقق من مساحة القرص الحرة."
@@ -3592,7 +3601,7 @@ msgstr "تعذّر استخراج %s؛ تحقق من مساحة القرص ال�
 msgid "Could not install the %s, nor put the previous one back: it is in %s. Move it back to %s by hand."
 msgstr "تعذّر تثبيت %s، ولا إعادة السابق: إنه في %s. انقله يدويًا إلى %s."
 
-#: src/Environments/Application/Update/Updater.php:728
+#: src/Environments/Application/Update/Updater.php:831
 #, php-format
 msgid "Could not move %s to %s."
 msgstr "تعذّر نقل %s إلى %s."
@@ -3607,7 +3616,7 @@ msgstr "تعذّر نقل %s إلى %s؛ تحقق من أذونات مجلد ا�
 msgid "Could not move the installed %s out of %s; check the permissions of the storage folder."
 msgstr "تعذّر نقل %s المثبت خارج %s؛ تحقق من أذونات مجلد التخزين."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:683 src/Environments/Application/Update/Updater.php:672
+#: src/Environments/Application/Modules/ModuleInstaller.php:683 src/Environments/Application/Update/Updater.php:775
 #, php-format
 msgid "Could not open %s as a zip archive."
 msgstr "تعذّر فتح %s كأرشيف zip."
@@ -3636,7 +3645,7 @@ msgstr "تعذّرت قراءة مفتاح الاختبار من Memcached عل�
 msgid "Could not read probe key from Redis at %s:%d — key was not found immediately after writing."
 msgstr "تعذّرت قراءة مفتاح الاختبار من Redis على %s:%d — لم يتم العثور على المفتاح مباشرة بعد الكتابة."
 
-#: src/Environments/Application/Update/Updater.php:890
+#: src/Environments/Application/Update/Updater.php:993
 msgid "Could not record the update progress: "
 msgstr "تعذّر تسجيل تقدّم التحديث: "
 
@@ -5197,7 +5206,7 @@ msgstr "يُثبَّت كل إصدار جديد تلقائيًا."
 msgid "Every required extension is loaded: %s."
 msgstr "جميع الامتدادات المطلوبة محمّلة: %s."
 
-#: src/Environments/Application/Health/SystemHealth.php:1269
+#: src/Environments/Application/Health/SystemHealth.php:1270
 msgid "Every scheduled task ran on time."
 msgstr "عملت جميع المهام المجدولة في موعدها."
 
@@ -5551,7 +5560,7 @@ msgstr "يحمّله fish تلقائيًا من ~/.config/fish/completions؛ ا�
 msgid "Fit width"
 msgstr "ملاءمة العرض"
 
-#: src/Environments/Application/Health/SystemHealth.php:1415
+#: src/Environments/Application/Health/SystemHealth.php:1416
 msgid "Fix the problems listed; security releases cannot be installed until then. The Updates page shows the same list."
 msgstr "أصلح المشكلات المذكورة؛ لا يمكن تثبيت الإصدارات الأمنية حتى ذلك الحين. تعرض صفحة التحديثات القائمة نفسها."
 
@@ -6299,7 +6308,7 @@ msgstr "إذا كنت تنشر تطبيقات هنا وتريد التحقق م�
 msgid "If you requested this reset due to lost authenticator app access or recovery codes, you can sign in and set up a new authenticator device. For any questions, contact us at %s."
 msgstr "إذا طلبت إعادة التعيين هذه بسبب فقدان الوصول إلى تطبيق المصادقة أو رموز الاسترداد، فيمكنك تسجيل الدخول وإعداد جهاز مصادقة جديد. لأي أسئلة، تواصل معنا على %s."
 
-#: src/Environments/Application/Health/SystemHealth.php:1372
+#: src/Environments/Application/Health/SystemHealth.php:1373
 #, php-format
 msgid "If your hosting offers cron jobs, use the hosting panel cron job in %s instead; on a VPS, use cron with a queue worker."
 msgstr "إذا كانت استضافتك توفر مهام cron، فاستخدم بدلًا من ذلك مهمة cron في لوحة الاستضافة ضمن %s؛ وعلى خادم VPS، استخدم cron مع عامل قائمة انتظار."
@@ -6350,7 +6359,7 @@ msgstr "تم استيراد «%s» بنجاح"
 msgid "Imported from URL successfully"
 msgstr "تم الاستيراد من الرابط بنجاح"
 
-#: src/Environments/Application/Health/SystemHealth.php:1554
+#: src/Environments/Application/Health/SystemHealth.php:1555
 #, php-format
 msgid "In your hosting control panel (or web server configuration), set the document root of this site to %s.%s"
 msgstr "في لوحة تحكم الاستضافة (أو إعدادات خادم الويب)، عيّن جذر المستندات لهذا الموقع إلى %s.%s"
@@ -6396,7 +6405,7 @@ msgstr "التثبيت على أي حال"
 msgid "Install it as soon as possible."
 msgstr "ثبّته في أقرب وقت ممكن."
 
-#: src/Environments/Application/Health/SystemHealth.php:1452
+#: src/Environments/Application/Health/SystemHealth.php:1453
 msgid "Install it from the Updates page."
 msgstr "ثبّته من صفحة التحديثات."
 
@@ -6814,7 +6823,7 @@ msgstr "اللغة: %1$s (%2$s)."
 msgid "Last Ran"
 msgstr "آخر تشغيل"
 
-#: src/Environments/Application/Health/SystemHealth.php:1463
+#: src/Environments/Application/Health/SystemHealth.php:1464
 msgid "Last Update Attempt"
 msgstr "آخر محاولة تحديث"
 
@@ -7299,7 +7308,7 @@ msgstr "تعيين كافتراضي"
 msgid "Make a new bypass link? Earlier links stop working; this browser keeps access."
 msgstr "إنشاء رابط تجاوز جديد؟ تتوقف الروابط السابقة عن العمل؛ ويحتفظ هذا المتصفح بالوصول."
 
-#: src/Environments/Application/Health/SystemHealth.php:1436
+#: src/Environments/Application/Health/SystemHealth.php:1437
 msgid "Make sure the scheduler runs (see \"Scheduler\"), or use \"Check now\" on the Updates page."
 msgstr "تأكد من تشغيل المجدول (راجع «المجدول»)، أو استخدم «تحقق الآن» في صفحة التحديثات."
 
@@ -7534,7 +7543,7 @@ msgstr "الطريقة غير مسموح بها"
 msgid "Method not implemented"
 msgstr "الطريقة غير منفّذة"
 
-#: src/Environments/Application/Update/Updater.php:369
+#: src/Environments/Application/Update/Updater.php:369 src/Environments/Application/Update/Updater.php:462
 #, php-format
 msgid "Migrating the database from schema %s to %s."
 msgstr "جارٍ ترحيل قاعدة البيانات من المخطط %s إلى %s."
@@ -8067,7 +8076,7 @@ msgstr "لا توجد إضافة مثبتة من المتجر."
 msgid "No installed theme comes from the marketplace."
 msgstr "لا يوجد قالب مثبت من المتجر."
 
-#: src/Environments/Application/Health/SystemHealth.php:1249
+#: src/Environments/Application/Health/SystemHealth.php:1250
 msgid "No job has been waiting to run for more than "
 msgstr "لا توجد مهمة تنتظر التشغيل منذ أكثر من "
 
@@ -8117,7 +8126,7 @@ msgstr "لا توجد تراخيص مطابقة"
 msgid "No messages found."
 msgstr "لم يتم العثور على رسائل."
 
-#: src/Environments/Application/Update/UpdateRunner.php:427
+#: src/Environments/Application/Update/UpdateRunner.php:451
 msgid "No migration was pending: the database already has every registered migration."
 msgstr "لا توجد عمليات ترحيل معلّقة: تحتوي قاعدة البيانات بالفعل على كل عمليات الترحيل المسجلة."
 
@@ -8199,7 +8208,7 @@ msgstr "لم يتم تحديد جدول."
 msgid "No scheduled task \"%s\" is registered."
 msgstr "لا توجد مهمة مجدولة مسجلة باسم «%s»."
 
-#: src/Environments/Application/Health/SystemHealth.php:1279
+#: src/Environments/Application/Health/SystemHealth.php:1280
 #, php-format
 msgid "No scheduled task is running on time%s, so the scheduler is not being called. Update checks, license expiry and clean-up tasks are not running."
 msgstr "لا توجد مهمة مجدولة تعمل في موعدها%s، لذا لا يتم استدعاء المجدول. لا تعمل عمليات التحقق من التحديثات وانتهاء التراخيص ومهام التنظيف."
@@ -8424,7 +8433,7 @@ msgstr "لا يوجد ما يطابق بحثك."
 msgid "Nothing on this server blocks an update. A dry run also checks the release itself."
 msgstr "لا يوجد على هذا الخادم ما يمنع التحديث. يتحقق التشغيل التجريبي من الإصدار نفسه أيضًا."
 
-#: src/Environments/Application/Health/SystemHealth.php:1409
+#: src/Environments/Application/Health/SystemHealth.php:1410
 msgid "Nothing prevents installing updates."
 msgstr "لا يوجد ما يمنع تثبيت التحديثات."
 
@@ -8613,7 +8622,7 @@ msgstr "فتح منتقي التاريخ"
 msgid "Open menu"
 msgstr "فتح القائمة"
 
-#: src/Environments/Application/Health/SystemHealth.php:1291
+#: src/Environments/Application/Health/SystemHealth.php:1292
 msgid "Open the Schedules page: a task that keeps failing or running too long can hold the others back. \"Run due tasks\" runs them now."
 msgstr "افتح صفحة الجداول: المهمة التي تفشل باستمرار أو تستغرق وقتًا طويلًا قد تعطّل غيرها. «تشغيل المهام المستحقة» يشغّلها الآن."
 
@@ -9667,7 +9676,7 @@ msgstr "قائمة الانتظار"
 msgid "Queue Monitor"
 msgstr "مراقبة قائمة الانتظار"
 
-#: src/Environments/Application/Health/SystemHealth.php:1249 src/Environments/Application/Health/SystemHealth.php:1254
+#: src/Environments/Application/Health/SystemHealth.php:1250 src/Environments/Application/Health/SystemHealth.php:1255
 msgid "Queue Worker"
 msgstr "عامل قائمة الانتظار"
 
@@ -9789,6 +9798,12 @@ msgstr "مستحسن: %s"
 #: src/Monetization/Monetization.php:329
 msgid "Record locked or already removed by concurrent request."
 msgstr "السجل مقفل أو أزيل بالفعل بواسطة طلب متزامن."
+
+#. translators: 1: previous version, 2: new version, 3: schema version
+#: src/Environments/Application/Update/Updater.php:491
+#, php-format
+msgid "Recorded version %2$s (schema %3$s) in place of %1$s."
+msgstr "سُجّل الإصدار %2$s (المخطط %3$s) بدلًا من %1$s."
 
 #: src/Environments/Application/Update/Updater.php:392
 #, php-format
@@ -10238,7 +10253,7 @@ msgstr "استعادة الإصدار %s؟ هذا ممكن فقط إذا لم ي
 msgid "Restoring %s %s failed"
 msgstr "فشلت استعادة %s %s"
 
-#: src/Environments/Application/Update/Updater.php:439
+#: src/Environments/Application/Update/Updater.php:542
 #, php-format
 msgid "Restoring the files of %s from %s/."
 msgstr "جارٍ استعادة ملفات %s من %s/."
@@ -10391,9 +10406,9 @@ msgstr "الصفوف"
 msgid "Run \"%s\" now?"
 msgstr "تشغيل «%s» الآن؟"
 
-#: src/Environments/Application/Health/SystemHealth.php:1232
-msgid "Run `smliser update finish` from the console, or roll the update back."
-msgstr "شغّل `smliser update finish` من وحدة التحكم، أو تراجع عن التحديث."
+#: src/Environments/Application/Health/SystemHealth.php:1233
+msgid "Run `smliser update finish` from the console: it runs any pending database migrations and records the new version. To go back instead, roll the update back or restore the previous files."
+msgstr "شغّل الأمر `smliser update finish` من سطر الأوامر: فهو ينفّذ ترحيلات قاعدة البيانات المعلّقة ويسجّل الإصدار الجديد. وللعودة بدلًا من ذلك، تراجع عن التحديث أو استعد الملفات السابقة."
 
 #: assets/js/admin/site-health.js:374
 msgid "Run again"
@@ -11313,7 +11328,7 @@ msgstr "انتهت الجلسة"
 msgid "Sessions"
 msgstr "الجلسات"
 
-#: src/Environments/Application/Health/SystemHealth.php:1327
+#: src/Environments/Application/Health/SystemHealth.php:1328
 #, php-format
 msgid "Set it up in %s. On hosting without cron jobs, an external cron service calling the cron URL every 5 minutes is enough."
 msgstr "اضبطه في %s. على الاستضافة التي لا تدعم مهام cron، تكفي خدمة cron خارجية تستدعي رابط cron كل 5 دقائق."
@@ -11330,7 +11345,7 @@ msgstr "تعيين مزوّد البريد هذا كمزوّد افتراضي ل
 msgid "Set up authenticator app"
 msgstr "إعداد تطبيق المصادقة"
 
-#: src/Environments/Application/Health/SystemHealth.php:1290
+#: src/Environments/Application/Health/SystemHealth.php:1291
 msgid "Set up background processing in Tools > Background Processing. To run the due tasks now, use \"Run due tasks\" on the Schedules page."
 msgstr "اضبط المعالجة في الخلفية من الأدوات > المعالجة في الخلفية. لتشغيل المهام المستحقة الآن، استخدم «تشغيل المهام المستحقة» في صفحة الجداول."
 
@@ -11677,7 +11692,7 @@ msgstr "تاريخ البدء"
 msgid "Start installation"
 msgstr "بدء التثبيت"
 
-#: src/Environments/Application/Health/SystemHealth.php:1315
+#: src/Environments/Application/Health/SystemHealth.php:1316
 msgid "Start the queue worker shown in Tools > Background Processing. On shared hosting, use the combined `smliser cron` command instead."
 msgstr "شغّل عامل قائمة الانتظار الظاهر في الأدوات > المعالجة في الخلفية. على الاستضافة المشتركة، استخدم بدلًا من ذلك الأمر المجمّع `smliser cron`."
 
@@ -12545,7 +12560,7 @@ msgstr "جزء الرابط الذي يظهر قبل صفحة لوحة تحكم 
 msgid "The URL segment the appears before authentication pages. For example https://example.com/auth"
 msgstr "جزء الرابط الذي يظهر قبل صفحات المصادقة. مثال: https://example.com/auth"
 
-#: src/Environments/Application/Health/SystemHealth.php:1466
+#: src/Environments/Application/Health/SystemHealth.php:1467
 msgid "The Updates page shows its output under History."
 msgstr "تعرض صفحة التحديثات مخرجاتها ضمن السجل."
 
@@ -12814,10 +12829,17 @@ msgstr "المجاميع الاختبارية غير موقّعة بمفتاح �
 msgid "The checksums file does not list %s."
 msgstr "لا يدرج ملف المجاميع الاختبارية %s."
 
-#: src/Environments/Application/Health/SystemHealth.php:1228
+#. translators: 1: version of the code on disk, 2: version state.json records
+#: src/Environments/Application/Health/SystemHealth.php:1229
 #, php-format
-msgid "The code on disk is version %s, but state.json records %s: an update was installed but its finish step has not run. Scheduled tasks and queued jobs are paused until it has."
-msgstr "الكود على القرص هو الإصدار %s، لكن state.json يسجل %s: تم تثبيت تحديث لكن خطوة إنهائه لم تُشغَّل. المهام المجدولة والمهام في قائمة الانتظار متوقفة حتى يتم ذلك."
+msgid "The code on disk is version %1$s, but state.json records %2$s: new code was installed by an update or copied to the server, and has not been finished. Scheduled tasks and queued jobs are paused until it has."
+msgstr "إصدار الشيفرة على القرص هو %1$s، لكن state.json يسجّل %2$s: ثُبّتت شيفرة جديدة عبر تحديث أو نُسخت إلى الخادم، ولم تُستكمل بعد. المهام المجدولة والمهام في قائمة الانتظار متوقفة حتى يتم ذلك."
+
+#. translators: 1: version of the code on disk, 2: version state.json records
+#: src/Environments/Application/Update/Updater.php:446
+#, php-format
+msgid "The code on disk is version %1$s, older than the recorded %2$s; its database may have been migrated for %2$s. Put the %2$s files back, or restore a database backup made with %1$s."
+msgstr "إصدار الشيفرة على القرص هو %1$s، وهو أقدم من الإصدار المسجّل %2$s؛ وقد تكون قاعدة البيانات رُحّلت للإصدار %2$s. أعد ملفات %2$s، أو استعد نسخة احتياطية لقاعدة البيانات أُنشئت مع %1$s."
 
 #: src/ClientDashboard/ActionHandlers/SecurityManagement.php:238
 msgid "The confirmation code is incorrect or expired."
@@ -12844,6 +12866,12 @@ msgstr "تعذر إنشاء ملف قاعدة البيانات أو فتحه. ت
 #, php-format
 msgid "The database in .env (%1$s) needs the PHP extension %2$s, which is not loaded. Enable it in your PHP configuration or hosting control panel."
 msgstr "قاعدة البيانات في .env (%1$s) تحتاج إلى امتداد PHP %2$s، وهو غير محمّل. فعّله في إعدادات PHP أو في لوحة تحكم الاستضافة."
+
+#. translators: 1: schema version, 2: schema version, 3: error message
+#: src/Environments/Application/Update/Updater.php:470
+#, php-format
+msgid "The database migration from schema %1$s to %2$s failed: %3$s The recorded version was not changed."
+msgstr "فشل ترحيل قاعدة البيانات من المخطط %1$s إلى %2$s: %3$s لم يتغيّر الإصدار المسجّل."
 
 #: src/Environments/Application/Update/Updater.php:375
 #, php-format
@@ -13109,7 +13137,7 @@ msgstr "واجهت عملية رفع الملف خطأً غير متوقع."
 msgid "The files of version %s, from %s. Kept for %d days, until the next update, or until you delete it."
 msgstr "ملفات الإصدار %s، من %s. تُحفظ لمدة %d يومًا، حتى التحديث التالي، أو حتى تحذفها."
 
-#: src/Environments/Application/Update/UpdateRunner.php:383
+#: src/Environments/Application/Update/UpdateRunner.php:407
 msgid "The finish process could not be started."
 msgstr "تعذر بدء عملية الإنهاء."
 
@@ -13191,16 +13219,16 @@ msgstr "لغة لوحات التحكم وصفحات هذا الموقع والر
 msgid "The language of the installation, e.g. fr_FR. Saved as the site language (run)"
 msgstr "لغة التثبيت، مثل fr_FR. تُحفظ كلغة الموقع (run)"
 
-#: src/Environments/Application/Health/SystemHealth.php:1425
+#: src/Environments/Application/Health/SystemHealth.php:1426
 msgid "The last check for updates failed: "
 msgstr "فشل آخر فحص للتحديثات: "
 
-#: src/Environments/Application/Health/SystemHealth.php:1435
+#: src/Environments/Application/Health/SystemHealth.php:1436
 #, php-format
 msgid "The last check for updates was on %s; the scheduler checks every 12 hours."
 msgstr "كان آخر فحص للتحديثات في %s؛ يفحص المجدول كل 12 ساعة."
 
-#: src/Environments/Application/Health/SystemHealth.php:1465
+#: src/Environments/Application/Health/SystemHealth.php:1466
 #, php-format
 msgid "The last queued %s, at %s, failed."
 msgstr "فشل آخر %s في قائمة الانتظار، في %s."
@@ -13432,12 +13460,12 @@ msgstr "لا يمكن أن يكون اسم الملف الجديد فارغًا.
 msgid "The new slug is required."
 msgstr "المعرّف الجديد مطلوب."
 
-#: src/Environments/Application/Update/Updater.php:602
+#: src/Environments/Application/Update/Updater.php:705
 #, php-format
 msgid "The new version needs PHP %s; this server runs %s."
 msgstr "يحتاج الإصدار الجديد إلى PHP %s؛ وهذا الخادم يعمل بـ %s."
 
-#: src/Environments/Application/Update/Updater.php:611
+#: src/Environments/Application/Update/Updater.php:714
 #, php-format
 msgid "The new version needs these PHP extensions: %s."
 msgstr "يحتاج الإصدار الجديد إلى امتدادات PHP التالية: %s."
@@ -13513,7 +13541,7 @@ msgstr "تحتوي الحزمة على رابط (%s)؛ الروابط غير م�
 msgid "The package holds an unexpected path (%s): a %s package holds one folder named after the %s. Nothing was installed."
 msgstr "تحتوي الحزمة على مسار غير متوقع (%s): تحتوي حزمة %s على مجلد واحد باسم %s. لم يُثبَّت شيء."
 
-#: src/Environments/Application/Update/Updater.php:687
+#: src/Environments/Application/Update/Updater.php:790
 #, php-format
 msgid "The package holds an unexpected path (%s); it was not extracted."
 msgstr "تحتوي الحزمة على مسار غير متوقع (%s)؛ ولم يتم استخراجه."
@@ -13739,7 +13767,7 @@ msgstr "المزوّد «%s» غير مدعوم."
 msgid "The public assets are not published: %s"
 msgstr "الأصول العامة غير منشورة: %s"
 
-#: src/Environments/Application/Update/UpdateRunner.php:454
+#: src/Environments/Application/Update/UpdateRunner.php:478
 #, php-format
 msgid "The public assets could not be republished: %s Run `smliser installer link:assets --force`."
 msgstr "تعذرت إعادة نشر الأصول العامة: %s شغّل `smliser installer link:assets --force`."
@@ -13761,11 +13789,11 @@ msgstr "تعذر حذف طلب الشراء. يرجى المحاولة مجدد�
 msgid "The purchase request does not exist."
 msgstr "طلب الشراء غير موجود."
 
-#: src/Environments/Application/Health/SystemHealth.php:1336
+#: src/Environments/Application/Health/SystemHealth.php:1337
 msgid "The queue worker is running, but nothing runs the scheduled tasks, so update checks, license expiry and clean-up do not happen."
 msgstr "عامل قائمة الانتظار يعمل، لكن لا شيء يشغّل المهام المجدولة، لذا لا تحدث فحوصات التحديث وانتهاء التراخيص والتنظيف."
 
-#: src/Environments/Application/Health/SystemHealth.php:1313
+#: src/Environments/Application/Health/SystemHealth.php:1314
 msgid "The queue worker is running, but scheduled tasks need an automatic scheduler trigger."
 msgstr "عامل قائمة الانتظار يعمل، لكن المهام المجدولة تحتاج إلى مشغّل تلقائي للمجدول."
 
@@ -14171,7 +14199,7 @@ msgstr "المجلد أو مسار المستودع المحدد غير موجو
 msgid "The specified message was not found."
 msgstr "لم يتم العثور على الرسالة المحددة."
 
-#: src/Environments/Application/Health/SystemHealth.php:1312
+#: src/Environments/Application/Health/SystemHealth.php:1313
 msgid "The standalone scheduler is running, but queued jobs need a queue worker to process them."
 msgstr "المجدول المستقل يعمل، لكن المهام في قائمة الانتظار تحتاج إلى عامل قائمة انتظار لمعالجتها."
 
@@ -14405,7 +14433,7 @@ msgstr "لم يكتمل التحديث إلى %s. راجع صفحة التحدي
 msgid "The update to %s failed and the previous files were restored: %s"
 msgstr "فشل التحديث إلى %s وتمت استعادة الملفات السابقة: %s"
 
-#: src/Environments/Application/Update/Updater.php:428
+#: src/Environments/Application/Update/Updater.php:531
 #, php-format
 msgid "The update to %s migrated the database, so its files cannot be rolled back on their own. Restore a full backup instead."
 msgstr "رحّل التحديث إلى %s قاعدة البيانات، لذا لا يمكن التراجع عن ملفاته وحدها. استعد نسخة احتياطية كاملة بدلًا من ذلك."
@@ -14471,22 +14499,22 @@ msgstr "يجب أن تكون رسالة الزوار نصًا."
 msgid "The web address people use to reach this site, detected from your browser. Change it only if it is wrong, for example to use <code>https://</code> or your final domain. Links in emails and API responses use it."
 msgstr "عنوان الويب الذي يستخدمه الناس للوصول إلى هذا الموقع، والمكتشف من متصفحك. لا تغيّره إلا إذا كان خاطئًا، مثلًا لاستخدام <code>https://</code> أو نطاقك النهائي. تستخدمه الروابط في الرسائل واستجابات API."
 
-#: src/Environments/Application/Health/SystemHealth.php:1552
+#: src/Environments/Application/Health/SystemHealth.php:1553
 #, php-format
 msgid "The web server serves %s instead of its public folder, and nothing stops visitors from downloading files outside public, such as .env with the database password and application secrets."
 msgstr "يقدّم خادم الويب %s بدلًا من مجلده العام، ولا شيء يمنع الزوار من تنزيل ملفات خارج public، مثل ملف .env الذي يحتوي على كلمة مرور قاعدة البيانات وأسرار التطبيق."
 
-#: src/Environments/Application/Health/SystemHealth.php:1551
+#: src/Environments/Application/Health/SystemHealth.php:1552
 #, php-format
 msgid "The web server serves %s instead of its public folder. The .htaccess file in that folder keeps everything outside public unreachable, but the whole application folder depends on it."
 msgstr "يقدّم خادم الويب %s بدلًا من مجلده العام. يجعل ملف .htaccess في ذلك المجلد كل ما هو خارج public غير قابل للوصول، لكن مجلد التطبيق بأكمله يعتمد عليه."
 
-#: src/Environments/Application/Health/SystemHealth.php:1530
+#: src/Environments/Application/Health/SystemHealth.php:1531
 #, php-format
 msgid "The web server serves %s, so only public files can be reached."
 msgstr "يقدّم خادم الويب %s، لذا لا يمكن الوصول إلا إلى الملفات العامة."
 
-#: src/Environments/Application/Update/Updater.php:666
+#: src/Environments/Application/Update/Updater.php:769
 msgid "The zip PHP extension is needed to apply updates."
 msgstr "امتداد PHP ‏zip مطلوب لتطبيق التحديثات."
 
@@ -14569,7 +14597,7 @@ msgstr "لا يوجد ملف manifest.json، لذا لا يمكن التحقق �
 msgid "There is no purchase request #%d. <a href=\"%s\"><i class=\"ti ti-arrow-narrow-left\"></i> Go Back</a>"
 msgstr "لا يوجد طلب شراء رقم %d. <a href=\"%s\"><i class=\"ti ti-arrow-narrow-left\"></i> رجوع</a>"
 
-#: src/Environments/Application/Update/Updater.php:424
+#: src/Environments/Application/Update/Updater.php:527
 msgid "There is no update to roll back."
 msgstr "لا يوجد تحديث للتراجع عنه."
 
@@ -14984,9 +15012,13 @@ msgstr "تحدي تسجيل الدخول هذا غير صالح أو منتهي 
 msgid "This site does not sign its packages"
 msgstr "هذا الموقع لا يوقّع حزمه"
 
-#: src/Environments/Application/Health/SystemHealth.php:1434
+#: src/Environments/Application/Health/SystemHealth.php:1435
 msgid "This site has never checked for updates."
 msgstr "لم يتحقق هذا الموقع من التحديثات قط."
+
+#: src/Environments/Application/Update/Updater.php:427
+msgid "This site is not installed yet; run the installer instead."
+msgstr "هذا الموقع غير مثبّت بعد؛ شغّل المثبّت بدلًا من ذلك."
 
 #: src/Environments/Application/Installation/InstallerPage.php:470
 msgid "This site is not set up yet"
@@ -15168,11 +15200,11 @@ msgstr "محاولات تسجيل كثيرة جدًا، يرجى المحاول�
 msgid "Tools"
 msgstr "الأدوات"
 
-#: src/Environments/Application/Health/SystemHealth.php:1307
+#: src/Environments/Application/Health/SystemHealth.php:1308
 msgid "Tools > Background Processing"
 msgstr "الأدوات > المعالجة في الخلفية"
 
-#: src/Environments/Application/Health/SystemHealth.php:1261
+#: src/Environments/Application/Health/SystemHealth.php:1262
 msgid "Tools > Background Processing shows what runs jobs on this site and how to set it up. To clear the backlog now, use \"Process queue\" on the Queue Monitor page."
 msgstr "تعرض صفحة الأدوات > المعالجة في الخلفية ما يشغّل المهام على هذا الموقع وكيفية إعداده. لتصفية المتراكم الآن، استخدم «معالجة قائمة الانتظار» في صفحة مراقبة قائمة الانتظار."
 
@@ -15675,7 +15707,7 @@ msgstr "تحديث %s من المتجر؟ سيتم استبدال ملفاته �
 msgid "Update Available"
 msgstr "يتوفر تحديث"
 
-#: src/Environments/Application/Health/SystemHealth.php:1423 src/Environments/Application/Health/SystemHealth.php:1431 src/Environments/Application/Health/SystemHealth.php:1441 src/Environments/Application/Health/SystemHealth.php:1455
+#: src/Environments/Application/Health/SystemHealth.php:1424 src/Environments/Application/Health/SystemHealth.php:1432 src/Environments/Application/Health/SystemHealth.php:1442 src/Environments/Application/Health/SystemHealth.php:1456
 msgid "Update Check"
 msgstr "فحص التحديثات"
 
@@ -15687,7 +15719,7 @@ msgstr "فشل التحديث"
 msgid "Update Installed"
 msgstr "تم تثبيت التحديث"
 
-#: src/Environments/Application/Health/SystemHealth.php:1409 src/Environments/Application/Health/SystemHealth.php:1412
+#: src/Environments/Application/Health/SystemHealth.php:1410 src/Environments/Application/Health/SystemHealth.php:1413
 msgid "Update Readiness"
 msgstr "جاهزية التحديث"
 
@@ -15778,7 +15810,7 @@ msgstr "التحديثات محظورة"
 msgid "Updates are installed only when you start them."
 msgstr "لا تُثبَّت التحديثات إلا عندما تبدأها أنت."
 
-#: src/Environments/Application/Health/SystemHealth.php:1414
+#: src/Environments/Application/Health/SystemHealth.php:1415
 msgid "Updates cannot be installed: "
 msgstr "لا يمكن تثبيت التحديثات: "
 
@@ -16175,12 +16207,12 @@ msgstr "تحقق من تسجيل دخولك"
 msgid "Version"
 msgstr "الإصدار"
 
-#: src/Environments/Application/Health/SystemHealth.php:1445
+#: src/Environments/Application/Health/SystemHealth.php:1446
 #, php-format
 msgid "Version %1$s is available and fixes a security issue; this site runs %2$s."
 msgstr "الإصدار %1$s متاح ويصلح مشكلة أمنية؛ ويعمل هذا الموقع بـ %2$s."
 
-#: src/Environments/Application/Health/SystemHealth.php:1446
+#: src/Environments/Application/Health/SystemHealth.php:1447
 #, php-format
 msgid "Version %1$s is available; this site runs %2$s."
 msgstr "الإصدار %1$s متاح؛ ويعمل هذا الموقع بـ %2$s."
@@ -16194,6 +16226,11 @@ msgstr "تم تنزيل الإصدار %1$s من %2$s والتحقق منه (م�
 #, php-format
 msgid "Version %1$s is downloaded from %2$s, verified and ready to install."
 msgstr "تم تنزيل الإصدار %1$s من %2$s والتحقق منه وهو جاهز للتثبيت."
+
+#: src/Environments/Application/Update/Updater.php:459
+#, php-format
+msgid "Version %s changes the database (schema %s to %s), which this installation cannot migrate yet."
+msgstr "يغيّر الإصدار %s قاعدة البيانات (المخطط %s إلى %s)، ولا يستطيع هذا التثبيت ترحيلها بعد."
 
 #: src/Environments/Application/Update/Updater.php:366
 #, php-format
@@ -16220,7 +16257,7 @@ msgstr "الإصدار %s متاح"
 msgid "Version %s is available."
 msgstr "الإصدار %s متاح."
 
-#: src/Environments/Application/Update/Updater.php:449
+#: src/Environments/Application/Update/Updater.php:552
 #, php-format
 msgid "Version %s is back in place."
 msgstr "عاد الإصدار %s إلى مكانه."
@@ -16426,7 +16463,7 @@ msgstr "راجعنا طلب الشراء رقم {{request_id}} لـ {{product}} 
 msgid "We will email you a link to choose a new one."
 msgstr "سنرسل إليك بالبريد رابطًا لاختيار كلمة مرور جديدة."
 
-#: src/Environments/Application/Health/SystemHealth.php:1528
+#: src/Environments/Application/Health/SystemHealth.php:1529
 msgid "Web Server Document Root"
 msgstr "جذر مستندات خادم الويب"
 

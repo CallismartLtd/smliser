@@ -55,7 +55,7 @@ class Update extends AbstractCommand {
 			'check'         => 'Asks the update server for the latest version.',
 			'dry-run'       => 'Downloads, verifies and checks the latest version without installing it, and lists anything blocking an update.',
 			'run'           => 'Installs the latest version (or --package).',
-			'finish'        => 'Completes an installed update. Runs automatically after `run`, or on the next request to the site.',
+			'finish'        => 'Completes an installed update. Runs automatically after `run`, or on the next request to the site. Also records new code copied to the server without an update, migrating the database first.',
 			'rollback'      => 'Restores the previous version, when no database migration has run.',
 			'status'        => 'Shows the last check, the last update and the backup.',
 			'auto'          => 'Shows or sets automatic updates: --mode=off|security|all.',
@@ -260,6 +260,19 @@ class Update extends AbstractCommand {
 			if ( Updater::STAGE_SWAPPED === ( $journal['stage'] ?? null ) && \SMLISER_VER !== ( $journal['to'] ?? null ) ) {
 				$this->output->error( sprintf( 'This process runs version %s, not the new %s. Run `%s` again; a new process loads the new code.', \SMLISER_VER, $journal['to'] ?? '?', $this->command_prefix( 'finish' ) ) );
 				return 1;
+			}
+
+			// Code copied to the server (a build, an upload, git pull) without an update.
+			try {
+				$adopted = $this->runner->adopt_code_on_disk( $this->progress() );
+			} catch ( UpdateException $e ) {
+				$this->output->error( $e->getMessage() );
+				return 1;
+			}
+
+			if ( null !== $adopted ) {
+				$this->output->success( sprintf( 'Recorded version %s in place of %s.', $adopted['to'], '' !== $adopted['from'] ? $adopted['from'] : '?' ) );
+				return 0;
 			}
 
 			$this->output->info( 'There is no update waiting to be finished.' );

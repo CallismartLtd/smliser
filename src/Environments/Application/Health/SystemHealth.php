@@ -1225,11 +1225,12 @@ class SystemHealth {
 				smliser__( 'Unfinished Update' ),
 				'critical',
 				\sprintf(
-					smliser__( 'The code on disk is version %s, but state.json records %s: an update was installed but its finish step has not run. Scheduled tasks and queued jobs are paused until it has.' ),
+					/* translators: 1: version of the code on disk, 2: version state.json records */
+					smliser__( 'The code on disk is version %1$s, but state.json records %2$s: new code was installed by an update or copied to the server, and has not been finished. Scheduled tasks and queued jobs are paused until it has.' ),
 					\SMLISER_VER,
 					$this->code_changes->installed_version() ?? 'another version'
 				),
-				smliser__( 'Run `smliser update finish` from the console, or roll the update back.' )
+				smliser__( 'Run `smliser update finish` from the console: it runs any pending database migrations and records the new version. To go back instead, roll the update back or restore the previous files.' )
 			);
 		}
 

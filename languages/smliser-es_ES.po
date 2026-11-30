@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-30 12:13+0000\n"
+"POT-Creation-Date: 2026-11-30 12:25+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Español (España)\n"
 "Language: es_ES\n"
@@ -352,7 +352,7 @@ msgid_plural "%d images are uploaded."
 msgstr[0] "Se ha subido %d imagen."
 msgstr[1] "Se han subido %d imágenes."
 
-#: src/Environments/Application/Health/SystemHealth.php:1257
+#: src/Environments/Application/Health/SystemHealth.php:1258
 #, php-format
 msgid "%d job(s) are ready to run but have not been picked up; the oldest has waited since %s. Emails, notifications and updates are delayed until a worker takes them."
 msgstr "%d trabajo(s) están listos para ejecutarse pero no se han recogido; el más antiguo espera desde %s. Los correos, notificaciones y actualizaciones se retrasan hasta que un worker los procese."
@@ -372,7 +372,7 @@ msgstr "%d trabajo(s) listo(s) para ejecutarse; el más antiguo desde %s"
 msgid "%d of %d missing (%s)"
 msgstr "Faltan %d de %d (%s)"
 
-#: src/Environments/Application/Health/SystemHealth.php:1283
+#: src/Environments/Application/Health/SystemHealth.php:1284
 #, php-format
 msgid "%d of %d scheduled tasks are more than %d minutes overdue: %s."
 msgstr "%d de %d tareas programadas tienen más de %d minutos de retraso: %s."
@@ -434,7 +434,7 @@ msgstr ""
 msgid "%s %s is available"
 msgstr "%s %s está disponible"
 
-#: src/Environments/Application/Health/SystemHealth.php:1455
+#: src/Environments/Application/Health/SystemHealth.php:1456
 #, php-format
 msgid "%s %s is the latest version (checked %s)."
 msgstr "%s %s es la versión más reciente (comprobado %s)."
@@ -616,7 +616,7 @@ msgstr "%s ha invitado a %s a unirse a %s como %s. La invitación es válida has
 msgid "%s is already a member of %s."
 msgstr "%s ya es miembro de %s."
 
-#: src/Environments/Application/Update/Updater.php:434
+#: src/Environments/Application/Update/Updater.php:537
 #, php-format
 msgid "%s is being restored. Please try again in a few minutes."
 msgstr "%s se está restaurando. Inténtalo de nuevo en unos minutos."
@@ -630,6 +630,11 @@ msgstr "%s se está actualizando. Inténtalo de nuevo en unos minutos."
 #, php-format
 msgid "%s is created. You now act for it."
 msgstr "Se ha creado %s. Ahora actúas en su nombre."
+
+#: src/Environments/Application/Update/Updater.php:423
+#, php-format
+msgid "%s is damaged or unreadable, so the installed version cannot be recorded."
+msgstr "%s está dañado o no se puede leer, por lo que no se puede registrar la versión instalada."
 
 #: src/Environments/Application/Health/SystemHealth.php:1196
 #, php-format
@@ -779,7 +784,7 @@ msgstr "%s renombrado de «%s» a «%s»."
 msgid "%s requires %s on first bootstrap."
 msgstr "%s requiere %s en el primer arranque."
 
-#: src/Environments/Application/Health/SystemHealth.php:1360
+#: src/Environments/Application/Health/SystemHealth.php:1361
 #, php-format
 msgid "%s runs background work; it last ran %s ago."
 msgstr "%s ejecuta el trabajo en segundo plano; se ejecutó por última vez hace %s."
@@ -1103,7 +1108,7 @@ msgstr "Se eliminó una clave de acceso de tu cuenta. Ya no se puede usar para i
 msgid "A person, by their email address"
 msgstr "Una persona, por su correo electrónico"
 
-#: src/Environments/Application/Update/UpdateService.php:233 src/Environments/Application/Update/Updater.php:498
+#: src/Environments/Application/Update/UpdateService.php:233 src/Environments/Application/Update/Updater.php:601
 msgid "A previous update is not finished. Finish it or roll it back first."
 msgstr "Una actualización anterior no ha terminado. Termínala o reviértela primero."
 
@@ -1567,12 +1572,12 @@ msgstr "Añadir nuevo miembro a la organización"
 msgid "Add note"
 msgstr "Añadir nota"
 
-#: src/Environments/Application/Health/SystemHealth.php:1337
+#: src/Environments/Application/Health/SystemHealth.php:1338
 #, php-format
 msgid "Add the scheduler cron job shown in %s under \"Server cron and queue worker\"."
 msgstr "Añade la tarea cron del programador que se muestra en %s en «Cron del servidor y worker de la cola»."
 
-#: src/Environments/Application/Health/SystemHealth.php:1316
+#: src/Environments/Application/Health/SystemHealth.php:1317
 msgid "Add the scheduler cron job shown in Tools > Background Processing, or use the combined `smliser cron` command."
 msgstr "Añade la tarea cron del programador que se muestra en Herramientas > Procesamiento en segundo plano, o usa el comando combinado `smliser cron`."
 
@@ -1838,7 +1843,7 @@ msgstr "Una dependencia externa o un microservicio no respondió correctamente."
 msgid "An inactive app is not offered for download or sale."
 msgstr "Una aplicación inactiva no se ofrece para descarga ni venta."
 
-#: src/Environments/Application/Health/SystemHealth.php:1451
+#: src/Environments/Application/Health/SystemHealth.php:1452
 msgid "An install is queued; make sure the queue worker is running."
 msgstr "Hay una instalación en cola; asegúrate de que el worker de la cola esté en ejecución."
 
@@ -1916,6 +1921,10 @@ msgstr "Hay una actualización disponible para {{app_name}}"
 msgid "An update is being installed."
 msgstr "Se está instalando una actualización."
 
+#: src/Environments/Application/Update/Updater.php:439
+msgid "An update is in progress. Finish it or roll it back first."
+msgstr "Hay una actualización en curso. Termínala o reviértela primero."
+
 #: src/Admin/ActionHandlers/BackgroundManagement.php:161
 msgid "An update is queued. It can only be installed by the queue worker running from the console (`queue work`), so the queue is not processed from here until it has run."
 msgstr "Hay una actualización en cola. Solo puede instalarla el worker de la cola ejecutado desde la consola (`queue work`), así que la cola no se procesa desde aquí hasta que se haya ejecutado."
@@ -1949,7 +1958,7 @@ msgstr "Se está instalando, actualizando o eliminando otro %s; inténtalo de nu
 msgid "Another browser claimed the installer a moment ago."
 msgstr "Otro navegador reclamó el instalador hace un momento."
 
-#: src/Environments/Application/Update/UpdateRunner.php:350
+#: src/Environments/Application/Update/UpdateRunner.php:374
 msgid "Another update is running. Try again once it has ended."
 msgstr "Hay otra actualización en curso. Inténtalo de nuevo cuando termine."
 
@@ -2440,7 +2449,7 @@ msgstr "Automático (predeterminado del sitio)"
 msgid "Automatic Calculation"
 msgstr "Cálculo automático"
 
-#: src/Environments/Application/Health/SystemHealth.php:1473
+#: src/Environments/Application/Health/SystemHealth.php:1474
 msgid "Automatic Updates"
 msgstr "Actualizaciones automáticas"
 
@@ -2470,7 +2479,7 @@ msgstr "Las actualizaciones automáticas están desactivadas en este sitio, así
 msgid "Automatic updates are off on this site."
 msgstr "Las actualizaciones automáticas están desactivadas en este sitio."
 
-#: src/Environments/Application/Health/SystemHealth.php:1475
+#: src/Environments/Application/Health/SystemHealth.php:1476
 msgid "Automatic updates are off, so security releases are only installed when an administrator does it."
 msgstr "Las actualizaciones automáticas están desactivadas, así que las versiones de seguridad solo se instalan cuando lo hace un administrador."
 
@@ -2549,25 +2558,25 @@ msgstr "Segundo plano"
 msgid "Background Jobs"
 msgstr "Trabajos en segundo plano"
 
-#: src/Admin/ContentHandlers/ToolsPage.php:304 src/Admin/ContentHandlers/ToolsPage.php:355 src/Environments/Application/Health/SystemHealth.php:1318 src/Environments/Application/Health/SystemHealth.php:1324
-#: src/Environments/Application/Health/SystemHealth.php:1334 src/Environments/Application/Health/SystemHealth.php:1343 src/Environments/Application/Health/SystemHealth.php:1357
+#: src/Admin/ContentHandlers/ToolsPage.php:304 src/Admin/ContentHandlers/ToolsPage.php:355 src/Environments/Application/Health/SystemHealth.php:1319 src/Environments/Application/Health/SystemHealth.php:1325
+#: src/Environments/Application/Health/SystemHealth.php:1335 src/Environments/Application/Health/SystemHealth.php:1344 src/Environments/Application/Health/SystemHealth.php:1358
 msgid "Background Processing"
 msgstr "Procesamiento en segundo plano"
 
-#: src/Environments/Application/Health/SystemHealth.php:1369
+#: src/Environments/Application/Health/SystemHealth.php:1370
 msgid "Background Processing Reliability"
 msgstr "Fiabilidad del procesamiento en segundo plano"
 
-#: src/Environments/Application/Health/SystemHealth.php:1326
+#: src/Environments/Application/Health/SystemHealth.php:1327
 msgid "Background processing has never run on this site. Update checks, security updates, license expiry, emails and clean-up wait until an administrator runs them."
 msgstr "El procesamiento en segundo plano nunca se ha ejecutado en este sitio. Las comprobaciones de actualizaciones, las actualizaciones de seguridad, la caducidad de licencias, los correos y la limpieza esperan a que un administrador los ejecute."
 
-#: src/Environments/Application/Health/SystemHealth.php:1346
+#: src/Environments/Application/Health/SystemHealth.php:1347
 #, php-format
 msgid "Background processing stopped: it last ran %s ago (%s). Scheduled tasks and queued jobs are waiting."
 msgstr "El procesamiento en segundo plano se detuvo: se ejecutó por última vez hace %s (%s). Las tareas programadas y los trabajos en cola están esperando."
 
-#: src/Environments/Application/Health/SystemHealth.php:1371
+#: src/Environments/Application/Health/SystemHealth.php:1372
 msgid "Background work runs only when the external cron service calls the cron URL. If that service stops, so do updates and emails, and each call is limited like any web request."
 msgstr "El trabajo en segundo plano solo se ejecuta cuando el servicio cron externo llama a la URL del cron. Si ese servicio se detiene, también se detienen las actualizaciones y los correos, y cada llamada tiene los límites de cualquier solicitud web."
 
@@ -2910,7 +2919,7 @@ msgstr "Buscar actualizaciones"
 msgid "Check now"
 msgstr "Comprobar ahora"
 
-#: src/Environments/Application/Health/SystemHealth.php:1426
+#: src/Environments/Application/Health/SystemHealth.php:1427
 msgid "Check outbound HTTPS access to the update server (see \"Update Server Connection\"), then use \"Check now\" on the Updates page."
 msgstr "Comprueba el acceso HTTPS saliente al servidor de actualizaciones (consulta «Conexión con el servidor de actualizaciones») y luego usa «Comprobar ahora» en la página Actualizaciones."
 
@@ -2918,7 +2927,7 @@ msgstr "Comprueba el acceso HTTPS saliente al servidor de actualizaciones (consu
 msgid "Check outbound HTTPS access, DNS resolution, and the server's CA certificate bundle."
 msgstr "Comprueba el acceso HTTPS saliente, la resolución DNS y el paquete de certificados CA del servidor."
 
-#: src/Environments/Application/Health/SystemHealth.php:1350
+#: src/Environments/Application/Health/SystemHealth.php:1351
 #, php-format
 msgid "Check that the cron job or external service still runs. %s shows each runner's last run and the configuration for this server."
 msgstr "Comprueba que la tarea cron o el servicio externo sigue ejecutándose. %s muestra la última ejecución de cada ejecutor y la configuración para este servidor."
@@ -3399,7 +3408,7 @@ msgstr "Conectando&hellip;"
 msgid "Connection Timeout (seconds)"
 msgstr "Tiempo de espera de conexión (segundos)"
 
-#: src/Environments/Application/Health/SystemHealth.php:1476
+#: src/Environments/Application/Health/SystemHealth.php:1477
 msgid "Consider installing security releases automatically (Updates page)."
 msgstr "Considera instalar automáticamente las versiones de seguridad (página Actualizaciones)."
 
@@ -3544,7 +3553,7 @@ msgstr "No se pudo conectar con el servidor SMTP %1$s:%2$d."
 msgid "Could not connect to the SMTP server %1$s:%2$d: %3$s"
 msgstr "No se pudo conectar con el servidor SMTP %1$s:%2$d: %3$s"
 
-#: src/Environments/Application/Update/Updater.php:741
+#: src/Environments/Application/Update/Updater.php:844
 #, php-format
 msgid "Could not create %s; check the permissions of the application folder."
 msgstr "No se pudo crear %s; revisa los permisos de la carpeta de la aplicación."
@@ -3559,7 +3568,7 @@ msgstr "No se pudo crear %s; revisa los permisos de la carpeta de almacenamiento
 msgid "Could not create the %s lock; check the permissions of the storage folder."
 msgstr "No se pudo crear el bloqueo %s; revisa los permisos de la carpeta de almacenamiento."
 
-#: src/Environments/Application/Update/Updater.php:786
+#: src/Environments/Application/Update/Updater.php:889
 msgid "Could not create the update lock; check the permissions of the application folder."
 msgstr "No se pudo crear el bloqueo de actualización; revisa los permisos de la carpeta de la aplicación."
 
@@ -3578,7 +3587,7 @@ msgstr "No se pudo eliminar la clave de prueba de Redis en %s:%d."
 msgid "Could not establish a connection to %s. Please check your settings and try again."
 msgstr "No se pudo establecer una conexión con %s. Revisa tus ajustes e inténtalo de nuevo."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:725 src/Environments/Application/Update/Updater.php:692
+#: src/Environments/Application/Modules/ModuleInstaller.php:725 src/Environments/Application/Update/Updater.php:795
 #, php-format
 msgid "Could not extract %s; check the free disk space."
 msgstr "No se pudo extraer %s; comprueba el espacio libre en disco."
@@ -3588,7 +3597,7 @@ msgstr "No se pudo extraer %s; comprueba el espacio libre en disco."
 msgid "Could not install the %s, nor put the previous one back: it is in %s. Move it back to %s by hand."
 msgstr "No se pudo instalar el %s ni restaurar el anterior: está en %s. Muévelo de nuevo a %s manualmente."
 
-#: src/Environments/Application/Update/Updater.php:728
+#: src/Environments/Application/Update/Updater.php:831
 #, php-format
 msgid "Could not move %s to %s."
 msgstr "No se pudo mover %s a %s."
@@ -3603,7 +3612,7 @@ msgstr "No se pudo mover el %s a %s; revisa los permisos de la carpeta de almace
 msgid "Could not move the installed %s out of %s; check the permissions of the storage folder."
 msgstr "No se pudo sacar el %s instalado de %s; revisa los permisos de la carpeta de almacenamiento."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:683 src/Environments/Application/Update/Updater.php:672
+#: src/Environments/Application/Modules/ModuleInstaller.php:683 src/Environments/Application/Update/Updater.php:775
 #, php-format
 msgid "Could not open %s as a zip archive."
 msgstr "No se pudo abrir %s como archivo zip."
@@ -3632,7 +3641,7 @@ msgstr "No se pudo leer la clave de prueba de Memcached en %s:%d (resultado: %s)
 msgid "Could not read probe key from Redis at %s:%d — key was not found immediately after writing."
 msgstr "No se pudo leer la clave de prueba de Redis en %s:%d: la clave no se encontró justo después de escribirla."
 
-#: src/Environments/Application/Update/Updater.php:890
+#: src/Environments/Application/Update/Updater.php:993
 msgid "Could not record the update progress: "
 msgstr "No se pudo registrar el progreso de la actualización: "
 
@@ -5193,7 +5202,7 @@ msgstr "Cada nueva versión se instala automáticamente."
 msgid "Every required extension is loaded: %s."
 msgstr "Todas las extensiones necesarias están cargadas: %s."
 
-#: src/Environments/Application/Health/SystemHealth.php:1269
+#: src/Environments/Application/Health/SystemHealth.php:1270
 msgid "Every scheduled task ran on time."
 msgstr "Todas las tareas programadas se ejecutaron a tiempo."
 
@@ -5547,7 +5556,7 @@ msgstr "Fish lo carga automáticamente desde ~/.config/fish/completions; abra un
 msgid "Fit width"
 msgstr "Ajustar al ancho"
 
-#: src/Environments/Application/Health/SystemHealth.php:1415
+#: src/Environments/Application/Health/SystemHealth.php:1416
 msgid "Fix the problems listed; security releases cannot be installed until then. The Updates page shows the same list."
 msgstr "Corrige los problemas indicados; hasta entonces no se pueden instalar versiones de seguridad. La página Actualizaciones muestra la misma lista."
 
@@ -6291,7 +6300,7 @@ msgstr "Si publicas aplicaciones aquí y quieres que se verifiquen las actualiza
 msgid "If you requested this reset due to lost authenticator app access or recovery codes, you can sign in and set up a new authenticator device. For any questions, contact us at %s."
 msgstr "Si solicitaste este restablecimiento porque perdiste el acceso a la aplicación de autenticación o a los códigos de recuperación, puedes iniciar sesión y configurar un nuevo dispositivo de autenticación. Para cualquier pregunta, escríbenos a %s."
 
-#: src/Environments/Application/Health/SystemHealth.php:1372
+#: src/Environments/Application/Health/SystemHealth.php:1373
 #, php-format
 msgid "If your hosting offers cron jobs, use the hosting panel cron job in %s instead; on a VPS, use cron with a queue worker."
 msgstr "Si tu alojamiento ofrece tareas cron, usa en su lugar la tarea cron del panel de alojamiento en %s; en un VPS, usa cron con un worker de cola."
@@ -6342,7 +6351,7 @@ msgstr "«%s» importado correctamente"
 msgid "Imported from URL successfully"
 msgstr "Importado desde la URL correctamente"
 
-#: src/Environments/Application/Health/SystemHealth.php:1554
+#: src/Environments/Application/Health/SystemHealth.php:1555
 #, php-format
 msgid "In your hosting control panel (or web server configuration), set the document root of this site to %s.%s"
 msgstr "En el panel de control de tu alojamiento (o en la configuración del servidor web), establece la raíz de documentos de este sitio en %s.%s"
@@ -6388,7 +6397,7 @@ msgstr "Instalar de todos modos"
 msgid "Install it as soon as possible."
 msgstr "Instálala lo antes posible."
 
-#: src/Environments/Application/Health/SystemHealth.php:1452
+#: src/Environments/Application/Health/SystemHealth.php:1453
 msgid "Install it from the Updates page."
 msgstr "Instálala desde la página Actualizaciones."
 
@@ -6806,7 +6815,7 @@ msgstr "Idioma: %1$s (%2$s)."
 msgid "Last Ran"
 msgstr "Última ejecución"
 
-#: src/Environments/Application/Health/SystemHealth.php:1463
+#: src/Environments/Application/Health/SystemHealth.php:1464
 msgid "Last Update Attempt"
 msgstr "Último intento de actualización"
 
@@ -7291,7 +7300,7 @@ msgstr "Establecer como predeterminado"
 msgid "Make a new bypass link? Earlier links stop working; this browser keeps access."
 msgstr "¿Crear un nuevo enlace de omisión? Los enlaces anteriores dejarán de funcionar; este navegador mantiene el acceso."
 
-#: src/Environments/Application/Health/SystemHealth.php:1436
+#: src/Environments/Application/Health/SystemHealth.php:1437
 msgid "Make sure the scheduler runs (see \"Scheduler\"), or use \"Check now\" on the Updates page."
 msgstr "Asegúrate de que el programador se ejecute (consulta «Programador») o usa «Comprobar ahora» en la página Actualizaciones."
 
@@ -7526,7 +7535,7 @@ msgstr "Método no permitido"
 msgid "Method not implemented"
 msgstr "Método no implementado"
 
-#: src/Environments/Application/Update/Updater.php:369
+#: src/Environments/Application/Update/Updater.php:369 src/Environments/Application/Update/Updater.php:462
 #, php-format
 msgid "Migrating the database from schema %s to %s."
 msgstr "Migrando la base de datos del esquema %s al %s."
@@ -8059,7 +8068,7 @@ msgstr "Ninguna extensión instalada procede del marketplace."
 msgid "No installed theme comes from the marketplace."
 msgstr "Ningún tema instalado procede del marketplace."
 
-#: src/Environments/Application/Health/SystemHealth.php:1249
+#: src/Environments/Application/Health/SystemHealth.php:1250
 msgid "No job has been waiting to run for more than "
 msgstr "Ningún trabajo lleva esperando para ejecutarse más de "
 
@@ -8109,7 +8118,7 @@ msgstr "No hay licencias coincidentes"
 msgid "No messages found."
 msgstr "No se encontraron mensajes."
 
-#: src/Environments/Application/Update/UpdateRunner.php:427
+#: src/Environments/Application/Update/UpdateRunner.php:451
 msgid "No migration was pending: the database already has every registered migration."
 msgstr "No había ninguna migración pendiente: la base de datos ya tiene todas las migraciones registradas."
 
@@ -8191,7 +8200,7 @@ msgstr "No hay ninguna programación definida."
 msgid "No scheduled task \"%s\" is registered."
 msgstr "No hay ninguna tarea programada «%s» registrada."
 
-#: src/Environments/Application/Health/SystemHealth.php:1279
+#: src/Environments/Application/Health/SystemHealth.php:1280
 #, php-format
 msgid "No scheduled task is running on time%s, so the scheduler is not being called. Update checks, license expiry and clean-up tasks are not running."
 msgstr "Ninguna tarea programada se ejecuta a tiempo%s, así que no se está llamando al programador. Las comprobaciones de actualizaciones, la caducidad de licencias y las tareas de limpieza no se ejecutan."
@@ -8416,7 +8425,7 @@ msgstr "Nada coincide con tu búsqueda."
 msgid "Nothing on this server blocks an update. A dry run also checks the release itself."
 msgstr "Nada en este servidor bloquea una actualización. Una simulación también comprueba la propia versión."
 
-#: src/Environments/Application/Health/SystemHealth.php:1409
+#: src/Environments/Application/Health/SystemHealth.php:1410
 msgid "Nothing prevents installing updates."
 msgstr "Nada impide instalar actualizaciones."
 
@@ -8601,7 +8610,7 @@ msgstr "Abrir selector de fecha"
 msgid "Open menu"
 msgstr "Abrir menú"
 
-#: src/Environments/Application/Health/SystemHealth.php:1291
+#: src/Environments/Application/Health/SystemHealth.php:1292
 msgid "Open the Schedules page: a task that keeps failing or running too long can hold the others back. \"Run due tasks\" runs them now."
 msgstr "Abre la página Programaciones: una tarea que falla una y otra vez o tarda demasiado puede retrasar a las demás. «Ejecutar tareas pendientes» las ejecuta ahora."
 
@@ -9655,7 +9664,7 @@ msgstr "Cola"
 msgid "Queue Monitor"
 msgstr "Monitor de la cola"
 
-#: src/Environments/Application/Health/SystemHealth.php:1249 src/Environments/Application/Health/SystemHealth.php:1254
+#: src/Environments/Application/Health/SystemHealth.php:1250 src/Environments/Application/Health/SystemHealth.php:1255
 msgid "Queue Worker"
 msgstr "Worker de la cola"
 
@@ -9777,6 +9786,12 @@ msgstr "Recomendado: %s"
 #: src/Monetization/Monetization.php:329
 msgid "Record locked or already removed by concurrent request."
 msgstr "Registro bloqueado o ya eliminado por una solicitud concurrente."
+
+#. translators: 1: previous version, 2: new version, 3: schema version
+#: src/Environments/Application/Update/Updater.php:491
+#, php-format
+msgid "Recorded version %2$s (schema %3$s) in place of %1$s."
+msgstr "Se registró la versión %2$s (esquema %3$s) en lugar de %1$s."
 
 #: src/Environments/Application/Update/Updater.php:392
 #, php-format
@@ -10226,7 +10241,7 @@ msgstr "¿Restaurar la versión %s? Solo es posible si la actualización no modi
 msgid "Restoring %s %s failed"
 msgstr "Falló la restauración de %s %s"
 
-#: src/Environments/Application/Update/Updater.php:439
+#: src/Environments/Application/Update/Updater.php:542
 #, php-format
 msgid "Restoring the files of %s from %s/."
 msgstr "Restaurando los archivos de %s desde %s/."
@@ -10379,9 +10394,9 @@ msgstr "Filas"
 msgid "Run \"%s\" now?"
 msgstr "¿Ejecutar «%s» ahora?"
 
-#: src/Environments/Application/Health/SystemHealth.php:1232
-msgid "Run `smliser update finish` from the console, or roll the update back."
-msgstr "Ejecuta `smliser update finish` desde la consola o revierte la actualización."
+#: src/Environments/Application/Health/SystemHealth.php:1233
+msgid "Run `smliser update finish` from the console: it runs any pending database migrations and records the new version. To go back instead, roll the update back or restore the previous files."
+msgstr "Ejecuta `smliser update finish` desde la consola: aplica las migraciones de base de datos pendientes y registra la nueva versión. Para volver atrás, revierte la actualización o restaura los archivos anteriores."
 
 #: assets/js/admin/site-health.js:374
 msgid "Run again"
@@ -11301,7 +11316,7 @@ msgstr "Sesión caducada"
 msgid "Sessions"
 msgstr "Sesiones"
 
-#: src/Environments/Application/Health/SystemHealth.php:1327
+#: src/Environments/Application/Health/SystemHealth.php:1328
 #, php-format
 msgid "Set it up in %s. On hosting without cron jobs, an external cron service calling the cron URL every 5 minutes is enough."
 msgstr "Configúralo en %s. En alojamientos sin tareas cron, basta con un servicio cron externo que llame a la URL de cron cada 5 minutos."
@@ -11318,7 +11333,7 @@ msgstr "Establecer este proveedor de correo como predeterminado para todos los e
 msgid "Set up authenticator app"
 msgstr "Configurar aplicación de autenticación"
 
-#: src/Environments/Application/Health/SystemHealth.php:1290
+#: src/Environments/Application/Health/SystemHealth.php:1291
 msgid "Set up background processing in Tools > Background Processing. To run the due tasks now, use \"Run due tasks\" on the Schedules page."
 msgstr "Configura el procesamiento en segundo plano en Herramientas > Procesamiento en segundo plano. Para ejecutar ahora las tareas pendientes, usa «Ejecutar tareas pendientes» en la página Programaciones."
 
@@ -11665,7 +11680,7 @@ msgstr "Fecha de inicio"
 msgid "Start installation"
 msgstr "Iniciar instalación"
 
-#: src/Environments/Application/Health/SystemHealth.php:1315
+#: src/Environments/Application/Health/SystemHealth.php:1316
 msgid "Start the queue worker shown in Tools > Background Processing. On shared hosting, use the combined `smliser cron` command instead."
 msgstr "Inicia el worker de la cola que aparece en Herramientas > Procesamiento en segundo plano. En alojamiento compartido, usa en su lugar el comando combinado `smliser cron`."
 
@@ -12533,7 +12548,7 @@ msgstr "El segmento de URL que aparece antes de la página del panel del cliente
 msgid "The URL segment the appears before authentication pages. For example https://example.com/auth"
 msgstr "El segmento de URL que aparece antes de las páginas de autenticación. Por ejemplo, https://example.com/auth"
 
-#: src/Environments/Application/Health/SystemHealth.php:1466
+#: src/Environments/Application/Health/SystemHealth.php:1467
 msgid "The Updates page shows its output under History."
 msgstr "La página Actualizaciones muestra su salida en Historial."
 
@@ -12802,10 +12817,17 @@ msgstr "Las sumas de comprobación no están firmadas con una clave de versión 
 msgid "The checksums file does not list %s."
 msgstr "El archivo de sumas de comprobación no incluye %s."
 
-#: src/Environments/Application/Health/SystemHealth.php:1228
+#. translators: 1: version of the code on disk, 2: version state.json records
+#: src/Environments/Application/Health/SystemHealth.php:1229
 #, php-format
-msgid "The code on disk is version %s, but state.json records %s: an update was installed but its finish step has not run. Scheduled tasks and queued jobs are paused until it has."
-msgstr "El código en disco es la versión %s, pero state.json registra %s: se instaló una actualización, pero su paso final no se ejecutó. Las tareas programadas y los trabajos en cola están en pausa hasta que se ejecute."
+msgid "The code on disk is version %1$s, but state.json records %2$s: new code was installed by an update or copied to the server, and has not been finished. Scheduled tasks and queued jobs are paused until it has."
+msgstr "El código en disco es la versión %1$s, pero state.json registra %2$s: se instaló código nuevo mediante una actualización o se copió al servidor, y no se ha finalizado. Las tareas programadas y los trabajos en cola están en pausa hasta entonces."
+
+#. translators: 1: version of the code on disk, 2: version state.json records
+#: src/Environments/Application/Update/Updater.php:446
+#, php-format
+msgid "The code on disk is version %1$s, older than the recorded %2$s; its database may have been migrated for %2$s. Put the %2$s files back, or restore a database backup made with %1$s."
+msgstr "El código en disco es la versión %1$s, anterior a la %2$s registrada; puede que la base de datos se haya migrado para %2$s. Vuelve a poner los archivos de %2$s o restaura una copia de seguridad de la base de datos hecha con %1$s."
 
 #: src/ClientDashboard/ActionHandlers/SecurityManagement.php:238
 msgid "The confirmation code is incorrect or expired."
@@ -12832,6 +12854,12 @@ msgstr "No se pudo crear ni abrir el archivo de base de datos. Asegúrate de que
 #, php-format
 msgid "The database in .env (%1$s) needs the PHP extension %2$s, which is not loaded. Enable it in your PHP configuration or hosting control panel."
 msgstr "La base de datos de .env (%1$s) necesita la extensión de PHP %2$s, que no está cargada. Habilítela en la configuración de PHP o en el panel de control de su alojamiento."
+
+#. translators: 1: schema version, 2: schema version, 3: error message
+#: src/Environments/Application/Update/Updater.php:470
+#, php-format
+msgid "The database migration from schema %1$s to %2$s failed: %3$s The recorded version was not changed."
+msgstr "Falló la migración de la base de datos del esquema %1$s al %2$s: %3$s La versión registrada no se cambió."
 
 #: src/Environments/Application/Update/Updater.php:375
 #, php-format
@@ -13097,7 +13125,7 @@ msgstr "La subida del archivo encontró un error inesperado."
 msgid "The files of version %s, from %s. Kept for %d days, until the next update, or until you delete it."
 msgstr "Los archivos de la versión %s, del %s. Se conservan %d días, hasta la próxima actualización o hasta que los elimines."
 
-#: src/Environments/Application/Update/UpdateRunner.php:383
+#: src/Environments/Application/Update/UpdateRunner.php:407
 msgid "The finish process could not be started."
 msgstr "No se pudo iniciar el proceso de finalización."
 
@@ -13179,16 +13207,16 @@ msgstr "El idioma de los paneles, de las páginas de este sitio y de los correos
 msgid "The language of the installation, e.g. fr_FR. Saved as the site language (run)"
 msgstr "El idioma de la instalación, p. ej., fr_FR. Se guarda como idioma del sitio (run)"
 
-#: src/Environments/Application/Health/SystemHealth.php:1425
+#: src/Environments/Application/Health/SystemHealth.php:1426
 msgid "The last check for updates failed: "
 msgstr "La última comprobación de actualizaciones falló: "
 
-#: src/Environments/Application/Health/SystemHealth.php:1435
+#: src/Environments/Application/Health/SystemHealth.php:1436
 #, php-format
 msgid "The last check for updates was on %s; the scheduler checks every 12 hours."
 msgstr "La última comprobación de actualizaciones fue el %s; el programador comprueba cada 12 horas."
 
-#: src/Environments/Application/Health/SystemHealth.php:1465
+#: src/Environments/Application/Health/SystemHealth.php:1466
 #, php-format
 msgid "The last queued %s, at %s, failed."
 msgstr "El último %s en cola, del %s, falló."
@@ -13420,12 +13448,12 @@ msgstr "El nuevo nombre de archivo no puede estar vacío."
 msgid "The new slug is required."
 msgstr "El nuevo slug es obligatorio."
 
-#: src/Environments/Application/Update/Updater.php:602
+#: src/Environments/Application/Update/Updater.php:705
 #, php-format
 msgid "The new version needs PHP %s; this server runs %s."
 msgstr "La nueva versión necesita PHP %s; este servidor ejecuta %s."
 
-#: src/Environments/Application/Update/Updater.php:611
+#: src/Environments/Application/Update/Updater.php:714
 #, php-format
 msgid "The new version needs these PHP extensions: %s."
 msgstr "La nueva versión necesita estas extensiones de PHP: %s."
@@ -13501,7 +13529,7 @@ msgstr "El paquete contiene un enlace (%s); no se permiten enlaces en un paquete
 msgid "The package holds an unexpected path (%s): a %s package holds one folder named after the %s. Nothing was installed."
 msgstr "El paquete contiene una ruta inesperada (%s): un paquete de %s contiene una sola carpeta con el nombre del %s. No se instaló nada."
 
-#: src/Environments/Application/Update/Updater.php:687
+#: src/Environments/Application/Update/Updater.php:790
 #, php-format
 msgid "The package holds an unexpected path (%s); it was not extracted."
 msgstr "El paquete contiene una ruta inesperada (%s); no se extrajo."
@@ -13727,7 +13755,7 @@ msgstr "El proveedor «%s» no es compatible."
 msgid "The public assets are not published: %s"
 msgstr "Los recursos públicos no están publicados: %s"
 
-#: src/Environments/Application/Update/UpdateRunner.php:454
+#: src/Environments/Application/Update/UpdateRunner.php:478
 #, php-format
 msgid "The public assets could not be republished: %s Run `smliser installer link:assets --force`."
 msgstr "No se pudieron volver a publicar los recursos públicos: %s Ejecuta `smliser installer link:assets --force`."
@@ -13749,11 +13777,11 @@ msgstr "No se pudo eliminar la solicitud de compra. Inténtalo de nuevo."
 msgid "The purchase request does not exist."
 msgstr "La solicitud de compra no existe."
 
-#: src/Environments/Application/Health/SystemHealth.php:1336
+#: src/Environments/Application/Health/SystemHealth.php:1337
 msgid "The queue worker is running, but nothing runs the scheduled tasks, so update checks, license expiry and clean-up do not happen."
 msgstr "El worker de la cola está en ejecución, pero nada ejecuta las tareas programadas, así que no se realizan las comprobaciones de actualizaciones, el vencimiento de licencias ni la limpieza."
 
-#: src/Environments/Application/Health/SystemHealth.php:1313
+#: src/Environments/Application/Health/SystemHealth.php:1314
 msgid "The queue worker is running, but scheduled tasks need an automatic scheduler trigger."
 msgstr "El worker de la cola está en ejecución, pero las tareas programadas necesitan un disparador automático del programador."
 
@@ -14159,7 +14187,7 @@ msgstr "El directorio o la ruta del repositorio indicados no existen en el servi
 msgid "The specified message was not found."
 msgstr "No se encontró el mensaje indicado."
 
-#: src/Environments/Application/Health/SystemHealth.php:1312
+#: src/Environments/Application/Health/SystemHealth.php:1313
 msgid "The standalone scheduler is running, but queued jobs need a queue worker to process them."
 msgstr "El programador independiente está en ejecución, pero los trabajos en cola necesitan un worker de la cola que los procese."
 
@@ -14393,7 +14421,7 @@ msgstr "La actualización a %s no se completó. Revisa la página Actualizacione
 msgid "The update to %s failed and the previous files were restored: %s"
 msgstr "La actualización a %s falló y se restauraron los archivos anteriores: %s"
 
-#: src/Environments/Application/Update/Updater.php:428
+#: src/Environments/Application/Update/Updater.php:531
 #, php-format
 msgid "The update to %s migrated the database, so its files cannot be rolled back on their own. Restore a full backup instead."
 msgstr "La actualización a %s migró la base de datos, así que sus archivos no se pueden revertir por sí solos. Restaura una copia de seguridad completa."
@@ -14459,22 +14487,22 @@ msgstr "El mensaje para visitantes debe ser texto."
 msgid "The web address people use to reach this site, detected from your browser. Change it only if it is wrong, for example to use <code>https://</code> or your final domain. Links in emails and API responses use it."
 msgstr "La dirección web que la gente usa para llegar a este sitio, detectada desde tu navegador. Cámbiala solo si es incorrecta, por ejemplo para usar <code>https://</code> o tu dominio definitivo. Los enlaces de los correos y de las respuestas de la API la usan."
 
-#: src/Environments/Application/Health/SystemHealth.php:1552
+#: src/Environments/Application/Health/SystemHealth.php:1553
 #, php-format
 msgid "The web server serves %s instead of its public folder, and nothing stops visitors from downloading files outside public, such as .env with the database password and application secrets."
 msgstr "El servidor web sirve %s en lugar de su carpeta pública, y nada impide que los visitantes descarguen archivos fuera de public, como el .env con la contraseña de la base de datos y los secretos de la aplicación."
 
-#: src/Environments/Application/Health/SystemHealth.php:1551
+#: src/Environments/Application/Health/SystemHealth.php:1552
 #, php-format
 msgid "The web server serves %s instead of its public folder. The .htaccess file in that folder keeps everything outside public unreachable, but the whole application folder depends on it."
 msgstr "El servidor web sirve %s en lugar de su carpeta pública. El archivo .htaccess de esa carpeta impide acceder a todo lo que está fuera de public, pero toda la carpeta de la aplicación depende de él."
 
-#: src/Environments/Application/Health/SystemHealth.php:1530
+#: src/Environments/Application/Health/SystemHealth.php:1531
 #, php-format
 msgid "The web server serves %s, so only public files can be reached."
 msgstr "El servidor web sirve %s, así que solo se puede acceder a los archivos públicos."
 
-#: src/Environments/Application/Update/Updater.php:666
+#: src/Environments/Application/Update/Updater.php:769
 msgid "The zip PHP extension is needed to apply updates."
 msgstr "Se necesita la extensión zip de PHP para aplicar actualizaciones."
 
@@ -14557,7 +14585,7 @@ msgstr "No hay manifest.json, así que no se pueden verificar los archivos de la
 msgid "There is no purchase request #%d. <a href=\"%s\"><i class=\"ti ti-arrow-narrow-left\"></i> Go Back</a>"
 msgstr "No existe la solicitud de compra n.º %d. <a href=\"%s\"><i class=\"ti ti-arrow-narrow-left\"></i> Volver</a>"
 
-#: src/Environments/Application/Update/Updater.php:424
+#: src/Environments/Application/Update/Updater.php:527
 msgid "There is no update to roll back."
 msgstr "No hay ninguna actualización que revertir."
 
@@ -14972,9 +15000,13 @@ msgstr "Este desafío de inicio de sesión no es válido o ha caducado. Vuelve a
 msgid "This site does not sign its packages"
 msgstr "Este sitio no firma sus paquetes"
 
-#: src/Environments/Application/Health/SystemHealth.php:1434
+#: src/Environments/Application/Health/SystemHealth.php:1435
 msgid "This site has never checked for updates."
 msgstr "Este sitio nunca ha buscado actualizaciones."
+
+#: src/Environments/Application/Update/Updater.php:427
+msgid "This site is not installed yet; run the installer instead."
+msgstr "Este sitio aún no está instalado; ejecuta el instalador."
 
 #: src/Environments/Application/Installation/InstallerPage.php:470
 msgid "This site is not set up yet"
@@ -15156,11 +15188,11 @@ msgstr "Demasiados intentos de registro; inténtalo más tarde."
 msgid "Tools"
 msgstr "Herramientas"
 
-#: src/Environments/Application/Health/SystemHealth.php:1307
+#: src/Environments/Application/Health/SystemHealth.php:1308
 msgid "Tools > Background Processing"
 msgstr "Herramientas > Procesamiento en segundo plano"
 
-#: src/Environments/Application/Health/SystemHealth.php:1261
+#: src/Environments/Application/Health/SystemHealth.php:1262
 msgid "Tools > Background Processing shows what runs jobs on this site and how to set it up. To clear the backlog now, use \"Process queue\" on the Queue Monitor page."
 msgstr "Herramientas > Procesamiento en segundo plano muestra qué ejecuta los trabajos en este sitio y cómo configurarlo. Para vaciar ahora la acumulación, usa «Procesar cola» en la página Monitor de la cola."
 
@@ -15663,7 +15695,7 @@ msgstr "¿Actualizar %s desde el marketplace? Sus archivos se reemplazarán por 
 msgid "Update Available"
 msgstr "Actualización disponible"
 
-#: src/Environments/Application/Health/SystemHealth.php:1423 src/Environments/Application/Health/SystemHealth.php:1431 src/Environments/Application/Health/SystemHealth.php:1441 src/Environments/Application/Health/SystemHealth.php:1455
+#: src/Environments/Application/Health/SystemHealth.php:1424 src/Environments/Application/Health/SystemHealth.php:1432 src/Environments/Application/Health/SystemHealth.php:1442 src/Environments/Application/Health/SystemHealth.php:1456
 msgid "Update Check"
 msgstr "Comprobación de actualizaciones"
 
@@ -15675,7 +15707,7 @@ msgstr "Falló la actualización"
 msgid "Update Installed"
 msgstr "Actualización instalada"
 
-#: src/Environments/Application/Health/SystemHealth.php:1409 src/Environments/Application/Health/SystemHealth.php:1412
+#: src/Environments/Application/Health/SystemHealth.php:1410 src/Environments/Application/Health/SystemHealth.php:1413
 msgid "Update Readiness"
 msgstr "Preparación para la actualización"
 
@@ -15766,7 +15798,7 @@ msgstr "Las actualizaciones están bloqueadas"
 msgid "Updates are installed only when you start them."
 msgstr "Las actualizaciones solo se instalan cuando tú las inicias."
 
-#: src/Environments/Application/Health/SystemHealth.php:1414
+#: src/Environments/Application/Health/SystemHealth.php:1415
 msgid "Updates cannot be installed: "
 msgstr "No se pueden instalar las actualizaciones: "
 
@@ -16163,12 +16195,12 @@ msgstr "Verifica tu inicio de sesión"
 msgid "Version"
 msgstr "Versión"
 
-#: src/Environments/Application/Health/SystemHealth.php:1445
+#: src/Environments/Application/Health/SystemHealth.php:1446
 #, php-format
 msgid "Version %1$s is available and fixes a security issue; this site runs %2$s."
 msgstr "La versión %1$s está disponible y corrige un problema de seguridad; este sitio ejecuta %2$s."
 
-#: src/Environments/Application/Health/SystemHealth.php:1446
+#: src/Environments/Application/Health/SystemHealth.php:1447
 #, php-format
 msgid "Version %1$s is available; this site runs %2$s."
 msgstr "La versión %1$s está disponible; este sitio ejecuta %2$s."
@@ -16182,6 +16214,11 @@ msgstr "La versión %1$s se descargó de %2$s, se verificó (firmada por %3$s) y
 #, php-format
 msgid "Version %1$s is downloaded from %2$s, verified and ready to install."
 msgstr "La versión %1$s se descargó de %2$s, se verificó y está lista para instalarse."
+
+#: src/Environments/Application/Update/Updater.php:459
+#, php-format
+msgid "Version %s changes the database (schema %s to %s), which this installation cannot migrate yet."
+msgstr "La versión %s cambia la base de datos (esquema %s a %s), algo que esta instalación aún no puede migrar."
 
 #: src/Environments/Application/Update/Updater.php:366
 #, php-format
@@ -16208,7 +16245,7 @@ msgstr "La versión %s está disponible"
 msgid "Version %s is available."
 msgstr "La versión %s está disponible."
 
-#: src/Environments/Application/Update/Updater.php:449
+#: src/Environments/Application/Update/Updater.php:552
 #, php-format
 msgid "Version %s is back in place."
 msgstr "La versión %s vuelve a estar en su lugar."
@@ -16414,7 +16451,7 @@ msgstr "Revisamos tu solicitud de compra n.º {{request_id}} de {{product}} y no
 msgid "We will email you a link to choose a new one."
 msgstr "Te enviaremos por correo un enlace para elegir una nueva."
 
-#: src/Environments/Application/Health/SystemHealth.php:1528
+#: src/Environments/Application/Health/SystemHealth.php:1529
 msgid "Web Server Document Root"
 msgstr "Raíz de documentos del servidor web"
 

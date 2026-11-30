@@ -250,6 +250,30 @@ final class UpdateRunner {
 	}
 
 	/**
+	 * Record code that reached the server without an update (see
+	 * Updater::adopt_code_on_disk()), migrating the database first, then
+	 * republish the public assets as a finished update does.
+	 *
+	 * @param callable|null $progress Progress callback.
+	 * @return array{from: string, to: string, schema_changed: bool}|null Null when state.json already records this version.
+	 * @throws UpdateException
+	 */
+	public function adopt_code_on_disk( ?callable $progress = null ) : ?array {
+		$result = $this->locked(
+			fn() => $this->updater->adopt_code_on_disk(
+				fn( string $schema_from, string $schema_to ) => $this->migrate_database( $progress ),
+				$progress
+			)
+		);
+
+		if ( null !== $result ) {
+			$this->relink_assets( $progress );
+		}
+
+		return $result;
+	}
+
+	/**
 	 * Finish at boot, recording the result for finished_at_boot().
 	 *
 	 * Never throws: a failure is logged and leaves the site in maintenance.

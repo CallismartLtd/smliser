@@ -399,6 +399,109 @@ final class Updater {
 		];
 	}
 
+	/**
+	 * Record code that reached the server without an update (a copied
+	 * build, an upload, git pull), when state.json still records another
+	 * version and no update is in progress.
+	 *
+	 * The schema is migrated first when it changed, then the code's
+	 * versions are recorded, which ends the "unfinished update" state that
+	 * pauses scheduled tasks and queued jobs. Nothing is done when
+	 * state.json already records this version.
+	 *
+	 * @param callable( string $from, string $to ): void|null $migrate  Migrates the database between schema versions.
+	 * @param callable|null                                 $progress Progress callback, see UpdateProgressTrait.
+	 * @return array{from: string, to: string, schema_changed: bool}|null Null when there was nothing to record.
+	 *
+	 * @throws UpdateException When the site is not installed, state.json is unreadable, an update
+	 *                         is in progress, the code is older than recorded, or migrating fails.
+	 */
+	public function adopt_code_on_disk( ?callable $migrate = null, ?callable $progress = null ) : ?array {
+		$state = $this->state->read();
+
+		if ( false === $state ) {
+			throw new UpdateException( sprintf( smliser__( '%s is damaged or unreadable, so the installed version cannot be recorded.' ), $this->state->path() ) );
+		}
+
+		if ( ! is_array( $state ) || empty( $state['installed_at'] ) ) {
+			throw new UpdateException( smliser__( 'This site is not installed yet; run the installer instead.' ) );
+		}
+
+		$recorded = (string) ( $state['versions']['app'] ?? '' );
+
+		if ( \SMLISER_VER === $recorded ) {
+			return null;
+		}
+
+		$stage = $this->read_journal()['stage'] ?? null;
+
+		if ( in_array( $stage, [ self::STAGE_APPLYING, self::STAGE_SWAPPED ], true ) ) {
+			throw new UpdateException( smliser__( 'An update is in progress. Finish it or roll it back first.' ) );
+		}
+
+		if ( '' !== $recorded && version_compare( \SMLISER_VER, $recorded, '<' ) ) {
+			throw new UpdateException(
+				sprintf(
+					/* translators: 1: version of the code on disk, 2: version state.json records */
+					smliser__( 'The code on disk is version %1$s, older than the recorded %2$s; its database may have been migrated for %2$s. Put the %2$s files back, or restore a database backup made with %1$s.' ),
+					\SMLISER_VER,
+					$recorded
+				)
+			);
+		}
+
+		$schema_from = (string) ( $state['versions']['schema'] ?? '0' );
+		$schema_to   = \SMLISER_DB_VER;
+		$changed     = version_compare( $schema_from, $schema_to, '<' );
+
+		if ( $changed ) {
+			if ( null === $migrate ) {
+				throw new UpdateException( sprintf( smliser__( 'Version %s changes the database (schema %s to %s), which this installation cannot migrate yet.' ), \SMLISER_VER, $schema_from, $schema_to ) );
+			}
+
+			$this->report( $progress, 'finish', self::STATUS_INFO, sprintf( smliser__( 'Migrating the database from schema %s to %s.' ), $schema_from, $schema_to ) );
+
+			try {
+				$migrate( $schema_from, $schema_to );
+			} catch ( Throwable $e ) {
+				throw new UpdateException(
+					sprintf(
+						/* translators: 1: schema version, 2: schema version, 3: error message */
+						smliser__( 'The database migration from schema %1$s to %2$s failed: %3$s The recorded version was not changed.' ),
+						$schema_from,
+						$schema_to,
+						$e->getMessage()
+					),
+					0,
+					$e
+				);
+			}
+		}
+
+		$schema_recorded = version_compare( $schema_from, $schema_to, '>' ) ? $schema_from : $schema_to;
+
+		$this->state->mark_installed( [ 'app' => \SMLISER_VER, 'schema' => $schema_recorded ] );
+
+		$this->report(
+			$progress,
+			'finish',
+			self::STATUS_OK,
+			sprintf(
+				/* translators: 1: previous version, 2: new version, 3: schema version */
+				smliser__( 'Recorded version %2$s (schema %3$s) in place of %1$s.' ),
+				'' !== $recorded ? $recorded : '?',
+				\SMLISER_VER,
+				$schema_recorded
+			)
+		);
+
+		return [
+			'from'           => $recorded,
+			'to'             => \SMLISER_VER,
+			'schema_changed' => $changed,
+		];
+	}
+
 	/*
 	|-------------
 	| Rolling back

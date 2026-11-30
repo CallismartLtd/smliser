@@ -676,6 +676,7 @@ class SmliserModal {
             }
         } else {
             if ( ! this.footerElement ) {
+                this.options.footer = content;
                 this._createFooter();
             } else {
                 this.footerElement.innerHTML = '';

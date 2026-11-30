@@ -167,7 +167,7 @@
 				</div>
 				<form method="post" action="<?php echo escUrl( $actions['totp_verify'] ); ?>" data-smliser-form>
 					<input type="hidden" name="challenge" value="<?php echo escAttr( $totp_challenge ); ?>">
-					<div class="notice" data-smliser-form-message style="white-space:pre-wrap" hidden></div>
+					<div class="notice" data-smliser-form-message hidden></div>
 					<label class="field"><span class="field-label"><?php smliser_esc_html_e( 'Authenticator code' ); ?></span><input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" required></label>
 					<button type="submit" class="btn btn-accent"><?php smliser_esc_html_e( 'Verify and enable' ); ?></button>
 				</form>

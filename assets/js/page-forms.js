@@ -94,6 +94,11 @@
 		say( form, response.message || response.data?.message || smliserI18n.__( 'Done.' ), 'success' );
 
 		const redirect = response.redirect || response.data?.redirect;
+		const codes    = response.recovery_codes || response.data?.recovery_codes;
+
+		if ( Array.isArray( codes ) && codes.length && 'undefined' !== typeof SmliserModal ) {
+			await showRecoveryCodes( codes.map( String ), response.message || '' );
+		}
 
 		if ( redirect ) {
 			setTimeout( () => {
@@ -106,6 +111,93 @@
 		form.reset();
 		form.querySelectorAll( '[data-password-strength]' ).forEach( ( output ) => {
 			output.dataset.strength = '';
+		} );
+	}
+
+	/**
+	 * Show one-time recovery codes in a modal with copy and download buttons.
+	 * Resolves when the modal is closed.
+	 *
+	 * @param {string[]} codes
+	 * @param {string}   message
+	 * @return {Promise<void>}
+	 */
+	function showRecoveryCodes( codes, message ) {
+		return new Promise( ( resolve ) => {
+			const body = document.createElement( 'div' );
+			const intro = document.createElement( 'p' );
+			const list  = document.createElement( 'pre' );
+			const note  = document.createElement( 'p' );
+
+			intro.textContent = message || smliserI18n.__( 'Save these one-time recovery codes now.' );
+			list.className    = 'security-recovery-codes';
+			list.textContent  = codes.join( '\n' );
+			note.textContent  = smliserI18n.__( 'Each code works once. They will not be shown again.' );
+			note.setAttribute( 'role', 'status' );
+			body.append( intro, list, note );
+
+			const button = ( label, className ) => {
+				const el = document.createElement( 'button' );
+				el.type        = 'button';
+				el.className   = `smliser-btn ${ className }`;
+				el.textContent = label;
+				return el;
+			};
+
+			const download = button( smliserI18n.__( 'Download recovery codes' ), 'smliser-btn-secondary' );
+			const copy     = button( smliserI18n.__( 'Copy recovery codes' ), 'smliser-btn-secondary' );
+			const done     = button( smliserI18n.__( 'Done' ), 'smliser-btn-primary' );
+			const footer   = document.createElement( 'div' );
+			const text     = codes.join( '\n' ) + '\n';
+
+			footer.className = 'smliser-dialog-buttons';
+			footer.append( download, copy, done );
+
+			const modal = new SmliserModal( {
+				title: smliserI18n.__( 'Recovery codes' ),
+				body,
+				width: '520px',
+				customClass: 'smliser-dialog',
+				closeOnBackdropClick: false,
+			} );
+
+			modal.setFooter( footer );
+
+			download.addEventListener( 'click', () => {
+				const url  = URL.createObjectURL( new Blob( [ text ], { type: 'text/plain' } ) );
+				const link = document.createElement( 'a' );
+
+				link.href     = url;
+				link.download = 'recovery-codes.txt';
+				document.body.appendChild( link );
+				link.click();
+				link.remove();
+				setTimeout( () => URL.revokeObjectURL( url ), 1000 );
+			} );
+
+			copy.addEventListener( 'click', async () => {
+				try {
+					await navigator.clipboard.writeText( text );
+					note.textContent = smliserI18n.__( 'Recovery codes copied.' );
+				} catch ( error ) {
+					note.textContent = smliserI18n.__( 'Copying failed. Select the codes and copy them yourself.' );
+				}
+			} );
+
+			let finished = false;
+			const finish = () => {
+				if ( ! finished ) {
+					finished = true;
+					resolve();
+				}
+			};
+
+			done.addEventListener( 'click', async () => {
+				await modal.destroy();
+				finish();
+			} );
+			modal.on( 'afterClose', finish );
+			modal.open().then( () => done.focus() );
 		} );
 	}
 

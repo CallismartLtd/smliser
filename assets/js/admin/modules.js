@@ -16,7 +16,17 @@
  * admin/json/<kind>s/marketplace and draws them as cards (buildCard()
  * mirrors card.php), for the search term, the page and the section (the
  * kind of module), without reloading the page. An action on one of its
- * cards (Install, Update) refreshes the list in place.
+ * cards (Install, Update) refreshes the list in place. Its Preview button
+ * opens the module in a SmliserModal, with a link to its marketplace page.
+ *
+ * Paid modules: Install and Update ask for the module's license key (in a
+ * SmliserModal prompt) and post it as license_key. A button marked
+ * data-paid asks before posting; any other install or update the server
+ * answers with code "license_required" asks then, and tries again.
+ *
+ * "Check for updates" also lists the installed modules that were not
+ * installed from the marketplace but that it publishes (same kind, same
+ * slug): their cards get an update-from-marketplace button.
  */
 ( function () {
 	'use strict';
@@ -40,6 +50,16 @@
 			}
 
 			const card = button.closest( '[data-module-card]' );
+
+			if ( 'preview' === button.dataset.moduleAction ) {
+				const module = previews.get( card );
+
+				if ( module ) {
+					openPreview( module );
+				}
+
+				return;
+			}
 
 			run( root, button, card.dataset.moduleKind, button.dataset.moduleAction, { slug: card.dataset.slug } );
 		} );
@@ -75,14 +95,48 @@
 			return;
 		}
 
-		const body = new FormData();
+		const licensed = 'install' === action || 'update' === action;
+		let licenseKey = null;
 
-		Object.entries( fields ).forEach( ( [ key, value ] ) => body.append( key, value ) );
+		if ( licensed && '1' === button.dataset.paid ) {
+			licenseKey = await askLicenseKey( button.closest( '[data-module-card]' ), '' );
+
+			if ( null === licenseKey ) {
+				return;
+			}
+		}
 
 		const restore = setBusy( root, button );
 
 		try {
-			const response = await post( kind, action, body );
+			let response;
+
+			for ( ;; ) {
+				const body = new FormData();
+
+				Object.entries( fields ).forEach( ( [ key, value ] ) => body.append( key, value ) );
+
+				if ( null !== licenseKey ) {
+					body.append( 'license_key', licenseKey );
+				}
+
+				try {
+					response = await post( kind, action, body );
+					break;
+				} catch ( error ) {
+					if ( ! licensed || 'license_required' !== error?.code ) {
+						throw error;
+					}
+
+					// Paid: ask for the key (again, with the reason), or stop.
+					licenseKey = await askLicenseKey( button.closest( '[data-module-card]' ), error.message || '' );
+
+					if ( null === licenseKey ) {
+						restore();
+						return;
+					}
+				}
+			}
 
 			if ( 'check' === action ) {
 				restore();
@@ -96,6 +150,31 @@
 			restore();
 			SmliserToast.show( error?.message || smliserI18n.__( 'The request failed.' ), { type: 'error' } );
 		}
+	}
+
+	/**
+	 * Ask for a paid module's license key.
+	 *
+	 * @param {?HTMLElement} card   The module's card.
+	 * @param {string}       reason Why it is asked again (the server's message); empty the first time.
+	 * @return {Promise<?string>} The key; null when cancelled.
+	 */
+	async function askLicenseKey( card, reason ) {
+		const name    = card?.querySelector( '.smliser-module-card-title' )?.textContent || card?.dataset.slug || '';
+		const message = smliserI18n.sprintf(
+			/* translators: %s: module name */
+			smliserI18n.__( '%s is a paid module. Enter its license key to download it from the marketplace.' ),
+			name
+		);
+		const value   = await SmliserModal.prompt( {
+			title: smliserI18n.__( 'License key required' ),
+			message: reason ? `${ reason }\n\n${ message }` : message,
+			placeholder: smliserI18n.__( 'License key' ),
+			confirmText: smliserI18n.__( 'Continue' ),
+			required: true,
+		} );
+
+		return null === value ? null : ( value.trim() || null );
 	}
 
 	/**
@@ -163,15 +242,29 @@
 	/**
 	 * Write the marketplace's answer into each card's status line.
 	 *
+	 * A module not installed from the marketplace (marketplace: false) that it
+	 * publishes in a newer version gets an install button, which installs the
+	 * marketplace's package over it. Paid modules' buttons ask for a license key.
+	 *
 	 * @param {HTMLElement} root
-	 * @param {Object<string, {installed: ?string, latest: ?string, update: boolean, error: ?string}>} updates
+	 * @param {Object<string, {installed: ?string, latest: ?string, update: boolean, error: ?string, marketplace: boolean, paid: boolean}>} updates
 	 * @return {void}
 	 */
 	function showUpdates( root, updates ) {
 		Object.entries( updates ).forEach( ( [ slug, result ] ) => {
-			const status = root.querySelector( `[data-module-card][data-slug="${ CSS.escape( slug ) }"] [data-module-status]` );
+			const card   = root.querySelector( `[data-module-card][data-slug="${ CSS.escape( slug ) }"]` );
+			const status = card?.querySelector( '[data-module-status]' );
 
 			if ( ! status ) {
+				return;
+			}
+
+			card.querySelectorAll( '[data-module-action="update"]' ).forEach( ( button ) => {
+				button.dataset.paid = result.paid ? '1' : '';
+			} );
+
+			if ( false === result.marketplace ) {
+				showMarketplaceInstall( card, status, result );
 				return;
 			}
 
@@ -181,6 +274,45 @@
 				? smliserI18n.sprintf( smliserI18n.__( 'Could not check: %s' ), result.error )
 				: ( result.update ? smliserI18n.sprintf( smliserI18n.__( 'Version %s is available.' ), result.latest ) : smliserI18n.__( 'Up to date.' ) );
 		} );
+	}
+
+	/**
+	 * Offer the marketplace's package for a module installed another way.
+	 *
+	 * @param {HTMLElement} card
+	 * @param {HTMLElement} status
+	 * @param {{installed: ?string, latest: ?string, update: boolean, paid: boolean}} result
+	 * @return {void}
+	 */
+	function showMarketplaceInstall( card, status, result ) {
+		status.hidden       = false;
+		status.dataset.tone = result.update ? 'info' : 'active';
+		status.textContent  = result.update
+			? smliserI18n.sprintf( smliserI18n.__( 'Installed manually; the marketplace publishes version %s.' ), result.latest )
+			: smliserI18n.__( 'Installed manually; the marketplace publishes this version.' );
+
+		card.querySelector( '[data-module-action="install"]' )?.remove();
+
+		if ( ! result.update ) {
+			return;
+		}
+
+		let footer = card.querySelector( '.smliser-module-card-actions' );
+
+		if ( ! footer ) {
+			footer = el( 'footer', 'smliser-module-card-actions' );
+			card.append( footer );
+		}
+
+		const button = el( 'button', 'smliser-btn smliser-btn-glass' );
+
+		button.type                 = 'button';
+		button.dataset.moduleAction = 'install';
+		button.dataset.paid         = result.paid ? '1' : '';
+		// SmliserModal.confirm() shows its message as markup: escape what the marketplace sent.
+		button.dataset.confirm      = smliserI18n.sprintf( smliserI18n.__( 'Replace the installed version %1$s with version %2$s from the marketplace? Its files are replaced, and updates then come from the marketplace.' ), escapeHtml( result.installed || '' ), escapeHtml( result.latest || '' ) );
+		button.append( el( 'i', 'ti ti-download' ), ` ${ smliserI18n.sprintf( smliserI18n.__( 'Update to %s from the marketplace' ), result.latest ) }` );
+		footer.prepend( button );
 	}
 
 	/*
@@ -333,7 +465,7 @@
 					return;
 				}
 
-				results.replaceChildren( messageNode( 'ti ti-cloud-off', `The marketplace could not be read: ${ error?.message || smliserI18n.__( 'the request failed.' ) }` ) );
+				results.replaceChildren( messageNode( 'ti ti-cloud-off', smliserI18n.sprintf( smliserI18n.__( 'The marketplace could not be read: %s' ), error?.message || smliserI18n.__( 'the request failed.' ) ) ) );
 			}
 		};
 
@@ -435,22 +567,30 @@
 	function marketplaceCard( kind, module ) {
 		const badges  = [ [ kind.charAt( 0 ).toUpperCase() + kind.slice( 1 ), 'muted' ] ];
 		const actions = [];
-		const homepage = safeUrl( module.homepage );
+		const paid    = true === module.paid;
+
+		if ( paid ) {
+			badges.push( [ smliserI18n.__( 'Paid' ), 'warning' ] );
+		}
 
 		if ( null === module.installed ) {
-			actions.push( { action: 'install', label: smliserI18n.__( 'Install' ), icon: 'ti ti-download', confirm: '', danger: false } );
+			actions.push( { action: 'install', label: smliserI18n.__( 'Install' ), icon: 'ti ti-download', confirm: '', danger: false, paid } );
 		} else if ( module.update ) {
-			badges.push( [ `Installed ${ module.installed }`, 'info' ] );
+			badges.push( [ smliserI18n.sprintf( smliserI18n.__( 'Installed %s' ), module.installed ), 'info' ] );
 			actions.push( {
 				action: 'install',
 				label: smliserI18n.sprintf( smliserI18n.__( 'Update to %s' ), module.version ),
 				icon: 'ti ti-download',
-				confirm: smliserI18n.sprintf( smliserI18n.__( 'Update %1$s from %2$s to %3$s? Its files are replaced.' ), module.name, module.installed, module.version ),
+				// SmliserModal.confirm() shows its message as markup: escape what the marketplace sent.
+				confirm: smliserI18n.sprintf( smliserI18n.__( 'Update %1$s from %2$s to %3$s? Its files are replaced.' ), escapeHtml( module.name ), escapeHtml( module.installed ), escapeHtml( module.version ) ),
 				danger: false,
+				paid,
 			} );
 		} else {
-			badges.push( [ 'Installed', 'active' ] );
+			badges.push( [ smliserI18n.__( 'Installed' ), 'active' ] );
 		}
+
+		actions.push( { action: 'preview', label: smliserI18n.__( 'Preview' ), icon: 'ti ti-eye', confirm: '', danger: false, paid: false } );
 
 		return {
 			slug: module.slug,
@@ -462,8 +602,9 @@
 			badges,
 			meta: module.author ? [ [ 'ti ti-user', module.author ] ] : [],
 			actions,
-			links: homepage ? [ [ 'Details', homepage ] ] : [],
+			links: [],
 			highlight: false,
+			preview: { ...module, kind },
 		};
 	}
 
@@ -559,6 +700,10 @@
 					button.dataset.danger = '1';
 				}
 
+				if ( action.paid ) {
+					button.dataset.paid = '1';
+				}
+
 				button.append( el( 'i', action.icon ), ` ${ action.label }` );
 				footer.append( button );
 			} );
@@ -576,7 +721,155 @@
 			article.append( footer );
 		}
 
+		if ( card.preview ) {
+			previews.set( article, card.preview );
+		}
+
 		return article;
+	}
+
+	/**
+	 * The marketplace module each Marketplace card previews.
+	 *
+	 * @type {WeakMap<HTMLElement, Object>}
+	 */
+	const previews = new WeakMap();
+
+	/**
+	 * Show a marketplace module in a modal: its details, then a link to its
+	 * marketplace page (new tab) and Close in the footer.
+	 *
+	 * Everything the update server sent is set as text, or as the src or href
+	 * of an element made here (http(s) only), never as markup.
+	 *
+	 * @param {Object} module {slug, name, kind, version, summary, description, author, icon, cover, screenshots, homepage, paid, installed}
+	 * @return {void}
+	 */
+	function openPreview( module ) {
+		const body = el( 'div', 'smliser-module-preview' );
+		const head = el( 'div', 'smliser-module-preview-header' );
+		const icon = safeUrl( module.icon );
+
+		if ( icon ) {
+			const image = document.createElement( 'img' );
+
+			image.src       = icon;
+			image.alt       = '';
+			image.className = 'smliser-module-preview-icon';
+			head.append( image );
+		}
+
+		const intro = el( 'div', 'smliser-module-preview-intro' );
+		const facts = el( 'ul', 'smliser-module-card-meta' );
+
+		intro.append( el( 'code', 'smliser-module-card-slug', module.slug ) );
+
+		[
+			[ 'ti ti-tag', module.version ? smliserI18n.sprintf( smliserI18n.__( 'Version %s' ), module.version ) : '' ],
+			[ 'ti ti-user', module.author || '' ],
+			[ module.paid ? 'ti ti-key' : 'ti ti-gift', module.paid ? smliserI18n.__( 'Paid: installing needs a license key.' ) : smliserI18n.__( 'Free' ) ],
+			[ 'ti ti-circle-check', module.installed ? smliserI18n.sprintf( smliserI18n.__( 'Installed %s' ), module.installed ) : '' ],
+		].forEach( ( [ iconClass, text ] ) => {
+			if ( text ) {
+				const item = document.createElement( 'li' );
+
+				item.append( el( 'i', iconClass ), ` ${ text }` );
+				facts.append( item );
+			}
+		} );
+
+		intro.append( facts );
+		head.append( intro );
+		body.append( head );
+
+		const cover = safeUrl( module.cover );
+
+		if ( cover ) {
+			const image = document.createElement( 'img' );
+
+			image.src       = cover;
+			image.alt       = '';
+			image.loading   = 'lazy';
+			image.className = 'smliser-module-preview-cover';
+			body.append( image );
+		}
+
+		if ( module.summary ) {
+			body.append( el( 'p', 'smliser-module-preview-summary', module.summary ) );
+		}
+
+		if ( module.description && module.description !== module.summary ) {
+			body.append( el( 'div', 'smliser-module-preview-description', module.description ) );
+		}
+
+		const shots = ( Array.isArray( module.screenshots ) ? module.screenshots : [] ).map( safeUrl ).filter( Boolean );
+
+		if ( shots.length ) {
+			const gallery = el( 'div', 'smliser-module-preview-screenshots' );
+
+			shots.forEach( ( url ) => {
+				const image = document.createElement( 'img' );
+
+				image.src     = url;
+				image.alt     = '';
+				image.loading = 'lazy';
+				gallery.append( image );
+			} );
+
+			body.append( el( 'h4', '', smliserI18n.__( 'Screenshots' ) ), gallery );
+		}
+
+		const footer   = el( 'div', 'smliser-dialog-buttons' );
+		const homepage = safeUrl( module.homepage );
+		const close    = el( 'button', 'smliser-btn smliser-btn-secondary', smliserI18n.__( 'Close' ) );
+
+		close.type = 'button';
+
+		if ( homepage ) {
+			const link = el( 'a', 'smliser-btn smliser-btn-primary' );
+
+			link.href   = homepage;
+			link.target = '_blank';
+			link.rel    = 'noopener noreferrer';
+			link.append( `${ smliserI18n.__( 'View on the marketplace' ) } `, el( 'i', 'ti ti-external-link' ) );
+			footer.append( link );
+		}
+
+		footer.append( close );
+
+		const modal = new SmliserModal( {
+			title: module.name || module.slug,
+			body,
+			footer,
+			width: '760px',
+			customClass: 'smliser-module-preview-modal',
+		} );
+
+		let destroyed = false;
+		const destroy = () => {
+			if ( ! destroyed ) {
+				destroyed = true;
+				modal.destroy();
+			}
+		};
+
+		close.addEventListener( 'click', destroy );
+		modal.on( 'afterClose', destroy );
+		modal.open();
+	}
+
+	/**
+	 * Escape text for a message SmliserModal shows as markup.
+	 *
+	 * @param {*} value
+	 * @return {string}
+	 */
+	function escapeHtml( value ) {
+		const node = document.createElement( 'div' );
+
+		node.textContent = String( value ?? '' );
+
+		return node.innerHTML;
 	}
 
 	/**

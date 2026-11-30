@@ -61,8 +61,11 @@ use ZipArchive;
  *    then swapped with renames, and put back if the swap fails.
  *  - Each installed module carries a record of where it came from
  *    (PACKAGE_RECORD, in its folder): the source, the SHA-256, the key that
- *    signed it. Updates from the marketplace are offered only for modules
- *    installed from it.
+ *    signed it. A module installed another way whose slug the marketplace
+ *    publishes (for the type's MARKETPLACE_TYPE) can be installed over
+ *    from the marketplace too; from then on it is a marketplace module.
+ *  - Paid modules (the release requires a token) are downloaded with the
+ *    administrator's license key (UpdateServer::download_module()).
  */
 abstract class ModuleInstaller {
 
@@ -324,15 +327,17 @@ abstract class ModuleInstaller {
 	/**
 	 * Install a module from the marketplace, or update it when it is installed.
 	 *
-	 * Marketplace packages must be signed.
+	 * Marketplace packages must be signed. A paid module needs its license key
+	 * (see needs_license()).
 	 *
-	 * @param string        $slug     Module slug.
-	 * @param callable|null $progress Progress callback, see UpdateProgressTrait.
+	 * @param string        $slug        Module slug.
+	 * @param callable|null $progress    Progress callback, see UpdateProgressTrait.
+	 * @param string|null   $license_key License key of a paid module; null for a free one.
 	 * @return array{previous: ?string, record: array<string, mixed>, warnings: string[]}|null
 	 *         As install_zip(); null when the installed version is already the latest.
 	 * @throws RuntimeException When the marketplace cannot provide it or the package is refused.
 	 */
-	public function install_from_marketplace( string $slug, ?callable $progress = null ) : ?array {
+	public function install_from_marketplace( string $slug, ?callable $progress = null, ?string $license_key = null ) : ?array {
 		$this->assert_slug( $slug );
 
 		$installed = $this->modules->is_installed( $slug ) ? $this->installed_version( $slug ) : null;
@@ -355,7 +360,7 @@ abstract class ModuleInstaller {
 			$this->make_dir( $dir );
 
 			try {
-				$download = $this->server->download_module( $release, $dir, $progress );
+				$download = $this->server->download_module( $release, $dir, $progress, $license_key );
 			} catch ( UpdateException $e ) {
 				throw $this->fail( $e->getMessage(), $e );
 			}
@@ -382,12 +387,13 @@ abstract class ModuleInstaller {
 	/**
 	 * Update an installed module from the marketplace.
 	 *
-	 * @param string        $slug     Module slug.
-	 * @param callable|null $progress Progress callback, see UpdateProgressTrait.
+	 * @param string        $slug        Module slug.
+	 * @param callable|null $progress    Progress callback, see UpdateProgressTrait.
+	 * @param string|null   $license_key License key of a paid module; null for a free one.
 	 * @return array{previous: ?string, record: array<string, mixed>, warnings: string[]}|null As install_zip(); null when up to date.
 	 * @throws RuntimeException When the module is not installed from the marketplace, or the update fails.
 	 */
-	public function update( string $slug, ?callable $progress = null ) : ?array {
+	public function update( string $slug, ?callable $progress = null, ?string $license_key = null ) : ?array {
 		$this->assert_slug( $slug );
 
 		if ( ! $this->modules->is_installed( $slug ) ) {
@@ -398,35 +404,64 @@ abstract class ModuleInstaller {
 			throw $this->fail( sprintf( smliser__( 'The %s "%s" was not installed from the marketplace; install a newer package of it to update it.' ), static::NOUN, $slug ) );
 		}
 
-		return $this->install_from_marketplace( $slug, $progress );
+		return $this->install_from_marketplace( $slug, $progress, $license_key );
 	}
 
 	/**
-	 * The latest marketplace version of every module installed from the marketplace.
+	 * Whether a failure is a paid module's download without an accepted license key.
+	 *
+	 * @param Throwable $e A failure of install_from_marketplace() or update().
+	 * @return bool
+	 */
+	public static function needs_license( Throwable $e ) : bool {
+		for ( $cause = $e; null !== $cause; $cause = $cause->getPrevious() ) {
+			if ( $cause instanceof UpdateException && UpdateServer::LICENSE_REQUIRED === $cause->getCode() ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * The latest marketplace version of every installed module the marketplace publishes.
+	 *
+	 * Modules installed from the marketplace are always asked about. A module
+	 * installed another way is listed only when the marketplace publishes its
+	 * slug for this type (marketplace: false); it is left out when the
+	 * marketplace does not publish it or cannot be asked.
 	 *
 	 * @param callable|null $progress Progress callback, see UpdateProgressTrait.
-	 * @return array<string, array{installed: ?string, latest: ?string, update: bool, error: ?string}>
+	 * @return array<string, array{installed: ?string, latest: ?string, update: bool, error: ?string, marketplace: bool, paid: bool}>
+	 *         marketplace: installed from the marketplace; paid: its download needs a license key.
 	 */
 	public function check_updates( ?callable $progress = null ) : array {
 		$results = [];
 
 		foreach ( $this->modules->installed() as $slug => $module ) {
-			if ( self::SOURCE_MARKETPLACE !== ( $this->record( $slug )['source'] ?? null ) ) {
+			$from_marketplace = self::SOURCE_MARKETPLACE === ( $this->record( $slug )['source'] ?? null );
+			$installed        = $module instanceof Module ? $module->version : null;
+
+			if ( null !== $this->reserved_message( (string) $slug ) ) {
 				continue;
 			}
 
-			$installed = $module instanceof Module ? $module->version : null;
-
 			try {
-				$latest           = $this->server->latest_of( static::MARKETPLACE_TYPE, $slug, $progress )['version'];
+				$latest           = $this->server->latest_of( static::MARKETPLACE_TYPE, (string) $slug, $progress );
 				$results[ $slug ] = [
-					'installed' => $installed,
-					'latest'    => $latest,
-					'update'    => null === $installed || version_compare( $latest, $installed, '>' ),
-					'error'     => null,
+					'installed'   => $installed,
+					'latest'      => $latest['version'],
+					'update'      => null === $installed || version_compare( $latest['version'], $installed, '>' ),
+					'error'       => null,
+					'marketplace' => $from_marketplace,
+					'paid'        => $latest['requires_token'],
 				];
 			} catch ( UpdateException $e ) {
-				$results[ $slug ] = [ 'installed' => $installed, 'latest' => null, 'update' => false, 'error' => $e->getMessage() ];
+				if ( ! $from_marketplace ) {
+					continue;
+				}
+
+				$results[ $slug ] = [ 'installed' => $installed, 'latest' => null, 'update' => false, 'error' => $e->getMessage(), 'marketplace' => true, 'paid' => false ];
 			}
 		}
 
@@ -445,7 +480,10 @@ abstract class ModuleInstaller {
 	 * @return array{
 	 *     pagination: array{total: int, page: int, limit: int, total_pages: int}
 	 * } The modules, under LIST_KEY, each as list<array{slug: string, name: string, version: string,
-	 *   summary: string, author: string, icon: string, homepage: string, installed: ?string, update: bool}>.
+	 *   summary: string, author: string, icon: string, homepage: string, installed: ?string, update: bool,
+	 *   paid: bool, description: string, cover: string, screenshots: list<string>}>.
+	 *   installed is the version installed here, however it was installed (the module of this
+	 *   type with the same slug); paid: its download needs a license key.
 	 * @throws RuntimeException When the marketplace cannot be read.
 	 */
 	public function marketplace( string $search = '', int $page = 1 ) : array {
@@ -477,10 +515,50 @@ abstract class ModuleInstaller {
 				'homepage'  => (string) ( $app['homepage'] ?? '' ),
 				'installed' => $installed,
 				'update'    => null !== $installed && '' !== $version && version_compare( $version, $installed, '>' ),
+				'paid'        => true === ( $app['is_monetized'] ?? false ),
+				'description' => self::plain_text( $app['sections']['description'] ?? '' ),
+				'cover'       => is_string( $app['cover'] ?? null ) ? $app['cover'] : '',
+				'screenshots' => self::screenshot_urls( $app['screenshots'] ?? [] ),
 			];
 		}
 
 		return [ static::LIST_KEY => $modules, 'pagination' => $result['pagination'] ];
+	}
+
+	/**
+	 * Marketplace markup as plain text (the admin shows it as text only).
+	 *
+	 * @param mixed $html
+	 * @return string
+	 */
+	private static function plain_text( mixed $html ) : string {
+		if ( ! is_string( $html ) ) {
+			return '';
+		}
+
+		$text = html_entity_decode( strip_tags( preg_replace( '#<(br|/p|/li|/h[1-6])\b[^>]*>#i', "$0\n", $html ) ?? '' ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+
+		return trim( preg_replace( "/\n{3,}/", "\n\n", preg_replace( '/[ \t]+/', ' ', $text ) ?? '' ) ?? '' );
+	}
+
+	/**
+	 * The image URLs of a marketplace app's screenshots.
+	 *
+	 * @param mixed $screenshots A list of URLs, or of arrays holding one under url, src or image.
+	 * @return list<string>
+	 */
+	private static function screenshot_urls( mixed $screenshots ) : array {
+		$urls = [];
+
+		foreach ( is_array( $screenshots ) ? $screenshots : [] as $shot ) {
+			$url = is_array( $shot ) ? ( $shot['url'] ?? $shot['src'] ?? $shot['image'] ?? null ) : $shot;
+
+			if ( is_string( $url ) && 1 === preg_match( '#^https?://#i', $url ) ) {
+				$urls[] = $url;
+			}
+		}
+
+		return array_slice( $urls, 0, 12 );
 	}
 
 	/*

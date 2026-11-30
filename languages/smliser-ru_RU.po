@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-30 16:13+0000\n"
+"POT-Creation-Date: 2026-11-30 17:36+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Русский (Россия)\n"
 "Language: ru_RU\n"
@@ -25,15 +25,15 @@ msgstr " (обновление безопасности)"
 msgid " An update started; the remaining tasks stay due."
 msgstr " Началось обновление; оставшиеся задачи остаются в очереди."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:295
+#: src/Admin/ActionHandlers/ExtensionManagement.php:302
 msgid " It is enabled and loads from the next request on."
 msgstr " Оно включено и загружается начиная со следующего запроса."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:267
+#: src/Admin/ActionHandlers/ThemeManagement.php:274
 msgid " It now renders the public pages."
 msgstr " Теперь она отображает публичные страницы."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:297
+#: src/Admin/ActionHandlers/ExtensionManagement.php:304
 msgid " It was not enabled: "
 msgstr " Оно не было включено: "
 
@@ -111,7 +111,12 @@ msgstr "Не удалось прочитать «%s»."
 msgid "\"%s\" has been converted to PNG."
 msgstr "«%s» преобразован в PNG."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:900
+#: src/Environments/Application/Update/UpdateServer.php:352
+#, php-format
+msgid "\"%s\" is a paid module: enter its license key to install it."
+msgstr "«%s» — платный модуль: введите его лицензионный ключ, чтобы установить его."
+
+#: src/Environments/Application/Modules/ModuleInstaller.php:978
 #, php-format
 msgid "\"%s\" is not a %s slug: use lowercase letters, digits and hyphens."
 msgstr "«%s» — недопустимый ярлык %s: используйте строчные буквы, цифры и дефисы."
@@ -324,7 +329,7 @@ msgstr "%1$sНачать установку%2$s"
 msgid "%d already existed"
 msgstr "Уже существовало: %d"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:174
+#: src/Admin/ActionHandlers/ExtensionManagement.php:176
 #, php-format
 msgid "%d extension update(s) available."
 msgstr "Доступно обновлений расширений: %d."
@@ -410,7 +415,7 @@ msgstr "Запланированных задач с ошибкой при по�
 msgid "%d task(s), %d job(s) in %ss"
 msgstr "Задач: %d, заданий: %d за %s с"
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:150
+#: src/Admin/ActionHandlers/ThemeManagement.php:152
 #, php-format
 msgid "%d theme update(s) available."
 msgstr "Доступно обновлений тем: %d."
@@ -612,6 +617,12 @@ msgstr "У %s нет файла контрольных сумм (принято:
 msgid "%s invited %s to join %s as %s. The invitation is valid until %s."
 msgstr "%s пригласил %s присоединиться к %s в роли %s. Приглашение действительно до %s."
 
+#. translators: %s: module name
+#: assets/js/admin/modules.js:166
+#, javascript-format
+msgid "%s is a paid module. Enter its license key to download it from the marketplace."
+msgstr "%s — платный модуль. Введите его лицензионный ключ, чтобы скачать его из магазина."
+
 #: src/Security/Organizations/OrganizationInvitations.php:116
 #, php-format
 msgid "%s is already a member of %s."
@@ -755,7 +766,7 @@ msgstr "%s подтверждён."
 msgid "%s matches its published SHA-256 %s."
 msgstr "%s совпадает с опубликованным SHA-256 %s."
 
-#: src/Environments/Application/Update/UpdateServer.php:364
+#: src/Environments/Application/Update/UpdateServer.php:400
 #, php-format
 msgid "%s needs a download token, which this installation cannot send yet."
 msgstr "Для %s нужен токен загрузки, который эта установка пока не может отправить."
@@ -962,7 +973,7 @@ msgstr "? Это действие нельзя отменить."
 msgid "A %s file has no name."
 msgstr "У файла %s нет имени."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:688
+#: src/Environments/Application/Modules/ModuleInstaller.php:766
 #, php-format
 msgid "A %s package holds 1 to %d entries; this one holds %d."
 msgstr "Пакет %s содержит от 1 до %d записей; этот содержит %d."
@@ -1950,7 +1961,7 @@ msgstr "Android WebView"
 msgid "Announcements"
 msgstr "Объявления"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:954
+#: src/Environments/Application/Modules/ModuleInstaller.php:1032
 #, php-format
 msgid "Another %s is being installed, updated or removed; try again in a moment."
 msgstr "Другой %s сейчас устанавливается, обновляется или удаляется; попробуйте ещё раз чуть позже."
@@ -2268,12 +2279,12 @@ msgstr "Запросить новую ссылку"
 msgid "Ask visitors to retry after (seconds)"
 msgstr "Просить посетителей повторить через (секунд)"
 
-#: src/Environments/Application/Update/UpdateServer.php:239
+#: src/Environments/Application/Update/UpdateServer.php:263
 #, php-format
 msgid "Asking %s for its %s apps."
 msgstr "Запрос к %s о его приложениях %s."
 
-#: src/Environments/Application/Update/UpdateServer.php:134
+#: src/Environments/Application/Update/UpdateServer.php:155
 #, php-format
 msgid "Asking %s for the release."
 msgstr "Запрос к %s о релизе."
@@ -3075,7 +3086,7 @@ msgstr "Выберите одну из этих ролей: %s."
 msgid "Choose the app type you want to upload to this repository. Before you proceed, there are a couple of things to keep in mind."
 msgstr "Выберите тип приложения, которое хотите загрузить в этот репозиторий. Прежде чем продолжить, учтите пару моментов."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:123
+#: src/Admin/ActionHandlers/ExtensionManagement.php:124
 msgid "Choose the extension package (.zip) to upload."
 msgstr "Выберите пакет расширения (.zip) для загрузки."
 
@@ -3091,7 +3102,7 @@ msgstr "Выберите срок лицензии"
 msgid "Choose the optional emails you receive. Emails about your account security, purchases, payments, license keys and invitations are always sent."
 msgstr "Выберите необязательные письма, которые хотите получать. Письма о безопасности учётной записи, покупках, платежах, лицензионных ключах и приглашениях отправляются всегда."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:99
+#: src/Admin/ActionHandlers/ThemeManagement.php:100
 msgid "Choose the theme package (.zip) to upload."
 msgstr "Выберите пакет темы (.zip) для загрузки."
 
@@ -3211,7 +3222,7 @@ msgstr "Доступ к буферу обмена запрещён — вста�
 msgid "Clipboard permission blocked. Please allow access or paste manually."
 msgstr "Доступ к буферу обмена заблокирован. Разрешите доступ или вставьте вручную."
 
-#: templates/admin/contents/options/email/editor.php:355 assets/js/admin/repository-browser.js:1175 assets/js/modal.js:1387
+#: templates/admin/contents/options/email/editor.php:355 assets/js/admin/modules.js:824 assets/js/admin/repository-browser.js:1175 assets/js/modal.js:1387
 msgid "Close"
 msgstr "Закрыть"
 
@@ -3425,7 +3436,7 @@ msgstr "Содержимое"
 msgid "Content-Type header value must be multipart/form-data."
 msgstr "Значение заголовка Content-Type должно быть multipart/form-data."
 
-#: themes/default/templates/partials/auth/signed-in.php:16
+#: themes/default/templates/partials/auth/signed-in.php:16 assets/js/admin/modules.js:173
 msgid "Continue"
 msgstr "Продолжить"
 
@@ -3437,7 +3448,7 @@ msgstr "Преобразует кодировки текста, например
 msgid "Copied"
 msgstr "Скопировано"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:591
+#: src/Environments/Application/Modules/ModuleInstaller.php:669
 msgid "Copied in"
 msgstr "Скопировано в"
 
@@ -3532,7 +3543,7 @@ msgstr "Не удалось создать резервную копию %s."
 msgid "Could not check for updates"
 msgstr "Не удалось проверить обновления"
 
-#: assets/js/admin/modules.js:181
+#: assets/js/admin/modules.js:274
 #, javascript-format
 msgid "Could not check: %s"
 msgstr "Не удалось проверить: %s"
@@ -3559,12 +3570,12 @@ msgstr "Не удалось подключиться к SMTP-серверу %1$s
 msgid "Could not create %s; check the permissions of the application folder."
 msgstr "Не удалось создать %s; проверьте права доступа к папке приложения."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:987
+#: src/Environments/Application/Modules/ModuleInstaller.php:1065
 #, php-format
 msgid "Could not create %s; check the permissions of the storage folder."
 msgstr "Не удалось создать %s; проверьте права доступа к папке хранилища."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:949
+#: src/Environments/Application/Modules/ModuleInstaller.php:1027
 #, php-format
 msgid "Could not create the %s lock; check the permissions of the storage folder."
 msgstr "Не удалось создать блокировку %s; проверьте права доступа к папке хранилища."
@@ -3588,12 +3599,12 @@ msgstr "Не удалось удалить тестовый ключ из Redis 
 msgid "Could not establish a connection to %s. Please check your settings and try again."
 msgstr "Не удалось установить соединение с %s. Проверьте настройки и попробуйте ещё раз."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:725 src/Environments/Application/Update/Updater.php:795
+#: src/Environments/Application/Modules/ModuleInstaller.php:803 src/Environments/Application/Update/Updater.php:795
 #, php-format
 msgid "Could not extract %s; check the free disk space."
 msgstr "Не удалось распаковать %s; проверьте свободное место на диске."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:820
+#: src/Environments/Application/Modules/ModuleInstaller.php:898
 #, php-format
 msgid "Could not install the %s, nor put the previous one back: it is in %s. Move it back to %s by hand."
 msgstr "Не удалось установить %s и вернуть предыдущую версию: она находится в %s. Переместите её обратно в %s вручную."
@@ -3603,17 +3614,17 @@ msgstr "Не удалось установить %s и вернуть преды
 msgid "Could not move %s to %s."
 msgstr "Не удалось переместить %s в %s."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:823
+#: src/Environments/Application/Modules/ModuleInstaller.php:901
 #, php-format
 msgid "Could not move the %s into %s; check the permissions of the storage folder. The previous files are back."
 msgstr "Не удалось переместить %s в %s; проверьте права доступа к папке хранилища. Прежние файлы возвращены."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:815
+#: src/Environments/Application/Modules/ModuleInstaller.php:893
 #, php-format
 msgid "Could not move the installed %s out of %s; check the permissions of the storage folder."
 msgstr "Не удалось переместить установленный %s из %s; проверьте права доступа к папке хранилища."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:683 src/Environments/Application/Update/Updater.php:775
+#: src/Environments/Application/Modules/ModuleInstaller.php:761 src/Environments/Application/Update/Updater.php:775
 #, php-format
 msgid "Could not open %s as a zip archive."
 msgstr "Не удалось открыть %s как zip-архив."
@@ -3627,7 +3638,7 @@ msgstr "Не удалось открыть базу данных SQLite."
 msgid "Could not reach the update server %s (%s), so automatic updates will fail: %s"
 msgstr "Не удалось связаться с сервером обновлений %s (%s), поэтому автоматические обновления не сработают: %s"
 
-#: src/Environments/Application/Update/UpdateServer.php:146 src/Environments/Application/Update/UpdateServer.php:251
+#: src/Environments/Application/Update/UpdateServer.php:167 src/Environments/Application/Update/UpdateServer.php:275
 #, php-format
 msgid "Could not reach the update server: %s"
 msgstr "Не удалось связаться с сервером обновлений: %s"
@@ -3646,7 +3657,7 @@ msgstr "Не удалось прочитать тестовый ключ из Re
 msgid "Could not record the update progress: "
 msgstr "Не удалось записать ход обновления: "
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:513
+#: src/Environments/Application/Modules/ModuleInstaller.php:591
 #, php-format
 msgid "Could not remove %s; check the permissions of the storage folder."
 msgstr "Не удалось удалить %s; проверьте права доступа к папке хранилища."
@@ -3680,7 +3691,7 @@ msgstr "Не удалось записать %s; проверьте права �
 msgid "Could not write probe key to Redis at %s:%d. The server may be read-only or out of memory."
 msgstr "Не удалось записать тестовый ключ в Redis на %s:%d. Сервер может быть доступен только для чтения или нехватка памяти."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:645
+#: src/Environments/Application/Modules/ModuleInstaller.php:723
 msgid "Could not write the package record; check the permissions of the storage folder."
 msgstr "Не удалось записать запись о пакете; проверьте права доступа к папке хранилища."
 
@@ -4469,7 +4480,7 @@ msgid "Done"
 msgstr "Готово"
 
 #: src/ClientDashboard/ActionHandlers/AppActions.php:356 assets/js/admin/background.js:71 assets/js/admin/maintenance.js:96 assets/js/admin/maintenance.js:113
-#: assets/js/admin/modules.js:90 assets/js/admin/modules.js:152 assets/js/page-forms.js:94
+#: assets/js/admin/modules.js:144 assets/js/admin/modules.js:231 assets/js/page-forms.js:94
 msgid "Done."
 msgstr "Готово."
 
@@ -4585,7 +4596,7 @@ msgstr "Запись токена загрузки не найдена."
 msgid "Download tokens allow clients to download the application monetized under this license without exposing the primary license key. If expiry is not set, the token will be valid for 24 hours by default."
 msgstr "Токены загрузки позволяют клиентам скачивать приложение, монетизированное по этой лицензии, не раскрывая основной лицензионный ключ. Если срок действия не задан, токен действителен 24 часа по умолчанию."
 
-#: src/Environments/Application/Update/UpdateServer.php:391
+#: src/Environments/Application/Update/UpdateServer.php:436
 #, php-format
 msgid "Downloaded %s (%s) to %s."
 msgstr "%s (%s) загружен в %s."
@@ -5186,11 +5197,11 @@ msgstr "Каждый пакет приложения, загруженный с 
 msgid "Every hour"
 msgstr "Каждый час"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:175
+#: src/Admin/ActionHandlers/ExtensionManagement.php:177
 msgid "Every marketplace extension is up to date."
 msgstr "Все расширения из маркетплейса обновлены."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:151
+#: src/Admin/ActionHandlers/ThemeManagement.php:153
 msgid "Every marketplace theme is up to date."
 msgstr "Все темы из маркетплейса обновлены."
 
@@ -5290,7 +5301,7 @@ msgstr "Экспорт не удался."
 msgid "Extension Unavailable: %s"
 msgstr "Расширение недоступно: %s"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:245
+#: src/Admin/ActionHandlers/ExtensionManagement.php:248
 msgid "Extension assets published: "
 msgstr "Ресурсы расширений опубликованы: "
 
@@ -5639,7 +5650,7 @@ msgstr "Форматировать JSON"
 msgid "Format JSON (prettify)"
 msgstr "Форматировать JSON (красиво)"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:383
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:383 assets/js/admin/modules.js:770
 msgid "Free"
 msgstr "Бесплатно"
 
@@ -6379,7 +6390,7 @@ msgstr "Информация"
 msgid "Input"
 msgstr "Ввод"
 
-#: assets/js/admin/modules.js:441
+#: assets/js/admin/modules.js:577
 msgid "Install"
 msgstr "Установить"
 
@@ -6396,7 +6407,7 @@ msgstr "Установить %s"
 msgid "Install a compatible theme or switch to another installed theme."
 msgstr "Установите совместимую тему или переключитесь на другую установленную тему."
 
-#: assets/js/admin/modules.js:115
+#: assets/js/admin/modules.js:194
 msgid "Install anyway"
 msgstr "Всё равно установить"
 
@@ -6429,11 +6440,16 @@ msgstr "Состояние установки"
 msgid "Installation complete"
 msgstr "Установка завершена"
 
-#: src/Email/Templates/System/UpdateAvailableEmail.php:106 templates/admin/contents/system/updates.php:113
+#: src/Email/Templates/System/UpdateAvailableEmail.php:106 templates/admin/contents/system/updates.php:113 assets/js/admin/modules.js:590
 msgid "Installed"
 msgstr "Установлено"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:288 src/Admin/ActionHandlers/ThemeManagement.php:262
+#: assets/js/admin/modules.js:579 assets/js/admin/modules.js:771
+#, javascript-format
+msgid "Installed %s"
+msgstr "Установлено: %s"
+
+#: src/Admin/ActionHandlers/ExtensionManagement.php:295 src/Admin/ActionHandlers/ThemeManagement.php:269
 #, php-format
 msgid "Installed %s %s."
 msgstr "Установлен %s %s."
@@ -6452,7 +6468,16 @@ msgstr "Установленные расширения и темы коррек
 msgid "Installed languages: %s."
 msgstr "Установленные языки: %s."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:657
+#: assets/js/admin/modules.js:292
+msgid "Installed manually; the marketplace publishes this version."
+msgstr "Установлено вручную; магазин публикует эту версию."
+
+#: assets/js/admin/modules.js:291
+#, javascript-format
+msgid "Installed manually; the marketplace publishes version %s."
+msgstr "Установлено вручную; магазин публикует версию %s."
+
+#: src/Environments/Application/Modules/ModuleInstaller.php:735
 #, php-format
 msgid "Installed the %s \"%s\" %s."
 msgstr "Установлен %s «%s» %s."
@@ -7070,13 +7095,17 @@ msgstr "Лицензия не выдана ни для одного прилож
 msgid "License issued to: %s"
 msgstr "Лицензия выдана: %s"
 
-#: themes/default/templates/pages/client/app-license.php:58 themes/default/templates/pages/client/license.php:46 themes/default/templates/pages/client/licenses.php:96
+#: themes/default/templates/pages/client/app-license.php:58 themes/default/templates/pages/client/license.php:46 themes/default/templates/pages/client/licenses.php:96 assets/js/admin/modules.js:172
 msgid "License key"
 msgstr "Лицензионный ключ"
 
 #: themes/default/templates/pages/client/app-licenses.php:50
 msgid "License key or licensee email"
 msgstr "Лицензионный ключ или email лицензиата"
+
+#: assets/js/admin/modules.js:170
+msgid "License key required"
+msgstr "Требуется лицензионный ключ"
 
 #: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:345 src/ClientDashboard/ContentHandlers/LicensesPage.php:215
 msgid "License not found"
@@ -7185,7 +7214,7 @@ msgstr "Текущий статус"
 msgid "Load it from ~/.bashrc with: %s"
 msgstr "Подключите его в ~/.bashrc командой: %s"
 
-#: assets/js/admin/modules.js:312
+#: assets/js/admin/modules.js:444
 msgid "Loading the marketplace…"
 msgstr "Загрузка маркетплейса…"
 
@@ -7385,7 +7414,7 @@ msgstr "Связывает роли с субъектами."
 msgid "Marketplace"
 msgstr "Маркетплейс"
 
-#: src/Environments/Application/Update/UpdateServer.php:317
+#: src/Environments/Application/Update/UpdateServer.php:346
 #, php-format
 msgid "Marketplace modules install from their main package, not from %s."
 msgstr "Модули маркетплейса устанавливаются из основного пакета, а не из %s."
@@ -7743,7 +7772,7 @@ msgstr "Имя в лицензии"
 msgid "Name the artifact as it will be downloaded."
 msgstr "Назовите артефакт так, как он будет скачиваться."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:315
+#: src/Admin/ActionHandlers/ExtensionManagement.php:322
 msgid "Name the extension (its slug)."
 msgstr "Укажите расширение (его ярлык)."
 
@@ -7751,7 +7780,7 @@ msgstr "Укажите расширение (его ярлык)."
 msgid "Name the server certificate is issued to, when it differs from the SMTP host (for example when connecting by IP address). Leave blank to use the host."
 msgstr "Имя, на которое выдан сертификат сервера, если оно отличается от SMTP-хоста (например, при подключении по IP-адресу). Оставьте пустым, чтобы использовать хост."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:284
+#: src/Admin/ActionHandlers/ThemeManagement.php:291
 msgid "Name the theme (its slug)."
 msgstr "Укажите тему (её ярлык)."
 
@@ -7868,7 +7897,7 @@ msgstr "Новая версия"
 msgid "News and messages the site sends to its customers."
 msgstr "Новости и сообщения, которые сайт отправляет своим клиентам."
 
-#: themes/default/templates/partials/repository/pagination.php:22 assets/js/admin/modules.js:419
+#: themes/default/templates/partials/repository/pagination.php:22 assets/js/admin/modules.js:551
 msgid "Next"
 msgstr "Далее"
 
@@ -7888,7 +7917,7 @@ msgstr "Следующая страница"
 msgid "No"
 msgstr "Нет"
 
-#: assets/js/admin/modules.js:396
+#: assets/js/admin/modules.js:528
 #, javascript-format
 msgid "No %1$s matches \"%2$s\"."
 msgstr "Нет %1$s, соответствующих «%2$s»."
@@ -8029,7 +8058,7 @@ msgstr "Диагностические данные отсутствуют."
 msgid "No expired entries found."
 msgstr "Устаревших записей не найдено."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:245
+#: src/Admin/ActionHandlers/ExtensionManagement.php:248
 msgid "No extension is installed."
 msgstr "Расширения не установлены."
 
@@ -8070,14 +8099,6 @@ msgstr "Проверки состояния отсутствуют."
 #: assets/js/admin/apps-uploader.js:586
 msgid "No image selected"
 msgstr "Изображение не выбрано"
-
-#: src/Admin/ActionHandlers/ExtensionManagement.php:172
-msgid "No installed extension comes from the marketplace."
-msgstr "Ни одно установленное расширение не из маркетплейса."
-
-#: src/Admin/ActionHandlers/ThemeManagement.php:148
-msgid "No installed theme comes from the marketplace."
-msgstr "Ни одна установленная тема не из маркетплейса."
 
 #: src/Environments/Application/Health/SystemHealth.php:1250
 msgid "No job has been waiting to run for more than "
@@ -8252,7 +8273,7 @@ msgstr "Ни одна тема в цепочке «%s» не содержит р
 msgid "No theme in the chain of \"%s\" has the template \"%s\"."
 msgstr "Ни одна тема в цепочке «%s» не содержит шаблон «%s»."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:221
+#: src/Admin/ActionHandlers/ThemeManagement.php:224
 msgid "No theme is installed."
 msgstr "Темы не установлены."
 
@@ -8580,11 +8601,11 @@ msgstr "Окончательно удалить можно только прил
 msgid "Only system administrators can list applications that are not active."
 msgstr "Только системные администраторы могут просматривать неактивные приложения."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:265
+#: src/Admin/ActionHandlers/ExtensionManagement.php:268
 msgid "Only system administrators can manage extensions."
 msgstr "Только системные администраторы могут управлять расширениями."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:241
+#: src/Admin/ActionHandlers/ThemeManagement.php:244
 msgid "Only system administrators can manage themes."
 msgstr "Только системные администраторы могут управлять темами."
 
@@ -8918,7 +8939,7 @@ msgstr "Пакеты подписаны"
 msgid "Packages downloaded from this site carry no signature, so an app cannot check that a download came from this site unchanged."
 msgstr "Пакеты, загружаемые с этого сайта, не подписаны, поэтому приложение не может проверить, что загрузка пришла с этого сайта без изменений."
 
-#: assets/js/admin/modules.js:416 assets/js/admin/purchase-review.js:212 assets/js/admin/purchase-review.js:240
+#: assets/js/admin/modules.js:548 assets/js/admin/purchase-review.js:212 assets/js/admin/purchase-review.js:240
 #, javascript-format
 msgid "Page %1$s of %2$s"
 msgstr "Страница %1$s из %2$s"
@@ -8950,9 +8971,17 @@ msgstr "Страница не найдена"
 msgid "Page number for pagination."
 msgstr "Номер страницы для пагинации."
 
-#: themes/default/templates/partials/repository/pagination.php:14 assets/js/admin/modules.js:410
+#: themes/default/templates/partials/repository/pagination.php:14 assets/js/admin/modules.js:542
 msgid "Pages"
 msgstr "Страницы"
+
+#: assets/js/admin/modules.js:573
+msgid "Paid"
+msgstr "Платный"
+
+#: assets/js/admin/modules.js:770
+msgid "Paid: installing needs a license key."
+msgstr "Платный: для установки нужен лицензионный ключ."
 
 #: src/Admin/ContentHandlers/ModulesPage.php:410
 #, php-format
@@ -9378,7 +9407,7 @@ msgstr "Подготовьте приложение"
 msgid "Pretty-printed (indented)"
 msgstr "Отформатированный (с отступами)"
 
-#: templates/admin/contents/options/email/editor.php:456 templates/admin/contents/repository/preview.php:105 assets/js/admin/json-editor.js:1853
+#: templates/admin/contents/options/email/editor.php:456 templates/admin/contents/repository/preview.php:105 assets/js/admin/json-editor.js:1853 assets/js/admin/modules.js:593
 msgid "Preview"
 msgstr "Предпросмотр"
 
@@ -9390,7 +9419,7 @@ msgstr "URL предпросмотра"
 msgid "Preview and configure this template"
 msgstr "Просмотреть и настроить этот шаблон"
 
-#: themes/default/templates/partials/repository/pagination.php:16 assets/js/admin/modules.js:413
+#: themes/default/templates/partials/repository/pagination.php:16 assets/js/admin/modules.js:545
 msgid "Previous"
 msgstr "Назад"
 
@@ -10042,12 +10071,17 @@ msgstr "Заменить установленное расширение с те
 msgid "Replace the installed theme of the same slug (same or newer version; downgrades are refused)"
 msgstr "Заменить установленную тему с тем же slug (та же или более новая версия; понижение версии запрещено)"
 
+#: assets/js/admin/modules.js:313
+#, javascript-format
+msgid "Replace the installed version %1$s with version %2$s from the marketplace? Its files are replaced, and updates then come from the marketplace."
+msgstr "Заменить установленную версию %1$s версией %2$s из магазина? Его файлы будут заменены, и обновления затем будут приходить из магазина."
+
 #: src/Environments/Application/Update/Updater.php:272
 #, php-format
 msgid "Replaced %s/ (previous copy in %s/%s/)."
 msgstr "Заменено %s/ (предыдущая копия в %s/%s/)."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:658
+#: src/Environments/Application/Modules/ModuleInstaller.php:736
 #, php-format
 msgid "Replaced the %s \"%s\" %s with %s."
 msgstr "%s «%s» %s заменено на %s."
@@ -10736,6 +10770,7 @@ msgid "Screenshot"
 msgstr "Снимок экрана"
 
 #: templates/admin/contents/repository/edit-generic.php:84 templates/admin/contents/repository/edit-software.php:104 templates/admin/contents/repository/edit-wpplugin.php:135 themes/default/templates/pages/repository/app.php:84
+#: assets/js/admin/modules.js:819
 msgid "Screenshots"
 msgstr "Снимки экрана"
 
@@ -10777,7 +10812,7 @@ msgstr "Поиск приложений"
 msgid "Search by license key or app name"
 msgstr "Поиск по лицензионному ключу или названию приложения"
 
-#: templates/admin/contents/modules/marketplace.php:40 assets/js/admin/modules.js:264
+#: templates/admin/contents/modules/marketplace.php:40 assets/js/admin/modules.js:396
 msgid "Search by name, slug or author"
 msgstr "Поиск по названию, slug или автору"
 
@@ -12269,7 +12304,7 @@ msgstr "Поле «depends» расширения «%s» содержит нед
 msgid "The \"depends\" of the extension \"%s\" must be a list of extension slugs."
 msgstr "Поле «depends» расширения «%s» должно быть списком slug расширений."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:755
+#: src/Environments/Application/Modules/ModuleInstaller.php:833
 #, php-format
 msgid "The %s \"%s\" %s requires app version %s or later; this is %s."
 msgstr "%s «%s» %s требует версию приложения %s или новее; текущая — %s."
@@ -12314,22 +12349,22 @@ msgstr "У %s «%s» нет пакета для загрузки."
 msgid "The %s \"%s\" holds a file named \"%s.zip\"."
 msgstr "%s «%s» содержит файл с именем «%s.zip»."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:634
+#: src/Environments/Application/Modules/ModuleInstaller.php:712
 #, php-format
 msgid "The %s \"%s\" is already installed (%s); update it, or replace it with this package."
 msgstr "%s «%s» уже установлен (%s); обновите его или замените этим пакетом."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:394 src/Environments/Application/Modules/ModuleInstaller.php:504
+#: src/Environments/Application/Modules/ModuleInstaller.php:400 src/Environments/Application/Modules/ModuleInstaller.php:582
 #, php-format
 msgid "The %s \"%s\" is not installed."
 msgstr "%s «%s» не установлен."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:348
+#: src/Environments/Application/Modules/ModuleInstaller.php:353
 #, php-format
 msgid "The %s \"%s\" is up to date (%s)."
 msgstr "%s «%s» в актуальном состоянии (%s)."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:398
+#: src/Environments/Application/Modules/ModuleInstaller.php:404
 #, php-format
 msgid "The %s \"%s\" was not installed from the marketplace; install a newer package of it to update it."
 msgstr "%s «%s» установлен не из магазина; установите его более новый пакет, чтобы обновить."
@@ -12339,7 +12374,7 @@ msgstr "%s «%s» установлен не из магазина; устано�
 msgid "The %s already has the slug \"%s\"."
 msgstr "У %s уже slug «%s»."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:841
+#: src/Environments/Application/Modules/ModuleInstaller.php:919
 #, php-format
 msgid "The %s assets could not be published: %s %s once the public folder is writable."
 msgstr "Не удалось опубликовать ресурсы %s: %s %s, когда публичная папка станет доступной для записи."
@@ -12940,12 +12975,12 @@ msgstr "Домен, с которым связать запись активац
 msgid "The domain where the plugin is installed."
 msgstr "Домен, на котором установлен плагин."
 
-#: src/Environments/Application/Update/UpdateServer.php:388
+#: src/Environments/Application/Update/UpdateServer.php:433
 #, php-format
 msgid "The download of %s failed with HTTP %d."
 msgstr "Загрузка %s завершилась ошибкой HTTP %d."
 
-#: src/Environments/Application/Update/UpdateServer.php:383
+#: src/Environments/Application/Update/UpdateServer.php:423
 #, php-format
 msgid "The download of %s failed: %s"
 msgstr "Не удалось загрузить %s: %s"
@@ -13014,7 +13049,7 @@ msgstr "У расширения «%s» нет папки исходного ко
 msgid "The extension \"%s\" has no %s."
 msgstr "У расширения «%s» нет %s."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:100
+#: src/Admin/ActionHandlers/ExtensionManagement.php:101
 #, php-format
 msgid "The extension \"%s\" is already the latest version."
 msgstr "Расширение «%s» уже последней версии."
@@ -13044,7 +13079,7 @@ msgstr "Расширение «%s» входит в цикл зависимос�
 msgid "The extension \"%s\" is required by %s; disable that first."
 msgstr "Расширение «%s» требуется для %s; сначала отключите его."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:152
+#: src/Admin/ActionHandlers/ExtensionManagement.php:153
 #, php-format
 msgid "The extension \"%s\" is up to date."
 msgstr "Расширение «%s» в актуальном состоянии."
@@ -13059,7 +13094,7 @@ msgstr "Расширению «%s» требуется «%s», которое н
 msgid "The extension \"%s\" requires app version %s or later; this is %s."
 msgstr "Расширению «%s» требуется версия приложения %s или новее; текущая — %s."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:224
+#: src/Admin/ActionHandlers/ExtensionManagement.php:227
 #, php-format
 msgid "The extension \"%s\" was removed."
 msgstr "Расширение «%s» удалено."
@@ -13365,27 +13400,45 @@ msgstr "Основной пакет приложения нельзя удали
 msgid "The main application package cannot be renamed as an artifact."
 msgstr "Основной пакет приложения нельзя переименовать как артефакт."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:751
+#: src/Environments/Application/Modules/ModuleInstaller.php:829
 #, php-format
 msgid "The marketplace announced \"%s\" %s, but the package holds \"%s\" %s. Nothing was installed."
 msgstr "Магазин объявил «%s» %s, но в пакете находится «%s» %s. Ничего не установлено."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:173
+#: src/Admin/ActionHandlers/ExtensionManagement.php:175
 #, php-format
 msgid "The marketplace could not be asked about %d extension(s); see the status of each card."
 msgstr "Не удалось запросить магазин о расширениях (%d); см. статус на каждой карточке."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:149
+#: src/Admin/ActionHandlers/ThemeManagement.php:151
 #, php-format
 msgid "The marketplace could not be asked about %d theme(s); see the Version column."
 msgstr "Не удалось запросить магазин о темах (%d); см. столбец «Версия»."
 
-#: assets/js/admin/modules.js:396
+#: assets/js/admin/modules.js:468
+#, javascript-format
+msgid "The marketplace could not be read: %s"
+msgstr "Не удалось прочитать магазин: %s"
+
+#: assets/js/admin/modules.js:528
 #, javascript-format
 msgid "The marketplace publishes no %ss yet."
 msgstr "Магазин пока не публикует %s."
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:202 src/Admin/ActionHandlers/ThemeManagement.php:178
+#: src/Admin/ActionHandlers/ExtensionManagement.php:174
+msgid "The marketplace publishes none of the installed extensions."
+msgstr "Магазин не публикует ни одно из установленных расширений."
+
+#: src/Admin/ActionHandlers/ThemeManagement.php:150
+msgid "The marketplace publishes none of the installed themes."
+msgstr "Магазин не публикует ни одну из установленных тем."
+
+#: src/Environments/Application/Update/UpdateServer.php:428
+#, php-format
+msgid "The marketplace refused the license key for %s (HTTP %d): check that the key is right, active, and issued for this module."
+msgstr "Магазин отклонил лицензионный ключ для %s (HTTP %d): проверьте, что ключ верный, активный и выдан для этого модуля."
+
+#: src/Admin/ActionHandlers/ExtensionManagement.php:205 src/Admin/ActionHandlers/ThemeManagement.php:181
 msgid "The marketplace was read."
 msgstr "Данные магазина получены."
 
@@ -13414,11 +13467,11 @@ msgstr "Требуется текст сообщения."
 msgid "The message subject is required."
 msgstr "Требуется тема сообщения."
 
-#: assets/js/admin/modules.js:130
+#: assets/js/admin/modules.js:209
 msgid "The module could not be installed."
 msgstr "Не удалось установить модуль."
 
-#: src/Environments/Application/Update/UpdateServer.php:311
+#: src/Environments/Application/Update/UpdateServer.php:340
 msgid "The module release is not a release from release()."
 msgstr "Выпуск модуля получен не из release()."
 
@@ -13530,17 +13583,17 @@ msgstr "В пакете нет файла контрольных сумм; пр�
 msgid "The package has no system/ directory."
 msgstr "В пакете нет папки system/."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:648
+#: src/Environments/Application/Modules/ModuleInstaller.php:726
 #, php-format
 msgid "The package holds %s %s; every check passed."
 msgstr "Пакет содержит %s %s; все проверки пройдены."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:714
+#: src/Environments/Application/Modules/ModuleInstaller.php:792
 #, php-format
 msgid "The package holds a link (%s); links are not allowed in a %s package."
 msgstr "Пакет содержит ссылку (%s); ссылки в пакете %s не допускаются."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:708
+#: src/Environments/Application/Modules/ModuleInstaller.php:786
 #, php-format
 msgid "The package holds an unexpected path (%s): a %s package holds one folder named after the %s. Nothing was installed."
 msgstr "Пакет содержит неожиданный путь (%s): пакет %s должен содержать одну папку с именем %s. Ничего не установлено."
@@ -13550,7 +13603,7 @@ msgstr "Пакет содержит неожиданный путь (%s): пак
 msgid "The package holds an unexpected path (%s); it was not extracted."
 msgstr "Пакет содержит неожиданный путь (%s); он не был извлечён."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:792
+#: src/Environments/Application/Modules/ModuleInstaller.php:870
 #, php-format
 msgid "The package holds the PHP file %s in assets/; assets are served as they are, so PHP is not allowed there."
 msgstr "Пакет содержит PHP-файл %s в assets/; ресурсы отдаются как есть, поэтому PHP там не допускается."
@@ -13560,7 +13613,7 @@ msgstr "Пакет содержит PHP-файл %s в assets/; ресурсы �
 msgid "The package holds the PHP file %s outside templates/; PHP runs only from templates/."
 msgstr "Пакет содержит PHP-файл %s вне templates/; PHP выполняется только из templates/."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:788
+#: src/Environments/Application/Modules/ModuleInstaller.php:866
 #, php-format
 msgid "The package holds the server configuration file %s in assets/; assets are served as they are, so it is not allowed."
 msgstr "Пакет содержит файл конфигурации сервера %s в assets/; ресурсы отдаются как есть, поэтому он не допускается."
@@ -13570,7 +13623,7 @@ msgstr "Пакет содержит файл конфигурации серве
 msgid "The package is %1$s; this installation needs %2$s."
 msgstr "Пакет — %1$s; этой установке нужен %2$s."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:638
+#: src/Environments/Application/Modules/ModuleInstaller.php:716
 #, php-format
 msgid "The package is version %s of \"%s\", older than the installed %s. Downgrades are not supported."
 msgstr "Пакет — версия %s «%s», старше установленной %s. Понижение версии не поддерживается."
@@ -13598,7 +13651,7 @@ msgstr "Подпись пакета отсутствует или недейст
 msgid "The package signature was not verified (--trust-unsigned)."
 msgstr "Подпись пакета не проверялась (--trust-unsigned)."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:720
+#: src/Environments/Application/Modules/ModuleInstaller.php:798
 #, php-format
 msgid "The package unpacks to more than %d MB; a %s package must be smaller."
 msgstr "В распакованном виде пакет больше %d МБ; пакет %s должен быть меньше."
@@ -13617,7 +13670,7 @@ msgstr "Пакет загружен с {{package_source}} и проверен п
 msgid "The package was stored but its attestation could not be updated: %s"
 msgstr "Пакет сохранён, но обновить его подтверждение не удалось: %s"
 
-#: assets/js/admin/modules.js:114
+#: assets/js/admin/modules.js:193
 msgid "The package will be installed even if its signature is missing or invalid. Continue only for a package you built or received directly."
 msgstr "Пакет будет установлен, даже если его подпись отсутствует или недействительна. Продолжайте только для пакета, который вы собрали или получили напрямую."
 
@@ -13780,7 +13833,7 @@ msgstr "Не удалось заново опубликовать публичн
 msgid "The public key apps use to check that the packages they download from this site are genuine."
 msgstr "Открытый ключ, которым приложения проверяют подлинность пакетов, загружаемых с этого сайта."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:861
+#: src/Environments/Application/Modules/ModuleInstaller.php:939
 #, php-format
 msgid "The published assets in public/%s could not be removed: %s"
 msgstr "Не удалось удалить опубликованные ресурсы в public/%s: %s"
@@ -13909,7 +13962,7 @@ msgstr "Не удалось отклонить запрос. Повторите 
 msgid "The request did not come from this site. Reload the page and try again."
 msgstr "Запрос пришёл не с этого сайта. Перезагрузите страницу и повторите попытку."
 
-#: assets/js/admin/background.js:71 assets/js/admin/maintenance.js:100 assets/js/admin/modules.js:97 assets/js/admin/updates.js:81
+#: assets/js/admin/background.js:71 assets/js/admin/maintenance.js:100 assets/js/admin/modules.js:151 assets/js/admin/updates.js:81
 msgid "The request failed."
 msgstr "Запрос не выполнен."
 
@@ -14251,7 +14304,7 @@ msgstr "У темы «%s» нет папки templates."
 msgid "The theme \"%s\" is active; activate another theme before removing it."
 msgstr "Тема «%s» активна; активируйте другую тему перед удалением."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:76
+#: src/Admin/ActionHandlers/ThemeManagement.php:77
 #, php-format
 msgid "The theme \"%s\" is already the latest version."
 msgstr "Тема «%s» уже последней версии."
@@ -14266,7 +14319,7 @@ msgstr "Тема «%s» не установлена."
 msgid "The theme \"%s\" is the parent of %s; remove those first."
 msgstr "Тема «%s» является родительской для %s; сначала удалите их."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:128
+#: src/Admin/ActionHandlers/ThemeManagement.php:129
 #, php-format
 msgid "The theme \"%s\" is up to date."
 msgstr "Тема «%s» в актуальном состоянии."
@@ -14281,7 +14334,7 @@ msgstr "Теме «%s» нужна родительская тема «%s»; с�
 msgid "The theme \"%s\" requires app version %s or later; this is %s."
 msgstr "Теме «%s» требуется версия приложения %s или новее; текущая — %s."
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:200
+#: src/Admin/ActionHandlers/ThemeManagement.php:203
 #, php-format
 msgid "The theme \"%s\" was removed."
 msgstr "Тема «%s» удалена."
@@ -14382,47 +14435,47 @@ msgstr "Сервер обновлений %s доступен, но не вер�
 msgid "The update server announced %s, but the package contains %s. Nothing was changed."
 msgstr "Сервер обновлений объявил %s, но пакет содержит %s. Ничего не изменено."
 
-#: src/Environments/Application/Update/UpdateServer.php:160 src/Environments/Application/Update/UpdateServer.php:255
+#: src/Environments/Application/Update/UpdateServer.php:182 src/Environments/Application/Update/UpdateServer.php:279
 #, php-format
 msgid "The update server answered with HTTP %d; try again later."
 msgstr "Сервер обновлений ответил HTTP %d; повторите позже."
 
-#: src/Environments/Application/Update/UpdateServer.php:172
+#: src/Environments/Application/Update/UpdateServer.php:194
 msgid "The update server described a different release than the one asked for."
 msgstr "Сервер обновлений описал не тот выпуск, который был запрошен."
 
-#: src/Environments/Application/Update/UpdateServer.php:262
+#: src/Environments/Application/Update/UpdateServer.php:286
 msgid "The update server did not answer with a repository listing; try again later."
 msgstr "Сервер обновлений не вернул список репозитория; повторите позже."
 
-#: src/Environments/Application/Update/UpdateServer.php:167
+#: src/Environments/Application/Update/UpdateServer.php:189
 msgid "The update server did not describe a release; try again later."
 msgstr "Сервер обновлений не описал выпуск; повторите позже."
 
-#: src/Environments/Application/Update/UpdateServer.php:344
+#: src/Environments/Application/Update/UpdateServer.php:379
 msgid "The update server did not report a valid version; try again later."
 msgstr "Сервер обновлений не сообщил корректную версию; повторите позже."
 
-#: src/Environments/Application/Update/UpdateServer.php:155
+#: src/Environments/Application/Update/UpdateServer.php:176
 #, php-format
 msgid "The update server does not publish \"%s\"."
 msgstr "Сервер обновлений не публикует «%s»."
 
-#: src/Environments/Application/Update/UpdateServer.php:152
+#: src/Environments/Application/Update/UpdateServer.php:173
 #, php-format
 msgid "The update server does not publish %s yet; try again later."
 msgstr "Сервер обновлений пока не публикует %s; повторите позже."
 
-#: src/Environments/Application/Update/UpdateServer.php:154
+#: src/Environments/Application/Update/UpdateServer.php:175
 msgid "The update server does not publish this application."
 msgstr "Сервер обновлений не публикует это приложение."
 
-#: src/Environments/Application/Update/UpdateServer.php:206
+#: src/Environments/Application/Update/UpdateServer.php:229
 #, php-format
 msgid "The update server publishes %s %s (security release)."
 msgstr "Сервер обновлений публикует %s %s (выпуск безопасности)."
 
-#: src/Environments/Application/Update/UpdateServer.php:206
+#: src/Environments/Application/Update/UpdateServer.php:229
 #, php-format
 msgid "The update server publishes %s %s."
 msgstr "Сервер обновлений публикует %s %s."
@@ -14458,7 +14511,7 @@ msgstr "Загруженный файл превышает максимальн�
 msgid "The uploaded or requested file has an unsupported or mismatched file extension."
 msgstr "У загруженного или запрошенного файла неподдерживаемое или несоответствующее расширение."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:315
+#: src/Environments/Application/Modules/ModuleInstaller.php:318
 msgid "The uploaded package could not be stored; check the permissions of the storage folder."
 msgstr "Не удалось сохранить загруженный пакет; проверьте права папки хранения."
 
@@ -14522,7 +14575,7 @@ msgstr "Веб-сервер отдаёт %s, поэтому доступны т�
 msgid "The zip PHP extension is needed to apply updates."
 msgstr "Для применения обновлений нужно PHP-расширение zip."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:677
+#: src/Environments/Application/Modules/ModuleInstaller.php:755
 #, php-format
 msgid "The zip PHP extension is needed to install %ss."
 msgstr "Для установки %s нужно PHP-расширение zip."
@@ -14547,7 +14600,7 @@ msgstr "URL предпросмотра темы"
 msgid "Theme Support URL"
 msgstr "URL поддержки темы"
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:221
+#: src/Admin/ActionHandlers/ThemeManagement.php:224
 msgid "Theme assets published: "
 msgstr "Ресурсы темы опубликованы: "
 
@@ -15284,7 +15337,7 @@ msgstr "Древовидный вид"
 msgid "Trust Package"
 msgstr "Доверять пакету"
 
-#: assets/js/admin/modules.js:113
+#: assets/js/admin/modules.js:192
 msgid "Trust an unsigned package"
 msgstr "Доверять неподписанному пакету"
 
@@ -15699,7 +15752,7 @@ msgstr "Возобновить"
 msgid "Up to date"
 msgstr "Актуально"
 
-#: assets/js/admin/modules.js:182
+#: assets/js/admin/modules.js:275
 msgid "Up to date."
 msgstr "Актуально."
 
@@ -15707,7 +15760,7 @@ msgstr "Актуально."
 msgid "Update"
 msgstr "Обновить"
 
-#: assets/js/admin/modules.js:448
+#: assets/js/admin/modules.js:585
 #, javascript-format
 msgid "Update %1$s from %2$s to %3$s? Its files are replaced."
 msgstr "Обновить %1$s с %2$s до %3$s? Его файлы будут заменены."
@@ -15794,10 +15847,15 @@ msgstr "Изменение сервисных аккаунтов"
 msgid "Update this message"
 msgstr "Обновить это сообщение"
 
-#: assets/js/admin/modules.js:446
+#: assets/js/admin/modules.js:582
 #, javascript-format
 msgid "Update to %s"
 msgstr "Обновить до %s"
+
+#: assets/js/admin/modules.js:314
+#, javascript-format
+msgid "Update to %s from the marketplace"
+msgstr "Обновить до %s из магазина"
 
 #: src/Security/Permission/Capability.php:102
 msgid "Update users"
@@ -15807,7 +15865,7 @@ msgstr "Изменение пользователей"
 msgid "Updated"
 msgstr "Обновлено"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:289 src/Admin/ActionHandlers/ThemeManagement.php:263
+#: src/Admin/ActionHandlers/ExtensionManagement.php:296 src/Admin/ActionHandlers/ThemeManagement.php:270
 #, php-format
 msgid "Updated %s from %s to %s."
 msgstr "%s обновлён с %s до %s."
@@ -15849,11 +15907,11 @@ msgstr "Загрузить"
 msgid "Upload %s Zip File"
 msgstr "Загрузить ZIP-файл %s"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:594
+#: src/Environments/Application/Modules/ModuleInstaller.php:672
 msgid "Upload (signed)"
 msgstr "Загрузить (с подписью)"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:593
+#: src/Environments/Application/Modules/ModuleInstaller.php:671
 msgid "Upload (unsigned, trusted)"
 msgstr "Загрузить (без подписи, доверенный)"
 
@@ -15956,7 +16014,7 @@ msgstr "Загружайте плагины для сайтов на WordPress."
 msgid "Upload request failed."
 msgstr "Запрос на загрузку не выполнен."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:304
+#: src/Environments/Application/Modules/ModuleInstaller.php:307
 #, php-format
 msgid "Upload the %s package as a .zip file whose name uses letters, digits, dots, hyphens and underscores."
 msgstr "Загрузите пакет %s как файл .zip, имя которого состоит из букв, цифр, точек, дефисов и подчёркиваний."
@@ -16241,6 +16299,11 @@ msgstr "Версия %1$s загружена с %2$s, проверена (под
 msgid "Version %1$s is downloaded from %2$s, verified and ready to install."
 msgstr "Версия %1$s загружена с %2$s, проверена и готова к установке."
 
+#: assets/js/admin/modules.js:768
+#, javascript-format
+msgid "Version %s"
+msgstr "Версия %s"
+
 #: src/Environments/Application/Update/Updater.php:459
 #, php-format
 msgid "Version %s changes the database (schema %s to %s), which this installation cannot migrate yet."
@@ -16266,7 +16329,7 @@ msgstr "Версия %s уже установлена. Используйте --
 msgid "Version %s is available"
 msgstr "Доступна версия %s"
 
-#: src/Admin/ActionHandlers/UpdateManagement.php:83 assets/js/admin/modules.js:182
+#: src/Admin/ActionHandlers/UpdateManagement.php:83 assets/js/admin/modules.js:275
 #, php-format, javascript-format
 msgid "Version %s is available."
 msgstr "Доступна версия %s."
@@ -16374,6 +16437,10 @@ msgstr "Посмотреть лицензию"
 #: templates/admin/contents/license/view.php:32
 msgid "View logs for this license"
 msgstr "Посмотреть журналы этой лицензии"
+
+#: assets/js/admin/modules.js:834
+msgid "View on the marketplace"
+msgstr "Открыть в магазине"
 
 #: src/Security/Permission/Capability.php:96
 msgid "View organizations"
@@ -17592,12 +17659,12 @@ msgstr "политика конфиденциальности"
 msgid "provided explicitly through a factory."
 msgstr "предоставлен явно через фабрику."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:845
+#: src/Environments/Application/Modules/ModuleInstaller.php:923
 #, php-format
 msgid "public/%s holds files that were not published by this application, so the %s assets were not published there. Remove them and %s."
 msgstr "В public/%s есть файлы, опубликованные не этим приложением, поэтому ресурсы %s туда не опубликованы. Удалите их и %s."
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:865
+#: src/Environments/Application/Modules/ModuleInstaller.php:943
 #, php-format
 msgid "public/%s holds files that were not published by this application; they were left in place."
 msgstr "В public/%s есть файлы, опубликованные не этим приложением; они оставлены на месте."
@@ -17634,7 +17701,7 @@ msgstr "systemd: /etc/systemd/system/smliser-worker.service"
 msgid "terms"
 msgstr "условия"
 
-#: assets/js/admin/modules.js:336
+#: assets/js/admin/modules.js:468
 msgid "the request failed."
 msgstr "запрос не выполнен."
 

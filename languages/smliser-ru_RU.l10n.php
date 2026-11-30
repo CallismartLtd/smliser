@@ -1786,6 +1786,7 @@ return [
 		'Monthly on day %d' => 'Ежемесячно, %d-го числа',
 		'Monthly on day(s) ' => 'Ежемесячно, числа: ',
 		'Move %s to the trash? It stops being offered, and is deleted for good after a while unless you restore it.' => 'Переместить %s в корзину? Оно перестанет предлагаться и через некоторое время будет удалено навсегда, если вы его не восстановите.',
+		'Move email provider secrets from the database to the .env file' => 'Перенести секретные данные почтовых провайдеров из базы данных в файл .env',
 		'Move to trash' => 'Переместить в корзину',
 		'Muted Text' => 'Приглушённый текст',
 		'My Awesome Plugin — Pro Plan' => 'My Awesome Plugin — тариф Pro',

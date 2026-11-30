@@ -1786,6 +1786,7 @@ return [
 		'Monthly on day %d' => '每月第 %d 天',
 		'Monthly on day(s) ' => '每月的第 ',
 		'Move %s to the trash? It stops being offered, and is deleted for good after a while unless you restore it.' => '将 %s 移到回收站？它将不再提供，并会在一段时间后被永久删除，除非您恢复它。',
+		'Move email provider secrets from the database to the .env file' => '将邮件服务商的密钥从数据库移到 .env 文件',
 		'Move to trash' => '移到回收站',
 		'Muted Text' => '弱化文本',
 		'My Awesome Plugin — Pro Plan' => 'My Awesome Plugin — 专业版',

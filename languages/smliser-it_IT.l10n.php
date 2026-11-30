@@ -1786,6 +1786,7 @@ return [
 		'Monthly on day %d' => 'Mensile il giorno %d',
 		'Monthly on day(s) ' => 'Mensile nei giorni ',
 		'Move %s to the trash? It stops being offered, and is deleted for good after a while unless you restore it.' => 'Spostare %s nel cestino? Non verrà più offerto e sarà eliminato definitivamente dopo un po’, a meno che tu non lo ripristini.',
+		'Move email provider secrets from the database to the .env file' => 'Sposta i segreti dei provider email dal database al file .env',
 		'Move to trash' => 'Sposta nel cestino',
 		'Muted Text' => 'Testo attenuato',
 		'My Awesome Plugin — Pro Plan' => 'My Awesome Plugin — Piano Pro',

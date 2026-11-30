@@ -51,6 +51,8 @@ final class MigrationRegistry {
 		// Schema 0.2.6.
 		Migrations\CreateAppTransfersTable::class,
 		Migrations\GrantAppTransfer::class,
+		// Schema 0.2.7.
+		Migrations\MoveEmailSecretsToEnv::class,
 	];
 
 	/**

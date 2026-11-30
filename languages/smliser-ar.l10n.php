@@ -1786,6 +1786,7 @@ return [
 		'Monthly on day %d' => 'شهريًا في اليوم %d',
 		'Monthly on day(s) ' => 'شهريًا في الأيام ',
 		'Move %s to the trash? It stops being offered, and is deleted for good after a while unless you restore it.' => 'نقل %s إلى سلة المهملات؟ سيتوقف عرضه، ويُحذف نهائيًا بعد فترة ما لم تستعده.',
+		'Move email provider secrets from the database to the .env file' => 'نقل بيانات الاعتماد السرية لمزوّدي البريد من قاعدة البيانات إلى ملف .env',
 		'Move to trash' => 'نقل إلى سلة المهملات',
 		'Muted Text' => 'نص خافت',
 		'My Awesome Plugin — Pro Plan' => 'My Awesome Plugin — الخطة الاحترافية',

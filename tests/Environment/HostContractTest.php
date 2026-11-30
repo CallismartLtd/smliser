@@ -19,6 +19,10 @@ use Callismart\DBPrism\Adapters\NullDBAdapter;
 use Callismart\DBPrism\Database;
 use Callismart\DBPrism\DBConfigDTO;
 use Callismart\Http\HttpClient;
+use Callismart\MailClient\Mailer;
+use Callismart\MailClient\Providers\EmailProviderInterface;
+use Callismart\MailClient\Providers\SMTPProvider;
+use Callismart\MailClient\Translation;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use SmartLicenseServer\Background\Queue\Adapters\JobStorageAdapterInterface;
@@ -32,6 +36,7 @@ use SmartLicenseServer\Core\CoreURLManager;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Core\URLManager;
+use SmartLicenseServer\Email\EmailProvidersRegistry;
 use SmartLicenseServer\Environment;
 use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\FileSystem\Adapters\DirectFileSystem;
@@ -173,6 +178,32 @@ final class HostContractTest extends TestCase {
 
 	public function test_environment_translator_becomes_the_global_translator() : void {
 		$this->assertSame( $this->host->container()->get( TranslatorInterface::class ), I18n::translator() );
+	}
+
+	public function test_mail_client_providers_resolve_through_the_registry() : void {
+		$registry = $this->host->container()->get( EmailProvidersRegistry::class );
+		$ids      = $registry->get_registered_ids();
+
+		$this->assertContains( 'smtp', $ids );
+		$this->assertCount( 8, $ids );
+
+		foreach ( $registry->all( true, true ) as $id => $provider ) {
+			$this->assertInstanceOf( EmailProviderInterface::class, $provider, $id );
+			$this->assertSame( $id, $provider::get_id() );
+		}
+
+		$this->assertInstanceOf( SMTPProvider::class, $registry->get_provider( 'smtp', false ) );
+		$this->assertInstanceOf( Mailer::class, $this->host->container()->get( Mailer::class ) );
+	}
+
+	public function test_mail_client_strings_use_the_app_translator() : void {
+		$translator = new Translator();
+		$translator->add_directory( TranslatorInterface::DEFAULT_DOMAIN, dirname( __DIR__, 2 ) . '/languages' );
+		$translator->set_locale( 'de_DE' );
+		I18n::set_translator( $translator );
+
+		$this->assertSame( 'Passwort', Translation::__( 'Password' ) );
+		$this->assertSame( smliser__( 'SMTP Host' ), Translation::__( 'SMTP Host' ) );
 	}
 
 	public function test_boot_runs() : void {

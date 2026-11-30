@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-29 19:00+0000\n"
+"POT-Creation-Date: 2026-11-30 07:57+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Français (France)\n"
 "Language: fr_FR\n"
@@ -131,7 +131,7 @@ msgstr "« %s » n’est pas un slug d’application valide."
 msgid "\"%s\" is not a valid app type."
 msgstr "« %s » n’est pas un type d’application valide."
 
-#: src/Email/RequestController.php:250
+#: src/Email/RequestController.php:251
 #, php-format
 msgid "\"%s\" is not a valid email address."
 msgstr "« %s » n’est pas une adresse e-mail valide."
@@ -750,7 +750,7 @@ msgstr "%s possède %d application(s), y compris celles dans la corbeille. Suppr
 msgid "%s renamed from \"%s\" to \"%s\"."
 msgstr "%s renommé de « %s » en « %s »."
 
-#: src/Email/EmailProvidersRegistry.php:118
+#: src/Email/EmailProvidersRegistry.php:117
 #, php-format
 msgid "%s requires %s on first bootstrap."
 msgstr "%s nécessite %s lors du premier amorçage."
@@ -770,7 +770,7 @@ msgstr "%s enregistré avec succès."
 msgid "%s settings reset successfully."
 msgstr "Paramètres de %s réinitialisés avec succès."
 
-#: src/Cache/CacheRequestController.php:80 src/Email/RequestController.php:203
+#: src/Cache/CacheRequestController.php:80 src/Email/RequestController.php:204
 #, php-format
 msgid "%s settings saved successfully."
 msgstr "Paramètres de %s enregistrés avec succès."
@@ -1095,7 +1095,7 @@ msgstr "Une référence de fournisseur nécessite un identifiant de fournisseur.
 msgid "A purchase request for this option from this email address is already awaiting review. You will get an email once it is reviewed."
 msgstr "Une demande d’achat pour cette option depuis cette adresse e-mail est déjà en attente d’examen. Vous recevrez un e-mail une fois qu’elle aura été examinée."
 
-#: src/Email/RequestController.php:243
+#: src/Email/RequestController.php:244
 msgid "A recipient email address is required to send a test email."
 msgstr "Une adresse e-mail de destinataire est requise pour envoyer un e-mail de test."
 
@@ -1202,7 +1202,7 @@ msgstr "Documentation de l’API"
 msgid "API Documentation: %s"
 msgstr "Documentation de l’API : %s"
 
-#: src/Email/Providers/BrevoProvider.php:61 src/Email/Providers/MailgunProvider.php:68 src/Email/Providers/ResendProvider.php:59 src/Email/Providers/SendGridProvider.php:59
+#: src/Email/MailClientTranslations.php:48
 msgid "API Key"
 msgstr "Clé API"
 
@@ -1214,7 +1214,7 @@ msgstr "Clé API générée"
 msgid "API Rate Limit (Per Minute)"
 msgstr "Limite de débit de l’API (par minute)"
 
-#: src/Email/Providers/MailgunProvider.php:80
+#: src/Email/MailClientTranslations.php:49
 msgid "API Region"
 msgstr "Région de l’API"
 
@@ -1238,19 +1238,19 @@ msgstr "ID de l’application"
 msgid "APP JSON Editor"
 msgstr "Éditeur JSON de l’application"
 
-#: src/Email/Providers/AmazonSESProvider.php:93
+#: src/Email/MailClientTranslations.php:50
 msgid "AWS Access Key ID"
 msgstr "ID de clé d’accès AWS"
 
-#: src/Email/Providers/AmazonSESProvider.php:105
+#: src/Email/MailClientTranslations.php:51
 msgid "AWS Region"
 msgstr "Région AWS"
 
-#: src/Email/Providers/AmazonSESProvider.php:99
+#: src/Email/MailClientTranslations.php:52
 msgid "AWS Secret Access Key"
 msgstr "Clé d’accès secrète AWS"
 
-#: src/Email/Providers/AmazonSESProvider.php:107
+#: src/Email/MailClientTranslations.php:53
 msgid "AWS region where your SES is configured. e.g. us-east-1"
 msgstr "Région AWS où votre SES est configuré, p. ex. us-east-1"
 
@@ -1703,6 +1703,14 @@ msgstr "Tous les statuts"
 msgid "All types"
 msgstr "Tous les types"
 
+#: src/Email/MailClientTranslations.php:54
+msgid "Allow Old TLS Versions"
+msgstr "Autoriser les anciennes versions de TLS"
+
+#: src/Email/MailClientTranslations.php:55
+msgid "Allow TLS 1.0 and 1.1 and weak ciphers, for old servers that support nothing newer. This is less secure; use it only when the connection fails otherwise."
+msgstr "Autorise TLS 1.0 et 1.1 ainsi que des algorithmes de chiffrement faibles, pour les anciens serveurs qui ne prennent rien en charge de plus récent. C’est moins sûr ; utilisez-le uniquement si la connexion échoue autrement."
+
 #: src/Console/Traits/CommandHelpTrait.php:73
 msgid "Allow running as root (not recommended)"
 msgstr "Autoriser l’exécution en tant que root (déconseillé)"
@@ -1719,7 +1727,7 @@ msgstr "Déjà déconnecté"
 msgid "Also email this note to the buyer ("
 msgstr "Envoyer aussi cette note par e-mail à l’acheteur ("
 
-#: src/Email/Providers/AmazonSESProvider.php:80
+#: src/Email/MailClientTranslations.php:56
 msgid "Amazon SES"
 msgstr "Amazon SES"
 
@@ -2320,6 +2328,10 @@ msgstr "Tentatives"
 msgid "Authentication Challenges"
 msgstr "Défis d’authentification"
 
+#: src/Email/MailClientTranslations.php:57
+msgid "Authentication Method"
+msgstr "Méthode d’authentification"
+
 #: src/Admin/ContentHandlers/OptionsPage.php:655
 msgid "Authentication URL prefix"
 msgstr "Préfixe d’URL d’authentification"
@@ -2388,6 +2400,10 @@ msgstr "Auteur :"
 msgid "Auto Calc"
 msgstr "Calcul auto"
 
+#: src/Email/MailClientTranslations.php:58
+msgid "Automatic"
+msgstr "Automatique"
+
 #: src/Admin/ContentHandlers/OptionsPage.php:588
 msgid "Automatic (browser language)"
 msgstr "Automatique (langue du navigateur)"
@@ -2443,6 +2459,10 @@ msgstr ""
 #: src/Environments/Application/Update/UpdateService.php:636
 msgid "Automatic updates on this site install security releases only, so this release will not be installed automatically."
 msgstr "Sur ce site, les mises à jour automatiques n’installent que les versions de sécurité ; cette version ne sera donc pas installée automatiquement."
+
+#: src/Email/MailClientTranslations.php:59
+msgid "Automatic uses the best method the server offers. Choose XOAUTH2 to log in with an OAuth 2.0 access token instead of a password."
+msgstr "Automatique utilise la meilleure méthode proposée par le serveur. Choisissez XOAUTH2 pour vous connecter avec un jeton d’accès OAuth 2.0 au lieu d’un mot de passe."
 
 #: themes/default/templates/pages/client/settings.php:58
 msgid "Automatic uses the site language, or your browser's language when the site has none."
@@ -2673,6 +2693,10 @@ msgstr "Par défaut, les tâches planifiées et les jobs en file d’attente pat
 msgid "Bypass link"
 msgstr "Lien de contournement"
 
+#: src/Email/MailClientTranslations.php:60
+msgid "CA Certificate File"
+msgstr "Fichier de certificat de l’AC"
+
 #: src/Exceptions/RequestException.php:112
 msgid "CSRF Verification Failed"
 msgstr "Échec de la vérification CSRF"
@@ -2744,15 +2768,15 @@ msgstr "Annulé le"
 msgid "Cannot reuse old password, please use new ones."
 msgstr "Impossible de réutiliser un ancien mot de passe, veuillez en utiliser un nouveau."
 
-#: src/Email/Providers/PHPMailProvider.php:76
+#: src/Email/MailClientTranslations.php:61
 msgid "Cannot send email. No valid \"to\" recipient was provided."
 msgstr "Impossible d’envoyer l’e-mail. Aucun destinataire « to » valide n’a été fourni."
 
-#: src/Email/Providers/PHPMailProvider.php:68
+#: src/Email/MailClientTranslations.php:62
 msgid "Cannot send email. The function \"mail()\" does not exist."
 msgstr "Impossible d’envoyer l’e-mail. La fonction « mail() » n’existe pas."
 
-#: src/Email/Providers/PHPMailProvider.php:85
+#: src/Email/MailClientTranslations.php:63
 msgid "Cannot send email. The resolved \"from\" address is invalid."
 msgstr "Impossible d’envoyer l’e-mail. L’adresse « from » résolue n’est pas valide."
 
@@ -2868,6 +2892,10 @@ msgstr "Vérifiez l’accès HTTPS sortant, la résolution DNS et le paquet de c
 #, php-format
 msgid "Check that the cron job or external service still runs. %s shows each runner's last run and the configuration for this server."
 msgstr "Vérifiez que la tâche cron ou le service externe s’exécute toujours. %s affiche la dernière exécution de chaque exécuteur et la configuration pour ce serveur."
+
+#: src/Email/MailClientTranslations.php:64
+msgid "Check that the server certificate is valid and matches the host. Turn this off only for a trusted server with a self-signed certificate."
+msgstr "Vérifie que le certificat du serveur est valide et correspond à l’hôte. Désactivez cette option uniquement pour un serveur de confiance doté d’un certificat auto-signé."
 
 #: src/Admin/ActionHandlers/SystemManagement.php:226
 msgid "Check that the server firewall allows outbound HTTPS traffic and that DNS resolves the host."
@@ -3234,7 +3262,7 @@ msgstr "Rédiger un nouveau message"
 msgid "Configuration"
 msgstr "Configuration"
 
-#: src/Email/Providers/AmazonSESProvider.php:130
+#: src/Email/MailClientTranslations.php:65
 msgid "Configuration Set Name"
 msgstr "Nom du jeu de configuration"
 
@@ -3327,7 +3355,7 @@ msgstr "Connecté. Vos paramètres de base de données ont été enregistrés."
 msgid "Connecting&hellip;"
 msgstr "Connexion&hellip;"
 
-#: src/Email/Providers/SMTPProvider.php:185
+#: src/Email/MailClientTranslations.php:66
 msgid "Connection Timeout (seconds)"
 msgstr "Délai de connexion (secondes)"
 
@@ -3460,6 +3488,18 @@ msgstr "Vérification impossible : %s"
 msgid "Could not connect to Redis at %s:%d. Check that the server is running and the host/port are correct."
 msgstr "Impossible de se connecter à Redis sur %s:%d. Vérifiez que le serveur fonctionne et que l’hôte/le port sont corrects."
 
+#. translators: 1: host, 2: port
+#: src/Email/MailClientTranslations.php:68
+#, php-format
+msgid "Could not connect to the SMTP server %1$s:%2$d."
+msgstr "Impossible de se connecter au serveur SMTP %1$s:%2$d."
+
+#. translators: 1: host, 2: port, 3: error details from the system
+#: src/Email/MailClientTranslations.php:70
+#, php-format
+msgid "Could not connect to the SMTP server %1$s:%2$d: %3$s"
+msgstr "Impossible de se connecter au serveur SMTP %1$s:%2$d : %3$s"
+
 #: src/Environments/Application/Update/Updater.php:741
 #, php-format
 msgid "Could not create %s; check the permissions of the application folder."
@@ -3590,6 +3630,10 @@ msgstr "Impossible d’écrire l’enregistrement du paquet ; vérifiez les auto
 #, php-format
 msgid "Could not write to Memcached at %s:%d (result: %s). Check that the server is running and accepting connections."
 msgstr "Impossible d’écrire dans Memcached sur %s:%d (résultat : %s). Vérifiez que le serveur fonctionne et accepte les connexions."
+
+#: src/Email/MailClientTranslations.php:71
+msgid "Could not write to the SMTP server: the connection was lost."
+msgstr "Impossible d’écrire vers le serveur SMTP : la connexion a été perdue."
 
 #: templates/admin/contents/repository/edit-software.php:94
 msgid "Cover"
@@ -3956,31 +4000,31 @@ msgstr "Nombre d’activations autorisées par défaut par clé de licence."
 msgid "Default number of days a newly generated license remains valid when no expiration date is specified."
 msgstr "Nombre de jours par défaut pendant lesquels une nouvelle licence reste valide lorsqu’aucune date d’expiration n’est précisée."
 
-#: src/Email/Providers/SendGridProvider.php:73
+#: src/Email/MailClientTranslations.php:72
 msgid "Default sender display name."
 msgstr "Nom d’affichage de l’expéditeur par défaut."
 
-#: src/Email/Providers/PostmarkProvider.php:67
+#: src/Email/MailClientTranslations.php:73
 msgid "Default sender email address(Must be a verified Sender Signature in Postmark). Leave blank to use the global from email."
 msgstr "Adresse e-mail de l’expéditeur par défaut (doit être une signature d’expéditeur vérifiée dans Postmark). Laissez vide pour utiliser l’adresse d’expédition globale."
 
-#: src/Email/Providers/ResendProvider.php:67
+#: src/Email/MailClientTranslations.php:74
 msgid "Default sender email address(Must be from a verified domain in Resend). Leave blank to use the global from email."
 msgstr "Adresse e-mail de l’expéditeur par défaut (doit provenir d’un domaine vérifié dans Resend). Laissez vide pour utiliser l’adresse d’expédition globale."
 
-#: src/Email/Providers/AmazonSESProvider.php:120
+#: src/Email/MailClientTranslations.php:75
 msgid "Default sender email address(must be verified in Amazon SES). Leave blank to use the global from email."
 msgstr "Adresse e-mail de l’expéditeur par défaut (doit être vérifiée dans Amazon SES). Laissez vide pour utiliser l’adresse d’expédition globale."
 
-#: src/Email/Providers/PHPMailProvider.php:43
+#: src/Email/MailClientTranslations.php:76
 msgid "Default sender email address."
 msgstr "Adresse e-mail de l’expéditeur par défaut."
 
-#: src/Email/Providers/SendGridProvider.php:67
+#: src/Email/MailClientTranslations.php:77
 msgid "Default sender email. Must be a verified sender identity in SendGrid."
 msgstr "E-mail de l’expéditeur par défaut. Doit être une identité d’expéditeur vérifiée dans SendGrid."
 
-#: src/Email/Providers/PHPMailProvider.php:49
+#: src/Email/MailClientTranslations.php:78
 msgid "Default sender name."
 msgstr "Nom de l’expéditeur par défaut."
 
@@ -4573,7 +4617,7 @@ msgstr "P. ex. aucun paiement correspondant à ce justificatif n’a été reçu
 msgid "E.g. the transfer ID or the name the payment was made in."
 msgstr "P. ex. l’ID du virement ou le nom au nom duquel le paiement a été effectué."
 
-#: src/Email/Providers/SMTPProvider.php:192
+#: src/Email/MailClientTranslations.php:79
 msgid "EHLO Hostname"
 msgstr "Nom d’hôte EHLO"
 
@@ -4848,7 +4892,7 @@ msgstr "Activé"
 msgid "Encoded characters are not allowed."
 msgstr "Les caractères encodés ne sont pas autorisés."
 
-#: src/Email/Providers/SMTPProvider.php:147
+#: src/Email/MailClientTranslations.php:80
 msgid "Encryption"
 msgstr "Chiffrement"
 
@@ -5257,7 +5301,7 @@ msgstr "Impossible d’enregistrer le modèle. Veuillez réessayer."
 msgid "Failed to save the bulk message."
 msgstr "Impossible d’enregistrer le message groupé."
 
-#: src/Email/Providers/PHPMailProvider.php:97
+#: src/Email/MailClientTranslations.php:81
 msgid "Failed to send email via PHP mail()."
 msgstr "Impossible d’envoyer l’e-mail via mail() de PHP."
 
@@ -5525,8 +5569,7 @@ msgstr "Foire aux questions"
 msgid "From"
 msgstr "De"
 
-#: src/Email/Providers/AmazonSESProvider.php:118 src/Email/Providers/BrevoProvider.php:67 src/Email/Providers/MailgunProvider.php:90 src/Email/Providers/PHPMailProvider.php:41
-#: src/Email/Providers/PostmarkProvider.php:65 src/Email/Providers/ResendProvider.php:65 src/Email/Providers/SMTPProvider.php:171 src/Email/Providers/SendGridProvider.php:65
+#: src/Email/MailClientTranslations.php:82
 msgid "From Email"
 msgstr "E-mail d’expédition"
 
@@ -5534,8 +5577,7 @@ msgstr "E-mail d’expédition"
 msgid "From File"
 msgstr "Depuis un fichier"
 
-#: src/Email/Providers/AmazonSESProvider.php:124 src/Email/Providers/BrevoProvider.php:73 src/Email/Providers/MailgunProvider.php:96 src/Email/Providers/PHPMailProvider.php:47
-#: src/Email/Providers/PostmarkProvider.php:71 src/Email/Providers/ResendProvider.php:71 src/Email/Providers/SMTPProvider.php:178 src/Email/Providers/SendGridProvider.php:71
+#: src/Email/MailClientTranslations.php:83
 msgid "From Name"
 msgstr "Nom d’expéditeur"
 
@@ -5825,7 +5867,7 @@ msgstr "Attestation d’hébergement"
 msgid "Hosting panel cron job"
 msgstr "Tâche cron du panneau d’hébergement"
 
-#: src/Email/Providers/SMTPProvider.php:194
+#: src/Email/MailClientTranslations.php:84
 msgid "Hostname sent in the EHLO command. Must be an FQDN or IP literal like [1.2.3.4]. Leave blank to auto-detect."
 msgstr "Nom d’hôte envoyé dans la commande EHLO. Doit être un FQDN ou une adresse IP littérale comme [1.2.3.4]. Laissez vide pour une détection automatique."
 
@@ -6441,7 +6483,7 @@ msgstr "Signature du jeton de téléchargement invalide."
 msgid "Invalid duration"
 msgstr "Durée invalide"
 
-#: src/Email/RequestController.php:57 src/Email/RequestController.php:130 src/Email/RequestController.php:259
+#: src/Email/RequestController.php:58 src/Email/RequestController.php:131 src/Email/RequestController.php:260
 msgid "Invalid email provider."
 msgstr "Fournisseur d’e-mail invalide."
 
@@ -7340,7 +7382,7 @@ msgstr "Pression mémoire"
 msgid "Message ID"
 msgstr "ID du message"
 
-#: src/Email/Providers/PostmarkProvider.php:77
+#: src/Email/MailClientTranslations.php:85
 msgid "Message Stream"
 msgstr "Flux de messages"
 
@@ -7605,6 +7647,10 @@ msgstr "Nommez l’artefact tel qu’il sera téléchargé."
 msgid "Name the extension (its slug)."
 msgstr "Nommez l’extension (son slug)."
 
+#: src/Email/MailClientTranslations.php:86
+msgid "Name the server certificate is issued to, when it differs from the SMTP host (for example when connecting by IP address). Leave blank to use the host."
+msgstr "Nom pour lequel le certificat du serveur a été émis, s’il diffère de l’hôte SMTP (par exemple lors d’une connexion par adresse IP). Laissez vide pour utiliser l’hôte."
+
 #: src/Admin/ActionHandlers/ThemeManagement.php:284
 msgid "Name the theme (its slug)."
 msgstr "Nommez le thème (son slug)."
@@ -7738,7 +7784,7 @@ msgstr "Mois suivant"
 msgid "Next page"
 msgstr "Page suivante"
 
-#: assets/js/admin/core.js:1147 assets/js/admin/core.js:1874
+#: src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:1147 assets/js/admin/core.js:1874
 msgid "No"
 msgstr "Non"
 
@@ -8126,7 +8172,7 @@ msgstr "Non — repli sur un cache en mémoire (tableau)"
 msgid "No, Cancel"
 msgstr "Non, annuler"
 
-#: src/Environments/Application/Health/SystemHealth.php:499
+#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:499
 msgid "None"
 msgstr "Aucun"
 
@@ -8350,10 +8396,6 @@ msgstr "Proposé par la plupart des offres d’hébergement."
 msgid "Offered by you"
 msgstr "Proposées par vous"
 
-#: src/Email/Providers/SMTPProvider.php:545
-msgid "Offered mechanisms: "
-msgstr "Mécanismes proposés : "
-
 #. translators: 1: who the app is offered to, 2: date.
 #: themes/default/templates/pages/client/app.php:294
 #, php-format
@@ -8501,7 +8543,7 @@ msgstr "Opérations"
 msgid "Option"
 msgstr "Option"
 
-#: src/Email/Providers/AmazonSESProvider.php:132
+#: src/Email/MailClientTranslations.php:89
 msgid "Optional SES configuration set for tracking and event publishing."
 msgstr "Jeu de configuration SES facultatif pour le suivi et la publication d’événements."
 
@@ -8675,7 +8717,7 @@ msgstr "La propriété de {{app_name}} a été transférée à {{new_owner}}. Vo
 msgid "PDO Core"
 msgstr "PDO Core"
 
-#: src/Email/Providers/PHPMailProvider.php:34 src/Email/Templates/System/TestEmail.php:151
+#: src/Email/MailClientTranslations.php:90 src/Email/Templates/System/TestEmail.php:151
 msgid "PHP Mail"
 msgstr "PHP Mail"
 
@@ -8843,7 +8885,7 @@ msgstr "La connexion par clé d’accès a été annulée."
 msgid "Passkeys"
 msgstr "Clés d’accès"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:193 src/Cache/Adapters/RedisCacheAdapter.php:437 src/Email/Providers/SMTPProvider.php:165 src/Environments/Application/Installation/InstallerPage.php:375
+#: src/Admin/ContentHandlers/AccessControlPage.php:193 src/Cache/Adapters/RedisCacheAdapter.php:437 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
 #: themes/default/templates/pages/auth/sign-in.php:29 themes/default/templates/pages/auth/sign-up.php:34 themes/default/templates/pages/client/security.php:32
 msgid "Password"
 msgstr "Mot de passe"
@@ -8904,6 +8946,10 @@ msgstr "Collez ou saisissez du JSON"
 #: assets/js/admin/json-editor.js:1971
 msgid "Pasted from clipboard"
 msgstr "Collé depuis le presse-papiers"
+
+#: src/Email/MailClientTranslations.php:92
+msgid "Path on this server to a PEM file with the CA that signed the SMTP server certificate, for servers that use a private CA. Leave blank to use the system CA store."
+msgstr "Chemin, sur ce serveur, d’un fichier PEM contenant l’AC qui a signé le certificat du serveur SMTP, pour les serveurs qui utilisent une AC privée. Laissez vide pour utiliser le magasin d’AC du système."
 
 #: templates/admin/contents/system/maintenance.php:97
 msgid "Paused until maintenance ends."
@@ -9137,7 +9183,7 @@ msgstr "Faible"
 msgid "Poppler (pdftoppm) is not installed."
 msgstr "Poppler (pdftoppm) n’est pas installé."
 
-#: src/Cache/Adapters/MemcachedCacheAdapter.php:416 src/Cache/Adapters/RedisCacheAdapter.php:430 src/Email/Providers/SMTPProvider.php:141 src/Environments/Application/Installation/InstallerPage.php:237
+#: src/Cache/Adapters/MemcachedCacheAdapter.php:416 src/Cache/Adapters/RedisCacheAdapter.php:430 src/Email/MailClientTranslations.php:93 src/Environments/Application/Installation/InstallerPage.php:237
 msgid "Port"
 msgstr "Port"
 
@@ -9150,7 +9196,7 @@ msgstr "Le port %d est déjà utilisé sur %s."
 msgid "PostgreSQL (PDO)"
 msgstr "PostgreSQL (PDO)"
 
-#: src/Email/Providers/PostmarkProvider.php:79
+#: src/Email/MailClientTranslations.php:94
 msgid "Postmark message stream ID. Defaults to \"outbound\" if not specified."
 msgstr "ID du flux de messages Postmark. « outbound » par défaut si non précisé."
 
@@ -9340,7 +9386,7 @@ msgstr "Fournisseur"
 msgid "Provider ID"
 msgstr "ID du fournisseur"
 
-#: src/Email/RequestController.php:121 src/Email/RequestController.php:236
+#: src/Email/RequestController.php:122 src/Email/RequestController.php:237
 msgid "Provider ID is required."
 msgstr "L’ID du fournisseur est requis."
 
@@ -10272,45 +10318,93 @@ msgstr "La lecture de test du cache d’exécution a renvoyé des données inatt
 msgid "Runtime cache probe write failed unexpectedly."
 msgstr "L’écriture de test du cache d’exécution a échoué de manière inattendue."
 
-#: src/Email/Providers/SMTPProvider.php:135
+#: src/Email/MailClientTranslations.php:95
 msgid "SMTP Host"
 msgstr "Hôte SMTP"
 
-#: src/Email/Providers/SMTPProvider.php:167
-msgid "SMTP password. Leave blank for open relay."
-msgstr "Mot de passe SMTP. Laissez vide pour un relais ouvert."
+#. translators: 1: authentication method, 2: server reply
+#: src/Email/MailClientTranslations.php:97
+#, php-format
+msgid "SMTP login (%1$s) failed: %2$s"
+msgstr "Échec de la connexion SMTP (%1$s) : %2$s"
 
-#: src/Email/Providers/SMTPProvider.php:137
+#: src/Email/MailClientTranslations.php:98
+msgid "SMTP password, or the OAuth 2.0 access token for XOAUTH2. Leave blank for open relay."
+msgstr "Mot de passe SMTP, ou le jeton d’accès OAuth 2.0 pour XOAUTH2. Laissez vide pour un relais ouvert."
+
+#: src/Email/MailClientTranslations.php:99
 msgid "SMTP server hostname. e.g. smtp.gmail.com"
 msgstr "Nom d’hôte du serveur SMTP, p. ex. smtp.gmail.com"
 
-#: src/Email/Providers/SMTPProvider.php:161
+#: src/Email/MailClientTranslations.php:100
 msgid "SMTP username. Leave blank for open relay."
 msgstr "Nom d’utilisateur SMTP. Laissez vide pour un relais ouvert."
 
-#: src/Email/Providers/SMTPProvider.php:390
-msgid "SMTPProvider: STARTTLS negotiation failed."
-msgstr "SMTPProvider : échec de la négociation STARTTLS."
+#. translators: %s: comma-separated list of allowed values
+#: src/Email/MailClientTranslations.php:102
+#, php-format
+msgid "SMTPProvider: \"auth_mechanism\" must be one of: %s."
+msgstr "SMTPProvider : « auth_mechanism » doit être l’une des valeurs suivantes : %s."
 
-#: src/Email/Providers/SMTPProvider.php:383
+#. translators: %s: comma-separated list of allowed values
+#: src/Email/MailClientTranslations.php:104
+#, php-format
+msgid "SMTPProvider: \"encryption\" must be one of: %s."
+msgstr "SMTPProvider : « encryption » doit être l’une des valeurs suivantes : %s."
+
+#: src/Email/MailClientTranslations.php:105
+msgid "SMTPProvider: \"helo_hostname\" must be a fully qualified host name or an IP literal like [1.2.3.4]."
+msgstr "SMTPProvider : « helo_hostname » doit être un nom d’hôte pleinement qualifié ou une adresse IP littérale comme [1.2.3.4]."
+
+#: src/Email/MailClientTranslations.php:106
+msgid "SMTPProvider: \"host\" is required."
+msgstr "SMTPProvider : « host » est obligatoire."
+
+#: src/Email/MailClientTranslations.php:107
+msgid "SMTPProvider: \"host\" must be a host name or IP address, without a scheme or port."
+msgstr "SMTPProvider : « host » doit être un nom d’hôte ou une adresse IP, sans schéma ni port."
+
+#: src/Email/MailClientTranslations.php:108
+msgid "SMTPProvider: \"port\" must be between 1 and 65535."
+msgstr "SMTPProvider : « port » doit être compris entre 1 et 65535."
+
+#: src/Email/MailClientTranslations.php:109
+msgid "SMTPProvider: \"tls_peer_name\" must be a host name."
+msgstr "SMTPProvider : « tls_peer_name » doit être un nom d’hôte."
+
+#: src/Email/MailClientTranslations.php:110
 msgid "SMTPProvider: STARTTLS requested but server did not advertise STARTTLS capability."
 msgstr "SMTPProvider : STARTTLS demandé, mais le serveur n’a pas annoncé la prise en charge de STARTTLS."
 
-#: src/Email/Providers/SMTPProvider.php:869
-msgid "SMTPProvider: connection closed unexpectedly while reading response."
-msgstr "SMTPProvider : connexion fermée de manière inattendue pendant la lecture de la réponse."
+#: src/Email/MailClientTranslations.php:111
+msgid "SMTPProvider: a valid \"from_email\" is required."
+msgstr "SMTPProvider : une adresse « from_email » valide est obligatoire."
 
-#: src/Email/Providers/SMTPProvider.php:834
-msgid "SMTPProvider: failed to write to socket."
-msgstr "SMTPProvider : échec de l’écriture sur le socket."
+#: src/Email/MailClientTranslations.php:112
+msgid "SMTPProvider: at least one recipient is required."
+msgstr "SMTPProvider : au moins un destinataire est obligatoire."
 
-#: src/Email/Providers/SMTPProvider.php:544
-msgid "SMTPProvider: server does not support AUTH PLAIN or AUTH LOGIN. "
-msgstr "SMTPProvider : le serveur ne prend en charge ni AUTH PLAIN ni AUTH LOGIN. "
+#. translators: %s: email address
+#: src/Email/MailClientTranslations.php:114
+#, php-format
+msgid "SMTPProvider: invalid envelope sender address \"%s\"."
+msgstr "SMTPProvider : adresse d’expéditeur d’enveloppe non valide « %s »."
 
-#: src/Email/Providers/SMTPProvider.php:897
+#. translators: %s: email address
+#: src/Email/MailClientTranslations.php:116
+#, php-format
+msgid "SMTPProvider: invalid recipient address \"%s\"."
+msgstr "SMTPProvider : adresse de destinataire non valide « %s »."
+
+#: src/Email/MailClientTranslations.php:117
 msgid "SMTPProvider: server response exceeded maximum line limit."
 msgstr "SMTPProvider : la réponse du serveur a dépassé la limite maximale de lignes."
+
+#. translators: %s: file path
+#: src/Email/MailClientTranslations.php:119
+#, php-format
+msgid "SMTPProvider: the CA certificate file \"%s\" does not exist or cannot be read."
+msgstr "SMTPProvider : le fichier de certificat de l’AC « %s » n’existe pas ou ne peut pas être lu."
 
 #: src/Environments/Application/Health/SystemHealth.php:639
 msgid "SQLite (PDO)"
@@ -10341,6 +10435,10 @@ msgstr "La lecture de test SQLite a renvoyé une valeur inattendue."
 #: src/Cache/Adapters/SQLiteCacheAdapter.php:655
 msgid "SQLite probe write failed."
 msgstr "Échec de l’écriture de test SQLite."
+
+#: src/Email/MailClientTranslations.php:120
+msgid "SSL: encrypted from the start, usually port 465. STARTTLS: upgrades a plain connection, usually port 587 or 25. TLS: SSL on port 465, STARTTLS on any other port."
+msgstr "SSL : chiffré dès le début, généralement le port 465. STARTTLS : chiffre une connexion en clair, généralement le port 587 ou 25. TLS : SSL sur le port 465, STARTTLS sur tout autre port."
 
 #: templates/admin/contents/accounts/access-control-form.php:270 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:41
 #: templates/admin/contents/options/index.php:31 templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/options/routing.php:42 templates/admin/contents/system/updates.php:248
@@ -10406,7 +10504,7 @@ msgstr "Enregistrez pour utiliser ce favicon."
 msgid "Saved"
 msgstr "Enregistré"
 
-#: src/Email/RequestController.php:85
+#: src/Email/RequestController.php:86
 msgid "Saved successfully."
 msgstr "Enregistré avec succès."
 
@@ -10769,11 +10867,11 @@ msgstr "Envoyez le secret de site de ce domaine dans l’en-tête %s."
 msgid "Send verification code"
 msgstr "Envoyer le code de vérification"
 
-#: src/Email/Providers/AmazonSESProvider.php:126 src/Email/Providers/ResendProvider.php:73
+#: src/Email/MailClientTranslations.php:121
 msgid "Sender display name. Leave blank to use the global from name"
 msgstr "Nom d’affichage de l’expéditeur. Laissez vide pour utiliser le nom d’expéditeur global"
 
-#: src/Email/Providers/BrevoProvider.php:75 src/Email/Providers/MailgunProvider.php:98 src/Email/Providers/PostmarkProvider.php:73 src/Email/Providers/SMTPProvider.php:180
+#: src/Email/MailClientTranslations.php:122
 msgid "Sender display name. Leave blank to use the global from name."
 msgstr "Nom d’affichage de l’expéditeur. Laissez vide pour utiliser le nom d’expéditeur global."
 
@@ -10781,11 +10879,11 @@ msgstr "Nom d’affichage de l’expéditeur. Laissez vide pour utiliser le nom 
 msgid "Sender email address used in outgoing emails when the active provider does not have a From Email configured."
 msgstr "Adresse e-mail d’expéditeur utilisée pour les e-mails sortants lorsque le fournisseur actif n’a pas d’adresse d’expéditeur configurée."
 
-#: src/Email/Providers/BrevoProvider.php:69
+#: src/Email/MailClientTranslations.php:123
 msgid "Sender email address(must be a verified sender in Brevo). Leave blank to use the global from email."
 msgstr "Adresse e-mail de l’expéditeur (doit être un expéditeur vérifié dans Brevo). Laissez vide pour utiliser l’adresse d’expéditeur globale."
 
-#: src/Email/Providers/MailgunProvider.php:92 src/Email/Providers/SMTPProvider.php:173
+#: src/Email/MailClientTranslations.php:124
 msgid "Sender email address. Leave blank to use the global from email."
 msgstr "Adresse e-mail de l’expéditeur. Laissez vide pour utiliser l’adresse d’expéditeur globale."
 
@@ -10793,7 +10891,7 @@ msgstr "Adresse e-mail de l’expéditeur. Laissez vide pour utiliser l’adress
 msgid "Sender name used in outgoing emails when the active provider does not have a From Name configured."
 msgstr "Nom d’expéditeur utilisé pour les e-mails sortants lorsque le fournisseur actif n’a pas de nom d’expéditeur configuré."
 
-#: src/Email/Providers/MailgunProvider.php:74
+#: src/Email/MailClientTranslations.php:125
 msgid "Sending Domain"
 msgstr "Domaine d’envoi"
 
@@ -11009,7 +11107,7 @@ msgstr "Envoyé avec la licence."
 msgid "Sent with the one-time code used to sign in, or to enable or disable email two-factor authentication."
 msgstr "Envoyé avec le code à usage unique utilisé pour se connecter, ou pour activer ou désactiver l’authentification à deux facteurs par e-mail."
 
-#: src/Email/Providers/PostmarkProvider.php:59
+#: src/Email/MailClientTranslations.php:126
 msgid "Server API Token"
 msgstr "Jeton d’API du serveur"
 
@@ -11024,10 +11122,6 @@ msgstr "Adresse du serveur"
 #: src/Background/BackgroundSetup.php:226
 msgid "Server cron and queue worker"
 msgstr "Cron du serveur et worker de file d’attente"
-
-#: src/Email/Providers/SMTPProvider.php:907
-msgid "Server said: "
-msgstr "Réponse du serveur : "
 
 #: assets/js/globals.js:350
 msgid "Server unreachable (DNS or Connection Refused)."
@@ -11324,9 +11418,11 @@ msgstr "Slug modifié en %s."
 msgid "Smart License Server"
 msgstr "Smart License Server"
 
-#: src/Email/Providers/SMTPProvider.php:187
-msgid "Socket connection timeout. Default: "
-msgstr "Délai de connexion du socket. Par défaut : "
+#. translators: %d: default timeout in seconds
+#: src/Email/MailClientTranslations.php:128
+#, php-format
+msgid "Socket connection timeout. Default: %d seconds."
+msgstr "Délai de connexion du socket. Par défaut : %d secondes."
 
 #: src/Admin/ContentHandlers/DashboardPage.php:312 src/Admin/ContentHandlers/DashboardPage.php:406 src/HostedApps/HostedAppsRegistry.php:464
 msgid "Software"
@@ -11750,6 +11846,10 @@ msgstr "Alerte système — {{app_name}}"
 msgid "System Diagnostics"
 msgstr "Diagnostic du système"
 
+#: src/Email/MailClientTranslations.php:129
+msgid "TLS Certificate Name"
+msgstr "Nom du certificat TLS"
+
 #: src/Environments/Application/Installation/InstallerPage.php:277
 msgid "Table prefix"
 msgstr "Préfixe des tables"
@@ -11826,7 +11926,7 @@ msgstr "E-mail de test — votre fournisseur d’e-mail fonctionne"
 msgid "Test connection and continue"
 msgstr "Tester la connexion et continuer"
 
-#: src/Email/RequestController.php:273
+#: src/Email/RequestController.php:274
 #, php-format
 msgid "Test email sent successfully to %s via %s."
 msgstr "E-mail de test envoyé avec succès à %s via %s."
@@ -12181,10 +12281,70 @@ msgstr "L’API REST nécessite une connexion sécurisée (HTTPS)."
 msgid "The Redis extension is not available on this server."
 msgstr "L’extension Redis n’est pas disponible sur ce serveur."
 
+#: src/Email/MailClientTranslations.php:130
+msgid "The SMTP server closed the connection."
+msgstr "Le serveur SMTP a fermé la connexion."
+
+#. translators: 1: authentication method, 2: comma-separated methods the server offers
+#: src/Email/MailClientTranslations.php:132
+#, php-format
+msgid "The SMTP server does not offer %1$s authentication. It offers: %2$s."
+msgstr "Le serveur SMTP ne propose pas l’authentification %1$s. Il propose : %2$s."
+
+#. translators: %s: comma-separated methods the server offers
+#: src/Email/MailClientTranslations.php:134
+#, php-format
+msgid "The SMTP server offers none of the supported login methods (PLAIN, LOGIN, CRAM-MD5, XOAUTH2). It offers: %s."
+msgstr "Le serveur SMTP ne propose aucune des méthodes de connexion prises en charge (PLAIN, LOGIN, CRAM-MD5, XOAUTH2). Il propose : %s."
+
+#. translators: %s: comma-separated methods the server offers
+#: src/Email/MailClientTranslations.php:136
+#, php-format
+msgid "The SMTP server only offers OAuth 2.0 login (%s). Set the authentication method to XOAUTH2 and use an access token as the password."
+msgstr "Le serveur SMTP ne propose que la connexion OAuth 2.0 (%s). Choisissez la méthode d’authentification XOAUTH2 et utilisez un jeton d’accès comme mot de passe."
+
+#. translators: %s: server reply
+#: src/Email/MailClientTranslations.php:138
+#, php-format
+msgid "The SMTP server refused the connection: %s"
+msgstr "Le serveur SMTP a refusé la connexion : %s"
+
+#. translators: 1: the SMTP command or step, 2: server reply
+#: src/Email/MailClientTranslations.php:140
+#, php-format
+msgid "The SMTP server rejected %1$s: %2$s"
+msgstr "Le serveur SMTP a rejeté %1$s : %2$s"
+
+#. translators: %s: server reply
+#: src/Email/MailClientTranslations.php:142
+#, php-format
+msgid "The SMTP server rejected the message: %s"
+msgstr "Le serveur SMTP a rejeté le message : %s"
+
+#: src/Email/MailClientTranslations.php:143
+msgid "The SMTP server sent a reply line that is too long."
+msgstr "Le serveur SMTP a envoyé une ligne de réponse trop longue."
+
+#. translators: %s: the line the server sent
+#: src/Email/MailClientTranslations.php:145
+#, php-format
+msgid "The SMTP server sent an invalid reply: %s"
+msgstr "Le serveur SMTP a envoyé une réponse non valide : %s"
+
 #: src/Cache/Adapters/SQLiteCacheAdapter.php:551
 #, php-format
 msgid "The SQLite database file name(default: %s)."
 msgstr "Nom du fichier de base de données SQLite (par défaut : %s)."
+
+#: src/Email/MailClientTranslations.php:146
+msgid "The TLS handshake with the SMTP server failed."
+msgstr "La négociation TLS avec le serveur SMTP a échoué."
+
+#. translators: %s: error details from OpenSSL
+#: src/Email/MailClientTranslations.php:148
+#, php-format
+msgid "The TLS handshake with the SMTP server failed: %s"
+msgstr "La négociation TLS avec le serveur SMTP a échoué : %s"
 
 #: assets/js/admin/json-editor.js:1660
 msgid "The URL must return a valid JSON response. CORS must be enabled on the server."
@@ -12534,7 +12694,7 @@ msgstr "Les paramètres de base de données du fichier .env ne sont pas valides.
 msgid "The database user you created and gave access to this database."
 msgstr "L’utilisateur de base de données que vous avez créé et auquel vous avez donné accès à cette base."
 
-#: src/Email/RequestController.php:50
+#: src/Email/RequestController.php:51
 msgid "The default mailer is required."
 msgstr "Le service d’envoi par défaut est requis."
 
@@ -12542,11 +12702,11 @@ msgstr "Le service d’envoi par défaut est requis."
 msgid "The default maintenance notice."
 msgstr "L’avis de maintenance par défaut."
 
-#: src/Email/RequestController.php:74
+#: src/Email/RequestController.php:75
 msgid "The default sender email is required"
 msgstr "L’adresse e-mail d’expéditeur par défaut est requise"
 
-#: src/Email/RequestController.php:67
+#: src/Email/RequestController.php:68
 msgid "The default sender name is required"
 msgstr "Le nom d’expéditeur par défaut est requis"
 
@@ -12768,7 +12928,7 @@ msgstr "Le processus de finalisation n’a pas pu être lancé."
 msgid "The folder that holds the database file. Leave empty to use the application&rsquo;s storage folder. Keep it outside your public web folder."
 msgstr "Le dossier contenant le fichier de base de données. Laissez vide pour utiliser le dossier de stockage de l’application. Placez-le en dehors de votre dossier web public."
 
-#: src/Cache/CacheRequestController.php:367 src/Email/RequestController.php:174
+#: src/Cache/CacheRequestController.php:367 src/Email/RequestController.php:175
 #, php-format
 msgid "The following fields are required: %s."
 msgstr "Les champs suivants sont requis : %s."
@@ -13661,6 +13821,10 @@ msgstr "Le serveur ne dispose pas d’assez d’espace de stockage pour effectue
 #: src/Server/DevServer.php:292 src/Server/DevServer.php:371
 msgid "The server process could not be started."
 msgstr "Le processus serveur n’a pas pu être lancé."
+
+#: src/Email/MailClientTranslations.php:149
+msgid "The server requires you to log in: check the username, password and encryption settings."
+msgstr "Le serveur exige une connexion : vérifiez le nom d’utilisateur, le mot de passe et les réglages de chiffrement."
 
 #: assets/js/globals.js:228
 msgid "The server response could not be read."
@@ -14704,6 +14868,10 @@ msgstr "Niveaux"
 msgid "Time"
 msgstr "Heure"
 
+#: src/Email/MailClientTranslations.php:150
+msgid "Timed out waiting for the SMTP server to reply."
+msgstr "Délai dépassé en attendant la réponse du serveur SMTP."
+
 #: src/Email/Templates/Apps/AppTransferEmail.php:132 themes/default/templates/pages/client/transfers.php:54 themes/default/templates/pages/client/transfers.php:109
 msgid "To"
 msgstr "À"
@@ -14857,10 +15025,6 @@ msgstr "Transférer des applications hébergées à un autre propriétaire"
 msgid "Transfer to"
 msgstr "Transférer à"
 
-#: src/Email/Providers/SMTPProvider.php:155
-msgid "Transport encryption method."
-msgstr "Méthode de chiffrement du transport."
-
 #: src/Admin/ContentHandlers/RepositoryPage.php:411
 #, php-format
 msgid "Trash %s"
@@ -14969,11 +15133,11 @@ msgstr "Saisissez à nouveau le même mot de passe."
 msgid "Type your email address exactly as shown to confirm."
 msgstr "Saisissez votre adresse e-mail exactement comme indiqué pour confirmer."
 
-#: src/Email/Providers/SMTPProvider.php:143
+#: src/Email/MailClientTranslations.php:151
 msgid "Typically 25 (plain), 465 (SSL), or 587 (STARTTLS/TLS)."
 msgstr "Généralement 25 (en clair), 465 (SSL) ou 587 (STARTTLS/TLS)."
 
-#: src/Email/Providers/MailgunProvider.php:83
+#: src/Email/MailClientTranslations.php:152
 msgid "US (default)"
 msgstr "États-Unis (par défaut)"
 
@@ -15148,11 +15312,11 @@ msgstr "Désinstaller le domaine de la licence"
 msgid "Unknown"
 msgstr "Inconnu"
 
-#: src/Email/Providers/AmazonSESProvider.php:456
+#: src/Email/MailClientTranslations.php:153
 msgid "Unknown Amazon SES error."
 msgstr "Erreur Amazon SES inconnue."
 
-#: src/Email/Providers/BrevoProvider.php:278
+#: src/Email/MailClientTranslations.php:154
 msgid "Unknown Brevo API error."
 msgstr "Erreur inconnue de l’API Brevo."
 
@@ -15164,19 +15328,19 @@ msgstr "Erreur inconnue"
 msgid "Unknown File Error"
 msgstr "Erreur de fichier inconnue"
 
-#: src/Email/Providers/MailgunProvider.php:329
+#: src/Email/MailClientTranslations.php:155
 msgid "Unknown Mailgun API error."
 msgstr "Erreur inconnue de l’API Mailgun."
 
-#: src/Email/Providers/PostmarkProvider.php:313 src/Email/Providers/PostmarkProvider.php:323
+#: src/Email/MailClientTranslations.php:156
 msgid "Unknown Postmark API error."
 msgstr "Erreur inconnue de l’API Postmark."
 
-#: src/Email/Providers/ResendProvider.php:274
+#: src/Email/MailClientTranslations.php:157
 msgid "Unknown Resend API error."
 msgstr "Erreur inconnue de l’API Resend."
 
-#: src/Email/Providers/SendGridProvider.php:308
+#: src/Email/MailClientTranslations.php:158
 msgid "Unknown SendGrid API error."
 msgstr "Erreur inconnue de l’API SendGrid."
 
@@ -15599,7 +15763,7 @@ msgstr "Utilisez les espaces réservés %s pour les valeurs dynamiques."
 msgid "Use Default Favicon"
 msgstr "Utiliser le favicon par défaut"
 
-#: src/Email/Providers/MailgunProvider.php:86
+#: src/Email/MailClientTranslations.php:159
 msgid "Use EU region if your Mailgun account is hosted in Europe."
 msgstr "Utilisez la région UE si votre compte Mailgun est hébergé en Europe."
 
@@ -15690,7 +15854,7 @@ msgstr "L’utilisateur n’existe pas."
 msgid "User no longer exists."
 msgstr "L’utilisateur n’existe plus."
 
-#: src/Email/Providers/SMTPProvider.php:159
+#: src/Email/MailClientTranslations.php:160
 msgid "Username"
 msgstr "Nom d’utilisateur"
 
@@ -15748,6 +15912,10 @@ msgstr "Vérifier l’e-mail"
 #: src/Email/Templates/Accounts/VerifyEmailEmail.php:152
 msgid "Verify My Email"
 msgstr "Vérifier mon e-mail"
+
+#: src/Email/MailClientTranslations.php:161
+msgid "Verify TLS Certificate"
+msgstr "Vérifier le certificat TLS"
 
 #: src/Email/Templates/Accounts/VerifyEmailEmail.php:37
 msgid "Verify Your Email Address"
@@ -16198,7 +16366,7 @@ msgstr "Écrire les règles du serveur web (.htaccess)"
 msgid "Year"
 msgstr "Année"
 
-#: assets/js/admin/core.js:1873
+#: src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:1873
 msgid "Yes"
 msgstr "Oui"
 
@@ -16401,15 +16569,15 @@ msgstr "Vous avez été déconnecté de tous les autres appareils. Celui-ci rest
 msgid "You will run it as its Organization Administrator, and can invite others to it."
 msgstr "Vous la gérerez en tant qu’administrateur d’organisation et pourrez y inviter d’autres personnes."
 
-#: src/Email/Providers/AmazonSESProvider.php:95
+#: src/Email/MailClientTranslations.php:163
 msgid "Your AWS IAM Access Key ID with SES send permissions."
 msgstr "Votre ID de clé d’accès AWS IAM avec les autorisations d’envoi SES."
 
-#: src/Email/Providers/AmazonSESProvider.php:101
+#: src/Email/MailClientTranslations.php:164
 msgid "Your AWS IAM Secret Access Key."
 msgstr "Votre clé d’accès secrète AWS IAM."
 
-#: src/Email/Providers/BrevoProvider.php:63
+#: src/Email/MailClientTranslations.php:165
 msgid "Your Brevo API key. Found under SMTP & API in your Brevo account."
 msgstr "Votre clé d’API Brevo. Disponible dans SMTP & API de votre compte Brevo."
 
@@ -16433,7 +16601,7 @@ msgstr "Votre clé de licence"
 msgid "Your License Key is Ready"
 msgstr "Votre clé de licence est prête"
 
-#: src/Email/Providers/MailgunProvider.php:70
+#: src/Email/MailClientTranslations.php:166
 msgid "Your Mailgun private API key. Found under API Security in your Mailgun account."
 msgstr "Votre clé d’API privée Mailgun. Disponible dans API Security de votre compte Mailgun."
 
@@ -16441,15 +16609,15 @@ msgstr "Votre clé d’API privée Mailgun. Disponible dans API Security de votr
 msgid "Your Password Has Been Changed"
 msgstr "Votre mot de passe a été modifié"
 
-#: src/Email/Providers/PostmarkProvider.php:61
+#: src/Email/MailClientTranslations.php:167
 msgid "Your Postmark Server API Token. Found under your server's API Tokens tab."
 msgstr "Votre jeton d’API de serveur Postmark. Disponible dans l’onglet API Tokens de votre serveur."
 
-#: src/Email/Providers/ResendProvider.php:61
+#: src/Email/MailClientTranslations.php:168
 msgid "Your Resend API key. Found under API Keys in your Resend dashboard."
 msgstr "Votre clé d’API Resend. Disponible dans API Keys de votre tableau de bord Resend."
 
-#: src/Email/Providers/SendGridProvider.php:61
+#: src/Email/MailClientTranslations.php:169
 msgid "Your SendGrid API key. Requires Mail Send permission."
 msgstr "Votre clé d’API SendGrid. Nécessite l’autorisation Mail Send."
 
@@ -16798,7 +16966,7 @@ msgstr ""
 "Votre code de vérification est %s.\n"
 "\n"
 
-#: src/Email/Providers/MailgunProvider.php:76
+#: src/Email/MailClientTranslations.php:170
 msgid "Your verified Mailgun sending domain. e.g. mg.yourdomain.com"
 msgstr "Votre domaine d’envoi Mailgun vérifié, p. ex. mg.votredomaine.com"
 

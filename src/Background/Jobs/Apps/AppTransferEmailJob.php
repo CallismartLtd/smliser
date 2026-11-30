@@ -32,7 +32,7 @@ namespace SmartLicenseServer\Background\Jobs\Apps;
 
 use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\Core\URLManager;
-use SmartLicenseServer\Email\Mailer;
+use Callismart\MailClient\Mailer;
 use SmartLicenseServer\Email\Templates\Apps\AppOwnershipChangedEmail;
 use SmartLicenseServer\Email\Templates\Apps\AppTransferCancelledEmail;
 use SmartLicenseServer\Email\Templates\Apps\AppTransferDeclinedEmail;

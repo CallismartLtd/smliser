@@ -147,10 +147,13 @@ final class SecurityManagement {
 		$this->factors->enable_totp( (int) $user->get_id(), $secret, $counter );
 		$codes = $this->factors->regenerate_recovery_codes( (int) $user->get_id() );
 		$this->notify( $user, 'two_factor_enabled', $request, 'totp' );
+		// page-forms.js shows the codes in a modal (copy, download), then follows the redirect.
 		return $this->answer(
 			true,
-			smliser__( 'Authenticator app enabled. Save these one-time recovery codes now: ' ) . implode( '  ', $codes ),
-			200
+			smliser__( 'Authenticator app enabled. Save these one-time recovery codes now.' ),
+			200,
+			$this->urls->client_dashboard_url( 'security' )->url(),
+			[ 'recovery_codes' => array_values( $codes ) ]
 		);
 	}
 
@@ -356,11 +359,11 @@ final class SecurityManagement {
 		}
 	}
 
-	private function answer( bool $success, string $message, int $status, string $redirect = '' ) : Response {
+	private function answer( bool $success, string $message, int $status, string $redirect = '', array $extra = [] ) : Response {
 		$body = [ 'success' => $success, 'message' => $message ];
 		if ( '' !== $redirect ) {
 			$body['redirect'] = $redirect;
 		}
-		return Response::json( $body, $status );
+		return Response::json( $body + $extra, $status );
 	}
 }

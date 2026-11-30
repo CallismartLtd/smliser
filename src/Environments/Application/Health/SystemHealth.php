@@ -20,6 +20,7 @@ use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Environments\Application\Boot\InstallationState;
 use SmartLicenseServer\Environments\Application\Boot\MaintenanceFlag;
 use SmartLicenseServer\Environments\Application\Installation\AppInstaller;
+use SmartLicenseServer\Core\PhpRequirements;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionException;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionManager;
 use SmartLicenseServer\Environments\Application\Theming\ThemeException;
@@ -613,57 +614,52 @@ class SystemHealth {
 
 	/**
 	 * Gather PHP extension availability against what this application
-	 * actually requires or recommends — mirroring exactly what
-	 * AppInstaller::verify_environment_sanity() checks, so this page
-	 * and the installer can never silently disagree about which
-	 * extensions matter or whether one is loaded.
+	 * requires or recommends, from the same sources the installer checks
+	 * (PhpRequirements, AppInstaller::database_support()), so this page and
+	 * the installer can never disagree about which extensions matter.
 	 *
-	 * "zip" is the only hard requirement (package uploads/updates fail
-	 * without it). The database drivers and persistent cache adapters
-	 * are "at least one of" groups — PHP ships several of the mysqli/
-	 * sqlite3/pdo_* pair by default on most distributions, so these
-	 * exist mainly to flag when NONE of a group is present, not to
-	 * demand every one of them.
+	 * Database rows cover the configured engine only, or every engine
+	 * before one is configured; cache rows list the extensions of the
+	 * persistent cache adapters.
 	 *
 	 * @return array<string, string>
 	 */
 	private function collect_required_extension_diagnostics() : array {
-		$rows = [
-			'Zip (required)' => Format::yes_no( \extension_loaded( 'zip' ) ),
-		];
+		$requirements = new PhpRequirements();
+		$rows         = [];
 
-		$db_extensions = [
-			'mysqli'     => smliser__( 'MySQL (mysqli)' ),
-			'pdo_mysql'  => smliser__( 'MySQL (PDO)' ),
-			'sqlite3'    => 'SQLite3',
-			'pdo_sqlite' => smliser__( 'SQLite (PDO)' ),
-			'pdo_pgsql'  => smliser__( 'PostgreSQL (PDO)' ),
-			'pdo'        => smliser__( 'PDO Core' ),
-		];
-
-		foreach ( $db_extensions as $ext => $label ) {
-			$rows[ 'DB Driver: ' . $label ] = Format::yes_no( \extension_loaded( $ext ) );
+		foreach ( PhpRequirements::REQUIRED as $extension ) {
+			/* translators: %s: PHP extension name. */
+			$rows[ sprintf( smliser__( 'Required: %s' ), $extension ) ] = Format::yes_no( $requirements->is_loaded( $extension ) );
 		}
 
-		$cache_extensions = [
-			'redis'     => 'Redis',
-			'memcached' => 'Memcached',
-			'apcu'      => 'APCu',
-			'sqlite3'   => 'SQLite3',
-		];
+		foreach ( $this->installer->database_support() as $engine ) {
+			$value = null === $engine['extensions']
+				? smliser__( 'Unknown (adapter added by an extension)' )
+				: sprintf(
+					'%s (%s)',
+					Format::yes_no( [] === $engine['missing'] ),
+					implode( ', ', $engine['extensions'] )
+				);
 
-		$active_caches = [];
-		foreach ( $cache_extensions as $ext => $label ) {
-			$rows[ 'Cache: ' . $label ] = Format::yes_no( \extension_loaded( $ext ) );
+			$label = $engine['configured']
+				/* translators: %s: database name. */
+				? sprintf( smliser__( 'Database in use: %s' ), $engine['label'] )
+				/* translators: %s: database name. */
+				: sprintf( smliser__( 'Database: %s' ), $engine['label'] );
 
-			if ( \extension_loaded( $ext ) ) {
-				$active_caches[] = $label;
-			}
+			$rows[ $label ] = $value;
 		}
 
-		$rows['Persistent Cache Available'] = empty( $active_caches )
-			? smliser__( 'No — falling back to in-memory array cache' )
-			: 'Yes (' . \implode( ', ', $active_caches ) . ')';
+		foreach ( array_keys( PhpRequirements::RECOMMENDED ) as $extension ) {
+			/* translators: %s: PHP extension name. */
+			$rows[ sprintf( smliser__( 'Recommended: %s' ), $extension ) ] = Format::yes_no( $requirements->is_loaded( $extension ) );
+		}
+
+		foreach ( PhpRequirements::CACHE_EXTENSIONS as $adapter => $extension ) {
+			/* translators: 1: cache adapter ID. 2: PHP extension name. */
+			$rows[ sprintf( smliser__( 'Cache: %1$s (%2$s)' ), $adapter, $extension ) ] = Format::yes_no( $requirements->is_loaded( $extension ) );
+		}
 
 		return $rows;
 	}
@@ -917,8 +913,8 @@ class SystemHealth {
 	 * server is a separate check (see database_check(), and SystemManagement).
 	 *
 	 * Reuses AppInstaller::verify_environment_sanity() for PHP version,
-	 * required extensions, database driver availability, and persistent
-	 * cache — the same logic the installer itself relies on — so this
+	 * required and recommended extensions, the database driver, and the
+	 * persistent cache — the same logic the installer itself relies on — so this
 	 * page and the installer can never silently disagree about what
 	 * "healthy" means.
 	 *

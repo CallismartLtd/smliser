@@ -48,12 +48,15 @@ It ships with a UI and tooling to monitor app usage and licensing, monetize your
 
 ## Requirements
 
-| Requirement | Version |
+| Requirement | Notes |
 |---|---|
-| PHP | ^8.4 (including 8.5) |
-| `ext-pdo_mysql` | Required for MySQL 8.0.45 support |
-| `ext-pdo_pgsql` | Required for PostgreSQL support |
-| `ext-sqlite3` | Required for SQLite support (v3.35+ recommended for expanded `ALTER TABLE`) |
+| PHP | 8.4 or newer (including 8.5) |
+| PHP extensions | `dom`, `filter`, `iconv`, `mbstring`, `openssl`, `sodium`, `zip`. Most hosts enable them by default; `sodium` and `zip` are the ones most often missing. |
+| A database extension | Only the one for your database: `mysqli` for MySQL / MariaDB, `pdo_pgsql` for PostgreSQL, or `sqlite3` for SQLite (3.35 or newer recommended). |
+
+**Recommended:** `fileinfo` (checks uploaded files by their contents, not their names), `intl`, `curl`, `gd`, `imagick` (PDF receipt previews), OPcache, and for the command line `posix` and `pcntl`. A persistent cache needs `redis`, `memcached`, `apcu` or `sqlite3`.
+
+`php smliser installer check` (or **Tools → Site Health**) tells you what your server is missing, and what each extension is for.
 
 Smart License Server also depends on the following Callismart Composer packages, which are installed automatically:
 
@@ -114,7 +117,7 @@ Installing takes two steps, whichever way you choose:
 
 (The WordPress plugin edition ended with `v0.4.9-wordpress-final`. Hosting WordPress plugins and themes is still fully supported.)
 
-**You need:** PHP 8.4 or newer with the `zip` extension, and a database: MySQL/MariaDB, PostgreSQL, or SQLite (SQLite needs no database server). See [Requirements](#requirements).
+**You need:** PHP 8.4 or newer with a few common extensions (see [Requirements](#requirements)), and a database: MySQL/MariaDB, PostgreSQL, or SQLite (SQLite needs no database server).
 
 ### Downloads
 

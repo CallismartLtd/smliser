@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-30 07:57+0000\n"
+"POT-Creation-Date: 2026-11-30 09:56+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -17,7 +17,7 @@ msgstr ""
 msgid " %d %s issued to this address %s now in your account."
 msgstr " 签发给此地址的 %d 个%s %s 已在您的账户中。"
 
-#: src/Environments/Application/Health/SystemHealth.php:498 templates/admin/contents/system/updates.php:140
+#: src/Environments/Application/Health/SystemHealth.php:499 templates/admin/contents/system/updates.php:140
 msgid " (security release)"
 msgstr " （安全版本）"
 
@@ -66,11 +66,11 @@ msgstr " 无法保存结果： "
 msgid " Union-typed dependencies must be explicitly registered."
 msgstr " 联合类型的依赖项必须显式注册。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1275
+#: src/Environments/Application/Installation/AppInstaller.php:1457
 msgid " Upload the release again."
 msgstr " 请重新上传该版本。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1058
+#: src/Environments/Application/Health/SystemHealth.php:1054
 #, php-format
 msgid " Uploads of %s are refused until it is."
 msgstr " 在此之前将拒绝 %s 的上传。"
@@ -226,6 +226,18 @@ msgstr "%1$s 邀请您加入 %2$s。请接受下方的邀请以开始使用。"
 msgid "%1$s hits · %2$s misses"
 msgstr "%1$s 次命中 · %2$s 次未命中"
 
+#. translators: 1: database name. 2: PHP extension names.
+#: src/Environments/Application/Installation/AppInstaller.php:334
+#, php-format
+msgid "%1$s is configured and its PHP extension is loaded (%2$s)."
+msgstr "已配置 %1$s，且其 PHP 扩展已加载（%2$s）。"
+
+#. translators: 1: database name. 2: PHP extension names.
+#: src/Environments/Application/Installation/AppInstaller.php:340
+#, php-format
+msgid "%1$s is configured, but PHP cannot connect to it: enable the %2$s extension."
+msgstr "已配置 %1$s，但 PHP 无法连接到它：请启用 %2$s 扩展。"
+
 #: assets/js/smliser-uploader.js:262
 #, javascript-format
 msgid "%1$s is larger than %2$s."
@@ -235,6 +247,12 @@ msgstr "%1$s 大于 %2$s。"
 #, javascript-format
 msgid "%1$s is not an accepted type (%2$s)."
 msgstr "%1$s 不是可接受的类型（%2$s）。"
+
+#. translators: 1: database name. 2: PHP extension names.
+#: src/Environments/Application/Installation/AppInstaller.php:361
+#, php-format
+msgid "%1$s needs %2$s"
+msgstr "%1$s 需要 %2$s"
 
 #. translators: 1: app, 2: opening <strong> tag, 3: closing <strong> tag
 #: src/Environments/Application/Installation/InstallerPage.php:208
@@ -305,7 +323,7 @@ msgstr "%d 个已存在"
 msgid "%d extension update(s) available."
 msgstr "有 %d 个扩展更新可用。"
 
-#: src/Environments/Application/Health/SystemHealth.php:996
+#: src/Environments/Application/Health/SystemHealth.php:992
 #, php-format
 msgid "%d failed job(s) in the archive."
 msgstr "归档中有 %d 个失败的任务。"
@@ -327,27 +345,27 @@ msgid "%d image is uploaded."
 msgid_plural "%d images are uploaded."
 msgstr[0] "已上传 %d 张图片。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1227
+#: src/Environments/Application/Health/SystemHealth.php:1223
 #, php-format
 msgid "%d job(s) are ready to run but have not been picked up; the oldest has waited since %s. Emails, notifications and updates are delayed until a worker takes them."
 msgstr "%d 个任务已准备运行但尚未被领取；最早的一个自 %s 起等待。电子邮件、通知和更新将延迟，直到有工作进程处理它们。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1009
+#: src/Environments/Application/Health/SystemHealth.php:1005
 #, php-format
 msgid "%d job(s) currently in a running state."
 msgstr "当前有 %d 个任务正在运行。"
 
-#: src/Environments/Application/Health/SystemHealth.php:403
+#: src/Environments/Application/Health/SystemHealth.php:404
 #, php-format
 msgid "%d job(s) ready to run; the oldest since %s"
 msgstr "%d 个任务已准备运行；最早的自 %s 起"
 
-#: src/Environments/Application/Health/SystemHealth.php:455 src/Environments/Application/Health/SystemHealth.php:471
+#: src/Environments/Application/Health/SystemHealth.php:456 src/Environments/Application/Health/SystemHealth.php:472
 #, php-format
 msgid "%d of %d missing (%s)"
 msgstr "%d / %d 缺失（%s）"
 
-#: src/Environments/Application/Health/SystemHealth.php:1253
+#: src/Environments/Application/Health/SystemHealth.php:1249
 #, php-format
 msgid "%d of %d scheduled tasks are more than %d minutes overdue: %s."
 msgstr "%d / %d 个计划任务已逾期超过 %d 分钟：%s。"
@@ -374,7 +392,7 @@ msgstr "还剩 %d 个恢复码。"
 msgid "%d registered"
 msgstr "已注册 %d 个"
 
-#: src/Environments/Application/Health/SystemHealth.php:1028
+#: src/Environments/Application/Health/SystemHealth.php:1024
 #, php-format
 msgid "%d scheduled task(s) recorded an error on their last run."
 msgstr "%d 个计划任务在上次运行时记录了错误。"
@@ -409,7 +427,7 @@ msgstr ""
 msgid "%s %s is available"
 msgstr "%s %s 可用"
 
-#: src/Environments/Application/Health/SystemHealth.php:1425
+#: src/Environments/Application/Health/SystemHealth.php:1421
 #, php-format
 msgid "%s %s is the latest version (checked %s)."
 msgstr "%s %s 是最新版本（检查于 %s）。"
@@ -439,7 +457,7 @@ msgstr "%s %s 已是最新；未安装任何内容。"
 msgid "%s %s is up to date; nothing would be installed."
 msgstr "%s %s 已是最新；不会安装任何内容。"
 
-#: src/Environments/Application/Health/SystemHealth.php:769
+#: src/Environments/Application/Health/SystemHealth.php:765
 #, php-format
 msgid "%s (application directory only — database size could not be determined)"
 msgstr "%s（仅应用目录——无法确定数据库大小）"
@@ -535,7 +553,7 @@ msgstr "%s 未应答：%s。"
 msgid "%s does not exist in the database."
 msgstr "%s 在数据库中不存在。"
 
-#: src/Environments/Application/Health/SystemHealth.php:966
+#: src/Environments/Application/Health/SystemHealth.php:962
 #, php-format
 msgid "%s does not exist."
 msgstr "%s 不存在。"
@@ -555,12 +573,12 @@ msgstr "%s 电子邮件已禁用。"
 msgid "%s email has been enabled."
 msgstr "%s 电子邮件已启用。"
 
-#: src/Environments/Application/Health/SystemHealth.php:967
+#: src/Environments/Application/Health/SystemHealth.php:963
 #, php-format
 msgid "%s exists but is not readable."
 msgstr "%s 存在但不可读。"
 
-#: src/Environments/Application/Health/SystemHealth.php:968
+#: src/Environments/Application/Health/SystemHealth.php:964
 #, php-format
 msgid "%s exists but is not writable."
 msgstr "%s 存在但不可写。"
@@ -606,7 +624,7 @@ msgstr "%s 正在更新。请几分钟后再试。"
 msgid "%s is created. You now act for it."
 msgstr "%s 已创建。您现在代表它操作。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1166
+#: src/Environments/Application/Health/SystemHealth.php:1162
 #, php-format
 msgid "%s is damaged or unreadable. Updates and the installer refuse to change it."
 msgstr "%s 已损坏或无法读取。更新和安装程序拒绝更改它。"
@@ -664,7 +682,7 @@ msgstr "此处不支持 %s。此地址接受 %s。"
 msgid "%s is now yours."
 msgstr "%s 现在归您所有。"
 
-#: src/Environments/Application/Health/SystemHealth.php:969
+#: src/Environments/Application/Health/SystemHealth.php:965
 #, php-format
 msgid "%s is readable and writable."
 msgstr "%s 可读可写。"
@@ -679,7 +697,7 @@ msgstr "%s 已移除。"
 msgid "%s is required."
 msgstr "%s 为必填项。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1072
+#: src/Environments/Application/Health/SystemHealth.php:1068
 #, php-format
 msgid "%s is set but is not a base64 Ed25519 secret key, so packages are stored unsigned.%s"
 msgstr "%s 已设置，但不是 base64 编码的 Ed25519 私钥，因此软件包将以未签名方式存储。%s"
@@ -754,7 +772,7 @@ msgstr "%s 已从“%s”重命名为“%s”。"
 msgid "%s requires %s on first bootstrap."
 msgstr "%s 在首次引导时需要 %s。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1330
+#: src/Environments/Application/Health/SystemHealth.php:1326
 #, php-format
 msgid "%s runs background work; it last ran %s ago."
 msgstr "%s 负责运行后台工作；上次运行于 %s 前。"
@@ -801,7 +819,7 @@ msgstr "%s 到 %s %s 失败"
 msgid "%s to %s: %s (started %s%s)."
 msgstr "%s 到 %s：%s（开始于 %s%s）。"
 
-#: src/Environments/Application/Health/SystemHealth.php:507
+#: src/Environments/Application/Health/SystemHealth.php:508
 #, php-format
 msgid "%s to %s: %s (started %s)"
 msgstr "%s 到 %s：%s（开始于 %s）"
@@ -826,7 +844,7 @@ msgstr "%s · 无固定上限"
 msgid "%s's role is changed."
 msgstr "%s 的角色已更改。"
 
-#: src/Environments/Application/Health/SystemHealth.php:503
+#: src/Environments/Application/Health/SystemHealth.php:504
 #, php-format
 msgid "%s, by %s at %s"
 msgstr "%s，由 %s 于 %s"
@@ -1451,7 +1469,7 @@ msgstr "按类型统计的活跃安装（30 天）"
 msgid "Active Installs"
 msgstr "活跃安装"
 
-#: src/Environments/Application/Health/SystemHealth.php:1140
+#: src/Environments/Application/Health/SystemHealth.php:1136
 msgid "Active Theme"
 msgstr "当前主题"
 
@@ -1542,12 +1560,12 @@ msgstr "向组织添加新成员"
 msgid "Add note"
 msgstr "添加备注"
 
-#: src/Environments/Application/Health/SystemHealth.php:1307
+#: src/Environments/Application/Health/SystemHealth.php:1303
 #, php-format
 msgid "Add the scheduler cron job shown in %s under \"Server cron and queue worker\"."
 msgstr "添加 %s 中“服务器 cron 与队列工作进程”下显示的调度器 cron 任务。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1286
+#: src/Environments/Application/Health/SystemHealth.php:1282
 msgid "Add the scheduler cron job shown in Tools > Background Processing, or use the combined `smliser cron` command."
 msgstr "添加“工具 > 后台处理”中显示的调度器 cron 任务，或使用组合命令 `smliser cron`。"
 
@@ -1621,12 +1639,12 @@ msgstr "算法"
 msgid "All"
 msgstr "全部"
 
-#: src/Environments/Application/Health/SystemHealth.php:470
+#: src/Environments/Application/Health/SystemHealth.php:471
 #, php-format
 msgid "All %d installed"
 msgstr "全部 %d 个已安装"
 
-#: src/Environments/Application/Health/SystemHealth.php:454
+#: src/Environments/Application/Health/SystemHealth.php:455
 #, php-format
 msgid "All %d present"
 msgstr "全部 %d 个都存在"
@@ -1682,7 +1700,7 @@ msgstr "所有消息"
 msgid "All recent license activities will appear here."
 msgstr "所有最近的许可证活动都将显示在此处。"
 
-#: src/Environments/Application/Health/SystemHealth.php:492 templates/admin/contents/system/updates.php:94
+#: src/Environments/Application/Health/SystemHealth.php:493 templates/admin/contents/system/updates.php:94
 msgid "All releases"
 msgstr "所有版本"
 
@@ -1690,7 +1708,7 @@ msgstr "所有版本"
 msgid "All resource owners will be listed here"
 msgstr "所有资源所有者都将在此列出"
 
-#: src/Environments/Application/Health/SystemHealth.php:1027
+#: src/Environments/Application/Health/SystemHealth.php:1023
 msgid "All scheduled tasks last ran without error."
 msgstr "所有计划任务上次运行均无错误。"
 
@@ -1813,7 +1831,7 @@ msgstr "外部依赖或微服务未正确响应。"
 msgid "An inactive app is not offered for download or sale."
 msgstr "未启用的应用不会提供下载或销售。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1421
+#: src/Environments/Application/Health/SystemHealth.php:1417
 msgid "An install is queued; make sure the queue worker is running."
 msgstr "已有安装在排队；请确保队列工作进程正在运行。"
 
@@ -2033,7 +2051,7 @@ msgstr "应用已不可用"
 msgid "App not found"
 msgstr "未找到应用"
 
-#: src/Environments/Application/Health/SystemHealth.php:1066
+#: src/Environments/Application/Health/SystemHealth.php:1062
 #, php-format
 msgid "App packages are signed. Key fingerprint: %s."
 msgstr "应用包已签名。密钥指纹：%s。"
@@ -2415,7 +2433,7 @@ msgstr "自动（站点默认）"
 msgid "Automatic Calculation"
 msgstr "自动计算"
 
-#: src/Environments/Application/Health/SystemHealth.php:1443
+#: src/Environments/Application/Health/SystemHealth.php:1439
 msgid "Automatic Updates"
 msgstr "自动更新"
 
@@ -2445,7 +2463,7 @@ msgstr "此站点已关闭自动更新，因此不会自动安装。"
 msgid "Automatic updates are off on this site."
 msgstr "此站点已关闭自动更新。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1445
+#: src/Environments/Application/Health/SystemHealth.php:1441
 msgid "Automatic updates are off, so security releases are only installed when an administrator does it."
 msgstr "自动更新已关闭，因此安全版本只有在管理员手动操作时才会安装。"
 
@@ -2524,25 +2542,25 @@ msgstr "后台"
 msgid "Background Jobs"
 msgstr "后台任务"
 
-#: src/Admin/ContentHandlers/ToolsPage.php:304 src/Admin/ContentHandlers/ToolsPage.php:355 src/Environments/Application/Health/SystemHealth.php:1288 src/Environments/Application/Health/SystemHealth.php:1294
-#: src/Environments/Application/Health/SystemHealth.php:1304 src/Environments/Application/Health/SystemHealth.php:1313 src/Environments/Application/Health/SystemHealth.php:1327
+#: src/Admin/ContentHandlers/ToolsPage.php:304 src/Admin/ContentHandlers/ToolsPage.php:355 src/Environments/Application/Health/SystemHealth.php:1284 src/Environments/Application/Health/SystemHealth.php:1290
+#: src/Environments/Application/Health/SystemHealth.php:1300 src/Environments/Application/Health/SystemHealth.php:1309 src/Environments/Application/Health/SystemHealth.php:1323
 msgid "Background Processing"
 msgstr "后台处理"
 
-#: src/Environments/Application/Health/SystemHealth.php:1339
+#: src/Environments/Application/Health/SystemHealth.php:1335
 msgid "Background Processing Reliability"
 msgstr "后台处理可靠性"
 
-#: src/Environments/Application/Health/SystemHealth.php:1296
+#: src/Environments/Application/Health/SystemHealth.php:1292
 msgid "Background processing has never run on this site. Update checks, security updates, license expiry, emails and clean-up wait until an administrator runs them."
 msgstr "此站点从未运行过后台处理。更新检查、安全更新、许可证到期、电子邮件和清理将等待管理员运行。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1316
+#: src/Environments/Application/Health/SystemHealth.php:1312
 #, php-format
 msgid "Background processing stopped: it last ran %s ago (%s). Scheduled tasks and queued jobs are waiting."
 msgstr "后台处理已停止：上次运行于 %s 前（%s）。计划任务和排队的任务正在等待。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1341
+#: src/Environments/Application/Health/SystemHealth.php:1337
 msgid "Background work runs only when the external cron service calls the cron URL. If that service stops, so do updates and emails, and each call is limited like any web request."
 msgstr "仅当外部 cron 服务调用 cron URL 时后台工作才会运行。如果该服务停止，更新和电子邮件也会停止，并且每次调用都与普通 Web 请求一样受到限制。"
 
@@ -2732,6 +2750,12 @@ msgstr "缓存统计"
 msgid "Cache Stats"
 msgstr "缓存统计"
 
+#. translators: 1: cache adapter ID. 2: PHP extension name.
+#: src/Environments/Application/Health/SystemHealth.php:661
+#, php-format
+msgid "Cache: %1$s (%2$s)"
+msgstr "缓存：%1$s（%2$s）"
+
 #: templates/admin/contents/options/cache/stats.php:174 assets/js/admin/cache-stats.js:166
 msgid "Cached Entries"
 msgstr "缓存条目"
@@ -2879,7 +2903,7 @@ msgstr "检查更新"
 msgid "Check now"
 msgstr "立即检查"
 
-#: src/Environments/Application/Health/SystemHealth.php:1396
+#: src/Environments/Application/Health/SystemHealth.php:1392
 msgid "Check outbound HTTPS access to the update server (see \"Update Server Connection\"), then use \"Check now\" on the Updates page."
 msgstr "请检查到更新服务器的出站 HTTPS 访问（参见“更新服务器连接”），然后在“更新”页面上使用“立即检查”。"
 
@@ -2887,7 +2911,7 @@ msgstr "请检查到更新服务器的出站 HTTPS 访问（参见“更新服�
 msgid "Check outbound HTTPS access, DNS resolution, and the server's CA certificate bundle."
 msgstr "请检查出站 HTTPS 访问、DNS 解析以及服务器的 CA 证书包。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1320
+#: src/Environments/Application/Health/SystemHealth.php:1316
 #, php-format
 msgid "Check that the cron job or external service still runs. %s shows each runner's last run and the configuration for this server."
 msgstr "请检查 cron 任务或外部服务是否仍在运行。%s 显示每个运行器的上次运行时间以及此服务器的配置。"
@@ -2983,6 +3007,12 @@ msgstr "设置新密码"
 msgid "Choose a new password that is different from your current one."
 msgstr "请选择与当前密码不同的新密码。"
 
+#. translators: %s: comma-separated cache adapter IDs.
+#: src/Environments/Application/Installation/AppInstaller.php:455
+#, php-format
+msgid "Choose a persistent cache after installation, so tokens and brute-force counters persist between requests. Available on this server: %s."
+msgstr "安装后请选择持久缓存，以便令牌和暴力破解计数器在请求之间保留。此服务器可用：%s。"
+
 #: src/Security/Organizations/OrganizationInvitations.php:112
 msgid "Choose a role for the person you invite."
 msgstr "为您邀请的人选择角色。"
@@ -3071,6 +3101,10 @@ msgstr "清理购买凭证"
 #: src/Background/Schedule/Scheduler.php:598
 msgid "Clean Trashed Apps"
 msgstr "清理回收站中的应用"
+
+#: src/Core/PhpRequirements.php:142
+msgid "Cleans the HTML of rich text, such as app descriptions and emails."
+msgstr "清理富文本的 HTML，例如应用描述和电子邮件。"
 
 #: templates/admin/contents/accounts/access-control-form.php:100 templates/admin/contents/repository/uploader.php:58 themes/default/templates/pages/client/app-licenses.php:55 assets/js/admin/apps-uploader.js:1495
 msgid "Clear"
@@ -3341,7 +3375,7 @@ msgstr "连接您的数据库"
 msgid "Connected"
 msgstr "已连接"
 
-#: src/Environments/Application/Health/SystemHealth.php:220
+#: src/Environments/Application/Health/SystemHealth.php:221
 #, php-format
 msgid "Connected to %s%s."
 msgstr "已连接到 %s%s。"
@@ -3358,7 +3392,7 @@ msgstr "正在连接&hellip;"
 msgid "Connection Timeout (seconds)"
 msgstr "连接超时（秒）"
 
-#: src/Environments/Application/Health/SystemHealth.php:1446
+#: src/Environments/Application/Health/SystemHealth.php:1442
 msgid "Consider installing security releases automatically (Updates page)."
 msgstr "请考虑自动安装安全版本（“更新”页面）。"
 
@@ -3377,6 +3411,10 @@ msgstr "Content-Type 标头的值必须为 multipart/form-data。"
 #: themes/default/templates/partials/auth/signed-in.php:16
 msgid "Continue"
 msgstr "继续"
+
+#: src/Core/PhpRequirements.php:144
+msgid "Converts text encodings, for example in two-factor QR codes and file names."
+msgstr "转换文本编码，例如用于双重验证二维码和文件名。"
 
 #: themes/default/assets/js/theme.js:66
 msgid "Copied"
@@ -3638,7 +3676,7 @@ msgstr "无法写入 SMTP 服务器：连接已断开。"
 msgid "Cover"
 msgstr "封面"
 
-#: src/Environments/Application/Health/SystemHealth.php:973
+#: src/Environments/Application/Health/SystemHealth.php:969
 #, php-format
 msgid "Create %s if missing and ensure the web server process can read and write to it."
 msgstr "如果 %s 不存在请创建它，并确保 Web 服务器进程可以读写它。"
@@ -3810,7 +3848,7 @@ msgstr "自定义"
 msgid "Customer-facing support email address used in license communications and support responses."
 msgstr "面向客户的支持邮箱，用于许可证通信和支持回复。"
 
-#: src/Environments/Application/Health/SystemHealth.php:426
+#: src/Environments/Application/Health/SystemHealth.php:427
 msgid "Damaged or unreadable ("
 msgstr "已损坏或无法读取（"
 
@@ -3830,13 +3868,23 @@ msgstr "数据完整性"
 msgid "Database"
 msgstr "数据库"
 
-#: src/Environments/Application/Health/SystemHealth.php:218 src/Environments/Application/Health/SystemHealth.php:225 assets/js/admin/site-health.js:42
+#: src/Environments/Application/Health/SystemHealth.php:219 src/Environments/Application/Health/SystemHealth.php:226 assets/js/admin/site-health.js:42
 msgid "Database Connection"
 msgstr "数据库连接"
 
 #: src/Email/Templates/System/SystemAlertEmail.php:193
 msgid "Database Connection Failed"
 msgstr "数据库连接失败"
+
+#. translators: %s: database name, e.g. MySQL / MariaDB.
+#: src/Environments/Application/Installation/AppInstaller.php:328
+#, php-format
+msgid "Database Driver (%s)"
+msgstr "数据库驱动（%s）"
+
+#: src/Environments/Application/Installation/AppInstaller.php:381
+msgid "Database Drivers"
+msgstr "数据库驱动"
 
 #: src/Exceptions/RequestException.php:242
 msgid "Database Error"
@@ -3878,6 +3926,12 @@ msgstr "删除主许可证记录时数据库执行失败。"
 msgid "Database folder"
 msgstr "数据库文件夹"
 
+#. translators: %s: database name.
+#: src/Environments/Application/Health/SystemHealth.php:647
+#, php-format
+msgid "Database in use: %s"
+msgstr "正在使用的数据库：%s"
+
 #: src/Environments/Application/Installation/InstallerPage.php:223
 msgid "Database name"
 msgstr "数据库名称"
@@ -3893,6 +3947,12 @@ msgstr "数据库类型"
 #: src/Environments/Application/Installation/InstallerPage.php:246
 msgid "Database username"
 msgstr "数据库用户名"
+
+#. translators: %s: database name.
+#: src/Environments/Application/Health/SystemHealth.php:649
+#, php-format
+msgid "Database: %s"
+msgstr "数据库：%s"
 
 #: templates/admin/contents/license/logs.php:42
 msgid "Date"
@@ -4326,7 +4386,7 @@ msgstr "禁用邮件验证码"
 msgid "Disable email two-factor authentication"
 msgstr "禁用电子邮件双重验证"
 
-#: src/Environments/Application/Health/SystemHealth.php:1103
+#: src/Environments/Application/Health/SystemHealth.php:1099
 msgid "Disable or reinstall this extension before relying on its functionality."
 msgstr "在依赖此扩展的功能之前，请先禁用或重新安装它。"
 
@@ -4899,6 +4959,10 @@ msgstr "加密"
 msgid "Encryption key"
 msgstr "加密密钥"
 
+#: src/Core/PhpRequirements.php:147
+msgid "Encrypts sessions and two-factor secrets, and checks the signatures of updates and packages."
+msgstr "加密会话和双重验证密钥，并校验更新和软件包的签名。"
+
 #: src/Environments/Application/Installation/InstallerPage.php:269
 msgid "Encrypts the database file. Only works when your server&rsquo;s SQLite supports encryption; leave empty if unsure."
 msgstr "加密数据库文件。仅当服务器的 SQLite 支持加密时才有效；如不确定请留空。"
@@ -4911,7 +4975,7 @@ msgstr "结束日期"
 msgid "Enter Service ID"
 msgstr "输入服务 ID"
 
-#: src/Environments/Application/Installation/AppInstaller.php:919
+#: src/Environments/Application/Installation/AppInstaller.php:1101
 msgid "Enter a valid email address, for example you@example.com."
 msgstr "请输入有效的电子邮件地址，例如 you@example.com。"
 
@@ -5032,7 +5096,7 @@ msgstr "输入买家为此层级支付的价格。"
 msgid "Enter the setup key manually"
 msgstr "手动输入设置密钥"
 
-#: src/Environments/Application/Installation/AppInstaller.php:915
+#: src/Environments/Application/Installation/AppInstaller.php:1097
 msgid "Enter your name."
 msgstr "输入您的名字。"
 
@@ -5112,7 +5176,13 @@ msgstr "每分钟"
 msgid "Every new release is installed automatically."
 msgstr "每个新版本都会自动安装。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1239
+#. translators: %s: comma-separated list of PHP extension names.
+#: src/Environments/Application/Installation/AppInstaller.php:217
+#, php-format
+msgid "Every required extension is loaded: %s."
+msgstr "所有必需的扩展均已加载：%s。"
+
+#: src/Environments/Application/Health/SystemHealth.php:1235
 msgid "Every scheduled task ran on time."
 msgstr "所有计划任务都按时运行。"
 
@@ -5189,7 +5259,7 @@ msgstr "导出 JSON（Ctrl+S）"
 msgid "Export failed."
 msgstr "导出失败。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1111
+#: src/Environments/Application/Health/SystemHealth.php:1107
 #, php-format
 msgid "Extension Unavailable: %s"
 msgstr "扩展不可用：%s"
@@ -5232,7 +5302,7 @@ msgstr "失败（%s）；正在恢复之前的文件。"
 msgid "Failed At"
 msgstr "失败时间"
 
-#: src/Environments/Application/Health/SystemHealth.php:992 src/Schema/Definitions/FailedJobsSchema.php:36 templates/admin/contents/system/queues.php:57
+#: src/Environments/Application/Health/SystemHealth.php:988 src/Schema/Definitions/FailedJobsSchema.php:36 templates/admin/contents/system/queues.php:57
 msgid "Failed Jobs"
 msgstr "失败的任务"
 
@@ -5466,11 +5536,11 @@ msgstr "fish 会自动从 ~/.config/fish/completions 加载它；请打开一个
 msgid "Fit width"
 msgstr "适应宽度"
 
-#: src/Environments/Application/Health/SystemHealth.php:1385
+#: src/Environments/Application/Health/SystemHealth.php:1381
 msgid "Fix the problems listed; security releases cannot be installed until then. The Updates page shows the same list."
 msgstr "请修复所列问题；在此之前无法安装安全版本。“更新”页面显示相同的列表。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1114
+#: src/Environments/Application/Health/SystemHealth.php:1110
 msgid "Fix the reported manifest, compatibility, namespace, dependency, or load-order issue, then re-enable the extension."
 msgstr "请修复报告的清单、兼容性、命名空间、依赖或加载顺序问题，然后重新启用扩展。"
 
@@ -5750,6 +5820,10 @@ msgstr "HTTP 405"
 msgid "HTTP Error %1$s: %2$s"
 msgstr "HTTP 错误 %1$s：%2$s"
 
+#: src/Core/PhpRequirements.php:145
+msgid "Handles text in every language, including Markdown and passkeys."
+msgstr "处理各种语言的文本，包括 Markdown 和通行密钥。"
+
 #: themes/default/templates/pages/auth/sign-up.php:65
 msgid "Have an account?"
 msgstr "已有账户？"
@@ -5942,7 +6016,7 @@ msgstr "身份联合"
 msgid "If an account exists for this email, you will receive a password reset link shortly."
 msgstr "如果此电子邮件存在对应账户，您将很快收到密码重置链接。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1187
+#: src/Environments/Application/Health/SystemHealth.php:1183
 msgid "If no update is running, open the Updates page, or run `smliser update status` to finish or roll it back."
 msgstr "如果没有正在运行的更新，请打开“更新”页面，或运行 `smliser update status` 来完成或回滚。"
 
@@ -5970,7 +6044,7 @@ msgstr "如果上面的按钮不起作用，请将此链接复制并粘贴到浏
 msgid "If the key changes"
 msgstr "如果密钥变更"
 
-#: src/Environments/Application/Health/SystemHealth.php:1012
+#: src/Environments/Application/Health/SystemHealth.php:1008
 msgid "If this count stays elevated across page reloads, a worker may have died mid-job. Run `queue release-stale` from the CLI."
 msgstr "如果刷新页面后此数字仍然偏高，可能有工作进程在任务中途终止。请从 CLI 运行 `queue release-stale`。"
 
@@ -6205,7 +6279,7 @@ msgstr "如果您在此发布应用，并希望用户的更新得到验证，请
 msgid "If you requested this reset due to lost authenticator app access or recovery codes, you can sign in and set up a new authenticator device. For any questions, contact us at %s."
 msgstr "如果您因无法访问身份验证器应用或恢复码而申请此重置，您可以登录并设置新的身份验证设备。如有任何问题，请通过 %s 联系我们。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1342
+#: src/Environments/Application/Health/SystemHealth.php:1338
 #, php-format
 msgid "If your hosting offers cron jobs, use the hosting panel cron job in %s instead; on a VPS, use cron with a queue worker."
 msgstr "如果您的主机提供 cron 任务，请改用 %s 中的主机面板 cron 任务；在 VPS 上，请使用 cron 加队列工作进程。"
@@ -6256,7 +6330,7 @@ msgstr "已成功导入“%s”"
 msgid "Imported from URL successfully"
 msgstr "已成功从 URL 导入"
 
-#: src/Environments/Application/Health/SystemHealth.php:1524
+#: src/Environments/Application/Health/SystemHealth.php:1520
 #, php-format
 msgid "In your hosting control panel (or web server configuration), set the document root of this site to %s.%s"
 msgstr "在主机控制面板（或 Web 服务器配置）中，将此站点的文档根目录设置为 %s。%s"
@@ -6290,7 +6364,7 @@ msgstr "安装 "
 msgid "Install %s"
 msgstr "安装 %s"
 
-#: src/Environments/Application/Health/SystemHealth.php:1140
+#: src/Environments/Application/Health/SystemHealth.php:1136
 msgid "Install a compatible theme or switch to another installed theme."
 msgstr "请安装兼容的主题或切换到其他已安装的主题。"
 
@@ -6302,7 +6376,7 @@ msgstr "仍然安装"
 msgid "Install it as soon as possible."
 msgstr "请尽快安装。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1422
+#: src/Environments/Application/Health/SystemHealth.php:1418
 msgid "Install it from the Updates page."
 msgstr "请从“更新”页面安装。"
 
@@ -6319,7 +6393,7 @@ msgstr "立即安装版本 %s？安装需要几秒钟，期间站点将不可用
 msgid "Installation"
 msgstr "安装"
 
-#: src/Environments/Application/Health/SystemHealth.php:1164
+#: src/Environments/Application/Health/SystemHealth.php:1160
 msgid "Installation State"
 msgstr "安装状态"
 
@@ -6336,11 +6410,11 @@ msgstr "已安装"
 msgid "Installed %s %s."
 msgstr "已安装 %s %s。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1145
+#: src/Environments/Application/Health/SystemHealth.php:1141
 msgid "Installed Modules"
 msgstr "已安装的模块"
 
-#: src/Environments/Application/Health/SystemHealth.php:1145
+#: src/Environments/Application/Health/SystemHealth.php:1141
 msgid "Installed extensions and themes are valid; enabled extensions resolve and the active theme is available."
 msgstr "已安装的扩展和主题均有效；已启用的扩展可正常解析，当前主题可用。"
 
@@ -6489,11 +6563,11 @@ msgstr "无效的电子邮件提供商。"
 msgid "Invalid image file."
 msgstr "无效的图片文件。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1102
+#: src/Environments/Application/Health/SystemHealth.php:1098
 msgid "Invalid installed extension: "
 msgstr "已安装的扩展无效： "
 
-#: src/Environments/Application/Health/SystemHealth.php:1126
+#: src/Environments/Application/Health/SystemHealth.php:1122
 msgid "Invalid installed theme: "
 msgstr "已安装的主题无效： "
 
@@ -6515,7 +6589,7 @@ msgstr "消息无效或已删除。<a href=\"%s\">返回</a>"
 msgid "Invalid or unsupported permission domain."
 msgstr "权限域无效或不受支持。"
 
-#: src/Environments/Application/Health/SystemHealth.php:361 src/Environments/Application/Health/SystemHealth.php:370
+#: src/Environments/Application/Health/SystemHealth.php:362 src/Environments/Application/Health/SystemHealth.php:371
 msgid "Invalid package: "
 msgstr "无效的软件包： "
 
@@ -6630,7 +6704,7 @@ msgstr "运行附加检查需要 JavaScript。"
 msgid "Job Class"
 msgstr "任务类"
 
-#: src/Environments/Application/Health/SystemHealth.php:1005
+#: src/Environments/Application/Health/SystemHealth.php:1001
 msgid "Jobs Stuck Running"
 msgstr "卡在运行中的任务"
 
@@ -6720,7 +6794,7 @@ msgstr "语言：%1$s（%2$s）。"
 msgid "Last Ran"
 msgstr "上次运行"
 
-#: src/Environments/Application/Health/SystemHealth.php:1433
+#: src/Environments/Application/Health/SystemHealth.php:1429
 msgid "Last Update Attempt"
 msgstr "上次更新尝试"
 
@@ -7160,7 +7234,7 @@ msgstr "主截图"
 msgid "Maintenance"
 msgstr "维护"
 
-#: src/Environments/Application/Health/SystemHealth.php:1176
+#: src/Environments/Application/Health/SystemHealth.php:1172
 msgid "Maintenance Mode"
 msgstr "维护模式"
 
@@ -7205,7 +7279,7 @@ msgstr "设为默认"
 msgid "Make a new bypass link? Earlier links stop working; this browser keeps access."
 msgstr "生成新的绕行链接？之前的链接将失效；此浏览器保留访问权限。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1406
+#: src/Environments/Application/Health/SystemHealth.php:1402
 msgid "Make sure the scheduler runs (see \"Scheduler\"), or use \"Check now\" on the Updates page."
 msgstr "请确保调度器正在运行（参见“调度器”），或在“更新”页面上使用“立即检查”。"
 
@@ -7462,7 +7536,7 @@ msgstr "未命中率：%s%%"
 msgid "Misses"
 msgstr "未命中"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1160
+#: src/Environments/Application/Installation/AppInstaller.php:1342
 #, php-format
 msgid "Missing .env file: %s"
 msgstr "缺少 .env 文件：%s"
@@ -7479,12 +7553,12 @@ msgstr "缺少文件"
 msgid "Missing Parameter"
 msgstr "缺少参数"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1198
+#: src/Environments/Application/Installation/AppInstaller.php:1380
 #, php-format
 msgid "Missing default role: %s"
 msgstr "缺少默认角色：%s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1167
+#: src/Environments/Application/Installation/AppInstaller.php:1349
 #, php-format
 msgid "Missing directory: %s (%s)"
 msgstr "缺少目录：%s（%s）"
@@ -7502,7 +7576,7 @@ msgstr "缺少参数“search”。"
 msgid "Missing required parameters: %s"
 msgstr "缺少必填参数：%s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1189
+#: src/Environments/Application/Installation/AppInstaller.php:1371
 #, php-format
 msgid "Missing table: %s"
 msgstr "缺少数据表：%s"
@@ -7606,14 +7680,6 @@ msgstr "我的许可证"
 #: src/ClientDashboard/ContentHandlers/OverviewPage.php:115 src/ClientDashboard/ContentHandlers/PurchasesPage.php:51
 msgid "My purchases"
 msgstr "我的购买"
-
-#: src/Environments/Application/Health/SystemHealth.php:637
-msgid "MySQL (PDO)"
-msgstr "MySQL (PDO)"
-
-#: src/Environments/Application/Health/SystemHealth.php:636
-msgid "MySQL (mysqli)"
-msgstr "MySQL (mysqli)"
 
 #: themes/default/templates/pages/home.php:43
 msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
@@ -7901,7 +7967,7 @@ msgstr "未检测到更改"
 msgid "No checksums file was found for %s, so the package cannot be verified."
 msgstr "未找到 %s 的校验和文件，因此无法验证该软件包。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1176
+#: src/Environments/Application/Installation/AppInstaller.php:1358
 msgid "No database connection is configured."
 msgstr "未配置数据库连接。"
 
@@ -7925,7 +7991,7 @@ msgstr "未安装任何扩展。"
 msgid "No extension is installed. Upload a package, or install one from the marketplace."
 msgstr "未安装任何扩展。请上传软件包，或从市场安装。"
 
-#: src/Environments/Application/Health/SystemHealth.php:995
+#: src/Environments/Application/Health/SystemHealth.php:991
 msgid "No failed jobs in the archive."
 msgstr "归档中没有失败的任务。"
 
@@ -7967,15 +8033,15 @@ msgstr "没有已安装的扩展来自市场。"
 msgid "No installed theme comes from the marketplace."
 msgstr "没有已安装的主题来自市场。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1219
+#: src/Environments/Application/Health/SystemHealth.php:1215
 msgid "No job has been waiting to run for more than "
 msgstr "没有任务等待运行超过 "
 
-#: src/Environments/Application/Health/SystemHealth.php:402
+#: src/Environments/Application/Health/SystemHealth.php:403
 msgid "No job is waiting"
 msgstr "没有等待中的任务"
 
-#: src/Environments/Application/Health/SystemHealth.php:1008
+#: src/Environments/Application/Health/SystemHealth.php:1004
 msgid "No jobs currently running."
 msgstr "当前没有正在运行的任务。"
 
@@ -8049,6 +8115,10 @@ msgstr "无参数。"
 msgid "No passkeys are registered yet."
 msgstr "尚未注册任何通行密钥。"
 
+#: src/Environments/Application/Installation/AppInstaller.php:442
+msgid "No persistent cache is available (redis, memcached, apcu or sqlite3 extension). The in-memory cache forgets password-reset and two-factor tokens and brute-force counters when each request ends."
+msgstr "没有可用的持久缓存（redis、memcached、apcu 或 sqlite3 扩展）。内存缓存会在每个请求结束时丢失密码重置令牌、双重验证令牌和暴力破解计数器。"
+
 #: src/RESTAPI/Handlers/Licensing.php:149
 msgid "No pricing tier with this ID is sold by your store."
 msgstr "您的商店不销售此 ID 的定价层级。"
@@ -8095,7 +8165,7 @@ msgstr "未定义计划。"
 msgid "No scheduled task \"%s\" is registered."
 msgstr "未注册名为“%s”的计划任务。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1249
+#: src/Environments/Application/Health/SystemHealth.php:1245
 #, php-format
 msgid "No scheduled task is running on time%s, so the scheduler is not being called. Update checks, license expiry and clean-up tasks are not running."
 msgstr "没有计划任务按时运行%s，因此调度器未被调用。更新检查、许可证到期和清理任务都没有运行。"
@@ -8112,7 +8182,7 @@ msgstr "没有正在运行的服务器，因此没有可用于重启的地址。
 msgid "No settings"
 msgstr "无设置"
 
-#: src/Environments/Application/Health/SystemHealth.php:1079 templates/admin/contents/system/signing-key.php:47
+#: src/Environments/Application/Health/SystemHealth.php:1075 templates/admin/contents/system/signing-key.php:47
 #, php-format
 msgid "No signing key is set, so apps cannot check that their updates came from this site.%s"
 msgstr "未设置签名密钥，因此应用无法验证其更新是否来自此站点。%s"
@@ -8140,7 +8210,7 @@ msgstr "“%s”的主题链中没有主题包含模板“%s”。"
 msgid "No theme is installed."
 msgstr "未安装任何主题。"
 
-#: src/Environments/Application/Health/SystemHealth.php:377
+#: src/Environments/Application/Health/SystemHealth.php:378
 msgid "No third-party extensions or themes are installed."
 msgstr "未安装任何第三方扩展或主题。"
 
@@ -8153,7 +8223,7 @@ msgstr "回收站中没有%s使用别名“%s”。"
 msgid "No update has run on this installation."
 msgstr "此安装尚未运行过任何更新。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1204
+#: src/Environments/Application/Installation/AppInstaller.php:1386
 msgid "No user account exists."
 msgstr "不存在用户账户。"
 
@@ -8162,15 +8232,11 @@ msgstr "不存在用户账户。"
 msgid "No valid slug can be made from \"%s\"."
 msgstr "无法从“%s”生成有效的别名。"
 
-#: src/Environments/Application/Health/SystemHealth.php:665
-msgid "No — falling back to in-memory array cache"
-msgstr "否 — 回退到内存数组缓存"
-
 #: assets/js/admin/apps-uploader.js:1602
 msgid "No, Cancel"
 msgstr "不，取消"
 
-#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:499
+#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500
 msgid "None"
 msgstr "无"
 
@@ -8218,9 +8284,15 @@ msgstr "不支持"
 msgid "Not an app file"
 msgstr "不是应用文件"
 
-#: src/Environments/Application/Health/SystemHealth.php:785 src/Monetization/ContentHandlers/PurchasePages.php:73 themes/default/templates/pages/purchase.php:30
+#: src/Environments/Application/Health/SystemHealth.php:781 src/Monetization/ContentHandlers/PurchasePages.php:73 themes/default/templates/pages/purchase.php:30
 msgid "Not available"
 msgstr "不可用"
+
+#. translators: %s: semicolon-separated list such as "PostgreSQL needs pdo_pgsql".
+#: src/Environments/Application/Installation/AppInstaller.php:376
+#, php-format
+msgid "Not available: %s."
+msgstr "不可用：%s。"
 
 #: themes/default/templates/pages/client/security.php:97 themes/default/templates/pages/client/security.php:142
 msgid "Not enabled"
@@ -8310,7 +8382,7 @@ msgstr "没有与您的搜索匹配的内容。"
 msgid "Nothing on this server blocks an update. A dry run also checks the release itself."
 msgstr "此服务器上没有阻止更新的因素。试运行还会检查版本本身。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1379
+#: src/Environments/Application/Health/SystemHealth.php:1375
 msgid "Nothing prevents installing updates."
 msgstr "没有任何因素阻止安装更新。"
 
@@ -8490,11 +8562,11 @@ msgstr "打开日期选择器"
 msgid "Open menu"
 msgstr "打开菜单"
 
-#: src/Environments/Application/Health/SystemHealth.php:1261
+#: src/Environments/Application/Health/SystemHealth.php:1257
 msgid "Open the Schedules page: a task that keeps failing or running too long can hold the others back. \"Run due tasks\" runs them now."
 msgstr "打开“计划”页面：持续失败或运行时间过长的任务可能会阻碍其他任务。“运行到期任务”会立即运行它们。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1031
+#: src/Environments/Application/Health/SystemHealth.php:1027
 msgid "Open the Schedules tab and review the error detail for each affected task."
 msgstr "打开“计划”选项卡，查看每个受影响任务的错误详情。"
 
@@ -8523,6 +8595,10 @@ msgstr "打开主机控制面板的%1$s文件管理器%2$s，或使用 FTP 客�
 #: src/Background/BackgroundSetup.php:383
 msgid "Open your hosting panel's cron jobs"
 msgstr "打开主机面板的 cron 任务"
+
+#: src/Core/PhpRequirements.php:148
+msgid "Opens uploaded packages, themes, extensions and updates."
+msgstr "打开上传的软件包、主题、扩展和更新。"
 
 #: assets/js/globals.js:897
 msgid "Operation failed"
@@ -8710,13 +8786,24 @@ msgstr "%s 的所有权已转让给您"
 msgid "Ownership of {{app_name}} has been transferred to {{new_owner}}. You no longer have owner-level access."
 msgstr "{{app_name}} 的所有权已转移给 {{new_owner}}。您不再拥有所有者级别的访问权限。"
 
-#: src/Environments/Application/Health/SystemHealth.php:641
-msgid "PDO Core"
-msgstr "PDO Core"
+#. translators: %s: PHP extension name, e.g. sodium.
+#. translators: %s: PHP extension name, e.g. intl.
+#: src/Environments/Application/Installation/AppInstaller.php:227 src/Environments/Application/Installation/AppInstaller.php:250
+#, php-format
+msgid "PHP Extension: %s"
+msgstr "PHP 扩展：%s"
+
+#: src/Environments/Application/Installation/AppInstaller.php:213
+msgid "PHP Extensions"
+msgstr "PHP 扩展"
 
 #: src/Email/MailClientTranslations.php:90 src/Email/Templates/System/TestEmail.php:151
 msgid "PHP Mail"
 msgstr "PHP Mail"
+
+#: src/Environments/Application/Installation/AppInstaller.php:366
+msgid "PHP cannot connect to any supported database. Enable one of these extensions: mysqli (MySQL / MariaDB), pdo_pgsql (PostgreSQL) or sqlite3 (SQLite)."
+msgstr "PHP 无法连接到任何受支持的数据库。请启用以下扩展之一：mysqli（MySQL / MariaDB）、pdo_pgsql（PostgreSQL）或 sqlite3（SQLite）。"
 
 #: src/Environments/Application/Update/UpdateService.php:220
 #, php-format
@@ -8733,7 +8820,7 @@ msgstr "PNG、JPEG 或 WebP，不超过 %1$d KB，每边 %2$d 到 %3$d 像素。
 msgid "Package (.zip)"
 msgstr "软件包（.zip）"
 
-#: src/Environments/Application/Health/SystemHealth.php:1064 src/Environments/Application/Health/SystemHealth.php:1070 src/Environments/Application/Health/SystemHealth.php:1077
+#: src/Environments/Application/Health/SystemHealth.php:1060 src/Environments/Application/Health/SystemHealth.php:1066 src/Environments/Application/Health/SystemHealth.php:1073
 msgid "Package Signing"
 msgstr "软件包签名"
 
@@ -9033,6 +9120,10 @@ msgstr "永久删除在回收站中超过保留期限的应用。"
 msgid "Permission Denied"
 msgstr "权限被拒绝"
 
+#: src/Environments/Application/Installation/AppInstaller.php:407
+msgid "Persistent Cache"
+msgstr "持久缓存"
+
 #: templates/admin/contents/options/email/editor.php:458
 msgid "Placeholder values are used — live data resolves on send."
 msgstr "使用的是占位值——实际数据在发送时解析。"
@@ -9188,10 +9279,6 @@ msgstr "端口"
 #, php-format
 msgid "Port %d is already in use on %s."
 msgstr "端口 %d 在 %s 上已被占用。"
-
-#: src/Environments/Application/Health/SystemHealth.php:640
-msgid "PostgreSQL (PDO)"
-msgstr "PostgreSQL (PDO)"
 
 #: src/Email/MailClientTranslations.php:94
 msgid "Postmark message stream ID. Defaults to \"outbound\" if not specified."
@@ -9523,7 +9610,7 @@ msgstr "队列"
 msgid "Queue Monitor"
 msgstr "队列监控"
 
-#: src/Environments/Application/Health/SystemHealth.php:1219 src/Environments/Application/Health/SystemHealth.php:1224
+#: src/Environments/Application/Health/SystemHealth.php:1215 src/Environments/Application/Health/SystemHealth.php:1220
 msgid "Queue Worker"
 msgstr "队列工作进程"
 
@@ -9574,7 +9661,7 @@ msgstr "重新激活"
 msgid "Read-only. Upload a new version of the app to change these."
 msgstr "只读。上传应用的新版本即可更改这些内容。"
 
-#: src/Environments/Application/Health/SystemHealth.php:850
+#: src/Environments/Application/Health/SystemHealth.php:846
 #, php-format
 msgid "Readable: %s, Writable: %s, Size: %s"
 msgstr "可读：%s，可写：%s，大小：%s"
@@ -9635,6 +9722,12 @@ msgstr "建议"
 #: templates/admin/contents/system/health.php:40
 msgid "Recommended"
 msgstr "推荐"
+
+#. translators: %s: PHP extension name.
+#: src/Environments/Application/Health/SystemHealth.php:656
+#, php-format
+msgid "Recommended: %s"
+msgstr "推荐：%s"
 
 #: src/Monetization/Monetization.php:329
 msgid "Record locked or already removed by concurrent request."
@@ -9701,11 +9794,11 @@ msgstr "刷新统计"
 msgid "Reinstall"
 msgstr "重新安装"
 
-#: src/Environments/Application/Health/SystemHealth.php:1103
+#: src/Environments/Application/Health/SystemHealth.php:1099
 msgid "Reinstall or remove this extension folder."
 msgstr "重新安装或删除此扩展文件夹。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1127
+#: src/Environments/Application/Health/SystemHealth.php:1123
 msgid "Reinstall or remove this theme folder."
 msgstr "重新安装或删除此主题文件夹。"
 
@@ -9995,6 +10088,12 @@ msgstr "请求中缺少必需的文件标识符（slug 或 ID）。"
 msgid "Required request data (body, header, or query parameter) is missing."
 msgstr "缺少必需的请求数据（请求体、请求头或查询参数）。"
 
+#. translators: %s: PHP extension name.
+#: src/Environments/Application/Health/SystemHealth.php:633
+#, php-format
+msgid "Required: %s"
+msgstr "必需：%s"
+
 #: templates/admin/contents/system/updates.php:189
 msgid "Requirements"
 msgstr "要求"
@@ -10068,7 +10167,7 @@ msgstr "恢复 %s"
 msgid "Restore the app from the trash to transfer it."
 msgstr "请先从回收站恢复应用再进行转让。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1167
+#: src/Environments/Application/Health/SystemHealth.php:1163
 msgid "Restore the file from a backup, or check its permissions. Do not delete it: it records that this site is installed."
 msgstr "请从备份中恢复该文件，或检查其权限。不要删除它：它记录了此站点已安装。"
 
@@ -10120,7 +10219,7 @@ msgstr "正在复用 %s，已由 %s 的试运行验证（从 %s 下载）。"
 msgid "Review and Install"
 msgstr "检查并安装"
 
-#: src/Environments/Application/Health/SystemHealth.php:999
+#: src/Environments/Application/Health/SystemHealth.php:995
 msgid "Review the Queue Monitor → Failed tab to diagnose recurring failures."
 msgstr "查看“队列监控 → 失败”标签页以诊断反复出现的失败。"
 
@@ -10235,7 +10334,7 @@ msgstr "行"
 msgid "Run \"%s\" now?"
 msgstr "立即运行“%s”？"
 
-#: src/Environments/Application/Health/SystemHealth.php:1202
+#: src/Environments/Application/Health/SystemHealth.php:1198
 msgid "Run `smliser update finish` from the console, or roll the update back."
 msgstr "请在控制台运行 `smliser update finish`，或回滚更新。"
 
@@ -10403,10 +10502,6 @@ msgstr "SMTPProvider：服务器响应超出最大行数限制。"
 msgid "SMTPProvider: the CA certificate file \"%s\" does not exist or cannot be read."
 msgstr "SMTPProvider：CA 证书文件“%s”不存在或无法读取。"
 
-#: src/Environments/Application/Health/SystemHealth.php:639
-msgid "SQLite (PDO)"
-msgstr "SQLite (PDO)"
-
 #: src/Cache/Adapters/SQLiteCacheAdapter.php:462
 msgid "SQLite Cache"
 msgstr "SQLite 缓存"
@@ -10540,7 +10635,7 @@ msgstr "使用身份验证器应用扫描此代码。"
 msgid "Schedule"
 msgstr "计划"
 
-#: src/Environments/Application/Health/SystemHealth.php:1024
+#: src/Environments/Application/Health/SystemHealth.php:1020
 msgid "Scheduled Task Errors"
 msgstr "计划任务错误"
 
@@ -10671,7 +10766,7 @@ msgstr "安全版本"
 msgid "Security releases are installed automatically; other releases wait for you."
 msgstr "安全版本会自动安装；其他版本需要您确认。"
 
-#: src/Environments/Application/Health/SystemHealth.php:493
+#: src/Environments/Application/Health/SystemHealth.php:494
 msgid "Security releases only"
 msgstr "仅安全版本"
 
@@ -10693,7 +10788,7 @@ msgstr "安全更新：%s %s 已可用"
 msgid "Security updates cannot install themselves in this mode."
 msgstr "在此模式下，安全更新无法自动安装。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1059
+#: src/Environments/Application/Health/SystemHealth.php:1055
 #, php-format
 msgid "See Tools → Signing Key for how to set %s."
 msgstr "请参阅“工具 → 签名密钥”了解如何设置 %s。"
@@ -11161,7 +11256,7 @@ msgstr "会话已过期"
 msgid "Sessions"
 msgstr "会话"
 
-#: src/Environments/Application/Health/SystemHealth.php:1297
+#: src/Environments/Application/Health/SystemHealth.php:1293
 #, php-format
 msgid "Set it up in %s. On hosting without cron jobs, an external cron service calling the cron URL every 5 minutes is enough."
 msgstr "请在 %s 中设置。如果主机不支持 cron 任务，使用外部 cron 服务每 5 分钟调用一次 cron URL 即可。"
@@ -11178,7 +11273,7 @@ msgstr "将此邮件提供商设为所有邮件发送的默认提供商。"
 msgid "Set up authenticator app"
 msgstr "设置身份验证器应用"
 
-#: src/Environments/Application/Health/SystemHealth.php:1260
+#: src/Environments/Application/Health/SystemHealth.php:1256
 msgid "Set up background processing in Tools > Background Processing. To run the due tasks now, use \"Run due tasks\" on the Schedules page."
 msgstr "请在“工具 > 后台处理”中设置后台处理。要立即运行到期任务，请在“计划”页面使用“运行到期任务”。"
 
@@ -11525,7 +11620,7 @@ msgstr "开始日期"
 msgid "Start installation"
 msgstr "开始安装"
 
-#: src/Environments/Application/Health/SystemHealth.php:1285
+#: src/Environments/Application/Health/SystemHealth.php:1281
 msgid "Start the queue worker shown in Tools > Background Processing. On shared hosting, use the combined `smliser cron` command instead."
 msgstr "启动“工具 > 后台处理”中显示的队列工作进程。在共享主机上，请改用组合命令 `smliser cron`。"
 
@@ -11797,7 +11892,7 @@ msgstr "请先切换到可以托管应用的账户或组织。"
 msgid "Switch to an account or organization whose role lets you manage the licenses of its apps."
 msgstr "请切换到您的角色可以管理其应用许可证的账户或组织。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1127
+#: src/Environments/Application/Health/SystemHealth.php:1123
 msgid "Switch to another installed theme or reinstall this theme."
 msgstr "请切换到另一个已安装的主题，或重新安装此主题。"
 
@@ -12003,6 +12098,18 @@ msgstr "该安装令牌不正确。请从文件中重新复制（仅复制引号
 msgid "That theme is not available."
 msgstr "该主题不可用。"
 
+#. translators: 1: cache adapter ID. 2: PHP extension name.
+#: src/Environments/Application/Installation/AppInstaller.php:421
+#, php-format
+msgid "The \"%1$s\" cache is selected, but the %2$s extension is not loaded. Enable it, or choose another cache with \"php smliser cache use-adapter\"."
+msgstr "已选择“%1$s”缓存，但 %2$s 扩展未加载。请启用它，或使用“php smliser cache use-adapter”选择其他缓存。"
+
+#. translators: 1: PHP extension name. 2: what the application uses it for.
+#: src/Environments/Application/Installation/AppInstaller.php:231
+#, php-format
+msgid "The \"%1$s\" extension is missing. %2$s Enable it in your PHP configuration or hosting control panel."
+msgstr "缺少“%1$s”扩展。%2$s 请在 PHP 配置或主机控制面板中启用它。"
+
 #: src/RESTAPI/RouteArguments.php:208
 #, php-format
 msgid "The \"%s\" %s is required."
@@ -12032,6 +12139,12 @@ msgstr "“%s”缓存适配器已配置但未激活。"
 #, php-format
 msgid "The \"%s\" cache adapter kept a value between two separate requests, so password resets, email OTPs and rate limiting can rely on it."
 msgstr "“%s”缓存适配器在两个独立请求之间保留了值，因此密码重置、邮件一次性验证码和速率限制都可以依赖它。"
+
+#. translators: %s: cache adapter ID, e.g. redis.
+#: src/Environments/Application/Installation/AppInstaller.php:414
+#, php-format
+msgid "The \"%s\" cache is in use; tokens and brute-force counters persist between requests."
+msgstr "正在使用“%s”缓存；令牌和暴力破解计数器会在请求之间保留。"
 
 #: src/Background/Jobs/Purchases/PurchaseRequestEmailJob.php:79
 #, php-format
@@ -12375,7 +12488,7 @@ msgstr "出现在客户仪表盘页面之前的 URL 片段。例如：https://ex
 msgid "The URL segment the appears before authentication pages. For example https://example.com/auth"
 msgstr "出现在身份验证页面之前的 URL 片段。例如 https://example.com/auth"
 
-#: src/Environments/Application/Health/SystemHealth.php:1436
+#: src/Environments/Application/Health/SystemHealth.php:1432
 msgid "The Updates page shows its output under History."
 msgstr "“更新”页面会在“历史”下显示其输出。"
 
@@ -12644,7 +12757,7 @@ msgstr "校验和未由发布密钥签名（可通过 --trust-unsigned 接受）
 msgid "The checksums file does not list %s."
 msgstr "校验和文件中未列出 %s。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1198
+#: src/Environments/Application/Health/SystemHealth.php:1194
 #, php-format
 msgid "The code on disk is version %s, but state.json records %s: an update was installed but its finish step has not run. Scheduled tasks and queued jobs are paused until it has."
 msgstr "磁盘上的代码版本为 %s，但 state.json 记录的是 %s：已安装更新，但其完成步骤尚未运行。在此之前，计划任务和排队任务将暂停。"
@@ -12661,9 +12774,19 @@ msgstr "连接正常；更新服务器可能已宕机或正在拒绝请求。请
 msgid "The corresponding file could not be located on the server."
 msgstr "在服务器上找不到对应的文件。"
 
+#: src/Environments/Application/Installation/AppInstaller.php:331
+msgid "The database adapter was added by an extension; check its documentation for what it needs."
+msgstr "数据库适配器由某个扩展添加；请查看其文档了解所需条件。"
+
 #: src/Environments/Application/Installation/DatabaseSettings.php:225
 msgid "The database file could not be created or opened. Make sure the database folder exists and is writable by the web server."
 msgstr "无法创建或打开数据库文件。请确保数据库文件夹存在且 Web 服务器可写。"
+
+#. translators: 1: database driver from .env, e.g. sqlite. 2: PHP extension names.
+#: src/Environment.php:269
+#, php-format
+msgid "The database in .env (%1$s) needs the PHP extension %2$s, which is not loaded. Enable it in your PHP configuration or hosting control panel."
+msgstr ".env 中的数据库（%1$s）需要 PHP 扩展 %2$s，但它未加载。请在 PHP 配置或主机控制面板中启用它。"
 
 #: src/Environments/Application/Update/Updater.php:375
 #, php-format
@@ -12950,6 +13073,11 @@ msgstr "托管证明中未列出此托管应用和软件包。"
 msgid "The image could not be read. Please upload it again."
 msgstr "无法读取图片。请重新上传。"
 
+#: src/Environments/Application/Installation/AppInstaller.php:456
+#, php-format
+msgid "The in-memory cache is in use: tokens and brute-force counters are forgotten when each request ends. Available on this server: %s. Switch with \"php smliser cache use-adapter <id>\"."
+msgstr "正在使用内存缓存：令牌和暴力破解计数器会在每个请求结束时丢失。此服务器可用：%s。请使用“php smliser cache use-adapter <id>”切换。"
+
 #: src/Environments/Application/Boot/BootModeResolver.php:211
 msgid "The installation state could not be read."
 msgstr "无法读取安装状态。"
@@ -12994,16 +13122,16 @@ msgstr "仪表板、本站页面以及发送给您的电子邮件所使用的语
 msgid "The language of the installation, e.g. fr_FR. Saved as the site language (run)"
 msgstr "安装语言，例如 fr_FR。保存为站点语言（run）"
 
-#: src/Environments/Application/Health/SystemHealth.php:1395
+#: src/Environments/Application/Health/SystemHealth.php:1391
 msgid "The last check for updates failed: "
 msgstr "上次检查更新失败： "
 
-#: src/Environments/Application/Health/SystemHealth.php:1405
+#: src/Environments/Application/Health/SystemHealth.php:1401
 #, php-format
 msgid "The last check for updates was on %s; the scheduler checks every 12 hours."
 msgstr "上次检查更新的时间为 %s；调度器每 12 小时检查一次。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1435
+#: src/Environments/Application/Health/SystemHealth.php:1431
 #, php-format
 msgid "The last queued %s, at %s, failed."
 msgstr "最近一次排队的%s（%s）失败。"
@@ -13414,7 +13542,7 @@ msgstr "无法使用通行密钥登录。请重试，或使用密码登录。"
 msgid "The password could not be changed. Please try again."
 msgstr "无法更改密码，请重试。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:923
+#: src/Environments/Application/Installation/AppInstaller.php:1105
 #, php-format
 msgid "The password must be at least %d characters long."
 msgstr "密码长度至少为 %d 个字符。"
@@ -13537,7 +13665,7 @@ msgstr "提供的 slug 不可用。"
 msgid "The provider \"%s\" is not supported."
 msgstr "不支持提供商“%s”。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1172
+#: src/Environments/Application/Installation/AppInstaller.php:1354
 #, php-format
 msgid "The public assets are not published: %s"
 msgstr "公共资源未发布：%s"
@@ -13564,11 +13692,11 @@ msgstr "无法删除购买请求，请重试。"
 msgid "The purchase request does not exist."
 msgstr "购买请求不存在。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1306
+#: src/Environments/Application/Health/SystemHealth.php:1302
 msgid "The queue worker is running, but nothing runs the scheduled tasks, so update checks, license expiry and clean-up do not happen."
 msgstr "队列工作进程正在运行，但没有任何东西运行计划任务，因此不会进行更新检查、许可证到期处理和清理。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1283
+#: src/Environments/Application/Health/SystemHealth.php:1279
 msgid "The queue worker is running, but scheduled tasks need an automatic scheduler trigger."
 msgstr "队列工作进程正在运行，但计划任务需要一个自动调度触发器。"
 
@@ -13868,7 +13996,7 @@ msgstr "无法发送登录验证码，请重试。"
 msgid "The signing key is not valid"
 msgstr "签名密钥无效"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1162
+#: src/Environments/Application/Installation/AppInstaller.php:1344
 #, php-format
 msgid "The site address (%s) is not set in the .env file."
 msgstr "`.env` 文件中未设置站点地址（%s）。"
@@ -13885,16 +14013,16 @@ msgstr "站点返回服务器错误。请查看 PHP 和 Web 服务器错误日�
 msgid "The site answers, but not with its page. Check the application URL (SMLISER_APP_URL) and the web server configuration."
 msgstr "站点有响应，但返回的不是其页面。请检查应用 URL（SMLISER_APP_URL）和 Web 服务器配置。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1179
+#: src/Environments/Application/Health/SystemHealth.php:1175
 msgid "The site is in maintenance because an update is being installed or did not finish. Visitors cannot use the site."
 msgstr "站点处于维护状态，因为正在安装更新或更新未完成。访客无法使用站点。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1182
+#: src/Environments/Application/Health/SystemHealth.php:1178
 #, php-format
 msgid "The site is in maintenance mode (%s). Visitors cannot use the site, and scheduled tasks and queued jobs wait until it ends."
 msgstr "站点处于维护模式（%s）。访客无法使用站点，计划任务和排队任务将等待维护结束。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1183
+#: src/Environments/Application/Health/SystemHealth.php:1179
 #, php-format
 msgid "The site is in maintenance mode (%s). Visitors cannot use the site."
 msgstr "站点处于维护模式（%s）。访客无法使用站点。"
@@ -13974,7 +14102,7 @@ msgstr "服务器上不存在指定的目录或存储库路径。"
 msgid "The specified message was not found."
 msgstr "未找到指定的消息。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1282
+#: src/Environments/Application/Health/SystemHealth.php:1278
 msgid "The standalone scheduler is running, but queued jobs need a queue worker to process them."
 msgstr "独立调度器正在运行，但排队的任务需要队列工作进程来处理。"
 
@@ -14213,7 +14341,7 @@ msgstr "更新到 %s 失败，已恢复之前的文件：%s"
 msgid "The update to %s migrated the database, so its files cannot be rolled back on their own. Restore a full backup instead."
 msgstr "更新到 %s 时迁移了数据库，因此无法单独回滚其文件。请改为恢复完整备份。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1293
+#: src/Environments/Application/Installation/AppInstaller.php:1475
 msgid "The upload is incomplete or damaged. Upload the release again (FTP clients should use binary mode)."
 msgstr "上传不完整或已损坏。请重新上传该版本（FTP 客户端应使用二进制模式）。"
 
@@ -14274,17 +14402,17 @@ msgstr "访客消息必须是文本。"
 msgid "The web address people use to reach this site, detected from your browser. Change it only if it is wrong, for example to use <code>https://</code> or your final domain. Links in emails and API responses use it."
 msgstr "访问者用来访问此站点的网址，从您的浏览器检测得出。仅在有误时更改，例如改用 <code>https://</code> 或您的最终域名。邮件和 API 响应中的链接会使用它。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1522
+#: src/Environments/Application/Health/SystemHealth.php:1518
 #, php-format
 msgid "The web server serves %s instead of its public folder, and nothing stops visitors from downloading files outside public, such as .env with the database password and application secrets."
 msgstr "Web 服务器提供的是 %s 而不是其 public 文件夹，没有任何措施能阻止访客下载 public 之外的文件，例如包含数据库密码和应用密钥的 .env。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1521
+#: src/Environments/Application/Health/SystemHealth.php:1517
 #, php-format
 msgid "The web server serves %s instead of its public folder. The .htaccess file in that folder keeps everything outside public unreachable, but the whole application folder depends on it."
 msgstr "Web 服务器提供的是 %s 而不是其 public 文件夹。该文件夹中的 .htaccess 文件使 public 之外的所有内容都无法访问，但整个应用文件夹都依赖于它。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1500
+#: src/Environments/Application/Health/SystemHealth.php:1496
 #, php-format
 msgid "The web server serves %s, so only public files can be reached."
 msgstr "Web 服务器提供的是 %s，因此只能访问公共文件。"
@@ -14363,7 +14491,7 @@ msgstr "没有可恢复的备份。"
 msgid "There is no backup."
 msgstr "没有备份。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1279
+#: src/Environments/Application/Installation/AppInstaller.php:1461
 msgid "There is no manifest.json, so the application files cannot be verified. This is expected for a source checkout."
 msgstr "没有 manifest.json，因此无法验证应用文件。对于源代码检出，这是正常的。"
 
@@ -14757,6 +14885,12 @@ msgstr "此请求已被拒绝。如果付款随后已确认（例如争议已解
 msgid "This resource does not exist."
 msgstr "此资源不存在。"
 
+#. translators: %s: comma-separated list of databases, each with its PHP extension.
+#: src/Environments/Application/Installation/AppInstaller.php:369
+#, php-format
+msgid "This server can use: %s."
+msgstr "此服务器可以使用：%s。"
+
 #: src/Environments/Application/Update/UpdateRunner.php:182
 msgid "This server cannot start a new PHP process; the update finishes on the next request to the site."
 msgstr "此服务器无法启动新的 PHP 进程；更新将在下一次访问站点时完成。"
@@ -14781,7 +14915,7 @@ msgstr "此登录质询无效或已过期。请重新登录。"
 msgid "This site does not sign its packages"
 msgstr "此站点不对其软件包签名"
 
-#: src/Environments/Application/Health/SystemHealth.php:1404
+#: src/Environments/Application/Health/SystemHealth.php:1400
 msgid "This site has never checked for updates."
 msgstr "此站点从未检查过更新。"
 
@@ -14965,11 +15099,11 @@ msgstr "注册尝试次数过多，请稍后重试。"
 msgid "Tools"
 msgstr "工具"
 
-#: src/Environments/Application/Health/SystemHealth.php:1277
+#: src/Environments/Application/Health/SystemHealth.php:1273
 msgid "Tools > Background Processing"
 msgstr "工具 > 后台处理"
 
-#: src/Environments/Application/Health/SystemHealth.php:1231
+#: src/Environments/Application/Health/SystemHealth.php:1227
 msgid "Tools > Background Processing shows what runs jobs on this site and how to set it up. To clear the backlog now, use \"Process queue\" on the Queue Monitor page."
 msgstr "“工具 > 后台处理”显示此站点由什么运行任务以及如何设置。要立即清理积压任务，请在“队列监控”页面使用“处理队列”。"
 
@@ -15051,7 +15185,7 @@ msgstr "在没有有效签名的情况下信任此软件包（仅适用于您自
 msgid "Trust this package without a valid signature (only for a package you built or received directly: once enabled, its PHP runs on every request)"
 msgstr "在没有有效签名的情况下信任此软件包（仅适用于您自己构建或直接收到的软件包：启用后，其 PHP 会在每个请求中运行）"
 
-#: src/Environments/Application/Health/SystemHealth.php:1188
+#: src/Environments/Application/Health/SystemHealth.php:1184
 msgid "Turn maintenance mode off once the work is done: Tools > Maintenance, or `smliser maintenance off`."
 msgstr "工作完成后请关闭维护模式：工具 > 维护，或运行 `smliser maintenance off`。"
 
@@ -15171,11 +15305,11 @@ msgstr "多次尝试后仍无法生成唯一的许可证密钥。"
 msgid "Unable to generate download token"
 msgstr "无法生成下载令牌"
 
-#: src/Environments/Application/Health/SystemHealth.php:457
+#: src/Environments/Application/Health/SystemHealth.php:458
 msgid "Unable to inspect"
 msgstr "无法检查"
 
-#: src/Environments/Application/Health/SystemHealth.php:227
+#: src/Environments/Application/Health/SystemHealth.php:228
 msgid "Unable to inspect the active database connection."
 msgstr "无法检查当前的数据库连接。"
 
@@ -15297,7 +15431,7 @@ msgstr "测试 %s:%d 上的 Memcached 时出现意外错误 — %s"
 msgid "Unexpected error while testing Runtime cache — %s"
 msgstr "测试运行时缓存时出现意外错误 — %s"
 
-#: src/Environments/Application/Health/SystemHealth.php:1195
+#: src/Environments/Application/Health/SystemHealth.php:1191
 msgid "Unfinished Update"
 msgstr "未完成的更新"
 
@@ -15308,6 +15442,10 @@ msgstr "从许可证中卸载域名"
 #: src/Admin/ContentHandlers/DashboardPage.php:525 src/Core/UserAgent.php:517 templates/admin/contents/index.php:157
 msgid "Unknown"
 msgstr "未知"
+
+#: src/Environments/Application/Health/SystemHealth.php:638
+msgid "Unknown (adapter added by an extension)"
+msgstr "未知（由扩展添加的适配器）"
 
 #: src/Email/MailClientTranslations.php:153
 msgid "Unknown Amazon SES error."
@@ -15464,7 +15602,7 @@ msgstr "从市场更新 %s？其文件将被替换为最新版本。"
 msgid "Update Available"
 msgstr "有可用更新"
 
-#: src/Environments/Application/Health/SystemHealth.php:1393 src/Environments/Application/Health/SystemHealth.php:1401 src/Environments/Application/Health/SystemHealth.php:1411 src/Environments/Application/Health/SystemHealth.php:1425
+#: src/Environments/Application/Health/SystemHealth.php:1389 src/Environments/Application/Health/SystemHealth.php:1397 src/Environments/Application/Health/SystemHealth.php:1407 src/Environments/Application/Health/SystemHealth.php:1421
 msgid "Update Check"
 msgstr "更新检查"
 
@@ -15476,7 +15614,7 @@ msgstr "更新失败"
 msgid "Update Installed"
 msgstr "更新已安装"
 
-#: src/Environments/Application/Health/SystemHealth.php:1379 src/Environments/Application/Health/SystemHealth.php:1382
+#: src/Environments/Application/Health/SystemHealth.php:1375 src/Environments/Application/Health/SystemHealth.php:1378
 msgid "Update Readiness"
 msgstr "更新就绪情况"
 
@@ -15567,7 +15705,7 @@ msgstr "更新已被阻止"
 msgid "Updates are installed only when you start them."
 msgstr "只有在您启动时才会安装更新。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1384
+#: src/Environments/Application/Health/SystemHealth.php:1380
 msgid "Updates cannot be installed: "
 msgstr "无法安装更新： "
 
@@ -15890,6 +16028,10 @@ msgstr "有效"
 msgid "Valid JSON"
 msgstr "有效的 JSON"
 
+#: src/Core/PhpRequirements.php:143
+msgid "Validates email addresses, URLs, IP addresses and numbers."
+msgstr "验证电子邮件地址、URL、IP 地址和数字。"
+
 #: src/Exceptions/RequestException.php:218
 msgid "Validation Failed"
 msgstr "验证失败"
@@ -15901,6 +16043,10 @@ msgstr "值"
 #: src/Background/Jobs/Accounts/EmailOtpJob.php:125 src/Email/Templates/Security/EmailOtpEmail.php:85 themes/default/templates/pages/client/account.php:52
 msgid "Verification code"
 msgstr "验证码"
+
+#: src/Core/PhpRequirements.php:146
+msgid "Verifies passkeys and makes secure (HTTPS) connections to other servers."
+msgstr "验证通行密钥，并与其他服务器建立安全（HTTPS）连接。"
 
 #: src/Email/Templates/Accounts/VerifyEmailEmail.php:120
 msgid "Verify Email"
@@ -15956,12 +16102,12 @@ msgstr "验证您的登录"
 msgid "Version"
 msgstr "版本"
 
-#: src/Environments/Application/Health/SystemHealth.php:1415
+#: src/Environments/Application/Health/SystemHealth.php:1411
 #, php-format
 msgid "Version %1$s is available and fixes a security issue; this site runs %2$s."
 msgstr "版本 %1$s 已可用，并修复了一个安全问题；此站点运行的是 %2$s。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1416
+#: src/Environments/Application/Health/SystemHealth.php:1412
 #, php-format
 msgid "Version %1$s is available; this site runs %2$s."
 msgstr "版本 %1$s 已可用；此站点运行的是 %2$s。"
@@ -16041,7 +16187,7 @@ msgstr "版本 %s 已安装。"
 msgid "Version %s was restored."
 msgstr "版本 %s 已恢复。"
 
-#: src/Environments/Application/Health/SystemHealth.php:511
+#: src/Environments/Application/Health/SystemHealth.php:512
 #, php-format
 msgid "Version %s, made %s"
 msgstr "版本 %s，创建于 %s"
@@ -16207,7 +16353,7 @@ msgstr "我们审核了您对 {{product}} 的购买请求 #{{request_id}}，但�
 msgid "We will email you a link to choose a new one."
 msgstr "我们会通过邮件发送一个链接，供您设置新密码。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1498
+#: src/Environments/Application/Health/SystemHealth.php:1494
 msgid "Web Server Document Root"
 msgstr "Web 服务器文档根目录"
 
@@ -16310,6 +16456,38 @@ msgstr "使用终端"
 #: templates/admin/contents/system/signing-key.php:190
 msgid "Without a terminal"
 msgstr "不使用终端"
+
+#: src/Core/PhpRequirements.php:165
+msgid "Without it (or Ghostscript or Poppler), PDF receipts cannot be previewed as images."
+msgstr "没有它（或 Ghostscript、Poppler），PDF 收据无法以图片形式预览。"
+
+#: src/Core/PhpRequirements.php:166
+msgid "Without it, PHP compiles the application on every request, which is much slower."
+msgstr "没有它，PHP 会在每个请求时重新编译应用，速度会慢很多。"
+
+#: src/Core/PhpRequirements.php:162
+msgid "Without it, international domain names cannot be checked and languages are listed by their English names."
+msgstr "没有它，无法检查国际化域名，语言也只能以英文名称列出。"
+
+#: src/Core/PhpRequirements.php:163
+msgid "Without it, requests to other servers (updates, email providers, payment platforms) use slower fallbacks."
+msgstr "没有它，对其他服务器的请求（更新、邮件服务商、支付平台）会使用较慢的备用方式。"
+
+#: src/Core/PhpRequirements.php:167
+msgid "Without it, the command line cannot tell which user it runs as, so it cannot refuse root or check file ownership."
+msgstr "没有它，命令行无法判断自己以哪个用户运行，因此无法拒绝 root 或检查文件所有者。"
+
+#: src/Core/PhpRequirements.php:168
+msgid "Without it, the queue worker and the interactive shell cannot stop cleanly when interrupted."
+msgstr "没有它，队列工作进程和交互式 shell 在被中断时无法干净地停止。"
+
+#: src/Core/PhpRequirements.php:161
+msgid "Without it, the type of an uploaded file is guessed from its name instead of its contents."
+msgstr "没有它，上传文件的类型将根据文件名而不是内容来猜测。"
+
+#: src/Core/PhpRequirements.php:164
+msgid "Without it, uploaded avatars are not fully decoded to check they are real images."
+msgstr "没有它，上传的头像不会被完整解码以确认其为真实图片。"
 
 #: src/FileSystem/WPPluginRepository.php:238
 msgid "WooCommerce tested up to:"
@@ -17230,7 +17408,7 @@ msgctxt "license status"
 msgid "Suspended"
 msgstr "已暂停"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1285
+#: src/Environments/Application/Installation/AppInstaller.php:1467
 #, php-format
 msgid "manifest.json is for version %s, but the code is version %s: files from two releases are mixed. Upload one release completely."
 msgstr "manifest.json 对应版本 %s，但代码版本为 %s：混合了两个版本的文件。请完整上传一个版本。"

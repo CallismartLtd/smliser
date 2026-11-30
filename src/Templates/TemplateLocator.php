@@ -223,6 +223,28 @@ class TemplateLocator {
 	}
 
 	/**
+	 * Render a template file given by its path, as render() does for a slug.
+	 *
+	 * For templates that live outside the registered paths, such as the
+	 * admin templates an extension registers for its hosted app type.
+	 *
+	 * @param string               $path Absolute path of a PHP template.
+	 * @param array<string, mixed> $data
+	 *
+	 * @throws EnvironmentBootstrapException If the file does not exist.
+	 */
+	public function render_file( string $path, array $data = [] ) : void {
+		if ( ! is_file( $path ) ) {
+			throw new EnvironmentBootstrapException(
+				'template_error',
+				sprintf( 'Template file "%s" does not exist.', $path )
+			);
+		}
+
+		$this->load( $path, $data );
+	}
+
+	/**
 	 * Render a template and return the output as a string.
 	 *
 	 * @param string               $slug

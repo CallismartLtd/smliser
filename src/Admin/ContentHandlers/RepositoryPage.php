@@ -19,6 +19,7 @@ use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\FileSystem\FileSystemHelper;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
+use SmartLicenseServer\HostedApps\Software;
 use SmartLicenseServer\Monetization\Monetization;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Templates\TemplateLocator;
@@ -245,11 +246,12 @@ class RepositoryPage implements AdminPageInterface {
 		$essential_fields = self::prepare_essential_app_fields( $request, $app );
 		$type_title       = HostedAppsRegistry::instance()->get_app_type_label( $type );
 		
-		$urlmanager = $this->urlmanager;
-		$repo_page  = $this;
-		$vars       = compact( 'repo_page', 'urlmanager', 'type_title', 'app_action', 'request', 'essential_fields', 'type', 'app' );
-		$template = "admin.contents.repository.edit-{$type}";
-		$this->locator->render( $this->locator->exists( $template ) ? $template : 'admin.contents.repository.edit-generic', $vars );
+		$urlmanager        = $this->urlmanager;
+		$repo_page         = $this;
+		$uploader_template = (string) $this->locator->resolve( 'admin.contents.repository.uploader' );
+		$vars              = compact( 'repo_page', 'urlmanager', 'type_title', 'app_action', 'request', 'essential_fields', 'type', 'app', 'uploader_template' );
+
+		$this->render_app_template( 'edit', $type, $app, $vars );
 	}
 
 	/**
@@ -447,8 +449,47 @@ class RepositoryPage implements AdminPageInterface {
 			'template_header', 'template_sidebar'
 		);
 		
-		$template = "admin.contents.repository.view-{$type}";
-		$this->locator->render( $this->locator->exists( $template ) ? $template : 'admin.contents.repository.view-generic', $vars );
+		$this->render_app_template( 'view', $type, $app, $vars );
+	}
+
+	/**
+	 * Render the edit or view page of an app with its type's template.
+	 *
+	 * In order: a template named after the type (edit-<type>.php, from the
+	 * core or a theme), the template file the type registered (see
+	 * HostedAppsRegistry::get_app_type_template()), the Software template
+	 * when the app's class extends Software, else the generic one. Custom
+	 * types built on Software (most are) so get its icon, cover and
+	 * screenshot uploaders.
+	 *
+	 * A registered edit template sets $title, $other_fields and $assets and
+	 * includes $uploader_template, as edit-software.php does.
+	 *
+	 * @param string             $kind "edit" or "view".
+	 * @param string             $type App type.
+	 * @param HostedAppsInterface  $app  The app.
+	 * @param array<string, mixed> $vars Template variables.
+	 * @return void
+	 */
+	private function render_app_template( string $kind, string $type, HostedAppsInterface $app, array $vars ) : void {
+		$own = "admin.contents.repository.{$kind}-{$type}";
+
+		if ( $this->locator->exists( $own ) ) {
+			$this->locator->render( $own, $vars );
+			return;
+		}
+
+		$registered = HostedAppsRegistry::instance()->get_app_type_template( $type, $kind );
+
+		if ( null !== $registered ) {
+			$this->locator->render_file( $registered, $vars );
+			return;
+		}
+
+		$this->locator->render(
+			$app instanceof Software ? "admin.contents.repository.{$kind}-software" : "admin.contents.repository.{$kind}-generic",
+			$vars
+		);
 	}
 
 	/**

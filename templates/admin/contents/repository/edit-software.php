@@ -3,12 +3,17 @@
  * Softwae edit file prepares the variables that will be used by the uploader.php
  * 
  * @author Callistus Nwachukwu
- * @var SmartLicenseServer\HostedApps\Software $app
+ * @var SmartLicenseServer\HostedApps\Software $app Also any custom app type whose class extends Software.
+ * @var string|null $type_title The app type's label.
  */
 
 defined( 'SMLISER_ROOT' ) || exit;
 
-$title = sprintf( smliser__( 'Edit Software: %s' ), $app->get_name() );
+// Also the editor of custom app types built on Software: title them by their type.
+$title = isset( $type_title )
+	/* translators: 1: app type, e.g. Software. 2: app name. */
+	? sprintf( smliser__( 'Edit %s: %s' ), $type_title, $app->get_name() )
+	: sprintf( smliser__( 'Edit Software: %s' ), $app->get_name() );
 
 $other_fields = [
 	[

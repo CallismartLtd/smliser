@@ -60,6 +60,30 @@ $other_fields = [
 		]
 	],
 ];
-$assets = [];
+// Every hosted app has icons and screenshots; a cover only where its class has one.
+$icons       = $app->get_icons();
+$screenshots = $app->get_screenshots();
+
+$assets = [
+	'icon' => [
+		'title'  => smliser__( 'Icons' ),
+		'images' => $icons,
+		'total'  => count( array_filter( $icons ) ),
+	],
+];
+
+if ( method_exists( $app, 'get_cover' ) ) {
+	$assets['cover'] = [
+		'title'  => smliser__( 'Cover' ),
+		'images' => [ $app->get_cover() ],
+		'total'  => count( array_filter( (array) $app->get_cover() ) ),
+	];
+}
+
+$assets['screenshot'] = [
+	'title'  => smliser__( 'Screenshots' ),
+	'images' => $screenshots,
+	'total'  => count( array_filter( $screenshots ) ),
+];
 
 include __DIR__ . '/uploader.php';

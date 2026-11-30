@@ -32,6 +32,14 @@ use SmartLicenseServer\I18n\TranslatorInterface;
  * its own.
  */
 class HostedAppsRegistry extends AbstractRegistry {
+
+	/**
+	 * Admin pages a custom app type can supply its own template for.
+	 *
+	 * @var list<string>
+	 */
+	public const TEMPLATE_KINDS = [ 'edit', 'view' ];
+
 	/**
 	 * Singleton instance.
 	 * 
@@ -125,6 +133,18 @@ class HostedAppsRegistry extends AbstractRegistry {
 			throw new InvalidArgumentException( sprintf( 'The storage_dir for hosted app type "%s" must be a valid directory name.', $type ) );
 		}
 
+		if ( isset( $data['templates'] ) ) {
+			if ( ! is_array( $data['templates'] ) ) {
+				throw new InvalidArgumentException( sprintf( 'The templates of hosted app type "%s" must be an array of "edit" and "view" template files.', $type ) );
+			}
+
+			foreach ( $data['templates'] as $kind => $file ) {
+				if ( ! in_array( $kind, self::TEMPLATE_KINDS, true ) || ! is_string( $file ) || ! is_file( $file ) || ! str_ends_with( $file, '.php' ) ) {
+					throw new InvalidArgumentException( sprintf( 'The "%s" template of hosted app type "%s" must be the path of an existing PHP file.', (string) $kind, $type ) );
+				}
+			}
+		}
+
 		if ( isset( $data['requires_attestation'] ) && ! is_bool( $data['requires_attestation'] ) ) {
 			throw new InvalidArgumentException( sprintf( 'requires_attestation for hosted app type "%s" must be a boolean.', $type ) );
 		}
@@ -187,6 +207,24 @@ class HostedAppsRegistry extends AbstractRegistry {
 	 *  requires_attestation?: bool
 	 * }|null $entry 
 	 */
+	/**
+	 * The admin template file a custom app type registered for a page.
+	 *
+	 * Registered with the "templates" option:
+	 * [ 'edit' => __DIR__ . '/edit.php', 'view' => __DIR__ . '/view.php' ].
+	 * Without one, the admin uses the Software templates for types whose
+	 * class extends Software, and the generic ones otherwise.
+	 *
+	 * @param string $type
+	 * @param string $kind "edit" or "view".
+	 * @return string|null Absolute path, or null when none is registered.
+	 */
+	public function get_app_type_template( string $type, string $kind ) : ?string {
+		$file = $this->get_app_type_data( $type )['templates'][ $kind ] ?? null;
+
+		return is_string( $file ) ? $file : null;
+	}
+
 	public function get_app_type_data( string $type ) : ?array {
 		$this->ensure_core();
 

@@ -247,15 +247,22 @@ final class UpdateServer {
 	 * @param int           $page     Page number, from 1.
 	 * @param int           $limit    Apps per page.
 	 * @param callable|null $progress Progress callback, see UpdateProgressTrait.
+	 * @param list<string>  $fields   The fields of each app to ask for (the listing's "fields"
+	 *                                parameter); empty for all. A server that does not know the
+	 *                                parameter answers with every field.
 	 * @return array{apps: list<array<string, mixed>>, pagination: array{total: int, page: int, limit: int, total_pages: int}}
 	 *         The apps as the REST API describes them, and the pagination.
 	 * @throws UpdateException When the server cannot be reached or does not answer as expected.
 	 */
-	public function browse( string $app_type, string $search = '', int $page = 1, int $limit = 24, ?callable $progress = null ) : array {
+	public function browse( string $app_type, string $search = '', int $page = 1, int $limit = 24, ?callable $progress = null, array $fields = [] ) : array {
 		$query = [ 'app_types' => [ $app_type ], 'page' => max( 1, $page ), 'limit' => max( 1, $limit ) ];
 
 		if ( '' !== $search ) {
 			$query['search'] = $search;
+		}
+
+		if ( [] !== $fields ) {
+			$query['fields'] = array_values( $fields );
 		}
 
 		$url = self::HOST . self::API_PATH . '/repository/?' . http_build_query( $query );
@@ -295,6 +302,54 @@ final class UpdateServer {
 				'total_pages' => (int) ( $body['pagination']['total_pages'] ?? 0 ),
 			],
 		];
+	}
+
+	/**
+	 * One hosted app the update server publishes, fully described (its
+	 * repository REST route /repository/{type}/{slug}).
+	 *
+	 * @param string        $app_type Hosted app type on the update server.
+	 * @param string        $app_slug Hosted app slug on the update server.
+	 * @param callable|null $progress Progress callback, see UpdateProgressTrait.
+	 * @return array<string, mixed> The app as the REST API describes it.
+	 * @throws UpdateException When the server cannot be reached, does not publish the app (code NOT_PUBLISHED),
+	 *                         or does not answer as expected.
+	 */
+	public function app( string $app_type, string $app_slug, ?callable $progress = null ) : array {
+		$url = self::HOST . self::API_PATH . '/repository/' . rawurlencode( $app_type ) . '/' . rawurlencode( $app_slug );
+
+		/* translators: %s: URL of the app on the update server */
+		$this->report( $progress, 'check', self::STATUS_INFO, sprintf( smliser__( 'Asking %s for the app.' ), $url ) );
+
+		try {
+			$response = $this->http->get(
+				url: $url,
+				headers: [
+					'Accept'     => 'application/json',
+					'User-Agent' => \smliser_http_ua( true ),
+				],
+				options: [ 'timeout' => self::TIMEOUT ]
+			);
+		} catch ( Throwable $e ) {
+			throw new UpdateException( sprintf( smliser__( 'Could not reach the update server: %s' ), $e->getMessage() ), 0, $e );
+		}
+
+		if ( 404 === $response->status_code ) {
+			throw new UpdateException( sprintf( smliser__( 'The update server does not publish "%s".' ), $app_slug ), self::NOT_PUBLISHED );
+		}
+
+		if ( ! $response->is_success() ) {
+			throw new UpdateException( sprintf( smliser__( 'The update server answered with HTTP %d; try again later.' ), $response->status_code ) );
+		}
+
+		$body = $response->json();
+		$app  = is_array( $body ) ? ( $body[ $app_type ] ?? null ) : null;
+
+		if ( ! is_array( $app ) || $app_slug !== ( $app['slug'] ?? null ) ) {
+			throw new UpdateException( smliser__( 'The update server did not describe the app asked for; try again later.' ) );
+		}
+
+		return $app;
 	}
 
 	/*

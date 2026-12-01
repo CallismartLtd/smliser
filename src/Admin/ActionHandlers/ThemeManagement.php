@@ -167,7 +167,7 @@ class ThemeManagement {
 	 *
 	 * @param Request $request
 	 * @return Response data.modules: list of {slug, name, version, summary, author, icon, homepage, installed, update,
-	 *                  paid, description, cover, screenshots};
+	 *                  paid} (no description or screenshots: see preview());
 	 *                  data.pagination: {total, page, limit, total_pages}
 	 */
 	public function marketplace( Request $request ) : Response {
@@ -183,6 +183,28 @@ class ThemeManagement {
 					'modules'    => $listing[ ThemeInstaller::LIST_KEY ],
 					'pagination' => $listing['pagination'],
 				]
+			);
+		} );
+	}
+
+	/**
+	 * POST themes/preview
+	 *
+	 * One theme the marketplace publishes, with its description and
+	 * screenshots. Read by modules.js when a Marketplace card is previewed.
+	 *
+	 * Fields: slug.
+	 *
+	 * @param Request $request
+	 * @return Response data.module: {slug, name, version, summary, author, icon, homepage, installed, update, paid,
+	 *                  description (sanitized HTML), cover, screenshots: list of {src, caption}};
+	 *                  404 when the marketplace does not publish it.
+	 */
+	public function preview( Request $request ) : Response {
+		return $this->run( function () use ( $request ) : Response {
+			return $this->ok(
+				smliser__( 'The marketplace was read.' ),
+				[ 'module' => $this->installer->marketplace_app( $this->slug( $request ) ) ]
 			);
 		} );
 	}
@@ -249,6 +271,10 @@ class ThemeManagement {
 		} catch ( ThemeException $e ) {
 			if ( ThemeInstaller::needs_license( $e ) ) {
 				return $this->fail( $e->getMessage(), 402, 'license_required' );
+			}
+
+			if ( ThemeInstaller::not_published( $e ) ) {
+				return $this->fail( $e->getMessage(), 404, 'not_found' );
 			}
 
 			return $this->fail( $e->getMessage(), 400 );

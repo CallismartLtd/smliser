@@ -787,6 +787,11 @@ class V1 implements RESTVersionInterface {
 				'type'        => 'array',
 				'description' => smliser__( 'An array of app types to filter by (e.g., [\'plugin\', \'theme\']); every registered app type when omitted. An unregistered type gets 400.' ),
 			],
+			'fields' => [
+				'required'    => false,
+				'type'        => 'array',
+				'description' => smliser__( 'Optional: the fields of each app to return (e.g. [\'slug\', \'name\', \'version\']), as a list or comma-separated. Unknown fields are ignored; every field when omitted.' ),
+			],
 			'status' => [
 				'required'    => false,
 				'type'        => 'string',

@@ -99,6 +99,9 @@ class HostedApps extends DataStore {
 	 * system admins only (RepositoryVisibility); anyone else asking for a
 	 * status other than active gets 403.
 	 *
+	 * "fields" (optional) narrows each app to the fields it names, e.g. for
+	 * a listing that only draws cards.
+	 *
 	 * @param Request $request The current request object.
 	 * @return Response
 	 */
@@ -177,7 +180,57 @@ class HostedApps extends DataStore {
 			static::cache_set( $cache_key, $data, static::default_ttl() );
 		}
 
+		$fields = static::requested_fields( $request->get( 'fields' ) );
+
+		if ( [] !== $fields ) {
+			$data['apps'] = static::only_fields( $data['apps'], $fields );
+		}
+
 		return Response::json( $data, 200 );
+	}
+
+	/**
+	 * The fields a listing asks for (its "fields" argument).
+	 *
+	 * @param mixed $fields A list of field names, or a comma-separated string of them.
+	 * @return list<string> The field names; empty for every field.
+	 */
+	public static function requested_fields( mixed $fields ) : array {
+		if ( is_string( $fields ) ) {
+			$fields = explode( ',', $fields );
+		}
+
+		if ( ! is_array( $fields ) ) {
+			return [];
+		}
+
+		$names = [];
+
+		foreach ( $fields as $field ) {
+			$field = is_string( $field ) ? trim( $field ) : '';
+
+			if ( '' !== $field ) {
+				$names[] = $field;
+			}
+		}
+
+		return array_values( array_unique( $names ) );
+	}
+
+	/**
+	 * Apps as the REST API describes them, with only some of their fields.
+	 *
+	 * @param array<int, mixed> $apps   The apps (arrays; anything else is kept as it is).
+	 * @param list<string>      $fields The fields to keep; the others, and unknown ones, are left out.
+	 * @return array<int, mixed>
+	 */
+	public static function only_fields( array $apps, array $fields ) : array {
+		$keep = array_flip( $fields );
+
+		return array_map(
+			static fn( mixed $app ) : mixed => is_array( $app ) ? array_intersect_key( $app, $keep ) : $app,
+			$apps
+		);
 	}
 
 	/**

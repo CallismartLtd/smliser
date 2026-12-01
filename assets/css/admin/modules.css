@@ -292,19 +292,271 @@
 	font-weight: 500;
 }
 
-.smliser-module-preview-description {
-	white-space: pre-line;
-	line-height: 1.55;
+/* Loading and error states, in the place of the tabs. */
+.smliser-module-preview-state {
+	padding: 24px 16px;
 }
 
-.smliser-module-preview-screenshots {
+.smliser-module-preview-error {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	border: 1px solid var(--dashboard-danger-bg);
+	border-radius: 10px;
+	background: var(--dashboard-danger-bg);
+	color: var(--dashboard-danger-text);
+	text-align: center;
+}
+
+.smliser-module-preview-error p {
+	margin: 0;
+}
+
+/* Tabs: Description, Screenshots. */
+.smliser-module-preview-tablist {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 14px;
+	border-bottom: 1px solid var(--dashboard-border);
+}
+
+.smliser-module-preview-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: -1px;
+	padding: 8px 12px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	color: var(--dashboard-text-muted);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.smliser-module-preview-tab:hover {
+	color: var(--dashboard-text);
+}
+
+.smliser-module-preview-tab[aria-selected="true"] {
+	border-bottom-color: var(--dashboard-accent);
+	color: var(--dashboard-accent);
+}
+
+.smliser-module-preview-tab:focus-visible,
+.smliser-module-preview-panel:focus-visible {
+	outline: none;
+	border-radius: 6px;
+	box-shadow: var(--dashboard-focus-ring);
+}
+
+.smliser-module-preview-tab-count {
+	min-width: 18px;
+	padding: 0 6px;
+	border-radius: 9px;
+	background: var(--dashboard-hover-bg);
+	color: var(--dashboard-text-muted);
+	font-size: 11px;
+	line-height: 18px;
+	text-align: center;
+}
+
+.smliser-module-preview-panel[hidden] {
+	display: none;
+}
+
+.smliser-module-preview-empty {
+	margin: 0;
+	padding: 16px 0;
+	color: var(--dashboard-text-muted);
+}
+
+.smliser-module-preview-cover {
+	display: block;
+	margin-bottom: 14px;
+}
+
+/*
+ * The description: readme HTML, styled like the repository app page of the
+ * default theme (themes/default: .prose and its code blocks). Scoped to the
+ * preview; colors from the admin tokens, so light and dark follow the admin.
+ */
+.smliser-module-preview-prose {
+	--smliser-preview-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+	color: var(--dashboard-text);
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+.smliser-module-preview-prose > * {
+	margin: 0;
+}
+
+.smliser-module-preview-prose > * + * {
+	margin-top: 12px;
+}
+
+.smliser-module-preview-prose :is(h1, h2, h3, h4, h5, h6) {
+	margin: 20px 0 0;
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+	font-weight: 600;
+}
+
+.smliser-module-preview-prose > :is(h1, h2, h3, h4, h5, h6):first-child {
+	margin-top: 0;
+}
+
+.smliser-module-preview-prose h1 {
+	font-size: 1.5em;
+}
+
+.smliser-module-preview-prose h2 {
+	font-size: 1.3em;
+}
+
+.smliser-module-preview-prose h3 {
+	font-size: 1.15em;
+}
+
+.smliser-module-preview-prose :is(h4, h5, h6) {
+	font-size: 1em;
+}
+
+.smliser-module-preview-prose :is(ul, ol) {
+	padding-left: 22px;
+}
+
+.smliser-module-preview-prose li + li {
+	margin-top: 4px;
+}
+
+.smliser-module-preview-prose a {
+	color: var(--dashboard-accent);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.smliser-module-preview-prose img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+
+.smliser-module-preview-prose hr {
+	border: 0;
+	border-top: 1px solid var(--dashboard-border);
+}
+
+.smliser-module-preview-prose blockquote {
+	padding: 8px 14px;
+	border-left: 3px solid var(--dashboard-accent);
+	border-radius: 0 8px 8px 0;
+	background: var(--dashboard-hover-bg);
+	color: var(--dashboard-text-muted);
+}
+
+.smliser-module-preview-prose blockquote > * + * {
+	margin-top: 8px;
+}
+
+.smliser-module-preview-prose :is(code, kbd, samp) {
+	padding: 1px 5px;
+	border: 1px solid var(--dashboard-border);
+	border-radius: 4px;
+	background: var(--dashboard-bg);
+	font-family: var(--smliser-preview-mono);
+	font-size: 0.87em;
+}
+
+.smliser-module-preview-prose pre {
+	max-height: 420px;
+	padding: 16px;
+	overflow: auto;
+	border: 1px solid var(--dashboard-border);
+	border-radius: 10px;
+	background: var(--dashboard-bg);
+	color: var(--dashboard-text);
+	font-family: var(--smliser-preview-mono);
+	font-size: 13px;
+	line-height: 1.7;
+	tab-size: 4;
+	white-space: pre;
+	overflow-wrap: normal;
+	-webkit-overflow-scrolling: touch;
+}
+
+.smliser-module-preview-prose pre code {
+	display: block;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	white-space: inherit;
+}
+
+.smliser-module-preview-prose table {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+	border-collapse: collapse;
+}
+
+.smliser-module-preview-prose :is(th, td) {
+	padding: 6px 10px;
+	border: 1px solid var(--dashboard-border);
+	text-align: left;
+	vertical-align: top;
+}
+
+.smliser-module-preview-prose th {
+	background: var(--dashboard-hover-bg);
+	font-weight: 600;
+}
+
+/* The screenshots: a gallery, each opening full size in a new tab. */
+.smliser-module-preview-gallery {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-	gap: 10px;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
-.smliser-module-preview-screenshots img {
-	width: 100%;
+.smliser-module-preview-gallery figure {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+}
+
+.smliser-module-preview-gallery a {
+	display: block;
+	overflow: hidden;
+	border: 1px solid var(--dashboard-border);
 	border-radius: 8px;
+	background: var(--dashboard-bg);
+}
+
+.smliser-module-preview-gallery a:focus-visible {
+	outline: none;
+	box-shadow: var(--dashboard-focus-ring);
+}
+
+.smliser-module-preview-gallery img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
 	object-fit: cover;
+}
+
+.smliser-module-preview-gallery figcaption {
+	color: var(--dashboard-text-muted);
+	font-size: 12px;
+	line-height: 1.4;
 }

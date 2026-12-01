@@ -16,8 +16,12 @@
  * admin/json/<kind>s/marketplace and draws them as cards (buildCard()
  * mirrors card.php), for the search term, the page and the section (the
  * kind of module), without reloading the page. An action on one of its
- * cards (Install, Update) refreshes the list in place. Its Preview button
- * opens the module in a SmliserModal, with a link to its marketplace page.
+ * cards (Install, Update) refreshes the list in place. The listing holds
+ * what a card shows only, a page at a time. Its Preview button opens the
+ * module in a SmliserModal at once, then reads the module's description and
+ * screenshots from admin/json/<kind>s/preview (kept in a Map, so opening it
+ * again needs no request) and shows them in tabs, with a link to its
+ * marketplace page.
  *
  * Paid modules: Install and Update ask for the module's license key (in a
  * SmliserModal prompt) and post it as license_key. A button marked
@@ -729,20 +733,66 @@
 	}
 
 	/**
-	 * The marketplace module each Marketplace card previews.
+	 * The marketplace module each Marketplace card previews: its listing
+	 * entry (no description or screenshots, see loadDetails()).
 	 *
 	 * @type {WeakMap<HTMLElement, Object>}
 	 */
 	const previews = new WeakMap();
 
 	/**
-	 * Show a marketplace module in a modal: its details, then a link to its
-	 * marketplace page (new tab) and Close in the footer.
+	 * Modules read for a preview (admin/json/<kind>s/preview), by
+	 * "<kind>:<slug>", so opening one again needs no request. Holds the
+	 * request while it runs; a failed one is forgotten, to be asked again.
+	 *
+	 * @type {Map<string, Promise<Object>>}
+	 */
+	const details = new Map();
+
+	/**
+	 * A module's description and screenshots, from the cache or the server.
+	 *
+	 * @param {string} kind "theme" or "extension".
+	 * @param {string} slug
+	 * @return {Promise<Object>} {slug, name, ..., description, cover, screenshots: [{src, caption}]}
+	 */
+	function loadDetails( kind, slug ) {
+		const key   = `${ kind }:${ slug }`;
+		let request = details.get( key );
+
+		if ( ! request ) {
+			const body = new FormData();
+
+			body.append( 'slug', slug );
+
+			request = post( kind, 'preview', body ).then( ( response ) => {
+				const module = response?.data?.module;
+
+				if ( ! module || 'object' !== typeof module ) {
+					throw new Error( smliserI18n.__( 'The server did not describe the module.' ) );
+				}
+
+				return module;
+			} );
+
+			request.catch( () => details.delete( key ) );
+			details.set( key, request );
+		}
+
+		return request;
+	}
+
+	/**
+	 * Show a marketplace module in a modal: what its card knows at once, then
+	 * its Description and Screenshots tabs once loadDetails() has them; a
+	 * link to its marketplace page (new tab) and Close in the footer.
 	 *
 	 * Everything the update server sent is set as text, or as the src or href
-	 * of an element made here (http(s) only), never as markup.
+	 * of an element made here (http(s) only). The description is HTML the
+	 * server sanitized; buildDescription() checks it again and rebuilds it
+	 * node by node, never assigning it as markup.
 	 *
-	 * @param {Object} module {slug, name, kind, version, summary, description, author, icon, cover, screenshots, homepage, paid, installed}
+	 * @param {Object} module The card's listing entry: {slug, name, kind, version, summary, author, icon, homepage, paid, installed}
 	 * @return {void}
 	 */
 	function openPreview( module ) {
@@ -782,42 +832,14 @@
 		head.append( intro );
 		body.append( head );
 
-		const cover = safeUrl( module.cover );
-
-		if ( cover ) {
-			const image = document.createElement( 'img' );
-
-			image.src       = cover;
-			image.alt       = '';
-			image.loading   = 'lazy';
-			image.className = 'smliser-module-preview-cover';
-			body.append( image );
-		}
-
 		if ( module.summary ) {
 			body.append( el( 'p', 'smliser-module-preview-summary', module.summary ) );
 		}
 
-		if ( module.description && module.description !== module.summary ) {
-			body.append( el( 'div', 'smliser-module-preview-description', module.description ) );
-		}
+		const content = el( 'div', 'smliser-module-preview-content' );
 
-		const shots = ( Array.isArray( module.screenshots ) ? module.screenshots : [] ).map( safeUrl ).filter( Boolean );
-
-		if ( shots.length ) {
-			const gallery = el( 'div', 'smliser-module-preview-screenshots' );
-
-			shots.forEach( ( url ) => {
-				const image = document.createElement( 'img' );
-
-				image.src     = url;
-				image.alt     = '';
-				image.loading = 'lazy';
-				gallery.append( image );
-			} );
-
-			body.append( el( 'h4', '', smliserI18n.__( 'Screenshots' ) ), gallery );
-		}
+		content.setAttribute( 'aria-live', 'polite' );
+		body.append( content );
 
 		const footer   = el( 'div', 'smliser-dialog-buttons' );
 		const homepage = safeUrl( module.homepage );
@@ -853,9 +875,327 @@
 			}
 		};
 
+		/**
+		 * Read the module's details and draw them, or why they could not be read.
+		 *
+		 * @return {Promise<void>}
+		 */
+		const show = async () => {
+			const loading = messageNode( SPINNER, smliserI18n.__( 'Loading the details…' ) );
+
+			loading.classList.add( 'smliser-module-preview-state' );
+			loading.setAttribute( 'role', 'status' );
+			content.setAttribute( 'aria-busy', 'true' );
+			content.replaceChildren( loading );
+
+			try {
+				const full = await loadDetails( module.kind, module.slug );
+
+				if ( ! destroyed ) {
+					content.replaceChildren( buildTabs( [
+						{ key: 'description', label: smliserI18n.__( 'Description' ), icon: 'ti ti-file-description', panel: descriptionPanel( full ) },
+						{ key: 'screenshots', label: smliserI18n.__( 'Screenshots' ), icon: 'ti ti-photo', count: full.screenshots?.length || 0, panel: screenshotsPanel( full ) },
+					] ) );
+				}
+			} catch ( error ) {
+				if ( destroyed ) {
+					return;
+				}
+
+				const failure = el( 'div', 'smliser-module-preview-state smliser-module-preview-error' );
+				const retry   = el( 'button', 'smliser-btn smliser-btn-glass' );
+
+				failure.setAttribute( 'role', 'alert' );
+				failure.append( el( 'p', '', smliserI18n.sprintf(
+					/* translators: %s: why the request failed */
+					smliserI18n.__( 'The details could not be read: %s' ),
+					error?.message || smliserI18n.__( 'the request failed.' )
+				) ) );
+				retry.type = 'button';
+				retry.append( el( 'i', 'ti ti-refresh' ), ` ${ smliserI18n.__( 'Try again' ) }` );
+				retry.addEventListener( 'click', show );
+				failure.append( retry );
+				content.replaceChildren( failure );
+			} finally {
+				content.removeAttribute( 'aria-busy' );
+			}
+		};
+
 		close.addEventListener( 'click', destroy );
 		modal.on( 'afterClose', destroy );
 		modal.open();
+		show();
+	}
+
+	/**
+	 * Tabs: a tablist and one tabpanel per tab, the first one shown. Arrow
+	 * keys, Home and End move between the tabs (and show them).
+	 *
+	 * @param {{key: string, label: string, icon: string, count?: number, panel: HTMLElement}[]} tabs
+	 * @return {HTMLElement}
+	 */
+	function buildTabs( tabs ) {
+		const wrap    = el( 'div', 'smliser-module-preview-tabs' );
+		const list    = el( 'div', 'smliser-module-preview-tablist' );
+		const prefix  = `smliser-preview-${ ++tabsCount }`;
+		const buttons = [];
+
+		list.setAttribute( 'role', 'tablist' );
+		list.setAttribute( 'aria-label', smliserI18n.__( 'Module details' ) );
+		wrap.append( list );
+
+		const select = ( index, focus ) => {
+			buttons.forEach( ( button, i ) => {
+				const selected = i === index;
+
+				button.setAttribute( 'aria-selected', selected ? 'true' : 'false' );
+				button.tabIndex        = selected ? 0 : -1;
+				tabs[ i ].panel.hidden = ! selected;
+			} );
+
+			if ( focus ) {
+				buttons[ index ].focus();
+			}
+		};
+
+		tabs.forEach( ( tab, index ) => {
+			const button = el( 'button', 'smliser-module-preview-tab' );
+
+			button.type = 'button';
+			button.id   = `${ prefix }-tab-${ tab.key }`;
+			button.setAttribute( 'role', 'tab' );
+			button.setAttribute( 'aria-controls', `${ prefix }-panel-${ tab.key }` );
+			button.append( el( 'i', tab.icon ), ` ${ tab.label }` );
+
+			if ( tab.count ) {
+				button.append( el( 'span', 'smliser-module-preview-tab-count', String( tab.count ) ) );
+			}
+
+			button.addEventListener( 'click', () => select( index, false ) );
+			button.addEventListener( 'keydown', ( event ) => {
+				const last = tabs.length - 1;
+				const next = {
+					ArrowRight: index === last ? 0 : index + 1,
+					ArrowLeft: 0 === index ? last : index - 1,
+					Home: 0,
+					End: last,
+				}[ event.key ];
+
+				if ( undefined !== next ) {
+					event.preventDefault();
+					select( next, true );
+				}
+			} );
+
+			tab.panel.id = `${ prefix }-panel-${ tab.key }`;
+			tab.panel.classList.add( 'smliser-module-preview-panel' );
+			tab.panel.setAttribute( 'role', 'tabpanel' );
+			tab.panel.setAttribute( 'aria-labelledby', button.id );
+			tab.panel.tabIndex = 0;
+
+			buttons.push( button );
+			list.append( button );
+			wrap.append( tab.panel );
+		} );
+
+		select( 0, false );
+
+		return wrap;
+	}
+
+	/**
+	 * Tab sets drawn so far, for unique ids.
+	 *
+	 * @type {number}
+	 */
+	let tabsCount = 0;
+
+	/**
+	 * The Description tab: the cover, then the description.
+	 *
+	 * @param {Object} module {cover, description}
+	 * @return {HTMLElement}
+	 */
+	function descriptionPanel( module ) {
+		const panel = el( 'div' );
+		const cover = safeUrl( module.cover );
+
+		if ( cover ) {
+			const image = document.createElement( 'img' );
+
+			image.src       = cover;
+			image.alt       = '';
+			image.loading   = 'lazy';
+			image.className = 'smliser-module-preview-cover';
+			panel.append( image );
+		}
+
+		const description = 'string' === typeof module.description ? buildDescription( module.description ) : null;
+
+		if ( description && description.hasChildNodes() ) {
+			panel.append( description );
+		} else {
+			panel.append( el( 'p', 'smliser-module-preview-empty', smliserI18n.__( 'The marketplace has no description of this module.' ) ) );
+		}
+
+		return panel;
+	}
+
+	/**
+	 * The Screenshots tab: a gallery, each screenshot opening full size in a new tab.
+	 *
+	 * @param {Object} module {screenshots: [{src, caption}]}
+	 * @return {HTMLElement}
+	 */
+	function screenshotsPanel( module ) {
+		const panel = el( 'div' );
+		const shots = ( Array.isArray( module.screenshots ) ? module.screenshots : [] )
+			.map( ( shot ) => ( {
+				src: safeUrl( 'string' === typeof shot ? shot : shot?.src ),
+				caption: 'string' === typeof shot?.caption ? shot.caption : '',
+			} ) )
+			.filter( ( shot ) => shot.src );
+
+		if ( 0 === shots.length ) {
+			panel.append( el( 'p', 'smliser-module-preview-empty', smliserI18n.__( 'The marketplace has no screenshots of this module.' ) ) );
+			return panel;
+		}
+
+		const gallery = el( 'ul', 'smliser-module-preview-gallery' );
+
+		shots.forEach( ( shot ) => {
+			const item   = document.createElement( 'li' );
+			const figure = document.createElement( 'figure' );
+			const link   = document.createElement( 'a' );
+			const image  = document.createElement( 'img' );
+
+			link.href     = shot.src;
+			link.target   = '_blank';
+			link.rel      = 'noopener noreferrer';
+			image.src     = shot.src;
+			image.alt     = shot.caption;
+			image.loading = 'lazy';
+			link.append( image );
+			figure.append( link );
+
+			if ( shot.caption ) {
+				figure.append( el( 'figcaption', '', shot.caption ) );
+			}
+
+			item.append( figure );
+			gallery.append( item );
+		} );
+
+		panel.append( gallery );
+
+		return panel;
+	}
+
+	/**
+	 * Elements a description keeps, with the attributes each keeps. Mirrors
+	 * HtmlSanitizer::REMOTE_ELEMENTS, which the server already applied.
+	 *
+	 * @type {Object<string, string[]>}
+	 */
+	const DESCRIPTION_ELEMENTS = {
+		p: [], br: [], hr: [], h1: [], h2: [], h3: [], h4: [], h5: [], h6: [],
+		strong: [], b: [], em: [], i: [], u: [], s: [], del: [], ins: [], sub: [], sup: [], small: [], mark: [],
+		abbr: [ 'title' ], code: [], pre: [], kbd: [], samp: [], blockquote: [],
+		ul: [], ol: [ 'start' ], li: [], dl: [], dt: [], dd: [],
+		a: [ 'href', 'title' ], img: [ 'src', 'alt', 'title', 'width', 'height' ],
+		figure: [], figcaption: [], table: [], caption: [], thead: [], tbody: [], tfoot: [], tr: [],
+		th: [ 'colspan', 'rowspan', 'scope' ], td: [ 'colspan', 'rowspan' ], details: [], summary: [],
+	};
+
+	/**
+	 * Elements a description unwraps (keeps their children); any other goes with its contents.
+	 *
+	 * @type {Set<string>}
+	 */
+	const DESCRIPTION_UNWRAPPED = new Set( [ 'div', 'span', 'section', 'article', 'header', 'footer', 'main', 'aside', 'nav', 'address', 'center', 'font', 'big', 'tt', 'cite', 'q', 'dfn', 'var', 'time', 'data', 'bdi', 'bdo', 'label', 'hgroup', 'search' ] );
+
+	/**
+	 * A module's description as nodes made here.
+	 *
+	 * The HTML is parsed in an inert document (DOMParser: nothing in it runs
+	 * or loads), then copied over node by node: allowed elements with their
+	 * allowed attributes only, links to http(s) and mailto only (opening in a
+	 * new tab, rel="noopener noreferrer nofollow"), images from http(s) only.
+	 *
+	 * @param {string} html The description, sanitized by the server.
+	 * @return {HTMLElement} div.smliser-module-preview-prose
+	 */
+	function buildDescription( html ) {
+		const prose  = el( 'div', 'smliser-module-preview-prose' );
+		const source = new DOMParser().parseFromString( html, 'text/html' ).body;
+
+		const copy = ( from, to ) => {
+			from.childNodes.forEach( ( node ) => {
+				if ( Node.TEXT_NODE === node.nodeType ) {
+					to.append( document.createTextNode( node.textContent ) );
+					return;
+				}
+
+				if ( Node.ELEMENT_NODE !== node.nodeType ) {
+					return;
+				}
+
+				const tag = node.tagName.toLowerCase();
+
+				if ( DESCRIPTION_UNWRAPPED.has( tag ) ) {
+					copy( node, to );
+					return;
+				}
+
+				if ( ! Object.hasOwn( DESCRIPTION_ELEMENTS, tag ) ) {
+					return;
+				}
+
+				if ( 'img' === tag && ! safeUrl( node.getAttribute( 'src' ) ) ) {
+					return;
+				}
+
+				const element = document.createElement( tag );
+
+				DESCRIPTION_ELEMENTS[ tag ].forEach( ( name ) => {
+					const value = node.getAttribute( name );
+
+					if ( null === value ) {
+						return;
+					}
+
+					if ( 'href' === name ) {
+						if ( safeUrl( value ) || /^mailto:/i.test( value ) ) {
+							element.setAttribute( name, value );
+						}
+						return;
+					}
+
+					if ( 'src' === name ) {
+						element.setAttribute( name, safeUrl( value ) );
+						return;
+					}
+
+					element.setAttribute( name, value );
+				} );
+
+				if ( 'a' === tag ) {
+					element.target = '_blank';
+					element.rel    = 'noopener noreferrer nofollow';
+				}
+
+				if ( 'img' === tag ) {
+					element.loading = 'lazy';
+				}
+
+				copy( node, element );
+				to.append( element );
+			} );
+		};
+
+		copy( source, prose );
+
+		return prose;
 	}
 
 	/**

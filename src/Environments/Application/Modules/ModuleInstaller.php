@@ -18,6 +18,7 @@ use SmartLicenseServer\Environments\Application\Update\UpdateException;
 use SmartLicenseServer\Environments\Application\Update\UpdateProgressTrait;
 use SmartLicenseServer\Environments\Application\Update\UpdateServer;
 use SmartLicenseServer\FileSystem\FileSystem;
+use SmartLicenseServer\Utils\HtmlSanitizer;
 use Throwable;
 use ZipArchive;
 
@@ -111,6 +112,18 @@ abstract class ModuleInstaller {
 	 * Modules per page of the marketplace listing.
 	 */
 	public const MARKETPLACE_PER_PAGE = 24;
+
+	/**
+	 * The fields of each app the marketplace listing asks for: what a card
+	 * shows. A module's description and screenshots are read when it is
+	 * previewed (marketplace_app()).
+	 */
+	public const MARKETPLACE_LIST_FIELDS = [ 'slug', 'name', 'version', 'short_description', 'author', 'icon', 'homepage', 'is_monetized' ];
+
+	/**
+	 * Most screenshots a preview shows.
+	 */
+	public const PREVIEW_MAX_SCREENSHOTS = 20;
 
 	/**
 	 * Largest package accepted: number of entries and uncompressed bytes.
@@ -472,8 +485,10 @@ abstract class ModuleInstaller {
 	 * The modules the marketplace publishes, with what is installed here.
 	 *
 	 * Read from the update server's repository REST listing: the hosted apps
-	 * of the app type MARKETPLACE_TYPE. The server searches the apps' slug,
-	 * name and author.
+	 * of the app type MARKETPLACE_TYPE, a page at a time (MARKETPLACE_PER_PAGE),
+	 * asking only for MARKETPLACE_LIST_FIELDS. The server searches the apps'
+	 * slug, name and author. A module's description and screenshots come
+	 * from marketplace_app().
 	 *
 	 * @param string $search Search term (matched against a module's slug, name and author); empty to list.
 	 * @param int    $page   Page number, from 1.
@@ -481,14 +496,14 @@ abstract class ModuleInstaller {
 	 *     pagination: array{total: int, page: int, limit: int, total_pages: int}
 	 * } The modules, under LIST_KEY, each as list<array{slug: string, name: string, version: string,
 	 *   summary: string, author: string, icon: string, homepage: string, installed: ?string, update: bool,
-	 *   paid: bool, description: string, cover: string, screenshots: list<string>}>.
+	 *   paid: bool}>.
 	 *   installed is the version installed here, however it was installed (the module of this
 	 *   type with the same slug); paid: its download needs a license key.
 	 * @throws RuntimeException When the marketplace cannot be read.
 	 */
 	public function marketplace( string $search = '', int $page = 1 ) : array {
 		try {
-			$result = $this->server->browse( static::MARKETPLACE_TYPE, trim( $search ), $page, self::MARKETPLACE_PER_PAGE );
+			$result = $this->server->browse( static::MARKETPLACE_TYPE, trim( $search ), $page, self::MARKETPLACE_PER_PAGE, null, self::MARKETPLACE_LIST_FIELDS );
 		} catch ( UpdateException $e ) {
 			throw $this->fail( $e->getMessage(), $e );
 		}
@@ -502,31 +517,88 @@ abstract class ModuleInstaller {
 				continue;
 			}
 
-			$version   = (string) ( $app['version'] ?? '' );
-			$installed = $this->modules->is_installed( $slug ) ? $this->installed_version( $slug ) : null;
-
-			$modules[] = [
-				'slug'      => $slug,
-				'name'      => (string) ( $app['name'] ?? $slug ),
-				'version'   => $version,
-				'summary'   => trim( strip_tags( (string) ( $app['short_description'] ?? '' ) ) ),
-				'author'    => trim( strip_tags( (string) ( $app['author'] ?? '' ) ) ),
-				'icon'      => (string) ( $app['icon'] ?? '' ),
-				'homepage'  => (string) ( $app['homepage'] ?? '' ),
-				'installed' => $installed,
-				'update'    => null !== $installed && '' !== $version && version_compare( $version, $installed, '>' ),
-				'paid'        => true === ( $app['is_monetized'] ?? false ),
-				'description' => self::plain_text( $app['sections']['description'] ?? '' ),
-				'cover'       => is_string( $app['cover'] ?? null ) ? $app['cover'] : '',
-				'screenshots' => self::screenshot_urls( $app['screenshots'] ?? [] ),
-			];
+			$modules[] = $this->summary_of( $slug, $app );
 		}
 
 		return [ static::LIST_KEY => $modules, 'pagination' => $result['pagination'] ];
 	}
 
 	/**
-	 * Marketplace markup as plain text (the admin shows it as text only).
+	 * One module the marketplace publishes, with what a preview shows.
+	 *
+	 * Read from the update server's REST route of the app. The description
+	 * is the app's readme HTML, sanitized for the admin
+	 * (HtmlSanitizer::sanitize_remote_html()).
+	 *
+	 * @param string $slug Module slug.
+	 * @return array{slug: string, name: string, version: string, summary: string, author: string, icon: string,
+	 *   homepage: string, installed: ?string, update: bool, paid: bool, description: string, cover: string,
+	 *   screenshots: list<array{src: string, caption: string}>}
+	 * @throws RuntimeException When the slug is not one of this type, or the marketplace cannot describe it
+	 *                          (see not_published()).
+	 */
+	public function marketplace_app( string $slug ) : array {
+		$this->assert_slug( $slug );
+
+		try {
+			$app = $this->server->app( static::MARKETPLACE_TYPE, $slug );
+		} catch ( UpdateException $e ) {
+			throw $this->fail( $e->getMessage(), $e );
+		}
+
+		$description = $app['sections']['description'] ?? '';
+
+		return $this->summary_of( $slug, $app ) + [
+			'description' => is_string( $description ) ? trim( new HtmlSanitizer()->sanitize_remote_html( $description ) ) : '',
+			'cover'       => self::http_url( $app['cover'] ?? null ),
+			'screenshots' => self::preview_screenshots( $app['screenshots'] ?? [] ),
+		];
+	}
+
+	/**
+	 * Whether a failure is the marketplace not publishing the module asked for.
+	 *
+	 * @param Throwable $e A failure of marketplace_app().
+	 * @return bool
+	 */
+	public static function not_published( Throwable $e ) : bool {
+		for ( $cause = $e; null !== $cause; $cause = $cause->getPrevious() ) {
+			if ( $cause instanceof UpdateException && UpdateServer::NOT_PUBLISHED === $cause->getCode() ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * A marketplace app as a card: what the listing and a preview both show.
+	 *
+	 * @param string               $slug The app's slug, already checked.
+	 * @param array<string, mixed> $app  The app as the REST API describes it.
+	 * @return array{slug: string, name: string, version: string, summary: string, author: string, icon: string,
+	 *   homepage: string, installed: ?string, update: bool, paid: bool}
+	 */
+	private function summary_of( string $slug, array $app ) : array {
+		$version   = is_string( $app['version'] ?? null ) ? $app['version'] : '';
+		$installed = $this->modules->is_installed( $slug ) ? $this->installed_version( $slug ) : null;
+
+		return [
+			'slug'      => $slug,
+			'name'      => is_string( $app['name'] ?? null ) && '' !== $app['name'] ? $app['name'] : $slug,
+			'version'   => $version,
+			'summary'   => self::plain_text( $app['short_description'] ?? '' ),
+			'author'    => self::plain_text( $app['author'] ?? '' ),
+			'icon'      => self::http_url( $app['icon'] ?? null ),
+			'homepage'  => self::http_url( $app['homepage'] ?? null ),
+			'installed' => $installed,
+			'update'    => null !== $installed && '' !== $version && version_compare( $version, $installed, '>' ),
+			'paid'      => true === ( $app['is_monetized'] ?? false ),
+		];
+	}
+
+	/**
+	 * Marketplace markup as one line of plain text.
 	 *
 	 * @param mixed $html
 	 * @return string
@@ -536,29 +608,44 @@ abstract class ModuleInstaller {
 			return '';
 		}
 
-		$text = html_entity_decode( strip_tags( preg_replace( '#<(br|/p|/li|/h[1-6])\b[^>]*>#i', "$0\n", $html ) ?? '' ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-
-		return trim( preg_replace( "/\n{3,}/", "\n\n", preg_replace( '/[ \t]+/', ' ', $text ) ?? '' ) ?? '' );
+		return trim( preg_replace( '/\s+/u', ' ', html_entity_decode( strip_tags( $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) ?? '' );
 	}
 
 	/**
-	 * The image URLs of a marketplace app's screenshots.
+	 * A URL the admin may load or link to: http(s) only.
 	 *
-	 * @param mixed $screenshots A list of URLs, or of arrays holding one under url, src or image.
-	 * @return list<string>
+	 * @param mixed $url
+	 * @return string The URL; empty when it is not an http(s) URL.
 	 */
-	private static function screenshot_urls( mixed $screenshots ) : array {
-		$urls = [];
+	public static function http_url( mixed $url ) : string {
+		return is_string( $url ) && 1 === preg_match( '#^https?://[^\s<>"\x00-\x1F]+$#i', $url ) ? $url : '';
+	}
+
+	/**
+	 * A marketplace app's screenshots, as a preview shows them.
+	 *
+	 * @param mixed $screenshots A list of URLs, or of arrays holding one under src, url or image,
+	 *                           with a caption under caption or title.
+	 * @return list<array{src: string, caption: string}> http(s) URLs only, at most PREVIEW_MAX_SCREENSHOTS;
+	 *                                                    captions as plain text.
+	 */
+	public static function preview_screenshots( mixed $screenshots ) : array {
+		$shots = [];
 
 		foreach ( is_array( $screenshots ) ? $screenshots : [] as $shot ) {
-			$url = is_array( $shot ) ? ( $shot['url'] ?? $shot['src'] ?? $shot['image'] ?? null ) : $shot;
+			$src     = self::http_url( is_array( $shot ) ? ( $shot['src'] ?? $shot['url'] ?? $shot['image'] ?? null ) : $shot );
+			$caption = is_array( $shot ) ? self::plain_text( $shot['caption'] ?? $shot['title'] ?? '' ) : '';
 
-			if ( is_string( $url ) && 1 === preg_match( '#^https?://#i', $url ) ) {
-				$urls[] = $url;
+			if ( '' !== $src ) {
+				$shots[] = [ 'src' => $src, 'caption' => $caption ];
+			}
+
+			if ( count( $shots ) >= self::PREVIEW_MAX_SCREENSHOTS ) {
+				break;
 			}
 		}
 
-		return array_slice( $urls, 0, 12 );
+		return $shots;
 	}
 
 	/*

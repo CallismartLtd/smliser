@@ -406,7 +406,7 @@ class PurchaseRequestService {
 	protected function record_rejection( PurchaseRequest $request ) : void {
 		$body = sprintf(
 			smliser__( "Rejected on %s, before this approval. Reason sent to the buyer:\n%s" ),
-			$request->get_reviewed_at()?->format( \smliser_datetime_format() ) ?? 'an unknown date',
+			\smliser_format_datetime( $request->get_reviewed_at(), null, 'an unknown date' ),
 			$request->get_review_note()
 		);
 

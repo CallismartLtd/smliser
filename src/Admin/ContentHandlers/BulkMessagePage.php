@@ -157,12 +157,6 @@ class BulkMessagePage implements AdminPageInterface {
 	public function get_submenu() : array {
 		return [
 			[
-				'title'      => smliser__( 'All messages' ),
-				'slug'       => 'index',
-				'callback'   => [ $this, 'dashboard'],
-				'visibility' => true,
-			],
-			[
 				'title'      => smliser__( 'Compose New' ),
 				'slug'       => 'compose-new',
 				'callback'   => [ $this, 'message_editor'],
@@ -190,6 +184,7 @@ class BulkMessagePage implements AdminPageInterface {
 	public function get_menu_data() : array {
 		return [
 			'title'      => smliser__( 'Broadcasts' ),
+			'index_title' => smliser__( 'All messages' ),
 			'slug'       => 'broadcasts',
 			'handler'    => $this,
 			'icon'       => 'ti ti-message-code',

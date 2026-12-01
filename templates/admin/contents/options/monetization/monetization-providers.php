@@ -14,6 +14,13 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
 
 <div class="smliser-admin-page">
     <?php smliser_print_admin_content_header( $page_handler->get_menu_args( $request ) ); ?>
+
+    <div class="smliser-page-intro">
+        <div>
+            <h1 class="smliser-page-title"><?php smliser_esc_html_e( 'Monetization providers' ); ?></h1>
+            <p class="smliser-page-lead"><?php smliser_esc_html_e( 'The payment providers licenses can be sold through, and their settings.' ); ?></p>
+        </div>
+    </div>
     <div class="smliser-table-wrapper">
         <table class="smliser-table widefat striped">
             <thead>

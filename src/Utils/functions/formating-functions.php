@@ -9,6 +9,7 @@
  */
 
 use SmartLicenseServer\SettingsAPI\Settings;
+use SmartLicenseServer\Utils\DateTimeDisplay;
 use SmartLicenseServer\Utils\Format;
 
 /**
@@ -55,9 +56,44 @@ function smliser_readable_duration( $duration ) : string {
  * @since 0.2.0
  */
 function smliser_locale_date_format() {
-	$date_format = Settings::instance()->get( 'date_format', 'Y-m-d' );
-	$time_format = Settings::instance()->get( 'time_format', 'g:i a' );
-	return [ $date_format, $time_format ];
+	$settings = Settings::instance();
+
+	return [
+		DateTimeDisplay::date_format( $settings->get( Settings::DATE_FORMAT, DateTimeDisplay::DEFAULT_DATE_FORMAT ) ),
+		DateTimeDisplay::time_format( $settings->get( Settings::TIME_FORMAT, DateTimeDisplay::DEFAULT_TIME_FORMAT ) ),
+	];
+}
+
+/**
+ * The timezone dates are shown in (the "timezone" setting; UTC when unset).
+ *
+ * @return DateTimeZone
+ */
+function smliser_display_timezone() : DateTimeZone {
+	return DateTimeDisplay::timezone( Settings::instance()->get( Settings::TIMEZONE, DateTimeDisplay::DEFAULT_TIMEZONE ) );
+}
+
+/**
+ * Show a stored (UTC) moment in the site's timezone and format.
+ *
+ * @param DateTimeInterface|int|string|null $moment A date, a Unix timestamp or a UTC date string.
+ * @param string|null                       $format PHP date() format; the site's date and time format when null.
+ * @param string                            $none   What to show for no date.
+ * @return string
+ */
+function smliser_format_datetime( DateTimeInterface|int|string|null $moment, ?string $format = null, string $none = '' ) : string {
+	return DateTimeDisplay::format( $moment, $format ?? smliser_datetime_format(), smliser_display_timezone(), $none );
+}
+
+/**
+ * Show a stored (UTC) moment's date only, in the site's timezone and date format.
+ *
+ * @param DateTimeInterface|int|string|null $moment
+ * @param string                            $none
+ * @return string
+ */
+function smliser_format_date( DateTimeInterface|int|string|null $moment, string $none = '' ) : string {
+	return smliser_format_datetime( $moment, smliser_locale_date_format()[0], $none );
 }
 
 /**

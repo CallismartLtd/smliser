@@ -21,6 +21,14 @@ $current_url = smliser_get_current_url()->remove_query_param( 'message', 'sectio
 ?>
 <div class="smliser-admin-page">
     <?php smliser_print_admin_content_header( $menu_args ); ?>
+
+    <div class="smliser-page-intro">
+        <div>
+            <h1 class="smliser-page-title"><?php smliser_esc_html_e( 'Email' ); ?></h1>
+            <p class="smliser-page-lead"><?php smliser_esc_html_e( 'How this site sends email: the default sender and provider, the settings of each provider, and a test message.' ); ?></p>
+        </div>
+    </div>
+
     <div class="smliser-options-heading">
         <h2 class="smliser-section-title"><?php smliser_esc_html_e( 'Global Email Configuration' ); ?></h2>
         <p class="smliser-section-description">

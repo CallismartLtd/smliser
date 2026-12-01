@@ -13,7 +13,6 @@
  * @var int $log_duration
  */
 
-use SmartLicenseServer\Utils\Format;
 
 defined( 'SMLISER_ROOT' ) || exit;
 ?>
@@ -54,7 +53,7 @@ defined( 'SMLISER_ROOT' ) || exit;
                     </tr> 
                 <?php else: foreach( $logs as $task_data ):?>
                 <tr>
-                    <td><?php echo escHtml( Format::datetime( $task_data['created_at'] ?? 0, smliser_datetime_format() ) );?></td>
+                    <td><?php echo escHtml( smliser_format_datetime( (int) ( $task_data['created_at'] ?? 0 ) ) );?></td>
                     <td><?php echo escHtml( $task_data['user_agent'] ?? 'N/A' );?></td>
                     <td><?php echo escHtml( $task_data['ip_address'] ?? 'N/A' );?></td>
                     <td><?php echo escHtml( $task_data['comment'] ?? 'N/A' );?></td>

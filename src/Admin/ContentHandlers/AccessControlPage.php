@@ -937,7 +937,7 @@ class AccessControlPage implements AdminPageInterface {
 			]
 		];
 
-		if ( $tab && 'index' !== $tab ) {
+		if ( $tab ) {
 			$home = [
 				'label' => smliser__( 'Accounts Overview' ),
 				'url'   => $this->urlmanager->admin_accounts_page_url(),
@@ -975,12 +975,6 @@ class AccessControlPage implements AdminPageInterface {
 	public function get_submenu() : array {
 		return [
 			[
-				'title'      => smliser__( 'Accounts overview' ),
-				'slug'       => 'index',
-				'callback'   => [$this, 'dashboard'],
-				'visibility' => true,
-			],
-			[
 				'title'      => smliser__( 'Users' ),
 				'slug'       => 'users',
 				'callback'   => [$this, 'users_page'],
@@ -1015,6 +1009,7 @@ class AccessControlPage implements AdminPageInterface {
 	public function get_menu_data() : array {
 		return [
 			'title'      => smliser__( 'Accounts' ),
+			'index_title' => smliser__( 'Accounts overview' ),
 			'slug'       => 'accounts',
 			'handler'    => $this,
 			'icon'       => 'ti ti-cloud-lock',

@@ -1,0 +1,184 @@
+<?php
+/**
+ * Date and time display class file.
+ *
+ * @author  Callistus Nwachukwu
+ * @package SmartLicenseServer\Utils
+ */
+
+declare( strict_types = 1 );
+
+namespace SmartLicenseServer\Utils;
+
+use DateTimeImmutable;
+use DateTimeInterface;
+use DateTimeZone;
+use Throwable;
+
+/**
+ * How dates and times are shown: the site's formats and timezone.
+ *
+ * Dates are stored in UTC. They are shown in the site's timezone (Settings
+ * "timezone", an IANA name such as "Africa/Lagos") with its date and time
+ * formats (PHP date() formats chosen from DATE_FORMATS and TIME_FORMATS).
+ * smliser_format_datetime() and smliser_display_timezone() read the
+ * settings and call this; nothing here touches the database.
+ */
+final class DateTimeDisplay {
+
+	/**
+	 * Timezone used when none is set, or the one set is unknown.
+	 */
+	public const DEFAULT_TIMEZONE = 'UTC';
+
+	/**
+	 * Date format used when none is set.
+	 */
+	public const DEFAULT_DATE_FORMAT = 'Y-m-d';
+
+	/**
+	 * Time format used when none is set.
+	 */
+	public const DEFAULT_TIME_FORMAT = 'g:i a';
+
+	/**
+	 * Date formats a site can choose.
+	 *
+	 * @var list<string>
+	 */
+	public const DATE_FORMATS = [ 'Y-m-d', 'F j, Y', 'j F Y', 'M j, Y', 'd/m/Y', 'm/d/Y', 'd.m.Y' ];
+
+	/**
+	 * Time formats a site can choose.
+	 *
+	 * @var list<string>
+	 */
+	public const TIME_FORMATS = [ 'g:i a', 'g:i A', 'H:i', 'H:i:s' ];
+
+	/**
+	 * A timezone from its setting.
+	 *
+	 * @param mixed $name IANA timezone name.
+	 * @return DateTimeZone UTC when it is empty or unknown.
+	 */
+	public static function timezone( mixed $name ) : DateTimeZone {
+		$name = is_string( $name ) ? trim( $name ) : '';
+
+		if ( self::is_timezone( $name ) ) {
+			return new DateTimeZone( $name );
+		}
+
+		return new DateTimeZone( self::DEFAULT_TIMEZONE );
+	}
+
+	/**
+	 * Whether a name is a timezone this server knows.
+	 *
+	 * @param string $name
+	 * @return bool
+	 */
+	public static function is_timezone( string $name ) : bool {
+		return '' !== $name && in_array( $name, DateTimeZone::listIdentifiers(), true );
+	}
+
+	/**
+	 * A date format from its setting.
+	 *
+	 * @param mixed $format
+	 * @return string DEFAULT_DATE_FORMAT when it is not one of DATE_FORMATS.
+	 */
+	public static function date_format( mixed $format ) : string {
+		return is_string( $format ) && in_array( $format, self::DATE_FORMATS, true ) ? $format : self::DEFAULT_DATE_FORMAT;
+	}
+
+	/**
+	 * A time format from its setting.
+	 *
+	 * @param mixed $format
+	 * @return string DEFAULT_TIME_FORMAT when it is not one of TIME_FORMATS.
+	 */
+	public static function time_format( mixed $format ) : string {
+		return is_string( $format ) && in_array( $format, self::TIME_FORMATS, true ) ? $format : self::DEFAULT_TIME_FORMAT;
+	}
+
+	/**
+	 * Show a moment in a timezone.
+	 *
+	 * @param DateTimeInterface|int|string|null $moment A date, a Unix timestamp, or a date string read
+	 *                                                  as UTC; null, 0 or an unreadable string shows $none.
+	 * @param string                            $format PHP date() format.
+	 * @param DateTimeZone                      $zone   Timezone to show it in.
+	 * @param string                            $none   What to show for no date.
+	 * @return string
+	 */
+	public static function format( DateTimeInterface|int|string|null $moment, string $format, DateTimeZone $zone, string $none = '' ) : string {
+		$date = self::moment( $moment );
+
+		return null === $date ? $none : $date->setTimezone( $zone )->format( $format );
+	}
+
+	/**
+	 * Every timezone as a select option, labelled with its current offset.
+	 *
+	 * @param DateTimeInterface|null $at Moment the offsets are taken at; now when null.
+	 * @return array<string, string> Name => "Africa/Lagos (UTC+01:00)", UTC first.
+	 */
+	public static function timezone_options( ?DateTimeInterface $at = null ) : array {
+		$at      = $at ?? new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) );
+		$options = [ self::DEFAULT_TIMEZONE => self::DEFAULT_TIMEZONE ];
+
+		foreach ( DateTimeZone::listIdentifiers() as $name ) {
+			if ( self::DEFAULT_TIMEZONE === $name ) {
+				continue;
+			}
+
+			$offset           = ( new DateTimeZone( $name ) )->getOffset( $at );
+			$options[ $name ] = sprintf( '%s (UTC%s%02d:%02d)', str_replace( '_', ' ', $name ), $offset < 0 ? '-' : '+', intdiv( abs( $offset ), 3600 ), intdiv( abs( $offset ) % 3600, 60 ) );
+		}
+
+		return $options;
+	}
+
+	/**
+	 * Each format as a select option, labelled with how it shows a moment.
+	 *
+	 * @param list<string>      $formats
+	 * @param DateTimeInterface $example The moment shown.
+	 * @return array<string, string> Format => "December 1, 2026".
+	 */
+	public static function format_options( array $formats, DateTimeInterface $example ) : array {
+		$options = [];
+
+		foreach ( $formats as $format ) {
+			$options[ $format ] = sprintf( '%s  (%s)', $example->format( $format ), $format );
+		}
+
+		return $options;
+	}
+
+	/**
+	 * A moment as a UTC date.
+	 *
+	 * @param DateTimeInterface|int|string|null $moment
+	 * @return DateTimeImmutable|null
+	 */
+	private static function moment( DateTimeInterface|int|string|null $moment ) : ?DateTimeImmutable {
+		if ( $moment instanceof DateTimeInterface ) {
+			return DateTimeImmutable::createFromInterface( $moment );
+		}
+
+		if ( is_int( $moment ) ) {
+			return $moment > 0 ? ( new DateTimeImmutable( '@' . $moment ) ) : null;
+		}
+
+		if ( is_string( $moment ) && '' !== trim( $moment ) ) {
+			try {
+				return new DateTimeImmutable( $moment, new DateTimeZone( 'UTC' ) );
+			} catch ( Throwable ) {
+				return null;
+			}
+		}
+
+		return null;
+	}
+}

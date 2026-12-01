@@ -476,12 +476,6 @@ class LicensePage implements AdminPageInterface {
 	public function get_submenu() : array {
 		return [
 			[
-				'title'      => smliser__( 'All licenses' ),
-				'slug'       => 'index',
-				'callback'   => [$this, 'dashboard'],
-				'visibility' => true,
-			],
-			[
 				'title'      => smliser__( 'Add New' ),
 				'slug'       => 'add-new',
 				'callback'   => [ $this, 'add_license_page'],
@@ -533,6 +527,7 @@ class LicensePage implements AdminPageInterface {
 	public function get_menu_data() : array {
 		return [
 			'title'      => smliser__( 'Licenses' ),
+			'index_title' => smliser__( 'All licenses' ),
 			'slug'       => 'licenses',
 			'handler'    => $this,
 			'icon'       => 'ti ti-license',

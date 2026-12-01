@@ -176,9 +176,9 @@ if ( 'failed' === $request->query( 'section' ) ) {
                                     	(int) $job->get( JobDTO::KEY_MAX_ATTEMPTS )
                                     ) ); ?>
                                 </td>
-                                <td><?php echo escHtml( $job->get( JobDTO::KEY_CREATED_AT )->format( smliser_datetime_format() ) ); ?></td>
+                                <td><?php echo escHtml( \smliser_format_datetime( $job->get( JobDTO::KEY_CREATED_AT ) ) ); ?></td>
                                 <?php /* KEY_AVAILABLE_AT holds failed_at for archived rows — see adapter docblock. */ ?>
-                                <td><?php echo escHtml( $job->get( JobDTO::KEY_AVAILABLE_AT )->format( smliser_datetime_format() ) ); ?></td>
+                                <td><?php echo escHtml( \smliser_format_datetime( $job->get( JobDTO::KEY_AVAILABLE_AT ) ) ); ?></td>
                                 <td>
                                     <?php if ( empty( $error_message ) ) : ?>
                                         &mdash;
@@ -204,7 +204,7 @@ if ( 'failed' === $request->query( 'section' ) ) {
                                     	(int) $job->get( JobDTO::KEY_MAX_ATTEMPTS )
                                     ) ); ?>
                                 </td>
-                                <td><?php echo escHtml( $job->get( JobDTO::KEY_AVAILABLE_AT )->format( smliser_datetime_format() ) ); ?></td>
+                                <td><?php echo escHtml( \smliser_format_datetime( $job->get( JobDTO::KEY_AVAILABLE_AT ) ) ); ?></td>
                             <?php endif; ?>
 
                             <td>

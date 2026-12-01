@@ -8,27 +8,30 @@
  * @since   0.2.0
  */
 
-/* Tokens */
+/* Tokens: the admin's (variables.css), so light and dark follow the admin. */
 .smlcd-wrap {
-    --smlcd-good:      #22c55e;
-    --smlcd-good-bg:   #052e16;
-    --smlcd-warn:      #f59e0b;
-    --smlcd-warn-bg:   #2d1f00;
-    --smlcd-bad:       #ef4444;
-    --smlcd-bad-bg:    #2d0a0a;
-    --smlcd-neutral:   #94a3b8;
-    --smlcd-surface:   #0f172a;
-    --smlcd-surface-2: #1e293b;
-    --smlcd-surface-3: #263346;
-    --smlcd-border:    #334155;
-    --smlcd-text:      #f1f5f9;
-    --smlcd-text-muted:#94a3b8;
-    --smlcd-accent:    #38bdf8;
+    --smlcd-good:      var(--dashboard-success);
+    --smlcd-good-text: var(--dashboard-success-text);
+    --smlcd-good-bg:   var(--dashboard-success-bg);
+    --smlcd-warn:      var(--dashboard-warning);
+    --smlcd-warn-bg:   var(--dashboard-warning-bg);
+    --smlcd-bad:       var(--dashboard-danger);
+    --smlcd-bad-bg:    var(--dashboard-danger-bg);
+    --smlcd-neutral:   var(--dashboard-text-subtle);
+    --smlcd-surface:   var(--dashboard-surface);
+    --smlcd-surface-2: var(--dashboard-surface-subtle);
+    --smlcd-surface-3: var(--dashboard-hover-bg);
+    --smlcd-border:    var(--dashboard-border);
+    --smlcd-text:      var(--dashboard-text);
+    --smlcd-text-muted:var(--dashboard-text-muted);
+    --smlcd-accent:    var(--dashboard-accent);
 
-    --smlcd-radius:    8px;
-    --smlcd-gap:       20px;
+    --smlcd-radius:    var(--dashboard-radius-lg);
+    --smlcd-gap:       16px;
 
-    font-family: 'DM Sans', 'Rubik', ui-sans-serif, system-ui, sans-serif;
+    font-family: inherit;
+    border: 1px solid var(--smlcd-border);
+    box-shadow: var(--dashboard-shadow);
     color: var(--smlcd-text);
     background: var(--smlcd-surface);
     padding: 24px;
@@ -54,9 +57,6 @@
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
-    background-color: grey;
-    padding: 5px;
-    border-radius: 6px;
 }
 
 .smlcd-header__icon {
@@ -121,13 +121,13 @@
 .smlcd-badge--active {
     color: var(--smlcd-good);
     background: var(--smlcd-good-bg);
-    border: 1px solid rgba(34, 197, 94, 0.25);
+    border: 1px solid color-mix(in srgb, var(--smlcd-good) 30%, transparent);
 }
 
 .smlcd-badge--error {
     color: var(--smlcd-bad);
     background: var(--smlcd-bad-bg);
-    border: 1px solid rgba(239, 68, 68, 0.25);
+    border: 1px solid color-mix(in srgb, var(--smlcd-bad) 30%, transparent);
 }
 
 /* Active pulse dot */
@@ -196,13 +196,13 @@
 }
 
 .smlcd-btn--danger {
-    background: rgba(239, 68, 68, 0.1);
-    border-color: rgba(239, 68, 68, 0.4);
+    background: var(--smlcd-bad-bg);
+    border-color: color-mix(in srgb, var(--smlcd-bad) 45%, transparent);
     color: var(--smlcd-bad);
 }
 
 .smlcd-btn--danger:hover:not(:disabled) {
-    background: rgba(239, 68, 68, 0.2);
+    background: color-mix(in srgb, var(--smlcd-bad) 18%, var(--smlcd-bad-bg));
     border-color: var(--smlcd-bad);
 }
 
@@ -399,10 +399,10 @@
     border-radius: 20px;
 }
 
-.smlcd-perf__rating--excellent { color: var(--smlcd-good); background: var(--smlcd-good-bg); border: 1px solid rgba(34,197,94,.25); }
-.smlcd-perf__rating--good      { color: #86efac; background: #052e16; border: 1px solid rgba(134,239,172,.2); }
-.smlcd-perf__rating--fair      { color: var(--smlcd-warn); background: var(--smlcd-warn-bg); border: 1px solid rgba(245,158,11,.25); }
-.smlcd-perf__rating--poor      { color: var(--smlcd-bad);  background: var(--smlcd-bad-bg);  border: 1px solid rgba(239,68,68,.25); }
+.smlcd-perf__rating--excellent { color: var(--smlcd-good-text); background: var(--smlcd-good-bg); border: 1px solid color-mix(in srgb, var(--smlcd-good) 30%, transparent); }
+.smlcd-perf__rating--good      { color: var(--smlcd-good-text); background: var(--smlcd-good-bg); border: 1px solid color-mix(in srgb, var(--smlcd-good) 20%, transparent); }
+.smlcd-perf__rating--fair      { color: var(--dashboard-warning-text); background: var(--smlcd-warn-bg); border: 1px solid color-mix(in srgb, var(--smlcd-warn) 30%, transparent); }
+.smlcd-perf__rating--poor      { color: var(--dashboard-danger-text); background: var(--smlcd-bad-bg); border: 1px solid color-mix(in srgb, var(--smlcd-bad) 30%, transparent); }
 
 /* Memory pressure row */
 .smlcd-perf__mem {

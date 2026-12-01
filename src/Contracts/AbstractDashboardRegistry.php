@@ -92,8 +92,12 @@ abstract class AbstractDashboardRegistry {
 	 *     slug: string,
 	 *     handler: DashboardPageInterface,
 	 *     visibility: bool|callable():bool,
-	 *     icon?: string
-	 * } $data
+	 *     icon?: string,
+	 *     index_title?: string
+	 * } $data index_title: what the menu's own page is called in its submenu
+	 *                     ("All licenses", "General"); the menu title when omitted.
+	 *                     A menu with submenus lists its own page first, at the
+	 *                     menu's URL: submenus never repeat it.
 	 * @param int|null $position Optional zero-based index to insert into.
 	 *
 	 * @return static
@@ -148,8 +152,9 @@ abstract class AbstractDashboardRegistry {
 			'title'      => (string) $data['title'],
 			'slug'       => trim( (string) $data['slug'], '/' ),
 			'handler'    => $data['handler'],
-			'icon'       => isset( $data['icon'] ) ? (string) $data['icon'] : '',
-			'visibility' => $data['visibility']
+			'icon'        => isset( $data['icon'] ) ? (string) $data['icon'] : '',
+			'index_title' => isset( $data['index_title'] ) && '' !== (string) $data['index_title'] ? (string) $data['index_title'] : (string) $data['title'],
+			'visibility'  => $data['visibility']
 		];
 
 		return $this->insert_menu_item( $key, $menu, $position );
@@ -508,6 +513,14 @@ abstract class AbstractDashboardRegistry {
 		}
 
 		$this->assert_request_is_first_arg( $data['callback'], 'submenu', "{$parent_key} -> {$data['slug']}" );
+
+		// The menu's own page is listed by the menu itself (index_title), at the menu's URL.
+		if ( 'index' === trim( (string) $data['slug'], '/' ) ) {
+			throw new EnvironmentBootstrapException(
+				'submenu_error',
+				sprintf( 'Submenu "%s -> index" is not allowed: a menu lists its own page itself; set its "index_title" instead.', $parent_key )
+			);
+		}
 
 		$submenu = [
 			'title'      => (string) $data['title'],

@@ -844,8 +844,8 @@ class License extends DataStore {
 	public function to_document() : string {
 		$license_key = $this->get_license_key();
 		$service_id  = $this->get_service_id();
-		$date_issued = $this->get_start_date()?->format( \smliser_datetime_format() ) ?? 'N/A';
-		$expiry      = $this->get_end_date()?->format( \smliser_datetime_format() ) ?? 'N/A';
+		$date_issued = \smliser_format_datetime( $this->get_start_date(), null, 'N/A' );
+		$expiry      = \smliser_format_datetime( $this->get_end_date(), null, 'N/A' );
 		$status      = $this->get_status();
 		$max_domains = $this->get_max_allowed_domains();
 		$licensee    = $this->get_licensee_fullname();

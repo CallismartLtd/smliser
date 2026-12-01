@@ -26,13 +26,15 @@ $current_url = smliser_get_current_url()->remove_query_param( 'message', 'sectio
 <div class="smliser-admin-page">
     <?php smliser_print_admin_content_header( $menu_args ); ?>
 
-    <div class="smliser-providers-grid">
-        <h2 class="smliser-section-title"><?php smliser_esc_html_e( 'Cache Adapters' ); ?></h2>
-        <div class="notice notice-info" style="margin: 10px;">
-            <p class="smliser-section-description">
-                <?php smliser_esc_html_e( 'Configure the cache adapter you want to use for object caching.' ); ?>
-            </p>            
+
+    <div class="smliser-page-intro">
+        <div>
+            <h1 class="smliser-page-title"><?php smliser_esc_html_e( 'Cache adapters' ); ?></h1>
+            <p class="smliser-page-lead"><?php smliser_esc_html_e( 'Configure the cache adapter you want to use for object caching.' ); ?></p>
         </div>
+    </div>
+
+    <div class="smliser-providers-grid">
 
 
         <div class="smliser-provider-cards">

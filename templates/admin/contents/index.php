@@ -193,8 +193,8 @@ defined( 'SMLISER_ROOT' ) || exit;
                                             	?>
                                                 <tr>
                                                     <td>
-                                                        <span class="timestamp" title="<?php echo escAttr( $date->format( \smliser_datetime_format() ) ); ?>">
-                                                            <?php echo escHtml( $date->format( \smliser_datetime_format() ) ); ?>
+                                                        <span class="timestamp" title="<?php echo escAttr( \smliser_format_datetime( $date ) ); ?>">
+                                                            <?php echo escHtml( \smliser_format_datetime( $date ) ); ?>
                                                         </span>
                                                     </td>
                                                     <td>

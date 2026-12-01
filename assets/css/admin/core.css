@@ -1865,36 +1865,39 @@ input.smliser_toggle-switch-input {
     }
 }
 
+.smliser-template-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
 .smliser-filter-btn {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 5px 12px;
-    font-size: 12px;
-    font-weight: 600;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    font-size: var(--dashboard-font-size-sm);
+    font-weight: 500;
     color: var(--dashboard-text-muted);
-    background: var(--dashboard-bg);
+    background: var(--dashboard-surface);
     border: 1px solid var(--dashboard-border);
-    border-radius: 9999px;
+    border-radius: 999px;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background var(--dashboard-transition), color var(--dashboard-transition), border-color var(--dashboard-transition);
 }
 
 .smliser-filter-btn:hover {
     background: var(--dashboard-hover-bg);
-    border-color: var(--dashboard-accent-indigo);
-    color: var(--dashboard-accent-indigo-strong);
+    color: var(--dashboard-text);
 }
 
-.smliser-filter-btn--active {
-    background: var(--dashboard-accent-indigo);
-    border-color: var(--dashboard-accent-indigo);
-    color: #ffffff;
-}
-
-.smliser-filter-btn--active .smliser-filter-count {
-    background: rgba( 255, 255, 255, 0.25 );
-    color: #ffffff;
+.smliser-filter-btn--active,
+.smliser-filter-btn--active:hover {
+    background: var(--dashboard-text);
+    border-color: var(--dashboard-text);
+    color: var(--dashboard-surface);
 }
 
 .smliser-filter-count {
@@ -1903,12 +1906,43 @@ input.smliser_toggle-switch-input {
     justify-content: center;
     min-width: 18px;
     height: 18px;
-    padding: 0 4px;
-    font-size: 10px;
-    font-weight: 700;
-    background: var(--dashboard-border);
+    padding: 0 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    background: var(--dashboard-hover-bg);
     color: var(--dashboard-text-muted);
-    border-radius: 9999px;
+    border-radius: 999px;
+}
+
+.smliser-filter-btn--active .smliser-filter-count {
+    background: color-mix(in srgb, var(--dashboard-surface) 22%, transparent);
+    color: var(--dashboard-surface);
+}
+
+/* Email templates list. */
+.smliser-email-templates-name { width: 30%; }
+.smliser-email-templates-status { width: 110px; }
+.smliser-email-templates-actions { width: 200px; }
+
+.smliser-email-templates-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.smliser-email-templates td .smliser-pill + .smliser-pill {
+    margin-left: 4px;
+}
+
+.smliser-email-templates-description {
+    color: var(--dashboard-text-muted);
+    line-height: 1.5;
+}
+
+.smliser-email-templates-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 
 .tox .tox-dialog-wrap {

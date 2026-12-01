@@ -47,7 +47,7 @@ class LicenseRenewedEmail extends EmailTemplate {
 		return array_merge( parent::variables(), [
 			'{{licensee_name}}' => $this->license->get_licensee_fullname(),
 			'{{license_key}}'   => $this->license->get_license_key(),
-			'{{end_date}}'      => $this->license->get_end_date()->format( \smliser_datetime_format() ),
+			'{{end_date}}'      => \smliser_format_datetime( $this->license->get_end_date() ),
 		] );
 	}
 

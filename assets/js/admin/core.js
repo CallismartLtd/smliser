@@ -327,6 +327,14 @@
 
 					form.dispatchEvent( new CustomEvent( 'smliser:options-saved', { detail: response } ) );
 					await SmliserModal.success( response?.data?.message ?? smliserI18n.__( 'Success' ), smliserI18n.__( 'Saved' ) );
+
+					// The page moved (e.g. a new admin URL prefix): go to its new address.
+					const redirect = response?.data?.redirect;
+
+					if ( 'string' === typeof redirect && redirect.startsWith( window.location.origin + '/' ) ) {
+						window.location.assign( redirect );
+						return;
+					}
 				} catch ( error ) {
 					await SmliserModal.error( error.message, error.statusText || 'Error' );
 				} finally {
@@ -1952,17 +1960,9 @@
 	}
 
 	function initEmailTemplateToggles() {
-		const STATES = {
-			// Template is now enabled: offer to disable.
-			enabled: { border: '1px solid #fecaca', background: '#fef2f2', color: '#991b1b', icon: [ 'ti-eye', 'ti-eye-off' ], label: smliserI18n.__( 'Disable' ), title: smliserI18n.__( 'Disable this template' ) },
-			// Template is now disabled: offer to enable.
-			disabled: { border: '1px solid #bbf7d0', background: '#f0fdf4', color: '#166534', icon: [ 'ti-eye-off', 'ti-eye' ], label: smliserI18n.__( 'Enable' ), title: smliserI18n.__( 'Enable this template' ) },
-		};
-
 		document.querySelectorAll( '.smliser-template-toggle' ).forEach( ( btn ) => {
 			btn.addEventListener( 'click', async () => {
-				const enabling = '0' === btn.dataset.enabled;
-				const payLoad  = new FormData();
+				const payLoad = new FormData();
 
 				payLoad.set( 'security', smliser_var.csrf_token );
 				payLoad.set( 'template_key', btn.dataset.key );
@@ -1982,15 +1982,23 @@
 
 					await SmliserModal.success( response.data?.message || smliserI18n.__( 'Success' ) );
 
-					const { border, background, color, icon, label, title } = STATES[ enabling ? 'enabled' : 'disabled' ];
+					// The template's new state: the button offers the opposite, the badge says it.
+					const enabled = Boolean( response.data?.is_enabled );
+					const status  = btn.closest( 'tr' )?.querySelector( '[data-template-status]' );
 
-					btn.dataset.enabled = response.data.is_enable ? '1' : '0';
-					Object.assign( btn.style, { border, background, color } );
-					btn.querySelector( 'i.ti' )?.classList.replace( ...icon );
-					btn.lastChild.textContent = label;
-					btn.title                 = title;
+					btn.dataset.enabled = enabled ? '1' : '0';
+					btn.classList.toggle( 'smliser-btn-danger', enabled );
+					btn.querySelector( 'i.ti' )?.classList.replace( ...( enabled ? [ 'ti-eye', 'ti-eye-off' ] : [ 'ti-eye-off', 'ti-eye' ] ) );
+					btn.querySelector( 'span' ).textContent = enabled ? smliserI18n.__( 'Disable' ) : smliserI18n.__( 'Enable' );
+					btn.title                               = enabled ? smliserI18n.__( 'Disable this template' ) : smliserI18n.__( 'Enable this template' );
+
+					if ( status ) {
+						status.textContent = enabled ? smliserI18n.__( 'Enabled' ) : smliserI18n.__( 'Disabled' );
+						status.classList.toggle( 'smliser-pill--success', enabled );
+						status.classList.toggle( 'smliser-pill--neutral', ! enabled );
+					}
 				} catch ( error ) {
-					SmliserModal.error( error.message, 'Error Occurred' );
+					SmliserModal.error( error.message, smliserI18n.__( 'Error Occurred' ) );
 				} finally {
 					btn.disabled = false;
 				}

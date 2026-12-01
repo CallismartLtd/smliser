@@ -1,7 +1,11 @@
 <?php
 /**
  * General settings template file.
- * 
+ *
+ * The settings in sections (OptionsPage::general_settings_sections()), each a
+ * card with its title, what it is for, and its fields; one Save bar for all.
+ * core.js posts the form to options-form/general-settings-save.
+ *
  * @author Callistus Nwachukwu
  * @package SmartLicenseServer\templates
  * @since 0.2.0
@@ -16,18 +20,43 @@ $menu_args = $page_handler->get_menu_args( $request );
 unset( $menu_args['breadcrumbs'][0] );
 
 ?>
-<div class="smliser-admin-page">
-    <?php smliser_print_admin_content_header( $menu_args ); ?>
-    
-    <form action="" class="smliser-options-form" data-slug="general-settings-save">
-        <div class="smliser-options-form_body">
-            <span class="smliser-spinner"></span>
-            <?php foreach( $page_handler->general_settings_fields() as $field ) : ?>
-                <?php smliser_render_input_field( $field ); ?>
-            <?php endforeach; ?>
+<div class="smliser-admin-page smliser-settings">
+	<?php smliser_print_admin_content_header( $menu_args ); ?>
 
-            <?php $this->render( 'admin.contents.options.favicon-field', [ 'field' => $page_handler->favicon_field() ] ); ?>
-        </div>
-        <button type="submit" class="smliser-submit-button"><?php smliser_esc_html_e( 'Save' ); ?></button>
-    </form>
+	<div class="smliser-page-intro">
+		<div>
+			<h1 class="smliser-page-title"><?php smliser_esc_html_e( 'General settings' ); ?></h1>
+			<p class="smliser-page-lead"><?php smliser_esc_html_e( 'How this repository presents itself, shows dates, and creates licenses.' ); ?></p>
+		</div>
+	</div>
+
+	<form action="" class="smliser-options-form smliser-settings-form" data-slug="general-settings-save">
+		<span class="smliser-spinner"></span>
+
+		<?php foreach ( $page_handler->general_settings_sections() as $key => $section ) : ?>
+			<section class="smliser-settings-section" id="<?php echo escAttr( 'settings-' . $key ); ?>" aria-labelledby="<?php echo escAttr( 'settings-' . $key . '-title' ); ?>">
+				<header class="smliser-settings-section-header">
+					<span class="smliser-settings-section-icon" aria-hidden="true"><i class="<?php echo escAttr( $section['icon'] ); ?>"></i></span>
+					<div>
+						<h2 id="<?php echo escAttr( 'settings-' . $key . '-title' ); ?>"><?php echo escHtml( $section['title'] ); ?></h2>
+						<p><?php echo escHtml( $section['description'] ); ?></p>
+					</div>
+				</header>
+
+				<div class="smliser-settings-section-fields">
+					<?php foreach ( $section['fields'] as $field ) : ?>
+						<?php smliser_render_input_field( $field ); ?>
+					<?php endforeach; ?>
+
+					<?php if ( 'site' === $key ) : ?>
+						<?php $this->render( 'admin.contents.options.favicon-field', [ 'field' => $page_handler->favicon_field() ] ); ?>
+					<?php endif; ?>
+				</div>
+			</section>
+		<?php endforeach; ?>
+
+		<div class="smliser-settings-actions">
+			<button type="submit" class="smliser-btn smliser-btn-primary"><i class="ti ti-device-floppy"></i> <?php smliser_esc_html_e( 'Save changes' ); ?></button>
+		</div>
+	</form>
 </div>

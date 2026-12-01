@@ -126,6 +126,21 @@ class Settings {
 	public const PRIVACY_POLICY_URL = 'privacy_policy_url';
 
 	/**
+	 * Timezone dates are shown in: an IANA name (see DateTimeDisplay).
+	 */
+	public const TIMEZONE = 'timezone';
+
+	/**
+	 * Date format dates are shown with (one of DateTimeDisplay::DATE_FORMATS).
+	 */
+	public const DATE_FORMAT = 'date_format';
+
+	/**
+	 * Time format times are shown with (one of DateTimeDisplay::TIME_FORMATS).
+	 */
+	public const TIME_FORMAT = 'time_format';
+
+	/**
 	 * Private constructor to enforce the Singleton pattern.
 	 * Initializes the correct adapter based on environment detection.
 	 */

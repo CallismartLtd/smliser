@@ -27,6 +27,8 @@ use SmartLicenseServer\I18n\I18n;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateLocator;
+use DateTimeImmutable;
+use SmartLicenseServer\Utils\DateTimeDisplay;
 
 use function compact;
 
@@ -75,6 +77,15 @@ class OptionsPage implements AdminPageInterface {
 		$urlmanager   = $this->urlmanager;
 		$vars         = compact( 'request', 'urlmanager', 'page_handler' );
 		$this->locator->render( 'admin.contents.options.routing', $vars );
+	}
+
+	/**
+	 * The Routes settings page URL, under the admin prefix saved now.
+	 *
+	 * @return string
+	 */
+	public function routes_page_url() : string {
+		return $this->urlmanager->admin_options_url( 'routes' )->url();
 	}
 
 	/**
@@ -376,7 +387,187 @@ class OptionsPage implements AdminPageInterface {
 	}
 
 	/**
-	 * General settings form fields.
+	 * The general settings, in sections: what each section is about and its
+	 * fields. The "site" section also shows the favicon field.
+	 *
+	 * @return array<string, array{title: string, description: string, icon: string, fields: array<int, array<string, mixed>>}>
+	 */
+	public function general_settings_sections() : array {
+		$settings = $this->settings;
+		$now      = new DateTimeImmutable( 'now', smliser_display_timezone() );
+
+		return [
+			'site' => [
+				'title'       => smliser__( 'Site' ),
+				'description' => smliser__( 'How this repository is named and presented.' ),
+				'icon'        => 'ti ti-world',
+				'fields'      => [
+					$this->text_field(
+						smliser__( 'Repository Name' ),
+						smliser__( 'Public name of this license repository. This may appear in system emails, API responses, and administrative interfaces.' ),
+						Settings::REPOSITORY_NAME,
+						$settings->get( Settings::REPOSITORY_NAME, SMLISER_APP_NAME )
+					),
+					...$this->site_language_fields(),
+					[
+						'label' => smliser__( 'Environment Mode' ),
+						'help'  => smliser__( 'Defines whether this repository operates in production, staging, or development mode.' ),
+						'input' => [
+							'type'    => 'select',
+							'name'    => Settings::ENVIRONMENT_MODE,
+							'value'   => $settings->get( Settings::ENVIRONMENT_MODE, 'production' ),
+							'options' => [
+								'production'  => smliser__( 'Production' ),
+								'staging'     => smliser__( 'Staging' ),
+								'development' => smliser__( 'Development' ),
+							],
+						],
+					],
+				],
+			],
+			'datetime' => [
+				'title'       => smliser__( 'Date and time' ),
+				'description' => smliser__( 'Dates are stored in UTC and shown in this timezone and format across the dashboards, emails and the command line.' ),
+				'icon'        => 'ti ti-clock',
+				'fields'      => [
+					[
+						'label' => smliser__( 'Timezone' ),
+						'help'  => smliser__( 'The timezone dates and times are shown in.' ),
+						'input' => [
+							'type'    => 'select',
+							'name'    => Settings::TIMEZONE,
+							// Searchable: about 400 timezones (core.js initAutoSelect2).
+							'class'   => 'smliser-form-label-row smliser-auto-select2',
+							'value'   => smliser_display_timezone()->getName(),
+							'options' => DateTimeDisplay::timezone_options(),
+						],
+					],
+					[
+						'label' => smliser__( 'Date format' ),
+						'help'  => smliser__( 'How dates are written.' ),
+						'input' => [
+							'type'    => 'select',
+							'name'    => Settings::DATE_FORMAT,
+							'value'   => smliser_locale_date_format()[0],
+							'options' => DateTimeDisplay::format_options( DateTimeDisplay::DATE_FORMATS, $now ),
+						],
+					],
+					[
+						'label' => smliser__( 'Time format' ),
+						'help'  => smliser__( 'How times are written.' ),
+						'input' => [
+							'type'    => 'select',
+							'name'    => Settings::TIME_FORMAT,
+							'value'   => smliser_locale_date_format()[1],
+							'options' => DateTimeDisplay::format_options( DateTimeDisplay::TIME_FORMATS, $now ),
+						],
+					],
+				],
+			],
+			'contacts' => [
+				'title'       => smliser__( 'Contact emails' ),
+				'description' => smliser__( 'Where notifications go, and the address customers see.' ),
+				'icon'        => 'ti ti-mail',
+				'fields'      => [
+					$this->text_field(
+						smliser__( 'Administration Email' ),
+						smliser__( 'Primary email address for receiving system notifications, error reports, and administrative alerts.' ),
+						Settings::ADMIN_EMAIL,
+						$settings->get( Settings::ADMIN_EMAIL, '' )
+					),
+					$this->text_field(
+						smliser__( 'Hosting Email' ),
+						smliser__( 'Designated contact email for server, infrastructure, or application hosting-related issues and notifications.' ),
+						Settings::HOSTING_EMAIL,
+						$settings->get( Settings::HOSTING_EMAIL, '' )
+					),
+					$this->text_field(
+						smliser__( 'Support Email' ),
+						smliser__( 'Customer-facing support email address used in license communications and support responses.' ),
+						Settings::SUPPORT_EMAIL,
+						$settings->get( Settings::SUPPORT_EMAIL, '' )
+					),
+				],
+			],
+			'licenses' => [
+				'title'       => smliser__( 'License defaults' ),
+				'description' => smliser__( 'Used when a license is created without its own values.' ),
+				'icon'        => 'ti ti-license',
+				'fields'      => [
+					$this->text_field(
+						smliser__( 'License Key Prefix' ),
+						smliser__( 'Prefix automatically added to generated license keys (e.g., SMLISER-XXXX-XXXX). Helps identify the issuing system.' ),
+						Settings::LICENSE_KEY_PREFIX,
+						$settings->get( Settings::LICENSE_KEY_PREFIX, 'SMLISER' )
+					),
+					$this->number_field(
+						smliser__( 'Default License Duration (Days)' ),
+						smliser__( 'Default number of days a newly generated license remains valid when no expiration date is specified.' ),
+						Settings::DEFAULT_LICENSE_DURATION,
+						$settings->get( Settings::DEFAULT_LICENSE_DURATION, 365 ),
+						1
+					),
+					$this->number_field(
+						smliser__( 'Default License Activation Limit' ),
+						smliser__( 'Default number of activations allowed per license key.' ),
+						Settings::DEFAULT_ACTIVATION_LIMIT,
+						$settings->get( Settings::DEFAULT_ACTIVATION_LIMIT, 1 ),
+						1
+					),
+				],
+			],
+			'limits' => [
+				'title'       => smliser__( 'API and retention' ),
+				'description' => smliser__( 'Request limits, and how long logs and receipts are kept.' ),
+				'icon'        => 'ti ti-database-cog',
+				'fields'      => [
+					$this->number_field(
+						smliser__( 'API Rate Limit (Per Minute)' ),
+						smliser__( 'Maximum number of API requests allowed per client within a one-minute window.' ),
+						Settings::API_RATE_LIMIT,
+						$settings->get( Settings::API_RATE_LIMIT, 60 ),
+						1
+					),
+					$this->number_field(
+						smliser__( 'Log Retention (Days)' ),
+						smliser__( 'Number of days system logs are retained before automatic cleanup.' ),
+						Settings::LOG_RETENTION_DAYS,
+						$settings->get( Settings::LOG_RETENTION_DAYS, 30 ),
+						1
+					),
+					$this->number_field(
+						smliser__( 'Receipt Retention (Days)' ),
+						smliser__( 'Days a payment receipt is kept after its purchase request is approved or rejected. The receipt file is then deleted; the request stays as a record. 0 keeps receipts forever.' ),
+						Settings::RECEIPT_RETENTION_DAYS,
+						$settings->get( Settings::RECEIPT_RETENTION_DAYS, 90 ),
+						0
+					),
+				],
+			],
+			'legal' => [
+				'title'       => smliser__( 'Legal pages' ),
+				'description' => smliser__( 'Linked from sign-up, checkout and the public pages.' ),
+				'icon'        => 'ti ti-file-certificate',
+				'fields'      => [
+					$this->text_field(
+						smliser__( 'Terms URL' ),
+						smliser__( 'Full URL to your Terms of Service or license agreement page.' ),
+						Settings::TERMS_URL,
+						$settings->get( Settings::TERMS_URL, '' )
+					),
+					$this->text_field(
+						smliser__( 'Privacy Policy URL' ),
+						smliser__( 'Full URL to your privacy policy page.' ),
+						Settings::PRIVACY_POLICY_URL,
+						$settings->get( Settings::PRIVACY_POLICY_URL, '' )
+					),
+				],
+			],
+		];
+	}
+
+	/**
+	 * Every general settings field, in section order.
 	 *
 	 * Every field is saved by SettingsController::save_general_settings()
 	 * under its input name. The site favicon is not one of them: it is an
@@ -385,105 +576,7 @@ class OptionsPage implements AdminPageInterface {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public function general_settings_fields() : array {
-		$settings = $this->settings;
-
-		return [
-			$this->text_field(
-				smliser__( 'Repository Name' ),
-				smliser__( 'Public name of this license repository. This may appear in system emails, API responses, and administrative interfaces.' ),
-				Settings::REPOSITORY_NAME,
-				$settings->get( Settings::REPOSITORY_NAME, SMLISER_APP_NAME )
-			),
-			$this->text_field(
-				smliser__( 'Administration Email' ),
-				smliser__( 'Primary email address for receiving system notifications, error reports, and administrative alerts.' ),
-				Settings::ADMIN_EMAIL,
-				$settings->get( Settings::ADMIN_EMAIL, '' )
-			),
-			$this->text_field(
-				smliser__( 'Hosting Email' ),
-				smliser__( 'Designated contact email for server, infrastructure, or application hosting-related issues and notifications.' ),
-				Settings::HOSTING_EMAIL,
-				$settings->get( Settings::HOSTING_EMAIL, '' )
-			),
-			$this->text_field(
-				smliser__( 'Support Email' ),
-				smliser__( 'Customer-facing support email address used in license communications and support responses.' ),
-				Settings::SUPPORT_EMAIL,
-				$settings->get( Settings::SUPPORT_EMAIL, '' )
-			),
-			$this->text_field(
-				smliser__( 'License Key Prefix' ),
-				smliser__( 'Prefix automatically added to generated license keys (e.g., SMLISER-XXXX-XXXX). Helps identify the issuing system.' ),
-				Settings::LICENSE_KEY_PREFIX,
-				$settings->get( Settings::LICENSE_KEY_PREFIX, 'SMLISER' )
-			),
-			$this->number_field(
-				smliser__( 'Default License Duration (Days)' ),
-				smliser__( 'Default number of days a newly generated license remains valid when no expiration date is specified.' ),
-				Settings::DEFAULT_LICENSE_DURATION,
-				$settings->get( Settings::DEFAULT_LICENSE_DURATION, 365 ),
-				1
-			),
-			$this->number_field(
-				smliser__( 'Default License Activation Limit' ),
-				smliser__( 'Default number of activations allowed per license key.' ),
-				Settings::DEFAULT_ACTIVATION_LIMIT,
-				$settings->get( Settings::DEFAULT_ACTIVATION_LIMIT, 1 ),
-				1
-			),
-			$this->number_field(
-				smliser__( 'API Rate Limit (Per Minute)' ),
-				smliser__( 'Maximum number of API requests allowed per client within a one-minute window.' ),
-				Settings::API_RATE_LIMIT,
-				$settings->get( Settings::API_RATE_LIMIT, 60 ),
-				1
-			),
-			$this->number_field(
-				smliser__( 'Log Retention (Days)' ),
-				smliser__( 'Number of days system logs are retained before automatic cleanup.' ),
-				Settings::LOG_RETENTION_DAYS,
-				$settings->get( Settings::LOG_RETENTION_DAYS, 30 ),
-				1
-			),
-			$this->number_field(
-				smliser__( 'Receipt Retention (Days)' ),
-				smliser__( 'Days a payment receipt is kept after its purchase request is approved or rejected. The receipt file is then deleted; the request stays as a record. 0 keeps receipts forever.' ),
-				Settings::RECEIPT_RETENTION_DAYS,
-				$settings->get( Settings::RECEIPT_RETENTION_DAYS, 90 ),
-				0
-			),
-
-			[
-				'label' => smliser__( 'Environment Mode' ),
-				'help'  => smliser__( 'Defines whether this repository operates in production, staging, or development mode.' ),
-				'input' => [
-					'type'    => 'select',
-					'name'    => Settings::ENVIRONMENT_MODE,
-					'value'   => $settings->get( Settings::ENVIRONMENT_MODE, 'production' ),
-					'options' => [
-						'production'  => smliser__( 'Production' ),
-						'staging'     => smliser__( 'Staging' ),
-						'development' => smliser__( 'Development' ),
-					],
-				],
-			],
-
-			...$this->site_language_fields(),
-
-			$this->text_field(
-				smliser__( 'Terms URL' ),
-				smliser__( 'Full URL to your Terms of Service or license agreement page.' ),
-				Settings::TERMS_URL,
-				$settings->get( Settings::TERMS_URL, '' )
-			),
-			$this->text_field(
-				smliser__( 'Privacy Policy URL' ),
-				smliser__( 'Full URL to your privacy policy page.' ),
-				Settings::PRIVACY_POLICY_URL,
-				$settings->get( Settings::PRIVACY_POLICY_URL, '' )
-			),
-		];
+		return array_merge( ...array_values( array_column( $this->general_settings_sections(), 'fields' ) ) );
 	}
 
 	/**
@@ -766,12 +859,6 @@ class OptionsPage implements AdminPageInterface {
 	public function get_submenu() : array {
 		return [
 			[
-				'title'      => smliser__( 'General' ),
-				'slug'       => 'index',
-				'callback'   => [$this, 'general_settings'],
-				'visibility' => true,
-			],
-			[
 				'title'      => smliser__( 'Monetization' ),
 				'slug'       => 'monetization',
 				'callback'   => [$this, 'monetization_options'],
@@ -805,6 +892,7 @@ class OptionsPage implements AdminPageInterface {
 	public function get_menu_data() : array {
 		return [
 			'title'      => smliser__( 'Settings' ),
+			'index_title' => smliser__( 'General' ),
 			'slug'       => 'settings',
 			'handler'    => $this,
 			'icon'       => 'ti ti-settings',

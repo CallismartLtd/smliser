@@ -8,8 +8,6 @@
 
 namespace SmartLicenseServer\Security;
 
-use DateTimeImmutable;
-use DateTimeZone;
 use InvalidArgumentException;
 use SmartLicenseServer\Core\AvatarManager;
 use SmartLicenseServer\Core\Collection;
@@ -587,8 +585,8 @@ class RequestController {
 						'display_name' => $member->get_display_name(),
 						'status'       => $member->get_status(),
 						'type'         => $member->get_type(),
-						'created_at'   => $member->get_created_at()?->format( \smliser_datetime_format() ) ?? new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) )->format( \smliser_datetime_format() ),
-						'updated_at'   => $member->get_updated_at()?->format( \smliser_datetime_format() ) ?? new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) )->format( \smliser_datetime_format() ),
+						'created_at'   => \smliser_format_datetime( $member->get_created_at() ?? time() ),
+						'updated_at'   => \smliser_format_datetime( $member->get_updated_at() ?? time() ),
 					],
 					'entity' => Owner::TYPE_ORGANIZATION
 				]

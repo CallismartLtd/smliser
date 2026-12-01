@@ -163,7 +163,7 @@ class AppTransferEmailJob implements JobHandlerInterface {
 			// The date as the recipient reads it.
 			$expires = smliser_with_locale(
 				smliser_user_locale( $recipient['user'] ),
-				static fn () : string => $transfer->expires_at->format( \smliser_datetime_format() ) . ' UTC'
+				static fn () : string => \smliser_format_datetime( $transfer->expires_at ) . ' ' . \smliser_display_timezone()->getName()
 			);
 
 			return new $class( $app, $recipient['email'], $recipient['user'], $recipient['name'], $from, $to, $expires, $url );

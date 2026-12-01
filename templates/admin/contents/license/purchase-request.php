@@ -54,7 +54,7 @@ $args = $page_handler->get_menu_args( $request );
 					<h2><?php smliser_esc_html_e( 'Request' ); ?></h2>
 					<p><i class="ti ti-database"></i> <?php smliser_esc_html_e( 'Request ID:' ); ?> <?php echo escHtml( (string) $purchase->get_id() ); ?></p>
 					<p><i class="ti ti-circle-check"></i> <?php smliser_esc_html_e( 'Status:' ); ?> <?php echo escHtml( ucfirst( $purchase->get_status() ) ); ?></p>
-					<p><i class="ti ti-calendar"></i> <?php smliser_esc_html_e( 'Submitted:' ); ?> <?php echo escHtml( $purchase->get_created_at()?->format( smliser_datetime_format() ) ?? 'N/A' ); ?></p>
+					<p><i class="ti ti-calendar"></i> <?php smliser_esc_html_e( 'Submitted:' ); ?> <?php echo escHtml( \smliser_format_datetime( $purchase->get_created_at(), null, 'N/A' ) ); ?></p>
 				</div>
 
 				<div class="smliser-admin-view-page-header-child">
@@ -91,7 +91,7 @@ $args = $page_handler->get_menu_args( $request );
 						<?php if ( ! $purchase->is_pending() ) : ?>
 							<tr>
 								<th><?php smliser_esc_html_e( 'Reviewed' ); ?></th>
-								<td><?php echo escHtml( sprintf( smliser__( '%s on %s by %s' ), ucfirst( $purchase->get_status() ), $purchase->get_reviewed_at()?->format( smliser_datetime_format() ) ?? 'N/A', $authors[ $purchase->get_reviewed_by() ] ?? 'Unknown' ) ); ?></td>
+								<td><?php echo escHtml( sprintf( smliser__( '%s on %s by %s' ), ucfirst( $purchase->get_status() ), \smliser_format_datetime( $purchase->get_reviewed_at(), null, 'N/A' ), $authors[ $purchase->get_reviewed_by() ] ?? 'Unknown' ) ); ?></td>
 							</tr>
 							<?php if ( '' !== $purchase->get_review_note() ) : ?>
 								<tr>
@@ -130,7 +130,7 @@ $args = $page_handler->get_menu_args( $request );
 						</button>
 					</div>
 					<?php if ( ! $purchase->is_pending() && $receipt_retention > 0 && $purchase->get_reviewed_at() ) : ?>
-						<p class="smliser-review-help"><?php echo escHtml( sprintf( smliser__( 'Kept until about %s (%d days after the decision), then deleted automatically. The request stays.' ), $purchase->get_reviewed_at()->modify( sprintf( '+%d days', $receipt_retention ) )->format( smliser_datetime_format() ), $receipt_retention ) ); ?></p>
+						<p class="smliser-review-help"><?php echo escHtml( sprintf( smliser__( 'Kept until about %s (%d days after the decision), then deleted automatically. The request stays.' ), \smliser_format_datetime( $purchase->get_reviewed_at()->modify( sprintf( '+%d days', $receipt_retention ) ) ), $receipt_retention ) ); ?></p>
 					<?php endif; ?>
 				<?php endif; ?>
 
@@ -175,7 +175,7 @@ $args = $page_handler->get_menu_args( $request );
 							<li class="smliser-review-note<?php echo $note->is_sent_to_buyer() ? ' is-sent' : ''; ?>">
 								<p class="smliser-review-note__meta">
 									<strong><?php echo escHtml( $authors[ $note->get_author_id() ] ?? ( 0 === $note->get_author_id() ? 'System' : 'Unknown' ) ); ?></strong>
-									· <?php echo escHtml( $note->get_created_at()?->format( smliser_datetime_format() ) ?? '' ); ?>
+									· <?php echo escHtml( \smliser_format_datetime( $note->get_created_at(), null, '' ) ); ?>
 									· <?php echo escHtml( $note->is_sent_to_buyer() ? smliser__( 'Emailed to the buyer' ) : 'Internal' ); ?>
 								</p>
 								<p><?php echo nl2br( escHtml( $note->get_body() ) ); ?></p>

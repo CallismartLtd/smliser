@@ -1034,12 +1034,68 @@
     |--------------------------------------------
     */
 
-    document.addEventListener( 'DOMContentLoaded', function() {
+    /**
+     * Full screen: hides the admin bars so the editor has the whole window
+     * (html.smliser-editor-fullscreen, see admin/email-editor.css). The
+     * choice is remembered; Escape leaves it.
+     */
+    function initFullscreen() {
+        const button = document.getElementById( 'smliser-fullscreen-btn' );
 
-        if ( typeof window.smliserEmailEditor === 'undefined' ) {
-            console.error( 'smliserEmailEditor config not found.' );
+        if ( ! button ) {
             return;
         }
+
+        const KEY   = 'smliser_email_editor_fullscreen';
+        const root  = document.documentElement;
+        const icon  = document.getElementById( 'smliser-fullscreen-icon' );
+        const label = document.getElementById( 'smliser-fullscreen-label' );
+
+        const set = ( on ) => {
+            root.classList.toggle( 'smliser-editor-fullscreen', on );
+            button.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
+            icon?.classList.toggle( 'ti-maximize', ! on );
+            icon?.classList.toggle( 'ti-minimize', on );
+
+            if ( label ) {
+                label.textContent = on ? smliserI18n.__( 'Exit full screen' ) : smliserI18n.__( 'Full screen' );
+            }
+
+            try {
+                window.localStorage.setItem( KEY, on ? '1' : '0' );
+            } catch ( e ) {
+                // Storage may be unavailable; the mode still applies to this visit.
+            }
+        };
+
+        let remembered = false;
+
+        try {
+            remembered = '1' === window.localStorage.getItem( KEY );
+        } catch ( e ) {
+            remembered = false;
+        }
+
+        set( remembered );
+
+        button.addEventListener( 'click', () => set( ! root.classList.contains( 'smliser-editor-fullscreen' ) ) );
+
+        document.addEventListener( 'keydown', ( event ) => {
+            // Escape leaves full screen, unless a dialog is open to take it.
+            if ( 'Escape' === event.key && root.classList.contains( 'smliser-editor-fullscreen' ) && ! document.querySelector( '.smliser-modal' ) ) {
+                set( false );
+            }
+        } );
+    }
+
+    document.addEventListener( 'DOMContentLoaded', function() {
+
+        // Not the editor page.
+        if ( typeof window.smliserEmailEditor === 'undefined' ) {
+            return;
+        }
+
+        initFullscreen();
 
         const editor = new EmailEditor( window.smliserEmailEditor );
         editor.init();

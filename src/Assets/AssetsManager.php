@@ -1122,6 +1122,7 @@ final class AssetsManager {
 			'date_format'          => $date_format,
 			'time_format'          => $time_format,
 			'datetime_format'      => smliser_datetime_format(),
+			'timezone'             => smliser_display_timezone()->getName(),
 		];
 
 		if ( $this->guard->has_principal() ) {

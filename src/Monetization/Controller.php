@@ -537,7 +537,7 @@ class Controller {
 					'document_download_url' => $this->urlmanager->document_download_url( $license->get_id(), [
 						'download_token' => $token
 					] ),
-					'expiry' => gmdate( smliser_datetime_format(), time() + $expiry ),
+					'expiry' => \smliser_format_datetime( time() + $expiry ),
 				]
 			];
 			return Response::json( $response_data );

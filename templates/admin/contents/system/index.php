@@ -66,8 +66,8 @@ $menu_args = $page_handler->get_top_menu_args( $request );
                     	$task  = $data['task'];
                     	$state = $data['state'];
 
-                    	$last_ran = $state['last_ran_at'] ? $state['last_ran_at']->format( \smliser_datetime_format() ) : 'Never';
-                    	$next_run = $state['next_run_at'] ? $state['next_run_at']->format( \smliser_datetime_format() ) : 'N/A';
+                    	$last_ran = $state['last_ran_at'] ? \smliser_format_datetime( $state['last_ran_at'] ) : 'Never';
+                    	$next_run = $state['next_run_at'] ? \smliser_format_datetime( $state['next_run_at'] ) : 'N/A';
                     	$status   = $task->is_due( $state['last_ran_at'] ) ? 'DUE' : 'WAITING';
 
                     	$status = $state['last_error'] ? 'ERROR' : $status;

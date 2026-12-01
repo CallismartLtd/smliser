@@ -86,7 +86,7 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
                             <td><?php echo escHtml( $app->get_version() ); ?></td>
                             <td><?php echo escHtml( $app->get_slug() ); ?></td>
                             <td><?php echo escHtml( $app->get_status() ); ?></td>
-                            <td><?php echo escHtml( $app->get_updated_at()->format( smliser_datetime_format() ) ); ?></td>
+                            <td><?php echo escHtml( \smliser_format_datetime( $app->get_updated_at() ) ); ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

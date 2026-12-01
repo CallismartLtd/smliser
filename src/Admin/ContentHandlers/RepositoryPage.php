@@ -999,12 +999,6 @@ class RepositoryPage implements AdminPageInterface {
 	public function get_submenu() : array {
 		return [
 			[
-				'title'      => smliser__( 'Hosted apps' ),
-				'slug'       => 'index',
-				'callback'   => [ $this, 'dashboard'],
-				'visibility' => true,
-			],
-			[
 				'title'      => smliser__( 'Add New' ),
 				'slug'       => 'add-new',
 				'callback'   => [ $this, 'upload_page'],
@@ -1056,6 +1050,7 @@ class RepositoryPage implements AdminPageInterface {
 	public function get_menu_data() : array {
 		return [
 			'title'      => smliser__( 'Repository' ),
+			'index_title' => smliser__( 'Hosted apps' ),
 			'slug'       => 'repository',
 			'handler'    => $this,
 			'icon'       => 'ti ti-folder-open',

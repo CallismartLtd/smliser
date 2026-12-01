@@ -465,7 +465,7 @@ class QueueCommand extends AbstractCommand {
 				$job->get( JobDTO::KEY_QUEUE ),
 				strtoupper( (string) $job->get( JobDTO::KEY_STATUS ) ),
 				$job->get( JobDTO::KEY_ATTEMPTS ),
-				$job->get( JobDTO::KEY_AVAILABLE_AT )->format( \smliser_datetime_format() ),
+				\smliser_format_datetime( $job->get( JobDTO::KEY_AVAILABLE_AT ) ),
 				$this->format_result( $job->get( JobDTO::KEY_RESULT ) ),
 			],
 			$jobs
@@ -527,12 +527,12 @@ class QueueCommand extends AbstractCommand {
 			) );
 			$this->output->info( sprintf(
 				'Created: %s    Started: %s',
-				$job->get( JobDTO::KEY_CREATED_AT )->format( \smliser_datetime_format() ),
-				$started_at ? $started_at->format( \smliser_datetime_format() ) : '-'
+				\smliser_format_datetime( $job->get( JobDTO::KEY_CREATED_AT ) ),
+				$started_at ? \smliser_format_datetime( $started_at ) : '-'
 			) );
 			$this->output->info( sprintf(
 				'Failed At: %s',
-				$job->get( JobDTO::KEY_AVAILABLE_AT )->format( \smliser_datetime_format() )
+				\smliser_format_datetime( $job->get( JobDTO::KEY_AVAILABLE_AT ) )
 			) );
 
 			if ( null !== $result ) {

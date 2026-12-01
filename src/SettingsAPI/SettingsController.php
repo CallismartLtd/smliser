@@ -23,6 +23,7 @@ use SmartLicenseServer\I18n\Locale;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\SecurityAwareTrait;
 use SmartLicenseServer\Utils\SanitizeAwareTrait;
+use SmartLicenseServer\Utils\DateTimeDisplay;
 
 /**
  * Settings controller class handles request and response for settings API.
@@ -53,21 +54,28 @@ class SettingsController {
 			// Checked before anything is saved, so a refused icon changes nothing.
 			$favicon_upload = $this->favicon_upload( $request );
 
+			$values = [];
+
 			foreach ( $fields as $field ) {
 				$key = $field['input']['name'] ?? '';
-				if ( empty( $key ) ) {
+				if ( empty( $key ) || ! $request->has( $key ) ) {
 					continue;
 				}
 
-				if ( $request->has( $key ) ) {
-					$value = $this->sanitize_auto( $request->get( $key ) );
+				$value = $this->sanitize_auto( $request->get( $key ) );
 
-					if ( Settings::SITE_LOCALE === $key ) {
-						$value = $this->validate_site_locale( (string) $value );
-					}
-
-					$this->settings->set( $key, $value );
+				if ( Settings::SITE_LOCALE === $key ) {
+					$value = $this->validate_site_locale( (string) $value );
 				}
+
+				$this->assert_display_setting( $key, (string) $value );
+
+				$values[ $key ] = $value;
+			}
+
+			// Saved only once every value is valid.
+			foreach ( $values as $key => $value ) {
+				$this->settings->set( $key, $value );
 			}
 
 			if ( null !== $favicon_upload ) {
@@ -88,6 +96,32 @@ class SettingsController {
 				->set_header( 'Content-Type', 'application/json; charset=utf-8' );
 		}
 
+	}
+
+	/**
+	 * Refuse a timezone, date format or time format the dashboards cannot show.
+	 *
+	 * @param string $key   Setting key.
+	 * @param string $value Submitted value.
+	 * @return void
+	 * @throws RequestException 400
+	 */
+	private function assert_display_setting( string $key, string $value ) : void {
+		$valid = match ( $key ) {
+			Settings::TIMEZONE    => DateTimeDisplay::is_timezone( $value ),
+			Settings::DATE_FORMAT => in_array( $value, DateTimeDisplay::DATE_FORMATS, true ),
+			Settings::TIME_FORMAT => in_array( $value, DateTimeDisplay::TIME_FORMATS, true ),
+			default               => true,
+		};
+
+		if ( ! $valid ) {
+			throw new RequestException(
+				'invalid_param',
+				/* translators: %s: the submitted value. */
+				sprintf( smliser__( '"%s" is not a timezone, date format or time format this site can use.' ), $value ),
+				[ 'status' => 400 ]
+			);
+		}
 	}
 
 	/**
@@ -126,15 +160,22 @@ class SettingsController {
 				$values[ $key ] = $value;
 			}
 
+			$old_admin = $this->options_page->routes_page_url();
+
 			// Save only when every prefix is valid.
 			foreach ( $values as $key => $value ) {
 				$this->settings->set( $key, $value );
 			}
 
+			// The admin prefix is read live, so this is the page under the new prefix.
+			$new_admin = $this->options_page->routes_page_url();
+
 			return Response::json( [
 				'success' => true,
 				'data'    => [
-					'message' => smliser__( 'Routes has been updated.' ),
+					'message'  => smliser__( 'Routes has been updated.' ),
+					// The page this form is on moved: the browser goes to its new address.
+					'redirect' => $new_admin !== $old_admin ? $new_admin : null,
 				],
 			] );
 

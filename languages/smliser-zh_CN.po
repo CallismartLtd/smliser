@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-01 14:05+0000\n"
+"POT-Creation-Date: 2026-12-01 14:41+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -37,7 +37,7 @@ msgstr " 现在由它渲染公共页面。"
 msgid " It was not enabled: "
 msgstr " 未启用： "
 
-#: templates/admin/contents/license/logs.php:67
+#: templates/admin/contents/license/logs.php:66
 msgid " Item"
 msgstr " 项目"
 
@@ -70,7 +70,7 @@ msgstr " 联合类型的依赖项必须显式注册。"
 msgid " Upload the release again."
 msgstr " 请重新上传该版本。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1088
+#: src/Environments/Application/Health/SystemHealth.php:1082
 #, php-format
 msgid " Uploads of %s are refused until it is."
 msgstr " 在此之前将拒绝 %s 的上传。"
@@ -91,7 +91,7 @@ msgstr " 在您的账户上。如果这不是您本人操作，请立即保护�
 msgid " two-factor authentication is disabled."
 msgstr " 双重身份验证已禁用。"
 
-#: src/SettingsAPI/SettingsController.php:122
+#: src/SettingsAPI/SettingsController.php:156
 #, php-format
 msgid "\"%s\" cannot be used as the %s: it is reserved. Reserved: %s."
 msgstr "“%s”不能用作%s：它是保留值。保留值：%s。"
@@ -126,6 +126,12 @@ msgstr "“%s”不是有效的%s别名：请使用小写字母、数字和连�
 #, php-format
 msgid "\"%s\" is not a date."
 msgstr "“%s”不是日期。"
+
+#. translators: %s: the submitted value.
+#: src/SettingsAPI/SettingsController.php:121
+#, php-format
+msgid "\"%s\" is not a timezone, date format or time format this site can use."
+msgstr "“%s”不是本站可用的时区、日期格式或时间格式。"
 
 #: src/HostedApps/Storage/AppFile.php:192
 #, php-format
@@ -177,11 +183,11 @@ msgstr "“%s”不是应用文件类型。"
 msgid "\"%s\" ran successfully."
 msgstr "“%s”已成功运行。"
 
-#: templates/admin/contents/options/email/editor.php:310
+#: templates/admin/contents/options/email/editor.php:312
 msgid "#f8fafc"
 msgstr "#f8fafc"
 
-#: templates/admin/contents/options/email/editor.php:221
+#: templates/admin/contents/options/email/editor.php:223
 msgid "#ffffff"
 msgstr "#ffffff"
 
@@ -335,7 +341,7 @@ msgstr "%d 个已存在"
 msgid "%d extension update(s) available."
 msgstr "有 %d 个扩展更新可用。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1026
+#: src/Environments/Application/Health/SystemHealth.php:1020
 #, php-format
 msgid "%d failed job(s) in the archive."
 msgstr "归档中有 %d 个失败的任务。"
@@ -357,12 +363,12 @@ msgid "%d image is uploaded."
 msgid_plural "%d images are uploaded."
 msgstr[0] "已上传 %d 张图片。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1258
+#: src/Environments/Application/Health/SystemHealth.php:1252
 #, php-format
 msgid "%d job(s) are ready to run but have not been picked up; the oldest has waited since %s. Emails, notifications and updates are delayed until a worker takes them."
 msgstr "%d 个任务已准备运行但尚未被领取；最早的一个自 %s 起等待。电子邮件、通知和更新将延迟，直到有工作进程处理它们。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1039
+#: src/Environments/Application/Health/SystemHealth.php:1033
 #, php-format
 msgid "%d job(s) currently in a running state."
 msgstr "当前有 %d 个任务正在运行。"
@@ -377,7 +383,7 @@ msgstr "%d 个任务已准备运行；最早的自 %s 起"
 msgid "%d of %d missing (%s)"
 msgstr "%d / %d 缺失（%s）"
 
-#: src/Environments/Application/Health/SystemHealth.php:1284
+#: src/Environments/Application/Health/SystemHealth.php:1278
 #, php-format
 msgid "%d of %d scheduled tasks are more than %d minutes overdue: %s."
 msgstr "%d / %d 个计划任务已逾期超过 %d 分钟：%s。"
@@ -404,7 +410,7 @@ msgstr "还剩 %d 个恢复码。"
 msgid "%d registered"
 msgstr "已注册 %d 个"
 
-#: src/Environments/Application/Health/SystemHealth.php:1058
+#: src/Environments/Application/Health/SystemHealth.php:1052
 #, php-format
 msgid "%d scheduled task(s) recorded an error on their last run."
 msgstr "%d 个计划任务在上次运行时记录了错误。"
@@ -439,7 +445,7 @@ msgstr ""
 msgid "%s %s is available"
 msgstr "%s %s 可用"
 
-#: src/Environments/Application/Health/SystemHealth.php:1456
+#: src/Environments/Application/Health/SystemHealth.php:1450
 #, php-format
 msgid "%s %s is the latest version (checked %s)."
 msgstr "%s %s 是最新版本（检查于 %s）。"
@@ -469,7 +475,7 @@ msgstr "%s %s 已是最新；未安装任何内容。"
 msgid "%s %s is up to date; nothing would be installed."
 msgstr "%s %s 已是最新；不会安装任何内容。"
 
-#: src/Environments/Application/Health/SystemHealth.php:777
+#: src/Environments/Application/Health/SystemHealth.php:771
 #, php-format
 msgid "%s (application directory only — database size could not be determined)"
 msgstr "%s（仅应用目录——无法确定数据库大小）"
@@ -550,7 +556,7 @@ msgstr "无法添加 %s。请重试。"
 msgid "%s could not be read for verification."
 msgstr "无法读取 %s 以进行验证。"
 
-#: src/Security/RequestController.php:179
+#: src/Security/RequestController.php:177
 #, php-format
 msgid "%s deleted successfully."
 msgstr "%s 已成功删除。"
@@ -560,12 +566,12 @@ msgstr "%s 已成功删除。"
 msgid "%s did not answer: %s."
 msgstr "%s 未应答：%s。"
 
-#: src/Security/RequestController.php:160
+#: src/Security/RequestController.php:158
 #, php-format
 msgid "%s does not exist in the database."
 msgstr "%s 在数据库中不存在。"
 
-#: src/Environments/Application/Health/SystemHealth.php:996
+#: src/Environments/Application/Health/SystemHealth.php:990
 #, php-format
 msgid "%s does not exist."
 msgstr "%s 不存在。"
@@ -575,27 +581,27 @@ msgstr "%s 不存在。"
 msgid "%s does not match its published checksum; the download may be damaged. Nothing was changed."
 msgstr "%s 与其发布的校验和不匹配；下载可能已损坏。未做任何更改。"
 
-#: src/SettingsAPI/SettingsController.php:189
+#: src/SettingsAPI/SettingsController.php:230
 #, php-format
 msgid "%s email has been disabled."
 msgstr "%s 电子邮件已禁用。"
 
-#: src/SettingsAPI/SettingsController.php:188
+#: src/SettingsAPI/SettingsController.php:229
 #, php-format
 msgid "%s email has been enabled."
 msgstr "%s 电子邮件已启用。"
 
-#: src/Environments/Application/Health/SystemHealth.php:997
+#: src/Environments/Application/Health/SystemHealth.php:991
 #, php-format
 msgid "%s exists but is not readable."
 msgstr "%s 存在但不可读。"
 
-#: src/Environments/Application/Health/SystemHealth.php:998
+#: src/Environments/Application/Health/SystemHealth.php:992
 #, php-format
 msgid "%s exists but is not writable."
 msgstr "%s 存在但不可写。"
 
-#: src/Security/RequestController.php:882
+#: src/Security/RequestController.php:880
 #, php-format
 msgid "%s has been successfully removed from %s."
 msgstr "已成功从 %s 中移除 %s。"
@@ -647,7 +653,7 @@ msgstr "%s 已创建。您现在代表它操作。"
 msgid "%s is damaged or unreadable, so the installed version cannot be recorded."
 msgstr "%s 已损坏或无法读取，因此无法记录已安装的版本。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1196
+#: src/Environments/Application/Health/SystemHealth.php:1190
 #, php-format
 msgid "%s is damaged or unreadable. Updates and the installer refuse to change it."
 msgstr "%s 已损坏或无法读取。更新和安装程序拒绝更改它。"
@@ -705,7 +711,7 @@ msgstr "此处不支持 %s。此地址接受 %s。"
 msgid "%s is now yours."
 msgstr "%s 现在归您所有。"
 
-#: src/Environments/Application/Health/SystemHealth.php:999
+#: src/Environments/Application/Health/SystemHealth.php:993
 #, php-format
 msgid "%s is readable and writable."
 msgstr "%s 可读可写。"
@@ -715,12 +721,12 @@ msgstr "%s 可读可写。"
 msgid "%s is removed."
 msgstr "%s 已移除。"
 
-#: assets/js/admin/core.js:2060
+#: assets/js/admin/core.js:2068
 #, javascript-format
 msgid "%s is required."
 msgstr "%s 为必填项。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1102
+#: src/Environments/Application/Health/SystemHealth.php:1096
 #, php-format
 msgid "%s is set but is not a base64 Ed25519 secret key, so packages are stored unsigned.%s"
 msgstr "%s 已设置，但不是 base64 编码的 Ed25519 私钥，因此软件包将以未签名方式存储。%s"
@@ -795,12 +801,12 @@ msgstr "%s 已从“%s”重命名为“%s”。"
 msgid "%s requires %s on first bootstrap."
 msgstr "%s 在首次引导时需要 %s。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1361
+#: src/Environments/Application/Health/SystemHealth.php:1355
 #, php-format
 msgid "%s runs background work; it last ran %s ago."
 msgstr "%s 负责运行后台工作；上次运行于 %s 前。"
 
-#: src/Security/RequestController.php:96
+#: src/Security/RequestController.php:94
 #, php-format
 msgid "%s saved successfully."
 msgstr "%s 已成功保存。"
@@ -1254,17 +1260,21 @@ msgstr "API 文档：%s"
 msgid "API Key"
 msgstr "API 密钥"
 
-#: assets/js/admin/core.js:1743
+#: assets/js/admin/core.js:1751
 msgid "API Key Generated"
 msgstr "API 密钥已生成"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:436
+#: src/Admin/ContentHandlers/OptionsPage.php:525
 msgid "API Rate Limit (Per Minute)"
 msgstr "API 速率限制（每分钟）"
 
 #: src/Email/MailClientTranslations.php:49
 msgid "API Region"
 msgstr "API 区域"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:520
+msgid "API and retention"
+msgstr "API 与保留"
 
 #: src/Security/Actors/ServiceAccount.php:709
 msgid "API cannot be verified."
@@ -1311,7 +1321,7 @@ msgstr "关于您的购买请求 #%d"
 msgid "Absolute path to the directory where the SQLite cache database will be stored. Must be within the writable repository path."
 msgstr "存储 SQLite 缓存数据库的目录的绝对路径。必须位于可写的存储库路径内。"
 
-#: templates/admin/contents/options/email/editor.php:277
+#: templates/admin/contents/options/email/editor.php:279
 msgid "Accent Color"
 msgstr "强调色"
 
@@ -1373,7 +1383,8 @@ msgstr "访问/下载比："
 msgid "Accesses"
 msgstr "访问次数"
 
-#: src/ClientDashboard/ContentHandlers/AccountPage.php:55 src/ClientDashboard/ContentHandlers/AccountPage.php:124 themes/default/templates/frames/client-dashboard.php:59 themes/default/templates/pages/client/overview.php:35
+#: src/ClientDashboard/ContentHandlers/AccountPage.php:55 src/ClientDashboard/ContentHandlers/AccountPage.php:124 templates/admin/contents/options/email/templates.php:58 themes/default/templates/frames/client-dashboard.php:59
+#: themes/default/templates/pages/client/overview.php:35
 msgid "Account"
 msgstr "账户"
 
@@ -1405,7 +1416,7 @@ msgstr "账户安全方式"
 msgid "Account type"
 msgstr "账户类型"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:1017
+#: src/Admin/ContentHandlers/AccessControlPage.php:1011
 msgid "Accounts"
 msgstr "账户"
 
@@ -1413,7 +1424,7 @@ msgstr "账户"
 msgid "Accounts Overview"
 msgstr "账户概览"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:978
+#: src/Admin/ContentHandlers/AccessControlPage.php:1012
 msgid "Accounts overview"
 msgstr "账户概览"
 
@@ -1421,7 +1432,7 @@ msgstr "账户概览"
 msgid "Acting as"
 msgstr "当前身份"
 
-#: src/Email/Templates/Security/SecurityEmailTemplate.php:213 templates/admin/contents/options/monetization/monetization-providers.php:23 templates/admin/contents/system/index.php:56
+#: src/Email/Templates/Security/SecurityEmailTemplate.php:213 templates/admin/contents/options/monetization/monetization-providers.php:30 templates/admin/contents/system/index.php:56
 msgid "Action"
 msgstr "操作"
 
@@ -1433,7 +1444,7 @@ msgstr "需要操作："
 msgid "Action completed!"
 msgstr "操作已完成！"
 
-#: templates/admin/contents/options/email/templates.php:108
+#: templates/admin/contents/options/email/templates.php:101
 msgid "Actions"
 msgstr "操作"
 
@@ -1500,7 +1511,7 @@ msgstr "按类型统计的活跃安装（30 天）"
 msgid "Active Installs"
 msgstr "活跃安装"
 
-#: src/Environments/Application/Health/SystemHealth.php:1170
+#: src/Environments/Application/Health/SystemHealth.php:1164
 msgid "Active Theme"
 msgstr "当前主题"
 
@@ -1508,7 +1519,7 @@ msgstr "当前主题"
 msgid "Activity"
 msgstr "活动"
 
-#: src/Admin/ContentHandlers/LicensePage.php:491 templates/admin/contents/license/index.php:34 templates/admin/contents/license/search.php:33
+#: src/Admin/ContentHandlers/LicensePage.php:485 templates/admin/contents/license/index.php:34 templates/admin/contents/license/search.php:33
 msgid "Activity Logs"
 msgstr "活动日志"
 
@@ -1530,7 +1541,7 @@ msgstr "添加 %s"
 msgid "Add Artifact"
 msgstr "添加构件"
 
-#: src/Admin/ContentHandlers/LicensePage.php:485 src/Admin/ContentHandlers/RepositoryPage.php:756 src/Admin/ContentHandlers/RepositoryPage.php:1008 templates/admin/contents/license/index.php:27
+#: src/Admin/ContentHandlers/LicensePage.php:479 src/Admin/ContentHandlers/RepositoryPage.php:756 src/Admin/ContentHandlers/RepositoryPage.php:1002 templates/admin/contents/license/index.php:27
 #: templates/admin/contents/license/search.php:26
 msgid "Add New"
 msgstr "新增"
@@ -1547,7 +1558,7 @@ msgstr "添加新许可证"
 msgid "Add Owner"
 msgstr "添加所有者"
 
-#: assets/js/admin/core.js:1309 assets/js/admin/core.js:1315
+#: assets/js/admin/core.js:1317 assets/js/admin/core.js:1323
 msgid "Add Pricing Tier"
 msgstr "添加定价层级"
 
@@ -1591,12 +1602,12 @@ msgstr "向组织添加新成员"
 msgid "Add note"
 msgstr "添加备注"
 
-#: src/Environments/Application/Health/SystemHealth.php:1338
+#: src/Environments/Application/Health/SystemHealth.php:1332
 #, php-format
 msgid "Add the scheduler cron job shown in %s under \"Server cron and queue worker\"."
 msgstr "添加 %s 中“服务器 cron 与队列工作进程”下显示的调度器 cron 任务。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1317
+#: src/Environments/Application/Health/SystemHealth.php:1311
 msgid "Add the scheduler cron job shown in Tools > Background Processing, or use the combined `smliser cron` command."
 msgstr "添加“工具 > 后台处理”中显示的调度器 cron 任务，或使用组合命令 `smliser cron`。"
 
@@ -1633,7 +1644,7 @@ msgstr "无法开始附加验证。请重试。"
 msgid "Admin"
 msgstr "管理"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:602
+#: src/Admin/ContentHandlers/OptionsPage.php:695
 msgid "Admin URL Prefix"
 msgstr "管理 URL 前缀"
 
@@ -1641,7 +1652,7 @@ msgstr "管理 URL 前缀"
 msgid "Admin: New User Signup"
 msgstr "管理员：新用户注册"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:398
+#: src/Admin/ContentHandlers/OptionsPage.php:473
 msgid "Administration Email"
 msgstr "管理邮箱"
 
@@ -1715,11 +1726,11 @@ msgstr "所有下载"
 msgid "All entries live"
 msgstr "所有条目均有效"
 
-#: templates/admin/contents/license/logs.php:53
+#: templates/admin/contents/license/logs.php:52
 msgid "All license activation tasks will appear here."
 msgstr "所有许可证激活任务都将显示在此处。"
 
-#: src/Admin/ContentHandlers/LicensePage.php:479
+#: src/Admin/ContentHandlers/LicensePage.php:530
 msgid "All licenses"
 msgstr "所有许可证"
 
@@ -1727,11 +1738,11 @@ msgstr "所有许可证"
 msgid "All licenses will appear here"
 msgstr "所有许可证都将显示在此处"
 
-#: src/Admin/ContentHandlers/BulkMessagePage.php:160
+#: src/Admin/ContentHandlers/BulkMessagePage.php:187
 msgid "All messages"
 msgstr "所有消息"
 
-#: templates/admin/contents/license/logs.php:38
+#: templates/admin/contents/license/logs.php:37
 msgid "All recent license activities will appear here."
 msgstr "所有最近的许可证活动都将显示在此处。"
 
@@ -1743,7 +1754,7 @@ msgstr "所有版本"
 msgid "All resource owners will be listed here"
 msgstr "所有资源所有者都将在此列出"
 
-#: src/Environments/Application/Health/SystemHealth.php:1057
+#: src/Environments/Application/Health/SystemHealth.php:1051
 msgid "All scheduled tasks last ran without error."
 msgstr "所有计划任务上次运行均无错误。"
 
@@ -1850,7 +1861,7 @@ msgstr "名为“%s”的资源已存在。"
 msgid "An authenticator app is already enabled."
 msgstr "已启用身份验证器应用。"
 
-#: assets/js/admin/core.js:880 assets/js/admin/core.js:962
+#: assets/js/admin/core.js:888 assets/js/admin/core.js:970
 msgid "An error occurred"
 msgstr "发生错误"
 
@@ -1870,7 +1881,7 @@ msgstr "外部依赖或微服务未正确响应。"
 msgid "An inactive app is not offered for download or sale."
 msgstr "未启用的应用不会提供下载或销售。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1452
+#: src/Environments/Application/Health/SystemHealth.php:1446
 msgid "An install is queued; make sure the queue worker is running."
 msgstr "已有安装在排队；请确保队列工作进程正在运行。"
 
@@ -1900,7 +1911,7 @@ msgstr "组织是代表一个团体、企业或其他实体的账户，可在其
 msgid "An organization, by its slug"
 msgstr "组织（通过 slug）"
 
-#: assets/js/admin/core.js:966 assets/js/admin/core.js:1444 assets/js/admin/core.js:1516 assets/js/globals.js:334
+#: assets/js/admin/core.js:974 assets/js/admin/core.js:1452 assets/js/admin/core.js:1524 assets/js/globals.js:334
 msgid "An unexpected error occurred"
 msgstr "发生意外错误"
 
@@ -1924,7 +1935,7 @@ msgstr "处理过程中发生意外或未定义的文件错误。"
 msgid "An unexpected server error occurred while processing the request."
 msgstr "处理请求时发生意外的服务器错误。"
 
-#: assets/js/admin/core.js:1504 assets/js/admin/core.js:1660
+#: assets/js/admin/core.js:1512 assets/js/admin/core.js:1668
 msgid "An unknown error occurred."
 msgstr "发生未知错误。"
 
@@ -2033,7 +2044,7 @@ msgstr "未找到应用"
 msgid "App Slug Conflict"
 msgstr "应用别名冲突"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:516 src/Admin/ContentHandlers/RepositoryPage.php:1020
+#: src/Admin/ContentHandlers/RepositoryPage.php:516 src/Admin/ContentHandlers/RepositoryPage.php:1014
 msgid "App Storage"
 msgstr "应用存储"
 
@@ -2074,7 +2085,7 @@ msgstr "应用类型："
 msgid "App class for type \"%s\" not found."
 msgstr "未找到类型“%s”的应用类。"
 
-#: assets/js/admin/core.js:979
+#: assets/js/admin/core.js:987
 msgid "App data not found"
 msgstr "未找到应用数据"
 
@@ -2098,7 +2109,7 @@ msgstr "应用已不可用"
 msgid "App not found"
 msgstr "未找到应用"
 
-#: src/Environments/Application/Health/SystemHealth.php:1096
+#: src/Environments/Application/Health/SystemHealth.php:1090
 #, php-format
 msgid "App packages are signed. Key fingerprint: %s."
 msgstr "应用包已签名。密钥指纹：%s。"
@@ -2199,7 +2210,7 @@ msgid "Approved. License #%d was issued and is being emailed to %s."
 msgstr "已批准。许可证 #%d 已签发，正在通过电子邮件发送至 %s。"
 
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:97 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:29 templates/admin/contents/broadcasts/index.php:53
-#: templates/admin/contents/broadcasts/search.php:40
+#: templates/admin/contents/broadcasts/search.php:40 templates/admin/contents/options/email/templates.php:60
 msgid "Apps"
 msgstr "应用"
 
@@ -2227,7 +2238,7 @@ msgstr "只信任当前密钥的应用会拒绝所有使用新密钥签名的软
 msgid "Apps uploaded for this account appear here."
 msgstr "为此账户上传的应用将显示在此处。"
 
-#: assets/js/admin/core.js:1163
+#: assets/js/admin/core.js:1171
 msgid "Are you sure to delete"
 msgstr "确定要删除"
 
@@ -2241,24 +2252,24 @@ msgstr "确定要删除  %s 吗？"
 msgid "Are you sure you want to delete %s? This action cannot be reversed."
 msgstr "确定要删除 %s 吗？此操作无法撤消。"
 
-#: assets/js/admin/core.js:1377
+#: assets/js/admin/core.js:1385
 #, javascript-format
 msgid "Are you sure you want to delete tier \"%s\"?"
 msgstr "确定要删除层级“%s”吗？"
 
-#: assets/js/admin/dashboard.js:76
+#: assets/js/admin/dashboard.js:80
 msgid "Are you sure you want to logout?"
 msgstr "确定要退出登录吗？"
 
-#: assets/js/admin/core.js:1872
+#: assets/js/admin/core.js:1880
 msgid "Are you sure you want to remove the selected member from this organization?"
 msgstr "确定要从此组织中移除所选成员吗？"
 
-#: assets/js/admin/core.js:852
+#: assets/js/admin/core.js:860
 msgid "Are you sure you want to remove this domain?"
 msgstr "确定要移除此域名吗？"
 
-#: assets/js/admin/core.js:2082
+#: assets/js/admin/core.js:2090
 msgid "Are you sure you want to reset the cache adapter to default settings?"
 msgstr "确定要将缓存适配器重置为默认设置吗？"
 
@@ -2402,7 +2413,7 @@ msgstr "身份验证质询"
 msgid "Authentication Method"
 msgstr "身份验证方式"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:655
+#: src/Admin/ContentHandlers/OptionsPage.php:748
 msgid "Authentication URL prefix"
 msgstr "身份验证 URL 前缀"
 
@@ -2474,7 +2485,7 @@ msgstr "自动计算"
 msgid "Automatic"
 msgstr "自动"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:588
+#: src/Admin/ContentHandlers/OptionsPage.php:681
 msgid "Automatic (browser language)"
 msgstr "自动（浏览器语言）"
 
@@ -2486,7 +2497,7 @@ msgstr "自动（站点默认）"
 msgid "Automatic Calculation"
 msgstr "自动计算"
 
-#: src/Environments/Application/Health/SystemHealth.php:1474
+#: src/Environments/Application/Health/SystemHealth.php:1468
 msgid "Automatic Updates"
 msgstr "自动更新"
 
@@ -2516,7 +2527,7 @@ msgstr "此站点已关闭自动更新，因此不会自动安装。"
 msgid "Automatic updates are off on this site."
 msgstr "此站点已关闭自动更新。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1476
+#: src/Environments/Application/Health/SystemHealth.php:1470
 msgid "Automatic updates are off, so security releases are only installed when an administrator does it."
 msgstr "自动更新已关闭，因此安全版本只有在管理员手动操作时才会安装。"
 
@@ -2579,7 +2590,7 @@ msgstr "日均下载"
 msgid "Awaiting review"
 msgstr "等待审核"
 
-#: templates/admin/contents/options/email/editor.php:84
+#: templates/admin/contents/options/email/editor.php:77
 msgid "Back to Email Templates"
 msgstr "返回邮件模板"
 
@@ -2587,7 +2598,7 @@ msgstr "返回邮件模板"
 msgid "Back to sign in"
 msgstr "返回登录"
 
-#: templates/admin/contents/options/email/editor.php:199 templates/admin/contents/options/email/editor.php:233 templates/admin/contents/options/email/editor.php:301
+#: templates/admin/contents/options/email/editor.php:201 templates/admin/contents/options/email/editor.php:235 templates/admin/contents/options/email/editor.php:303
 msgid "Background"
 msgstr "后台"
 
@@ -2595,25 +2606,25 @@ msgstr "后台"
 msgid "Background Jobs"
 msgstr "后台任务"
 
-#: src/Admin/ContentHandlers/ToolsPage.php:304 src/Admin/ContentHandlers/ToolsPage.php:355 src/Environments/Application/Health/SystemHealth.php:1319 src/Environments/Application/Health/SystemHealth.php:1325
-#: src/Environments/Application/Health/SystemHealth.php:1335 src/Environments/Application/Health/SystemHealth.php:1344 src/Environments/Application/Health/SystemHealth.php:1358
+#: src/Admin/ContentHandlers/ToolsPage.php:304 src/Admin/ContentHandlers/ToolsPage.php:355 src/Environments/Application/Health/SystemHealth.php:1313 src/Environments/Application/Health/SystemHealth.php:1319
+#: src/Environments/Application/Health/SystemHealth.php:1329 src/Environments/Application/Health/SystemHealth.php:1338 src/Environments/Application/Health/SystemHealth.php:1352
 msgid "Background Processing"
 msgstr "后台处理"
 
-#: src/Environments/Application/Health/SystemHealth.php:1370
+#: src/Environments/Application/Health/SystemHealth.php:1364
 msgid "Background Processing Reliability"
 msgstr "后台处理可靠性"
 
-#: src/Environments/Application/Health/SystemHealth.php:1327
+#: src/Environments/Application/Health/SystemHealth.php:1321
 msgid "Background processing has never run on this site. Update checks, security updates, license expiry, emails and clean-up wait until an administrator runs them."
 msgstr "此站点从未运行过后台处理。更新检查、安全更新、许可证到期、电子邮件和清理将等待管理员运行。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1347
+#: src/Environments/Application/Health/SystemHealth.php:1341
 #, php-format
 msgid "Background processing stopped: it last ran %s ago (%s). Scheduled tasks and queued jobs are waiting."
 msgstr "后台处理已停止：上次运行于 %s 前（%s）。计划任务和排队的任务正在等待。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1372
+#: src/Environments/Application/Health/SystemHealth.php:1366
 msgid "Background work runs only when the external cron service calls the cron URL. If that service stops, so do updates and emails, and each call is limited like any web request."
 msgstr "仅当外部 cron 服务调用 cron URL 时后台工作才会运行。如果该服务停止，更新和电子邮件也会停止，并且每次调用都与普通 Web 请求一样受到限制。"
 
@@ -2645,19 +2656,19 @@ msgstr "最佳"
 msgid "Bind download tokens to the license activation they were issued to"
 msgstr "将下载令牌绑定到为其签发的许可证激活"
 
-#: templates/admin/contents/options/email/editor.php:181
+#: templates/admin/contents/options/email/editor.php:183
 msgid "Block"
 msgstr "块"
 
-#: templates/admin/contents/options/email/editor.php:366
+#: templates/admin/contents/options/email/editor.php:368
 msgid "Block content..."
 msgstr "块内容..."
 
-#: templates/admin/contents/options/email/editor.php:442
+#: templates/admin/contents/options/email/editor.php:444
 msgid "Blocks"
 msgstr "块"
 
-#: templates/admin/contents/broadcasts/index.php:52 templates/admin/contents/broadcasts/search.php:39 templates/admin/contents/options/email/editor.php:230
+#: templates/admin/contents/broadcasts/index.php:52 templates/admin/contents/broadcasts/search.php:39 templates/admin/contents/options/email/editor.php:232
 msgid "Body"
 msgstr "正文"
 
@@ -2673,7 +2684,7 @@ msgstr "已购买"
 msgid "Breadcrumb"
 msgstr "面包屑导航"
 
-#: src/Admin/ContentHandlers/BulkMessagePage.php:192
+#: src/Admin/ContentHandlers/BulkMessagePage.php:186
 msgid "Broadcasts"
 msgstr "广播"
 
@@ -2722,15 +2733,15 @@ msgstr "群发消息应用"
 msgid "Bulk action"
 msgstr "批量操作"
 
-#: templates/admin/contents/options/email/editor.php:397
+#: templates/admin/contents/options/email/editor.php:399
 msgid "Button Label"
 msgstr "按钮文字"
 
-#: templates/admin/contents/options/email/editor.php:405
+#: templates/admin/contents/options/email/editor.php:407
 msgid "Button URL"
 msgstr "按钮 URL"
 
-#: templates/admin/contents/options/email/editor.php:280
+#: templates/admin/contents/options/email/editor.php:282
 msgid "Buttons & Links"
 msgstr "按钮和链接"
 
@@ -2779,11 +2790,11 @@ msgstr "CA 证书文件"
 msgid "CSRF Verification Failed"
 msgstr "CSRF 验证失败"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:730 src/Admin/ContentHandlers/OptionsPage.php:787
+#: src/Admin/ContentHandlers/OptionsPage.php:823 src/Admin/ContentHandlers/OptionsPage.php:874
 msgid "Cache"
 msgstr "缓存"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:691 src/Admin/ContentHandlers/OptionsPage.php:729 templates/admin/contents/options/cache/index.php:30
+#: src/Admin/ContentHandlers/OptionsPage.php:784 src/Admin/ContentHandlers/OptionsPage.php:822
 msgid "Cache Adapters"
 msgstr "缓存适配器"
 
@@ -2803,16 +2814,20 @@ msgstr "缓存内存（MB）"
 msgid "Cache Persistence"
 msgstr "缓存持久性"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:690 src/Admin/ContentHandlers/OptionsPage.php:736
+#: src/Admin/ContentHandlers/OptionsPage.php:783 src/Admin/ContentHandlers/OptionsPage.php:829
 msgid "Cache Statistics"
 msgstr "缓存统计"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:737
+#: src/Admin/ContentHandlers/OptionsPage.php:830
 msgid "Cache Stats"
 msgstr "缓存统计"
 
+#: templates/admin/contents/options/cache/index.php:32
+msgid "Cache adapters"
+msgstr "缓存适配器"
+
 #. translators: 1: cache adapter ID. 2: PHP extension name.
-#: src/Environments/Application/Health/SystemHealth.php:673
+#: src/Environments/Application/Health/SystemHealth.php:667
 #, php-format
 msgid "Cache: %1$s (%2$s)"
 msgstr "缓存：%1$s（%2$s）"
@@ -2848,7 +2863,7 @@ msgstr "取消转让"
 msgid "Cancelled On"
 msgstr "取消时间"
 
-#: src/Security/RequestController.php:264
+#: src/Security/RequestController.php:262
 msgid "Cannot reuse old password, please use new ones."
 msgstr "不能重复使用旧密码，请使用新密码。"
 
@@ -2883,10 +2898,6 @@ msgstr "类别"
 #: src/Exceptions/CliErrorHandler.php:233 src/Exceptions/HttpErrorHandler.php:481
 msgid "Caused by: "
 msgstr "原因： "
-
-#: templates/admin/contents/options/routing.php:30
-msgid "Caution:"
-msgstr "注意："
 
 #: src/Environments/Application/Installation/InstallerPage.php:717
 msgid "Change"
@@ -2928,7 +2939,7 @@ msgstr "更改应用变现的状态"
 msgid "Changelog"
 msgstr "更新日志"
 
-#: templates/admin/contents/options/routing.php:30
+#: templates/admin/contents/options/routing.php:42
 msgid "Changing these values will update the public URLs of your hosted applications. Any existing links shared with users may stop working until they are updated."
 msgstr "更改这些值将更新您托管应用的公共 URL。与用户共享的现有链接在更新之前可能会失效。"
 
@@ -2940,7 +2951,7 @@ msgstr "更改密码会让您在其他所有设备上退出登录。此设备保
 msgid "Character set"
 msgstr "字符集"
 
-#: templates/admin/contents/options/cache/index.php:63
+#: templates/admin/contents/options/cache/index.php:65
 msgid "Check"
 msgstr "检查"
 
@@ -2964,7 +2975,7 @@ msgstr "检查更新"
 msgid "Check now"
 msgstr "立即检查"
 
-#: src/Environments/Application/Health/SystemHealth.php:1427
+#: src/Environments/Application/Health/SystemHealth.php:1421
 msgid "Check outbound HTTPS access to the update server (see \"Update Server Connection\"), then use \"Check now\" on the Updates page."
 msgstr "请检查到更新服务器的出站 HTTPS 访问（参见“更新服务器连接”），然后在“更新”页面上使用“立即检查”。"
 
@@ -2972,7 +2983,7 @@ msgstr "请检查到更新服务器的出站 HTTPS 访问（参见“更新服�
 msgid "Check outbound HTTPS access, DNS resolution, and the server's CA certificate bundle."
 msgstr "请检查出站 HTTPS 访问、DNS 解析以及服务器的 CA 证书包。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1351
+#: src/Environments/Application/Health/SystemHealth.php:1345
 #, php-format
 msgid "Check that the cron job or external service still runs. %s shows each runner's last run and the configuration for this server."
 msgstr "请检查 cron 任务或外部服务是否仍在运行。%s 显示每个运行器的上次运行时间以及此服务器的配置。"
@@ -3191,11 +3202,11 @@ msgstr "清除所选头像图片"
 msgid "Clear selected image"
 msgstr "清除所选图片"
 
-#: src/Email/Templates/EmailTemplate.php:650 templates/admin/contents/options/email/editor.php:401
+#: src/Email/Templates/EmailTemplate.php:650 templates/admin/contents/options/email/editor.php:403
 msgid "Click Here"
 msgstr "点击此处"
 
-#: templates/admin/contents/options/email/editor.php:341
+#: templates/admin/contents/options/email/editor.php:343
 msgid "Click a block on the canvas to edit it here."
 msgstr "点击画布上的块即可在此编辑。"
 
@@ -3239,11 +3250,11 @@ msgstr "本周客户访问"
 msgid "Client Dashboard"
 msgstr "客户仪表板"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:615
+#: src/Admin/ContentHandlers/OptionsPage.php:708
 msgid "Client Dashboard URL Prefix"
 msgstr "客户仪表板 URL 前缀"
 
-#: templates/admin/contents/license/logs.php:44
+#: templates/admin/contents/license/logs.php:43
 msgid "Client IP Address"
 msgstr "客户 IP 地址"
 
@@ -3255,7 +3266,7 @@ msgstr "剪贴板访问被拒绝——请手动粘贴到框中。"
 msgid "Clipboard permission blocked. Please allow access or paste manually."
 msgstr "剪贴板权限被阻止。请允许访问或手动粘贴。"
 
-#: templates/admin/contents/options/email/editor.php:355 assets/js/admin/modules.js:946 assets/js/admin/repository-browser.js:1175 assets/js/modal.js:1388
+#: templates/admin/contents/options/email/editor.php:357 assets/js/admin/modules.js:946 assets/js/admin/repository-browser.js:1175 assets/js/modal.js:1388
 msgid "Close"
 msgstr "关闭"
 
@@ -3308,7 +3319,7 @@ msgstr "命令行"
 msgid "Command name to complete, comma-separated for several."
 msgstr "要补全的命令名称，多个名称用逗号分隔。"
 
-#: templates/admin/contents/license/logs.php:45
+#: templates/admin/contents/license/logs.php:44
 msgid "Comment"
 msgstr "评论"
 
@@ -3344,7 +3355,7 @@ msgstr "仅当通过程序名称运行（而不是通过“php”）时补全才
 msgid "Compose Bulk Message"
 msgstr "撰写群发消息"
 
-#: src/Admin/ContentHandlers/BulkMessagePage.php:135 src/Admin/ContentHandlers/BulkMessagePage.php:166
+#: src/Admin/ContentHandlers/BulkMessagePage.php:135 src/Admin/ContentHandlers/BulkMessagePage.php:160
 msgid "Compose New"
 msgstr "撰写新消息"
 
@@ -3360,7 +3371,7 @@ msgstr "配置"
 msgid "Configuration Set Name"
 msgstr "配置集名称"
 
-#: templates/admin/contents/options/cache/index.php:68 templates/admin/contents/options/email/index.php:81 templates/admin/contents/options/monetization/monetization-providers.php:39
+#: templates/admin/contents/options/cache/index.php:70 templates/admin/contents/options/email/index.php:89 templates/admin/contents/options/monetization/monetization-providers.php:46
 msgid "Configure"
 msgstr "配置"
 
@@ -3372,11 +3383,11 @@ msgstr "将 Redis、Memcached、APCu 或 SQLite 配置为缓存适配器，并�
 msgid "Configure the cache adapter you want to use for object caching."
 msgstr "配置您要用于对象缓存的缓存适配器。"
 
-#: templates/admin/contents/options/email/index.php:52
+#: templates/admin/contents/options/email/index.php:60
 msgid "Configure the email provider you want to use for outgoing system emails. The active provider is determined by the Default Email Provider setting above."
 msgstr "配置您要用于发送系统邮件的电子邮件提供商。当前提供商由上方的“默认电子邮件提供商”设置决定。"
 
-#: templates/admin/contents/options/email/index.php:27
+#: templates/admin/contents/options/email/index.php:35
 msgid "Configure the global default options for sending emails."
 msgstr "配置发送电子邮件的全局默认选项。"
 
@@ -3388,7 +3399,7 @@ msgstr "确认"
 msgid "Confirm Action"
 msgstr "确认操作"
 
-#: assets/js/admin/core.js:1873
+#: assets/js/admin/core.js:1881
 msgid "Confirm Member Removal"
 msgstr "确认移除成员"
 
@@ -3453,15 +3464,19 @@ msgstr "正在连接&hellip;"
 msgid "Connection Timeout (seconds)"
 msgstr "连接超时（秒）"
 
-#: src/Environments/Application/Health/SystemHealth.php:1477
+#: src/Environments/Application/Health/SystemHealth.php:1471
 msgid "Consider installing security releases automatically (Updates page)."
 msgstr "请考虑自动安装安全版本（“更新”页面）。"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:468
+msgid "Contact emails"
+msgstr "联系邮箱"
 
 #: themes/default/templates/partials/repository/pricing.php:34
 msgid "Contact the seller to buy this option."
 msgstr "请联系卖家购买此选项。"
 
-#: templates/admin/contents/options/email/editor.php:362
+#: templates/admin/contents/options/email/editor.php:364
 msgid "Content"
 msgstr "内容"
 
@@ -3551,7 +3566,7 @@ msgstr "复制服务 ID"
 msgid "Copy the key above into your app's code. Do not make your app download the key when it checks for updates: a key fetched from the same place as the update proves nothing."
 msgstr "将上方的密钥复制到您的应用代码中。不要让应用在检查更新时下载密钥：从与更新相同位置获取的密钥无法证明任何东西。"
 
-#: assets/js/admin/core.js:771
+#: assets/js/admin/core.js:779
 msgid "Copy this token now. For security, it will not be shown to you again."
 msgstr "请立即复制此令牌。出于安全考虑，它不会再次显示。"
 
@@ -3755,7 +3770,7 @@ msgstr "无法写入 SMTP 服务器：连接已断开。"
 msgid "Cover"
 msgstr "封面"
 
-#: src/Environments/Application/Health/SystemHealth.php:1003
+#: src/Environments/Application/Health/SystemHealth.php:997
 #, php-format
 msgid "Create %s if missing and ensure the web server process can read and write to it."
 msgstr "如果 %s 不存在请创建它，并确保 Web 服务器进程可以读写它。"
@@ -3919,11 +3934,11 @@ msgstr "当前页码。"
 msgid "Current password"
 msgstr "当前密码"
 
-#: templates/admin/contents/options/email/editor.php:106 templates/admin/contents/options/email/templates.php:141
+#: templates/admin/contents/options/email/editor.php:99 templates/admin/contents/options/email/templates.php:117
 msgid "Custom"
 msgstr "自定义"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:411
+#: src/Admin/ContentHandlers/OptionsPage.php:486
 msgid "Customer-facing support email address used in license communications and support responses."
 msgstr "面向客户的支持邮箱，用于许可证通信和支持回复。"
 
@@ -4006,7 +4021,7 @@ msgid "Database folder"
 msgstr "数据库文件夹"
 
 #. translators: %s: database name.
-#: src/Environments/Application/Health/SystemHealth.php:647
+#: src/Environments/Application/Health/SystemHealth.php:641
 #, php-format
 msgid "Database in use: %s"
 msgstr "正在使用的数据库：%s"
@@ -4028,12 +4043,12 @@ msgid "Database username"
 msgstr "数据库用户名"
 
 #. translators: %s: database name.
-#: src/Environments/Application/Health/SystemHealth.php:649
+#: src/Environments/Application/Health/SystemHealth.php:643
 #, php-format
 msgid "Database: %s"
 msgstr "数据库：%s"
 
-#: templates/admin/contents/license/logs.php:42
+#: templates/admin/contents/license/logs.php:41
 msgid "Date"
 msgstr "日期"
 
@@ -4049,6 +4064,14 @@ msgstr "创建日期"
 msgid "Date Created:"
 msgstr "创建日期："
 
+#: src/Admin/ContentHandlers/OptionsPage.php:429
+msgid "Date and time"
+msgstr "日期和时间"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:446
+msgid "Date format"
+msgstr "日期格式"
+
 #: assets/js/datetime-picker.js:300
 msgid "Date picker"
 msgstr "日期选择器"
@@ -4057,11 +4080,15 @@ msgstr "日期选择器"
 msgid "Date picker dialog"
 msgstr "日期选择器对话框"
 
+#: src/Admin/ContentHandlers/OptionsPage.php:430
+msgid "Dates are stored in UTC and shown in this timezone and format across the dashboards, emails and the command line."
+msgstr "日期以 UTC 存储，并在控制面板、邮件和命令行中以此时区和格式显示。"
+
 #: src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:174
 msgid "Days Remaining"
 msgstr "剩余天数"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:451
+#: src/Admin/ContentHandlers/OptionsPage.php:540
 msgid "Days a payment receipt is kept after its purchase request is approved or rejected. The receipt file is then deleted; the request stays as a record. 0 keeps receipts forever."
 msgstr "购买请求被批准或拒绝后付款凭证的保留天数。之后凭证文件将被删除；请求本身保留为记录。0 表示永久保留凭证。"
 
@@ -4102,23 +4129,23 @@ msgstr "拒绝加入 %s 的邀请？"
 msgid "Decline the transfer of %s?"
 msgstr "拒绝 %s 的转让？"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:334
+#: src/Admin/ContentHandlers/OptionsPage.php:345
 msgid "Default Email Provider"
 msgstr "默认电子邮件提供商"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:363
+#: src/Admin/ContentHandlers/OptionsPage.php:374
 msgid "Default From Address"
 msgstr "默认发件地址"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:349
+#: src/Admin/ContentHandlers/OptionsPage.php:360
 msgid "Default From Name"
 msgstr "默认发件人名称"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:429
+#: src/Admin/ContentHandlers/OptionsPage.php:511
 msgid "Default License Activation Limit"
 msgstr "默认许可证激活上限"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:422
+#: src/Admin/ContentHandlers/OptionsPage.php:504
 msgid "Default License Duration (Days)"
 msgstr "默认许可证期限（天）"
 
@@ -4130,11 +4157,11 @@ msgstr "默认 TTL"
 msgid "Default cache expiration duration in seconds."
 msgstr "默认缓存过期时长（秒）。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:430
+#: src/Admin/ContentHandlers/OptionsPage.php:512
 msgid "Default number of activations allowed per license key."
 msgstr "每个许可证密钥默认允许的激活次数。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:423
+#: src/Admin/ContentHandlers/OptionsPage.php:505
 msgid "Default number of days a newly generated license remains valid when no expiration date is specified."
 msgstr "未指定到期日期时，新生成的许可证默认保持有效的天数。"
 
@@ -4172,7 +4199,7 @@ msgstr "默认发件人名称。"
 msgid "Default: %1$s and %2$s."
 msgstr "默认：%1$s 和 %2$s。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:459
+#: src/Admin/ContentHandlers/OptionsPage.php:414
 msgid "Defines whether this repository operates in production, staging, or development mode."
 msgstr "定义此存储库以生产、预发布还是开发模式运行。"
 
@@ -4228,7 +4255,7 @@ msgstr "删除备份"
 msgid "Delete completed jobs older than 7 days?"
 msgstr "删除 7 天前已完成的任务？"
 
-#: assets/js/admin/core.js:1393 assets/js/admin/core.js:1413
+#: assets/js/admin/core.js:1401 assets/js/admin/core.js:1421
 msgid "Delete failed"
 msgstr "删除失败"
 
@@ -4332,7 +4359,7 @@ msgstr "删除用户"
 msgid "Delete your account for good? This cannot be undone."
 msgstr "永久删除您的账户？此操作无法撤销。"
 
-#: assets/js/admin/core.js:1180
+#: assets/js/admin/core.js:1188
 msgid "Deleted"
 msgstr "已删除"
 
@@ -4346,7 +4373,7 @@ msgstr "已删除 %d 个%s。"
 msgid "Deleted %d %s. Not deleted: %s"
 msgstr "已删除 %d 个%s。未删除：%s"
 
-#: src/HostedApps/HostingController.php:758 assets/js/admin/core.js:673
+#: src/HostedApps/HostingController.php:758 assets/js/admin/core.js:681
 msgid "Deleted successfully"
 msgstr "删除成功"
 
@@ -4394,7 +4421,7 @@ msgid "Deprecated"
 msgstr "已弃用"
 
 #: src/Admin/ContentHandlers/AccessControlPage.php:851 src/Email/Templates/Monetization/PaymentFailedEmail.php:105 src/Email/Templates/Monetization/PaymentFailedEmail.php:233 src/Email/Templates/Monetization/PaymentReceivedEmail.php:83
-#: src/Email/Templates/Monetization/PaymentReceivedEmail.php:214 templates/admin/contents/options/email/templates.php:106 assets/js/admin/modules.js:996
+#: src/Email/Templates/Monetization/PaymentReceivedEmail.php:214 templates/admin/contents/options/email/templates.php:99 assets/js/admin/modules.js:996
 msgid "Description"
 msgstr "描述"
 
@@ -4402,11 +4429,11 @@ msgstr "描述"
 msgid "Description:"
 msgstr "描述："
 
-#: src/Admin/ContentHandlers/OptionsPage.php:405
+#: src/Admin/ContentHandlers/OptionsPage.php:480
 msgid "Designated contact email for server, infrastructure, or application hosting-related issues and notifications."
 msgstr "用于服务器、基础设施或应用托管相关问题和通知的指定联系邮箱。"
 
-#: assets/js/admin/core.js:2116
+#: assets/js/admin/core.js:2124
 msgid "Detail"
 msgstr "详情"
 
@@ -4427,7 +4454,7 @@ msgstr "开发者可在以下位置找到密钥及其用法："
 msgid "Developers put this key in their apps; apps then accept only packages this site signed. It cannot sign anything, so it is safe to share."
 msgstr "开发者将此密钥放入他们的应用中；应用随后只接受此站点签名的软件包。它不能签名任何内容，因此可以安全地共享。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:467
+#: src/Admin/ContentHandlers/OptionsPage.php:422
 msgid "Development"
 msgstr "开发"
 
@@ -4443,8 +4470,8 @@ msgstr "未找到目录"
 msgid "Directory traversal sequences are not allowed."
 msgstr "不允许使用目录遍历序列。"
 
-#: src/Admin/ContentHandlers/ModulesPage.php:262 src/Admin/ContentHandlers/ModulesPage.php:489 templates/admin/contents/options/email/editor.php:130 templates/admin/contents/options/email/templates.php:190
-#: assets/js/admin/core.js:1957 assets/js/admin/email-editor.js:987
+#: src/Admin/ContentHandlers/ModulesPage.php:262 src/Admin/ContentHandlers/ModulesPage.php:489 templates/admin/contents/options/email/editor.php:123 templates/admin/contents/options/email/templates.php:139
+#: assets/js/admin/core.js:1992 assets/js/admin/email-editor.js:987
 msgid "Disable"
 msgstr "禁用"
 
@@ -4465,7 +4492,7 @@ msgstr "禁用邮件验证码"
 msgid "Disable email two-factor authentication"
 msgstr "禁用电子邮件双重验证"
 
-#: src/Environments/Application/Health/SystemHealth.php:1133
+#: src/Environments/Application/Health/SystemHealth.php:1127
 msgid "Disable or reinstall this extension before relying on its functionality."
 msgstr "在依赖此扩展的功能之前，请先禁用或重新安装它。"
 
@@ -4474,11 +4501,12 @@ msgstr "在依赖此扩展的功能之前，请先禁用或重新安装它。"
 msgid "Disable the broken extension \"%s\"?"
 msgstr "禁用损坏的扩展“%s”？"
 
-#: templates/admin/contents/options/email/templates.php:182 assets/js/admin/core.js:1957
+#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:1993
 msgid "Disable this template"
 msgstr "禁用此模板"
 
-#: src/Admin/ContentHandlers/ModulesPage.php:467 templates/admin/contents/options/email/editor.php:99 templates/admin/contents/options/email/templates.php:169 assets/js/admin/email-editor.js:995
+#: src/Admin/ContentHandlers/ModulesPage.php:467 templates/admin/contents/options/email/editor.php:92 templates/admin/contents/options/email/templates.php:125 assets/js/admin/core.js:1996
+#: assets/js/admin/email-editor.js:995
 msgid "Disabled"
 msgstr "已禁用"
 
@@ -4494,7 +4522,7 @@ msgstr "磁盘存储上限（MB）"
 msgid "Dismiss notification"
 msgstr "关闭通知"
 
-#: assets/js/admin/dashboard.js:202
+#: assets/js/admin/dashboard.js:206
 msgid "Dismiss this notice"
 msgstr "关闭此提示"
 
@@ -4518,7 +4546,7 @@ msgstr "文档"
 msgid "Documentation URL"
 msgstr "文档 URL"
 
-#: assets/js/admin/core.js:862
+#: assets/js/admin/core.js:870
 msgid "Domain value was not found"
 msgstr "未找到域名值"
 
@@ -4567,7 +4595,7 @@ msgstr "下载文档"
 msgid "Download Growth"
 msgstr "下载增长"
 
-#: assets/js/admin/core.js:1721
+#: assets/js/admin/core.js:1729
 msgid "Download Key"
 msgstr "下载密钥"
 
@@ -4579,11 +4607,11 @@ msgstr "下载许可证"
 msgid "Download License Document"
 msgstr "下载许可证文档"
 
-#: assets/js/admin/core.js:776
+#: assets/js/admin/core.js:784
 msgid "Download License File"
 msgstr "下载许可证文件"
 
-#: assets/js/admin/core.js:801
+#: assets/js/admin/core.js:809
 msgid "Download Token Generated"
 msgstr "已生成下载令牌"
 
@@ -4648,7 +4676,7 @@ msgstr "已签发下载令牌。"
 msgid "Download token record not found."
 msgstr "未找到下载令牌记录。"
 
-#: assets/js/admin/core.js:706
+#: assets/js/admin/core.js:714
 msgid "Download tokens allow clients to download the application monetized under this license without exposing the primary license key. If expiry is not set, the token will be valid for 24 hours by default."
 msgstr "下载令牌允许客户下载此许可证下变现的应用，而无需暴露主许可证密钥。如果未设置有效期，令牌默认有效 24 小时。"
 
@@ -4670,7 +4698,7 @@ msgstr "过去 30 天的下载"
 msgid "Downloads This Week"
 msgstr "本周下载"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:642
+#: src/Admin/ContentHandlers/OptionsPage.php:735
 msgid "Downloads URL Prefix"
 msgstr "下载 URL 前缀"
 
@@ -4694,7 +4722,7 @@ msgstr "拖放到此处或点击上传文件"
 msgid "Drag to reorder"
 msgstr "拖动以重新排序"
 
-#: templates/admin/contents/options/email/editor.php:444
+#: templates/admin/contents/options/email/editor.php:446
 msgid "Drag to reorder  ·  Click to edit"
 msgstr "拖动以重新排序  ·  点击以编辑"
 
@@ -4752,7 +4780,7 @@ msgstr "试运行"
 msgid "Duplicate Entry"
 msgstr "重复条目"
 
-#: templates/admin/contents/license/logs.php:46
+#: templates/admin/contents/license/logs.php:45
 msgid "Duration"
 msgstr "时长"
 
@@ -4800,11 +4828,11 @@ msgstr "编辑 %s"
 msgid "Edit %s: %s"
 msgstr "编辑 %s：%s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:780 src/Admin/ContentHandlers/RepositoryPage.php:1026
+#: src/Admin/ContentHandlers/RepositoryPage.php:780 src/Admin/ContentHandlers/RepositoryPage.php:1020
 msgid "Edit App"
 msgstr "编辑应用"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:1044
+#: src/Admin/ContentHandlers/RepositoryPage.php:1038
 msgid "Edit App Artifacts"
 msgstr "编辑应用构件"
 
@@ -4816,15 +4844,15 @@ msgstr "编辑构件"
 msgid "Edit Bulk Message"
 msgstr "编辑群发消息"
 
-#: src/Admin/ContentHandlers/LicensePage.php:521 templates/admin/contents/license/view.php:39
+#: src/Admin/ContentHandlers/LicensePage.php:515 templates/admin/contents/license/view.php:39
 msgid "Edit License"
 msgstr "编辑许可证"
 
-#: src/Admin/ContentHandlers/BulkMessagePage.php:178
+#: src/Admin/ContentHandlers/BulkMessagePage.php:172
 msgid "Edit Message"
 msgstr "编辑消息"
 
-#: assets/js/admin/core.js:1315
+#: assets/js/admin/core.js:1323
 msgid "Edit Pricing Tier"
 msgstr "编辑定价层级"
 
@@ -4875,8 +4903,8 @@ msgstr "编辑器工具栏"
 msgid "Editor view"
 msgstr "编辑器视图"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:178 src/Admin/ContentHandlers/OptionsPage.php:781 themes/default/templates/pages/auth/forgot-password.php:18 themes/default/templates/pages/auth/sign-up.php:30
-#: themes/default/templates/pages/purchase.php:73
+#: src/Admin/ContentHandlers/AccessControlPage.php:178 src/Admin/ContentHandlers/OptionsPage.php:868 templates/admin/contents/options/email/index.php:27 themes/default/templates/pages/auth/forgot-password.php:18
+#: themes/default/templates/pages/auth/sign-up.php:30 themes/default/templates/pages/purchase.php:73
 msgid "Email"
 msgstr "电子邮件"
 
@@ -4896,19 +4924,19 @@ msgstr "电子邮件配置测试"
 msgid "Email Conflict"
 msgstr "电子邮件冲突"
 
-#: templates/admin/contents/options/email/editor.php:478
+#: templates/admin/contents/options/email/editor.php:480
 msgid "Email Preview"
 msgstr "邮件预览"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:715
+#: src/Admin/ContentHandlers/OptionsPage.php:808
 msgid "Email Provider Settings"
 msgstr "电子邮件提供商设置"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:689 src/Admin/ContentHandlers/OptionsPage.php:716 templates/admin/contents/options/email/index.php:49
+#: src/Admin/ContentHandlers/OptionsPage.php:782 src/Admin/ContentHandlers/OptionsPage.php:809 templates/admin/contents/options/email/index.php:57
 msgid "Email Providers"
 msgstr "电子邮件提供商"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:688 src/Admin/ContentHandlers/OptionsPage.php:722 src/Admin/ContentHandlers/OptionsPage.php:723
+#: src/Admin/ContentHandlers/OptionsPage.php:781 src/Admin/ContentHandlers/OptionsPage.php:815 src/Admin/ContentHandlers/OptionsPage.php:816
 msgid "Email Templates"
 msgstr "邮件模板"
 
@@ -4928,7 +4956,7 @@ msgstr "电子邮件地址已更改"
 msgid "Email address or organization slug"
 msgstr "电子邮件地址或组织 slug"
 
-#: templates/admin/contents/options/email/index.php:122
+#: templates/admin/contents/options/email/index.php:130
 msgid "Email address to deliver the test message to."
 msgstr "接收测试消息的电子邮件地址。"
 
@@ -4956,13 +4984,17 @@ msgstr "电子邮件通知"
 msgid "Email someone a link to join an organization."
 msgstr "通过电子邮件向某人发送加入组织的链接。"
 
-#: src/SettingsAPI/SettingsController.php:169
+#: src/SettingsAPI/SettingsController.php:210
 msgid "Email template key is invalid."
 msgstr "邮件模板键无效。"
 
-#: src/SettingsAPI/SettingsController.php:162
+#: src/SettingsAPI/SettingsController.php:203
 msgid "Email template key is required."
 msgstr "邮件模板键为必填项。"
+
+#: templates/admin/contents/options/email/editor.php:34 templates/admin/contents/options/email/templates.php:72
+msgid "Email templates"
+msgstr "邮件模板"
 
 #: src/ClientDashboard/ActionHandlers/SecurityManagement.php:96
 msgid "Email two-factor authentication is enabled."
@@ -5000,7 +5032,7 @@ msgstr "在应用所有权转让被提出、接受、拒绝、取消或过期时
 msgid "Emails the site administration address when an update is available, installed automatically, or failed."
 msgstr "当有可用更新、自动安装更新或更新失败时，向站点管理邮箱发送电子邮件。"
 
-#: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:130 templates/admin/contents/options/email/templates.php:190 assets/js/admin/core.js:1959
+#: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:123 templates/admin/contents/options/email/templates.php:139 assets/js/admin/core.js:1992
 #: assets/js/admin/email-editor.js:987
 msgid "Enable"
 msgstr "启用"
@@ -5031,16 +5063,16 @@ msgstr "请先启用扩展“%s”：“%s”需要它。"
 msgid "Enable this extension after installing? It loads from the next request on."
 msgstr "安装后启用此扩展？它将从下一个请求开始加载。"
 
-#: templates/admin/contents/options/email/templates.php:182 assets/js/admin/core.js:1959
+#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:1993
 msgid "Enable this template"
 msgstr "启用此模板"
 
-#: src/Admin/ContentHandlers/ModulesPage.php:465 templates/admin/contents/options/email/editor.php:99 templates/admin/contents/options/email/templates.php:160 themes/default/templates/pages/client/security.php:97
-#: themes/default/templates/pages/client/security.php:142 assets/js/admin/email-editor.js:995
+#: src/Admin/ContentHandlers/ModulesPage.php:465 templates/admin/contents/options/email/editor.php:92 templates/admin/contents/options/email/templates.php:125 themes/default/templates/pages/client/security.php:97
+#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:1996 assets/js/admin/email-editor.js:995
 msgid "Enabled"
 msgstr "已启用"
 
-#: src/Environments/Application/Health/SystemHealth.php:821
+#: src/Environments/Application/Health/SystemHealth.php:815
 msgid "Enabled in php.ini but not running (it may have failed to start; check the PHP error log)"
 msgstr "已在 php.ini 中启用但未运行（可能启动失败；请查看 PHP 错误日志）"
 
@@ -5201,15 +5233,19 @@ msgstr "手动输入设置密钥"
 msgid "Enter your name."
 msgstr "输入您的名字。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:458
+#: src/Admin/ContentHandlers/OptionsPage.php:413
 msgid "Environment Mode"
 msgstr "环境模式"
 
-#: templates/admin/contents/options/email/editor.php:386 templates/admin/contents/system/queues.php:142
+#: templates/admin/contents/options/email/editor.php:388 templates/admin/contents/system/queues.php:142
 msgid "Error"
 msgstr "错误"
 
-#: assets/js/admin/core.js:406
+#: assets/js/admin/core.js:2001
+msgid "Error Occurred"
+msgstr "发生错误"
+
+#: assets/js/admin/core.js:414
 #, javascript-format
 msgid "Error attempting to enable fullscreen: %s"
 msgstr "尝试启用全屏时出错：%s"
@@ -5283,7 +5319,7 @@ msgstr "每个新版本都会自动安装。"
 msgid "Every required extension is loaded: %s."
 msgstr "所有必需的扩展均已加载：%s。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1270
+#: src/Environments/Application/Health/SystemHealth.php:1264
 msgid "Every scheduled task ran on time."
 msgstr "所有计划任务都按时运行。"
 
@@ -5298,6 +5334,10 @@ msgstr "超出限制"
 #: templates/admin/contents/options/cache/stats.php:265
 msgid "Excellent"
 msgstr "优秀"
+
+#: assets/js/admin/email-editor.js:1061
+msgid "Exit full screen"
+msgstr "退出全屏"
 
 #: assets/js/admin/json-editor.js:2096
 msgid "Exit fullscreen"
@@ -5364,7 +5404,7 @@ msgstr "导出失败。"
 msgid "Extension"
 msgstr "扩展"
 
-#: src/Environments/Application/Health/SystemHealth.php:1141
+#: src/Environments/Application/Health/SystemHealth.php:1135
 #, php-format
 msgid "Extension Unavailable: %s"
 msgstr "扩展不可用：%s"
@@ -5407,7 +5447,7 @@ msgstr "失败（%s）；正在恢复之前的文件。"
 msgid "Failed At"
 msgstr "失败时间"
 
-#: src/Environments/Application/Health/SystemHealth.php:1022 src/Schema/Definitions/FailedJobsSchema.php:36 templates/admin/contents/system/queues.php:57
+#: src/Environments/Application/Health/SystemHealth.php:1016 src/Schema/Definitions/FailedJobsSchema.php:36 templates/admin/contents/system/queues.php:57
 msgid "Failed Jobs"
 msgstr "失败的任务"
 
@@ -5463,11 +5503,11 @@ msgstr "无法解析或加载 JSON 文件"
 msgid "Failed to paste from clipboard"
 msgstr "从剪贴板粘贴失败"
 
-#: src/SettingsAPI/SettingsController.php:356
+#: src/SettingsAPI/SettingsController.php:397
 msgid "Failed to reset template. Please try again."
 msgstr "重置模板失败。请重试。"
 
-#: src/SettingsAPI/SettingsController.php:304
+#: src/SettingsAPI/SettingsController.php:345
 msgid "Failed to save template. Please try again."
 msgstr "保存模板失败。请重试。"
 
@@ -5479,7 +5519,7 @@ msgstr "保存群发消息失败。"
 msgid "Failed to send email via PHP mail()."
 msgstr "通过 PHP mail() 发送电子邮件失败。"
 
-#: src/SettingsAPI/SettingsController.php:182
+#: src/SettingsAPI/SettingsController.php:223
 msgid "Failed to update email template state. Please try again."
 msgstr "更新邮件模板状态失败。请重试。"
 
@@ -5547,7 +5587,7 @@ msgstr "文件导入成功"
 msgid "File is not a valid HTTP uploaded file."
 msgstr "该文件不是有效的 HTTP 上传文件。"
 
-#: assets/js/admin/core.js:461
+#: assets/js/admin/core.js:469
 msgid "File is too large. Maximum size is 2MB."
 msgstr "文件过大。最大为 2 MB。"
 
@@ -5604,6 +5644,10 @@ msgstr "文件系统错误"
 msgid "Filter"
 msgstr "筛选"
 
+#: templates/admin/contents/options/email/templates.php:77
+msgid "Filter by group"
+msgstr "按分组筛选"
+
 #: themes/default/templates/pages/client/apps.php:33
 msgid "Filter by status"
 msgstr "按状态筛选"
@@ -5611,10 +5655,6 @@ msgstr "按状态筛选"
 #: themes/default/templates/pages/client/apps.php:40
 msgid "Filter by type"
 msgstr "按类型筛选"
-
-#: templates/admin/contents/options/email/templates.php:74
-msgid "Filter:"
-msgstr "筛选："
 
 #: templates/admin/contents/system/signing-key.php:103 themes/default/templates/pages/signing-key.php:45
 msgid "Fingerprint"
@@ -5645,11 +5685,11 @@ msgstr "fish 会自动从 ~/.config/fish/completions 加载它；请打开一个
 msgid "Fit width"
 msgstr "适应宽度"
 
-#: src/Environments/Application/Health/SystemHealth.php:1416
+#: src/Environments/Application/Health/SystemHealth.php:1410
 msgid "Fix the problems listed; security releases cannot be installed until then. The Updates page shows the same list."
 msgstr "请修复所列问题；在此之前无法安装安全版本。“更新”页面显示相同的列表。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1144
+#: src/Environments/Application/Health/SystemHealth.php:1138
 msgid "Fix the reported manifest, compatibility, namespace, dependency, or load-order issue, then re-enable the extension."
 msgstr "请修复报告的清单、兼容性、命名空间、依赖或加载顺序问题，然后重新启用扩展。"
 
@@ -5671,7 +5711,7 @@ msgstr[0] "已清除 %d 个过期条目。"
 msgid "Folders, database tables and default roles are in place."
 msgstr "文件夹、数据库表和默认角色均已就绪。"
 
-#: templates/admin/contents/options/email/editor.php:298
+#: templates/admin/contents/options/email/editor.php:300
 msgid "Footer"
 msgstr "页脚"
 
@@ -5771,11 +5811,11 @@ msgstr "在应用文件夹中运行以下命令。它会将缺少的密钥添加
 msgid "Full Name"
 msgstr "全名"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:476
+#: src/Admin/ContentHandlers/OptionsPage.php:554
 msgid "Full URL to your Terms of Service or license agreement page."
 msgstr "您的服务条款或许可协议页面的完整 URL。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:482
+#: src/Admin/ContentHandlers/OptionsPage.php:560
 msgid "Full URL to your privacy policy page."
 msgstr "您的隐私政策页面的完整 URL。"
 
@@ -5783,11 +5823,19 @@ msgstr "您的隐私政策页面的完整 URL。"
 msgid "Full name"
 msgstr "全名"
 
+#: templates/admin/contents/options/email/editor.php:134 assets/js/admin/email-editor.js:1061
+msgid "Full screen"
+msgstr "全屏"
+
+#: templates/admin/contents/options/email/editor.php:132
+msgid "Full screen (Esc to leave)"
+msgstr "全屏（按 Esc 退出）"
+
 #: assets/js/admin/json-editor.js:347
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: assets/js/admin/core.js:399
+#: assets/js/admin/core.js:407
 msgid "Fullscreen not supported by your browser."
 msgstr "您的浏览器不支持全屏。"
 
@@ -5795,19 +5843,23 @@ msgstr "您的浏览器不支持全屏。"
 msgid "Gateway Timeout"
 msgstr "网关超时"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:769
+#: src/Admin/ContentHandlers/OptionsPage.php:895
 msgid "General"
 msgstr "常规"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:692 src/Admin/ContentHandlers/OptionsPage.php:698
+#: src/Admin/ContentHandlers/OptionsPage.php:785 src/Admin/ContentHandlers/OptionsPage.php:791
 msgid "General Settings"
 msgstr "常规设置"
 
-#: assets/js/admin/core.js:719
+#: templates/admin/contents/options/index.php:28
+msgid "General settings"
+msgstr "常规设置"
+
+#: assets/js/admin/core.js:727
 msgid "Generate Download Token"
 msgstr "生成下载令牌"
 
-#: assets/js/admin/core.js:719
+#: assets/js/admin/core.js:727
 #, javascript-format
 msgid "Generate Download Token for %s"
 msgstr "为 %s 生成下载令牌"
@@ -5816,7 +5868,7 @@ msgstr "为 %s 生成下载令牌"
 msgid "Generate Password"
 msgstr "生成密码"
 
-#: templates/admin/contents/license/view.php:54 assets/js/admin/core.js:716
+#: templates/admin/contents/license/view.php:54 assets/js/admin/core.js:724
 msgid "Generate Token"
 msgstr "生成令牌"
 
@@ -5868,7 +5920,7 @@ msgstr "请使用 --output=<file> 指定文件路径。"
 msgid "Give the external_ref of the sale."
 msgstr "请提供该笔销售的 external_ref。"
 
-#: templates/admin/contents/options/email/index.php:25
+#: templates/admin/contents/options/email/index.php:33
 msgid "Global Email Configuration"
 msgstr "全局电子邮件配置"
 
@@ -5941,7 +5993,7 @@ msgstr "已有账户？"
 msgid "Have terminal (SSH) access instead?"
 msgstr "改为使用终端（SSH）访问？"
 
-#: templates/admin/contents/options/email/editor.php:196
+#: templates/admin/contents/options/email/editor.php:198
 msgid "Header"
 msgstr "页眉"
 
@@ -6033,11 +6085,11 @@ msgstr "主页 URL"
 msgid "Hosted Application"
 msgstr "托管应用"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:1002
+#: src/Admin/ContentHandlers/RepositoryPage.php:1053
 msgid "Hosted apps"
 msgstr "托管应用"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:404
+#: src/Admin/ContentHandlers/OptionsPage.php:479
 msgid "Hosting Email"
 msgstr "托管邮箱"
 
@@ -6053,6 +6105,10 @@ msgstr "主机面板 cron 任务"
 msgid "Hostname sent in the EHLO command. Must be an FQDN or IP literal like [1.2.3.4]. Leave blank to auto-detect."
 msgstr "在 EHLO 命令中发送的主机名。必须是 FQDN 或类似 [1.2.3.4] 的 IP 字面量。留空则自动检测。"
 
+#: src/Admin/ContentHandlers/OptionsPage.php:447
+msgid "How dates are written."
+msgstr "日期的书写方式。"
+
 #: templates/admin/contents/system/background.php:85
 msgid "How should background work run?"
 msgstr "后台工作应如何运行？"
@@ -6060,6 +6116,22 @@ msgstr "后台工作应如何运行？"
 #: src/Environments/Application/Installation/InstallerPage.php:203
 msgid "How text is stored and sent. Leave empty for the recommended value ("
 msgstr "文本的存储和发送方式。留空则使用推荐值（"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:402
+msgid "How this repository is named and presented."
+msgstr "此存储库的名称和展示方式。"
+
+#: templates/admin/contents/options/index.php:29
+msgid "How this repository presents itself, shows dates, and creates licenses."
+msgstr "此存储库如何展示自己、显示日期以及创建许可证。"
+
+#: templates/admin/contents/options/email/index.php:28
+msgid "How this site sends email: the default sender and provider, the settings of each provider, and a test message."
+msgstr "本站如何发送邮件：默认发件人和服务商、各服务商的设置，以及测试邮件。"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:457
+msgid "How times are written."
+msgstr "时间的书写方式。"
 
 #: themes/default/templates/pages/purchase.php:62
 msgid "How to pay"
@@ -6105,7 +6177,7 @@ msgid "Icon file must be one of: %s"
 msgstr "图标文件必须是以下类型之一：%s"
 
 #. translators: 1: largest file size in kilobytes, 2: smallest size, 3: largest size (in pixels).
-#: src/Admin/ContentHandlers/OptionsPage.php:511
+#: src/Admin/ContentHandlers/OptionsPage.php:604
 #, php-format
 msgid "Icon shown in browser tabs and bookmarks for the admin dashboard, the client dashboard and public pages. Upload a square PNG or ICO file of %1$d KB or less, between %2$d and %3$d pixels per side."
 msgstr "在管理仪表板、客户仪表板和公共页面的浏览器标签页及书签中显示的图标。请上传一个正方形的 PNG 或 ICO 文件，大小不超过 %1$d KB，每边 %2$d 到 %3$d 像素。"
@@ -6114,7 +6186,7 @@ msgstr "在管理仪表板、客户仪表板和公共页面的浏览器标签页
 msgid "Icons"
 msgstr "图标"
 
-#: assets/js/admin/core.js:1717
+#: assets/js/admin/core.js:1725
 msgid "Identifier: "
 msgstr "标识符： "
 
@@ -6126,7 +6198,7 @@ msgstr "身份联合"
 msgid "If an account exists for this email, you will receive a password reset link shortly."
 msgstr "如果此电子邮件存在对应账户，您将很快收到密码重置链接。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1217
+#: src/Environments/Application/Health/SystemHealth.php:1211
 msgid "If no update is running, open the Updates page, or run `smliser update status` to finish or roll it back."
 msgstr "如果没有正在运行的更新，请打开“更新”页面，或运行 `smliser update status` 来完成或回滚。"
 
@@ -6154,7 +6226,7 @@ msgstr "如果上面的按钮不起作用，请将此链接复制并粘贴到浏
 msgid "If the key changes"
 msgstr "如果密钥变更"
 
-#: src/Environments/Application/Health/SystemHealth.php:1042
+#: src/Environments/Application/Health/SystemHealth.php:1036
 msgid "If this count stays elevated across page reloads, a worker may have died mid-job. Run `queue release-stale` from the CLI."
 msgstr "如果刷新页面后此数字仍然偏高，可能有工作进程在任务中途终止。请从 CLI 运行 `queue release-stale`。"
 
@@ -6389,7 +6461,7 @@ msgstr "如果您在此发布应用，并希望用户的更新得到验证，请
 msgid "If you requested this reset due to lost authenticator app access or recovery codes, you can sign in and set up a new authenticator device. For any questions, contact us at %s."
 msgstr "如果您因无法访问身份验证器应用或恢复码而申请此重置，您可以登录并设置新的身份验证设备。如有任何问题，请通过 %s 联系我们。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1373
+#: src/Environments/Application/Health/SystemHealth.php:1367
 #, php-format
 msgid "If your hosting offers cron jobs, use the hosting panel cron job in %s instead; on a VPS, use cron with a queue worker."
 msgstr "如果您的主机提供 cron 任务，请改用 %s 中的主机面板 cron 任务；在 VPS 上，请使用 cron 加队列工作进程。"
@@ -6440,7 +6512,7 @@ msgstr "已成功导入“%s”"
 msgid "Imported from URL successfully"
 msgstr "已成功从 URL 导入"
 
-#: src/Environments/Application/Health/SystemHealth.php:1555
+#: src/Environments/Application/Health/SystemHealth.php:1549
 #, php-format
 msgid "In your hosting control panel (or web server configuration), set the document root of this site to %s.%s"
 msgstr "在主机控制面板（或 Web 服务器配置）中，将此站点的文档根目录设置为 %s。%s"
@@ -6453,7 +6525,7 @@ msgstr "包含"
 msgid "Incorrect Password"
 msgstr "密码错误"
 
-#: templates/admin/contents/options/email/editor.php:390
+#: templates/admin/contents/options/email/editor.php:392
 msgid "Info"
 msgstr "信息"
 
@@ -6474,7 +6546,7 @@ msgstr "安装 "
 msgid "Install %s"
 msgstr "安装 %s"
 
-#: src/Environments/Application/Health/SystemHealth.php:1170
+#: src/Environments/Application/Health/SystemHealth.php:1164
 msgid "Install a compatible theme or switch to another installed theme."
 msgstr "请安装兼容的主题或切换到其他已安装的主题。"
 
@@ -6494,7 +6566,7 @@ msgstr "仍然安装"
 msgid "Install it as soon as possible."
 msgstr "请尽快安装。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1453
+#: src/Environments/Application/Health/SystemHealth.php:1447
 msgid "Install it from the Updates page."
 msgstr "请从“更新”页面安装。"
 
@@ -6511,7 +6583,7 @@ msgstr "立即安装版本 %s？安装需要几秒钟，期间站点将不可用
 msgid "Installation"
 msgstr "安装"
 
-#: src/Environments/Application/Health/SystemHealth.php:1194
+#: src/Environments/Application/Health/SystemHealth.php:1188
 msgid "Installation State"
 msgstr "安装状态"
 
@@ -6533,11 +6605,11 @@ msgstr "已安装 %s"
 msgid "Installed %s %s."
 msgstr "已安装 %s %s。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1175
+#: src/Environments/Application/Health/SystemHealth.php:1169
 msgid "Installed Modules"
 msgstr "已安装的模块"
 
-#: src/Environments/Application/Health/SystemHealth.php:1175
+#: src/Environments/Application/Health/SystemHealth.php:1169
 msgid "Installed extensions and themes are valid; enabled extensions resolve and the active theme is available."
 msgstr "已安装的扩展和主题均有效；已启用的扩展可正常解析，当前主题可用。"
 
@@ -6573,7 +6645,7 @@ msgstr "接口和抽象类必须显式绑定。"
 msgid "Internal Server Error"
 msgstr "内部服务器错误"
 
-#: src/Security/RequestController.php:84
+#: src/Security/RequestController.php:82
 #, php-format
 msgid "Internal save method for \"%s\" does not exist."
 msgstr "“%s”的内部保存方法不存在。"
@@ -6654,7 +6726,7 @@ msgstr "app.json 文件无效。无法解析 JSON。"
 msgid "Invalid artifact configuration."
 msgstr "构件配置无效。"
 
-#: src/SettingsAPI/SettingsController.php:242 src/SettingsAPI/SettingsController.php:295
+#: src/SettingsAPI/SettingsController.php:283 src/SettingsAPI/SettingsController.php:336
 msgid "Invalid blocks or styles data."
 msgstr "块或样式数据无效。"
 
@@ -6683,7 +6755,7 @@ msgstr "下载令牌载荷无效。"
 msgid "Invalid download token signature."
 msgstr "下载令牌签名无效。"
 
-#: src/Utils/Format.php:204 src/Utils/functions/formating-functions.php:46
+#: src/Utils/Format.php:204 src/Utils/functions/formating-functions.php:47
 msgid "Invalid duration"
 msgstr "无效的时长"
 
@@ -6695,11 +6767,11 @@ msgstr "无效的电子邮件提供商。"
 msgid "Invalid image file."
 msgstr "无效的图片文件。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1132
+#: src/Environments/Application/Health/SystemHealth.php:1126
 msgid "Invalid installed extension: "
 msgstr "已安装的扩展无效： "
 
-#: src/Environments/Application/Health/SystemHealth.php:1156
+#: src/Environments/Application/Health/SystemHealth.php:1150
 msgid "Invalid installed theme: "
 msgstr "已安装的主题无效： "
 
@@ -6717,7 +6789,7 @@ msgstr "许可证“%s”无效或已删除。<a href=\"%s\"> <i class=\"ti ti-a
 msgid "Invalid or deleted message. <a href=\"%s\">Go Back</a>"
 msgstr "消息无效或已删除。<a href=\"%s\">返回</a>"
 
-#: src/Security/RequestController.php:149
+#: src/Security/RequestController.php:147
 msgid "Invalid or unsupported permission domain."
 msgstr "权限域无效或不受支持。"
 
@@ -6741,7 +6813,7 @@ msgstr "无效的属性名称（请使用字母、数字、_ 或 $）"
 msgid "Invalid signature"
 msgstr "无效的签名"
 
-#: src/SettingsAPI/SettingsController.php:235 src/SettingsAPI/SettingsController.php:288 src/SettingsAPI/SettingsController.php:348
+#: src/SettingsAPI/SettingsController.php:276 src/SettingsAPI/SettingsController.php:329 src/SettingsAPI/SettingsController.php:389
 msgid "Invalid template key."
 msgstr "无效的模板键。"
 
@@ -6836,7 +6908,7 @@ msgstr "运行附加检查需要 JavaScript。"
 msgid "Job Class"
 msgstr "任务类"
 
-#: src/Environments/Application/Health/SystemHealth.php:1035
+#: src/Environments/Application/Health/SystemHealth.php:1029
 msgid "Jobs Stuck Running"
 msgstr "卡在运行中的任务"
 
@@ -6899,7 +6971,7 @@ msgid "Label"
 msgstr "标签"
 
 #. translators: %s: a placeholder example such as {{token}}.
-#: templates/admin/contents/options/email/editor.php:420
+#: templates/admin/contents/options/email/editor.php:422
 #, php-format
 msgid "Labels and values support %s placeholders."
 msgstr "标签和值支持 %s 占位符。"
@@ -6916,7 +6988,7 @@ msgstr "语言（run、make:admin）："
 msgid "Language number (press Enter for English)"
 msgstr "语言编号（按 Enter 使用英语）"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:583
+#: src/Admin/ContentHandlers/OptionsPage.php:676
 msgid "Language of the admin and client dashboards, emails and public pages. Users can still choose their own language in their preferences. \"Automatic\" follows each visitor's browser language when a translation is installed."
 msgstr "管理和客户仪表板、电子邮件及公共页面的语言。用户仍可在偏好设置中选择自己的语言。安装了相应翻译时，“自动”会跟随每位访客的浏览器语言。"
 
@@ -6930,7 +7002,7 @@ msgstr "语言：%1$s（%2$s）。"
 msgid "Last Ran"
 msgstr "上次运行"
 
-#: src/Environments/Application/Health/SystemHealth.php:1464
+#: src/Environments/Application/Health/SystemHealth.php:1458
 msgid "Last Update Attempt"
 msgstr "上次更新尝试"
 
@@ -7010,6 +7082,10 @@ msgstr "留空则从此站点提供下载，地址为 %s"
 msgid "Leave the installer"
 msgstr "离开安装程序"
 
+#: src/Admin/ContentHandlers/OptionsPage.php:548
+msgid "Legal pages"
+msgstr "法律页面"
+
 #: src/Schema/Migrations/GrantLicenseSiteRemoval.php:40
 msgid "Let app owners free the sites a license of their app is activated on"
 msgstr "允许应用所有者释放其应用许可证已激活的站点"
@@ -7018,7 +7094,8 @@ msgstr "允许应用所有者释放其应用许可证已激活的站点"
 msgid "Let app owners transfer their apps to another owner"
 msgstr "允许应用所有者将应用转让给其他所有者"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:857 src/ClientDashboard/ContentHandlers/AppsPage.php:381 templates/admin/contents/license/purchase-request.php:104 themes/default/templates/pages/repository/app.php:129
+#: src/Admin/ContentHandlers/RepositoryPage.php:857 src/ClientDashboard/ContentHandlers/AppsPage.php:381 templates/admin/contents/license/purchase-request.php:104 templates/admin/contents/options/email/templates.php:57
+#: themes/default/templates/pages/repository/app.php:129
 msgid "License"
 msgstr "许可证"
 
@@ -7105,7 +7182,7 @@ msgstr "许可证 ID 为必填项。"
 msgid "License ID:"
 msgstr "许可证 ID："
 
-#: assets/js/admin/core.js:772
+#: assets/js/admin/core.js:780
 msgid "License ID: "
 msgstr "许可证 ID： "
 
@@ -7124,7 +7201,7 @@ msgstr "许可证已签发"
 msgid "License Key"
 msgstr "许可证密钥"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:416
+#: src/Admin/ContentHandlers/OptionsPage.php:498
 msgid "License Key Prefix"
 msgstr "许可证密钥前缀"
 
@@ -7152,6 +7229,10 @@ msgstr "许可证 URI："
 msgid "License activity"
 msgstr "许可证活动"
 
+#: src/Admin/ContentHandlers/OptionsPage.php:493
+msgid "License defaults"
+msgstr "许可证默认值"
+
 #: src/Email/EmailPreferences.php:90
 msgid "License expiry reminders"
 msgstr "许可证到期提醒"
@@ -7173,7 +7254,7 @@ msgstr "许可证已停用"
 msgid "License is not issued to any application."
 msgstr "该许可证未签发给任何应用。"
 
-#: assets/js/admin/core.js:775
+#: assets/js/admin/core.js:783
 #, javascript-format
 msgid "License issued to: %s"
 msgstr "许可证签发给：%s"
@@ -7256,7 +7337,7 @@ msgstr "被许可人全名"
 msgid "Licensee:"
 msgstr "被许可人："
 
-#: src/Admin/ContentHandlers/LicensePage.php:297 src/Admin/ContentHandlers/LicensePage.php:303 src/Admin/ContentHandlers/LicensePage.php:535 src/Schema/Definitions/LicenseSchema.php:43
+#: src/Admin/ContentHandlers/LicensePage.php:297 src/Admin/ContentHandlers/LicensePage.php:303 src/Admin/ContentHandlers/LicensePage.php:529 src/Schema/Definitions/LicenseSchema.php:43
 msgid "Licenses"
 msgstr "许可证"
 
@@ -7287,6 +7368,10 @@ msgstr "您购买的许可证签发后将显示在此处。验证您的电子邮
 #: themes/default/templates/pages/client/settings.php:69
 msgid "Light or dark colors for the admin and client dashboards. System follows your device's setting."
 msgstr "管理和客户仪表板使用浅色或深色。选择“跟随系统”时与设备的设置保持一致。"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:549
+msgid "Linked from sign-up, checkout and the public pages."
+msgstr "在注册、结账和公开页面中链接。"
 
 #: templates/admin/contents/system/background.php:52
 msgid "Live status"
@@ -7337,7 +7422,7 @@ msgstr "记录下载"
 msgid "Log License Activity"
 msgstr "记录许可证活动"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:443
+#: src/Admin/ContentHandlers/OptionsPage.php:532
 msgid "Log Retention (Days)"
 msgstr "日志保留（天）"
 
@@ -7353,7 +7438,7 @@ msgstr "退出登录"
 msgid "Logs"
 msgstr "日志"
 
-#: templates/admin/contents/license/logs.php:29
+#: templates/admin/contents/license/logs.php:28
 #, php-format
 msgid "Logs over %s days are automatically deleted."
 msgstr "超过 %s 天的日志将自动删除。"
@@ -7383,7 +7468,7 @@ msgstr "主截图"
 msgid "Maintenance"
 msgstr "维护"
 
-#: src/Environments/Application/Health/SystemHealth.php:1206
+#: src/Environments/Application/Health/SystemHealth.php:1200
 msgid "Maintenance Mode"
 msgstr "维护模式"
 
@@ -7428,7 +7513,7 @@ msgstr "设为默认"
 msgid "Make a new bypass link? Earlier links stop working; this browser keeps access."
 msgstr "生成新的绕行链接？之前的链接将失效；此浏览器保留访问权限。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1437
+#: src/Environments/Application/Health/SystemHealth.php:1431
 msgid "Make sure the scheduler runs (see \"Scheduler\"), or use \"Check now\" on the Updates page."
 msgstr "请确保调度器正在运行（参见“调度器”），或在“更新”页面上使用“立即检查”。"
 
@@ -7448,7 +7533,7 @@ msgstr "格式错误的请求"
 msgid "Malformed download token."
 msgstr "格式错误的下载令牌。"
 
-#: templates/admin/contents/options/email/templates.php:197
+#: templates/admin/contents/options/email/templates.php:143
 msgid "Manage"
 msgstr "管理"
 
@@ -7539,7 +7624,7 @@ msgstr "缓存数据库允许占用的最大磁盘空间。达到上限后，后
 msgid "Maximum domains"
 msgstr "最大域名数"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:437
+#: src/Admin/ContentHandlers/OptionsPage.php:526
 msgid "Maximum number of API requests allowed per client within a one-minute window."
 msgstr "每个客户在一分钟内允许的最大 API 请求数。"
 
@@ -7571,11 +7656,11 @@ msgstr "成员头像"
 msgid "Member details"
 msgstr "成员详情"
 
-#: src/Security/RequestController.php:528
+#: src/Security/RequestController.php:526
 msgid "Member must have a valid role."
 msgstr "成员必须具有有效的角色。"
 
-#: src/Security/RequestController.php:584
+#: src/Security/RequestController.php:582
 msgid "Member saved successfully."
 msgstr "成员保存成功。"
 
@@ -7607,7 +7692,7 @@ msgstr "消息 ID"
 msgid "Message Stream"
 msgstr "消息流"
 
-#: assets/js/admin/core.js:1630
+#: assets/js/admin/core.js:1638
 msgid "Message body cannot be empty."
 msgstr "消息正文不能为空。"
 
@@ -7627,7 +7712,7 @@ msgstr "消息已发布。"
 msgid "Message has been updated."
 msgstr "消息已更新。"
 
-#: assets/js/admin/core.js:1663
+#: assets/js/admin/core.js:1671
 msgid "Message saved successfully"
 msgstr "消息保存成功"
 
@@ -7635,7 +7720,7 @@ msgstr "消息保存成功"
 msgid "Message sent with the license"
 msgstr "随许可证发送的消息"
 
-#: assets/js/admin/core.js:1625
+#: assets/js/admin/core.js:1633
 msgid "Message subject is required."
 msgstr "消息主题为必填项。"
 
@@ -7647,7 +7732,7 @@ msgstr "给买家的留言（可选）"
 msgid "Messages about this purchase"
 msgstr "有关此次购买的消息"
 
-#: templates/admin/contents/options/email/templates.php:51
+#: templates/admin/contents/options/email/templates.php:62
 msgid "Messaging"
 msgstr "消息"
 
@@ -7716,7 +7801,7 @@ msgstr "缺少目录：%s（%s）"
 msgid "Missing or invalid cache probe token."
 msgstr "缺少或无效的缓存探测令牌。"
 
-#: src/Security/RequestController.php:788 src/Security/RequestController.php:831
+#: src/Security/RequestController.php:786 src/Security/RequestController.php:829
 msgid "Missing parameter \"search\"."
 msgstr "缺少参数“search”。"
 
@@ -7742,8 +7827,8 @@ msgstr "模块详情"
 msgid "Modules"
 msgstr "模块"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:775 src/Admin/ContentHandlers/RepositoryPage.php:378 src/Admin/ContentHandlers/RepositoryPage.php:807 src/Admin/ContentHandlers/RepositoryPage.php:861
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:383 src/Schema/Definitions/MonetizationSchema.php:30
+#: src/Admin/ContentHandlers/OptionsPage.php:862 src/Admin/ContentHandlers/RepositoryPage.php:378 src/Admin/ContentHandlers/RepositoryPage.php:807 src/Admin/ContentHandlers/RepositoryPage.php:861
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:383 src/Schema/Definitions/MonetizationSchema.php:30 templates/admin/contents/options/email/templates.php:61
 msgid "Monetization"
 msgstr "变现"
 
@@ -7751,7 +7836,7 @@ msgstr "变现"
 msgid "Monetization ID is required."
 msgstr "变现 ID 为必填项。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:708
+#: src/Admin/ContentHandlers/OptionsPage.php:801
 msgid "Monetization Provider Settings"
 msgstr "变现提供商设置"
 
@@ -7759,7 +7844,7 @@ msgstr "变现提供商设置"
 msgid "Monetization Provider:"
 msgstr "变现提供商："
 
-#: src/Admin/ContentHandlers/OptionsPage.php:687 templates/admin/contents/repository/monetization.php:147
+#: src/Admin/ContentHandlers/OptionsPage.php:780 templates/admin/contents/repository/monetization.php:147
 msgid "Monetization Providers"
 msgstr "变现提供商"
 
@@ -7779,15 +7864,19 @@ msgstr "变现已成功启用。"
 msgid "Monetization not found."
 msgstr "未找到变现。"
 
-#: assets/js/admin/core.js:1442
+#: templates/admin/contents/options/monetization/monetization-providers.php:20
+msgid "Monetization providers"
+msgstr "变现服务商"
+
+#: assets/js/admin/core.js:1450
 msgid "Monetization updated"
 msgstr "变现已更新"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:709
+#: src/Admin/ContentHandlers/OptionsPage.php:802
 msgid "Monetizations"
 msgstr "变现"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:1038
+#: src/Admin/ContentHandlers/RepositoryPage.php:1032
 msgid "Monetize App"
 msgstr "应用变现"
 
@@ -7822,7 +7911,7 @@ msgstr "将邮件服务商的密钥从数据库移到 .env 文件"
 msgid "Move to trash"
 msgstr "移到回收站"
 
-#: templates/admin/contents/options/email/editor.php:259
+#: templates/admin/contents/options/email/editor.php:261
 msgid "Muted Text"
 msgstr "弱化文本"
 
@@ -8009,7 +8098,7 @@ msgstr "下个月"
 msgid "Next page"
 msgstr "下一页"
 
-#: src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:1144 assets/js/admin/core.js:1871
+#: src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:1152 assets/js/admin/core.js:1879
 msgid "No"
 msgstr "否"
 
@@ -8033,7 +8122,7 @@ msgstr "还没有任何%s在存储中有文件。"
 msgid "No %s was uploaded."
 msgstr "未上传任何%s。"
 
-#: src/Environments/Application/Health/SystemHealth.php:660
+#: src/Environments/Application/Health/SystemHealth.php:654
 msgid "No (PHP command line)"
 msgstr "否（PHP 命令行）"
 
@@ -8167,7 +8256,7 @@ msgstr "没有与“%s”匹配的扩展。"
 msgid "No extensions yet"
 msgstr "暂无扩展"
 
-#: src/Environments/Application/Health/SystemHealth.php:1025
+#: src/Environments/Application/Health/SystemHealth.php:1019
 msgid "No failed jobs in the archive."
 msgstr "归档中没有失败的任务。"
 
@@ -8201,7 +8290,7 @@ msgstr "暂无健康检查。"
 msgid "No image selected"
 msgstr "未选择图片"
 
-#: src/Environments/Application/Health/SystemHealth.php:1250
+#: src/Environments/Application/Health/SystemHealth.php:1244
 msgid "No job has been waiting to run for more than "
 msgstr "没有任务等待运行超过 "
 
@@ -8209,7 +8298,7 @@ msgstr "没有任务等待运行超过 "
 msgid "No job is waiting"
 msgstr "没有等待中的任务"
 
-#: src/Environments/Application/Health/SystemHealth.php:1038
+#: src/Environments/Application/Health/SystemHealth.php:1032
 msgid "No jobs currently running."
 msgstr "当前没有正在运行的任务。"
 
@@ -8291,7 +8380,7 @@ msgstr "没有可用的持久缓存（redis、memcached、apcu 或 sqlite3 扩�
 msgid "No pricing tier with this ID is sold by your store."
 msgstr "您的商店不销售此 ID 的定价层级。"
 
-#: templates/admin/contents/repository/monetization.php:84 assets/js/admin/core.js:1409
+#: templates/admin/contents/repository/monetization.php:84 assets/js/admin/core.js:1417
 msgid "No pricing tiers has been set"
 msgstr "尚未设置定价层级"
 
@@ -8316,7 +8405,7 @@ msgstr "未配置发行签名密钥，因此无法验证任何软件包。"
 msgid "No repository is registered for the app type \"%s\"."
 msgstr "没有为应用类型“%s”注册存储库。"
 
-#: assets/js/admin/core.js:1057
+#: assets/js/admin/core.js:1065
 msgid "No results found"
 msgstr "未找到结果"
 
@@ -8333,7 +8422,7 @@ msgstr "未定义计划。"
 msgid "No scheduled task \"%s\" is registered."
 msgstr "未注册名为“%s”的计划任务。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1280
+#: src/Environments/Application/Health/SystemHealth.php:1274
 #, php-format
 msgid "No scheduled task is running on time%s, so the scheduler is not being called. Update checks, license expiry and clean-up tasks are not running."
 msgstr "没有计划任务按时运行%s，因此调度器未被调用。更新检查、许可证到期和清理任务都没有运行。"
@@ -8346,11 +8435,11 @@ msgstr "没有已注册的计划任务。"
 msgid "No server is running, so there is no address to restart it at."
 msgstr "没有正在运行的服务器，因此没有可用于重启的地址。"
 
-#: templates/admin/contents/options/monetization/monetization-providers.php:33
+#: templates/admin/contents/options/monetization/monetization-providers.php:40
 msgid "No settings"
 msgstr "无设置"
 
-#: src/Environments/Application/Health/SystemHealth.php:1109 templates/admin/contents/system/signing-key.php:47
+#: src/Environments/Application/Health/SystemHealth.php:1103 templates/admin/contents/system/signing-key.php:47
 #, php-format
 msgid "No signing key is set, so apps cannot check that their updates came from this site.%s"
 msgstr "未设置签名密钥，因此应用无法验证其更新是否来自此站点。%s"
@@ -8458,7 +8547,7 @@ msgstr "不支持"
 msgid "Not an app file"
 msgstr "不是应用文件"
 
-#: src/Environments/Application/Health/SystemHealth.php:798 src/Monetization/ContentHandlers/PurchasePages.php:73 themes/default/templates/pages/purchase.php:30
+#: src/Environments/Application/Health/SystemHealth.php:792 src/Monetization/ContentHandlers/PurchasePages.php:73 themes/default/templates/pages/purchase.php:30
 msgid "Not available"
 msgstr "不可用"
 
@@ -8468,11 +8557,11 @@ msgstr "不可用"
 msgid "Not available: %s."
 msgstr "不可用：%s。"
 
-#: src/Environments/Application/Health/SystemHealth.php:816
+#: src/Environments/Application/Health/SystemHealth.php:810
 msgid "Not available: opcache_get_status() is restricted (opcache.restrict_api) or disabled on this server"
 msgstr "不可用：此服务器限制（opcache.restrict_api）或禁用了 opcache_get_status()"
 
-#: src/Environments/Application/Health/SystemHealth.php:663
+#: src/Environments/Application/Health/SystemHealth.php:657
 msgid "Not checked from the command line; open Site Health in the browser"
 msgstr "不从命令行检查；请在浏览器中打开“站点健康”"
 
@@ -8492,7 +8581,7 @@ msgstr "未加载"
 msgid "Not recommended"
 msgstr "不推荐"
 
-#: templates/admin/contents/options/email/index.php:86
+#: templates/admin/contents/options/email/index.php:94
 msgid "Not recommended for production use."
 msgstr "不建议在生产环境中使用。"
 
@@ -8508,7 +8597,7 @@ msgstr "未设置"
 msgid "Not set up"
 msgstr "未设置"
 
-#: templates/admin/contents/options/cache/index.php:74
+#: templates/admin/contents/options/cache/index.php:76
 msgid "Not supported"
 msgstr "不支持"
 
@@ -8564,7 +8653,7 @@ msgstr "没有与您的搜索匹配的内容。"
 msgid "Nothing on this server blocks an update. A dry run also checks the release itself."
 msgstr "此服务器上没有阻止更新的因素。试运行还会检查版本本身。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1410
+#: src/Environments/Application/Health/SystemHealth.php:1404
 msgid "Nothing prevents installing updates."
 msgstr "没有任何因素阻止安装更新。"
 
@@ -8600,7 +8689,7 @@ msgstr "Null 没有可编辑的值"
 msgid "Number"
 msgstr "数字"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:444
+#: src/Admin/ContentHandlers/OptionsPage.php:533
 msgid "Number of days system logs are retained before automatic cleanup."
 msgstr "系统日志在自动清理前保留的天数。"
 
@@ -8624,7 +8713,7 @@ msgstr "对象"
 msgid "Occurred At"
 msgstr "发生时间"
 
-#: src/Environments/Application/Health/SystemHealth.php:808
+#: src/Environments/Application/Health/SystemHealth.php:802
 msgid "Off on the command line (opcache.enable_cli=0), which is normal; open Site Health in the browser for web requests"
 msgstr "在命令行中关闭（opcache.enable_cli=0），这是正常的；如需查看 Web 请求的情况，请在浏览器中打开“站点健康”"
 
@@ -8748,11 +8837,11 @@ msgstr "打开日期选择器"
 msgid "Open menu"
 msgstr "打开菜单"
 
-#: src/Environments/Application/Health/SystemHealth.php:1292
+#: src/Environments/Application/Health/SystemHealth.php:1286
 msgid "Open the Schedules page: a task that keeps failing or running too long can hold the others back. \"Run due tasks\" runs them now."
 msgstr "打开“计划”页面：持续失败或运行时间过长的任务可能会阻碍其他任务。“运行到期任务”会立即运行它们。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1061
+#: src/Environments/Application/Health/SystemHealth.php:1055
 msgid "Open the Schedules tab and review the error detail for each affected task."
 msgstr "打开“计划”选项卡，查看每个受影响任务的错误详情。"
 
@@ -8790,7 +8879,7 @@ msgstr "打开上传的软件包、主题、扩展和更新。"
 msgid "Operation failed"
 msgstr "操作失败"
 
-#: assets/js/admin/core.js:1499
+#: assets/js/admin/core.js:1507
 msgid "Operation successful"
 msgstr "操作成功"
 
@@ -8876,7 +8965,7 @@ msgstr "或为本机所有用户安装（会要求输入密码）："
 msgid "Or supervisord: /etc/supervisor/conf.d/smliser-worker.conf"
 msgstr "或 supervisord：/etc/supervisor/conf.d/smliser-worker.conf"
 
-#: src/ClientDashboard/ContentHandlers/OrganizationPage.php:61 src/ClientDashboard/ContentHandlers/OrganizationPage.php:174
+#: src/ClientDashboard/ContentHandlers/OrganizationPage.php:61 src/ClientDashboard/ContentHandlers/OrganizationPage.php:174 templates/admin/contents/options/email/templates.php:59
 msgid "Organization"
 msgstr "组织"
 
@@ -8904,7 +8993,7 @@ msgstr "组织别名"
 msgid "Organization name"
 msgstr "组织名称"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:892 src/Admin/ContentHandlers/AccessControlPage.php:931 src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/AccessControlPage.php:1002
+#: src/Admin/ContentHandlers/AccessControlPage.php:892 src/Admin/ContentHandlers/AccessControlPage.php:931 src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/AccessControlPage.php:996
 #: src/ClientDashboard/ContentHandlers/OrganizationsPage.php:59 src/Schema/Definitions/OrganizationsSchema.php:18
 msgid "Organizations"
 msgstr "组织"
@@ -9020,7 +9109,7 @@ msgstr "PNG、JPEG 或 WebP，不超过 %1$d KB，每边 %2$d 到 %3$d 像素。
 msgid "Package (.zip)"
 msgstr "软件包（.zip）"
 
-#: src/Environments/Application/Health/SystemHealth.php:1094 src/Environments/Application/Health/SystemHealth.php:1100 src/Environments/Application/Health/SystemHealth.php:1107
+#: src/Environments/Application/Health/SystemHealth.php:1088 src/Environments/Application/Health/SystemHealth.php:1094 src/Environments/Application/Health/SystemHealth.php:1101
 msgid "Package Signing"
 msgstr "软件包签名"
 
@@ -9068,7 +9157,7 @@ msgstr "无法保存第 %d 页。"
 msgid "Page %d of %d"
 msgstr "第 %d 页，共 %d 页"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:686
+#: src/Admin/ContentHandlers/OptionsPage.php:779
 msgid "Page Routing"
 msgstr "页面路由"
 
@@ -9194,11 +9283,11 @@ msgstr "密码重置"
 msgid "Password accepted. Complete the additional verification to sign in."
 msgstr "密码已通过。请完成附加验证以登录。"
 
-#: src/Security/RequestController.php:251
+#: src/Security/RequestController.php:249
 msgid "Password exceeds maximum length."
 msgstr "密码超过最大长度。"
 
-#: src/Security/RequestController.php:247
+#: src/Security/RequestController.php:245
 msgid "Password mismatch, please check and try again."
 msgstr "密码不匹配，请检查后重试。"
 
@@ -9332,7 +9421,7 @@ msgstr "权限被拒绝"
 msgid "Persistent Cache"
 msgstr "持久缓存"
 
-#: templates/admin/contents/options/email/editor.php:458
+#: templates/admin/contents/options/email/editor.php:460
 msgid "Placeholder values are used — live data resolves on send."
 msgstr "使用的是占位值——实际数据在发送时解析。"
 
@@ -9340,7 +9429,7 @@ msgstr "使用的是占位值——实际数据在发送时解析。"
 msgid "Plan"
 msgstr "方案"
 
-#: assets/js/admin/core.js:523
+#: assets/js/admin/core.js:531
 msgid "Please choose a PNG or ICO file."
 msgstr "请选择 PNG 或 ICO 文件。"
 
@@ -9383,31 +9472,31 @@ msgid "Please paste or type some JSON."
 msgstr "请粘贴或输入一些 JSON。"
 
 #: src/Auth/ActionHandlers/AuthManagement.php:646 src/ClientDashboard/ActionHandlers/AccountManagement.php:132 src/Environments/Application/Auth/WebIdentityProvider.php:243 src/Security/Authentication/UserAuthenticator.php:54
-#: src/Security/RequestController.php:202
+#: src/Security/RequestController.php:200
 msgid "Please provide a valid email address."
 msgstr "请提供有效的电子邮件地址。"
 
-#: src/Security/RequestController.php:429
+#: src/Security/RequestController.php:427
 msgid "Please provide a valid organization name."
 msgstr "请提供有效的组织名称。"
 
-#: src/Security/RequestController.php:667
+#: src/Security/RequestController.php:665
 msgid "Please provide a valid resource owner name."
 msgstr "请提供有效的资源所有者名称。"
 
-#: src/Security/RequestController.php:648
+#: src/Security/RequestController.php:646
 msgid "Please provide a valid resource owner type."
 msgstr "请提供有效的资源所有者类型。"
 
-#: src/Security/RequestController.php:331
+#: src/Security/RequestController.php:329
 msgid "Please provide a valid service account display name."
 msgstr "请提供有效的服务账户显示名称。"
 
-#: src/Security/RequestController.php:636
+#: src/Security/RequestController.php:634
 msgid "Please provide a valid subject_id."
 msgstr "请提供有效的 subject_id。"
 
-#: src/Security/RequestController.php:256
+#: src/Security/RequestController.php:254
 msgid "Please provide new user passwords."
 msgstr "请提供新的用户密码。"
 
@@ -9419,7 +9508,7 @@ msgstr "请提供 X-Download-Token 标头的值"
 msgid "Please provide the license ID in the request parameter."
 msgstr "请在请求参数中提供许可证 ID。"
 
-#: src/Security/RequestController.php:65 src/Security/RequestController.php:131
+#: src/Security/RequestController.php:63 src/Security/RequestController.php:129
 msgid "Please provide the security entity."
 msgstr "请提供安全实体。"
 
@@ -9427,7 +9516,7 @@ msgstr "请提供安全实体。"
 msgid "Please select a file to upload."
 msgstr "请选择要上传的文件。"
 
-#: src/Security/RequestController.php:350
+#: src/Security/RequestController.php:348
 msgid "Please select a role for this service account"
 msgstr "请为此服务账户选择一个角色"
 
@@ -9443,7 +9532,7 @@ msgstr "请至少选择一张图片。"
 msgid "Please select or drop a JSON file."
 msgstr "请选择或拖放一个 JSON 文件。"
 
-#: assets/js/admin/core.js:456
+#: assets/js/admin/core.js:464
 msgid "Please upload an image."
 msgstr "请上传图片。"
 
@@ -9500,7 +9589,7 @@ msgstr "在图片中检测到可能的恶意内容。"
 msgid "Precondition Failed"
 msgstr "前提条件失败"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:417
+#: src/Admin/ContentHandlers/OptionsPage.php:499
 msgid "Prefix automatically added to generated license keys (e.g., SMLISER-XXXX-XXXX). Helps identify the issuing system."
 msgstr "自动添加到生成的许可证密钥前的前缀（例如 SMLISER-XXXX-XXXX）。有助于识别签发系统。"
 
@@ -9520,7 +9609,7 @@ msgstr "准备应用"
 msgid "Pretty-printed (indented)"
 msgstr "美化格式（缩进）"
 
-#: templates/admin/contents/options/email/editor.php:456 templates/admin/contents/repository/preview.php:105 assets/js/admin/json-editor.js:1853 assets/js/admin/modules.js:697
+#: templates/admin/contents/options/email/editor.php:458 templates/admin/contents/repository/preview.php:105 assets/js/admin/json-editor.js:1853 assets/js/admin/modules.js:697
 msgid "Preview"
 msgstr "预览"
 
@@ -9528,7 +9617,7 @@ msgstr "预览"
 msgid "Preview URL"
 msgstr "预览 URL"
 
-#: templates/admin/contents/options/email/templates.php:195
+#: templates/admin/contents/options/email/templates.php:142
 msgid "Preview and configure this template"
 msgstr "预览并配置此模板"
 
@@ -9585,11 +9674,11 @@ msgstr "定价层级删除成功。"
 msgid "Primary"
 msgstr "主要"
 
-#: templates/admin/contents/options/email/editor.php:246
+#: templates/admin/contents/options/email/editor.php:248
 msgid "Primary Text"
 msgstr "主要文本"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:399
+#: src/Admin/ContentHandlers/OptionsPage.php:474
 msgid "Primary email address for receiving system notifications, error reports, and administrative alerts."
 msgstr "用于接收系统通知、错误报告和管理警报的主邮箱地址。"
 
@@ -9617,7 +9706,7 @@ msgstr "输出 zsh 补全脚本。"
 msgid "Priority"
 msgstr "优先级"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:481
+#: src/Admin/ContentHandlers/OptionsPage.php:559
 msgid "Privacy Policy URL"
 msgstr "隐私政策 URL"
 
@@ -9650,7 +9739,7 @@ msgstr "处理中"
 msgid "Product"
 msgstr "产品"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:465
+#: src/Admin/ContentHandlers/OptionsPage.php:420
 msgid "Production"
 msgstr "生产"
 
@@ -9674,11 +9763,11 @@ msgstr "属性名称为必填项"
 msgid "Provide the domain to uninstall."
 msgstr "请提供要卸载的域名。"
 
-#: src/Email/Templates/System/TestEmail.php:65 src/Email/Templates/System/TestEmail.php:184 templates/admin/contents/options/email/index.php:106
+#: src/Email/Templates/System/TestEmail.php:65 src/Email/Templates/System/TestEmail.php:184 templates/admin/contents/options/email/index.php:114
 msgid "Provider"
 msgstr "提供商"
 
-#: templates/admin/contents/options/monetization/monetization-providers.php:21
+#: templates/admin/contents/options/monetization/monetization-providers.php:28
 msgid "Provider ID"
 msgstr "提供商 ID"
 
@@ -9686,7 +9775,7 @@ msgstr "提供商 ID"
 msgid "Provider ID is required."
 msgstr "提供商 ID 为必填项。"
 
-#: templates/admin/contents/options/monetization/monetization-providers.php:22
+#: templates/admin/contents/options/monetization/monetization-providers.php:29
 msgid "Provider Name"
 msgstr "提供商名称"
 
@@ -9714,7 +9803,7 @@ msgstr "公开下载 URL"
 msgid "Public key"
 msgstr "公钥"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:393
+#: src/Admin/ContentHandlers/OptionsPage.php:407
 msgid "Public name of this license repository. This may appear in system emails, API responses, and administrative interfaces."
 msgstr "此许可证存储库的公开名称。它可能出现在系统邮件、API 响应和管理界面中。"
 
@@ -9742,7 +9831,7 @@ msgstr "发布公共资源"
 msgid "Published by the update server and always signed: every package is verified before it is installed."
 msgstr "由更新服务器发布且始终签名：每个软件包在安装前都会经过验证。"
 
-#: src/Admin/ContentHandlers/LicensePage.php:296 src/Admin/ContentHandlers/LicensePage.php:509
+#: src/Admin/ContentHandlers/LicensePage.php:296 src/Admin/ContentHandlers/LicensePage.php:503
 msgid "Purchase Request"
 msgstr "购买请求"
 
@@ -9766,7 +9855,7 @@ msgstr "已收到购买请求"
 msgid "Purchase Request Rejected"
 msgstr "购买请求已拒绝"
 
-#: src/Admin/ContentHandlers/LicensePage.php:295 src/Admin/ContentHandlers/LicensePage.php:503 src/Schema/Definitions/PurchaseRequestsSchema.php:30 templates/admin/contents/license/purchase-request.php:33
+#: src/Admin/ContentHandlers/LicensePage.php:295 src/Admin/ContentHandlers/LicensePage.php:497 src/Schema/Definitions/PurchaseRequestsSchema.php:30 templates/admin/contents/license/purchase-request.php:33
 msgid "Purchase Requests"
 msgstr "购买请求"
 
@@ -9822,7 +9911,7 @@ msgstr "队列"
 msgid "Queue Monitor"
 msgstr "队列监控"
 
-#: src/Environments/Application/Health/SystemHealth.php:1250 src/Environments/Application/Health/SystemHealth.php:1255
+#: src/Environments/Application/Health/SystemHealth.php:1244 src/Environments/Application/Health/SystemHealth.php:1249
 msgid "Queue Worker"
 msgstr "队列工作进程"
 
@@ -9873,7 +9962,7 @@ msgstr "重新激活"
 msgid "Read-only. Upload a new version of the app to change these."
 msgstr "只读。上传应用的新版本即可更改这些内容。"
 
-#: src/Environments/Application/Health/SystemHealth.php:880
+#: src/Environments/Application/Health/SystemHealth.php:874
 #, php-format
 msgid "Readable: %s, Writable: %s, Size: %s"
 msgstr "可读：%s，可写：%s，大小：%s"
@@ -9904,7 +9993,7 @@ msgstr "发送给买家的原因"
 msgid "Receipt"
 msgstr "凭证"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:450
+#: src/Admin/ContentHandlers/OptionsPage.php:539
 msgid "Receipt Retention (Days)"
 msgstr "凭证保留（天）"
 
@@ -9936,7 +10025,7 @@ msgid "Recommended"
 msgstr "推荐"
 
 #. translators: %s: PHP extension name.
-#: src/Environments/Application/Health/SystemHealth.php:668
+#: src/Environments/Application/Health/SystemHealth.php:662
 #, php-format
 msgid "Recommended: %s"
 msgstr "推荐：%s"
@@ -10020,11 +10109,11 @@ msgstr "刷新统计"
 msgid "Reinstall"
 msgstr "重新安装"
 
-#: src/Environments/Application/Health/SystemHealth.php:1133
+#: src/Environments/Application/Health/SystemHealth.php:1127
 msgid "Reinstall or remove this extension folder."
 msgstr "重新安装或删除此扩展文件夹。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1157
+#: src/Environments/Application/Health/SystemHealth.php:1151
 msgid "Reinstall or remove this theme folder."
 msgstr "重新安装或删除此主题文件夹。"
 
@@ -10229,7 +10318,7 @@ msgstr "报告已生成。按 Ctrl+C（Cmd+C）复制所选文本。"
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:86 src/Admin/ContentHandlers/RepositoryPage.php:147 src/Admin/ContentHandlers/RepositoryPage.php:148 src/Admin/ContentHandlers/RepositoryPage.php:191
 #: src/Admin/ContentHandlers/RepositoryPage.php:192 src/Admin/ContentHandlers/RepositoryPage.php:354 src/Admin/ContentHandlers/RepositoryPage.php:511 src/Admin/ContentHandlers/RepositoryPage.php:764
-#: src/Admin/ContentHandlers/RepositoryPage.php:1058 src/HostedApps/ContentHandlers/RepositoryPages.php:112 templates/admin/contents/repository/index.php:28 templates/admin/contents/repository/index.php:29
+#: src/Admin/ContentHandlers/RepositoryPage.php:1052 src/HostedApps/ContentHandlers/RepositoryPages.php:112 templates/admin/contents/repository/index.php:28 templates/admin/contents/repository/index.php:29
 #: templates/admin/contents/repository/upload.php:20 themes/default/templates/pages/repository/app.php:30 themes/default/templates/pages/repository/downloads.php:25 themes/default/templates/partials/header.php:12
 msgid "Repository"
 msgstr "存储库"
@@ -10242,11 +10331,11 @@ msgstr "存储库冲突"
 msgid "Repository Error"
 msgstr "存储库错误"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:392
+#: src/Admin/ContentHandlers/OptionsPage.php:406
 msgid "Repository Name"
 msgstr "存储库名称"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:628
+#: src/Admin/ContentHandlers/OptionsPage.php:721
 msgid "Repository URL Prefix"
 msgstr "存储库 URL 前缀"
 
@@ -10271,13 +10360,17 @@ msgstr "请求 ID："
 msgid "Request Timeout"
 msgstr "请求超时"
 
-#: assets/js/admin/core.js:1005
+#: assets/js/admin/core.js:1013
 msgid "Request failed"
 msgstr "请求失败"
 
-#: assets/js/admin/core.js:1831
+#: assets/js/admin/core.js:1839
 msgid "Request failed."
 msgstr "请求失败。"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:521
+msgid "Request limits, and how long logs and receipts are kept."
+msgstr "请求限制，以及日志和收据的保留时长。"
 
 #. translators: 1: ip address (formatted), 2: user agent (formatted)
 #: src/Email/Templates/Accounts/PasswordResetEmail.php:80
@@ -10290,7 +10383,7 @@ msgstr "请求来源 IP：%1$s 设备：%2$s"
 msgid "Request to the update server %s timed out after %d seconds (%s). Automatic updates will fail until the server can reach it."
 msgstr "对更新服务器 %s 的请求在 %d 秒后超时（%s）。在服务器能够访问它之前，自动更新将会失败。"
 
-#: assets/js/admin/core.js:1834
+#: assets/js/admin/core.js:1842
 msgid "Request was successful, but no response message."
 msgstr "请求成功，但没有响应消息。"
 
@@ -10320,7 +10413,7 @@ msgid "Required request data (body, header, or query parameter) is missing."
 msgstr "缺少必需的请求数据（请求体、请求头或查询参数）。"
 
 #. translators: %s: PHP extension name.
-#: src/Environments/Application/Health/SystemHealth.php:633
+#: src/Environments/Application/Health/SystemHealth.php:627
 #, php-format
 msgid "Required: %s"
 msgstr "必需：%s"
@@ -10341,7 +10434,7 @@ msgstr "需要许可证"
 msgid "Requires at least:"
 msgstr "最低要求："
 
-#: templates/admin/contents/options/cache/form.php:120 templates/admin/contents/options/email/editor.php:141
+#: templates/admin/contents/options/cache/form.php:120 templates/admin/contents/options/email/editor.php:143
 msgid "Reset"
 msgstr "重置"
 
@@ -10357,7 +10450,7 @@ msgstr "重置模板"
 msgid "Reset Your Password"
 msgstr "重置您的密码"
 
-#: assets/js/admin/core.js:2095
+#: assets/js/admin/core.js:2103
 msgid "Reset successful"
 msgstr "重置成功"
 
@@ -10373,7 +10466,7 @@ msgstr "未找到资源"
 msgid "Resource Owner Not Found"
 msgstr "未找到资源所有者"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:893 src/Admin/ContentHandlers/AccessControlPage.php:923 src/Admin/ContentHandlers/AccessControlPage.php:996
+#: src/Admin/ContentHandlers/AccessControlPage.php:893 src/Admin/ContentHandlers/AccessControlPage.php:923 src/Admin/ContentHandlers/AccessControlPage.php:990
 msgid "Resource Owners"
 msgstr "资源所有者"
 
@@ -10398,7 +10491,7 @@ msgstr "恢复 %s"
 msgid "Restore the app from the trash to transfer it."
 msgstr "请先从回收站恢复应用再进行转让。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1197
+#: src/Environments/Application/Health/SystemHealth.php:1191
 msgid "Restore the file from a backup, or check its permissions. Do not delete it: it records that this site is installed."
 msgstr "请从备份中恢复该文件，或检查其权限。不要删除它：它记录了此站点已安装。"
 
@@ -10450,7 +10543,7 @@ msgstr "正在复用 %s，已由 %s 的试运行验证（从 %s 下载）。"
 msgid "Review and Install"
 msgstr "检查并安装"
 
-#: src/Environments/Application/Health/SystemHealth.php:1029
+#: src/Environments/Application/Health/SystemHealth.php:1023
 msgid "Review the Queue Monitor → Failed tab to diagnose recurring failures."
 msgstr "查看“队列监控 → 失败”标签页以诊断反复出现的失败。"
 
@@ -10544,19 +10637,19 @@ msgstr "角色：%s"
 msgid "Roles"
 msgstr "角色"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:744 src/Admin/ContentHandlers/OptionsPage.php:793
+#: src/Admin/ContentHandlers/OptionsPage.php:837 src/Admin/ContentHandlers/OptionsPage.php:880 templates/admin/contents/options/routing.php:22
 msgid "Routes"
 msgstr "路由"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:743
+#: src/Admin/ContentHandlers/OptionsPage.php:836
 msgid "Routes Settings"
 msgstr "路由设置"
 
-#: src/SettingsAPI/SettingsController.php:137
+#: src/SettingsAPI/SettingsController.php:176
 msgid "Routes has been updated."
 msgstr "路由已更新。"
 
-#: templates/admin/contents/options/email/editor.php:417
+#: templates/admin/contents/options/email/editor.php:419
 msgid "Rows"
 msgstr "行"
 
@@ -10565,7 +10658,7 @@ msgstr "行"
 msgid "Run \"%s\" now?"
 msgstr "立即运行“%s”？"
 
-#: src/Environments/Application/Health/SystemHealth.php:1233
+#: src/Environments/Application/Health/SystemHealth.php:1227
 msgid "Run `smliser update finish` from the console: it runs any pending database migrations and records the new version. To go back instead, roll the update back or restore the previous files."
 msgstr "在控制台运行 `smliser update finish`：它会执行待处理的数据库迁移并记录新版本。若要返回，请回滚更新或恢复之前的文件。"
 
@@ -10763,9 +10856,9 @@ msgstr "SQLite 探测写入失败。"
 msgid "SSL: encrypted from the start, usually port 465. STARTTLS: upgrades a plain connection, usually port 587 or 25. TLS: SSL on port 465, STARTTLS on any other port."
 msgstr "SSL：从一开始即加密，通常为 465 端口。STARTTLS：将普通连接升级为加密连接，通常为 587 或 25 端口。TLS：465 端口使用 SSL，其他端口使用 STARTTLS。"
 
-#: templates/admin/contents/accounts/access-control-form.php:270 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:41
-#: templates/admin/contents/options/index.php:31 templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/options/routing.php:42 templates/admin/contents/system/updates.php:248
-#: assets/js/admin/apps-uploader.js:1504 assets/js/admin/core.js:1302 assets/js/admin/json-editor.js:956
+#: templates/admin/contents/accounts/access-control-form.php:270 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:49
+#: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/core.js:1310
+#: assets/js/admin/json-editor.js:956
 msgid "Save"
 msgstr "保存"
 
@@ -10774,7 +10867,7 @@ msgstr "保存"
 msgid "Save %s"
 msgstr "保存%s"
 
-#: templates/admin/contents/options/email/index.php:39
+#: templates/admin/contents/options/email/index.php:47
 msgid "Save Defaults"
 msgstr "保存默认值"
 
@@ -10782,11 +10875,11 @@ msgstr "保存默认值"
 msgid "Save License"
 msgstr "保存许可证"
 
-#: templates/admin/contents/options/email/editor.php:150 assets/js/admin/email-editor.js:910 assets/js/admin/email-editor.js:916
+#: templates/admin/contents/options/email/editor.php:152 assets/js/admin/email-editor.js:910 assets/js/admin/email-editor.js:916
 msgid "Save Template"
 msgstr "保存模板"
 
-#: templates/admin/contents/accounts/access-control-form.php:268 themes/default/templates/pages/client/app.php:149
+#: templates/admin/contents/accounts/access-control-form.php:268 templates/admin/contents/options/index.php:59 templates/admin/contents/options/routing.php:54 themes/default/templates/pages/client/app.php:149
 msgid "Save changes"
 msgstr "保存更改"
 
@@ -10814,15 +10907,15 @@ msgstr "保存站点地址"
 msgid "Save these one-time recovery codes now."
 msgstr "请立即保存这些一次性恢复代码。"
 
-#: assets/js/admin/core.js:1716
+#: assets/js/admin/core.js:1724
 msgid "Save this key now. For security, it will not be shown to you again."
 msgstr "请立即保存此密钥。出于安全考虑，它将不再显示。"
 
-#: assets/js/admin/core.js:547
+#: assets/js/admin/core.js:555
 msgid "Save to use the default favicon."
 msgstr "保存后将使用默认网站图标。"
 
-#: assets/js/admin/core.js:538
+#: assets/js/admin/core.js:546
 msgid "Save to use this favicon."
 msgstr "保存后将使用此网站图标。"
 
@@ -10870,7 +10963,7 @@ msgstr "使用身份验证器应用扫描此代码。"
 msgid "Schedule"
 msgstr "计划"
 
-#: src/Environments/Application/Health/SystemHealth.php:1054
+#: src/Environments/Application/Health/SystemHealth.php:1048
 msgid "Scheduled Task Errors"
 msgstr "计划任务错误"
 
@@ -10917,15 +11010,15 @@ msgstr "搜索批量消息"
 msgid "Search JSON"
 msgstr "搜索 JSON"
 
-#: src/Admin/ContentHandlers/LicensePage.php:294 src/Admin/ContentHandlers/LicensePage.php:497 templates/admin/contents/license/index.php:65
+#: src/Admin/ContentHandlers/LicensePage.php:294 src/Admin/ContentHandlers/LicensePage.php:491 templates/admin/contents/license/index.php:65
 msgid "Search Licenses"
 msgstr "搜索许可证"
 
-#: src/Admin/ContentHandlers/BulkMessagePage.php:172 templates/admin/contents/broadcasts/index.php:40
+#: src/Admin/ContentHandlers/BulkMessagePage.php:166 templates/admin/contents/broadcasts/index.php:40
 msgid "Search Messages"
 msgstr "搜索消息"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:151 src/Admin/ContentHandlers/RepositoryPage.php:1014 templates/admin/contents/repository/index.php:133
+#: src/Admin/ContentHandlers/RepositoryPage.php:151 src/Admin/ContentHandlers/RepositoryPage.php:1008 templates/admin/contents/repository/index.php:133
 msgid "Search Repository"
 msgstr "搜索存储库"
 
@@ -11024,7 +11117,7 @@ msgstr "安全更新：%s %s 已可用"
 msgid "Security updates cannot install themselves in this mode."
 msgstr "在此模式下，安全更新无法自动安装。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1089
+#: src/Environments/Application/Health/SystemHealth.php:1083
 #, php-format
 msgid "See Tools → Signing Key for how to set %s."
 msgstr "请参阅“工具 → 签名密钥”了解如何设置 %s。"
@@ -11094,7 +11187,7 @@ msgstr "选择请求 #%d"
 msgid "Select role preset"
 msgstr "选择角色预设"
 
-#: templates/admin/contents/options/email/index.php:107
+#: templates/admin/contents/options/email/index.php:115
 msgid "Select the provider you want to test."
 msgstr "选择要测试的提供商。"
 
@@ -11138,11 +11231,11 @@ msgstr "发送安全通知邮件"
 msgid "Send Signup Email"
 msgstr "发送注册邮件"
 
-#: templates/admin/contents/options/email/index.php:95 templates/admin/contents/options/email/index.php:137
+#: templates/admin/contents/options/email/index.php:103 templates/admin/contents/options/email/index.php:145
 msgid "Send Test Email"
 msgstr "发送测试邮件"
 
-#: templates/admin/contents/options/email/index.php:121
+#: templates/admin/contents/options/email/index.php:129
 msgid "Send To"
 msgstr "发送至"
 
@@ -11154,7 +11247,7 @@ msgstr "发送更新通知"
 msgid "Send a code to my verified email"
 msgstr "向我已验证的邮箱发送验证码"
 
-#: templates/admin/contents/options/email/index.php:97
+#: templates/admin/contents/options/email/index.php:105
 msgid "Send a test email through any configured provider to verify it is working correctly. The provider must have its settings configure and saved before testing."
 msgstr "通过任意已配置的提供商发送测试邮件，以确认其工作正常。测试前必须配置并保存该提供商的设置。"
 
@@ -11207,7 +11300,7 @@ msgstr "发件人显示名称。留空则使用全局发件人名称"
 msgid "Sender display name. Leave blank to use the global from name."
 msgstr "发件人显示名称。留空则使用全局发件人名称。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:364
+#: src/Admin/ContentHandlers/OptionsPage.php:375
 msgid "Sender email address used in outgoing emails when the active provider does not have a From Email configured."
 msgstr "当活动提供商未配置发件邮箱时，外发邮件使用的发件人邮箱地址。"
 
@@ -11219,7 +11312,7 @@ msgstr "发件人邮箱地址（必须是 Brevo 中已验证的发件人）。�
 msgid "Sender email address. Leave blank to use the global from email."
 msgstr "发件人邮箱地址。留空则使用全局发件邮箱。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:350
+#: src/Admin/ContentHandlers/OptionsPage.php:361
 msgid "Sender name used in outgoing emails when the active provider does not have a From Name configured."
 msgstr "当活动提供商未配置发件人名称时，外发邮件使用的发件人名称。"
 
@@ -11471,7 +11564,7 @@ msgstr "服务账户"
 msgid "Service Account Usage"
 msgstr "服务账户使用情况"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:894 src/Admin/ContentHandlers/AccessControlPage.php:916 src/Admin/ContentHandlers/AccessControlPage.php:990 src/Schema/Definitions/ServiceAccountsSchema.php:27
+#: src/Admin/ContentHandlers/AccessControlPage.php:894 src/Admin/ContentHandlers/AccessControlPage.php:916 src/Admin/ContentHandlers/AccessControlPage.php:984 src/Schema/Definitions/ServiceAccountsSchema.php:27
 msgid "Service Accounts"
 msgstr "服务账户"
 
@@ -11496,7 +11589,7 @@ msgstr "会话已过期"
 msgid "Sessions"
 msgstr "会话"
 
-#: src/Environments/Application/Health/SystemHealth.php:1328
+#: src/Environments/Application/Health/SystemHealth.php:1322
 #, php-format
 msgid "Set it up in %s. On hosting without cron jobs, an external cron service calling the cron URL every 5 minutes is enough."
 msgstr "请在 %s 中设置。如果主机不支持 cron 任务，使用外部 cron 服务每 5 分钟调用一次 cron URL 即可。"
@@ -11517,7 +11610,7 @@ msgstr "设为“true”可上传 app_version 早于当前版本的软件包。�
 msgid "Set up authenticator app"
 msgstr "设置身份验证器应用"
 
-#: src/Environments/Application/Health/SystemHealth.php:1291
+#: src/Environments/Application/Health/SystemHealth.php:1285
 msgid "Set up background processing in Tools > Background Processing. To run the due tasks now, use \"Run due tasks\" on the Schedules page."
 msgstr "请在“工具 > 后台处理”中设置后台处理。要立即运行到期任务，请在“计划”页面使用“运行到期任务”。"
 
@@ -11533,13 +11626,13 @@ msgstr "设置密钥"
 msgid "Setting up&hellip;"
 msgstr "正在设置&hellip;"
 
-#: src/Admin/ContentHandlers/LicensePage.php:313 src/Admin/ContentHandlers/LicensePage.php:314 src/Admin/ContentHandlers/OptionsPage.php:807 src/ClientDashboard/ContentHandlers/SettingsPage.php:54
-#: src/ClientDashboard/ContentHandlers/SettingsPage.php:137 templates/admin/contents/index.php:31 templates/admin/contents/index.php:32 templates/admin/contents/repository/upload.php:32
-#: templates/admin/contents/repository/upload.php:33 themes/default/templates/pages/client/settings.php:26 themes/default/templates/pages/client/settings.php:31
+#: src/Admin/ContentHandlers/LicensePage.php:313 src/Admin/ContentHandlers/LicensePage.php:314 src/Admin/ContentHandlers/OptionsPage.php:894 src/ClientDashboard/ContentHandlers/SettingsPage.php:54
+#: src/ClientDashboard/ContentHandlers/SettingsPage.php:137 templates/admin/contents/index.php:31 templates/admin/contents/index.php:32 templates/admin/contents/options/email/editor.php:33
+#: templates/admin/contents/repository/upload.php:32 templates/admin/contents/repository/upload.php:33 themes/default/templates/pages/client/settings.php:26 themes/default/templates/pages/client/settings.php:31
 msgid "Settings"
 msgstr "设置"
 
-#: src/SettingsAPI/SettingsController.php:82
+#: src/SettingsAPI/SettingsController.php:90
 msgid "Settings updated successfully."
 msgstr "设置更新成功。"
 
@@ -11693,11 +11786,11 @@ msgstr "注册时间"
 msgid "Since last restart"
 msgstr "自上次重启以来"
 
-#: themes/default/templates/partials/header.php:28
+#: src/Admin/ContentHandlers/OptionsPage.php:401 themes/default/templates/partials/header.php:28
 msgid "Site"
 msgstr "站点"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:508
+#: src/Admin/ContentHandlers/OptionsPage.php:601
 msgid "Site Favicon"
 msgstr "网站图标"
 
@@ -11705,7 +11798,7 @@ msgstr "网站图标"
 msgid "Site Health"
 msgstr "站点健康"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:582
+#: src/Admin/ContentHandlers/OptionsPage.php:675
 msgid "Site Language"
 msgstr "站点语言"
 
@@ -11796,7 +11889,7 @@ msgstr "出错了"
 msgid "Something went wrong during data persistence."
 msgstr "保存数据时出错。"
 
-#: assets/js/admin/core.js:2071 assets/js/admin/core.js:2093
+#: assets/js/admin/core.js:2079 assets/js/admin/core.js:2101
 msgid "Something went wrong!"
 msgstr "出错了！"
 
@@ -11859,7 +11952,7 @@ msgstr ""
 msgid "Staged %1$s %2$s: requirements met, every file matches the package manifest."
 msgstr "已暂存 %1$s %2$s：满足要求，每个文件都与软件包清单一致。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:466
+#: src/Admin/ContentHandlers/OptionsPage.php:421
 msgid "Staging"
 msgstr "预发布"
 
@@ -11872,7 +11965,7 @@ msgstr "开始日期"
 msgid "Start installation"
 msgstr "开始安装"
 
-#: src/Environments/Application/Health/SystemHealth.php:1316
+#: src/Environments/Application/Health/SystemHealth.php:1310
 msgid "Start the queue worker shown in Tools > Background Processing. On shared hosting, use the combined `smliser cron` command instead."
 msgstr "启动“工具 > 后台处理”中显示的队列工作进程。在共享主机上，请改用组合命令 `smliser cron`。"
 
@@ -11891,7 +11984,7 @@ msgstr "统计"
 #: src/Admin/ContentHandlers/AccessControlPage.php:240 src/Admin/ContentHandlers/AccessControlPage.php:382 src/Admin/ContentHandlers/AccessControlPage.php:517 src/Admin/ContentHandlers/AccessControlPage.php:683
 #: src/Admin/ContentHandlers/AccessControlPage.php:836 src/Admin/ContentHandlers/LicensePage.php:399 src/Admin/ContentHandlers/RepositoryPage.php:722 src/Admin/ContentHandlers/RepositoryPage.php:859
 #: templates/admin/contents/accounts/owners.php:55 templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59
-#: templates/admin/contents/options/email/templates.php:107 templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144
+#: templates/admin/contents/options/email/templates.php:100 templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144
 #: themes/default/templates/pages/client/app-license.php:129 themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:334 themes/default/templates/pages/client/app.php:360
 #: themes/default/templates/pages/client/licenses.php:41 themes/default/templates/pages/client/organizations.php:75
 msgid "Status"
@@ -12047,7 +12140,7 @@ msgstr "存储用户偏好。"
 msgid "String"
 msgstr "字符串"
 
-#: templates/admin/contents/options/email/editor.php:174
+#: templates/admin/contents/options/email/editor.php:176
 msgid "Styles"
 msgstr "样式"
 
@@ -12079,7 +12172,7 @@ msgstr "提交时间："
 msgid "Subscription Cancelled"
 msgstr "订阅已取消"
 
-#: templates/admin/contents/options/email/editor.php:378 assets/js/admin/core.js:329 assets/js/admin/core.js:883 assets/js/admin/core.js:1983
+#: templates/admin/contents/options/email/editor.php:380 assets/js/admin/core.js:329 assets/js/admin/core.js:891 assets/js/admin/core.js:1983
 #: assets/js/globals.js:900
 msgid "Success"
 msgstr "成功"
@@ -12096,7 +12189,7 @@ msgstr "删除成功。"
 msgid "Support"
 msgstr "支持"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:410
+#: src/Admin/ContentHandlers/OptionsPage.php:485
 msgid "Support Email"
 msgstr "支持邮箱"
 
@@ -12144,7 +12237,7 @@ msgstr "请先切换到可以托管应用的账户或组织。"
 msgid "Switch to an account or organization whose role lets you manage the licenses of its apps."
 msgstr "请切换到您的角色可以管理其应用许可证的账户或组织。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1157
+#: src/Environments/Application/Health/SystemHealth.php:1151
 msgid "Switch to another installed theme or reinstall this theme."
 msgstr "请切换到另一个已安装的主题，或重新安装此主题。"
 
@@ -12167,6 +12260,10 @@ msgstr "切换失败，请重试。"
 #: src/Email/Templates/Monetization/SubscriptionCancelledEmail.php:186
 msgid "Switching to a different plan."
 msgstr "正在切换到其他方案。"
+
+#: templates/admin/contents/options/email/templates.php:63
+msgid "System"
+msgstr "系统"
 
 #: src/Environments/Application/Auth/ConsoleIdentityProvider.php:99
 msgid "System Admin (console)"
@@ -12222,11 +12319,11 @@ msgstr "告诉买家如何为此层级付款。"
 msgid "Tell the buyer why the request is rejected."
 msgstr "告诉买家请求被拒绝的原因。"
 
-#: templates/admin/contents/options/email/templates.php:105
+#: templates/admin/contents/options/email/templates.php:98
 msgid "Template"
 msgstr "模板"
 
-#: src/SettingsAPI/SettingsController.php:231 src/SettingsAPI/SettingsController.php:284 src/SettingsAPI/SettingsController.php:344
+#: src/SettingsAPI/SettingsController.php:272 src/SettingsAPI/SettingsController.php:325 src/SettingsAPI/SettingsController.php:385
 msgid "Template key is required."
 msgstr "模板键为必填项。"
 
@@ -12250,7 +12347,7 @@ msgstr "期限长度："
 msgid "Term:"
 msgstr "期限："
 
-#: src/Admin/ContentHandlers/OptionsPage.php:475
+#: src/Admin/ContentHandlers/OptionsPage.php:553
 msgid "Terms URL"
 msgstr "条款 URL"
 
@@ -12275,7 +12372,7 @@ msgstr "测试连接并继续"
 msgid "Test email sent successfully to %s via %s."
 msgstr "测试邮件已通过 %2$s 成功发送至 %1$s。"
 
-#: assets/js/admin/core.js:2073
+#: assets/js/admin/core.js:2081
 msgid "Test passed"
 msgstr "测试通过"
 
@@ -12287,7 +12384,7 @@ msgstr "已测试的 WordPress 版本"
 msgid "Tested up to:"
 msgstr "已测试至："
 
-#: templates/admin/contents/options/email/editor.php:212 templates/admin/contents/options/email/editor.php:314
+#: templates/admin/contents/options/email/editor.php:214 templates/admin/contents/options/email/editor.php:316
 msgid "Text Color"
 msgstr "文字颜色"
 
@@ -12720,27 +12817,31 @@ msgstr "该 URL 不需要密钥：每个调用者都会得到相同的空响应�
 msgid "The URL of the website where the license is currently activated."
 msgstr "当前激活该许可证的网站 URL。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:643
+#: templates/admin/contents/options/routing.php:23
+msgid "The URL prefixes of the admin, the client dashboard and the public repository pages."
+msgstr "管理后台、客户控制面板和公开存储库页面的 URL 前缀。"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:736
 msgid "The URL segment that appears before download pages. For example: https://example.com/downloads/"
 msgstr "出现在下载页面之前的 URL 片段。例如：https://example.com/downloads/"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:629
+#: src/Admin/ContentHandlers/OptionsPage.php:722
 msgid "The URL segment that appears before repository pages. For example: https://example.com/repository/"
 msgstr "出现在存储库页面之前的 URL 片段。例如：https://example.com/repository/"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:603
+#: src/Admin/ContentHandlers/OptionsPage.php:696
 msgid "The URL segment that appears before the admin url. For example: https://example.com/smliser-admin/"
 msgstr "出现在管理 URL 之前的 URL 片段。例如：https://example.com/smliser-admin/"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:616
+#: src/Admin/ContentHandlers/OptionsPage.php:709
 msgid "The URL segment that appears before the client dashboard page. For example: https://example.com/dashboard/"
 msgstr "出现在客户仪表盘页面之前的 URL 片段。例如：https://example.com/dashboard/"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:656
+#: src/Admin/ContentHandlers/OptionsPage.php:749
 msgid "The URL segment the appears before authentication pages. For example https://example.com/auth"
 msgstr "出现在身份验证页面之前的 URL 片段。例如 https://example.com/auth"
 
-#: src/Environments/Application/Health/SystemHealth.php:1467
+#: src/Environments/Application/Health/SystemHealth.php:1461
 msgid "The Updates page shows its output under History."
 msgstr "“更新”页面会在“历史”下显示其输出。"
 
@@ -13039,7 +13140,7 @@ msgid "The checksums file does not list %s."
 msgstr "校验和文件中未列出 %s。"
 
 #. translators: 1: version of the code on disk, 2: version state.json records
-#: src/Environments/Application/Health/SystemHealth.php:1229
+#: src/Environments/Application/Health/SystemHealth.php:1223
 #, php-format
 msgid "The code on disk is version %1$s, but state.json records %2$s: new code was installed by an update or copied to the server, and has not been finished. Scheduled tasks and queued jobs are paused until it has."
 msgstr "磁盘上的代码版本为 %1$s，但 state.json 记录的是 %2$s：新代码已通过更新安装或被复制到服务器，但尚未完成。在此之前，计划任务和队列中的作业将暂停。"
@@ -13204,9 +13305,13 @@ msgstr "无法保存邮件服务商的密钥：.env 文件“%s”不存在。"
 msgid "The email provider secrets could not be saved: the web server cannot write to \"%s\"."
 msgstr "无法保存邮件服务商的密钥：Web 服务器无法写入“%s”。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:335
+#: src/Admin/ContentHandlers/OptionsPage.php:346
 msgid "The email provider used for all outgoing system emails. Configure individual providers using the cards below."
 msgstr "用于所有外发系统邮件的邮件提供商。请使用下方卡片配置各个提供商。"
+
+#: templates/admin/contents/options/email/templates.php:73
+msgid "The emails this site sends. Turn each one on or off, and open it to preview and customize it."
+msgstr "本站发送的邮件。可逐一开启或关闭，并打开以预览和自定义。"
 
 #: src/Environments/Application/Boot/ExtensionBootstrapper.php:113
 #, php-format
@@ -13310,7 +13415,7 @@ msgid "The favicon image could not be read. Please upload a valid PNG or ICO fil
 msgstr "无法读取网站图标图片。请上传有效的 PNG 或 ICO 文件。"
 
 #. translators: %d: largest file size, in kilobytes.
-#: src/Core/SiteFavicon.php:235 assets/js/admin/core.js:530
+#: src/Core/SiteFavicon.php:235 assets/js/admin/core.js:538
 #, php-format, javascript-format
 msgid "The favicon must be %d KB or smaller."
 msgstr "网站图标大小不能超过 %d KB。"
@@ -13429,7 +13534,7 @@ msgid "The language \"%1$s\" is not installed. Use one of: %2$s."
 msgstr "未安装语言“%1$s”。请使用以下之一：%2$s。"
 
 #. translators: %s: a locale code such as fr_FR.
-#: src/SettingsAPI/SettingsController.php:432
+#: src/SettingsAPI/SettingsController.php:473
 #, php-format
 msgid "The language \"%s\" is not installed."
 msgstr "未安装语言“%s”。"
@@ -13442,16 +13547,16 @@ msgstr "仪表板、本站页面以及发送给您的电子邮件所使用的语
 msgid "The language of the installation, e.g. fr_FR. Saved as the site language (run)"
 msgstr "安装语言，例如 fr_FR。保存为站点语言（run）"
 
-#: src/Environments/Application/Health/SystemHealth.php:1426
+#: src/Environments/Application/Health/SystemHealth.php:1420
 msgid "The last check for updates failed: "
 msgstr "上次检查更新失败： "
 
-#: src/Environments/Application/Health/SystemHealth.php:1436
+#: src/Environments/Application/Health/SystemHealth.php:1430
 #, php-format
 msgid "The last check for updates was on %s; the scheduler checks every 12 hours."
 msgstr "上次检查更新的时间为 %s；调度器每 12 小时检查一次。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1466
+#: src/Environments/Application/Health/SystemHealth.php:1460
 #, php-format
 msgid "The last queued %s, at %s, failed."
 msgstr "最近一次排队的%s（%s）失败。"
@@ -13668,16 +13773,16 @@ msgstr "已读取市场。"
 msgid "The member could not be removed. Please try again."
 msgstr "无法移除成员，请重试。"
 
-#: src/Security/RequestController.php:545
+#: src/Security/RequestController.php:543
 msgid "The member must belong to an existing organization."
 msgstr "成员必须属于现有组织。"
 
-#: src/Security/RequestController.php:536
+#: src/Security/RequestController.php:534
 #, php-format
 msgid "The member status must be one of %s"
 msgstr "成员状态必须是以下之一：%s"
 
-#: src/Security/RequestController.php:553
+#: src/Security/RequestController.php:551
 msgid "The member subject must be an existing user."
 msgstr "成员主体必须是现有用户。"
 
@@ -13955,6 +14060,10 @@ msgstr "该数据库用户的密码。它存储在 <code>.env</code> 文件中�
 msgid "The password you entered is incorrect."
 msgstr "您输入的密码不正确。"
 
+#: templates/admin/contents/options/monetization/monetization-providers.php:21
+msgid "The payment providers licenses can be sold through, and their settings."
+msgstr "可用于销售许可证的支付服务商及其设置。"
+
 #: src/Exceptions/RequestException.php:49
 msgid "The please provide the missing request parameter."
 msgstr "请提供缺失的请求参数。"
@@ -14040,15 +14149,15 @@ msgstr "提供的下载令牌无效、已过期或与文件不匹配。"
 msgid "The provided email is not available."
 msgstr "提供的邮箱不可用。"
 
-#: src/Security/RequestController.php:873
+#: src/Security/RequestController.php:871
 msgid "The provided member does not belong to this organization, try refreshing the current page."
 msgstr "所提供的成员不属于此组织，请尝试刷新当前页面。"
 
-#: src/Security/RequestController.php:869
+#: src/Security/RequestController.php:867
 msgid "The provided organization does not exist."
 msgstr "所提供的组织不存在。"
 
-#: src/Security/RequestController.php:137
+#: src/Security/RequestController.php:135
 msgid "The provided security entity is not supported."
 msgstr "不支持所提供的安全实体。"
 
@@ -14092,11 +14201,11 @@ msgstr "无法删除购买请求，请重试。"
 msgid "The purchase request does not exist."
 msgstr "购买请求不存在。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1337
+#: src/Environments/Application/Health/SystemHealth.php:1331
 msgid "The queue worker is running, but nothing runs the scheduled tasks, so update checks, license expiry and clean-up do not happen."
 msgstr "队列工作进程正在运行，但没有任何东西运行计划任务，因此不会进行更新检查、许可证到期处理和清理。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1314
+#: src/Environments/Application/Health/SystemHealth.php:1308
 msgid "The queue worker is running, but scheduled tasks need an automatic scheduler trigger."
 msgstr "队列工作进程正在运行，但计划任务需要一个自动调度触发器。"
 
@@ -14284,7 +14393,7 @@ msgstr "无法定位请求的资源。"
 msgid "The resource owner does not exist."
 msgstr "资源所有者不存在。"
 
-#: src/Security/RequestController.php:344
+#: src/Security/RequestController.php:342
 msgid "The resource owner for this service account was not found."
 msgstr "找不到此服务账户的资源所有者。"
 
@@ -14418,16 +14527,16 @@ msgstr "站点返回服务器错误。请查看 PHP 和 Web 服务器错误日�
 msgid "The site answers, but not with its page. Check the application URL (SMLISER_APP_URL) and the web server configuration."
 msgstr "站点有响应，但返回的不是其页面。请检查应用 URL（SMLISER_APP_URL）和 Web 服务器配置。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1209
+#: src/Environments/Application/Health/SystemHealth.php:1203
 msgid "The site is in maintenance because an update is being installed or did not finish. Visitors cannot use the site."
 msgstr "站点处于维护状态，因为正在安装更新或更新未完成。访客无法使用站点。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1212
+#: src/Environments/Application/Health/SystemHealth.php:1206
 #, php-format
 msgid "The site is in maintenance mode (%s). Visitors cannot use the site, and scheduled tasks and queued jobs wait until it ends."
 msgstr "站点处于维护模式（%s）。访客无法使用站点，计划任务和排队任务将等待维护结束。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1213
+#: src/Environments/Application/Health/SystemHealth.php:1207
 #, php-format
 msgid "The site is in maintenance mode (%s). Visitors cannot use the site."
 msgstr "站点处于维护模式（%s）。访客无法使用站点。"
@@ -14507,7 +14616,7 @@ msgstr "服务器上不存在指定的目录或存储库路径。"
 msgid "The specified message was not found."
 msgstr "未找到指定的消息。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1313
+#: src/Environments/Application/Health/SystemHealth.php:1307
 msgid "The standalone scheduler is running, but queued jobs need a queue worker to process them."
 msgstr "独立调度器正在运行，但排队的任务需要队列工作进程来处理。"
 
@@ -14524,7 +14633,7 @@ msgstr "无法加载状态。"
 msgid "The status of {{app_name}} has been changed from {{old_status}} to {{new_status}}."
 msgstr "{{app_name}} 的状态已从 {{old_status}} 更改为 {{new_status}}。"
 
-#: src/Security/RequestController.php:229 src/Security/RequestController.php:337 src/Security/RequestController.php:435 src/Security/RequestController.php:677
+#: src/Security/RequestController.php:227 src/Security/RequestController.php:335 src/Security/RequestController.php:433 src/Security/RequestController.php:675
 msgid "The status provided is not allowed."
 msgstr "不允许所提供的状态。"
 
@@ -14607,6 +14716,10 @@ msgstr "主题 slug“%s”无效：请使用小写字母、数字和连字符�
 #: src/FileSystem/WPThemeRepository.php:49
 msgid "The theme zip file must contain a style.css file"
 msgstr "主题 zip 文件必须包含 style.css 文件"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:435
+msgid "The timezone dates and times are shown in."
+msgstr "显示日期和时间所用的时区。"
 
 #: src/Environments/Application/Installation/InstallerPage.php:145
 msgid "The token is valid for 24 hours and is deleted when the installation finishes."
@@ -14811,17 +14924,17 @@ msgstr "访客消息必须是文本。"
 msgid "The web address people use to reach this site, detected from your browser. Change it only if it is wrong, for example to use <code>https://</code> or your final domain. Links in emails and API responses use it."
 msgstr "访问者用来访问此站点的网址，从您的浏览器检测得出。仅在有误时更改，例如改用 <code>https://</code> 或您的最终域名。邮件和 API 响应中的链接会使用它。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1553
+#: src/Environments/Application/Health/SystemHealth.php:1547
 #, php-format
 msgid "The web server serves %s instead of its public folder, and nothing stops visitors from downloading files outside public, such as .env with the database password and application secrets."
 msgstr "Web 服务器提供的是 %s 而不是其 public 文件夹，没有任何措施能阻止访客下载 public 之外的文件，例如包含数据库密码和应用密钥的 .env。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1552
+#: src/Environments/Application/Health/SystemHealth.php:1546
 #, php-format
 msgid "The web server serves %s instead of its public folder. The .htaccess file in that folder keeps everything outside public unreachable, but the whole application folder depends on it."
 msgstr "Web 服务器提供的是 %s 而不是其 public 文件夹。该文件夹中的 .htaccess 文件使 public 之外的所有内容都无法访问，但整个应用文件夹都依赖于它。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1531
+#: src/Environments/Application/Health/SystemHealth.php:1525
 #, php-format
 msgid "The web server serves %s, so only public files can be reached."
 msgstr "Web 服务器提供的是 %s，因此只能访问公共文件。"
@@ -15085,7 +15198,7 @@ msgstr "此设备"
 msgid "This download link has expired. Ask for your data again from your account page."
 msgstr "此下载链接已过期。请从账户页面重新请求您的数据。"
 
-#: assets/js/admin/core.js:1265
+#: assets/js/admin/core.js:1273
 msgid "This field"
 msgstr "此字段"
 
@@ -15290,7 +15403,7 @@ msgstr "此产品目前不出售。"
 msgid "This product is not sold here."
 msgstr "此处不销售此产品。"
 
-#: src/Security/RequestController.php:71
+#: src/Security/RequestController.php:69
 msgid "This provided security entity is not supported."
 msgstr "不支持所提供的安全实体。"
 
@@ -15350,7 +15463,7 @@ msgstr "此登录质询无效或已过期。请重新登录。"
 msgid "This site does not sign its packages"
 msgstr "此站点不对其软件包签名"
 
-#: src/Environments/Application/Health/SystemHealth.php:1435
+#: src/Environments/Application/Health/SystemHealth.php:1429
 msgid "This site has never checked for updates."
 msgstr "此站点从未检查过更新。"
 
@@ -15422,7 +15535,7 @@ msgstr "层级 ID 为必填项。"
 msgid "Tier Name:"
 msgstr "层级名称："
 
-#: assets/js/admin/core.js:1397
+#: assets/js/admin/core.js:1405
 msgid "Tier deleted"
 msgstr "层级已删除"
 
@@ -15438,9 +15551,17 @@ msgstr "层级"
 msgid "Time"
 msgstr "时间"
 
+#: src/Admin/ContentHandlers/OptionsPage.php:456
+msgid "Time format"
+msgstr "时间格式"
+
 #: src/Email/MailClientTranslations.php:150
 msgid "Timed out waiting for the SMTP server to reply."
 msgstr "等待 SMTP 服务器响应超时。"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:434
+msgid "Timezone"
+msgstr "时区"
 
 #: src/Email/Templates/Apps/AppTransferEmail.php:132 themes/default/templates/pages/client/transfers.php:54 themes/default/templates/pages/client/transfers.php:109
 msgid "To"
@@ -15498,7 +15619,7 @@ msgstr "显示/隐藏工具栏"
 msgid "Toggle visibility"
 msgstr "显示/隐藏"
 
-#: assets/js/admin/core.js:707
+#: assets/js/admin/core.js:715
 msgid "Token Expiry (optional)"
 msgstr "令牌过期时间（可选）"
 
@@ -15514,7 +15635,7 @@ msgstr "无法正确解码令牌，请确保令牌经过 base64 编码，且没�
 msgid "Token expired"
 msgstr "令牌已过期"
 
-#: templates/admin/contents/options/email/editor.php:374
+#: templates/admin/contents/options/email/editor.php:376
 msgid "Tone"
 msgstr "语气"
 
@@ -15538,11 +15659,11 @@ msgstr "注册尝试次数过多，请稍后重试。"
 msgid "Tools"
 msgstr "工具"
 
-#: src/Environments/Application/Health/SystemHealth.php:1308
+#: src/Environments/Application/Health/SystemHealth.php:1302
 msgid "Tools > Background Processing"
 msgstr "工具 > 后台处理"
 
-#: src/Environments/Application/Health/SystemHealth.php:1262
+#: src/Environments/Application/Health/SystemHealth.php:1256
 msgid "Tools > Background Processing shows what runs jobs on this site and how to set it up. To clear the backlog now, use \"Process queue\" on the Queue Monitor page."
 msgstr "“工具 > 后台处理”显示此站点由什么运行任务以及如何设置。要立即清理积压任务，请在“队列监控”页面使用“处理队列”。"
 
@@ -15632,7 +15753,7 @@ msgstr "重试"
 msgid "Try it in this terminal only:"
 msgstr "仅在当前终端中试用："
 
-#: src/Environments/Application/Health/SystemHealth.php:1218
+#: src/Environments/Application/Health/SystemHealth.php:1212
 msgid "Turn maintenance mode off once the work is done: Tools > Maintenance, or `smliser maintenance off`."
 msgstr "工作完成后请关闭维护模式：工具 > 维护，或运行 `smliser maintenance off`。"
 
@@ -15719,6 +15840,10 @@ msgstr "通常为 25（明文）、465（SSL）或 587（STARTTLS/TLS）。"
 msgid "URL"
 msgstr "网址"
 
+#: templates/admin/contents/options/routing.php:41
+msgid "URL prefixes"
+msgstr "URL 前缀"
+
 #: src/Sitemap/SitemapPage.php:59
 msgid "URLs"
 msgstr "网址"
@@ -15735,7 +15860,7 @@ msgstr "无法生成账户摘要报告。"
 msgid "Unable to created destination directory."
 msgstr "无法创建目标目录。"
 
-#: assets/js/admin/core.js:1177
+#: assets/js/admin/core.js:1185
 msgid "Unable to delete"
 msgstr "无法删除"
 
@@ -15744,7 +15869,7 @@ msgstr "无法删除"
 msgid "Unable to delete %s."
 msgstr "无法删除 %s。"
 
-#: src/Monetization/Controller.php:576 assets/js/admin/core.js:670
+#: src/Monetization/Controller.php:576 assets/js/admin/core.js:678
 msgid "Unable to delete license"
 msgstr "无法删除许可证"
 
@@ -15756,7 +15881,7 @@ msgstr "无法从数据库中删除所提供的实体。"
 msgid "Unable to generate a unique license key after multiple attempts."
 msgstr "多次尝试后仍无法生成唯一的许可证密钥。"
 
-#: assets/js/admin/core.js:755
+#: assets/js/admin/core.js:763
 msgid "Unable to generate download token"
 msgstr "无法生成下载令牌"
 
@@ -15776,7 +15901,7 @@ msgstr "目前无法处理此请求。"
 msgid "Unable to read uploaded app.json file."
 msgstr "无法读取上传的 app.json 文件。"
 
-#: assets/js/admin/core.js:1893
+#: assets/js/admin/core.js:1901
 msgid "Unable to remove member"
 msgstr "无法移除成员"
 
@@ -15785,23 +15910,23 @@ msgstr "无法移除成员"
 msgid "Unable to resolve repository class."
 msgstr "无法解析存储库类。"
 
-#: assets/js/admin/core.js:912
+#: assets/js/admin/core.js:920
 msgid "Unable to save license"
 msgstr "无法保存许可证"
 
-#: src/Security/RequestController.php:457
+#: src/Security/RequestController.php:455
 msgid "Unable to save organization"
 msgstr "无法保存组织"
 
-#: src/Security/RequestController.php:699
+#: src/Security/RequestController.php:697
 msgid "Unable to save resource owner."
 msgstr "无法保存资源所有者。"
 
-#: src/Security/RequestController.php:765
+#: src/Security/RequestController.php:763
 msgid "Unable to save role to the database."
 msgstr "无法将角色保存到数据库。"
 
-#: src/Security/RequestController.php:373
+#: src/Security/RequestController.php:371
 msgid "Unable to save service account"
 msgstr "无法保存服务账户"
 
@@ -15813,7 +15938,7 @@ msgstr "无法保存许可证"
 msgid "Unable to save token in the database"
 msgstr "无法将令牌保存到数据库"
 
-#: src/Security/RequestController.php:280
+#: src/Security/RequestController.php:278
 msgid "Unable to save user"
 msgstr "无法保存用户"
 
@@ -15886,7 +16011,7 @@ msgstr "测试 %s:%d 上的 Memcached 时出现意外错误 — %s"
 msgid "Unexpected error while testing Runtime cache — %s"
 msgstr "测试运行时缓存时出现意外错误 — %s"
 
-#: src/Environments/Application/Health/SystemHealth.php:1225
+#: src/Environments/Application/Health/SystemHealth.php:1219
 msgid "Unfinished Update"
 msgstr "未完成的更新"
 
@@ -15898,7 +16023,7 @@ msgstr "从许可证中卸载域名"
 msgid "Unknown"
 msgstr "未知"
 
-#: src/Environments/Application/Health/SystemHealth.php:638
+#: src/Environments/Application/Health/SystemHealth.php:632
 msgid "Unknown (adapter added by an extension)"
 msgstr "未知（由扩展添加的适配器）"
 
@@ -15960,7 +16085,7 @@ msgstr "未知设备"
 msgid "Unknown email address."
 msgstr "未知的邮箱地址。"
 
-#: assets/js/admin/dashboard.js:85
+#: assets/js/admin/dashboard.js:89
 msgid "Unknown error occurred."
 msgstr "发生未知错误。"
 
@@ -15991,7 +16116,7 @@ msgstr "未知任务。"
 msgid "Unknown type"
 msgstr "未知类型"
 
-#: src/Environments/Application/Health/SystemHealth.php:661
+#: src/Environments/Application/Health/SystemHealth.php:655
 msgid "Unknown: no PHP command-line binary was found to check"
 msgstr "未知：未找到可用于检查的 PHP 命令行程序"
 
@@ -16011,7 +16136,7 @@ msgstr "未命名检查"
 msgid "Unrecognised name"
 msgstr "无法识别的名称"
 
-#: templates/admin/contents/options/email/editor.php:112
+#: templates/admin/contents/options/email/editor.php:105
 msgid "Unsaved changes"
 msgstr "未保存的更改"
 
@@ -16061,7 +16186,7 @@ msgstr "从市场更新 %s？其文件将被替换为最新版本。"
 msgid "Update Available"
 msgstr "有可用更新"
 
-#: src/Environments/Application/Health/SystemHealth.php:1424 src/Environments/Application/Health/SystemHealth.php:1432 src/Environments/Application/Health/SystemHealth.php:1442 src/Environments/Application/Health/SystemHealth.php:1456
+#: src/Environments/Application/Health/SystemHealth.php:1418 src/Environments/Application/Health/SystemHealth.php:1426 src/Environments/Application/Health/SystemHealth.php:1436 src/Environments/Application/Health/SystemHealth.php:1450
 msgid "Update Check"
 msgstr "更新检查"
 
@@ -16073,7 +16198,7 @@ msgstr "更新失败"
 msgid "Update Installed"
 msgstr "更新已安装"
 
-#: src/Environments/Application/Health/SystemHealth.php:1410 src/Environments/Application/Health/SystemHealth.php:1413
+#: src/Environments/Application/Health/SystemHealth.php:1404 src/Environments/Application/Health/SystemHealth.php:1407
 msgid "Update Readiness"
 msgstr "更新就绪情况"
 
@@ -16086,7 +16211,7 @@ msgstr "更新服务器连接"
 msgid "Update app monetization"
 msgstr "修改应用变现"
 
-#: assets/js/admin/core.js:1439
+#: assets/js/admin/core.js:1447
 msgid "Update failed"
 msgstr "更新失败"
 
@@ -16169,11 +16294,11 @@ msgstr "更新已被阻止"
 msgid "Updates are installed only when you start them."
 msgstr "只有在您启动时才会安装更新。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1415
+#: src/Environments/Application/Health/SystemHealth.php:1409
 msgid "Updates cannot be installed: "
 msgstr "无法安装更新： "
 
-#: templates/admin/contents/options/email/editor.php:462
+#: templates/admin/contents/options/email/editor.php:464
 msgid "Updating preview..."
 msgstr "正在更新预览..."
 
@@ -16181,7 +16306,7 @@ msgstr "正在更新预览..."
 msgid "Upgrade Notice"
 msgstr "升级通知"
 
-#: assets/js/admin/core.js:962
+#: assets/js/admin/core.js:970
 msgid "Upgrade successful!"
 msgstr "升级成功！"
 
@@ -16361,7 +16486,7 @@ msgid "Use %s file to edit %s version"
 msgstr "使用 %s 文件编辑 %s 版本"
 
 #. translators: %s: a placeholder example such as {{token}}.
-#: templates/admin/contents/options/email/editor.php:368
+#: templates/admin/contents/options/email/editor.php:370
 #, php-format
 msgid "Use %s placeholders for dynamic values."
 msgstr "使用 %s 占位符表示动态值。"
@@ -16375,7 +16500,7 @@ msgid "Use EU region if your Mailgun account is hosted in Europe."
 msgstr "如果您的 Mailgun 账户托管在欧洲，请使用 EU 区域。"
 
 #. translators: %s: a placeholder example such as {{token}}.
-#: templates/admin/contents/options/email/editor.php:411
+#: templates/admin/contents/options/email/editor.php:413
 #, php-format
 msgid "Use a %s placeholder or a full URL."
 msgstr "使用 %s 占位符或完整 URL。"
@@ -16417,7 +16542,11 @@ msgstr "使用主题的 style.css 文件编辑安装此主题所需的最低 PHP
 msgid "Use theme style.css file to edit the minimum WordPress version required to install this theme."
 msgstr "使用主题的 style.css 文件编辑安装此主题所需的最低 WordPress 版本。"
 
-#: templates/admin/contents/license/logs.php:43
+#: src/Admin/ContentHandlers/OptionsPage.php:494
+msgid "Used when a license is created without its own values."
+msgstr "在创建许可证且未指定值时使用。"
+
+#: templates/admin/contents/license/logs.php:42
 msgid "User Agent"
 msgstr "用户代理"
 
@@ -16469,7 +16598,7 @@ msgstr "用户名"
 msgid "Username or email"
 msgstr "用户名或邮箱"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:891 src/Admin/ContentHandlers/AccessControlPage.php:907 src/Admin/ContentHandlers/AccessControlPage.php:908 src/Admin/ContentHandlers/AccessControlPage.php:984
+#: src/Admin/ContentHandlers/AccessControlPage.php:891 src/Admin/ContentHandlers/AccessControlPage.php:907 src/Admin/ContentHandlers/AccessControlPage.php:908 src/Admin/ContentHandlers/AccessControlPage.php:978
 #: src/Schema/Definitions/UsersSchema.php:30
 msgid "Users"
 msgstr "用户"
@@ -16574,12 +16703,12 @@ msgstr "验证您的登录"
 msgid "Version"
 msgstr "版本"
 
-#: src/Environments/Application/Health/SystemHealth.php:1446
+#: src/Environments/Application/Health/SystemHealth.php:1440
 #, php-format
 msgid "Version %1$s is available and fixes a security issue; this site runs %2$s."
 msgstr "版本 %1$s 已可用，并修复了一个安全问题；此站点运行的是 %2$s。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1447
+#: src/Environments/Application/Health/SystemHealth.php:1441
 #, php-format
 msgid "Version %1$s is available; this site runs %2$s."
 msgstr "版本 %1$s 已可用；此站点运行的是 %2$s。"
@@ -16711,11 +16840,11 @@ msgid "View Activity Logs"
 msgstr "查看活动日志"
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:235 src/Admin/ContentHandlers/RepositoryPage.php:236 src/Admin/ContentHandlers/RepositoryPage.php:289 src/Admin/ContentHandlers/RepositoryPage.php:290
-#: src/Admin/ContentHandlers/RepositoryPage.php:793 src/Admin/ContentHandlers/RepositoryPage.php:1032
+#: src/Admin/ContentHandlers/RepositoryPage.php:793 src/Admin/ContentHandlers/RepositoryPage.php:1026
 msgid "View App"
 msgstr "查看应用"
 
-#: src/Admin/ContentHandlers/LicensePage.php:515 templates/admin/contents/license/form.php:23 templates/admin/contents/license/logs.php:63
+#: src/Admin/ContentHandlers/LicensePage.php:509 templates/admin/contents/license/form.php:23 templates/admin/contents/license/logs.php:62
 msgid "View License"
 msgstr "查看许可证"
 
@@ -16795,7 +16924,7 @@ msgstr "等待回复"
 msgid "Warn developers first"
 msgstr "先通知开发者"
 
-#: src/Exceptions/AbstractErrorHandler.php:780 templates/admin/contents/options/email/editor.php:382 templates/admin/contents/system/health.php:34
+#: src/Exceptions/AbstractErrorHandler.php:780 templates/admin/contents/options/email/editor.php:384 templates/admin/contents/system/health.php:34
 msgid "Warning"
 msgstr "警告"
 
@@ -16849,7 +16978,7 @@ msgstr "我们审核了您对 {{product}} 的购买请求 #{{request_id}}，但�
 msgid "We will email you a link to choose a new one."
 msgstr "我们会通过邮件发送一个链接，供您设置新密码。"
 
-#: src/Environments/Application/Health/SystemHealth.php:1529
+#: src/Environments/Application/Health/SystemHealth.php:1523
 msgid "Web Server Document Root"
 msgstr "Web 服务器文档根目录"
 
@@ -16863,7 +16992,7 @@ msgstr "Web 请求最多只能运行 %d 秒（max_execution_time），且无法�
 msgid "Web requests may only use %d MB of memory (memory_limit) and the limit cannot be raised; updating from the web needs %d MB."
 msgstr "Web 请求最多只能使用 %d MB 内存（memory_limit），且无法提高该限制；从 Web 更新需要 %d MB。"
 
-#: templates/admin/contents/index.php:186 templates/admin/contents/license/logs.php:47
+#: templates/admin/contents/index.php:186 templates/admin/contents/license/logs.php:46
 msgid "Website"
 msgstr "网站"
 
@@ -16940,6 +17069,10 @@ msgstr "使用密码登录时，您还需要通过其中一种方式确认。使
 #: src/Monetization/Providers/RemoteProvider.php:96
 msgid "Where buyers buy this tier on the store."
 msgstr "买家在商店中购买此层级的地方。"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:469
+msgid "Where notifications go, and the address customers see."
+msgstr "通知发送到哪里，以及客户看到的地址。"
 
 #: src/Environments/Application/Installation/InstallerPage.php:125
 msgid "While you install, visitors see a short “setting things up” notice."
@@ -17041,11 +17174,11 @@ msgstr "XML 站点地图"
 msgid "Year"
 msgstr "年"
 
-#: src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:1870
+#: src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:1878
 msgid "Yes"
 msgstr "是"
 
-#: src/Environments/Application/Health/SystemHealth.php:659
+#: src/Environments/Application/Health/SystemHealth.php:653
 msgid "Yes (PHP command line)"
 msgstr "是（PHP 命令行）"
 
@@ -17067,11 +17200,11 @@ msgstr "您代表它操作"
 msgid "You appear to be offline. Please check your connection."
 msgstr "您似乎处于离线状态。请检查网络连接。"
 
-#: assets/js/admin/core.js:657
+#: assets/js/admin/core.js:665
 msgid "You are about to delete this license, be careful action cannot be reversed"
 msgstr "您即将删除此许可证，请注意此操作无法撤销"
 
-#: assets/js/admin/core.js:985
+#: assets/js/admin/core.js:993
 #, javascript-format
 msgid "You are about to trash this %s, it will be automatically deleted after 60 days. Are you sure you want to proceed?"
 msgstr "您即将将此%s移至回收站，它将在 60 天后自动删除。确定要继续吗？"
@@ -17139,7 +17272,7 @@ msgstr "您不能更改自己的状态；必须由另一位管理员更改。"
 msgid "You cannot delete your own account."
 msgstr "您不能删除自己的账户。"
 
-#: src/Security/RequestController.php:170
+#: src/Security/RequestController.php:168
 msgid "You cannot delete your own active identity."
 msgstr "您不能删除自己当前使用的身份。"
 
@@ -18104,11 +18237,7 @@ msgstr "© %s。保留所有权利。"
 msgid "· No fixed ceiling"
 msgstr "· 无固定上限"
 
-#: templates/admin/contents/options/email/editor.php:36
-msgid "— Email Editor"
-msgstr "— 邮件编辑器"
-
-#: templates/admin/contents/options/email/editor.php:473
+#: templates/admin/contents/options/email/editor.php:475
 msgid "— Preview"
 msgstr "— 预览"
 
@@ -18160,7 +18289,7 @@ msgstr "✓ %1$s 已从版本 %2$s 更新到版本 %3$s。"
 msgid "✓ %s has been published successfully."
 msgstr "✓ %s 已成功发布。"
 
-#: templates/admin/contents/options/cache/index.php:55 templates/admin/contents/options/email/index.php:74
+#: templates/admin/contents/options/cache/index.php:57 templates/admin/contents/options/email/index.php:82
 msgid "✓ Active"
 msgstr "✓ 活动"
 

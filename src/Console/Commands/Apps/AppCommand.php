@@ -144,8 +144,8 @@ class AppCommand extends AbstractCommand {
 				$app->get_slug(),
 				$app->get_type(),
 				$app->get_status(),
-				$app->get_created_at()->format( \smliser_datetime_format() ),
-				$app->get_updated_at()->format( \smliser_datetime_format() ),
+				\smliser_format_datetime( $app->get_created_at() ),
+				\smliser_format_datetime( $app->get_updated_at() ),
 			];
 		}
 
@@ -262,8 +262,8 @@ class AppCommand extends AbstractCommand {
 			[ 'Homepage',  $app->get_homepage() ],
 			[ 'Download',  $app->get_download_url() ],
 			[ 'Monetized', $app->is_monetized() ? 'YES' : 'NO' ],
-			[ 'Created',   $app->get_created_at()->format( \smliser_datetime_format() ) ],
-			[ 'Updated',   $app->get_updated_at()->format( \smliser_datetime_format() ) ],
+			[ 'Created',   \smliser_format_datetime( $app->get_created_at() ) ],
+			[ 'Updated',   \smliser_format_datetime( $app->get_updated_at() ) ],
 		] );
 
 		$this->output->success( \sprintf( 'Completed in %ss', $stopwatch->elapsed() ) );

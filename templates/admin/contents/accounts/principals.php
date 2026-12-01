@@ -97,8 +97,8 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
                                     loading="lazy" decoding="async">
                             </td>
                             <td><?php echo escHtml( $entity->get_display_name() ); ?></td>
-                            <td><?php echo escHtml( $entity->get_created_at()->format( smliser_datetime_format() ) ); ?></td>
-                            <td><?php echo escHtml( $entity->get_updated_at()->format( smliser_datetime_format() ) ); ?></td>
+                            <td><?php echo escHtml( \smliser_format_datetime( $entity->get_created_at() ) ); ?></td>
+                            <td><?php echo escHtml( \smliser_format_datetime( $entity->get_updated_at() ) ); ?></td>
                         </tr>
                     <?php endforeach; ?>
                 <?php endif; ?>

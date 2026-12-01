@@ -99,7 +99,7 @@ $last_filter = array_key_last( $filters );
 							<td><?php echo escHtml( $tier ? $tier->get_name() : sprintf( smliser__( 'Deleted tier #%d' ), $purchase->get_tier_id() ) ); ?></td>
 							<td><?php echo escHtml( $purchase->get_price() ); ?></td>
 							<td><?php echo escHtml( ucfirst( $purchase->get_status() ) ); ?></td>
-							<td><?php echo escHtml( $purchase->get_created_at()?->format( smliser_datetime_format() ) ?? '' ); ?></td>
+							<td><?php echo escHtml( \smliser_format_datetime( $purchase->get_created_at(), null, '' ) ); ?></td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>

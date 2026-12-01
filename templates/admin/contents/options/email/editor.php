@@ -2,9 +2,9 @@
 /**
  * Email template editor page.
  *
- * Full-page visual editor for a single email template type.
- * Replaces the admin layout entirely — rendered as a standalone
- * HTML document so the editor can occupy the full viewport.
+ * Visual editor for a single email template type, as an admin page: the
+ * editor fills the room under the page header, and a Full screen button
+ * hides the admin bars (email-editor.js; styles in admin/email-editor.css).
  *
  * Variables available from OptionsPage::email_template_detail():
  * @var array $entry        — array   from EmailTemplateRegistry::entry()
@@ -24,49 +24,42 @@ $key        = $entry['key'];
 $label      = $entry['label'];
 $is_enabled = $entry['is_enabled'];
 $has_custom = $entry['has_custom'];
-$back_url   = $current_url->remove_query_param( 'template', 'noheader' );
+$back_url   = $current_url->remove_query_param( 'template', 'noheader', 'message' );
 
-$assets = $assets_manager->get_email_editor_assets();
+$templates_url = $back_url->url();
+
+$header_args = [
+	'breadcrumbs' => [
+		[ 'label' => smliser__( 'Settings' ), 'url' => $urlmanager->admin_options_url()->url(), 'icon' => 'ti ti-settings' ],
+		[ 'label' => smliser__( 'Email templates' ), 'url' => $templates_url ],
+		[ 'label' => $label ],
+	],
+];
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo \escHtml( $label ); ?> <?php smliser_esc_html_e( '— Email Editor' ); ?></title>
+<div class="smliser-admin-page smliser-email-editor-page">
+	<?php smliser_print_admin_content_header( $header_args ); ?>
 
-    <?php foreach ( $assets['styles'] as $style ) : ?>
-        <link rel="stylesheet"
-              href="<?php echo \escHtml( $style['url'] ); ?>"
-              id="<?php echo \escHtml( $style['handle'] ); ?>-css">
-    <?php endforeach; ?>
+	<?php $assets_manager->print_style( 'email-editor' ); ?>
 
-    <script>
-        /**
-         * Email editor bootstrap data.
-         *
-         * Populated server-side from the EmailTemplate instance and
-         * EmailTemplateRegistry entry. The editor JS reads this object
-         * on init — no AJAX round trip needed to get initial state.
-         *
-         * ajaxURL and nonce are embedded here because smliser_var is
-         * printed only inside the normal admin shell — not on this
-         * standalone page.
-         */
-        window.smliserEmailEditor = {
-            key:        <?php echo smliser_safe_json_encode( $key ); ?>,
-            label:      <?php echo smliser_safe_json_encode( $label ); ?>,
-            blocks:     <?php echo smliser_safe_json_encode( $preview->get_blocks() ); ?>,
-            styles:     <?php echo smliser_safe_json_encode( $preview->resolve_styles() ); ?>,
-            isEnabled:  <?php echo smliser_safe_json_encode( $is_enabled ); ?>,
-            hasCustom:  <?php echo smliser_safe_json_encode( $has_custom ); ?>,
-            backURL:    <?php echo smliser_safe_json_encode( $back_url->url() ); ?>,
-            previewHTML:<?php echo smliser_safe_json_encode( $preview_html ); ?>,
-            ajaxURL:    <?php echo smliser_safe_json_encode( $urlmanager->admin_url() ); ?>,
-        };
-    </script>
-</head>
-<body class="smliser-editor-page">
+	<script>
+		/**
+		 * Email editor bootstrap data, read by email-editor.js on load:
+		 * the template's blocks, styles and state, from the server, so no
+		 * request is needed to start.
+		 */
+		window.smliserEmailEditor = {
+			key:         <?php echo smliser_safe_json_encode( $key ); ?>,
+			label:       <?php echo smliser_safe_json_encode( $label ); ?>,
+			blocks:      <?php echo smliser_safe_json_encode( $preview->get_blocks() ); ?>,
+			styles:      <?php echo smliser_safe_json_encode( $preview->resolve_styles() ); ?>,
+			isEnabled:   <?php echo smliser_safe_json_encode( $is_enabled ); ?>,
+			hasCustom:   <?php echo smliser_safe_json_encode( $has_custom ); ?>,
+			backURL:     <?php echo smliser_safe_json_encode( $templates_url ); ?>,
+			previewHTML: <?php echo smliser_safe_json_encode( $preview_html ); ?>,
+			ajaxURL:     <?php echo smliser_safe_json_encode( $urlmanager->admin_url()->url() ); ?>,
+			nonce:       window.smliser_var ? window.smliser_var.csrf_token : '',
+		};
+	</script>
 
 <div class="email-editor" id="email-editor">
 
@@ -132,6 +125,15 @@ $assets = $assets_manager->get_email_editor_assets();
             </button>
 
             <!-- Reset to default -->
+            <button type="button"
+                    class="smliser-editor-btn smliser-editor-btn--ghost"
+                    id="smliser-fullscreen-btn"
+                    aria-pressed="false"
+                    title="<?php smliser_esc_attr_e( 'Full screen (Esc to leave)' ); ?>">
+                <span class="ti ti-maximize" id="smliser-fullscreen-icon"></span>
+                <span id="smliser-fullscreen-label"><?php smliser_esc_html_e( 'Full screen' ); ?></span>
+            </button>
+
             <button type="button"
                     class="smliser-editor-btn smliser-editor-btn--danger"
                     id="smliser-reset-btn"
@@ -337,7 +339,7 @@ $assets = $assets_manager->get_email_editor_assets();
 
                 <!-- Empty state — shown when no block is selected -->
                 <div class="smliser-block-editor-empty" id="smliser-block-editor-empty">
-                    <span class="ti ti-cursor-text" style="font-size:40px;color:#e2e8f0;"></span>
+                    <span class="ti ti-cursor-text" aria-hidden="true"></span>
                     <p><?php smliser_esc_html_e( 'Click a block on the canvas to edit it here.' ); ?></p>
                 </div>
 
@@ -489,12 +491,5 @@ $assets = $assets_manager->get_email_editor_assets();
 </div>
 <!-- /EMAIL EDITOR -->
 
-<?php foreach ( $assets['scripts'] as $script ) : ?>
-    <script src="<?php echo \escHtml( $script['url'] ); ?>"
-            id="<?php echo \escHtml( $script['handle'] ); ?>-js">
-    </script>
-<?php endforeach; ?>
-
-</body>
-</html>
-<?php exit; ?>
+	<?php $assets_manager->print_script( 'email-editor' ); ?>
+</div>

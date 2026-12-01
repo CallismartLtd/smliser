@@ -597,19 +597,13 @@ class SystemHealth {
 	}
 
 	/**
-	 * Format a time for display, in the site's date format (UTC times are converted).
+	 * Format a time for display, in the site's timezone and date format.
 	 *
 	 * @param \DateTimeInterface|null $time
 	 * @return string Empty for null.
 	 */
 	private function format_time( ?\DateTimeInterface $time ) : string {
-		if ( null === $time ) {
-			return '';
-		}
-
-		return \DateTimeImmutable::createFromInterface( $time )
-			->setTimezone( new \DateTimeZone( \date_default_timezone_get() ) )
-			->format( \smliser_datetime_format() );
+		return \smliser_format_datetime( $time );
 	}
 
 	/**

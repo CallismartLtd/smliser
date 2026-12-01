@@ -167,7 +167,7 @@ final class AppsPage implements ClientPageInterface {
 				'slug'         => $app->get_slug(),
 				'status'       => $app->get_status(),
 				'status_label' => $statuses[ $app->get_status() ] ?? $app->get_status(),
-				'updated'      => $app->get_updated_at()->format( \smliser_datetime_format() ),
+				'updated'      => \smliser_format_datetime( $app->get_updated_at() ),
 				'url'          => $this->app_url( $app ),
 			],
 			$result['items']
@@ -328,7 +328,7 @@ final class AppsPage implements ClientPageInterface {
 				'main'         => $main,
 				'size'         => Format::bytes( (int) $artifact['size'] ),
 				'mime_type'    => (string) $artifact['mime_type'],
-				'updated'      => date( \smliser_datetime_format(), (int) $artifact['mtime'] ),
+				'updated'      => \smliser_format_datetime( (int) $artifact['mtime'] ),
 				'download_url' => $can['download'] ? $this->download_url( $app, $main ? '' : $artifact['filename'] ) : '',
 			];
 		}
@@ -396,8 +396,8 @@ final class AppsPage implements ClientPageInterface {
 					'version'      => $app->get_version(),
 					'status'       => $app->get_status(),
 					'status_label' => $statuses[ $app->get_status() ] ?? $app->get_status(),
-					'created'      => $app->get_created_at()->format( \smliser_datetime_format() ),
-					'updated'      => $app->get_updated_at()->format( \smliser_datetime_format() ),
+					'created'      => \smliser_format_datetime( $app->get_created_at() ),
+					'updated'      => \smliser_format_datetime( $app->get_updated_at() ),
 					'public_url'   => $app->get_url()->url(),
 					'download_url' => $can['download'] && null !== $app->get_package() ? $this->download_url( $app ) : '',
 				],
@@ -471,7 +471,7 @@ final class AppsPage implements ClientPageInterface {
 			'pending'      => null === $pending ? null : [
 				'id'         => $pending->id,
 				'to'         => $this->transfers->recipient_name( $pending ),
-				'expires'    => $pending->expires_at->format( \smliser_datetime_format() ),
+				'expires'    => \smliser_format_datetime( $pending->expires_at ),
 				'can_cancel' => AppTransferPolicy::can_cancel( $principal, $pending ),
 			],
 		];

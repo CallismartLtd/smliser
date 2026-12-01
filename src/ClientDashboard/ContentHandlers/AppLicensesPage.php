@@ -195,7 +195,7 @@ final class AppLicensesPage implements ClientPageInterface {
 			static fn ( LicenseActivation $activation ) : array => [
 				'host'      => $activation->get_host(),
 				'origin'    => $activation->get_origin(),
-				'activated' => $activation->get_activated_at()?->format( \smliser_datetime_format() ) ?? '',
+				'activated' => \smliser_format_datetime( $activation->get_activated_at(), null, '' ),
 			],
 			$license->get_activations()
 		) );
@@ -218,7 +218,7 @@ final class AppLicensesPage implements ClientPageInterface {
 				'website'    => (string) ( $log['website'] ?? '' ),
 				'comment'    => (string) ( $log['comment'] ?? '' ),
 				'ip_address' => (string) ( $log['ip_address'] ?? '' ),
-				'date'       => isset( $log['created_at'] ) ? gmdate( \smliser_datetime_format(), (int) $log['created_at'] ) : '',
+				'date'       => isset( $log['created_at'] ) ? \smliser_format_datetime( (int) $log['created_at'] ) : '',
 			],
 			array_slice( $logs, ( $page - 1 ) * self::HISTORY_PER_PAGE, self::HISTORY_PER_PAGE )
 		);
@@ -230,8 +230,8 @@ final class AppLicensesPage implements ClientPageInterface {
 			[
 				'license'            => $this->summary( $license, $app, $statuses ) + [
 					'partial_key' => $license->get_partial_key(),
-					'starts'      => $license->get_start_date()?->format( \smliser_datetime_format() ) ?? '',
-					'created'     => $license->get_created_at()?->format( \smliser_datetime_format() ) ?? '',
+					'starts'      => \smliser_format_datetime( $license->get_start_date(), null, '' ),
+					'created'     => \smliser_format_datetime( $license->get_created_at(), null, '' ),
 				],
 				'sites'              => $sites,
 				'history'            => $history,
@@ -287,7 +287,7 @@ final class AppLicensesPage implements ClientPageInterface {
 			'status_label' => $statuses[ $status ] ?? $status,
 			/* translators: 1: sites the license is activated on, 2: the most it may be activated on. */
 			'sites'        => $max < 0 ? sprintf( smliser__( '%d of unlimited' ), $used ) : sprintf( smliser__( '%1$d of %2$d' ), $used, $max ),
-			'expires'      => $license->get_end_date()?->format( \smliser_datetime_format() ) ?? smliser__( 'Never' ),
+			'expires'      => \smliser_format_datetime( $license->get_end_date(), null, smliser__( 'Never' ) ),
 			'url'          => $this->urlmanager->client_dashboard_url( 'app-licenses', [ 'license' => $license->get_id() ] )->url(),
 		];
 	}

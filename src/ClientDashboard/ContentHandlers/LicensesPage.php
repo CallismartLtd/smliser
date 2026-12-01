@@ -228,7 +228,7 @@ final class LicensesPage implements PersonalOnlyPageInterface {
 				'event'      => $events[ $log['event_type'] ] ?? $log['event_type'],
 				'event_type' => $log['event_type'],
 				'site'       => in_array( $log['website'], [ '', 'N/A', 'unknown' ], true ) ? '' : $this->host( $log['website'] ),
-				'date'       => $log['created_at'] > 0 ? ( new DateTimeImmutable( '@' . $log['created_at'] ) )->format( \smliser_datetime_format() ) : '',
+				'date'       => $log['created_at'] > 0 ? \smliser_format_datetime( ( new DateTimeImmutable( '@' . $log['created_at'] ) ) ) : '',
 			],
 			$logs['items']
 		);

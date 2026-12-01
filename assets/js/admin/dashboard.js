@@ -58,14 +58,18 @@
 
 				var isCollapsed = wrapper.classList.contains( 'is-collapsed' ) && window.innerWidth > MOBILE_BREAKPOINT;
 
-				// When collapsed to icon-only on desktop, the submenu isn't
-				// visible to expand — do nothing rather than fight the CSS.
+				// Collapsed to icons on desktop, submenus can't show: follow the link to the menu's page.
 				if ( isCollapsed ) {
 					return;
 				}
 
+				// A menu with submenus opens and closes them; its own page is the first submenu link.
 				event.preventDefault();
-				toggle.closest( '.dashboard-menu-item' ).classList.toggle( 'is-open' );
+
+				var item = toggle.closest( '.dashboard-menu-item' );
+				var open = item.classList.toggle( 'is-open' );
+
+				toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 			} );
 		}
 

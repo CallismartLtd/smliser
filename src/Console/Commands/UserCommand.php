@@ -827,6 +827,6 @@ class UserCommand extends AbstractCommand {
 	 * @return string
 	 */
 	private function format_date( ?\DateTimeImmutable $date, string $none = '-' ) : string {
-		return $date ? $date->format( \smliser_datetime_format() ) : $none;
+		return $date ? \smliser_format_datetime( $date ) : $none;
 	}
 }

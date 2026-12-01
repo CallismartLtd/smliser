@@ -191,7 +191,7 @@ if ( $render_image_only ) {
                                 <tr>
                                     <th scope="row"><?php smliser_esc_html_e( 'Member Since:' ); ?></th>
                                     <td>
-                                        <?php echo escHtml( $member->get_created_at()->format( smliser_datetime_format() ) ); ?>
+                                        <?php echo escHtml( \smliser_format_datetime( $member->get_created_at() ) ); ?>
                                     </td>
                                 </tr>
                             </table>

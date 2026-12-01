@@ -564,8 +564,8 @@ class User extends DataStore implements ActorInterface, OwnerSubjectInterface {
 			'display_name' => $this->get_display_name(),
 			'email'        => $this->get_email(),
 			'status'       => $this->get_status(),
-			'created_at'   => $this->get_created_at()->format( \smliser_datetime_format() ),
-			'updated_at'   => $this->get_updated_at()->format( \smliser_datetime_format() ),
+			'created_at'   => \smliser_format_datetime( $this->get_created_at() ),
+			'updated_at'   => \smliser_format_datetime( $this->get_updated_at() ),
 
 		];
 	}

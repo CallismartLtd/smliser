@@ -66,8 +66,8 @@ class PurchaseRequestApprovedEmail extends PurchaseRequestEmail {
 
 		return [
 			'{{license_key}}'      => $this->license->get_license_key(),
-			'{{start_date}}'       => $this->license->get_start_date()?->format( \smliser_datetime_format() ) ?? 'N/A',
-			'{{end_date}}'         => $this->license->get_end_date()?->format( \smliser_datetime_format() ) ?? 'Never (lifetime)',
+			'{{start_date}}'       => \smliser_format_datetime( $this->license->get_start_date(), null, 'N/A' ),
+			'{{end_date}}'         => \smliser_format_datetime( $this->license->get_end_date(), null, 'Never (lifetime)' ),
 			'{{activation_limit}}' => -1 === (int) $sites ? 'Unlimited' : (string) $sites,
 			'{{message}}'          => $this->request->get_review_note(),
 			'{{signup_url}}'       => $this->signup_url,

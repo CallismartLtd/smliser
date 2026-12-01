@@ -188,6 +188,6 @@ final class TransfersPage implements ClientPageInterface {
 	 * @return string
 	 */
 	private function date( AppTransfer $transfer ) : string {
-		return $transfer->expires_at->format( \smliser_datetime_format() );
+		return \smliser_format_datetime( $transfer->expires_at );
 	}
 }

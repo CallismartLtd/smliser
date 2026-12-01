@@ -119,8 +119,8 @@ $public_download_url = $urlmanager->document_download_url( $license ? $license->
                 
                 <div class="smliser-admin-view-page-header-child">
                     <h2><?php smliser_esc_html_e( 'Operations' ); ?></h2>
-                    <p><i class="ti ti-calendar"></i> <?php smliser_esc_html_e( 'Last Updated:' ); ?> <?php echo escHtml( $license->get_updated_at()?->format( smliser_datetime_format() ) ?? 'N/A' )?></p>
-                    <p><i class="ti ti-calendar"></i> <?php smliser_esc_html_e( 'Date Created:' ); ?> <?php echo escHtml( $license->get_created_at()?->format( smliser_datetime_format() ) ?? 'N/A' ) ?></p>
+                    <p><i class="ti ti-calendar"></i> <?php smliser_esc_html_e( 'Last Updated:' ); ?> <?php echo escHtml( \smliser_format_datetime( $license->get_updated_at(), null, 'N/A' ) )?></p>
+                    <p><i class="ti ti-calendar"></i> <?php smliser_esc_html_e( 'Date Created:' ); ?> <?php echo escHtml( \smliser_format_datetime( $license->get_created_at(), null, 'N/A' ) ) ?></p>
                     <p><i class="ti ti-apps"></i> <?php smliser_esc_html_e( 'App Attribute:' ); ?> <?php echo escHtml( $license->get_app_prop() ?: 'N/A' ) ?></p>
                 </div>
 
@@ -199,12 +199,12 @@ $public_download_url = $urlmanager->document_download_url( $license ? $license->
 
                         <tr>
                             <th><?php smliser_esc_html_e( 'Start Date' ); ?></th>
-                            <td><?php echo escHtml( $license->get_start_date()?->format( \smliser_datetime_format() ) ?? 'N/A' ); ?></td>
+                            <td><?php echo escHtml( \smliser_format_datetime( $license->get_start_date(), null, 'N/A' ) ); ?></td>
                         </tr>
 
                         <tr>
                             <th><?php smliser_esc_html_e( 'End Date' ); ?></th>
-                            <td><?php echo escHtml( $license->get_end_date()?->format( \smliser_datetime_format() ) ?? 'N/A' ); ?></td>
+                            <td><?php echo escHtml( \smliser_format_datetime( $license->get_end_date(), null, 'N/A' ) ); ?></td>
                         </tr>
 
                         <tr>

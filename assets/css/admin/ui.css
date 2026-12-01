@@ -776,6 +776,104 @@ table.striped tbody tr:nth-child( even ) {
 }
 
 /*
+|------------------
+| SETTINGS SECTIONS
+|------------------
+| A settings page: .smliser-settings-form holding .smliser-settings-section
+| cards (an icon, a title, what the section is for, its fields in a grid),
+| then .smliser-settings-actions, the Save bar that stays in view.
+*/
+
+.smliser-options-form.smliser-settings-form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 1040px;
+	margin: 0;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+}
+
+.smliser-settings-section {
+	border: 1px solid var( --dashboard-border );
+	border-radius: var( --dashboard-radius-lg );
+	background: var( --dashboard-surface );
+	box-shadow: var( --dashboard-shadow );
+}
+
+.smliser-settings-section-header {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px 20px;
+	border-bottom: 1px solid var( --dashboard-border );
+}
+
+.smliser-settings-section-icon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: var( --dashboard-radius );
+	background: var( --dashboard-hover-bg );
+	color: var( --dashboard-text-muted );
+	font-size: 17px;
+}
+
+.smliser-settings-section-header h2 {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.smliser-settings-section-header p {
+	margin: 2px 0 0;
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size-sm );
+}
+
+.smliser-settings-section-fields {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 280px, 1fr ) );
+	gap: 18px 20px;
+	padding: 20px;
+}
+
+.smliser-settings-section-fields > label {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	margin: 0;
+}
+
+.smliser-settings-section-fields .smliser-field-label-text {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 500;
+}
+
+.smliser-settings-actions {
+	position: sticky;
+	bottom: 16px;
+	z-index: 5;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 10px 12px;
+	border: 1px solid var( --dashboard-border );
+	border-radius: var( --dashboard-radius-lg );
+	background: var( --dashboard-surface-overlay );
+	box-shadow: var( --dashboard-shadow-lg );
+	-webkit-backdrop-filter: blur( 10px );
+	backdrop-filter: blur( 10px );
+}
+
+/*
 |--------
 | MODALS
 |--------

@@ -19,8 +19,7 @@ $menu_args   = $page_handler->get_menu_args( $request );
 $current_url = smliser_get_current_url()->remove_query_param( 'message', 'provider' );
 
 /**
- * Derive a human-readable domain group label from the template key.
- * Keeps the template class itself free of group metadata.
+ * Each template's group, by template key; the group class stays free of it.
  */
 $group_map = [
 	'license_issued'               => 'License',
@@ -48,161 +47,106 @@ $group_map = [
 	'payment_received'             => 'Monetization',
 	'payment_failed'               => 'Monetization',
 	'subscription_cancelled'       => 'Monetization',
-	'bulk_message'                 => smliser__( 'Messaging' ),
+	'bulk_message'                 => 'Messaging',
 	'test_email'                   => 'System',
 	'system_alert'                 => 'System',
 ];
 
-$group_colors = [
-	'License'      => [ 'bg' => '#eef2ff', 'color' => '#4f46e5' ],
-	'Account'      => [ 'bg' => '#f0fdf4', 'color' => '#16a34a' ],
-	'Organization' => [ 'bg' => '#fdf4ff', 'color' => '#9333ea' ],
-	'Apps'         => [ 'bg' => '#eff6ff', 'color' => '#2563eb' ],
-	'Monetization' => [ 'bg' => '#fff7ed', 'color' => '#ea580c' ],
-	'Messaging'    => [ 'bg' => '#fefce8', 'color' => '#ca8a04' ],
-	'System'       => [ 'bg' => '#f8fafc', 'color' => '#475569' ],
+// Group: its translated label and its badge tone (.smliser-pill--<tone>).
+$groups = [
+	'License'      => [ smliser__( 'License' ), 'accent' ],
+	'Account'      => [ smliser__( 'Account' ), 'success' ],
+	'Organization' => [ smliser__( 'Organization' ), 'neutral' ],
+	'Apps'         => [ smliser__( 'Apps' ), 'accent' ],
+	'Monetization' => [ smliser__( 'Monetization' ), 'warning' ],
+	'Messaging'    => [ smliser__( 'Messaging' ), 'warning' ],
+	'System'       => [ smliser__( 'System' ), 'neutral' ],
 ];
 ?>
 
-<div class="smliser-admin-page">
-    <?php smliser_print_admin_content_header( $menu_args ); ?>
+<div class="smliser-admin-page smliser-email-templates">
+	<?php smliser_print_admin_content_header( $menu_args ); ?>
 
-    <!-- Group filter -->
-    <div class="smliser-template-filter" style="margin:16px 20px 0;">
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <i style="font-size:13px;font-weight:600;color:#64748b;margin-right:4px;">
-                <?php smliser_esc_html_e( 'Filter:' ); ?>
-            </i>
-            <button type="button"
-                    class="smliser-filter-btn smliser-filter-btn--active"
-                    data-group="all">
-                <?php smliser_esc_html_e( 'All' ); ?> <i class="smliser-filter-count"><?php echo count( $templates ); ?></i>
-            </button>
-            <?php
-			$groups = array_unique( array_values( $group_map ) );
-foreach ( $groups as $group ) :
-	$count = count( array_filter(
-		array_keys( $templates ),
-		fn( $k ) => ( $group_map[ $k ] ?? '' ) === $group
-	) );
-	if ( 0 === $count ) continue;
-	?>
-                <button type="button"
-                        class="smliser-filter-btn"
-                        data-group="<?php echo escAttr( $group ); ?>">
-                    <?php echo escHtml( $group ); ?>
-                    <i class="smliser-filter-count"><?php echo $count; ?></i>
-                </button>
-            <?php endforeach; ?>
-        </div>
-    </div>
+	<div class="smliser-page-intro">
+		<div>
+			<h1 class="smliser-page-title"><?php smliser_esc_html_e( 'Email templates' ); ?></h1>
+			<p class="smliser-page-lead"><?php smliser_esc_html_e( 'The emails this site sends. Turn each one on or off, and open it to preview and customize it.' ); ?></p>
+		</div>
+	</div>
 
-    <!-- Templates table -->
-    <div class="smliser-table-wrapper">
-        <table class="smliser-table widefat striped" id="smliser-email-templates-table">
-            <thead>
-                <tr>
-                    <th style="width:30%;"><?php smliser_esc_html_e( 'Template' ); ?></th>
-                    <th><?php smliser_esc_html_e( 'Description' ); ?></th>
-                    <th style="width:110px;"><?php smliser_esc_html_e( 'Status' ); ?></th>
-                    <th style="width:100px;"><?php smliser_esc_html_e( 'Actions' ); ?></th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ( $templates as $key => $entry ) :
-                	$group      = $group_map[ $key ] ?? 'System';
-                	$colors     = $group_colors[ $group ];
-                	$detail_url = $current_url
-                		->add_query_param( 'section', 'templates' )
-                		->add_query_param( 'template', $key );
-                	$toggle_url = $current_url
-                		->add_query_param( 'section', 'templates' )
-                		->add_query_param( 'template', $key )
-                		->add_query_param( 'action', $entry['is_enabled'] ? 'disable' : 'enable' );
-                	?>
-                    <tr data-group="<?php echo escAttr( $group ); ?>">
+	<div class="smliser-template-filter" role="group" aria-label="<?php smliser_esc_attr_e( 'Filter by group' ); ?>">
+		<button type="button" class="smliser-filter-btn smliser-filter-btn--active" data-group="all">
+			<?php smliser_esc_html_e( 'All' ); ?> <span class="smliser-filter-count"><?php echo count( $templates ); ?></span>
+		</button>
+		<?php foreach ( $groups as $group => [ $label ] ) :
+			$count = count( array_filter( array_keys( $templates ), static fn( $k ) => ( $group_map[ $k ] ?? 'System' ) === $group ) );
 
-                        <!-- Template name + group badge -->
-                        <td>
-                            <i style="display:block;font-weight:600;color:#1a1a2e;font-size:13px;
-                                         margin-bottom:4px;">
-                                <?php echo escHtml( $entry['label'] ); ?>
-                            </i>
-                            <i style="display:inline-block;font-size:11px;font-weight:700;
-                                         padding:2px 8px;border-radius:9999px;
-                                         background-color:<?php echo escAttr( $colors['bg'] ); ?>;
-                                         color:<?php echo escAttr( $colors['color'] ); ?>;">
-                                <?php echo escHtml( $group ); ?>
-                            </i>
-                            <?php if ( $entry['has_custom'] ) : ?>
-                                <i style="display:inline-block;font-size:11px;font-weight:700;
-                                             padding:2px 8px;border-radius:9999px;margin-left:4px;
-                                             background-color:#fdf4ff;color:#9333ea;">
-                                    <?php smliser_esc_html_e( 'Custom' ); ?>
-                                </i>
-                            <?php endif; ?>
-                        </td>
+			if ( 0 === $count ) {
+				continue;
+			}
+			?>
+			<button type="button" class="smliser-filter-btn" data-group="<?php echo escAttr( $group ); ?>">
+				<?php echo escHtml( $label ); ?> <span class="smliser-filter-count"><?php echo (int) $count; ?></span>
+			</button>
+		<?php endforeach; ?>
+	</div>
 
-                        <!-- Description -->
-                        <td style="font-size:13px;color:#64748b;line-height:1.5;">
-                            <?php echo escHtml( $entry['description'] ); ?>
-                        </td>
+	<div class="smliser-table-wrapper">
+		<table class="smliser-table widefat" id="smliser-email-templates-table">
+			<thead>
+				<tr>
+					<th class="smliser-email-templates-name"><?php smliser_esc_html_e( 'Template' ); ?></th>
+					<th><?php smliser_esc_html_e( 'Description' ); ?></th>
+					<th class="smliser-email-templates-status"><?php smliser_esc_html_e( 'Status' ); ?></th>
+					<th class="smliser-email-templates-actions"><?php smliser_esc_html_e( 'Actions' ); ?></th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php foreach ( $templates as $key => $entry ) :
+					$group           = $group_map[ $key ] ?? 'System';
+					[ $label, $tone ] = $groups[ $group ] ?? $groups['System'];
+					$detail_url      = $current_url
+						->add_query_param( 'section', 'templates' )
+						->add_query_param( 'template', $key );
+					?>
+					<tr data-group="<?php echo escAttr( $group ); ?>">
+						<td>
+							<strong class="smliser-email-templates-label"><?php echo escHtml( $entry['label'] ); ?></strong>
+							<span class="smliser-pill smliser-pill--<?php echo escAttr( $tone ); ?>"><?php echo escHtml( $label ); ?></span>
+							<?php if ( $entry['has_custom'] ) : ?>
+								<span class="smliser-pill smliser-pill--accent"><?php smliser_esc_html_e( 'Custom' ); ?></span>
+							<?php endif; ?>
+						</td>
 
-                        <!-- Enabled / Disabled status -->
-                        <td>
-                            <?php if ( $entry['is_enabled'] ) : ?>
-                                <i style="display:inline-flex;align-items:center;gap:5px;
-                                             font-size:12px;font-weight:700;padding:3px 10px;
-                                             border-radius:9999px;background:#f0fdf4;
-                                             color:#16a34a;border:1px solid #bbf7d0;">
-                                    <i style="width:6px;height:6px;border-radius:50%;
-                                                 background:#16a34a;display:inline-block;"></i>
-                                    <?php smliser_esc_html_e( 'Enabled' ); ?>
-                                </i>
-                            <?php else : ?>
-                                <i style="display:inline-flex;align-items:center;gap:5px;
-                                             font-size:12px;font-weight:700;padding:3px 10px;
-                                             border-radius:9999px;background:#f8fafc;
-                                             color:#94a3b8;border:1px solid #e2e8f0;">
-                                    <i style="width:6px;height:6px;border-radius:50%;
-                                                 background:#94a3b8;display:inline-block;"></i>
-                                    <?php smliser_esc_html_e( 'Disabled' ); ?>
-                                </i>
-                            <?php endif; ?>
-                        </td>
+						<td class="smliser-email-templates-description"><?php echo escHtml( $entry['description'] ); ?></td>
 
-                        <!-- Actions -->
-                        <td>
-                            <div style="display:flex;gap:6px;align-items:center;">
+						<td>
+							<span class="smliser-pill smliser-pill--<?php echo $entry['is_enabled'] ? 'success' : 'neutral'; ?>" data-template-status>
+								<?php echo $entry['is_enabled'] ? smliser_esc_html__( 'Enabled' ) : smliser_esc_html__( 'Disabled' ); ?>
+							</span>
+						</td>
 
-                                <button type="button"
-                                        class="smliser-template-toggle"
-                                        data-key="<?php echo escAttr( $key ); ?>"
-                                        data-enabled="<?php echo $entry['is_enabled'] ? '1' : '0'; ?>"
-                                        title="<?php echo $entry['is_enabled'] ? smliser__( 'Disable this template' ) : smliser__( 'Enable this template' ); ?>"
-                                        style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;
-                                            font-size:12px;font-weight:600;cursor:pointer;border-radius:6px;
-                                            border:1px solid <?php echo $entry['is_enabled'] ? '#fecaca' : '#bbf7d0'; ?>;
-                                            background:<?php echo $entry['is_enabled'] ? '#fef2f2' : '#f0fdf4'; ?>;
-                                            color:<?php echo $entry['is_enabled'] ? '#991b1b' : '#166534'; ?>;">
-                                    <i class="ti <?php echo $entry['is_enabled'] ? 'ti-eye-off' : 'ti-eye'; ?>"
-                                        style="font-size:14px;width:14px;height:14px;margin-top:2px;"></i>
-                                    <?php echo $entry['is_enabled'] ? smliser__( 'Disable' ) : smliser__( 'Enable' ); ?>
-                                </button>
+						<td>
+							<div class="smliser-email-templates-buttons">
+								<button
+									type="button"
+									class="smliser-btn smliser-btn-sm smliser-template-toggle<?php echo $entry['is_enabled'] ? ' smliser-btn-danger' : ''; ?>"
+									data-key="<?php echo escAttr( $key ); ?>"
+									data-enabled="<?php echo $entry['is_enabled'] ? '1' : '0'; ?>"
+									title="<?php echo $entry['is_enabled'] ? smliser_esc_attr__( 'Disable this template' ) : smliser_esc_attr__( 'Enable this template' ); ?>"
+								>
+									<i class="ti <?php echo $entry['is_enabled'] ? 'ti-eye-off' : 'ti-eye'; ?>"></i>
+									<span><?php echo $entry['is_enabled'] ? smliser_esc_html__( 'Disable' ) : smliser_esc_html__( 'Enable' ); ?></span>
+								</button>
 
-                                <a href="<?php echo escUrl( $detail_url->add_query_param( 'noheader', true )->url() ); ?>"
-                                class="button smliser-nav-btn"
-                                title="<?php smliser_esc_attr_e( 'Preview and configure this template' ); ?>">
-                                    <i class="ti ti-settings"></i>
-                                    <?php smliser_esc_html_e( 'Manage' ); ?>
-                                </a>
-
-                            </div>
-                        </td>
-
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    </div>
+								<a href="<?php echo escUrl( $detail_url->url() ); ?>" class="smliser-btn smliser-btn-sm" title="<?php smliser_esc_attr_e( 'Preview and configure this template' ); ?>">
+									<i class="ti ti-settings"></i> <?php smliser_esc_html_e( 'Manage' ); ?>
+								</a>
+							</div>
+						</td>
+					</tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
+	</div>
 </div>

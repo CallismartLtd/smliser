@@ -97,7 +97,7 @@ final class OrganizationPage implements ClientPageInterface {
 		$organization = $this->acting_for();
 		$principal    = $this->guard->get_principal();
 		$user         = $principal?->get_actor();
-		$date         = static fn ( ?\DateTimeImmutable $d ) : string => $d ? $d->format( \smliser_datetime_format() ) : '';
+		$date         = static fn ( ?\DateTimeImmutable $d ) : string => $d ? \smliser_format_datetime( $d ) : '';
 		$roles        = $this->organizations->get_assignable_roles();
 		$can          = [
 			'update'         => (bool) $principal?->can( 'security.organization.update' ),

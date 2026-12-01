@@ -5,6 +5,9 @@
  *  - Buttons with data-action="back" go back in history.
  *  - A form with data-auto-submit is submitted when one of its fields
  *    changes (page-forms.js posts it), e.g. the dashboard context switcher.
+ *  - A form with data-download-license (a premium app's downloads) asks the
+ *    download token exchange for JSON instead of following its redirect, so
+ *    an error shows on the page; on success it goes to the signed URL.
  */
 ( function () {
 	'use strict';
@@ -191,6 +194,62 @@
 
 		if ( preview ) {
 			preview.src = URL.createObjectURL( file );
+		}
+	} );
+	document.addEventListener( 'submit', async ( event ) => {
+		const form = event.target.closest( 'form[data-download-license]' );
+
+		if ( ! form ) {
+			return;
+		}
+
+		event.preventDefault();
+
+		const error  = form.querySelector( '[data-download-license-error]' );
+		const button = event.submitter;
+		const body   = new FormData( form );
+		const say    = ( message ) => {
+			error.textContent = message;
+			error.hidden      = ! message;
+		};
+
+		if ( button?.name ) {
+			body.set( button.name, button.value );
+		}
+
+		if ( ! String( body.get( 'license_key' ) || '' ).trim() || ! String( body.get( 'service_id' ) || '' ).trim() ) {
+			say( smliserI18n.__( 'Enter both the license key and the service ID.' ) );
+			return;
+		}
+
+		say( '' );
+
+		if ( button ) {
+			button.disabled = true;
+		}
+
+		try {
+			const response = await fetch( form.action, {
+				method: 'POST',
+				body,
+				headers: { Accept: 'application/json' },
+				credentials: 'omit',
+			} );
+			const json = await response.json().catch( () => null );
+			const url  = json?.data?.download_url;
+
+			if ( ! response.ok || 'string' !== typeof url ) {
+				say( json?.error?.message || json?.message || smliserI18n.__( 'The download could not be started. Check the license key and service ID and try again.' ) );
+				return;
+			}
+
+			window.location.assign( url );
+		} catch {
+			say( smliserI18n.__( 'The download could not be started. Check your connection and try again.' ) );
+		} finally {
+			if ( button ) {
+				button.disabled = false;
+			}
 		}
 	} );
 } )();

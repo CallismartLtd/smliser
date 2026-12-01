@@ -17,6 +17,7 @@ use SmartLicenseServer\Environments\Application\Extensions\ExtensionException;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionInstaller;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionManager;
 use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\Environments\Application\Update\ModuleLicense;
 
 /**
  * Admin actions on extensions (admin/json/extensions/*), from the Modules >
@@ -87,7 +88,7 @@ class ExtensionManagement {
 	 * Install an extension from the marketplace, or update it when it is installed
 	 * (however it was installed).
 	 *
-	 * Fields: license_key (a paid extension's license key), slug, enable ("1" enables it once installed).
+	 * Fields: license_key and service_id (a paid extension's license), slug, enable ("1" enables it once installed).
 	 *
 	 * @param Request $request
 	 * @return Response
@@ -95,7 +96,7 @@ class ExtensionManagement {
 	public function install( Request $request ) : Response {
 		return $this->run( function () use ( $request ) : Response {
 			$slug   = $this->slug( $request );
-			$result = $this->installer->install_from_marketplace( $slug, null, $this->license_key( $request ) );
+			$result = $this->installer->install_from_marketplace( $slug, null, $this->license( $request ) );
 
 			if ( null === $result ) {
 				return $this->ok( \sprintf( smliser__( 'The extension "%s" is already the latest version.' ), $slug ) );
@@ -139,7 +140,7 @@ class ExtensionManagement {
 	/**
 	 * POST extensions/update
 	 *
-	 * Fields: slug, license_key (a paid extension's license key).
+	 * Fields: slug, license_key and service_id (a paid extension's license).
 	 *
 	 * @param Request $request
 	 * @return Response
@@ -147,7 +148,7 @@ class ExtensionManagement {
 	public function update( Request $request ) : Response {
 		return $this->run( function () use ( $request ) : Response {
 			$slug   = $this->slug( $request );
-			$result = $this->installer->update( $slug, null, $this->license_key( $request ) );
+			$result = $this->installer->update( $slug, null, $this->license( $request ) );
 
 			return null === $result
 				? $this->ok( \sprintf( smliser__( 'The extension "%s" is up to date.' ), $slug ) )
@@ -352,15 +353,13 @@ class ExtensionManagement {
 	}
 
 	/**
-	 * The license_key field: a paid module's license key; null when empty.
+	 * The license_key and service_id fields: a paid module's license; null unless both are given.
 	 *
 	 * @param Request $request
-	 * @return string|null
+	 * @return ModuleLicense|null
 	 */
-	private function license_key( Request $request ) : ?string {
-		$key = \trim( (string) $request->get( 'license_key', '' ) );
-
-		return '' === $key ? null : $key;
+	private function license( Request $request ) : ?ModuleLicense {
+		return ModuleLicense::from( $request->get( 'license_key', '' ), $request->get( 'service_id', '' ) );
 	}
 
 	/**

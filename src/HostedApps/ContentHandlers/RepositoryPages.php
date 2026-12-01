@@ -20,6 +20,7 @@ use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\Monetization\Monetization;
 use SmartLicenseServer\Utils\Format;
+use SmartLicenseServer\RESTAPI\RESTProviderInterface;
 
 /**
  * The public repository: one route and one theme template per page.
@@ -307,6 +308,7 @@ final class RepositoryPages {
 			->set( 'card', $card )
 			->set( 'files', $files )
 			->set( 'premium', $app->is_monetized() )
+			->set( 'exchange_url', $this->exchange_url( $app ) )
 			->set( 'pricing', $this->pricing( $app ) );
 	}
 
@@ -327,8 +329,9 @@ final class RepositoryPages {
 				'name'  => (string) $artifact['filename'],
 				'label' => $main ? smliser__( 'Main package' ) : (string) $artifact['slug'],
 				'size'  => Format::bytes( (int) $artifact['size'] ),
-				'main'  => $main,
-				'url'   => $main ? $package_url : (string) $artifact_url( (string) $artifact['filename'] ),
+				'main'     => $main,
+				'url'      => $main ? $package_url : (string) $artifact_url( (string) $artifact['filename'] ),
+				'artifact' => $main ? '' : (string) $artifact['filename'],
 			];
 		}
 
@@ -340,6 +343,19 @@ final class RepositoryPages {
 	| HELPERS
 	|---------
 	*/
+
+	/**
+	 * The REST route that exchanges a license for a signed download URL.
+	 *
+	 * @param AbstractHostedApp $app
+	 * @return string
+	 */
+	private function exchange_url( AbstractHostedApp $app ) : string {
+		return $this->urls->url( RESTProviderInterface::PREFIX . '/v1/download-token' )
+			->append_path( $app->get_type() )
+			->append_path( $app->get_slug() )
+			->url();
+	}
 
 	/**
 	 * The URL of an app's downloads page.

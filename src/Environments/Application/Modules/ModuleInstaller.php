@@ -16,6 +16,7 @@ use SmartLicenseServer\Environments\Application\Assets\PublicAssets;
 use SmartLicenseServer\Environments\Application\Update\PackageVerifier;
 use SmartLicenseServer\Environments\Application\Update\UpdateException;
 use SmartLicenseServer\Environments\Application\Update\UpdateProgressTrait;
+use SmartLicenseServer\Environments\Application\Update\ModuleLicense;
 use SmartLicenseServer\Environments\Application\Update\UpdateServer;
 use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\Utils\HtmlSanitizer;
@@ -65,8 +66,9 @@ use ZipArchive;
  *    signed it. A module installed another way whose slug the marketplace
  *    publishes (for the type's MARKETPLACE_TYPE) can be installed over
  *    from the marketplace too; from then on it is a marketplace module.
- *  - Paid modules (the release requires a token) are downloaded with the
- *    administrator's license key (UpdateServer::download_module()).
+ *  - Paid modules (the release requires a token) need the administrator's
+ *    license key and service ID, which the marketplace exchanges for a
+ *    short-lived download token (UpdateServer::download_module()).
  */
 abstract class ModuleInstaller {
 
@@ -345,12 +347,12 @@ abstract class ModuleInstaller {
 	 *
 	 * @param string        $slug        Module slug.
 	 * @param callable|null $progress    Progress callback, see UpdateProgressTrait.
-	 * @param string|null   $license_key License key of a paid module; null for a free one.
+	 * @param ModuleLicense|null $license License of a paid module (key and service ID); null for a free one.
 	 * @return array{previous: ?string, record: array<string, mixed>, warnings: string[]}|null
 	 *         As install_zip(); null when the installed version is already the latest.
 	 * @throws RuntimeException When the marketplace cannot provide it or the package is refused.
 	 */
-	public function install_from_marketplace( string $slug, ?callable $progress = null, ?string $license_key = null ) : ?array {
+	public function install_from_marketplace( string $slug, ?callable $progress = null, ?ModuleLicense $license = null ) : ?array {
 		$this->assert_slug( $slug );
 
 		$installed = $this->modules->is_installed( $slug ) ? $this->installed_version( $slug ) : null;
@@ -373,7 +375,7 @@ abstract class ModuleInstaller {
 			$this->make_dir( $dir );
 
 			try {
-				$download = $this->server->download_module( $release, $dir, $progress, $license_key );
+				$download = $this->server->download_module( $release, $dir, $progress, $license );
 			} catch ( UpdateException $e ) {
 				throw $this->fail( $e->getMessage(), $e );
 			}
@@ -402,11 +404,11 @@ abstract class ModuleInstaller {
 	 *
 	 * @param string        $slug        Module slug.
 	 * @param callable|null $progress    Progress callback, see UpdateProgressTrait.
-	 * @param string|null   $license_key License key of a paid module; null for a free one.
+	 * @param ModuleLicense|null $license License of a paid module (key and service ID); null for a free one.
 	 * @return array{previous: ?string, record: array<string, mixed>, warnings: string[]}|null As install_zip(); null when up to date.
 	 * @throws RuntimeException When the module is not installed from the marketplace, or the update fails.
 	 */
-	public function update( string $slug, ?callable $progress = null, ?string $license_key = null ) : ?array {
+	public function update( string $slug, ?callable $progress = null, ?ModuleLicense $license = null ) : ?array {
 		$this->assert_slug( $slug );
 
 		if ( ! $this->modules->is_installed( $slug ) ) {
@@ -417,7 +419,7 @@ abstract class ModuleInstaller {
 			throw $this->fail( sprintf( smliser__( 'The %s "%s" was not installed from the marketplace; install a newer package of it to update it.' ), static::NOUN, $slug ) );
 		}
 
-		return $this->install_from_marketplace( $slug, $progress, $license_key );
+		return $this->install_from_marketplace( $slug, $progress, $license );
 	}
 
 	/**

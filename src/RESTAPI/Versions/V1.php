@@ -13,6 +13,7 @@ use SmartLicenseServer\RESTAPI\Handlers\BulkMessages;
 use SmartLicenseServer\RESTAPI\Handlers\HostedApps;
 use SmartLicenseServer\RESTAPI\Handlers\Licenses;
 use SmartLicenseServer\Environments\Application\Middlewares\LicenseActivationMonitorMiddleware;
+use SmartLicenseServer\Environments\Application\Middlewares\LicenseDownloadMonitorMiddleware;
 use SmartLicenseServer\Environments\Application\Middlewares\LicenseMonitorMiddleware;
 use SmartLicenseServer\Environments\Application\Middlewares\LicenseReauthMonitorMiddleware;
 use SmartLicenseServer\Environments\Application\Middlewares\LicenseUninstallMonitorMiddleware;
@@ -185,6 +186,14 @@ class V1 implements RESTVersionInterface {
 	 * @var string
 	 */
 	private const DOWNLOAD_TOKEN_REAUTH = 'download-token-reauthentication/' . self::APP_ROUTE_PATTERN;
+
+	/**
+	 * Route that exchanges a license key and service ID for a short-lived
+	 * download token, and sends the client on to the signed download URL.
+	 *
+	 * @var string
+	 */
+	private const DOWNLOAD_TOKEN_EXCHANGE = 'download-token/' . self::APP_ROUTE_PATTERN;
 
 	/**
 	 * Licensing API: the pricing tiers bound to the calling store.
@@ -457,6 +466,18 @@ class V1 implements RESTVersionInterface {
 					'args'     => [],
 					'category' => 'repository',
 					'name'     => 'Delete App Asset'
+				],
+
+				// Download Token Exchange Route: the one way to download a paid app with a license.
+				[
+					'route'      => self::DOWNLOAD_TOKEN_EXCHANGE,
+					'methods'    => [ 'POST' ],
+					'handler'    => [ Licenses::class, 'download_token_exchange' ],
+					'guard'      => [ Licenses::class, 'download_token_exchange_permission' ],
+					'middleware' => [ LicenseDownloadMonitorMiddleware::class ],
+					'args'       => self::get_download_token_exchange_args(),
+					'category'   => 'license',
+					'name'       => 'Download Token Exchange',
 				],
 
 				// Download Token Reauthentication Route
@@ -906,6 +927,31 @@ class V1 implements RESTVersionInterface {
 	private static function get_app_delete_args() {
 		return [];
 	}
+	/**
+	 * Get download token exchange route arguments.
+	 *
+	 * @return array
+	 */
+	private static function get_download_token_exchange_args() {
+		return [
+			'license_key' => [
+				'required'    => true,
+				'type'        => 'string',
+				'description' => smliser__( 'The license key issued for the app. Send it in the request body, never in the URL.' ),
+			],
+			'service_id' => [
+				'required'    => true,
+				'type'        => 'string',
+				'description' => smliser__( 'The service ID associated with the license.' ),
+			],
+			'artifact' => [
+				'required'    => false,
+				'type'        => 'string',
+				'description' => smliser__( 'File name of an artifact to download instead of the main package.' ),
+			],
+		];
+	}
+
 	/**
 	 * Get download reauthentication route arguments.
 	 * 

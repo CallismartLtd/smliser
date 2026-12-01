@@ -76,7 +76,7 @@ class LicenseMonitorMiddleware implements MiddlewareInterface {
 		try {
 			if ( $status >= 400 && $status < 500 && 429 !== $status ) {
 				$this->monitor->record_failure( $source, $license );
-			} elseif ( $status >= 200 && $status < 300 && null !== $action && null !== $subject ) {
+			} elseif ( $status >= 200 && $status < 400 && null !== $action && null !== $subject ) {
 				$this->monitor->record( $action, $subject );
 			}
 		} catch ( Throwable $e ) {

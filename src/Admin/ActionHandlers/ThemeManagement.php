@@ -16,6 +16,7 @@ use SmartLicenseServer\Environments\Application\Theming\ThemeException;
 use SmartLicenseServer\Environments\Application\Theming\ThemeInstaller;
 use SmartLicenseServer\Environments\Application\Theming\ThemeManager;
 use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\Environments\Application\Update\ModuleLicense;
 
 /**
  * Admin actions on site themes (admin/json/themes/*), from the Modules >
@@ -63,7 +64,7 @@ class ThemeManagement {
 	 * Install a theme from the marketplace, or update it when it is installed
 	 * (however it was installed).
 	 *
-	 * Fields: license_key (a paid theme's license key), slug, activate ("1" activates it once installed).
+	 * Fields: license_key and service_id (a paid theme's license), slug, activate ("1" activates it once installed).
 	 *
 	 * @param Request $request
 	 * @return Response
@@ -71,7 +72,7 @@ class ThemeManagement {
 	public function install( Request $request ) : Response {
 		return $this->run( function () use ( $request ) : Response {
 			$slug   = $this->slug( $request );
-			$result = $this->installer->install_from_marketplace( $slug, null, $this->license_key( $request ) );
+			$result = $this->installer->install_from_marketplace( $slug, null, $this->license( $request ) );
 
 			if ( null === $result ) {
 				return $this->ok( \sprintf( smliser__( 'The theme "%s" is already the latest version.' ), $slug ) );
@@ -115,7 +116,7 @@ class ThemeManagement {
 	/**
 	 * POST themes/update
 	 *
-	 * Fields: slug, license_key (a paid theme's license key).
+	 * Fields: slug, license_key and service_id (a paid theme's license).
 	 *
 	 * @param Request $request
 	 * @return Response
@@ -123,7 +124,7 @@ class ThemeManagement {
 	public function update( Request $request ) : Response {
 		return $this->run( function () use ( $request ) : Response {
 			$slug   = $this->slug( $request );
-			$result = $this->installer->update( $slug, null, $this->license_key( $request ) );
+			$result = $this->installer->update( $slug, null, $this->license( $request ) );
 
 			return null === $result
 				? $this->ok( \sprintf( smliser__( 'The theme "%s" is up to date.' ), $slug ) )
@@ -321,15 +322,13 @@ class ThemeManagement {
 	}
 
 	/**
-	 * The license_key field: a paid module's license key; null when empty.
+	 * The license_key and service_id fields: a paid module's license; null unless both are given.
 	 *
 	 * @param Request $request
-	 * @return string|null
+	 * @return ModuleLicense|null
 	 */
-	private function license_key( Request $request ) : ?string {
-		$key = \trim( (string) $request->get( 'license_key', '' ) );
-
-		return '' === $key ? null : $key;
+	private function license( Request $request ) : ?ModuleLicense {
+		return ModuleLicense::from( $request->get( 'license_key', '' ), $request->get( 'service_id', '' ) );
 	}
 
 	/**

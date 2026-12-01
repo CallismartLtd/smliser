@@ -23,10 +23,12 @@
  * again needs no request) and shows them in tabs, with a link to its
  * marketplace page.
  *
- * Paid modules: Install and Update ask for the module's license key (in a
- * SmliserModal prompt) and post it as license_key. A button marked
- * data-paid asks before posting; any other install or update the server
- * answers with code "license_required" asks then, and tries again.
+ * Paid modules: Install and Update ask for the module's license key and
+ * service ID (in a SmliserModal) and post them as license_key and
+ * service_id; the server exchanges them at the marketplace for a
+ * short-lived download token. A button marked data-paid asks before
+ * posting; any other install or update the server answers with code
+ * "license_required" asks then, and tries again.
  *
  * "Check for updates" also lists the installed modules that were not
  * installed from the marketplace but that it publishes (same kind, same
@@ -100,12 +102,12 @@
 		}
 
 		const licensed = 'install' === action || 'update' === action;
-		let licenseKey = null;
+		let license    = null;
 
 		if ( licensed && '1' === button.dataset.paid ) {
-			licenseKey = await askLicenseKey( button.closest( '[data-module-card]' ), '' );
+			license = await askLicense( button.closest( '[data-module-card]' ), '', null );
 
-			if ( null === licenseKey ) {
+			if ( null === license ) {
 				return;
 			}
 		}
@@ -120,8 +122,9 @@
 
 				Object.entries( fields ).forEach( ( [ key, value ] ) => body.append( key, value ) );
 
-				if ( null !== licenseKey ) {
-					body.append( 'license_key', licenseKey );
+				if ( null !== license ) {
+					body.append( 'license_key', license.licenseKey );
+					body.append( 'service_id', license.serviceId );
 				}
 
 				try {
@@ -132,10 +135,10 @@
 						throw error;
 					}
 
-					// Paid: ask for the key (again, with the reason), or stop.
-					licenseKey = await askLicenseKey( button.closest( '[data-module-card]' ), error.message || '' );
+					// Paid: ask for the license (again, with the reason), or stop.
+					license = await askLicense( button.closest( '[data-module-card]' ), error.message || '', license );
 
-					if ( null === licenseKey ) {
+					if ( null === license ) {
 						restore();
 						return;
 					}
@@ -157,28 +160,125 @@
 	}
 
 	/**
-	 * Ask for a paid module's license key.
+	 * Ask for a paid module's license: its key and service ID.
 	 *
-	 * @param {?HTMLElement} card   The module's card.
-	 * @param {string}       reason Why it is asked again (the server's message); empty the first time.
-	 * @return {Promise<?string>} The key; null when cancelled.
+	 * @param {?HTMLElement} card     The module's card.
+	 * @param {string}       reason   Why it is asked again (the server's message); empty the first time.
+	 * @param {?{licenseKey: string, serviceId: string}} previous Values to fill in again.
+	 * @return {Promise<?{licenseKey: string, serviceId: string}>} Null when cancelled.
 	 */
-	async function askLicenseKey( card, reason ) {
-		const name    = card?.querySelector( '.smliser-module-card-title' )?.textContent || card?.dataset.slug || '';
-		const message = smliserI18n.sprintf(
-			/* translators: %s: module name */
-			smliserI18n.__( '%s is a paid module. Enter its license key to download it from the marketplace.' ),
-			name
-		);
-		const value   = await SmliserModal.prompt( {
-			title: smliserI18n.__( 'License key required' ),
-			message: reason ? `${ reason }\n\n${ message }` : message,
-			placeholder: smliserI18n.__( 'License key' ),
-			confirmText: smliserI18n.__( 'Continue' ),
-			required: true,
-		} );
+	function askLicense( card, reason, previous ) {
+		return new Promise( ( resolve ) => {
+			const name = card?.querySelector( '.smliser-module-card-title' )?.textContent || card?.dataset.slug || '';
+			const body = document.createElement( 'form' );
+			body.className  = 'smliser-dialog-content smliser-prompt-content smliser-module-license-form';
+			body.noValidate = true;
 
-		return null === value ? null : ( value.trim() || null );
+			if ( reason ) {
+				const error = document.createElement( 'p' );
+				error.className   = 'smliser-prompt-error';
+				error.textContent = reason;
+				error.setAttribute( 'role', 'alert' );
+				body.append( error );
+			}
+
+			const message = document.createElement( 'p' );
+			message.className   = 'smliser-dialog-message';
+			message.textContent = smliserI18n.sprintf(
+				/* translators: %s: module name */
+				smliserI18n.__( '%s is a paid module. Enter the license key and service ID you received with your purchase.' ),
+				name
+			);
+			body.append( message );
+
+			const field = ( id, label, value ) => {
+				const wrap  = document.createElement( 'label' );
+				const text  = document.createElement( 'span' );
+				const input = document.createElement( 'input' );
+
+				wrap.className    = 'smliser-module-license-field';
+				text.textContent  = label;
+				input.className   = 'smliser-prompt-input';
+				input.name        = id;
+				input.value       = value || '';
+				input.required    = true;
+				input.autocomplete = 'off';
+				input.spellcheck  = false;
+				wrap.append( text, input );
+				body.append( wrap );
+
+				return input;
+			};
+
+			const keyInput     = field( 'license_key', smliserI18n.__( 'License key' ), previous?.licenseKey );
+			const serviceInput = field( 'service_id', smliserI18n.__( 'Service ID' ), previous?.serviceId );
+			const missing      = document.createElement( 'p' );
+			missing.className     = 'smliser-prompt-error';
+			missing.style.display = 'none';
+			body.append( missing );
+
+			const footer  = document.createElement( 'div' );
+			const cancel  = document.createElement( 'button' );
+			const confirm = document.createElement( 'button' );
+			footer.className    = 'smliser-dialog-buttons';
+			cancel.type         = 'button';
+			cancel.className    = 'smliser-btn smliser-btn-secondary';
+			cancel.textContent  = smliserI18n.__( 'Cancel' );
+			confirm.type        = 'button';
+			confirm.className   = 'smliser-btn smliser-btn-primary';
+			confirm.textContent = smliserI18n.__( 'Continue' );
+			footer.append( cancel, confirm );
+
+			const modal = new SmliserModal( {
+				title: smliserI18n.__( 'License required' ),
+				body,
+				footer,
+				width: '500px',
+				customClass: 'smliser-dialog smliser-prompt-dialog',
+				closeOnBackdropClick: false,
+				closeOnEscape: true,
+			} );
+
+			let settled = false;
+			const finish = async ( value ) => {
+				settled = true;
+				await modal.destroy();
+				resolve( value );
+			};
+
+			const submit = () => {
+				const licenseKey = keyInput.value.trim();
+				const serviceId  = serviceInput.value.trim();
+
+				if ( ! licenseKey || ! serviceId ) {
+					missing.textContent   = smliserI18n.__( 'Enter both the license key and the service ID.' );
+					missing.style.display = 'block';
+					( licenseKey ? serviceInput : keyInput ).focus();
+					return;
+				}
+
+				finish( { licenseKey, serviceId } );
+			};
+
+			body.addEventListener( 'submit', ( event ) => {
+				event.preventDefault();
+				submit();
+			} );
+			[ keyInput, serviceInput ].forEach( ( input ) => input.addEventListener( 'keydown', ( event ) => {
+				if ( 'Enter' === event.key ) {
+					event.preventDefault();
+					submit();
+				}
+			} ) );
+			confirm.addEventListener( 'click', submit );
+			cancel.addEventListener( 'click', () => finish( null ) );
+			modal.on( 'afterClose', () => {
+				if ( ! settled ) {
+					resolve( null );
+				}
+			} );
+			modal.open().then( () => setTimeout( () => ( keyInput.value ? serviceInput : keyInput ).focus(), 100 ) );
+		} );
 	}
 
 	/**

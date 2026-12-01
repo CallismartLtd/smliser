@@ -65,6 +65,20 @@ final class LicenseMonitor {
 	public const ACTION_UNINSTALL = 'uninstall';
 
 	/**
+	 * Action: exchange a license for a short-lived download token.
+	 *
+	 * @var string
+	 */
+	public const ACTION_DOWNLOAD = 'download';
+
+	/**
+	 * Download token exchanges allowed per license per hour.
+	 *
+	 * @var int
+	 */
+	public const DOWNLOAD_LIMIT = 30;
+
+	/**
 	 * Window of the failure buckets, in seconds (15 minutes).
 	 *
 	 * @var int
@@ -94,6 +108,7 @@ final class LicenseMonitor {
 		self::ACTION_ACTIVATE  => 3600,
 		self::ACTION_REAUTH    => 3600,
 		self::ACTION_UNINSTALL => 86400,
+		self::ACTION_DOWNLOAD  => 3600,
 	];
 
 	/**

@@ -12,6 +12,7 @@ namespace SmartLicenseServer\RESTAPI\Handlers;
 use SmartLicenseServer\Analytics\RepositoryAnalytics;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
+use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\Monetization\DownloadToken;
@@ -64,6 +65,13 @@ class Licenses {
 	public const REAUTH_TOKEN_LIFETIME = 1209600;
 
 	/**
+	 * Lifetime of the token a license key and service ID are exchanged for, in seconds (10 minutes).
+	 *
+	 * @var int
+	 */
+	public const EXCHANGE_TOKEN_LIFETIME = 600;
+
+	/**
 	 * The header a site sends its site secret in, base64-encoded.
 	 *
 	 * A site gets its secret when the license is activated on it, and sends
@@ -76,9 +84,11 @@ class Licenses {
 	 * Class constructor.
 	 *
 	 * @param RepositoryAnalytics $analytics Records license activity.
+	 * @param URLManager          $urls      URL API, for the signed download URL.
 	 */
 	public function __construct(
-		protected RepositoryAnalytics $analytics
+		protected RepositoryAnalytics $analytics,
+		protected URLManager $urls
 	) {}
 
 	/**
@@ -449,6 +459,120 @@ class Licenses {
 
 		return $response;
 
+	}
+
+	/**
+	 * Download token exchange permission callback.
+	 *
+	 * The license must exist under that service ID and be able to serve the
+	 * app (issued for it, and not expired, suspended, revoked or deactivated).
+	 * Unknown apps and licenses answer 404, so a wrong key reveals nothing.
+	 *
+	 * @param Request $request
+	 * @return RequestException|Exception|true
+	 */
+	public function download_token_exchange_permission( Request $request ) {
+		$app_type   = (string) $request->getTyped( 'app_type', 'string', '' );
+		$app_slug   = (string) $request->getTyped( 'app_slug', 'string', '' );
+		$hosted_app = HostedApplicationService::get_app_by_slug( $app_type, $app_slug );
+
+		if ( ! $hosted_app ) {
+			return new RequestException( 'app_not_found', smliser__( 'The app could not be found.' ), [ 'status' => 404 ] );
+		}
+
+		$license = License::get_license( (string) $request->get( 'service_id' ), (string) $request->get( 'license_key' ) );
+
+		if ( ! $license ) {
+			return new RequestException( 'license_error', smliser__( 'The license could not be found. The license key or service ID may be incorrect.' ), [ 'status' => 404 ] );
+		}
+
+		$servable = $license->can_serve_license( $hosted_app->get_id() );
+
+		if ( $servable instanceof Exception ) {
+			return $servable;
+		}
+
+		$artifact = (string) $request->get( 'artifact', '' );
+
+		if ( '' !== $artifact && ! self::is_artifact_name( $artifact ) ) {
+			return new RequestException( 'invalid_artifact', smliser__( 'The artifact name is not valid.' ), [ 'status' => 400 ] );
+		}
+
+		$request->set( 'smliser_resource', $license );
+		$request->set( 'hosted_app', $hosted_app );
+
+		return true;
+	}
+
+	/**
+	 * Exchange a license key and service ID for a download token, and send
+	 * the client on to the signed download URL.
+	 *
+	 * The token lasts EXCHANGE_TOKEN_LIFETIME seconds, is tied to the app,
+	 * and takes no activation slot. The answer is a 303 redirect to the
+	 * download URL with the token; a client that asks for JSON gets the URL
+	 * in the body instead (a browser script can't read a redirect).
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function download_token_exchange( Request $request ) : Response {
+		/** @var License $license */
+		$license = $request->get( 'smliser_resource' );
+		/** @var AbstractHostedApp $hosted_app */
+		$hosted_app = $request->get( 'hosted_app' );
+		$artifact   = (string) $request->get( 'artifact', '' );
+		$token      = smliser_generate_item_token( $license, self::EXCHANGE_TOKEN_LIFETIME );
+
+		if ( false === $token ) {
+			return Response::error( new RequestException( 'download_token_error', smliser__( 'A download token could not be issued; try again later.' ), [ 'status' => 500 ] ), 500 );
+		}
+
+		$urls = $this->urls;
+		$url  = '' === $artifact
+			? $urls->app_downloads_url( $hosted_app->get_type(), $hosted_app->get_slug() )
+			: $urls->app_artifact_download_url( $hosted_app->get_type(), $hosted_app->get_slug(), $artifact );
+		$url  = $url->add_query_param( 'download_token', $token )->url();
+
+		$this->analytics->log_license_activity( [
+			'license_id' => $license->get_id(),
+			'event_type' => 'download_token',
+			'ip_address' => $request->ip(),
+			'user_agent' => (string) $request->get_header( 'user-agent', 'unknown' ),
+			'website'    => 'N/A',
+			'comment'    => sprintf( 'Download token issued for %s (%d minutes).', '' === $artifact ? $hosted_app->get_slug() . ' main package' : $artifact, intdiv( self::EXCHANGE_TOKEN_LIFETIME, 60 ) ),
+			'duration'   => microtime( true ) - $request->startTime(),
+		] );
+
+		$headers = [ 'Cache-Control' => 'no-store', 'Referrer-Policy' => 'no-referrer' ];
+
+		if ( $request->wantsJson() ) {
+			return new Response( 200, $headers, [
+				'message' => smliser__( 'Download token issued.' ),
+				'data'    => [
+					'download_url' => $url,
+					'expires_at'   => gmdate( 'c', time() + self::EXCHANGE_TOKEN_LIFETIME ),
+				],
+			] );
+		}
+
+		$response = Response::redirect( $url, 303 );
+
+		foreach ( $headers as $name => $value ) {
+			$response->set_header( $name, $value );
+		}
+
+		return $response;
+	}
+
+	/**
+	 * Whether a value is a plain artifact file name (no path).
+	 *
+	 * @param string $name
+	 * @return bool
+	 */
+	public static function is_artifact_name( string $name ) : bool {
+		return 1 === preg_match( '/^[A-Za-z0-9][A-Za-z0-9._-]{0,190}$/', $name ) && ! str_contains( $name, '..' );
 	}
 
 	/**

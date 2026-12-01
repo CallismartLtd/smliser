@@ -1,0 +1,841 @@
+/**
+ * Admin UI: the shared components every admin page is built from.
+ *
+ * The shell (top bar, sidebar, content area), the page header, buttons,
+ * cards, badges, fields, tables and notices, each defined once from the
+ * design tokens in variables.css. Loaded after every other admin
+ * stylesheet, so page stylesheets lay their pages out with these pieces
+ * and only style what is their own.
+ *
+ * Calm neutral: hairline borders, little shadow, one accent used for the
+ * current place and the primary action.
+ */
+
+/*
+|------
+| BASE
+|------
+*/
+
+body {
+	font-family: var( --dashboard-font-sans );
+	font-size: var( --dashboard-font-size );
+	line-height: var( --dashboard-line-height );
+	letter-spacing: -0.003em;
+}
+
+h1 { font-size: 22px; letter-spacing: -0.015em; }
+h2 { font-size: 18px; letter-spacing: -0.01em; }
+h3 { font-size: 15px; }
+h4 { font-size: 14px; }
+
+code,
+pre,
+kbd,
+samp {
+	font-family: var( --dashboard-font-mono );
+}
+
+code {
+	padding: 1px 5px;
+	border: 1px solid var( --dashboard-border );
+	border-radius: 4px;
+	background: var( --dashboard-surface-subtle );
+	font-size: 0.88em;
+}
+
+pre code {
+	border: 0;
+}
+
+::selection {
+	background: var( --dashboard-accent-soft );
+	color: var( --dashboard-text );
+}
+
+* {
+	scrollbar-color: var( --dashboard-border-strong ) transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+	background: var( --dashboard-border-strong );
+	border: 2px solid transparent;
+	border-radius: 8px;
+	background-clip: padding-box;
+}
+
+:focus-visible {
+	outline: none;
+	box-shadow: var( --dashboard-focus-ring );
+}
+
+/*
+|---------
+| TOP BAR
+|---------
+*/
+
+.dashboard-top-menu {
+	padding: 0 16px 0 12px;
+	background: var( --dashboard-surface );
+	border-bottom: 1px solid var( --dashboard-border );
+	box-shadow: none;
+}
+
+.dashboard-top-menu-right {
+	gap: 4px;
+}
+
+.smliser-top-menu-link {
+	height: 32px;
+	gap: 6px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: var( --dashboard-radius-sm );
+	box-shadow: none;
+	background: transparent;
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size );
+	font-weight: 500;
+	transition: background var( --dashboard-transition ), color var( --dashboard-transition );
+}
+
+.smliser-top-menu-link:hover {
+	background: var( --dashboard-hover-bg );
+	color: var( --dashboard-text );
+}
+
+.smliser-top-menu-link i {
+	font-size: 16px;
+}
+
+.dashboard-menu-toggle,
+.dashboard-mobile-menu-toggle,
+.dashboard-theme-toggle {
+	width: 32px;
+	height: 32px;
+	border-radius: var( --dashboard-radius-sm );
+	color: var( --dashboard-text-muted );
+}
+
+.dashboard-menu-toggle span,
+.dashboard-mobile-menu-toggle span {
+	width: 16px;
+	height: 1.5px;
+	background: var( --dashboard-text-muted );
+}
+
+.dashboard-theme-icon-light {
+	color: var( --dashboard-text-muted );
+}
+
+/*
+|---------
+| SIDEBAR
+|---------
+*/
+
+.dashboard-left-menu {
+	background: var( --dashboard-surface-subtle );
+	border-right: 1px solid var( --dashboard-border );
+}
+
+.dashboard-menu-list {
+	padding: 12px 8px;
+}
+
+.dashboard-menu-item + .dashboard-menu-item {
+	margin-top: 1px;
+}
+
+.dashboard-menu-link {
+	gap: 10px;
+	min-height: 34px;
+	padding: 6px 10px;
+	border-radius: var( --dashboard-radius-sm );
+	color: var( --dashboard-text-muted );
+	font-weight: 500;
+	transition: background var( --dashboard-transition ), color var( --dashboard-transition );
+}
+
+.dashboard-menu-link:hover {
+	background: var( --dashboard-hover-bg );
+	color: var( --dashboard-text );
+}
+
+.dashboard-menu-icon {
+	width: 18px;
+	opacity: 1;
+	font-size: 17px;
+	text-align: center;
+}
+
+.dashboard-menu-text {
+	font-size: var( --dashboard-font-size );
+}
+
+.dashboard-menu-arrow {
+	right: 4px;
+	width: 24px;
+	height: 24px;
+	margin: 0;
+	top: 50%;
+	transform: translateY( -50% );
+}
+
+.dashboard-menu-arrow::after {
+	width: 6px;
+	height: 6px;
+	border-right-width: 1.5px;
+	border-bottom-width: 1.5px;
+	margin-top: -3px;
+}
+
+.dashboard-menu-item.is-current > .dashboard-menu-link {
+	background: var( --dashboard-surface );
+	color: var( --dashboard-text );
+	font-weight: 600;
+	box-shadow: 0 0 0 1px var( --dashboard-border ), var( --dashboard-shadow );
+}
+
+.dashboard-menu-item.is-current > .dashboard-menu-link::before {
+	display: none;
+}
+
+.dashboard-menu-item.is-current > .dashboard-menu-link .dashboard-menu-icon {
+	color: var( --dashboard-accent );
+}
+
+.dashboard-submenu {
+	position: relative;
+	margin: 2px 0 6px 19px;
+	padding-left: 10px;
+	background: transparent;
+	border-left: 1px solid var( --dashboard-border );
+}
+
+.dashboard-submenu-item.is-current {
+	background: transparent;
+}
+
+.dashboard-submenu-link {
+	display: block;
+	margin: 1px 0;
+	padding: 5px 10px;
+	border-radius: var( --dashboard-radius-sm );
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size );
+	transition: background var( --dashboard-transition ), color var( --dashboard-transition );
+}
+
+.dashboard-submenu-link:hover {
+	background: var( --dashboard-hover-bg );
+	color: var( --dashboard-text );
+}
+
+.dashboard-submenu-item.is-current .dashboard-submenu-link {
+	color: var( --dashboard-accent );
+	font-weight: 600;
+}
+
+.dashboard-submenu-item.is-current .dashboard-submenu-link::before {
+	content: '';
+	position: absolute;
+	left: -1px;
+	width: 2px;
+	height: 18px;
+	margin-top: 1px;
+	border-radius: 2px;
+	background: var( --dashboard-accent );
+}
+
+.dashboard-wrapper.is-collapsed .dashboard-menu-link {
+	justify-content: center;
+	padding: 6px;
+}
+
+/*
+|--------------
+| CONTENT AREA
+|--------------
+*/
+
+.dashboard-content {
+	padding: 0 var( --dashboard-content-padding ) 40px;
+	scroll-padding-top: 72px;
+}
+
+/*
+ * Pages used to sit below a fixed header with margins; the header is now
+ * sticky inside the content area, so those offsets are gone.
+ */
+.smliser-admin-dashboard-template,
+.smliser-admin-page,
+.smliser-admin-repository-template,
+.application-uploader-page {
+	margin: 0;
+}
+
+/* Content that is not wrapped in a page container still clears the top. */
+.dashboard-content > :first-child:not( .smliser-top-nav ):not( [class*="smliser-admin"] ):not( .application-uploader-page ) {
+	margin-top: var( --dashboard-content-padding );
+}
+
+/*
+|-------------
+| PAGE HEADER
+|-------------
+*/
+
+.smliser-top-nav {
+	position: sticky;
+	top: 0;
+	right: auto;
+	left: auto;
+	z-index: 50;
+	width: auto;
+	margin: 0 calc( -1 * var( --dashboard-content-padding ) ) 24px;
+	padding: 0 var( --dashboard-content-padding );
+	background: var( --dashboard-surface-overlay );
+	border-bottom: 1px solid var( --dashboard-border );
+	-webkit-backdrop-filter: saturate( 1.4 ) blur( 10px );
+	backdrop-filter: saturate( 1.4 ) blur( 10px );
+	transition: box-shadow var( --dashboard-transition );
+}
+
+.smliser-top-nav.is-scrolled {
+	box-shadow: 0 6px 18px -12px rgba( 16, 24, 40, 0.35 );
+}
+
+.smliser-top-nav-content {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 16px;
+	min-height: 56px;
+	margin: 0;
+	padding: 10px 0;
+}
+
+.smliser-breadcrumb {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	color: var( --dashboard-text-subtle );
+	font-size: var( --dashboard-font-size );
+}
+
+.smliser-breadcrumb a,
+.smliser-breadcrumb > span:not( :empty ) {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var( --dashboard-text-muted );
+	font-weight: 500;
+	transition: color var( --dashboard-transition );
+}
+
+.smliser-breadcrumb a:hover {
+	color: var( --dashboard-text );
+}
+
+/* The current page: the last crumb. */
+.smliser-breadcrumb > :last-child {
+	color: var( --dashboard-text );
+	font-weight: 600;
+}
+
+.smliser-breadcrumb i {
+	font-size: 15px;
+}
+
+/* Section links: a segmented control. */
+.smliser-quick-actions {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 3px;
+	border-radius: var( --dashboard-radius );
+	background: var( --dashboard-hover-bg );
+}
+
+.smliser-menu-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 28px;
+	padding: 0 12px;
+	border: 0;
+	border-radius: var( --dashboard-radius-sm );
+	background: transparent;
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size );
+	font-weight: 500;
+	white-space: nowrap;
+	transition: background var( --dashboard-transition ), color var( --dashboard-transition ), box-shadow var( --dashboard-transition );
+}
+
+.smliser-menu-link:hover {
+	border: 0;
+	background: transparent;
+	color: var( --dashboard-text );
+}
+
+.smliser-menu-link.active {
+	border: 0;
+	background: var( --dashboard-surface );
+	color: var( --dashboard-text );
+	box-shadow: 0 0 0 1px var( --dashboard-border ), var( --dashboard-shadow );
+}
+
+.smliser-menu-link i {
+	width: auto;
+	height: auto;
+	font-size: 15px;
+}
+
+/* A page's own title and lead, under the header. */
+.smliser-page-intro {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 12px 24px;
+	margin-bottom: 20px;
+}
+
+.smliser-page-title {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 650;
+	letter-spacing: -0.015em;
+}
+
+.smliser-page-lead {
+	max-width: 70ch;
+	margin: 4px 0 0;
+	color: var( --dashboard-text-muted );
+}
+
+.smliser-section-description {
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size );
+	font-weight: 400;
+}
+
+/*
+|---------
+| BUTTONS
+|---------
+| .smliser-btn alone is the neutral button. Variants: -primary (the one main
+| action), -secondary and -glass (neutral), -ghost (no frame), -danger,
+| -success. Sizes: -sm. A button holding only an icon: -icon.
+*/
+
+.smliser-btn,
+.smliser-btn-glass,
+.smliser-btn-secondary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: var( --dashboard-control-height );
+	padding: 0 12px;
+	border: 1px solid var( --dashboard-border-strong );
+	border-radius: var( --dashboard-radius-sm );
+	background: var( --dashboard-surface );
+	box-shadow: var( --dashboard-shadow );
+	color: var( --dashboard-text );
+	font-family: inherit;
+	font-size: var( --dashboard-font-size );
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	text-decoration: none;
+	cursor: pointer;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	transition: background var( --dashboard-transition ), border-color var( --dashboard-transition ), color var( --dashboard-transition ), box-shadow var( --dashboard-transition );
+}
+
+.smliser-btn:hover,
+.smliser-btn-glass:hover,
+.smliser-btn-secondary:hover {
+	transform: none;
+	border-color: var( --dashboard-border-strong );
+	background: var( --dashboard-hover-bg );
+	box-shadow: var( --dashboard-shadow );
+	color: var( --dashboard-text );
+	text-decoration: none;
+}
+
+.smliser-btn:active {
+	transform: none;
+}
+
+.smliser-btn:focus {
+	box-shadow: var( --dashboard-shadow );
+}
+
+.smliser-btn:focus-visible {
+	outline: none;
+	box-shadow: var( --dashboard-focus-ring );
+}
+
+.smliser-btn i {
+	font-size: 15px;
+	line-height: 1;
+}
+
+.smliser-btn.smliser-btn-primary {
+	border-color: var( --dashboard-accent );
+	background: var( --dashboard-accent );
+	color: var( --dashboard-accent-contrast );
+}
+
+.smliser-btn.smliser-btn-primary:hover {
+	border-color: var( --dashboard-accent-hover );
+	background: var( --dashboard-accent-hover );
+	color: var( --dashboard-accent-contrast );
+}
+
+.smliser-btn.smliser-btn-ghost {
+	border-color: transparent;
+	background: transparent;
+	box-shadow: none;
+	color: var( --dashboard-text-muted );
+}
+
+.smliser-btn.smliser-btn-ghost:hover {
+	background: var( --dashboard-hover-bg );
+	color: var( --dashboard-text );
+}
+
+.smliser-btn.smliser-btn-danger {
+	border-color: var( --dashboard-border-strong );
+	background: var( --dashboard-surface );
+	color: var( --dashboard-danger );
+}
+
+.smliser-btn.smliser-btn-danger:hover {
+	border-color: var( --dashboard-danger );
+	background: var( --dashboard-danger-bg );
+	color: var( --dashboard-danger-text );
+}
+
+.smliser-btn.smliser-btn-success {
+	border-color: var( --dashboard-success );
+	background: var( --dashboard-success );
+	color: #ffffff;
+}
+
+.smliser-btn.smliser-btn-success:hover {
+	filter: brightness( 0.95 );
+}
+
+.smliser-btn.smliser-btn-sm {
+	height: 28px;
+	padding: 0 10px;
+	font-size: var( --dashboard-font-size-sm );
+}
+
+.smliser-btn.smliser-btn-icon {
+	width: var( --dashboard-control-height );
+	padding: 0;
+}
+
+.smliser-btn.smliser-btn-sm.smliser-btn-icon {
+	width: 28px;
+}
+
+.smliser-btn:disabled,
+.smliser-btn[aria-disabled="true"] {
+	opacity: 0.55;
+	cursor: not-allowed;
+	box-shadow: none;
+}
+
+/* The plain <button> and .button: the primary look, at the shared size. */
+.button,
+input[type="button"] {
+	height: var( --dashboard-control-height );
+	padding: 0 14px;
+	border-radius: var( --dashboard-radius-sm );
+	background: var( --dashboard-accent );
+	font-weight: 500;
+}
+
+.button:hover:not( :disabled ) {
+	opacity: 1;
+	background: var( --dashboard-accent-hover );
+}
+
+button:disabled,
+.button:disabled {
+	background: var( --dashboard-disabled-bg );
+	color: var( --dashboard-disabled-text );
+	opacity: 1;
+}
+
+/*
+|-------
+| CARDS
+|-------
+*/
+
+.smliser-card,
+.smliser-panel {
+	border: 1px solid var( --dashboard-border );
+	border-radius: var( --dashboard-radius-lg );
+	background: var( --dashboard-surface );
+	box-shadow: var( --dashboard-shadow );
+}
+
+/*
+|--------
+| BADGES
+|--------
+| .smliser-pill, with a tone: --neutral (default), --accent, --success,
+| --warning, --danger.
+*/
+
+.smliser-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 20px;
+	padding: 0 8px;
+	border-radius: 999px;
+	background: var( --dashboard-hover-bg );
+	color: var( --dashboard-text-muted );
+	font-size: 11.5px;
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.smliser-pill--accent { background: var( --dashboard-accent-soft ); color: var( --dashboard-accent ); }
+.smliser-pill--success { background: var( --dashboard-success-bg ); color: var( --dashboard-success-text ); }
+.smliser-pill--warning { background: var( --dashboard-warning-bg ); color: var( --dashboard-warning-text ); }
+.smliser-pill--danger { background: var( --dashboard-danger-bg ); color: var( --dashboard-danger-text ); }
+
+.smliser-pill i {
+	font-size: 12px;
+}
+
+/*
+|--------
+| FIELDS
+|--------
+*/
+
+input:not( [type="checkbox"] ):not( [type="radio"] ):not( [type="file"] ):not( [type="range"] ),
+select,
+textarea {
+	min-height: var( --dashboard-control-height );
+	padding: 6px 10px;
+	border: 1px solid var( --dashboard-border-strong );
+	border-radius: var( --dashboard-radius-sm );
+	background: var( --dashboard-surface );
+	box-shadow: var( --dashboard-shadow );
+	font-size: var( --dashboard-font-size );
+}
+
+input:not( [type="checkbox"] ):not( [type="radio"] ):hover,
+select:hover,
+textarea:hover {
+	border-color: var( --dashboard-text-subtle );
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+	border-color: var( --dashboard-accent );
+	box-shadow: var( --dashboard-focus-ring );
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+	border-color: var( --dashboard-disabled-border );
+	background: var( --dashboard-disabled-bg );
+	color: var( --dashboard-disabled-text );
+	box-shadow: none;
+	opacity: 1;
+}
+
+label {
+	font-size: var( --dashboard-font-size );
+	font-weight: 500;
+}
+
+/*
+|--------
+| TABLES
+|--------
+*/
+
+th {
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size-sm );
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+thead th {
+	background: var( --dashboard-surface-subtle );
+	border-bottom: 1px solid var( --dashboard-border );
+}
+
+tbody td {
+	border-bottom: 1px solid var( --dashboard-border );
+}
+
+tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+table.widefat {
+	border-radius: var( --dashboard-radius-lg );
+}
+
+table.striped tbody tr:nth-child( even ) {
+	background: var( --dashboard-surface-subtle );
+}
+
+/*
+|---------
+| NOTICES
+|---------
+*/
+
+.notice {
+	margin: 0 0 16px;
+	padding: 10px 14px;
+	border: 1px solid var( --dashboard-border );
+	border-left-width: 3px;
+	border-radius: var( --dashboard-radius );
+	box-shadow: none;
+}
+
+.notice p {
+	margin: 0;
+	padding: 0;
+}
+
+.notice p + p {
+	margin-top: 6px;
+}
+
+.notice-info {
+	border-left-color: var( --dashboard-accent );
+}
+
+/*
+|------------
+| EMPTY STATE
+|------------
+*/
+
+.smliser-empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 56px 24px;
+	border: 1px dashed var( --dashboard-border-strong );
+	border-radius: var( --dashboard-radius-lg );
+	color: var( --dashboard-text-muted );
+	text-align: center;
+}
+
+.smliser-empty-state > i {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin-bottom: 4px;
+	border-radius: 50%;
+	background: var( --dashboard-hover-bg );
+	color: var( --dashboard-text-muted );
+	font-size: 22px;
+}
+
+.smliser-empty-state strong {
+	color: var( --dashboard-text );
+	font-size: var( --dashboard-font-size-lg );
+	font-weight: 600;
+}
+
+.smliser-empty-state p {
+	max-width: 48ch;
+	margin: 0;
+}
+
+/*
+|--------
+| MODALS
+|--------
+| SmliserModal (modal.css) sizes its body and footer buttons for any page;
+| in the admin they follow the admin's type and buttons.
+*/
+
+.smliser-modal-body {
+	font-size: 14px;
+}
+
+.smliser-modal-footer .smliser-btn {
+	height: var( --dashboard-control-height );
+	padding: 0 14px;
+	font-size: var( --dashboard-font-size );
+}
+
+.smliser-modal .smliser-btn.smliser-btn-secondary {
+	border-color: var( --dashboard-border-strong );
+	background: var( --dashboard-surface );
+	color: var( --dashboard-text );
+}
+
+.smliser-modal .smliser-btn.smliser-btn-secondary:hover {
+	background: var( --dashboard-hover-bg );
+}
+
+/*
+|--------
+| MOBILE
+|--------
+*/
+
+@media ( max-width: 782px ) {
+	:root {
+		--dashboard-content-padding: 16px;
+	}
+
+	.dashboard-left-menu {
+		box-shadow: var( --dashboard-shadow-lg );
+	}
+
+	.smliser-top-menu-link {
+		padding: 0 8px;
+		font-size: var( --dashboard-font-size-sm );
+	}
+
+	.smliser-top-nav-content {
+		min-height: 48px;
+	}
+
+	.smliser-quick-actions {
+		max-width: 100%;
+		overflow-x: auto;
+		flex-wrap: nowrap;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	* {
+		transition: none !important;
+	}
+}

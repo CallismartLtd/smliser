@@ -11,8 +11,7 @@
   word-wrap: normal !important;
 }
 
-.smliser-tools-actions,
-.smliser-modules-toolbar {
+.smliser-tools-actions {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1031,107 +1030,8 @@ input.smliser_toggle-switch-input {
 }
 
 
-/* ============================================
-   TOP NAVIGATION
-   ============================================ */
-.smliser-top-nav {
-    background: var(--dashboard-surface);
-    border-bottom: 1px solid var(--dashboard-border);
-    position: fixed;
-    top: 20px;
-    right: 0;
-    z-index: 100;
-    width: calc(100% - 160px);
-}
+/* The page header (.smliser-top-nav, breadcrumbs, section links) is styled in admin/ui.css. */
 
-.smliser-top-nav.is-scrolled {
-    box-shadow: 1px 1px 8px 8px rgb(0 0 0 / 30%);
-}
-
-.smliser-top-nav-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 5px;
-    padding: 10px;
-}
-
-.smliser-breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--dashboard-text-muted);
-    font-size: 12px;
-    margin: 8px;
-}
-
-.smliser-breadcrumb a {
-    color: var(--dashboard-text-muted);
-    text-decoration: none;
-    transition: color 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.smliser-breadcrumb a:hover {
-    color: var(--dashboard-accent-cyan);
-}
-
-.smliser-quick-actions {
-    display: flex;
-    gap: 10px;
-}
-
-@media only screen and (min-width: 19px) and (max-width: 960px) {
-
-    @media (max-width: 782px) {
-        .smliser-top-nav {
-            width: 101% !important;
-        }
-    }
-
-    .smliser-top-nav-content {
-        flex-wrap: wrap;
-    }
-
-    .smliser-top-nav {
-        width: calc(100% - 36px);
-    }
-}
-
-
-.smliser-menu-link {
-    background: var(--dashboard-hover-bg);
-    border: 1px solid var(--dashboard-border);
-    color: var(--dashboard-text);
-    padding: 5px;
-    font-size: 12px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-    gap: 5px;
-}
-
-.smliser-menu-link.active {
-    border-bottom: solid 1px var(--dashboard-text);
-}
-
-.smliser-menu-link:hover {
-    background: var(--dashboard-border);
-    border-color: var(--dashboard-border);
-    color: var(--dashboard-text);
-}
-
-.smliser-menu-link i {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
-}
 
 /* ============================================
    HERO SECTION
@@ -1256,19 +1156,6 @@ input.smliser_toggle-switch-input {
     flex-wrap: wrap;
 }
 
-.smliser-btn {
-    padding: 10px 15px;
-    border: none;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-}
 
 .smliser-surface-btn {
     background: var( --dashboard-surface );
@@ -1280,31 +1167,10 @@ input.smliser_toggle-switch-input {
     box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
 }
 
-.smliser-btn-glass {
-    background: var(--dashboard-hover-bg);
-    backdrop-filter: blur(10px);
-    color: var(--dashboard-accent);
-    border: 1px solid var(--dashboard-accent);
-    padding: 4px 8px;
-}
 
-.smliser-btn-glass:hover {
-    background: var(--dashboard-border);
-}
 
-.smliser-btn-danger {
-    background: rgba(239, 68, 68, 0.2);
-    color: #fca5a5;
-    border: 1px solid rgba(239, 68, 68, 0.3);
-}
 
-.smliser-btn-danger:hover {
-    background: rgba(239, 68, 68, 0.3);
-}
 
-.smliser-btn i {
-    font-size: 20px;
-}
 
 /* ============================================
    CONTENT GRID
@@ -1686,7 +1552,7 @@ input.smliser_toggle-switch-input {
         flex-direction: column;
     }
 
-    .smliser-btn {
+    .smliser-action-bar .smliser-btn {
         width: 100%;
         justify-content: center;
     }
@@ -1695,12 +1561,6 @@ input.smliser_toggle-switch-input {
 
 .smliser-click-to-copy {
     cursor: pointer;
-}
-
-@media screen and (max-width: 782px) {
-    .smliser-top-nav .smliser-quick-actions {
-        flex-wrap: wrap;
-    }
 }
 
 .smliser-admin-table-body {

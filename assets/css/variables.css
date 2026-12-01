@@ -1,151 +1,181 @@
+/**
+ * Admin design tokens.
+ *
+ * Calm neutral: near-white surfaces on a soft grey canvas, hairline
+ * borders, almost no shadow, and one blue accent used sparingly. Every
+ * admin stylesheet reads these; admin/ui.css builds the shared
+ * components (shell, page header, buttons, cards, badges, fields,
+ * tables, notices) from them.
+ *
+ * Light is the default. Dark applies when the OS prefers it (unless the
+ * user picked light), or when the user picked dark. The two dark blocks
+ * must stay identical.
+ */
 :root {
-    /* Layout & System */
-    --dashboard-sidebar-width: 160px;
-    --dashboard-sidebar-collapsed-width: 64px;
-    --dashboard-topbar-height: 37px;
-    --dashboard-transition: 0.1s ease;
-    --dashboard-font-size: 12px;
-    --dashboard-line-height: 1.5;
-    --dashboard-radius: 6px;
-    --dashboard-focus-ring: 0 0 0 3px rgba( 59, 110, 246, 0.35 );
+	/* Type */
+	--dashboard-font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--dashboard-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+	--dashboard-font-size: 13px;
+	--dashboard-font-size-sm: 12px;
+	--dashboard-font-size-lg: 15px;
+	--dashboard-line-height: 1.55;
 
-    /* Core Surfaces & Text (Light Default) */
-    --dashboard-bg: #f4f5f7;
-    --dashboard-surface: #ffffff;
-    --dashboard-border: #e2e4e9;
-    --dashboard-text: #1f2430;
-    --dashboard-text-muted: #6b7280;
-    --dashboard-hover-bg: #eef1f6;
-    --dashboard-shadow: 0 1px 3px rgba( 0, 0, 0, 0.08 );
+	/* Layout & system */
+	--dashboard-sidebar-width: 232px;
+	--dashboard-sidebar-collapsed-width: 60px;
+	--dashboard-topbar-height: 52px;
+	--dashboard-content-padding: 28px;
+	--dashboard-content-max: 1280px;
+	--dashboard-transition: 0.15s ease;
+	--dashboard-radius-sm: 6px;
+	--dashboard-radius: 8px;
+	--dashboard-radius-lg: 12px;
+	--dashboard-control-height: 34px;
+	--dashboard-focus-ring: 0 0 0 3px rgba( 47, 91, 234, 0.22 );
 
-    /* Accent Palette */
-    --dashboard-accent: #3b6ef6;
-    --dashboard-accent-contrast: #ffffff;
-    --dashboard-accent-purple: #4928be;
-    --dashboard-accent-purple-soft: #896eeb;
-    --dashboard-accent-indigo: #6366f1;
-    --dashboard-accent-indigo-strong: #4f46e5;
-    --dashboard-accent-cyan: #06b6d4;
-    --dashboard-accent-sky: #0ea5e9;
+	/* Surfaces & text */
+	--dashboard-bg: #f6f7f9;
+	--dashboard-surface: #ffffff;
+	--dashboard-surface-subtle: #fafafb;
+	--dashboard-border: #e6e8ec;
+	--dashboard-border-strong: #d3d7de;
+	--dashboard-text: #16181d;
+	--dashboard-text-muted: #687080;
+	--dashboard-text-subtle: #9aa1ad;
+	--dashboard-hover-bg: #f1f3f6;
+	--dashboard-shadow: 0 1px 2px rgba( 16, 24, 40, 0.04 );
+	--dashboard-shadow-lg: 0 12px 32px -8px rgba( 16, 24, 40, 0.14 ), 0 2px 6px rgba( 16, 24, 40, 0.05 );
 
-    /* Status Colors */
-    --dashboard-danger: #d33f3f;
-    --dashboard-danger-bg: #fdecea;
-    --dashboard-danger-text: #8a1f1f;
-    --dashboard-success: #2f9e58;
-    --dashboard-success-bg: #dcfce7;
-    --dashboard-success-text: #166534;
-    --dashboard-warning: #b8860b;
-    --dashboard-warning-bg: #fff8e5;
-    --dashboard-warning-text: #6b5500;
-    --dashboard-info-bg: #dbeafe;
-    --dashboard-info-text: #1e40af;
+	/* Accent */
+	--dashboard-accent: #2f5bea;
+	--dashboard-accent-hover: #2449c7;
+	--dashboard-accent-soft: #eef2fe;
+	--dashboard-accent-contrast: #ffffff;
+	--dashboard-accent-purple: #5b3fd1;
+	--dashboard-accent-purple-soft: #8f78ea;
+	--dashboard-accent-indigo: #5b5fe8;
+	--dashboard-accent-indigo-strong: #4a46d6;
+	--dashboard-accent-cyan: #0a9fbd;
+	--dashboard-accent-sky: #0b8fd0;
 
-    /* Overlays & Effects */
-    --dashboard-surface-overlay: rgba( 255, 255, 255, 0.85 );
-    --dashboard-surface-highlight: rgba( 255, 255, 255, 0.4 );
-    --dashboard-scrim: rgba( 0, 0, 0, 0.4 );
-    
-    /* Disabled Input Surface & Text */
-    --dashboard-disabled-bg: #eaecef;
-    --dashboard-disabled-text: #9ca3af;
-    --dashboard-disabled-border: #d1d5db;
+	/* Status */
+	--dashboard-danger: #d03b3b;
+	--dashboard-danger-bg: #fdf0ef;
+	--dashboard-danger-text: #96241f;
+	--dashboard-success: #23915a;
+	--dashboard-success-bg: #ebf8f0;
+	--dashboard-success-text: #15653c;
+	--dashboard-warning: #b7791f;
+	--dashboard-warning-bg: #fdf6e7;
+	--dashboard-warning-text: #7a4e0c;
+	--dashboard-info-bg: #edf3fe;
+	--dashboard-info-text: #1f4fb8;
+
+	/* Overlays */
+	--dashboard-surface-overlay: rgba( 255, 255, 255, 0.86 );
+	--dashboard-surface-highlight: rgba( 255, 255, 255, 0.4 );
+	--dashboard-scrim: rgba( 15, 18, 25, 0.42 );
+
+	/* Disabled */
+	--dashboard-disabled-bg: #f1f2f4;
+	--dashboard-disabled-text: #a3a9b4;
+	--dashboard-disabled-border: #e1e4e9;
 }
 
-/* 1. AUTO: Respect OS Dark Preference (Unless Explicitly Overridden to Light) */
-@media (prefers-color-scheme: dark) {
-    html:not([data-theme="light"]) {
-        --dashboard-focus-ring: 0 0 0 3px rgba( 109, 147, 255, 0.4 );
-        --dashboard-bg: #14161c;
-        --dashboard-surface: #1b1e27;
-        --dashboard-border: #2a2e3a;
-        --dashboard-text: #e6e8ee;
-        --dashboard-text-muted: #9aa0ae;
-        --dashboard-hover-bg: #232733;
-        --dashboard-shadow: 0 1px 3px rgba( 0, 0, 0, 0.4 );
+/* Dark, from the OS preference (unless the user picked light). Keep in step with the block below. */
+@media ( prefers-color-scheme: dark ) {
+	html:not( [data-theme="light"] ) {
+		--dashboard-focus-ring: 0 0 0 3px rgba( 122, 156, 255, 0.28 );
 
-        --dashboard-accent: #6d93ff;
-        --dashboard-accent-contrast: #0f1117;
-        --dashboard-accent-purple: #9c8cf0;
-        --dashboard-accent-purple-soft: #b5a4ff;
-        --dashboard-accent-indigo: #818cf8;
-        --dashboard-accent-indigo-strong: #a5b4fc;
-        --dashboard-accent-cyan: #22d3ee;
-        --dashboard-accent-sky: #38bdf8;
+		--dashboard-bg: #0f1115;
+		--dashboard-surface: #16181d;
+		--dashboard-surface-subtle: #1a1d23;
+		--dashboard-border: #262a32;
+		--dashboard-border-strong: #343944;
+		--dashboard-text: #e8eaef;
+		--dashboard-text-muted: #9aa1ae;
+		--dashboard-text-subtle: #6c7381;
+		--dashboard-hover-bg: #1e2128;
+		--dashboard-shadow: 0 1px 2px rgba( 0, 0, 0, 0.3 );
+		--dashboard-shadow-lg: 0 16px 40px -8px rgba( 0, 0, 0, 0.6 ), 0 2px 6px rgba( 0, 0, 0, 0.3 );
 
-        --dashboard-danger: #e5645f;
-        --dashboard-danger-bg: #3a1f22;
-        --dashboard-danger-text: #f5a8a4;
-        --dashboard-success: #4cbf7a;
-        --dashboard-success-bg: #1d3327;
-        --dashboard-success-text: #7fe0ab;
-        --dashboard-warning: #d6a03c;
-        --dashboard-warning-bg: #3a331a;
-        --dashboard-warning-text: #e8c473;
-        --dashboard-info-bg: #1c2c46;
-        --dashboard-info-text: #93c1fb;
+		--dashboard-accent: #7a9cff;
+		--dashboard-accent-hover: #9bb5ff;
+		--dashboard-accent-soft: #1b2440;
+		--dashboard-accent-contrast: #0c0f16;
+		--dashboard-accent-purple: #a594f2;
+		--dashboard-accent-purple-soft: #bcaeff;
+		--dashboard-accent-indigo: #8d93f7;
+		--dashboard-accent-indigo-strong: #aab2fb;
+		--dashboard-accent-cyan: #3fcfe6;
+		--dashboard-accent-sky: #4cc0f5;
 
-        --dashboard-surface-overlay: rgba( 27, 30, 39, 0.85 );
-        --dashboard-surface-highlight: rgba( 255, 255, 255, 0.05 );
-        --dashboard-scrim: rgba( 0, 0, 0, 0.6 );
+		--dashboard-danger: #ec6b66;
+		--dashboard-danger-bg: #2c1819;
+		--dashboard-danger-text: #f6aca8;
+		--dashboard-success: #4cc285;
+		--dashboard-success-bg: #142a1f;
+		--dashboard-success-text: #86e0b1;
+		--dashboard-warning: #e0a948;
+		--dashboard-warning-bg: #2c2414;
+		--dashboard-warning-text: #efc979;
+		--dashboard-info-bg: #16233b;
+		--dashboard-info-text: #9cc1fb;
 
-        --dashboard-disabled-bg: #181a20;
-        --dashboard-disabled-text: #525866;
-        --dashboard-disabled-border: #232732;
-    }
+		--dashboard-surface-overlay: rgba( 22, 24, 29, 0.86 );
+		--dashboard-surface-highlight: rgba( 255, 255, 255, 0.05 );
+		--dashboard-scrim: rgba( 0, 0, 0, 0.62 );
+
+		--dashboard-disabled-bg: #1a1c21;
+		--dashboard-disabled-text: #5a606c;
+		--dashboard-disabled-border: #24272e;
+	}
 }
 
-/* 2. MANUAL OVERRIDE: Explicit Dark Selection */
+/* Dark, picked by the user. Keep in step with the block above. */
 html[data-theme="dark"] {
-    --dashboard-focus-ring: 0 0 0 3px rgba( 109, 147, 255, 0.4 );
-    --dashboard-bg: #14161c;
-    --dashboard-surface: #1b1e27;
-    --dashboard-border: #2a2e3a;
-    --dashboard-text: #e6e8ee;
-    --dashboard-text-muted: #9aa0ae;
-    --dashboard-hover-bg: #232733;
-    --dashboard-shadow: 0 1px 3px rgba( 0, 0, 0, 0.4 );
+	--dashboard-focus-ring: 0 0 0 3px rgba( 122, 156, 255, 0.28 );
 
-    --dashboard-accent: #6d93ff;
-    --dashboard-accent-contrast: #0f1117;
-    --dashboard-accent-purple: #9c8cf0;
-    --dashboard-accent-purple-soft: #b5a4ff;
-    --dashboard-accent-indigo: #818cf8;
-    --dashboard-accent-indigo-strong: #a5b4fc;
-    --dashboard-accent-cyan: #22d3ee;
-    --dashboard-accent-sky: #38bdf8;
+	--dashboard-bg: #0f1115;
+	--dashboard-surface: #16181d;
+	--dashboard-surface-subtle: #1a1d23;
+	--dashboard-border: #262a32;
+	--dashboard-border-strong: #343944;
+	--dashboard-text: #e8eaef;
+	--dashboard-text-muted: #9aa1ae;
+	--dashboard-text-subtle: #6c7381;
+	--dashboard-hover-bg: #1e2128;
+	--dashboard-shadow: 0 1px 2px rgba( 0, 0, 0, 0.3 );
+	--dashboard-shadow-lg: 0 16px 40px -8px rgba( 0, 0, 0, 0.6 ), 0 2px 6px rgba( 0, 0, 0, 0.3 );
 
-    --dashboard-danger: #e5645f;
-    --dashboard-danger-bg: #3a1f22;
-    --dashboard-danger-text: #f5a8a4;
-    --dashboard-success: #4cbf7a;
-    --dashboard-success-bg: #1d3327;
-    --dashboard-success-text: #7fe0ab;
-    --dashboard-warning: #d6a03c;
-    --dashboard-warning-bg: #3a331a;
-    --dashboard-warning-text: #e8c473;
-    --dashboard-info-bg: #1c2c46;
-    --dashboard-info-text: #93c1fb;
+	--dashboard-accent: #7a9cff;
+	--dashboard-accent-hover: #9bb5ff;
+	--dashboard-accent-soft: #1b2440;
+	--dashboard-accent-contrast: #0c0f16;
+	--dashboard-accent-purple: #a594f2;
+	--dashboard-accent-purple-soft: #bcaeff;
+	--dashboard-accent-indigo: #8d93f7;
+	--dashboard-accent-indigo-strong: #aab2fb;
+	--dashboard-accent-cyan: #3fcfe6;
+	--dashboard-accent-sky: #4cc0f5;
 
-    --dashboard-surface-overlay: rgba( 27, 30, 39, 0.85 );
-    --dashboard-surface-highlight: rgba( 255, 255, 255, 0.05 );
-    --dashboard-scrim: rgba( 0, 0, 0, 0.6 );
+	--dashboard-danger: #ec6b66;
+	--dashboard-danger-bg: #2c1819;
+	--dashboard-danger-text: #f6aca8;
+	--dashboard-success: #4cc285;
+	--dashboard-success-bg: #142a1f;
+	--dashboard-success-text: #86e0b1;
+	--dashboard-warning: #e0a948;
+	--dashboard-warning-bg: #2c2414;
+	--dashboard-warning-text: #efc979;
+	--dashboard-info-bg: #16233b;
+	--dashboard-info-text: #9cc1fb;
 
-    --dashboard-disabled-bg: #181a20;
-    --dashboard-disabled-text: #525866;
-    --dashboard-disabled-border: #232732;
-}
+	--dashboard-surface-overlay: rgba( 22, 24, 29, 0.86 );
+	--dashboard-surface-highlight: rgba( 255, 255, 255, 0.05 );
+	--dashboard-scrim: rgba( 0, 0, 0, 0.62 );
 
-/* 3. MANUAL OVERRIDE: Explicit Light Selection */
-html[data-theme="light"] {
-    --dashboard-bg: #f4f5f7;
-    --dashboard-surface: #ffffff;
-    --dashboard-border: #e2e4e9;
-    --dashboard-text: #1f2430;
-    --dashboard-text-muted: #6b7280;
-    --dashboard-hover-bg: #eef1f6;
-    --dashboard-shadow: 0 1px 3px rgba( 0, 0, 0, 0.08 );
-    --dashboard-disabled-bg: #eaecef;
-    --dashboard-disabled-text: #9ca3af;
-    --dashboard-disabled-border: #d1d5db;
+	--dashboard-disabled-bg: #1a1c21;
+	--dashboard-disabled-text: #5a606c;
+	--dashboard-disabled-border: #24272e;
 }

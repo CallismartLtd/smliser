@@ -19,6 +19,20 @@
 <div class="smliser-admin-page smliser-modules" id="smliser-modules" data-module-kind="extension">
 	<?php smliser_print_admin_content_header( $menu_args ); ?>
 
+	<div class="smliser-page-intro">
+		<div>
+			<h1 class="smliser-page-title"><?php smliser_esc_html_e( 'Extensions' ); ?></h1>
+			<p class="smliser-page-lead"><?php smliser_esc_html_e( 'Extensions add features to this installation. An enabled extension\'s PHP runs on every request, so enable only extensions you trust; changes apply from the next request.' ); ?></p>
+		</div>
+
+		<?php if ( 'upload' !== $section ) : ?>
+			<div class="smliser-modules-toolbar-actions">
+				<button type="button" class="smliser-btn" data-module-page-action="check"><i class="ti ti-refresh"></i> <?php smliser_esc_html_e( 'Check for updates' ); ?></button>
+				<button type="button" class="smliser-btn smliser-btn-ghost" data-module-page-action="publish" data-confirm="<?php smliser_esc_attr_e( 'Publish every installed extension\'s assets in the public folder again?' ); ?>"><i class="ti ti-world-upload"></i> <?php smliser_esc_html_e( 'Republish assets' ); ?></button>
+			</div>
+		<?php endif; ?>
+	</div>
+
 	<?php if ( 'upload' === $section ) :
 		$form_fields	= [
 			[
@@ -86,55 +100,23 @@
 				]
 			],
 		];
-	
-	
+
+		$upload_title = smliser__( 'Upload an extension' );
+		$upload_lead  = smliser__( 'Install an extension from a package file. Signed packages are verified; add the checksums and signature files beside it.' );
+
+		include __DIR__ . '/upload.php';
 		?>
-		<form class="smliser-form-container" data-module-form="upload" enctype="multipart/form-data">
-
-			<div class="smliser-flex-form">
-				<?php foreach ( $form_fields as $field ) : ?>
-					<?php if ( 'checkbox' !== $field['input']['type'] ) : ?>
-						<?php smliser_render_input_field( $field ); ?>
-					<?php endif; ?>
-				<?php endforeach; ?>
-			</div>
-
-			<div class="smliser-form-row" style="gap: 20px;">
-				<?php foreach ( $form_fields as $field ) : ?>
-					<?php if ( 'checkbox' === $field['input']['type'] ) : ?>
-						<span class="smliser-form-row">
-							<?php smliser_render_field_help_icon( $field['help'], $field['input']['name'] ); ?>
-							<?php smliser_render_toggle_switch( $field['input'] ); ?>
-						</span>
-					<?php endif; ?>
-				<?php endforeach; ?>
-			</div>
-
-			<button type="submit" class="smliser-btn smliser-btn-glass">
-				<i class="ti ti-upload"></i> <?php smliser_esc_html_e( 'Upload and install' ); ?>
-			</button>
-
-		</form>
-	<?php else : ?>
-		<div class="smliser-modules-toolbar">
-			<p class="smliser-section-description">
-				<i class="ti ti-info-circle"></i>
-				<?php smliser_esc_html_e( 'Extensions add features to this installation. An enabled extension\'s PHP runs on every request, so enable only extensions you trust; changes apply from the next request.' ); ?>
-			</p>
-			<div class="smliser-modules-toolbar-actions">
-				<button type="button" class="smliser-btn smliser-btn-glass" data-module-page-action="check"><i class="ti ti-refresh"></i> <?php smliser_esc_html_e( 'Check for updates' ); ?></button>
-				<button type="button" class="smliser-btn smliser-btn-glass" data-module-page-action="publish" data-confirm="<?php smliser_esc_attr_e( 'Publish every installed extension\'s assets in the public folder again?' ); ?>"><i class="ti ti-world-upload"></i> <?php smliser_esc_html_e( 'Republish assets' ); ?></button>
-			</div>
+	<?php elseif ( [] === $cards ) : ?>
+		<div class="smliser-empty-state">
+			<i class="ti ti-puzzle"></i>
+			<strong><?php smliser_esc_html_e( 'No extensions yet' ); ?></strong>
+			<p><?php smliser_esc_html_e( 'No extension is installed. Upload a package, or install one from the marketplace.' ); ?></p>
 		</div>
-
-		<?php if ( [] === $cards ) : ?>
-			<p class="smliser-modules-empty"><i class="ti ti-mood-empty"></i> <?php smliser_esc_html_e( 'No extension is installed. Upload a package, or install one from the marketplace.' ); ?></p>
-		<?php else : ?>
-			<div class="smliser-module-grid">
-				<?php foreach ( $cards as $card ) : ?>
-					<?php include __DIR__ . '/card.php'; ?>
-				<?php endforeach; ?>
-			</div>
-		<?php endif; ?>
+	<?php else : ?>
+		<div class="smliser-module-grid">
+			<?php foreach ( $cards as $card ) : ?>
+				<?php include __DIR__ . '/card.php'; ?>
+			<?php endforeach; ?>
+		</div>
 	<?php endif; ?>
 </div>

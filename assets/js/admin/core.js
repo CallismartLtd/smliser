@@ -630,14 +630,11 @@
 			return;
 		}
 
-		const mobile = window.matchMedia( '(min-width: 19px) and (max-width: 600px)' );
+		// The header is sticky inside the content area, which is what scrolls.
+		const scroller = adminNav.closest( '.dashboard-content' ) || document.scrollingElement;
 
-		document.addEventListener( 'scroll', () => {
-			adminNav.classList.toggle( 'is-scrolled', window.scrollY > 0 );
-
-			if ( mobile.matches ) {
-				adminNav.style.top = window.scrollY > 20 ? '0' : '35px';
-			}
+		scroller.addEventListener( 'scroll', () => {
+			adminNav.classList.toggle( 'is-scrolled', scroller.scrollTop > 0 );
 		}, { passive: true } );
 	}
 

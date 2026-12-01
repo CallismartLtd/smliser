@@ -222,7 +222,7 @@ class ModulesPage implements AdminPageInterface {
 					slug: $slug,
 					name: $slug,
 					description: $theme->getMessage(),
-					badges: [ [ 'Broken', 'danger' ] ],
+					badges: [ [ smliser__( 'Broken' ), 'danger' ] ],
 					meta: $this->record_meta( $record ),
 					actions: [ $this->action( 'remove', smliser__( 'Remove' ), 'ti ti-trash', \sprintf( smliser__( 'Remove the broken theme "%s" and its files?' ), $slug ), true ) ]
 				);
@@ -256,7 +256,7 @@ class ModulesPage implements AdminPageInterface {
 					name: $slug,
 					kind: 'extension',
 					description: $extension->getMessage(),
-					badges: [ [ 'Broken', 'danger' ] ],
+					badges: [ [ smliser__( 'Broken' ), 'danger' ] ],
 					meta: $this->record_meta( $record ),
 					actions: $this->extensions->is_enabled( $slug )
 						? [ $this->action( 'disable', smliser__( 'Disable' ), 'ti ti-player-pause', \sprintf( smliser__( 'Disable the broken extension "%s"?' ), $slug ) ) ]
@@ -399,7 +399,7 @@ class ModulesPage implements AdminPageInterface {
 		$actions  = [];
 
 		if ( $is_on ) {
-			$badges[] = [ 'Active', 'active' ];
+			$badges[] = [ smliser__( 'Active' ), 'active' ];
 		}
 
 		if ( null !== $parent ) {
@@ -462,9 +462,9 @@ class ModulesPage implements AdminPageInterface {
 		$meta       = '' !== $extension->author ? [ [ 'ti ti-user', $extension->author ] ] : [];
 
 		if ( $enabled ) {
-			$badges[] = null === $skipped ? [ 'Enabled', 'active' ] : [ smliser__( 'Not loading' ), 'danger' ];
+			$badges[] = null === $skipped ? [ smliser__( 'Enabled' ), 'active' ] : [ smliser__( 'Not loading' ), 'danger' ];
 		} else {
-			$badges[] = [ 'Disabled', 'muted' ];
+			$badges[] = [ smliser__( 'Disabled' ), 'muted' ];
 		}
 
 		if ( ! $supported ) {

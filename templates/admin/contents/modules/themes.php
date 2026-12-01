@@ -21,11 +21,25 @@ $fallback = $recorded !== $active;
 <div class="smliser-admin-page smliser-modules" id="smliser-modules" data-module-kind="theme">
 	<?php smliser_print_admin_content_header( $menu_args ); ?>
 
+	<div class="smliser-page-intro">
+		<div>
+			<h1 class="smliser-page-title"><?php smliser_esc_html_e( 'Themes' ); ?></h1>
+			<p class="smliser-page-lead"><?php smliser_esc_html_e( 'Themes change how the public pages look.' ); ?></p>
+		</div>
+
+		<?php if ( 'upload' !== $section ) : ?>
+			<div class="smliser-modules-toolbar-actions">
+				<button type="button" class="smliser-btn" data-module-page-action="check"><i class="ti ti-refresh"></i> <?php smliser_esc_html_e( 'Check for updates' ); ?></button>
+				<button type="button" class="smliser-btn smliser-btn-ghost" data-module-page-action="publish" data-confirm="<?php smliser_esc_attr_e( 'Publish every installed theme\'s assets in the public folder again?' ); ?>"><i class="ti ti-world-upload"></i> <?php smliser_esc_html_e( 'Republish assets' ); ?></button>
+			</div>
+		<?php endif; ?>
+	</div>
+
 	<?php if ( 'upload' === $section ) :
 		$form_fields	= [
 			[
 				'label'	=> smliser__( 'Package (.zip)' ),
-				'help'	=> '',
+				'help'	=> smliser__( 'A zip holding the theme: theme.json, templates/ and an optional assets/. A package whose top folder has another name is rearranged on upload.' ),
 				'input'	=> [
 					'type'	=> 'file',
 					'name'	=> 'package',
@@ -88,50 +102,19 @@ $fallback = $recorded !== $active;
 				]
 			],
 		];
-	
-	
+
+		$upload_title = smliser__( 'Upload a theme' );
+		$upload_lead  = smliser__( 'Install a theme from a package file. Signed packages are verified; add the checksums and signature files beside it.' );
+
+		include __DIR__ . '/upload.php';
 		?>
-		<form class="smliser-form-container" data-module-form="upload" enctype="multipart/form-data">
-
-			<div class="smliser-flex-form">
-				<?php foreach ( $form_fields as $field ) : ?>
-					<?php if ( 'checkbox' !== $field['input']['type'] ) : ?>
-						<?php smliser_render_input_field( $field ); ?>
-					<?php endif; ?>
-				<?php endforeach; ?>
-			</div>
-
-			<div class="smliser-form-row" style="gap: 20px;">
-				<?php foreach ( $form_fields as $field ) : ?>
-					<?php if ( 'checkbox' === $field['input']['type'] ) : ?>
-						<span class="smliser-form-row">
-							<?php smliser_render_field_help_icon( $field['help'], $field['input']['name'] ); ?>
-							<?php smliser_render_toggle_switch( $field['input'] ); ?>
-						</span>
-					<?php endif; ?>
-				<?php endforeach; ?>
-			</div>
-
-			<button type="submit" class="smliser-btn smliser-btn-glass">
-				<i class="ti ti-upload"></i> <?php smliser_esc_html_e( 'Upload and install' ); ?>
-			</button>
-
-		</form>
 	<?php else : ?>
-		<div class="smliser-modules-toolbar">
-			<p class="smliser-section-description">
-				<i class="ti <?php echo $fallback ? 'ti-alert-triangle' : 'ti-info-circle'; ?>"></i>
-				<?php if ( $fallback ) : ?>
-					<?php echo escHtml( sprintf( smliser__( 'The active theme "%s" cannot be used, so the default theme renders the public pages. The error log says why.' ), $recorded ) ); ?>
-				<?php else : ?>
-					<?php smliser_esc_html_e( 'Themes change how the public pages look.' ); ?>
-				<?php endif; ?>
-			</p>
-			<div class="smliser-modules-toolbar-actions">
-				<button type="button" class="smliser-btn smliser-btn-glass" data-module-page-action="check"><i class="ti ti-refresh"></i> <?php smliser_esc_html_e( 'Check for updates' ); ?></button>
-				<button type="button" class="smliser-btn smliser-btn-glass" data-module-page-action="publish" data-confirm="<?php smliser_esc_attr_e( 'Publish every installed theme\'s assets in the public folder again?' ); ?>"><i class="ti ti-world-upload"></i> <?php smliser_esc_html_e( 'Republish assets' ); ?></button>
+		<?php if ( $fallback ) : ?>
+			<div class="notice notice-warning">
+				<i class="ti ti-alert-triangle"></i>
+				<p><?php echo escHtml( sprintf( /* translators: %s: theme slug. */ smliser__( 'The active theme "%s" cannot be used, so the default theme renders the public pages. The error log says why.' ), $recorded ) ); ?></p>
 			</div>
-		</div>
+		<?php endif; ?>
 
 		<div class="smliser-module-grid">
 			<?php foreach ( $cards as $card ) : ?>

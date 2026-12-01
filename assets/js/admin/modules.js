@@ -408,7 +408,7 @@
 			card.append( footer );
 		}
 
-		const button = el( 'button', 'smliser-btn smliser-btn-glass' );
+		const button = el( 'button', 'smliser-btn smliser-btn-sm smliser-btn-primary' );
 
 		button.type                 = 'button';
 		button.dataset.moduleAction = 'install';
@@ -629,7 +629,7 @@
 		if ( 0 === modules.length ) {
 			results.replaceChildren( messageNode(
 				'ti ti-mood-empty',
-				'' === state.search ? smliserI18n.sprintf( smliserI18n.__( 'The marketplace publishes no %ss yet.' ), kind ) : smliserI18n.sprintf( smliserI18n.__( 'No %1$s matches "%2$s".' ), kind, state.search )
+				emptyMessage( kind, state.search )
 			) );
 			return;
 		}
@@ -669,7 +669,7 @@
 	 * @return {Object}
 	 */
 	function marketplaceCard( kind, module ) {
-		const badges  = [ [ kind.charAt( 0 ).toUpperCase() + kind.slice( 1 ), 'muted' ] ];
+		const badges  = [ [ 'theme' === kind ? smliserI18n.__( 'Theme' ) : smliserI18n.__( 'Extension' ), 'muted' ] ];
 		const actions = [];
 		const paid    = true === module.paid;
 
@@ -791,7 +791,7 @@
 			const footer = el( 'footer', 'smliser-module-card-actions' );
 
 			card.actions.forEach( ( action ) => {
-				const button = el( 'button', 'smliser-btn smliser-btn-glass' + ( action.danger ? ' smliser-module-action--danger' : '' ) );
+				const button = el( 'button', 'smliser-btn smliser-btn-sm' + actionClass( action ) );
 
 				button.type = 'button';
 				button.dataset.moduleAction = action.action;
@@ -1003,7 +1003,7 @@
 				}
 
 				const failure = el( 'div', 'smliser-module-preview-state smliser-module-preview-error' );
-				const retry   = el( 'button', 'smliser-btn smliser-btn-glass' );
+				const retry   = el( 'button', 'smliser-btn smliser-btn-sm' );
 
 				failure.setAttribute( 'role', 'alert' );
 				failure.append( el( 'p', '', smliserI18n.sprintf(
@@ -1323,13 +1323,49 @@
 	 * @return {HTMLButtonElement}
 	 */
 	function pageButton( icon, label, paged, goTo, before ) {
-		const button = el( 'button', 'smliser-btn smliser-btn-glass' );
+		const button = el( 'button', 'smliser-btn smliser-btn-sm' );
 
 		button.type = 'button';
 		button.append( ...( before ? [ el( 'i', icon ), ` ${ label }` ] : [ `${ label } `, el( 'i', icon ) ] ) );
 		button.addEventListener( 'click', () => goTo( paged ) );
 
 		return button;
+	}
+
+	/**
+	 * What the marketplace list says when it has nothing to show.
+	 *
+	 * @param {string} kind   "theme" or "extension".
+	 * @param {string} search The search term; empty for none.
+	 * @return {string}
+	 */
+	function emptyMessage( kind, search ) {
+		if ( '' === search ) {
+			return 'theme' === kind
+				? smliserI18n.__( 'The marketplace publishes no themes yet.' )
+				: smliserI18n.__( 'The marketplace publishes no extensions yet.' );
+		}
+
+		return 'theme' === kind
+			/* translators: %s: search term */
+			? smliserI18n.sprintf( smliserI18n.__( 'No theme matches "%s".' ), search )
+			/* translators: %s: search term */
+			: smliserI18n.sprintf( smliserI18n.__( 'No extension matches "%s".' ), search );
+	}
+
+	/**
+	 * The button class of a card action, as card.php gives it: the main
+	 * action (activate, enable, install) is primary, removing is danger.
+	 *
+	 * @param {{action: string, danger: boolean}} action
+	 * @return {string} Leading space included; empty for a plain button.
+	 */
+	function actionClass( action ) {
+		if ( action.danger ) {
+			return ' smliser-btn-danger';
+		}
+
+		return [ 'activate', 'enable', 'install' ].includes( action.action ) ? ' smliser-btn-primary' : '';
 	}
 
 	/**

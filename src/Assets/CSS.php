@@ -52,6 +52,13 @@ final class CSS {
 				'media-type' => 'all',
 				'category'   => AssetsManager::CATEGORY_ADMIN_DASHBOARD
 			],
+			'admin-ui' => [
+				'url'          => $this->urlmanager->assets_url( sprintf( 'css/admin/ui%s.css', $suffix ) ),
+				'dependencies' => [ 'admin-styles', 'form-styles', 'modal' ],
+				'version'      => SMLISER_VER,
+				'media-type'   => 'all',
+				'category'     => AssetsManager::CATEGORY_ADMIN_DASHBOARD
+			],
 			'core-admin' => [
 				'url'          => $this->urlmanager->assets_url( sprintf( 'css/admin/core%s.css', $suffix ) ),
 				'dependencies' => [

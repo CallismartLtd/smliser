@@ -1,34 +1,18 @@
 /**
- * Modules pages (Themes, Marketplace; Extensions to come).
+ * Modules pages: Themes, Extensions and the Marketplace.
  *
- * One module card for every kind of module and every page, so installed
- * themes, extensions and the marketplace look alike. Colors come from the
- * admin design tokens (variables.css), so light and dark follow the admin.
+ * Built from the shared admin components (admin/ui.css: page header,
+ * .smliser-page-intro, .smliser-btn, .smliser-pill, .smliser-empty-state)
+ * and the design tokens (variables.css), so light and dark follow the
+ * admin. One module card for every kind of module and every page: card.php
+ * draws installed modules, modules.js buildCard() draws marketplace ones.
  */
-#smliser-modules {
-    margin-left: 0;
-    margin-right: 0;
-}
 
 /*
-|---------
-| TOOLBAR
-|---------
+|-------------
+| PAGE LAYOUT
+|-------------
 */
-
-.smliser-modules-toolbar {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 12px 24px;
-	margin-bottom: 20px;
-}
-
-.smliser-modules-toolbar .smliser-section-description {
-	flex: 1 1 320px;
-	margin: 0;
-}
 
 .smliser-modules-toolbar-actions {
 	display: flex;
@@ -36,16 +20,68 @@
 	gap: 8px;
 }
 
+.smliser-modules .notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.smliser-modules .notice > i {
+	margin-top: 2px;
+	font-size: 15px;
+}
+
+/* Marketplace: search, and the trust note beside it. */
+.smliser-modules-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 20px;
+	margin-bottom: 20px;
+}
+
 .smliser-modules-search {
 	display: flex;
 	flex: 1 1 360px;
 	gap: 8px;
-	max-width: 520px;
+	max-width: 480px;
 }
 
-.smliser-modules-search input[type="search"] {
+.smliser-modules-search-field {
+	position: relative;
 	flex: 1;
 	min-width: 0;
+}
+
+.smliser-modules-search-field > i {
+	position: absolute;
+	top: 50%;
+	left: 10px;
+	color: var( --dashboard-text-subtle );
+	font-size: 15px;
+	transform: translateY( -50% );
+	pointer-events: none;
+}
+
+/* As specific as the shared field rule (admin/ui.css), so the icon keeps its room. */
+.smliser-modules .smliser-modules-search .smliser-modules-search-field input[type="search"]:not( [type="checkbox"] ) {
+	width: 100%;
+	padding-left: 32px;
+}
+
+.smliser-modules-trust {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size-sm );
+}
+
+.smliser-modules-trust i {
+	color: var( --dashboard-success );
+	font-size: 15px;
 }
 
 /*
@@ -56,82 +92,111 @@
 
 .smliser-module-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	grid-template-columns: repeat( auto-fill, minmax( 300px, 1fr ) );
 	gap: 16px;
 }
 
+/* Loading, empty and error messages in the place of the grid. */
 .smliser-modules-empty {
 	display: flex;
+	flex-direction: column;
 	align-items: center;
-	gap: 8px;
-	padding: 32px 20px;
-	border: 1px dashed var(--dashboard-border);
-	border-radius: 10px;
-	color: var(--dashboard-text-muted);
-	justify-content: center;
+	gap: 10px;
+	margin: 0;
+	padding: 56px 24px;
+	border: 1px dashed var( --dashboard-border-strong );
+	border-radius: var( --dashboard-radius-lg );
+	color: var( --dashboard-text-muted );
+	text-align: center;
+}
+
+.smliser-modules-empty > i {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: var( --dashboard-hover-bg );
+	font-size: 22px;
 }
 
 .smliser-modules-pagination {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 16px;
+	gap: 12px;
 	margin-top: 24px;
-	color: var(--dashboard-text-muted);
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size-sm );
 }
 
 /*
 |-------------
 | MODULE CARD
 |-------------
+| Media and heading side by side, then badges, description, meta and the
+| status line; the actions sit in a footer pinned to the bottom, so cards in
+| a row line up whatever their text.
 */
 
 .smliser-module-card {
 	display: grid;
-	grid-template-columns: 64px minmax(0, 1fr);
-	grid-template-rows: 1fr auto;
-	gap: 14px 16px;
-	padding: 18px;
-	border: 1px solid var(--dashboard-border);
-	border-radius: 12px;
-	background: var(--dashboard-surface);
-	box-shadow: var(--dashboard-shadow);
-	color: var(--dashboard-text);
+	grid-template-columns: 44px minmax( 0, 1fr );
+	grid-template-rows: auto 1fr auto;
+	grid-template-areas:
+		"media body"
+		"media body"
+		"actions actions";
+	column-gap: 14px;
+	min-width: 0;
+	padding: 16px;
+	border: 1px solid var( --dashboard-border );
+	border-radius: var( --dashboard-radius-lg );
+	background: var( --dashboard-surface );
+	box-shadow: var( --dashboard-shadow );
+	transition: border-color var( --dashboard-transition ), box-shadow var( --dashboard-transition );
 }
 
+.smliser-module-card:hover {
+	border-color: var( --dashboard-border-strong );
+	box-shadow: var( --dashboard-shadow-lg );
+}
+
+/* The active theme. */
 .smliser-module-card.is-highlighted {
-	border: 0.5px solid;
-	border-color: var(--dashboard-accent);
+	border-color: var( --dashboard-accent );
+	box-shadow: 0 0 0 3px var( --dashboard-accent-soft );
 }
 
 .smliser-module-card-media {
-	width: 64px;
-	height: 64px;
+	grid-area: media;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
 	overflow: hidden;
-	border: 1px solid var(--dashboard-border);
-	border-radius: 12px;
-	background: var(--dashboard-hover-bg);
+	border: 1px solid var( --dashboard-border );
+	border-radius: 10px;
+	background: var( --dashboard-surface-subtle );
 }
 
 .smliser-module-card-media img {
-	display: block;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 }
 
 .smliser-module-card-initial {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 100%;
-	height: 100%;
-	color: var(--dashboard-accent);
-	font-size: 26px;
-	font-weight: 700;
+	color: var( --dashboard-text-muted );
+	font-size: 18px;
+	font-weight: 650;
 }
 
 .smliser-module-card-body {
+	grid-area: body;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
 	min-width: 0;
 }
 
@@ -139,119 +204,272 @@
 	display: flex;
 	align-items: baseline;
 	gap: 8px;
+	min-width: 0;
 }
 
 .smliser-module-card-title {
-	margin: 0;
 	overflow: hidden;
-	font-size: 1rem;
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
 .smliser-module-card-version {
-	color: var(--dashboard-text-muted);
-	font-size: 12px;
+	flex: none;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var( --dashboard-text-subtle );
+	font-family: var( --dashboard-font-mono );
+	font-size: 11.5px;
 }
 
 .smliser-module-card-slug {
-	color: var(--dashboard-text-muted);
-	font-size: 12px;
+	align-self: flex-start;
+	margin-top: -6px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var( --dashboard-text-subtle );
+	font-size: 11.5px;
 }
 
 .smliser-module-card-badges,
 .smliser-module-card-meta {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 6px 10px;
-	margin: 10px 0 0;
+	gap: 6px;
+	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.smliser-module-badge,
-.smliser-module-card-status {
-	padding: 2px 9px;
+/* Badge tones from ModulesPage::card(): active, info, warning, danger, muted. */
+.smliser-module-badge {
+	display: inline-flex;
+	align-items: center;
+	height: 20px;
+	padding: 0 8px;
 	border-radius: 999px;
-	background: var(--dashboard-hover-bg);
-	color: var(--dashboard-text-muted);
-	font-size: 12px;
+	background: var( --dashboard-hover-bg );
+	color: var( --dashboard-text-muted );
+	font-size: 11.5px;
 	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
 }
 
-.smliser-module-badge--active,
-.smliser-module-card-status[data-tone="active"] {
-	background: var(--dashboard-success-bg);
-	color: var(--dashboard-success-text);
+.smliser-module-badge--active {
+	background: var( --dashboard-success-bg );
+	color: var( --dashboard-success-text );
 }
 
-.smliser-module-badge--info,
-.smliser-module-card-status[data-tone="info"] {
-	background: var(--dashboard-info-bg);
-	color: var(--dashboard-info-text);
+.smliser-module-badge--active::before {
+	content: '';
+	width: 6px;
+	height: 6px;
+	margin-right: 6px;
+	border-radius: 50%;
+	background: var( --dashboard-success );
+}
+
+.smliser-module-badge--info {
+	background: var( --dashboard-accent-soft );
+	color: var( --dashboard-accent );
 }
 
 .smliser-module-badge--warning {
-	background: var(--dashboard-warning-bg);
-	color: var(--dashboard-warning-text);
+	background: var( --dashboard-warning-bg );
+	color: var( --dashboard-warning-text );
 }
 
-.smliser-module-badge--danger,
-.smliser-module-card-status[data-tone="danger"] {
-	background: var(--dashboard-danger-bg);
-	color: var(--dashboard-danger-text);
+.smliser-module-badge--danger {
+	background: var( --dashboard-danger-bg );
+	color: var( --dashboard-danger-text );
 }
 
+.smliser-module-card-description {
+	display: -webkit-box;
+	overflow: hidden;
+	margin: 0;
+	color: var( --dashboard-text-muted );
+	line-height: 1.5;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+}
+
+.smliser-module-card-meta {
+	gap: 4px 14px;
+	color: var( --dashboard-text-subtle );
+	font-size: var( --dashboard-font-size-sm );
+}
+
+.smliser-module-card-meta li {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	min-width: 0;
+}
+
+.smliser-module-card-meta i {
+	font-size: 13px;
+}
+
+/* What an action just did, or why it failed (modules.js). */
 .smliser-module-card-status {
-	display: inline-block;
-	margin: 10px 0 0;
-	border-radius: 8px;
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: var( --dashboard-radius-sm );
+	background: var( --dashboard-hover-bg );
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size-sm );
 }
 
 .smliser-module-card-status[hidden] {
 	display: none;
 }
 
-.smliser-module-card-description {
-	display: -webkit-box;
-	margin: 10px 0 0;
-	overflow: hidden;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 3;
-	color: var(--dashboard-text-muted);
-	font-size: 13px;
-	line-height: 1.5;
+.smliser-module-card-status[data-tone="active"] {
+	background: var( --dashboard-success-bg );
+	color: var( --dashboard-success-text );
 }
 
-.smliser-module-card-meta {
-	color: var(--dashboard-text-muted);
-	font-size: 12px;
+.smliser-module-card-status[data-tone="info"] {
+	background: var( --dashboard-accent-soft );
+	color: var( --dashboard-accent );
 }
 
-.smliser-module-card-meta i {
-	margin-right: 2px;
+.smliser-module-card-status[data-tone="danger"] {
+	background: var( --dashboard-danger-bg );
+	color: var( --dashboard-danger-text );
 }
 
 .smliser-module-card-actions {
+	grid-area: actions;
 	display: flex;
 	flex-wrap: wrap;
-	grid-column: 1 / -1;
 	align-items: center;
 	gap: 8px;
+	margin-top: 16px;
 	padding-top: 14px;
-	border-top: 1px solid var(--dashboard-border);
+	border-top: 1px solid var( --dashboard-border );
 }
 
-.smliser-module-action--danger {
-	color: var(--dashboard-danger);
+/* Remove sits apart, at the far end. */
+.smliser-module-card-actions .smliser-btn-danger {
+	margin-left: auto;
 }
 
 .smliser-module-card-link {
-	margin-left: auto;
-	color: var(--dashboard-accent);
-	font-size: 13px;
-	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size-sm );
+	font-weight: 500;
 }
+
+.smliser-module-card-link:hover {
+	color: var( --dashboard-text );
+}
+
+/*
+|--------
+| UPLOAD
+|--------
+*/
+
+.smliser-modules-panel {
+	max-width: 760px;
+	border: 1px solid var( --dashboard-border );
+	border-radius: var( --dashboard-radius-lg );
+	background: var( --dashboard-surface );
+	box-shadow: var( --dashboard-shadow );
+}
+
+.smliser-modules-panel-header {
+	padding: 18px 20px;
+	border-bottom: 1px solid var( --dashboard-border );
+}
+
+.smliser-modules-panel-header h2 {
+	margin: 0;
+	font-size: 15px;
+}
+
+.smliser-modules-panel-header p {
+	margin: 4px 0 0;
+	color: var( --dashboard-text-muted );
+}
+
+.smliser-modules-panel .smliser-form-container {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+.smliser-modules-panel-body {
+	padding: 20px;
+}
+
+.smliser-modules-options {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 8px 0 0;
+	padding: 16px 0 0;
+	border-top: 1px solid var( --dashboard-border );
+}
+
+.smliser-modules-option {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.smliser-modules-option .smliser_toggle-switch-container {
+	flex: none;
+	margin-top: 1px;
+}
+
+.smliser-modules-option-text label {
+	margin: 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.smliser-modules-option-text p {
+	margin: 2px 0 0;
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size-sm );
+}
+
+.smliser-modules-panel-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 14px 20px;
+	border-top: 1px solid var( --dashboard-border );
+	background: var( --dashboard-surface-subtle );
+	border-radius: 0 0 var( --dashboard-radius-lg ) var( --dashboard-radius-lg );
+}
+
+@media ( max-width: 600px ) {
+	.smliser-module-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.smliser-modules-search {
+		max-width: none;
+	}
+}
+
 /* Marketplace module preview (a SmliserModal, drawn by modules.js openPreview()). */
 .smliser-module-preview {
 	display: flex;

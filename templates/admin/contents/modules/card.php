@@ -3,7 +3,8 @@
  * A module card: one installed or published module (a theme or an extension).
  *
  * The same markup for every kind of module and every Modules page, so they
- * look and behave alike. Included by the Modules templates for each card.
+ * look and behave alike. Its main action (activate, enable, install) is the
+ * primary button; removing is a quiet danger button at the far end. Included by the Modules templates for each card.
  * modules.js posts an action button to admin/json/<kind>s/<action> with the
  * card's slug.
  *
@@ -65,10 +66,13 @@
 
 	<?php if ( [] !== $card['actions'] || [] !== $card['links'] ) : ?>
 		<footer class="smliser-module-card-actions">
-			<?php foreach ( $card['actions'] as $action ) : ?>
+			<?php foreach ( $card['actions'] as $action ) :
+				// The main action stands out; removing is quiet and set apart (modules.js actionClass() mirrors this).
+				$action_class = $action['danger'] ? ' smliser-btn-danger' : ( in_array( $action['action'], [ 'activate', 'enable', 'install' ], true ) ? ' smliser-btn-primary' : '' );
+				?>
 				<button
 					type="button"
-					class="smliser-btn smliser-btn-glass<?php echo $action['danger'] ? ' smliser-module-action--danger' : ''; ?>"
+					class="smliser-btn smliser-btn-sm<?php echo escAttr( $action_class ); ?>"
 					data-module-action="<?php echo escAttr( $action['action'] ); ?>"
 					<?php if ( '' !== $action['confirm'] ) : ?>data-confirm="<?php echo escAttr( $action['confirm'] ); ?>"<?php endif; ?>
 					<?php if ( $action['danger'] ) : ?>data-danger="1"<?php endif; ?>

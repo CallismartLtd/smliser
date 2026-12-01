@@ -34,14 +34,24 @@ use SmartLicenseServer\Admin\ContentHandlers\ModulesPage;
 >
 	<?php smliser_print_admin_content_header( $menu_args ); ?>
 
+	<div class="smliser-page-intro">
+		<div>
+			<h1 class="smliser-page-title"><?php smliser_esc_html_e( 'Marketplace' ); ?></h1>
+			<p class="smliser-page-lead"><?php smliser_esc_html_e( 'Themes and extensions from the official marketplace, ready to install.' ); ?></p>
+		</div>
+	</div>
+
 	<div class="smliser-modules-toolbar">
 		<form class="smliser-modules-search" method="get" action="<?php echo escUrl( $page_url ); ?>" role="search" data-marketplace-search>
 			<input type="hidden" name="<?php echo escAttr( ModulesPage::SECTION_VAR ); ?>" value="<?php echo escAttr( $section ); ?>">
-			<input type="search" name="search" class="smliser-form-input" value="<?php echo escAttr( $search ); ?>" placeholder="<?php smliser_esc_attr_e( 'Search by name, slug or author' ); ?>" aria-label="<?php smliser_esc_attr_e( 'Search the marketplace' ); ?>">
-			<button type="submit" class="smliser-btn smliser-btn-glass"><i class="ti ti-search"></i> <?php smliser_esc_html_e( 'Search' ); ?></button>
+			<div class="smliser-modules-search-field">
+				<i class="ti ti-search" aria-hidden="true"></i>
+				<input type="search" name="search" value="<?php echo escAttr( $search ); ?>" placeholder="<?php smliser_esc_attr_e( 'Search by name, slug or author' ); ?>" aria-label="<?php smliser_esc_attr_e( 'Search the marketplace' ); ?>">
+			</div>
+			<button type="submit" class="smliser-btn"><?php smliser_esc_html_e( 'Search' ); ?></button>
 		</form>
-		<p class="smliser-section-description">
-			<i class="ti ti-shield-check"></i>
+		<p class="smliser-modules-trust">
+			<i class="ti ti-shield-check" aria-hidden="true"></i>
 			<?php smliser_esc_html_e( 'Published by the update server and always signed: every package is verified before it is installed.' ); ?>
 		</p>
 	</div>

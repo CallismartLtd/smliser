@@ -55,10 +55,14 @@ class HostingController {
 
 	/**
 	 * Responds to requests to create or update an application.
-	 * 
+	 *
+	 * Creating needs hosted_apps.create, updating hosted_apps.update.
+	 *
 	 * @param Request $request
+	 * @param bool    $create_missing Create the app when the slug given names none (the REST
+	 *                                API's create and upsert); otherwise a slug must name an app.
 	 */
-	public function save_app( Request $request ) {
+	public function save_app( Request $request, bool $create_missing = false ) {
 		try {
 			static::check_permissions( 'hosted_apps.create', 'hosted_apps.update' );
 
@@ -87,6 +91,10 @@ class HostingController {
 			
 			if ( $arg ) {
 				$app = HostedApplicationService::$init_method( $app_type, $arg );
+
+				if ( null === $app && $create_missing && ! $app_id ) {
+					$app = new $app_class;
+				}
 			} else {
 				$app = new $app_class;
 			}
@@ -98,6 +106,9 @@ class HostingController {
 			// The main package is always the latest release: its version only
 			// changes together with a new package (checked before saving).
 			$version_before = $app->exists() ? $app->get_version() : '';
+
+			// The entry check allows either; each case needs its own.
+			static::check_permissions( $app->exists() ? 'hosted_apps.update' : 'hosted_apps.create' );
 
 			static::check_app_ownership( $app );
 
@@ -564,12 +575,15 @@ class HostingController {
 	/**
 	 * Handles application artifact upload.
 	 * 
-	 * @param Request $request The request object.
+	 * @param Request   $request The request object.
+	 * @param bool|null $replace Whether the upload replaces an existing artifact; null infers it from the method (PUT/PATCH replace).
 	 * @return Response
 	 */
-	public function app_artifact_upload( Request $request ) : Response {
+	public function app_artifact_upload( Request $request, ?bool $replace = null ) : Response {
 		try {
-			$is_edit = $request->isPut() || $request->isPatch();
+			// Replacing an existing artifact (edit) or storing a new one. The
+			// admin forms say which by their method; the REST API says it.
+			$is_edit = $replace ?? ( $request->isPut() || $request->isPatch() );
 			
 			if ( $is_edit ) {
 				static::check_permissions( 'hosted_apps.edit_assets' );

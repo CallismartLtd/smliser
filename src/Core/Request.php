@@ -9,7 +9,6 @@ namespace SmartLicenseServer\Core;
 
 use Callismart\RequestParser\Exceptions\ParserException;
 use Callismart\RequestParser\HttpRequestParser;
-use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Utils\SanitizeAwareTrait;
 
 /**
@@ -205,6 +204,24 @@ class Request {
 	 * @param string $method  The HTTP method, defaults to $_SERVER['REQUEST_METHOD'].
 	 * @param string $uri     The request URI, defaults to $_SERVER['REQUEST_URI'].
 	 */
+	/**
+	 * Why the body of a PUT, PATCH or DELETE request could not be read, if it could not.
+	 *
+	 * @var array{code: string, message: string}|null
+	 */
+	protected ?array $body_error = null;
+
+	/**
+	 * Why the request body could not be read (too large or malformed), or null.
+	 *
+	 * Set for PUT, PATCH and DELETE bodies, which PHP does not parse itself.
+	 *
+	 * @return array{code: string, message: string}|null
+	 */
+	public function body_error() : ?array {
+		return $this->body_error;
+	}
+
 	public function __construct( array $params = [], array $headers = [], string $method = '', string $uri = '' ) {
 		$this->startTime	= microtime( true );
 		
@@ -230,7 +247,14 @@ class Request {
 				$this->set_post_data( $result['post'] );
 				$this->set_uploaded_files( $result['files'] );
 			} catch ( ParserException $e ) {
-				throw new Exception( $e->get_error_code(), $e->getMessage(), '', $e );
+				// A body that cannot be read (too large, malformed) must not stop the
+				// request from being built: HttpDispatcher answers it with an error.
+				if ( 'empty_body' !== $e->get_error_code() ) {
+					$this->body_error = [ 'code' => (string) $e->get_error_code(), 'message' => $e->getMessage() ];
+				}
+
+				$this->set_post_data( [] );
+				$this->set_uploaded_files( [] );
 			}
 
 		} else {

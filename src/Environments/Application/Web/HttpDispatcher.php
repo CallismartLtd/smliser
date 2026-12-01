@@ -40,6 +40,7 @@ use SmartLicenseServer\ClientDashboard\Page\Dispatcher as ClientDashboardDispatc
 use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
+use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Email\RequestController as EmailRequestController;
 use SmartLicenseServer\Environments\Application\Middlewares\AdminAccessMiddleware;
@@ -1079,6 +1080,12 @@ final class HttpDispatcher {
 	 * @return Response
 	 */
 	public function dispatch( Request $request ) : Response {
+		$body_error = $request->body_error();
+
+		if ( null !== $body_error ) {
+			return $this->body_error_response( $body_error );
+		}
+
 		$path   = $this->app_path( $request->path() );
 		$result = $this->router->dispatch( $request->method(), $path );
 
@@ -1098,6 +1105,26 @@ final class HttpDispatcher {
 			DispatchStatus::NotFound         => $this->fallback( $request, $path, 404 ),
 			DispatchStatus::MethodNotAllowed => $this->fallback( $request, $path, 405, $result->allowedMethods ),
 		};
+	}
+
+	/**
+	 * Answer a request whose body could not be read, as JSON.
+	 *
+	 * Size limits give 413 (raise upload_max_filesize / post_max_size to
+	 * accept larger files), server-side failures 500, malformed bodies 400.
+	 *
+	 * @param array{code: string, message: string} $error
+	 * @return Response
+	 */
+	private function body_error_response( array $error ) : Response {
+		$slug = match ( true ) {
+			in_array( $error['code'], [ 'file_too_large', 'field_too_large', 'headers_too_large', 'max_file_uploads_exceeded', 'memory_limit_exceeded' ], true ) => 'payload_too_large',
+			str_starts_with( $error['code'], 'tempfile_' ) || str_starts_with( $error['code'], 'stream_' ) || 'file_write_error' === $error['code'] => 'internal_server_error',
+			default => 'invalid_input',
+		};
+
+		return Response::error( new RequestException( $slug, $error['message'] ) )
+			->set_header( 'Content-Type', 'application/json; charset=UTF-8' );
 	}
 
 	/*

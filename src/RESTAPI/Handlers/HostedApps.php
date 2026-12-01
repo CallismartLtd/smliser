@@ -331,7 +331,8 @@ class HostedApps extends DataStore {
 	 */
 	public function create_app( Request $request ) : Response {
 		try {
-			$response = $this->hosting->save_app( $request );
+			// A slug in the request (or the route, for PUT) names the app to create.
+			$response = $this->hosting->save_app( $request, true );
 
 			if ( $response->ok() ) {
 				$resource_location = $request->path();
@@ -379,6 +380,24 @@ class HostedApps extends DataStore {
 
 			$request->set( 'app_slug', $app_slug )
 				->set( 'app_type', $app_type );
+
+			// An automated publish must not replace a newer package by mistake.
+			$incoming = trim( (string) $request->get( 'app_version', '' ) );
+			$current  = $app_exists->get_version();
+			$force    = in_array( strtolower( trim( (string) $request->get( 'force', '' ) ) ), [ '1', 'true', 'yes' ], true );
+
+			if ( '' !== $incoming && '' !== $current && ! $force && version_compare( $incoming, $current, '<' ) ) {
+				throw new RequestException(
+					'resource_conflict',
+					sprintf(
+						/* translators: 1: version sent, 2: current version */
+						smliser__( 'Version %1$s is older than the current version %2$s. Send force=true to replace it anyway.' ),
+						$incoming,
+						$current
+					),
+					[ 'status' => 409 ]
+				);
+			}
 
 			$response = $this->hosting->save_app( $request );
 
@@ -471,6 +490,39 @@ class HostedApps extends DataStore {
 	}
 
 	/**
+	 * Guard for the artifact routes: an authenticated actor allowed to manage
+	 * app files, with a multipart/form-data body (except for DELETE).
+	 *
+	 * POST needs hosted_apps.upload_assets. PUT needs upload_assets or
+	 * edit_assets here; HostingController then requires edit_assets for a
+	 * replacement and upload_assets for a new artifact. DELETE needs
+	 * hosted_apps.delete_assets. Ownership is checked per app later.
+	 *
+	 * @param Request $request
+	 * @return RequestException|bool
+	 */
+	public function artifacts_management_guard( Request $request ) : RequestException|bool {
+		$actor = $this->guard->get_principal();
+
+		if ( ! $actor ) {
+			return new RequestException( 'missing_auth' );
+		}
+
+		if ( ! $request->isDelete() && ! \str_contains( strtolower( $request->contentType() ), 'multipart/form-data' ) ) {
+			return new RequestException( 'requires_multipart_form_data' );
+		}
+
+		$has_permission = match ( $request->method() ) {
+			'POST'   => $actor->can( 'hosted_apps.upload_assets' ),
+			'PUT'    => $actor->can( 'hosted_apps.upload_assets' ) || $actor->can( 'hosted_apps.edit_assets' ),
+			'DELETE' => $actor->can( 'hosted_apps.delete_assets' ),
+			default  => false,
+		};
+
+		return $has_permission ?: new RequestException( 'unauthorized_scope' );
+	}
+
+	/**
 	 * Responds to HTTP POST request to upload app assets.
 	 * 
 	 * @param Request $request The request object.
@@ -555,6 +607,139 @@ class HostedApps extends DataStore {
 			return Response::error( $e )
 				->set_header( 'Content-Type', 'application/json; charset=UTF-8' );
 		}
+	}
+
+	/**
+	 * POST /repository/{type}/{slug}/artifacts: store a new artifact.
+	 *
+	 * Stored under canonical_filename, or the uploaded file's name. An
+	 * artifact of that name already existing is a 409.
+	 *
+	 * @param Request $request
+	 * @return Response 201 with the stored artifact.
+	 */
+	public function upload_app_artifact( Request $request ) : Response {
+		try {
+			$this->artifact_app( $request );
+
+			$file = $this->force_single_file_upload( $request, 'artifact_file' );
+
+			if ( $request->isEmpty( 'canonical_filename' ) ) {
+				$request->set( 'canonical_filename', (string) $file->get_client_name() );
+			}
+
+			$response = $this->hosting->app_artifact_upload( $request, false );
+
+			if ( $response->ok() ) {
+				$response->set_status_code( 201 );
+			}
+
+			return $response;
+		} catch ( RequestException $e ) {
+			return Response::error( $e )
+				->set_header( 'Content-Type', 'application/json; charset=UTF-8' );
+		}
+	}
+
+	/**
+	 * PUT /repository/{type}/{slug}/artifacts/{filename}: create or replace.
+	 *
+	 * With a file: stores it under the name in the route (or
+	 * canonical_filename), creating it when missing and replacing it when
+	 * present. Sending the file that is already stored changes nothing, so a
+	 * retried publish succeeds without the right to replace files. Without a
+	 * file: renames the artifact to canonical_filename.
+	 *
+	 * @param Request $request
+	 * @return Response 201 when created, 200 when replaced, renamed or unchanged.
+	 */
+	public function put_app_artifact( Request $request ) : Response {
+		try {
+			$app      = $this->artifact_app( $request );
+			$filename = (string) $request->get( 'artifact_filename', '' );
+			$repo     = HostedApplicationService::get_app_repository_class( $app->get_type() );
+
+			if ( null === $repo ) {
+				throw new RequestException( 'internal_server_error', smliser__( 'Unable to resolve repository class.' ) );
+			}
+
+			$file    = $request->get_files( 'artifact_file' )?->count() ? $this->force_single_file_upload( $request, 'artifact_file' ) : null;
+			$current = $repo->artifact_sha256( $app->get_slug(), $filename );
+
+			if ( $request->isEmpty( 'canonical_filename' ) ) {
+				$request->set( 'canonical_filename', $filename );
+			}
+
+			$same_name = (string) $request->get( 'canonical_filename' ) === $filename;
+
+			if ( null !== $file && null !== $current && $same_name && hash_file( 'sha256', (string) $file->get_tmp_path() ) === $current ) {
+				return Response::json( [ 'success' => true, 'data' => [ 'filename' => $filename, 'unchanged' => true ] ], 200 );
+			}
+
+			if ( null === $current ) {
+				if ( null === $file ) {
+					throw new RequestException( 'resource_not_found', sprintf( smliser__( 'The artifact "%s" does not exist.' ), $filename ), [ 'status' => 404 ] );
+				}
+
+				$response = $this->hosting->app_artifact_upload( $request, false );
+
+				if ( $response->ok() ) {
+					$response->set_status_code( 201 );
+				}
+
+				return $response;
+			}
+
+			return $this->hosting->app_artifact_upload( $request, true );
+		} catch ( RequestException $e ) {
+			return Response::error( $e )
+				->set_header( 'Content-Type', 'application/json; charset=UTF-8' );
+		}
+	}
+
+	/**
+	 * DELETE /repository/{type}/{slug}/artifacts/{filename}.
+	 *
+	 * @param Request $request
+	 * @return Response 204 when deleted.
+	 */
+	public function delete_app_artifact( Request $request ) : Response {
+		try {
+			$this->artifact_app( $request );
+
+			$response = $this->hosting->app_artifact_delete( $request );
+
+			if ( $response->ok() ) {
+				$response->set_status_code( 204 );
+				$response->set_body( '' );
+			}
+
+			return $response;
+		} catch ( RequestException $e ) {
+			return Response::error( $e )
+				->set_header( 'Content-Type', 'application/json; charset=UTF-8' );
+		}
+	}
+
+	/**
+	 * The app an artifact route names, with its type and slug set for HostingController.
+	 *
+	 * @param Request $request
+	 * @return AbstractHostedApp
+	 * @throws RequestException 404 when the app does not exist.
+	 */
+	private function artifact_app( Request $request ) : AbstractHostedApp {
+		$app_type = (string) $request->getTyped( 'app_type', 'string', '' );
+		$app_slug = (string) $request->getTyped( 'app_slug', 'string', '' );
+		$app      = HostedApplicationService::get_app_by_slug( $app_type, $app_slug );
+
+		if ( ! $app ) {
+			throw new RequestException( 'app_not_found' );
+		}
+
+		$request->set( 'app_type', $app_type )->set( 'app_slug', $app_slug );
+
+		return $app;
 	}
 
 	/**

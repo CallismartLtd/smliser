@@ -233,6 +233,8 @@ abstract class Repository {
 	 * @return string|Exception The app slug, or the reason it was refused.
 	 */
 	public function upload_zip( UploadedFile $file, string $name, bool $update = false ) : string|Exception {
+		$rebuilt = null;
+
 		try {
 			if ( ! $file->is_upload_successful() ) {
 				throw new Exception( 'invalid_file', smliser__( 'No file uploaded.' ), [ 'status' => 400 ] );
@@ -279,7 +281,11 @@ abstract class Repository {
 					);
 			}
 
-			$tmp_path  = (string) $file->get_tmp_path();
+			// One top folder named after the slug: rename or rebuild it if needed,
+			// before the documents are read and the package attested.
+			$package   = PackageNormalizer::normalize( (string) $file->get_tmp_path(), $slug, static::work_dir() );
+			$rebuilt   = $package['rebuilt'] ? $package['path'] : null;
+			$tmp_path  = $package['path'];
 			$documents = $this->read_package_documents( $tmp_path );
 			$attested  = $this->attest_package( $type, $slug, $tmp_path );
 
@@ -297,7 +303,27 @@ abstract class Repository {
 			return $slug;
 		} catch ( Exception $e ) {
 			return $e;
+		} finally {
+			if ( null !== $rebuilt && is_file( $rebuilt ) ) {
+				@unlink( $rebuilt );
+			}
 		}
+	}
+
+	/**
+	 * Folder for packages rebuilt during an upload.
+	 *
+	 * @return string
+	 * @throws Exception 500 when it cannot be created.
+	 */
+	protected static function work_dir() : string {
+		$dir = rtrim( \SMLISER_TMP_DIR, '/\\' ) . '/packages';
+
+		if ( ! is_dir( $dir ) && ! @mkdir( $dir, 0775, true ) && ! is_dir( $dir ) ) {
+			throw new Exception( 'zip_rebuild_failed', smliser__( 'The package could not be rearranged: no temporary folder is available.' ), [ 'status' => 500 ] );
+		}
+
+		return $dir;
 	}
 
 	/**
@@ -405,11 +431,23 @@ abstract class Repository {
 	/**
 	 * Get a ZIP's top folder, the folder an app's files sit in.
 	 *
+	 * Uploads are normalized to one top folder named after the slug
+	 * (PackageNormalizer); archiver clutter such as __MACOSX/ is skipped
+	 * for packages stored before that.
+	 *
 	 * @param ZipArchive $zip An open ZIP.
-	 * @return string The first entry's first segment.
+	 * @return string The first app entry's first segment.
 	 */
 	protected static function zip_root( ZipArchive $zip ) : string {
-		return explode( '/', (string) $zip->getNameIndex( 0 ) )[0];
+		for ( $i = 0; $i < $zip->numFiles; $i++ ) {
+			$name = (string) $zip->getNameIndex( $i );
+
+			if ( ! PackageNormalizer::is_clutter( $name ) ) {
+				return explode( '/', $name )[0];
+			}
+		}
+
+		return '';
 	}
 
 	/**

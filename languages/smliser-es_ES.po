@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-01 12:31+0000\n"
+"POT-Creation-Date: 2026-12-01 13:28+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Español (España)\n"
 "Language: es_ES\n"
@@ -1828,17 +1828,17 @@ msgstr "Un array de tipos de aplicación por los que filtrar (p. ej., ['plugin',
 msgid "An array of app types to filter by (e.g., plugin, theme)."
 msgstr "Un array de tipos de aplicación por los que filtrar (p. ej., plugin, theme)."
 
-#: src/FileSystem/Repository.php:1153
+#: src/FileSystem/Repository.php:1191
 #, php-format
 msgid "An artifact named \"%s\" already exists."
 msgstr "Ya existe un artefacto llamado «%s»."
 
-#: src/FileSystem/Repository.php:1093
+#: src/FileSystem/Repository.php:1131
 #, php-format
 msgid "An artifact named \"%s\" already exists. Edit that artifact to replace it, or choose another name."
 msgstr "Ya existe un artefacto llamado «%s». Edita ese artefacto para reemplazarlo o elige otro nombre."
 
-#: src/FileSystem/Repository.php:775
+#: src/FileSystem/Repository.php:813
 #, php-format
 msgid "An asset named \"%s\" already exists."
 msgstr "Ya existe un recurso llamado «%s»."
@@ -2104,7 +2104,7 @@ msgstr "Los paquetes de aplicaciones están firmados. Huella de la clave: %s."
 msgid "App page"
 msgstr "Página de la aplicación"
 
-#: src/FileSystem/Repository.php:1050
+#: src/FileSystem/Repository.php:1088
 msgid "App slug is required to upload artifact."
 msgstr "Se necesita el slug de la aplicación para subir un artefacto."
 
@@ -2275,7 +2275,7 @@ msgstr "Nombre del archivo del artefacto:"
 msgid "Artifact file name is required."
 msgstr "El nombre del archivo del artefacto es obligatorio."
 
-#: src/FileSystem/Repository.php:1056
+#: src/FileSystem/Repository.php:1094
 msgid "Artifact file was not uploaded"
 msgstr "No se subió el archivo del artefacto"
 
@@ -2319,7 +2319,7 @@ msgstr "La URL del recurso es obligatoria."
 msgid "Asset Uploader"
 msgstr "Cargador de recursos"
 
-#: src/FileSystem/Repository.php:756
+#: src/FileSystem/Repository.php:794
 msgid "Asset cannot be reliably moved to the repository."
 msgstr "El recurso no se puede mover de forma fiable al repositorio."
 
@@ -5532,7 +5532,7 @@ msgstr "Error de escritura del archivo"
 msgid "File imported successfully"
 msgstr "Archivo importado correctamente"
 
-#: src/FileSystem/Repository.php:751
+#: src/FileSystem/Repository.php:789
 msgid "File is not a valid HTTP uploaded file."
 msgstr "El archivo no es un archivo subido por HTTP válido."
 
@@ -6089,7 +6089,7 @@ msgstr "Dirección IP"
 msgid "IP address"
 msgstr "Dirección IP"
 
-#: src/FileSystem/Repository.php:896
+#: src/FileSystem/Repository.php:934
 #, php-format
 msgid "Icon file must be one of: %s"
 msgstr "El archivo del icono debe ser de uno de estos tipos: %s"
@@ -8166,7 +8166,7 @@ msgstr "Ningún archivo seleccionado."
 msgid "No file selected. Do you want to proceed with changing the artifact filename from \"%1$s\" to \"%2$s\"?"
 msgstr "No se seleccionó ningún archivo. ¿Quieres continuar cambiando el nombre del archivo del artefacto de «%1$s» a «%2$s»?"
 
-#: src/FileSystem/Repository.php:238
+#: src/FileSystem/Repository.php:240
 msgid "No file uploaded."
 msgstr "No se subió ningún archivo."
 
@@ -8372,7 +8372,7 @@ msgstr "No se ha ejecutado ninguna actualización en esta instalación."
 msgid "No user account exists."
 msgstr "No existe ninguna cuenta de usuario."
 
-#: src/FileSystem/Repository.php:257
+#: src/FileSystem/Repository.php:259
 #, php-format
 msgid "No valid slug can be made from \"%s\"."
 msgstr "No se puede crear un slug válido a partir de «%s»."
@@ -9464,7 +9464,7 @@ msgstr "El puerto %d ya está en uso en %s."
 msgid "Postmark message stream ID. Defaults to \"outbound\" if not specified."
 msgstr "ID del flujo de mensajes de Postmark. Si no se indica, es «outbound»."
 
-#: src/FileSystem/Repository.php:904
+#: src/FileSystem/Repository.php:942
 msgid "Potentially malicious content detected in the image."
 msgstr "Se detectó contenido potencialmente malicioso en la imagen."
 
@@ -12442,7 +12442,7 @@ msgstr "No se pudo mover a la papelera %s «%s»."
 msgid "The %s \"%s\" could not be renamed to \"%s\"."
 msgstr "No se pudo renombrar %s «%s» a «%s»."
 
-#: src/FileSystem/Repository.php:734 src/FileSystem/Repository.php:806 src/Monetization/Controller.php:314
+#: src/FileSystem/Repository.php:772 src/FileSystem/Repository.php:844 src/Monetization/Controller.php:314
 #, php-format
 msgid "The %s \"%s\" does not exist."
 msgstr "%s «%s» no existe."
@@ -12720,6 +12720,22 @@ msgstr "La página Actualizaciones muestra su salida en Historial."
 msgid "The Updates page shows which version the site is running now and what to do next. The end of the update output is below."
 msgstr "La página Actualizaciones muestra qué versión ejecuta ahora el sitio y qué hacer a continuación. El final de la salida de la actualización aparece abajo."
 
+#. translators: %s: path inside the ZIP.
+#: src/FileSystem/PackageNormalizer.php:202
+#, php-format
+msgid "The ZIP holds a link, which is not allowed: %s"
+msgstr "El ZIP contiene un enlace, lo cual no está permitido: %s"
+
+#. translators: %s: path inside the ZIP.
+#: src/FileSystem/PackageNormalizer.php:190
+#, php-format
+msgid "The ZIP holds a path that is not allowed: %s"
+msgstr "El ZIP contiene una ruta no permitida: %s"
+
+#: src/FileSystem/PackageNormalizer.php:116
+msgid "The ZIP holds no files."
+msgstr "El ZIP no contiene archivos."
+
 #: src/Environments/Application/Installation/WebInstaller.php:905
 msgid "The account could not be created."
 msgstr "No se pudo crear la cuenta."
@@ -12798,7 +12814,7 @@ msgstr "La dirección de la aplicación en este sitio se forma a partir de esto.
 msgid "The app_type parameter is required."
 msgstr "El parámetro app_type es obligatorio."
 
-#: src/FileSystem/Repository.php:250
+#: src/FileSystem/Repository.php:252
 msgid "The application archive file must be in ZIP format."
 msgstr "El archivo de la aplicación debe estar en formato ZIP."
 
@@ -12834,17 +12850,17 @@ msgstr "La versión de la aplicación. Para plugins y temas de WordPress, la ver
 msgid "The apps you host here, for whoever you act for."
 msgstr "Las aplicaciones que alojas aquí, para quien representas."
 
-#: src/FileSystem/Repository.php:1083 src/RESTAPI/Handlers/HostedApps.php:681
+#: src/FileSystem/Repository.php:1121 src/RESTAPI/Handlers/HostedApps.php:681
 #, php-format
 msgid "The artifact \"%s\" does not exist."
 msgstr "El artefacto «%s» no existe."
 
-#: src/FileSystem/Repository.php:1233
+#: src/FileSystem/Repository.php:1271
 #, php-format
 msgid "The artifact file \"%s\" does not exist."
 msgstr "El archivo de artefacto «%s» no existe."
 
-#: src/FileSystem/Repository.php:1137
+#: src/FileSystem/Repository.php:1175
 #, php-format
 msgid "The artifact file with name \"%s\" cannot be renamed to \"%s\" because it does not exist."
 msgstr "El archivo de artefacto «%s» no se puede renombrar a «%s» porque no existe."
@@ -13238,7 +13254,7 @@ msgstr "La extensión «%s» requiere la versión %s o posterior de la aplicaci�
 msgid "The extension \"%s\" was removed."
 msgstr "Se eliminó la extensión «%s»."
 
-#: src/FileSystem/Repository.php:890
+#: src/FileSystem/Repository.php:928
 msgid "The extension for the for this image could not be trusted."
 msgstr "La extensión de archivo de esta imagen no es de confianza."
 
@@ -13535,11 +13551,11 @@ msgstr "El correo del licenciatario es obligatorio."
 msgid "The log directory %s could not be created."
 msgstr "No se pudo crear el directorio de registros %s."
 
-#: src/FileSystem/Repository.php:1239
+#: src/FileSystem/Repository.php:1277
 msgid "The main application package cannot be deleted as an artifact."
 msgstr "El paquete principal de la aplicación no se puede eliminar como artefacto."
 
-#: src/FileSystem/Repository.php:1144
+#: src/FileSystem/Repository.php:1182
 msgid "The main application package cannot be renamed as an artifact."
 msgstr "El paquete principal de la aplicación no se puede renombrar como artefacto."
 
@@ -13683,7 +13699,7 @@ msgstr "El espacio de nombres «%s» de la extensión «%s» está reservado por
 msgid "The new email address is not valid."
 msgstr "La nueva dirección de correo electrónico no es válida."
 
-#: src/FileSystem/Repository.php:242
+#: src/FileSystem/Repository.php:244
 msgid "The new filename cannot be empty."
 msgstr "El nuevo nombre de archivo no puede estar vacío."
 
@@ -13748,6 +13764,26 @@ msgstr "La organización ya no existe."
 #: src/Environments/Application/Update/Updater.php:191
 msgid "The package contents do not match its manifest: "
 msgstr "El contenido del paquete no coincide con su manifiesto: "
+
+#: src/FileSystem/PackageNormalizer.php:261
+msgid "The package could not be rearranged: a file could not be added."
+msgstr "No se pudo reorganizar el paquete: no se pudo añadir un archivo."
+
+#: src/FileSystem/PackageNormalizer.php:312 src/FileSystem/PackageNormalizer.php:322
+msgid "The package could not be rearranged: a file could not be read."
+msgstr "No se pudo reorganizar el paquete: no se pudo leer un archivo."
+
+#: src/FileSystem/Repository.php:323
+msgid "The package could not be rearranged: no temporary folder is available."
+msgstr "No se pudo reorganizar el paquete: no hay ninguna carpeta temporal disponible."
+
+#: src/FileSystem/PackageNormalizer.php:225
+msgid "The package could not be rearranged: the new ZIP could not be created."
+msgstr "No se pudo reorganizar el paquete: no se pudo crear el nuevo ZIP."
+
+#: src/FileSystem/PackageNormalizer.php:276
+msgid "The package could not be rearranged: the new ZIP could not be written."
+msgstr "No se pudo reorganizar el paquete: no se pudo escribir el nuevo ZIP."
 
 #: src/Environments/Application/Update/PackageVerifier.php:80
 msgid "The package has no checksums file; only the file list inside it was checked."
@@ -13839,7 +13875,7 @@ msgstr "El paquete se creó para «%s», que esta instalación no puede ejecutar
 msgid "The package was downloaded from {{package_source}} and verified before it was installed."
 msgstr "El paquete se descargó de {{package_source}} y se verificó antes de instalarse."
 
-#: src/FileSystem/Repository.php:358
+#: src/FileSystem/Repository.php:384
 #, php-format
 msgid "The package was stored but its attestation could not be updated: %s"
 msgstr "El paquete se guardó, pero no se pudo actualizar su certificación: %s"
@@ -14388,7 +14424,7 @@ msgstr "El secreto del sitio no es válido para este dominio."
 msgid "The sites this license is activated on. To free a site, ask the app's owner."
 msgstr "Los sitios en los que está activada esta licencia. Para liberar un sitio, pídeselo al propietario de la aplicación."
 
-#: src/FileSystem/Repository.php:277
+#: src/FileSystem/Repository.php:279
 #, php-format
 msgid "The slug \"%s\" belongs to a %s in the trash. Restore or permanently delete it, or change the %s name and try again."
 msgstr "El slug «%s» pertenece a un %s en la papelera. Restáuralo o elimínalo definitivamente, o cambia el nombre del %s e inténtalo de nuevo."
@@ -14398,7 +14434,7 @@ msgstr "El slug «%s» pertenece a un %s en la papelera. Restáuralo o elimínal
 msgid "The slug \"%s\" cannot be used to store this %s."
 msgstr "El slug «%s» no se puede usar para guardar este %s."
 
-#: src/FileSystem/Repository.php:263
+#: src/FileSystem/Repository.php:265
 #, php-format
 msgid "The slug \"%s\" is not available, you can change the %s name and try again."
 msgstr "El slug «%s» no está disponible; puedes cambiar el nombre del %s e intentarlo de nuevo."
@@ -14464,7 +14500,7 @@ msgstr "El estado indicado no está permitido."
 msgid "The system was unable to connect to the database after 3 consecutive attempts."
 msgstr "El sistema no pudo conectarse a la base de datos tras 3 intentos consecutivos."
 
-#: src/FileSystem/Repository.php:246
+#: src/FileSystem/Repository.php:248
 msgid "The temporary file is not valid."
 msgstr "El archivo temporal no es válido."
 
@@ -14894,7 +14930,7 @@ msgstr "Este %s no tiene paquete."
 msgid "This %s is in the trash. Restore it before renaming it."
 msgstr "Este %s está en la papelera. Restáuralo antes de renombrarlo."
 
-#: src/FileSystem/Repository.php:272
+#: src/FileSystem/Repository.php:274
 #, php-format
 msgid "This %s is in the trash. Restore it before uploading a new version."
 msgstr "Este %s está en la papelera. Restáuralo antes de subir una nueva versión."
@@ -16242,7 +16278,7 @@ msgstr "Sube temas para sitios de WordPress."
 msgid "Upload to repository"
 msgstr "Subir al repositorio"
 
-#: src/FileSystem/Repository.php:746
+#: src/FileSystem/Repository.php:784
 msgid "Upload was not success."
 msgstr "La subida no se completó."
 
@@ -16259,7 +16295,7 @@ msgstr "Subido"
 msgid "Uploaded %s assets."
 msgstr "Se subieron %s recursos."
 
-#: src/FileSystem/Repository.php:374
+#: src/FileSystem/PackageNormalizer.php:67 src/FileSystem/Repository.php:400
 msgid "Uploaded ZIP could not be opened."
 msgstr "No se pudo abrir el ZIP subido."
 

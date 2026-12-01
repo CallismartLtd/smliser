@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-01 12:31+0000\n"
+"POT-Creation-Date: 2026-12-01 13:28+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -1827,17 +1827,17 @@ msgstr "用于筛选的应用类型数组（例如 ['plugin', 'theme']）；省�
 msgid "An array of app types to filter by (e.g., plugin, theme)."
 msgstr "用于筛选的应用类型数组（例如 plugin、theme）。"
 
-#: src/FileSystem/Repository.php:1153
+#: src/FileSystem/Repository.php:1191
 #, php-format
 msgid "An artifact named \"%s\" already exists."
 msgstr "名为“%s”的构件已存在。"
 
-#: src/FileSystem/Repository.php:1093
+#: src/FileSystem/Repository.php:1131
 #, php-format
 msgid "An artifact named \"%s\" already exists. Edit that artifact to replace it, or choose another name."
 msgstr "名为“%s”的构件已存在。请编辑该构件以替换它，或选择其他名称。"
 
-#: src/FileSystem/Repository.php:775
+#: src/FileSystem/Repository.php:813
 #, php-format
 msgid "An asset named \"%s\" already exists."
 msgstr "名为“%s”的资源已存在。"
@@ -2103,7 +2103,7 @@ msgstr "应用包已签名。密钥指纹：%s。"
 msgid "App page"
 msgstr "应用页面"
 
-#: src/FileSystem/Repository.php:1050
+#: src/FileSystem/Repository.php:1088
 msgid "App slug is required to upload artifact."
 msgstr "上传构件需要应用别名。"
 
@@ -2274,7 +2274,7 @@ msgstr "构件文件名："
 msgid "Artifact file name is required."
 msgstr "构件文件名为必填项。"
 
-#: src/FileSystem/Repository.php:1056
+#: src/FileSystem/Repository.php:1094
 msgid "Artifact file was not uploaded"
 msgstr "构件文件未上传"
 
@@ -2318,7 +2318,7 @@ msgstr "资源 URL 为必填项。"
 msgid "Asset Uploader"
 msgstr "资源上传器"
 
-#: src/FileSystem/Repository.php:756
+#: src/FileSystem/Repository.php:794
 msgid "Asset cannot be reliably moved to the repository."
 msgstr "无法可靠地将资源移动到存储库。"
 
@@ -5531,7 +5531,7 @@ msgstr "文件写入错误"
 msgid "File imported successfully"
 msgstr "文件导入成功"
 
-#: src/FileSystem/Repository.php:751
+#: src/FileSystem/Repository.php:789
 msgid "File is not a valid HTTP uploaded file."
 msgstr "该文件不是有效的 HTTP 上传文件。"
 
@@ -6087,7 +6087,7 @@ msgstr "IP 地址"
 msgid "IP address"
 msgstr "IP 地址"
 
-#: src/FileSystem/Repository.php:896
+#: src/FileSystem/Repository.php:934
 #, php-format
 msgid "Icon file must be one of: %s"
 msgstr "图标文件必须是以下类型之一：%s"
@@ -8164,7 +8164,7 @@ msgstr "未选择文件。"
 msgid "No file selected. Do you want to proceed with changing the artifact filename from \"%1$s\" to \"%2$s\"?"
 msgstr "未选择文件。是否继续将构件文件名从“%1$s”更改为“%2$s”？"
 
-#: src/FileSystem/Repository.php:238
+#: src/FileSystem/Repository.php:240
 msgid "No file uploaded."
 msgstr "未上传文件。"
 
@@ -8370,7 +8370,7 @@ msgstr "此安装尚未运行过任何更新。"
 msgid "No user account exists."
 msgstr "不存在用户账户。"
 
-#: src/FileSystem/Repository.php:257
+#: src/FileSystem/Repository.php:259
 #, php-format
 msgid "No valid slug can be made from \"%s\"."
 msgstr "无法从“%s”生成有效的别名。"
@@ -9461,7 +9461,7 @@ msgstr "端口 %d 在 %s 上已被占用。"
 msgid "Postmark message stream ID. Defaults to \"outbound\" if not specified."
 msgstr "Postmark 消息流 ID。未指定时默认为“outbound”。"
 
-#: src/FileSystem/Repository.php:904
+#: src/FileSystem/Repository.php:942
 msgid "Potentially malicious content detected in the image."
 msgstr "在图片中检测到可能的恶意内容。"
 
@@ -12439,7 +12439,7 @@ msgstr "无法将%s“%s”移至回收站。"
 msgid "The %s \"%s\" could not be renamed to \"%s\"."
 msgstr "无法将%s“%s”重命名为“%s”。"
 
-#: src/FileSystem/Repository.php:734 src/FileSystem/Repository.php:806 src/Monetization/Controller.php:314
+#: src/FileSystem/Repository.php:772 src/FileSystem/Repository.php:844 src/Monetization/Controller.php:314
 #, php-format
 msgid "The %s \"%s\" does not exist."
 msgstr "%s“%s”不存在。"
@@ -12717,6 +12717,22 @@ msgstr "“更新”页面会在“历史”下显示其输出。"
 msgid "The Updates page shows which version the site is running now and what to do next. The end of the update output is below."
 msgstr "“更新”页面显示站点当前运行的版本以及下一步操作。更新输出的末尾如下。"
 
+#. translators: %s: path inside the ZIP.
+#: src/FileSystem/PackageNormalizer.php:202
+#, php-format
+msgid "The ZIP holds a link, which is not allowed: %s"
+msgstr "ZIP 包含链接，这是不允许的：%s"
+
+#. translators: %s: path inside the ZIP.
+#: src/FileSystem/PackageNormalizer.php:190
+#, php-format
+msgid "The ZIP holds a path that is not allowed: %s"
+msgstr "ZIP 包含不允许的路径：%s"
+
+#: src/FileSystem/PackageNormalizer.php:116
+msgid "The ZIP holds no files."
+msgstr "ZIP 中没有文件。"
+
 #: src/Environments/Application/Installation/WebInstaller.php:905
 msgid "The account could not be created."
 msgstr "无法创建账户。"
@@ -12795,7 +12811,7 @@ msgstr "应用在此站点上的地址由此生成。以后只有管理员可以
 msgid "The app_type parameter is required."
 msgstr "app_type 参数为必填项。"
 
-#: src/FileSystem/Repository.php:250
+#: src/FileSystem/Repository.php:252
 msgid "The application archive file must be in ZIP format."
 msgstr "应用归档文件必须为 ZIP 格式。"
 
@@ -12831,17 +12847,17 @@ msgstr "应用版本。WordPress 插件和主题的版本分别从 readme.txt �
 msgid "The apps you host here, for whoever you act for."
 msgstr "您在此托管的应用（按您当前代表的对象）。"
 
-#: src/FileSystem/Repository.php:1083 src/RESTAPI/Handlers/HostedApps.php:681
+#: src/FileSystem/Repository.php:1121 src/RESTAPI/Handlers/HostedApps.php:681
 #, php-format
 msgid "The artifact \"%s\" does not exist."
 msgstr "制品“%s”不存在。"
 
-#: src/FileSystem/Repository.php:1233
+#: src/FileSystem/Repository.php:1271
 #, php-format
 msgid "The artifact file \"%s\" does not exist."
 msgstr "制品文件“%s”不存在。"
 
-#: src/FileSystem/Repository.php:1137
+#: src/FileSystem/Repository.php:1175
 #, php-format
 msgid "The artifact file with name \"%s\" cannot be renamed to \"%s\" because it does not exist."
 msgstr "名为“%s”的制品文件不存在，因此无法重命名为“%s”。"
@@ -13235,7 +13251,7 @@ msgstr "扩展“%s”需要应用版本 %s 或更高；当前为 %s。"
 msgid "The extension \"%s\" was removed."
 msgstr "扩展“%s”已删除。"
 
-#: src/FileSystem/Repository.php:890
+#: src/FileSystem/Repository.php:928
 msgid "The extension for the for this image could not be trusted."
 msgstr "无法信任此图片的文件扩展名。"
 
@@ -13532,11 +13548,11 @@ msgstr "被许可人邮箱为必填项。"
 msgid "The log directory %s could not be created."
 msgstr "无法创建日志目录 %s。"
 
-#: src/FileSystem/Repository.php:1239
+#: src/FileSystem/Repository.php:1277
 msgid "The main application package cannot be deleted as an artifact."
 msgstr "主应用包不能作为制品删除。"
 
-#: src/FileSystem/Repository.php:1144
+#: src/FileSystem/Repository.php:1182
 msgid "The main application package cannot be renamed as an artifact."
 msgstr "主应用包不能作为制品重命名。"
 
@@ -13680,7 +13696,7 @@ msgstr "扩展“%2$s”的命名空间“%1$s”为应用保留。"
 msgid "The new email address is not valid."
 msgstr "新电子邮件地址无效。"
 
-#: src/FileSystem/Repository.php:242
+#: src/FileSystem/Repository.php:244
 msgid "The new filename cannot be empty."
 msgstr "新文件名不能为空。"
 
@@ -13745,6 +13761,26 @@ msgstr "该组织已不存在。"
 #: src/Environments/Application/Update/Updater.php:191
 msgid "The package contents do not match its manifest: "
 msgstr "软件包内容与其清单不一致： "
+
+#: src/FileSystem/PackageNormalizer.php:261
+msgid "The package could not be rearranged: a file could not be added."
+msgstr "无法重新整理程序包：无法添加文件。"
+
+#: src/FileSystem/PackageNormalizer.php:312 src/FileSystem/PackageNormalizer.php:322
+msgid "The package could not be rearranged: a file could not be read."
+msgstr "无法重新整理程序包：无法读取文件。"
+
+#: src/FileSystem/Repository.php:323
+msgid "The package could not be rearranged: no temporary folder is available."
+msgstr "无法重新整理程序包：没有可用的临时文件夹。"
+
+#: src/FileSystem/PackageNormalizer.php:225
+msgid "The package could not be rearranged: the new ZIP could not be created."
+msgstr "无法重新整理程序包：无法创建新的 ZIP。"
+
+#: src/FileSystem/PackageNormalizer.php:276
+msgid "The package could not be rearranged: the new ZIP could not be written."
+msgstr "无法重新整理程序包：无法写入新的 ZIP。"
 
 #: src/Environments/Application/Update/PackageVerifier.php:80
 msgid "The package has no checksums file; only the file list inside it was checked."
@@ -13836,7 +13872,7 @@ msgstr "该软件包是为“%s”构建的，此安装无法运行它。"
 msgid "The package was downloaded from {{package_source}} and verified before it was installed."
 msgstr "软件包从 {{package_source}} 下载，并在安装前经过验证。"
 
-#: src/FileSystem/Repository.php:358
+#: src/FileSystem/Repository.php:384
 #, php-format
 msgid "The package was stored but its attestation could not be updated: %s"
 msgstr "软件包已存储，但无法更新其证明：%s"
@@ -14385,7 +14421,7 @@ msgstr "站点密钥对此域名无效。"
 msgid "The sites this license is activated on. To free a site, ask the app's owner."
 msgstr "此许可证已激活的站点。如需释放站点，请联系应用所有者。"
 
-#: src/FileSystem/Repository.php:277
+#: src/FileSystem/Repository.php:279
 #, php-format
 msgid "The slug \"%s\" belongs to a %s in the trash. Restore or permanently delete it, or change the %s name and try again."
 msgstr "slug“%s”属于回收站中的某个%s。请恢复或永久删除它，或者更改%s名称后重试。"
@@ -14395,7 +14431,7 @@ msgstr "slug“%s”属于回收站中的某个%s。请恢复或永久删除它�
 msgid "The slug \"%s\" cannot be used to store this %s."
 msgstr "slug“%s”不能用于存储此%s。"
 
-#: src/FileSystem/Repository.php:263
+#: src/FileSystem/Repository.php:265
 #, php-format
 msgid "The slug \"%s\" is not available, you can change the %s name and try again."
 msgstr "slug“%s”不可用，您可以更改%s名称后重试。"
@@ -14461,7 +14497,7 @@ msgstr "不允许所提供的状态。"
 msgid "The system was unable to connect to the database after 3 consecutive attempts."
 msgstr "系统连续尝试 3 次后仍无法连接到数据库。"
 
-#: src/FileSystem/Repository.php:246
+#: src/FileSystem/Repository.php:248
 msgid "The temporary file is not valid."
 msgstr "临时文件无效。"
 
@@ -14891,7 +14927,7 @@ msgstr "此%s没有软件包。"
 msgid "This %s is in the trash. Restore it before renaming it."
 msgstr "此%s在回收站中。请先恢复再重命名。"
 
-#: src/FileSystem/Repository.php:272
+#: src/FileSystem/Repository.php:274
 #, php-format
 msgid "This %s is in the trash. Restore it before uploading a new version."
 msgstr "此%s在回收站中。请先恢复再上传新版本。"
@@ -16239,7 +16275,7 @@ msgstr "上传适用于 WordPress 网站的主题。"
 msgid "Upload to repository"
 msgstr "上传到存储库"
 
-#: src/FileSystem/Repository.php:746
+#: src/FileSystem/Repository.php:784
 msgid "Upload was not success."
 msgstr "上传未成功。"
 
@@ -16256,7 +16292,7 @@ msgstr "已上传"
 msgid "Uploaded %s assets."
 msgstr "已上传 %s 个资源。"
 
-#: src/FileSystem/Repository.php:374
+#: src/FileSystem/PackageNormalizer.php:67 src/FileSystem/Repository.php:400
 msgid "Uploaded ZIP could not be opened."
 msgstr "无法打开上传的 ZIP。"
 

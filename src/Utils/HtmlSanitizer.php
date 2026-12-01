@@ -17,6 +17,7 @@
 namespace SmartLicenseServer\Utils;
 
 use Symfony\Component\HtmlSanitizer\HtmlSanitizer as SymfonyHtmlSanitizer;
+use Symfony\Component\HtmlSanitizer\HtmlSanitizerAction;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerInterface;
 
@@ -36,6 +37,79 @@ class HtmlSanitizer {
 	 * @var HtmlSanitizerInterface
 	 */
 	private HtmlSanitizerInterface $editor_sanitizer;
+
+	/**
+	 * Sanitizer for HTML from another server (see sanitize_remote_html()), built when first used.
+	 *
+	 * @var HtmlSanitizerInterface|null
+	 */
+	private ?HtmlSanitizerInterface $remote_sanitizer = null;
+
+	/**
+	 * Elements kept by sanitize_remote_html(), with the attributes each keeps.
+	 * See REMOTE_UNWRAPPED_ELEMENTS for the others.
+	 */
+	public const REMOTE_ELEMENTS = [
+		'p'          => [],
+		'br'         => [],
+		'hr'         => [],
+		'h1'         => [],
+		'h2'         => [],
+		'h3'         => [],
+		'h4'         => [],
+		'h5'         => [],
+		'h6'         => [],
+		'strong'     => [],
+		'b'          => [],
+		'em'         => [],
+		'i'          => [],
+		'u'          => [],
+		's'          => [],
+		'del'        => [],
+		'ins'        => [],
+		'sub'        => [],
+		'sup'        => [],
+		'small'      => [],
+		'mark'       => [],
+		'abbr'       => [ 'title' ],
+		'code'       => [],
+		'pre'        => [],
+		'kbd'        => [],
+		'samp'       => [],
+		'blockquote' => [],
+		'ul'         => [],
+		'ol'         => [ 'start' ],
+		'li'         => [],
+		'dl'         => [],
+		'dt'         => [],
+		'dd'         => [],
+		'a'          => [ 'href', 'title' ],
+		'img'        => [ 'src', 'alt', 'title', 'width', 'height' ],
+		'figure'     => [],
+		'figcaption' => [],
+		'table'      => [],
+		'caption'    => [],
+		'thead'      => [],
+		'tbody'      => [],
+		'tfoot'      => [],
+		'tr'         => [],
+		'th'         => [ 'colspan', 'rowspan', 'scope' ],
+		'td'         => [ 'colspan', 'rowspan' ],
+		'details'    => [],
+		'summary'    => [],
+	];
+
+	/**
+	 * Elements sanitize_remote_html() unwraps: the element goes, its text and
+	 * allowed children stay. Any element neither here nor in REMOTE_ELEMENTS
+	 * (script, style, iframe, object, form, svg, ...) is removed with
+	 * everything inside it.
+	 */
+	public const REMOTE_UNWRAPPED_ELEMENTS = [
+		'div', 'span', 'section', 'article', 'header', 'footer', 'main', 'aside', 'nav', 'address',
+		'center', 'font', 'big', 'tt', 'cite', 'q', 'dfn', 'var', 'time', 'data', 'bdi', 'bdo', 'label',
+		'hgroup', 'search',
+	];
 
 	/**
 	 * @param HtmlSanitizerConfig|null $html_config   Config for sanitize_html(). Defaults to self::default_html_config().
@@ -61,6 +135,25 @@ class HtmlSanitizer {
 	 */
 	public function sanitize_html( string $html ) : string {
 		return $this->html_sanitizer->sanitize( $html );
+	}
+
+	/**
+	 * Strict sanitizer for HTML another server sent, e.g. a marketplace app's
+	 * description parsed from its readme, shown in the admin.
+	 *
+	 * Keeps only REMOTE_ELEMENTS and their listed attributes: no class, id,
+	 * style or event handler. Links keep http(s) and mailto URLs only and
+	 * open in a new tab with rel="noopener noreferrer nofollow"; images keep
+	 * http(s) URLs only. Relative URLs are dropped (they would resolve
+	 * against this site, not the remote one).
+	 *
+	 * @param string $html
+	 * @return string
+	 */
+	public function sanitize_remote_html( string $html ) : string {
+		$this->remote_sanitizer ??= new SymfonyHtmlSanitizer( self::remote_html_config() );
+
+		return $this->remote_sanitizer->sanitize( $html );
 	}
 
 	/**
@@ -155,6 +248,33 @@ class HtmlSanitizer {
 			->allowAttribute( 'alt', '*' )
 			->allowAttribute( 'title', '*' )
 			->allowAttribute( 'style', '*' );
+	}
+
+	/**
+	 * Config of sanitize_remote_html().
+	 *
+	 * @return HtmlSanitizerConfig
+	 */
+	public static function remote_html_config() : HtmlSanitizerConfig {
+		$config = ( new HtmlSanitizerConfig() )
+			->defaultAction( HtmlSanitizerAction::Drop )
+			->allowLinkSchemes( [ 'http', 'https', 'mailto' ] )
+			->allowRelativeLinks( false )
+			->allowMediaSchemes( [ 'http', 'https' ] )
+			->allowRelativeMedias( false )
+			->forceAttribute( 'a', 'rel', 'noopener noreferrer nofollow' )
+			->forceAttribute( 'a', 'target', '_blank' )
+			->withMaxInputLength( 1048576 );
+
+		foreach ( self::REMOTE_ELEMENTS as $element => $attributes ) {
+			$config = $config->allowElement( $element, $attributes );
+		}
+
+		foreach ( self::REMOTE_UNWRAPPED_ELEMENTS as $element ) {
+			$config = $config->blockElement( $element );
+		}
+
+		return $config;
 	}
 
 	public static function default_editor_config() : HtmlSanitizerConfig {

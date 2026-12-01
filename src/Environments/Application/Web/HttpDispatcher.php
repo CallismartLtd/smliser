@@ -607,6 +607,7 @@ final class HttpDispatcher {
 								'update'      => 'update',
 								'check'       => 'check',
 								'marketplace' => 'marketplace',
+								'preview'     => 'preview',
 								'remove'      => 'remove',
 								'publish'     => 'publish',
 							];
@@ -636,6 +637,7 @@ final class HttpDispatcher {
 								'update'      => 'update',
 								'check'       => 'check',
 								'marketplace' => 'marketplace',
+								'preview'     => 'preview',
 								'remove'      => 'remove',
 								'publish'     => 'publish',
 							];

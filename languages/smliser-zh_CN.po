@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-11-30 17:52+0000\n"
+"POT-Creation-Date: 2026-12-01 12:16+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -25,15 +25,15 @@ msgstr " （安全版本）"
 msgid " An update started; the remaining tasks stay due."
 msgstr " 更新已开始；其余任务仍待执行。"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:302
+#: src/Admin/ActionHandlers/ExtensionManagement.php:328
 msgid " It is enabled and loads from the next request on."
 msgstr " 已启用，将从下一个请求开始加载。"
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:274
+#: src/Admin/ActionHandlers/ThemeManagement.php:300
 msgid " It now renders the public pages."
 msgstr " 现在由它渲染公共页面。"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:304
+#: src/Admin/ActionHandlers/ExtensionManagement.php:330
 msgid " It was not enabled: "
 msgstr " 未启用： "
 
@@ -111,12 +111,12 @@ msgstr "无法读取“%s”。"
 msgid "\"%s\" has been converted to PNG."
 msgstr "“%s”已转换为 PNG。"
 
-#: src/Environments/Application/Update/UpdateServer.php:352
+#: src/Environments/Application/Update/UpdateServer.php:407
 #, php-format
 msgid "\"%s\" is a paid module: enter its license key to install it."
 msgstr "“%s”是付费模块：请输入其许可证密钥以安装。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:978
+#: src/Environments/Application/Modules/ModuleInstaller.php:1065
 #, php-format
 msgid "\"%s\" is not a %s slug: use lowercase letters, digits and hyphens."
 msgstr "“%s”不是有效的%s别名：请使用小写字母、数字和连字符。"
@@ -616,7 +616,7 @@ msgid "%s invited %s to join %s as %s. The invitation is valid until %s."
 msgstr "%s 邀请 %s 以 %s 身份加入 %s。邀请有效期至 %s。"
 
 #. translators: %s: module name
-#: assets/js/admin/modules.js:166
+#: assets/js/admin/modules.js:170
 #, javascript-format
 msgid "%s is a paid module. Enter its license key to download it from the marketplace."
 msgstr "%s 是付费模块。请输入其许可证密钥以从市场下载。"
@@ -764,7 +764,7 @@ msgstr "%s 已验证。"
 msgid "%s matches its published SHA-256 %s."
 msgstr "%s 与其发布的 SHA-256 %s 相符。"
 
-#: src/Environments/Application/Update/UpdateServer.php:400
+#: src/Environments/Application/Update/UpdateServer.php:455
 #, php-format
 msgid "%s needs a download token, which this installation cannot send yet."
 msgstr "%s 需要下载令牌，而此安装目前还无法发送。"
@@ -971,7 +971,7 @@ msgstr "？此操作无法撤消。"
 msgid "A %s file has no name."
 msgstr "%s 文件没有名称。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:766
+#: src/Environments/Application/Modules/ModuleInstaller.php:853
 #, php-format
 msgid "A %s package holds 1 to %d entries; this one holds %d."
 msgstr "%s 软件包包含 1 到 %d 个条目；此软件包包含 %d 个。"
@@ -1810,7 +1810,7 @@ msgstr "无法读取应用目录。"
 msgid "An array of app slugs to filter by (eg., ['smart-woo-service-invoicing', 'woocommerce', 'astra']."
 msgstr "用于筛选的应用别名数组（例如 ['smart-woo-service-invoicing', 'woocommerce', 'astra']。"
 
-#: src/RESTAPI/Versions/V1.php:956
+#: src/RESTAPI/Versions/V1.php:961
 msgid "An array of app slugs to filter by."
 msgstr "用于筛选的应用别名数组。"
 
@@ -1818,7 +1818,7 @@ msgstr "用于筛选的应用别名数组。"
 msgid "An array of app types to filter by (e.g., ['plugin', 'theme']); every registered app type when omitted. An unregistered type gets 400."
 msgstr "用于筛选的应用类型数组（例如 ['plugin', 'theme']）；省略时为所有已注册的应用类型。未注册的类型返回 400。"
 
-#: src/RESTAPI/Versions/V1.php:961
+#: src/RESTAPI/Versions/V1.php:966
 msgid "An array of app types to filter by (e.g., plugin, theme)."
 msgstr "用于筛选的应用类型数组（例如 plugin、theme）。"
 
@@ -1967,7 +1967,7 @@ msgstr "Android WebView"
 msgid "Announcements"
 msgstr "公告"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:1032
+#: src/Environments/Application/Modules/ModuleInstaller.php:1119
 #, php-format
 msgid "Another %s is being installed, updated or removed; try again in a moment."
 msgstr "另一个 %s 正在安装、更新或移除；请稍后再试。"
@@ -2289,10 +2289,16 @@ msgstr "申请新链接"
 msgid "Ask visitors to retry after (seconds)"
 msgstr "要求访客在多少秒后重试"
 
-#: src/Environments/Application/Update/UpdateServer.php:263
+#: src/Environments/Application/Update/UpdateServer.php:270
 #, php-format
 msgid "Asking %s for its %s apps."
 msgstr "正在向 %s 请求其 %s 应用。"
+
+#. translators: %s: URL of the app on the update server
+#: src/Environments/Application/Update/UpdateServer.php:322
+#, php-format
+msgid "Asking %s for the app."
+msgstr "正在向 %s 请求该应用。"
 
 #: src/Environments/Application/Update/UpdateServer.php:155
 #, php-format
@@ -3236,7 +3242,7 @@ msgstr "剪贴板访问被拒绝——请手动粘贴到框中。"
 msgid "Clipboard permission blocked. Please allow access or paste manually."
 msgstr "剪贴板权限被阻止。请允许访问或手动粘贴。"
 
-#: templates/admin/contents/options/email/editor.php:355 assets/js/admin/modules.js:824 assets/js/admin/repository-browser.js:1175 assets/js/modal.js:1388
+#: templates/admin/contents/options/email/editor.php:355 assets/js/admin/modules.js:846 assets/js/admin/repository-browser.js:1175 assets/js/modal.js:1388
 msgid "Close"
 msgstr "关闭"
 
@@ -3450,7 +3456,7 @@ msgstr "内容"
 msgid "Content-Type header value must be multipart/form-data."
 msgstr "Content-Type 标头的值必须为 multipart/form-data。"
 
-#: themes/default/templates/partials/auth/signed-in.php:16 assets/js/admin/modules.js:173
+#: themes/default/templates/partials/auth/signed-in.php:16 assets/js/admin/modules.js:177
 msgid "Continue"
 msgstr "继续"
 
@@ -3462,7 +3468,7 @@ msgstr "转换文本编码，例如用于双重验证二维码和文件名。"
 msgid "Copied"
 msgstr "已复制"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:669
+#: src/Environments/Application/Modules/ModuleInstaller.php:756
 msgid "Copied in"
 msgstr "已复制到"
 
@@ -3565,7 +3571,7 @@ msgstr "无法备份 %s。"
 msgid "Could not check for updates"
 msgstr "无法检查更新"
 
-#: assets/js/admin/modules.js:274
+#: assets/js/admin/modules.js:278
 #, javascript-format
 msgid "Could not check: %s"
 msgstr "无法检查：%s"
@@ -3592,12 +3598,12 @@ msgstr "无法连接到 SMTP 服务器 %1$s:%2$d：%3$s"
 msgid "Could not create %s; check the permissions of the application folder."
 msgstr "无法创建 %s；请检查应用文件夹的权限。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:1065
+#: src/Environments/Application/Modules/ModuleInstaller.php:1152
 #, php-format
 msgid "Could not create %s; check the permissions of the storage folder."
 msgstr "无法创建 %s；请检查存储文件夹的权限。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:1027
+#: src/Environments/Application/Modules/ModuleInstaller.php:1114
 #, php-format
 msgid "Could not create the %s lock; check the permissions of the storage folder."
 msgstr "无法创建 %s 锁；请检查存储文件夹的权限。"
@@ -3621,12 +3627,12 @@ msgstr "无法从 %s:%d 上的 Redis 删除探测键。"
 msgid "Could not establish a connection to %s. Please check your settings and try again."
 msgstr "无法与 %s 建立连接。请检查您的设置后重试。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:803 src/Environments/Application/Update/Updater.php:795
+#: src/Environments/Application/Modules/ModuleInstaller.php:890 src/Environments/Application/Update/Updater.php:795
 #, php-format
 msgid "Could not extract %s; check the free disk space."
 msgstr "无法解压 %s；请检查可用磁盘空间。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:898
+#: src/Environments/Application/Modules/ModuleInstaller.php:985
 #, php-format
 msgid "Could not install the %s, nor put the previous one back: it is in %s. Move it back to %s by hand."
 msgstr "无法安装该%s，也无法恢复之前的版本：它位于 %s 中。请手动将其移回 %s。"
@@ -3636,17 +3642,17 @@ msgstr "无法安装该%s，也无法恢复之前的版本：它位于 %s 中。
 msgid "Could not move %s to %s."
 msgstr "无法将 %s 移动到 %s。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:901
+#: src/Environments/Application/Modules/ModuleInstaller.php:988
 #, php-format
 msgid "Could not move the %s into %s; check the permissions of the storage folder. The previous files are back."
 msgstr "无法将该%s移入 %s；请检查存储文件夹的权限。之前的文件已恢复。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:893
+#: src/Environments/Application/Modules/ModuleInstaller.php:980
 #, php-format
 msgid "Could not move the installed %s out of %s; check the permissions of the storage folder."
 msgstr "无法将已安装的%s移出 %s；请检查存储文件夹的权限。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:761 src/Environments/Application/Update/Updater.php:775
+#: src/Environments/Application/Modules/ModuleInstaller.php:848 src/Environments/Application/Update/Updater.php:775
 #, php-format
 msgid "Could not open %s as a zip archive."
 msgstr "无法将 %s 作为 zip 压缩包打开。"
@@ -3660,7 +3666,7 @@ msgstr "无法打开 SQLite 数据库。"
 msgid "Could not reach the update server %s (%s), so automatic updates will fail: %s"
 msgstr "无法访问更新服务器 %s（%s），因此自动更新将失败：%s"
 
-#: src/Environments/Application/Update/UpdateServer.php:167 src/Environments/Application/Update/UpdateServer.php:275
+#: src/Environments/Application/Update/UpdateServer.php:167 src/Environments/Application/Update/UpdateServer.php:282 src/Environments/Application/Update/UpdateServer.php:334
 #, php-format
 msgid "Could not reach the update server: %s"
 msgstr "无法访问更新服务器：%s"
@@ -3679,7 +3685,7 @@ msgstr "无法从 %s:%d 上的 Redis 读取探测键——写入后立即找不�
 msgid "Could not record the update progress: "
 msgstr "无法记录更新进度： "
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:591
+#: src/Environments/Application/Modules/ModuleInstaller.php:678
 #, php-format
 msgid "Could not remove %s; check the permissions of the storage folder."
 msgstr "无法删除 %s；请检查存储文件夹的权限。"
@@ -3713,7 +3719,7 @@ msgstr "无法写入 %s；请检查存储文件夹的权限。"
 msgid "Could not write probe key to Redis at %s:%d. The server may be read-only or out of memory."
 msgstr "无法将探测键写入 %s:%d 上的 Redis。服务器可能为只读或内存不足。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:723
+#: src/Environments/Application/Modules/ModuleInstaller.php:810
 msgid "Could not write the package record; check the permissions of the storage folder."
 msgstr "无法写入软件包记录；请检查存储文件夹的权限。"
 
@@ -4369,7 +4375,7 @@ msgid "Deprecated"
 msgstr "已弃用"
 
 #: src/Admin/ContentHandlers/AccessControlPage.php:851 src/Email/Templates/Monetization/PaymentFailedEmail.php:105 src/Email/Templates/Monetization/PaymentFailedEmail.php:233 src/Email/Templates/Monetization/PaymentReceivedEmail.php:83
-#: src/Email/Templates/Monetization/PaymentReceivedEmail.php:214 templates/admin/contents/options/email/templates.php:106
+#: src/Email/Templates/Monetization/PaymentReceivedEmail.php:214 templates/admin/contents/options/email/templates.php:106 assets/js/admin/modules.js:896
 msgid "Description"
 msgstr "描述"
 
@@ -4502,7 +4508,7 @@ msgid "Done"
 msgstr "完成"
 
 #: src/ClientDashboard/ActionHandlers/AppActions.php:356 assets/js/admin/background.js:71 assets/js/admin/maintenance.js:96 assets/js/admin/maintenance.js:113
-#: assets/js/admin/modules.js:144 assets/js/admin/modules.js:231 assets/js/page-forms.js:94
+#: assets/js/admin/modules.js:148 assets/js/admin/modules.js:235 assets/js/page-forms.js:94
 msgid "Done."
 msgstr "完成。"
 
@@ -4623,7 +4629,7 @@ msgstr "未找到下载令牌记录。"
 msgid "Download tokens allow clients to download the application monetized under this license without exposing the primary license key. If expiry is not set, the token will be valid for 24 hours by default."
 msgstr "下载令牌允许客户下载此许可证下变现的应用，而无需暴露主许可证密钥。如果未设置有效期，令牌默认有效 24 小时。"
 
-#: src/Environments/Application/Update/UpdateServer.php:436
+#: src/Environments/Application/Update/UpdateServer.php:491
 #, php-format
 msgid "Downloaded %s (%s) to %s."
 msgstr "已将 %s（%s）下载到 %s。"
@@ -5332,7 +5338,7 @@ msgstr "导出失败。"
 msgid "Extension Unavailable: %s"
 msgstr "扩展不可用：%s"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:248
+#: src/Admin/ActionHandlers/ExtensionManagement.php:270
 msgid "Extension assets published: "
 msgstr "已发布扩展资源： "
 
@@ -5679,7 +5685,7 @@ msgstr "格式化 JSON"
 msgid "Format JSON (prettify)"
 msgstr "格式化 JSON（美化）"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:383 assets/js/admin/modules.js:770
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:383 assets/js/admin/modules.js:820
 msgid "Free"
 msgstr "免费"
 
@@ -6420,7 +6426,7 @@ msgstr "信息"
 msgid "Input"
 msgstr "输入"
 
-#: assets/js/admin/modules.js:577
+#: assets/js/admin/modules.js:581
 msgid "Install"
 msgstr "安装"
 
@@ -6437,7 +6443,7 @@ msgstr "安装 %s"
 msgid "Install a compatible theme or switch to another installed theme."
 msgstr "请安装兼容的主题或切换到其他已安装的主题。"
 
-#: assets/js/admin/modules.js:194
+#: assets/js/admin/modules.js:198
 msgid "Install anyway"
 msgstr "仍然安装"
 
@@ -6470,16 +6476,16 @@ msgstr "安装状态"
 msgid "Installation complete"
 msgstr "安装完成"
 
-#: src/Email/Templates/System/UpdateAvailableEmail.php:106 templates/admin/contents/system/updates.php:113 assets/js/admin/modules.js:590
+#: src/Email/Templates/System/UpdateAvailableEmail.php:106 templates/admin/contents/system/updates.php:113 assets/js/admin/modules.js:594
 msgid "Installed"
 msgstr "已安装"
 
-#: assets/js/admin/modules.js:579 assets/js/admin/modules.js:771
+#: assets/js/admin/modules.js:583 assets/js/admin/modules.js:821
 #, javascript-format
 msgid "Installed %s"
 msgstr "已安装 %s"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:295 src/Admin/ActionHandlers/ThemeManagement.php:269
+#: src/Admin/ActionHandlers/ExtensionManagement.php:321 src/Admin/ActionHandlers/ThemeManagement.php:295
 #, php-format
 msgid "Installed %s %s."
 msgstr "已安装 %s %s。"
@@ -6498,16 +6504,16 @@ msgstr "已安装的扩展和主题均有效；已启用的扩展可正常解析
 msgid "Installed languages: %s."
 msgstr "已安装的语言：%s。"
 
-#: assets/js/admin/modules.js:292
+#: assets/js/admin/modules.js:296
 msgid "Installed manually; the marketplace publishes this version."
 msgstr "手动安装；市场发布的是此版本。"
 
-#: assets/js/admin/modules.js:291
+#: assets/js/admin/modules.js:295
 #, javascript-format
 msgid "Installed manually; the marketplace publishes version %s."
 msgstr "手动安装；市场发布了版本 %s。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:735
+#: src/Environments/Application/Modules/ModuleInstaller.php:822
 #, php-format
 msgid "Installed the %s \"%s\" %s."
 msgstr "已安装%s“%s”%s。"
@@ -7129,7 +7135,7 @@ msgstr "该许可证未签发给任何应用。"
 msgid "License issued to: %s"
 msgstr "许可证签发给：%s"
 
-#: themes/default/templates/pages/client/app-license.php:58 themes/default/templates/pages/client/license.php:46 themes/default/templates/pages/client/licenses.php:96 assets/js/admin/modules.js:172
+#: themes/default/templates/pages/client/app-license.php:58 themes/default/templates/pages/client/license.php:46 themes/default/templates/pages/client/licenses.php:96 assets/js/admin/modules.js:176
 msgid "License key"
 msgstr "许可证密钥"
 
@@ -7137,7 +7143,7 @@ msgstr "许可证密钥"
 msgid "License key or licensee email"
 msgstr "许可证密钥或被许可人邮箱"
 
-#: assets/js/admin/modules.js:170
+#: assets/js/admin/modules.js:174
 msgid "License key required"
 msgstr "需要许可证密钥"
 
@@ -7248,7 +7254,11 @@ msgstr "实时状态"
 msgid "Load it from ~/.bashrc with: %s"
 msgstr "在 ~/.bashrc 中使用以下命令加载：%s"
 
-#: assets/js/admin/modules.js:444
+#: assets/js/admin/modules.js:884
+msgid "Loading the details…"
+msgstr "正在加载详情…"
+
+#: assets/js/admin/modules.js:448
 msgid "Loading the marketplace…"
 msgstr "正在加载市场…"
 
@@ -7448,7 +7458,7 @@ msgstr "将角色映射到主体。"
 msgid "Marketplace"
 msgstr "市场"
 
-#: src/Environments/Application/Update/UpdateServer.php:346
+#: src/Environments/Application/Update/UpdateServer.php:401
 #, php-format
 msgid "Marketplace modules install from their main package, not from %s."
 msgstr "市场模块从其主软件包安装，而不是从 %s 安装。"
@@ -7680,6 +7690,10 @@ msgstr "缺少数据表：%s"
 msgid "Modal Title"
 msgstr "弹窗标题"
 
+#: assets/js/admin/modules.js:944
+msgid "Module details"
+msgstr "模块详情"
+
 #: src/Admin/ContentHandlers/ModulesPage.php:338 src/Admin/ContentHandlers/ModulesPage.php:601
 msgid "Modules"
 msgstr "模块"
@@ -7794,7 +7808,7 @@ msgstr "名称"
 msgid "Name each file %s, with its image extension."
 msgstr "将每个文件命名为 %s，并带上其图片扩展名。"
 
-#: src/RESTAPI/Versions/V1.php:818
+#: src/RESTAPI/Versions/V1.php:823
 msgid "Name of a ZIP artifact to download instead of the main package, e.g. \"acme-1.2.0.zip\". Its integrity is the developer's <name>.sha256 and <name>.sha256.sig artifacts; version and security are then null."
 msgstr "要代替主软件包下载的 ZIP 构件名称，例如“acme-1.2.0.zip”。其完整性由开发者的 <name>.sha256 和 <name>.sha256.sig 构件保证；此时版本和安全性为 null。"
 
@@ -7806,7 +7820,7 @@ msgstr "许可证上的名称"
 msgid "Name the artifact as it will be downloaded."
 msgstr "按下载时的名称为构件命名。"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:322
+#: src/Admin/ActionHandlers/ExtensionManagement.php:348
 msgid "Name the extension (its slug)."
 msgstr "请指定扩展（其别名）。"
 
@@ -7814,7 +7828,7 @@ msgstr "请指定扩展（其别名）。"
 msgid "Name the server certificate is issued to, when it differs from the SMTP host (for example when connecting by IP address). Leave blank to use the host."
 msgstr "服务器证书所颁发给的名称（当它与 SMTP 主机不同时，例如通过 IP 地址连接时）。留空则使用主机名。"
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:291
+#: src/Admin/ActionHandlers/ThemeManagement.php:317
 msgid "Name the theme (its slug)."
 msgstr "请指定主题（其别名）。"
 
@@ -7931,7 +7945,7 @@ msgstr "新版本"
 msgid "News and messages the site sends to its customers."
 msgstr "网站发送给客户的新闻和消息。"
 
-#: themes/default/templates/partials/repository/pagination.php:22 assets/js/admin/modules.js:551
+#: themes/default/templates/partials/repository/pagination.php:22 assets/js/admin/modules.js:555
 msgid "Next"
 msgstr "下一步"
 
@@ -7951,7 +7965,7 @@ msgstr "下一页"
 msgid "No"
 msgstr "否"
 
-#: assets/js/admin/modules.js:528
+#: assets/js/admin/modules.js:532
 #, javascript-format
 msgid "No %1$s matches \"%2$s\"."
 msgstr "没有与“%2$s”匹配的%1$s。"
@@ -8092,7 +8106,7 @@ msgstr "暂无诊断数据。"
 msgid "No expired entries found."
 msgstr "未找到过期条目。"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:248
+#: src/Admin/ActionHandlers/ExtensionManagement.php:270
 msgid "No extension is installed."
 msgstr "未安装任何扩展。"
 
@@ -8307,7 +8321,7 @@ msgstr "“%s”的主题链中没有主题包含资源“%s”。"
 msgid "No theme in the chain of \"%s\" has the template \"%s\"."
 msgstr "“%s”的主题链中没有主题包含模板“%s”。"
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:224
+#: src/Admin/ActionHandlers/ThemeManagement.php:246
 msgid "No theme is installed."
 msgstr "未安装任何主题。"
 
@@ -8365,7 +8379,7 @@ msgstr "暂无。"
 msgid "None. Every app type can be uploaded without a key."
 msgstr "无。所有应用类型都可以在没有密钥的情况下上传。"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1203
+#: src/Environments/Application/Web/HttpDispatcher.php:1205
 msgid "Not Allowed"
 msgstr "不允许"
 
@@ -8407,7 +8421,7 @@ msgstr "不从命令行检查；请在浏览器中打开“站点健康”"
 msgid "Not enabled"
 msgstr "未启用"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1204 themes/default/templates/pages/client/not-found.php:14
+#: src/Environments/Application/Web/HttpDispatcher.php:1206 themes/default/templates/pages/client/not-found.php:14
 msgid "Not found"
 msgstr "未找到"
 
@@ -8535,7 +8549,7 @@ msgstr "系统日志在自动清理前保留的天数。"
 msgid "Number of days, months or years"
 msgstr "天数、月数或年数"
 
-#: src/RESTAPI/Versions/V1.php:951
+#: src/RESTAPI/Versions/V1.php:956
 msgid "Number of messages per page."
 msgstr "每页消息数。"
 
@@ -8629,15 +8643,15 @@ msgstr "只有系统管理员可以暂停应用。"
 msgid "Only an app in the trash can be deleted for good. Move it to the trash first."
 msgstr "只有回收站中的应用才能被永久删除。请先将其移到回收站。"
 
-#: src/RESTAPI/Handlers/HostedApps.php:135
+#: src/RESTAPI/Handlers/HostedApps.php:138
 msgid "Only system administrators can list applications that are not active."
 msgstr "只有系统管理员可以列出未启用的应用。"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:268
+#: src/Admin/ActionHandlers/ExtensionManagement.php:290
 msgid "Only system administrators can manage extensions."
 msgstr "只有系统管理员可以管理扩展。"
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:244
+#: src/Admin/ActionHandlers/ThemeManagement.php:266
 msgid "Only system administrators can manage themes."
 msgstr "只有系统管理员可以管理主题。"
 
@@ -8757,29 +8771,33 @@ msgstr "可选 – 软件主页链接"
 msgid "Optional – link to support page"
 msgstr "可选 – 支持页面链接"
 
-#: src/RESTAPI/Versions/V1.php:855
+#: src/RESTAPI/Versions/V1.php:860
 msgid "Optional, leave empty to serve app zip file from this server or specify alternative download URL."
 msgstr "可选，留空则从此服务器提供应用 zip 文件，或指定其他下载 URL。"
 
-#: src/RESTAPI/Versions/V1.php:865
+#: src/RESTAPI/Versions/V1.php:870
 msgid "Optional, provide alternative homepage URL for the application."
 msgstr "可选，为应用提供其他主页 URL。"
 
-#: src/RESTAPI/Versions/V1.php:880
+#: src/RESTAPI/Versions/V1.php:885
 msgid "Optional, provide external repository URL for WordPress themes."
 msgstr "可选，为 WordPress 主题提供外部存储库 URL。"
 
-#: src/RESTAPI/Versions/V1.php:870
+#: src/RESTAPI/Versions/V1.php:875
 msgid "Optional, provide preview URL for WordPress themes."
 msgstr "可选，为 WordPress 主题提供预览 URL。"
 
-#: src/RESTAPI/Versions/V1.php:860
+#: src/RESTAPI/Versions/V1.php:865
 msgid "Optional, provide support URL for the application if applicable."
 msgstr "可选，如适用请提供应用的支持 URL。"
 
-#: src/RESTAPI/Versions/V1.php:875
+#: src/RESTAPI/Versions/V1.php:880
 msgid "Optional, provide the application documentation URL."
 msgstr "可选，提供应用文档 URL。"
+
+#: src/RESTAPI/Versions/V1.php:793
+msgid "Optional: the fields of each app to return (e.g. ['slug', 'name', 'version']), as a list or comma-separated. Unknown fields are ignored; every field when omitted."
+msgstr "可选：要返回的每个应用的字段（例如 ['slug', 'name', 'version']），以列表或逗号分隔的形式提供。未知字段将被忽略；省略时返回所有字段。"
 
 #: src/Schema/Definitions/OptionsSchema.php:30
 msgid "Options"
@@ -8971,7 +8989,7 @@ msgstr "软件包已签名"
 msgid "Packages downloaded from this site carry no signature, so an app cannot check that a download came from this site unchanged."
 msgstr "从此站点下载的软件包不带签名，因此应用无法检查下载内容是否来自此站点且未被更改。"
 
-#: assets/js/admin/modules.js:548 assets/js/admin/purchase-review.js:212 assets/js/admin/purchase-review.js:240
+#: assets/js/admin/modules.js:552 assets/js/admin/purchase-review.js:212 assets/js/admin/purchase-review.js:240
 #, javascript-format
 msgid "Page %1$s of %2$s"
 msgstr "第 %1$s 页，共 %2$s 页"
@@ -8999,19 +9017,19 @@ msgstr "页面路由"
 msgid "Page not found"
 msgstr "未找到页面"
 
-#: src/RESTAPI/Versions/V1.php:945
+#: src/RESTAPI/Versions/V1.php:950
 msgid "Page number for pagination."
 msgstr "用于分页的页码。"
 
-#: themes/default/templates/partials/repository/pagination.php:14 assets/js/admin/modules.js:542
+#: themes/default/templates/partials/repository/pagination.php:14 assets/js/admin/modules.js:546
 msgid "Pages"
 msgstr "页面"
 
-#: assets/js/admin/modules.js:573
+#: assets/js/admin/modules.js:577
 msgid "Paid"
 msgstr "付费"
 
-#: assets/js/admin/modules.js:770
+#: assets/js/admin/modules.js:820
 msgid "Paid: installing needs a license key."
 msgstr "付费：安装需要许可证密钥。"
 
@@ -9378,7 +9396,7 @@ msgstr "请在文件参数中使用“app_json_file”键上传 app.json 文件�
 msgid "Please upload the artifact file using \"artifact_file\" as file parameter key."
 msgstr "请使用“artifact_file”作为文件参数键上传构件文件。"
 
-#: src/RESTAPI/Handlers/HostedApps.php:520
+#: src/RESTAPI/Handlers/HostedApps.php:573
 msgid "Please upload {app_type} asset file."
 msgstr "请上传 {app_type} 资源文件。"
 
@@ -9443,7 +9461,7 @@ msgstr "准备应用"
 msgid "Pretty-printed (indented)"
 msgstr "美化格式（缩进）"
 
-#: templates/admin/contents/options/email/editor.php:456 templates/admin/contents/repository/preview.php:105 assets/js/admin/json-editor.js:1853 assets/js/admin/modules.js:593
+#: templates/admin/contents/options/email/editor.php:456 templates/admin/contents/repository/preview.php:105 assets/js/admin/json-editor.js:1853 assets/js/admin/modules.js:597
 msgid "Preview"
 msgstr "预览"
 
@@ -9455,7 +9473,7 @@ msgstr "预览 URL"
 msgid "Preview and configure this template"
 msgstr "预览并配置此模板"
 
-#: themes/default/templates/partials/repository/pagination.php:16 assets/js/admin/modules.js:545
+#: themes/default/templates/partials/repository/pagination.php:16 assets/js/admin/modules.js:549
 msgid "Previous"
 msgstr "上一步"
 
@@ -10115,7 +10133,7 @@ msgstr "替换已安装的同 slug 扩展（相同或更新版本；拒绝降级
 msgid "Replace the installed theme of the same slug (same or newer version; downgrades are refused)"
 msgstr "替换已安装的同 slug 主题（相同或更新版本；拒绝降级）"
 
-#: assets/js/admin/modules.js:313
+#: assets/js/admin/modules.js:317
 #, javascript-format
 msgid "Replace the installed version %1$s with version %2$s from the marketplace? Its files are replaced, and updates then come from the marketplace."
 msgstr "用市场中的版本 %2$s 替换已安装的版本 %1$s？其文件将被替换，之后的更新将来自市场。"
@@ -10125,7 +10143,7 @@ msgstr "用市场中的版本 %2$s 替换已安装的版本 %1$s？其文件将�
 msgid "Replaced %s/ (previous copy in %s/%s/)."
 msgstr "已替换 %s/（旧副本位于 %s/%s/）。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:736
+#: src/Environments/Application/Modules/ModuleInstaller.php:823
 #, php-format
 msgid "Replaced the %s \"%s\" %s with %s."
 msgstr "已将%s“%s”%s替换为 %s。"
@@ -10818,7 +10836,7 @@ msgid "Screenshot"
 msgstr "截图"
 
 #: templates/admin/contents/repository/edit-generic.php:84 templates/admin/contents/repository/edit-software.php:104 templates/admin/contents/repository/edit-wpplugin.php:135 themes/default/templates/pages/repository/app.php:87
-#: assets/js/admin/modules.js:819
+#: assets/js/admin/modules.js:897
 msgid "Screenshots"
 msgstr "截图"
 
@@ -10860,7 +10878,7 @@ msgstr "搜索应用"
 msgid "Search by license key or app name"
 msgstr "按许可证密钥或应用名称搜索"
 
-#: templates/admin/contents/modules/marketplace.php:40 assets/js/admin/modules.js:396
+#: templates/admin/contents/modules/marketplace.php:40 assets/js/admin/modules.js:400
 msgid "Search by name, slug or author"
 msgstr "按名称、slug 或作者搜索"
 
@@ -11723,7 +11741,7 @@ msgstr "出错了！"
 msgid "Sorry there is no app matching the provided slug or ID."
 msgstr "抱歉，没有与所提供的 slug 或 ID 匹配的应用。"
 
-#: src/RESTAPI/Handlers/HostedApps.php:521
+#: src/RESTAPI/Handlers/HostedApps.php:574
 msgid "Sorry, a maximum of 1 file is required when updating a {app_type} asset."
 msgstr "抱歉，更新 {app_type} 资源时最多只能上传 1 个文件。"
 
@@ -11974,11 +11992,11 @@ msgstr "样式"
 msgid "Subject"
 msgstr "主题"
 
-#: src/RESTAPI/Versions/V1.php:886
+#: src/RESTAPI/Versions/V1.php:891
 msgid "Submit a zip file for the app, keyed in with this argument in a multipart/form-data request. This is required for new applications."
 msgstr "在 multipart/form-data 请求中以此参数为键提交应用的 zip 文件。新应用必须提供。"
 
-#: src/RESTAPI/Versions/V1.php:892
+#: src/RESTAPI/Versions/V1.php:897
 msgid "Submit an app.json file, keyed in with this argument in a multipart/form-data request. The content of this file will be served in the \"manifest\" property of REST response for the application."
 msgstr "在 multipart/form-data 请求中以此参数为键提交 app.json 文件。该文件的内容将在应用 REST 响应的“manifest”属性中返回。"
 
@@ -12364,7 +12382,7 @@ msgstr "扩展“%s”的“depends”包含无效的 slug。"
 msgid "The \"depends\" of the extension \"%s\" must be a list of extension slugs."
 msgstr "扩展“%s”的“depends”必须是扩展 slug 列表。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:833
+#: src/Environments/Application/Modules/ModuleInstaller.php:920
 #, php-format
 msgid "The %s \"%s\" %s requires app version %s or later; this is %s."
 msgstr "%s“%s”%s 需要应用版本 %s 或更高；当前为 %s。"
@@ -12409,22 +12427,22 @@ msgstr "%s“%s”没有可下载的软件包。"
 msgid "The %s \"%s\" holds a file named \"%s.zip\"."
 msgstr "%s“%s”包含一个名为“%s.zip”的文件。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:712
+#: src/Environments/Application/Modules/ModuleInstaller.php:799
 #, php-format
 msgid "The %s \"%s\" is already installed (%s); update it, or replace it with this package."
 msgstr "%s“%s”已安装（%s）；请更新它，或用此软件包替换它。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:400 src/Environments/Application/Modules/ModuleInstaller.php:582
+#: src/Environments/Application/Modules/ModuleInstaller.php:413 src/Environments/Application/Modules/ModuleInstaller.php:669
 #, php-format
 msgid "The %s \"%s\" is not installed."
 msgstr "%s“%s”未安装。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:353
+#: src/Environments/Application/Modules/ModuleInstaller.php:366
 #, php-format
 msgid "The %s \"%s\" is up to date (%s)."
 msgstr "%s“%s”已是最新（%s）。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:404
+#: src/Environments/Application/Modules/ModuleInstaller.php:417
 #, php-format
 msgid "The %s \"%s\" was not installed from the marketplace; install a newer package of it to update it."
 msgstr "%s“%s”不是从市场安装的；请安装其更新的软件包来更新它。"
@@ -12434,7 +12452,7 @@ msgstr "%s“%s”不是从市场安装的；请安装其更新的软件包来�
 msgid "The %s already has the slug \"%s\"."
 msgstr "%s的 slug 已经是“%s”。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:919
+#: src/Environments/Application/Modules/ModuleInstaller.php:1006
 #, php-format
 msgid "The %s assets could not be published: %s %s once the public folder is writable."
 msgstr "无法发布%s资源：公共文件夹可写后请%s %s。"
@@ -12709,7 +12727,7 @@ msgstr "无法保存应用。"
 msgid "The app is now yours."
 msgstr "该应用现在归您所有。"
 
-#: src/RESTAPI/Versions/V1.php:794
+#: src/RESTAPI/Versions/V1.php:799
 msgid "The app status to list: active, deactivated, suspended or trash. Statuses other than active are for system admins only (403 for anyone else)."
 msgstr "要列出的应用状态：active、deactivated、suspended 或 trash。active 以外的状态仅限系统管理员（其他人返回 403）。"
 
@@ -12753,7 +12771,7 @@ msgstr "应用正在更新。请在更新完成后重试。"
 msgid "The application is running, but some checks need attention."
 msgstr "应用正在运行，但部分检查需要注意。"
 
-#: src/RESTAPI/Versions/V1.php:834
+#: src/RESTAPI/Versions/V1.php:839
 msgid "The application name. Required when uploading new app."
 msgstr "应用名称。上传新应用时必填。"
 
@@ -12769,7 +12787,7 @@ msgstr "应用记录已被锁定或已被删除。"
 msgid "The application type specified in the request is not supported."
 msgstr "请求中指定的应用类型不受支持。"
 
-#: src/RESTAPI/Versions/V1.php:849
+#: src/RESTAPI/Versions/V1.php:854
 msgid "The application version. For Wordpress plugins and themes, the version will be extracted from the readme.txt and style.css respectively, custom apps should define the app version in the app.json file."
 msgstr "应用版本。WordPress 插件和主题的版本分别从 readme.txt 和 style.css 中提取，自定义应用应在 app.json 文件中定义应用版本。"
 
@@ -12848,7 +12866,7 @@ msgstr "已认证用户无权执行此操作。"
 msgid "The authenticator code is incorrect."
 msgstr "身份验证器验证码不正确。"
 
-#: src/RESTAPI/Versions/V1.php:844
+#: src/RESTAPI/Versions/V1.php:849
 msgid "The author URL."
 msgstr "作者 URL。"
 
@@ -12890,7 +12908,7 @@ msgstr "头像每边必须在 %1$d 到 %2$d 像素之间；此图片为 %3$d × 
 msgid "The backup was deleted."
 msgstr "备份已删除。"
 
-#: src/RESTAPI/Versions/V1.php:924
+#: src/RESTAPI/Versions/V1.php:929
 msgid "The base64 encoded download token issued during license activation or the last reauthentication token."
 msgstr "许可证激活时签发的 base64 编码下载令牌，或最近一次的重新认证令牌。"
 
@@ -13018,6 +13036,12 @@ msgstr "必须填写默认发件人名称"
 msgid "The default theme ships with the application; it is updated with the application, and cannot be installed, replaced or removed here."
 msgstr "默认主题随应用一起提供；它随应用更新，无法在此安装、替换或删除。"
 
+#. translators: %s: why the request failed
+#: assets/js/admin/modules.js:911
+#, javascript-format
+msgid "The details could not be read: %s"
+msgstr "无法读取详情：%s"
+
 #: src/Monetization/Controller.php:486
 #, php-format
 msgid "The domain \"%s\" has been uninstalled"
@@ -13031,16 +13055,16 @@ msgstr "此许可证中不存在所提供的域名。"
 msgid "The domain to associate associate the license activation record with."
 msgstr "与许可证激活记录关联的域名。"
 
-#: src/RESTAPI/Versions/V1.php:914
+#: src/RESTAPI/Versions/V1.php:919
 msgid "The domain where the plugin is installed."
 msgstr "安装插件的域名。"
 
-#: src/Environments/Application/Update/UpdateServer.php:433
+#: src/Environments/Application/Update/UpdateServer.php:488
 #, php-format
 msgid "The download of %s failed with HTTP %d."
 msgstr "下载 %s 失败，HTTP 状态码 %d。"
 
-#: src/Environments/Application/Update/UpdateServer.php:423
+#: src/Environments/Application/Update/UpdateServer.php:478
 #, php-format
 msgid "The download of %s failed: %s"
 msgstr "下载 %s 失败：%s"
@@ -13154,7 +13178,7 @@ msgstr "扩展“%s”需要“%s”，但后者未启用或无法加载。"
 msgid "The extension \"%s\" requires app version %s or later; this is %s."
 msgstr "扩展“%s”需要应用版本 %s 或更高；当前为 %s。"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:227
+#: src/Admin/ActionHandlers/ExtensionManagement.php:249
 #, php-format
 msgid "The extension \"%s\" was removed."
 msgstr "扩展“%s”已删除。"
@@ -13253,7 +13277,7 @@ msgstr "以下字段为必填项：%s。"
 msgid "The form expired. Please try again."
 msgstr "表单已过期，请重试。"
 
-#: src/RESTAPI/Versions/V1.php:839
+#: src/RESTAPI/Versions/V1.php:844
 msgid "The full name of the application author."
 msgstr "应用作者的全名。"
 
@@ -13414,7 +13438,7 @@ msgstr "要激活的许可证密钥"
 msgid "The license key to deactivate."
 msgstr "要停用的许可证密钥。"
 
-#: src/RESTAPI/Versions/V1.php:919
+#: src/RESTAPI/Versions/V1.php:924
 msgid "The license key to reauthenticate."
 msgstr "要重新认证的许可证密钥。"
 
@@ -13460,7 +13484,7 @@ msgstr "主应用包不能作为制品删除。"
 msgid "The main application package cannot be renamed as an artifact."
 msgstr "主应用包不能作为制品重命名。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:829
+#: src/Environments/Application/Modules/ModuleInstaller.php:916
 #, php-format
 msgid "The marketplace announced \"%s\" %s, but the package holds \"%s\" %s. Nothing was installed."
 msgstr "市场公布的是“%s”%s，但软件包中是“%s”%s。未安装任何内容。"
@@ -13475,12 +13499,20 @@ msgstr "无法向市场查询 %d 个扩展；请查看每张卡片的状态。"
 msgid "The marketplace could not be asked about %d theme(s); see the Version column."
 msgstr "无法向市场查询 %d 个主题；请查看“版本”列。"
 
-#: assets/js/admin/modules.js:468
+#: assets/js/admin/modules.js:472
 #, javascript-format
 msgid "The marketplace could not be read: %s"
 msgstr "无法读取市场：%s"
 
-#: assets/js/admin/modules.js:528
+#: assets/js/admin/modules.js:1038
+msgid "The marketplace has no description of this module."
+msgstr "市场中没有此模块的描述。"
+
+#: assets/js/admin/modules.js:1060
+msgid "The marketplace has no screenshots of this module."
+msgstr "市场中没有此模块的截图。"
+
+#: assets/js/admin/modules.js:532
 #, javascript-format
 msgid "The marketplace publishes no %ss yet."
 msgstr "市场尚未发布任何%s。"
@@ -13493,12 +13525,12 @@ msgstr "市场未发布任何已安装的扩展。"
 msgid "The marketplace publishes none of the installed themes."
 msgstr "市场未发布任何已安装的主题。"
 
-#: src/Environments/Application/Update/UpdateServer.php:428
+#: src/Environments/Application/Update/UpdateServer.php:483
 #, php-format
 msgid "The marketplace refused the license key for %s (HTTP %d): check that the key is right, active, and issued for this module."
 msgstr "市场拒绝了 %s 的许可证密钥（HTTP %d）：请检查密钥是否正确、有效，并且是为此模块签发的。"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:205 src/Admin/ActionHandlers/ThemeManagement.php:181
+#: src/Admin/ActionHandlers/ExtensionManagement.php:205 src/Admin/ActionHandlers/ExtensionManagement.php:230 src/Admin/ActionHandlers/ThemeManagement.php:181 src/Admin/ActionHandlers/ThemeManagement.php:206
 msgid "The marketplace was read."
 msgstr "已读取市场。"
 
@@ -13527,11 +13559,11 @@ msgstr "消息正文为必填项。"
 msgid "The message subject is required."
 msgstr "消息主题为必填项。"
 
-#: assets/js/admin/modules.js:209
+#: assets/js/admin/modules.js:213
 msgid "The module could not be installed."
 msgstr "无法安装模块。"
 
-#: src/Environments/Application/Update/UpdateServer.php:340
+#: src/Environments/Application/Update/UpdateServer.php:395
 msgid "The module release is not a release from release()."
 msgstr "模块版本并非来自 release()。"
 
@@ -13643,17 +13675,17 @@ msgstr "软件包没有校验和文件；仅检查了其中的文件列表。"
 msgid "The package has no system/ directory."
 msgstr "软件包中没有 system/ 目录。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:726
+#: src/Environments/Application/Modules/ModuleInstaller.php:813
 #, php-format
 msgid "The package holds %s %s; every check passed."
 msgstr "软件包包含 %s %s；所有检查均已通过。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:792
+#: src/Environments/Application/Modules/ModuleInstaller.php:879
 #, php-format
 msgid "The package holds a link (%s); links are not allowed in a %s package."
 msgstr "软件包包含一个链接（%s）；%s 软件包中不允许链接。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:786
+#: src/Environments/Application/Modules/ModuleInstaller.php:873
 #, php-format
 msgid "The package holds an unexpected path (%s): a %s package holds one folder named after the %s. Nothing was installed."
 msgstr "软件包包含意外路径（%s）：%s 软件包应只包含一个以该%s命名的文件夹。未安装任何内容。"
@@ -13663,7 +13695,7 @@ msgstr "软件包包含意外路径（%s）：%s 软件包应只包含一个以�
 msgid "The package holds an unexpected path (%s); it was not extracted."
 msgstr "软件包包含意外路径（%s）；未解压该路径。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:870
+#: src/Environments/Application/Modules/ModuleInstaller.php:957
 #, php-format
 msgid "The package holds the PHP file %s in assets/; assets are served as they are, so PHP is not allowed there."
 msgstr "软件包在 assets/ 中包含 PHP 文件 %s；资源会按原样提供，因此不允许在其中放置 PHP。"
@@ -13673,7 +13705,7 @@ msgstr "软件包在 assets/ 中包含 PHP 文件 %s；资源会按原样提供�
 msgid "The package holds the PHP file %s outside templates/; PHP runs only from templates/."
 msgstr "软件包在 templates/ 之外包含 PHP 文件 %s；PHP 只能从 templates/ 运行。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:866
+#: src/Environments/Application/Modules/ModuleInstaller.php:953
 #, php-format
 msgid "The package holds the server configuration file %s in assets/; assets are served as they are, so it is not allowed."
 msgstr "软件包在 assets/ 中包含服务器配置文件 %s；资源会按原样提供，因此不允许。"
@@ -13683,7 +13715,7 @@ msgstr "软件包在 assets/ 中包含服务器配置文件 %s；资源会按原
 msgid "The package is %1$s; this installation needs %2$s."
 msgstr "软件包是 %1$s；此安装需要 %2$s。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:716
+#: src/Environments/Application/Modules/ModuleInstaller.php:803
 #, php-format
 msgid "The package is version %s of \"%s\", older than the installed %s. Downgrades are not supported."
 msgstr "软件包是“%2$s”的 %1$s 版本，比已安装的 %3$s 旧。不支持降级。"
@@ -13711,7 +13743,7 @@ msgstr "软件包签名缺失或无效；它可能并非来自发布者。未做
 msgid "The package signature was not verified (--trust-unsigned)."
 msgstr "未验证软件包签名（--trust-unsigned）。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:798
+#: src/Environments/Application/Modules/ModuleInstaller.php:885
 #, php-format
 msgid "The package unpacks to more than %d MB; a %s package must be smaller."
 msgstr "软件包解压后超过 %d MB；%s 软件包必须更小。"
@@ -13730,7 +13762,7 @@ msgstr "软件包从 {{package_source}} 下载，并在安装前经过验证。"
 msgid "The package was stored but its attestation could not be updated: %s"
 msgstr "软件包已存储，但无法更新其证明：%s"
 
-#: assets/js/admin/modules.js:193
+#: assets/js/admin/modules.js:197
 msgid "The package will be installed even if its signature is missing or invalid. Continue only for a package you built or received directly."
 msgstr "即使签名缺失或无效，也将安装此软件包。仅对您自己构建或直接收到的软件包继续。"
 
@@ -13897,7 +13929,7 @@ msgstr "无法重新发布公共资源：%s 请运行 `smliser installer link:as
 msgid "The public key apps use to check that the packages they download from this site are genuine."
 msgstr "应用用于检查从此站点下载的软件包是否真实的公钥。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:939
+#: src/Environments/Application/Modules/ModuleInstaller.php:1026
 #, php-format
 msgid "The published assets in public/%s could not be removed: %s"
 msgstr "无法删除 public/%s 中已发布的资源：%s"
@@ -14026,7 +14058,7 @@ msgstr "无法拒绝请求，请重试。"
 msgid "The request did not come from this site. Reload the page and try again."
 msgstr "该请求并非来自此站点。请重新加载页面后重试。"
 
-#: assets/js/admin/background.js:71 assets/js/admin/maintenance.js:100 assets/js/admin/modules.js:151 assets/js/admin/updates.js:81
+#: assets/js/admin/background.js:71 assets/js/admin/maintenance.js:100 assets/js/admin/modules.js:155 assets/js/admin/updates.js:81
 msgid "The request failed."
 msgstr "请求失败。"
 
@@ -14038,7 +14070,7 @@ msgstr "请求失败，请重试。"
 msgid "The request format or parameters provided are improperly structured."
 msgstr "请求格式或参数结构不正确。"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1198
+#: src/Environments/Application/Web/HttpDispatcher.php:1200
 msgid "The request method is not allowed on this server."
 msgstr "此服务器不允许该请求方法。"
 
@@ -14070,7 +14102,7 @@ msgstr "请求被拒绝。"
 msgid "The requested API endpoint does not exist."
 msgstr "请求的 API 端点不存在。"
 
-#: src/RESTAPI/Handlers/HostedApps.php:206 src/RESTAPI/Handlers/HostedApps.php:254
+#: src/RESTAPI/Handlers/HostedApps.php:259 src/RESTAPI/Handlers/HostedApps.php:307
 msgid "The requested app could not be found"
 msgstr "找不到请求的应用"
 
@@ -14090,7 +14122,7 @@ msgstr "请求的应用没有可下载的内容。"
 msgid "The requested range cannot be satisfied."
 msgstr "无法满足请求的范围。"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1199 themes/default/templates/pages/errors/404.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1201 themes/default/templates/pages/errors/404.php:15
 msgid "The requested resource could not be found."
 msgstr "找不到请求的资源。"
 
@@ -14148,6 +14180,10 @@ msgstr "服务器（进程 %d）未在 %d 秒内停止。请强制停止。"
 msgid "The server address could not be found. Check the server address; it is usually localhost."
 msgstr "找不到服务器地址。请检查服务器地址；通常为 localhost。"
 
+#: assets/js/admin/modules.js:772
+msgid "The server did not describe the module."
+msgstr "服务器未描述该模块。"
+
 #: src/Server/DevServer.php:380
 #, php-format
 msgid "The server did not start listening. See %s."
@@ -14186,7 +14222,7 @@ msgstr "服务器在等待请求完成时超时。"
 msgid "The server was started but could not be recorded in %s, so it was stopped again."
 msgstr "服务器已启动，但无法记录到 %s 中，因此已再次停止。"
 
-#: src/RESTAPI/Versions/V1.php:600 src/RESTAPI/Versions/V1.php:625 src/RESTAPI/Versions/V1.php:720 src/RESTAPI/Versions/V1.php:929
+#: src/RESTAPI/Versions/V1.php:600 src/RESTAPI/Versions/V1.php:625 src/RESTAPI/Versions/V1.php:720 src/RESTAPI/Versions/V1.php:934
 msgid "The service ID associated with the license."
 msgstr "与许可证关联的服务 ID。"
 
@@ -14398,7 +14434,7 @@ msgstr "主题“%s”需要其父主题“%s”；请先安装父主题。"
 msgid "The theme \"%s\" requires app version %s or later; this is %s."
 msgstr "主题“%s”需要应用版本 %s 或更高；当前为 %s。"
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:203
+#: src/Admin/ActionHandlers/ThemeManagement.php:225
 #, php-format
 msgid "The theme \"%s\" was removed."
 msgstr "主题“%s”已删除。"
@@ -14499,7 +14535,7 @@ msgstr "更新服务器 %s 可以访问，但未返回成功响应（%d 毫秒�
 msgid "The update server announced %s, but the package contains %s. Nothing was changed."
 msgstr "更新服务器公布的是 %s，但软件包中是 %s。未做任何更改。"
 
-#: src/Environments/Application/Update/UpdateServer.php:182 src/Environments/Application/Update/UpdateServer.php:279
+#: src/Environments/Application/Update/UpdateServer.php:182 src/Environments/Application/Update/UpdateServer.php:286 src/Environments/Application/Update/UpdateServer.php:342
 #, php-format
 msgid "The update server answered with HTTP %d; try again later."
 msgstr "更新服务器返回 HTTP %d；请稍后重试。"
@@ -14508,7 +14544,7 @@ msgstr "更新服务器返回 HTTP %d；请稍后重试。"
 msgid "The update server described a different release than the one asked for."
 msgstr "更新服务器描述的版本与请求的不同。"
 
-#: src/Environments/Application/Update/UpdateServer.php:286
+#: src/Environments/Application/Update/UpdateServer.php:293
 msgid "The update server did not answer with a repository listing; try again later."
 msgstr "更新服务器未返回存储库列表；请稍后重试。"
 
@@ -14516,11 +14552,15 @@ msgstr "更新服务器未返回存储库列表；请稍后重试。"
 msgid "The update server did not describe a release; try again later."
 msgstr "更新服务器未描述任何版本；请稍后重试。"
 
-#: src/Environments/Application/Update/UpdateServer.php:379
+#: src/Environments/Application/Update/UpdateServer.php:349
+msgid "The update server did not describe the app asked for; try again later."
+msgstr "更新服务器未描述所请求的应用；请稍后重试。"
+
+#: src/Environments/Application/Update/UpdateServer.php:434
 msgid "The update server did not report a valid version; try again later."
 msgstr "更新服务器未报告有效的版本；请稍后重试。"
 
-#: src/Environments/Application/Update/UpdateServer.php:176
+#: src/Environments/Application/Update/UpdateServer.php:176 src/Environments/Application/Update/UpdateServer.php:338
 #, php-format
 msgid "The update server does not publish \"%s\"."
 msgstr "更新服务器未发布“%s”。"
@@ -14575,7 +14615,7 @@ msgstr "上传的文件超出服务器配置允许的最大大小。"
 msgid "The uploaded or requested file has an unsupported or mismatched file extension."
 msgstr "上传或请求的文件扩展名不受支持或不匹配。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:318
+#: src/Environments/Application/Modules/ModuleInstaller.php:331
 msgid "The uploaded package could not be stored; check the permissions of the storage folder."
 msgstr "无法存储上传的软件包；请检查存储文件夹的权限。"
 
@@ -14639,7 +14679,7 @@ msgstr "Web 服务器提供的是 %s，因此只能访问公共文件。"
 msgid "The zip PHP extension is needed to apply updates."
 msgstr "应用更新需要 zip PHP 扩展。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:755
+#: src/Environments/Application/Modules/ModuleInstaller.php:842
 #, php-format
 msgid "The zip PHP extension is needed to install %ss."
 msgstr "安装%s需要 zip PHP 扩展。"
@@ -14664,7 +14704,7 @@ msgstr "主题预览 URL"
 msgid "Theme Support URL"
 msgstr "主题支持 URL"
 
-#: src/Admin/ActionHandlers/ThemeManagement.php:224
+#: src/Admin/ActionHandlers/ThemeManagement.php:246
 msgid "Theme assets published: "
 msgstr "主题资源已发布： "
 
@@ -15413,7 +15453,7 @@ msgstr "树状视图"
 msgid "Trust Package"
 msgstr "信任软件包"
 
-#: assets/js/admin/modules.js:192
+#: assets/js/admin/modules.js:196
 msgid "Trust an unsigned package"
 msgstr "信任未签名的软件包"
 
@@ -15424,6 +15464,10 @@ msgstr "在没有有效签名的情况下信任此软件包（仅适用于您自
 #: templates/admin/contents/modules/extensions.php:72
 msgid "Trust this package without a valid signature (only for a package you built or received directly: once enabled, its PHP runs on every request)"
 msgstr "在没有有效签名的情况下信任此软件包（仅适用于您自己构建或直接收到的软件包：启用后，其 PHP 会在每个请求中运行）"
+
+#: assets/js/admin/modules.js:915
+msgid "Try again"
+msgstr "重试"
 
 #: src/Console/Commands/CompletionCommand.php:195
 msgid "Try it in this terminal only:"
@@ -15735,7 +15779,7 @@ msgstr "未知的 SendGrid API 错误。"
 msgid "Unknown app"
 msgstr "未知应用"
 
-#: src/RESTAPI/Handlers/HostedApps.php:120
+#: src/RESTAPI/Handlers/HostedApps.php:123
 #, php-format
 msgid "Unknown app type \"%s\". Registered app types: %s."
 msgstr "未知的应用类型“%s”。已注册的应用类型：%s。"
@@ -15836,7 +15880,7 @@ msgstr "取消暂停"
 msgid "Up to date"
 msgstr "已是最新"
 
-#: assets/js/admin/modules.js:275
+#: assets/js/admin/modules.js:279
 msgid "Up to date."
 msgstr "已是最新。"
 
@@ -15844,7 +15888,7 @@ msgstr "已是最新。"
 msgid "Update"
 msgstr "更新"
 
-#: assets/js/admin/modules.js:585
+#: assets/js/admin/modules.js:589
 #, javascript-format
 msgid "Update %1$s from %2$s to %3$s? Its files are replaced."
 msgstr "将 %1$s 从 %2$s 更新到 %3$s？其文件将被替换。"
@@ -15931,12 +15975,12 @@ msgstr "修改服务账户"
 msgid "Update this message"
 msgstr "更新此消息"
 
-#: assets/js/admin/modules.js:582
+#: assets/js/admin/modules.js:586
 #, javascript-format
 msgid "Update to %s"
 msgstr "更新到 %s"
 
-#: assets/js/admin/modules.js:314
+#: assets/js/admin/modules.js:318
 #, javascript-format
 msgid "Update to %s from the marketplace"
 msgstr "从市场更新到 %s"
@@ -15949,7 +15993,7 @@ msgstr "修改用户"
 msgid "Updated"
 msgstr "已更新"
 
-#: src/Admin/ActionHandlers/ExtensionManagement.php:296 src/Admin/ActionHandlers/ThemeManagement.php:270
+#: src/Admin/ActionHandlers/ExtensionManagement.php:322 src/Admin/ActionHandlers/ThemeManagement.php:296
 #, php-format
 msgid "Updated %s from %s to %s."
 msgstr "已将 %s 从 %s 更新到 %s。"
@@ -15991,11 +16035,11 @@ msgstr "上传"
 msgid "Upload %s Zip File"
 msgstr "上传 %s ZIP 文件"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:672
+#: src/Environments/Application/Modules/ModuleInstaller.php:759
 msgid "Upload (signed)"
 msgstr "上传（已签名）"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:671
+#: src/Environments/Application/Modules/ModuleInstaller.php:758
 msgid "Upload (unsigned, trusted)"
 msgstr "上传（未签名，受信任）"
 
@@ -16098,7 +16142,7 @@ msgstr "上传适用于 WordPress 网站的插件。"
 msgid "Upload request failed."
 msgstr "上传请求失败。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:307
+#: src/Environments/Application/Modules/ModuleInstaller.php:320
 #, php-format
 msgid "Upload the %s package as a .zip file whose name uses letters, digits, dots, hyphens and underscores."
 msgstr "请将 %s 软件包以 .zip 文件上传，文件名只能包含字母、数字、点、连字符和下划线。"
@@ -16383,7 +16427,7 @@ msgstr "版本 %1$s 已从 %2$s 下载并验证（由 %3$s 签名），可以安
 msgid "Version %1$s is downloaded from %2$s, verified and ready to install."
 msgstr "版本 %1$s 已从 %2$s 下载并验证，可以安装。"
 
-#: assets/js/admin/modules.js:768
+#: assets/js/admin/modules.js:818
 #, javascript-format
 msgid "Version %s"
 msgstr "版本 %s"
@@ -16413,7 +16457,7 @@ msgstr "版本 %s 已安装。使用 --reinstall 可强制替换文件。"
 msgid "Version %s is available"
 msgstr "版本 %s 已可用"
 
-#: src/Admin/ActionHandlers/UpdateManagement.php:83 assets/js/admin/modules.js:275
+#: src/Admin/ActionHandlers/UpdateManagement.php:83 assets/js/admin/modules.js:279
 #, php-format, javascript-format
 msgid "Version %s is available."
 msgstr "版本 %s 已可用。"
@@ -16526,7 +16570,7 @@ msgstr "查看许可证"
 msgid "View logs for this license"
 msgstr "查看此许可证的日志"
 
-#: assets/js/admin/modules.js:834
+#: assets/js/admin/modules.js:856
 msgid "View on the marketplace"
 msgstr "在市场中查看"
 
@@ -17747,12 +17791,12 @@ msgstr "隐私政策"
 msgid "provided explicitly through a factory."
 msgstr "通过工厂显式提供。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:923
+#: src/Environments/Application/Modules/ModuleInstaller.php:1010
 #, php-format
 msgid "public/%s holds files that were not published by this application, so the %s assets were not published there. Remove them and %s."
 msgstr "public/%s 中包含并非由此应用发布的文件，因此 %s 资源未发布到那里。请删除这些文件并%s。"
 
-#: src/Environments/Application/Modules/ModuleInstaller.php:943
+#: src/Environments/Application/Modules/ModuleInstaller.php:1030
 #, php-format
 msgid "public/%s holds files that were not published by this application; they were left in place."
 msgstr "public/%s 中包含并非由此应用发布的文件；这些文件保持原样。"
@@ -17789,7 +17833,7 @@ msgstr "systemd：/etc/systemd/system/smliser-worker.service"
 msgid "terms"
 msgstr "条款"
 
-#: assets/js/admin/modules.js:468
+#: assets/js/admin/modules.js:472 assets/js/admin/modules.js:912
 msgid "the request failed."
 msgstr "请求失败。"
 

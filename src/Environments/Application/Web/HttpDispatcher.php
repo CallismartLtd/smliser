@@ -68,6 +68,9 @@ use SmartLicenseServer\Routing\DispatchStatus;
 use SmartLicenseServer\Routing\Router as CoreRouter;
 use SmartLicenseServer\SettingsAPI\SettingsController;
 use SmartLicenseServer\Sitemap\SitemapController;
+use SmartLicenseServer\Sitemap\Sources\ActiveAppsSource;
+use SmartLicenseServer\Sitemap\Sources\AppTypesSource;
+use SmartLicenseServer\Sitemap\Sources\DocumentationCategoriesSource;
 
 /**
  * Class HttpDispatcher
@@ -142,24 +145,25 @@ final class HttpDispatcher {
 		| Core pages.
 		|-------------
 		*/
-		$this->pages->get( '/', [CorePages::class, 'home'] );
+		$this->pages->get( '/', [CorePages::class, 'home'] )->sitemap();
 
 		$this->router->group( 'documentation', function () {
-			$this->pages->get( '/', [CorePages::class, 'documentation'] );
-			$this->pages->get( '{category:slug}', [CorePages::class, 'documentation'] );
+			$this->pages->get( '/', [CorePages::class, 'documentation'] )->sitemap();
+			$this->pages->get( '{category:slug}', [CorePages::class, 'documentation'] )
+				->sitemap( 'pages', DocumentationCategoriesSource::class );
 		} );
 
-		$this->pages->get( CorePages::SIGNING_KEY_PATH, [CorePages::class, 'signing_key'] );
+		$this->pages->get( CorePages::SIGNING_KEY_PATH, [CorePages::class, 'signing_key'] )->sitemap();
 
 		/*
 		|----------------------------------------------------------------
-		| XML sitemap: an index plus one sitemap per kind of public page.
-		| The handlers return their own XML Response (not themed).
+		| XML sitemap, built from the routes marked with ->sitemap(): an
+		| index plus one sitemap per page of each group. Browsers get a
+		| readable HTML view of the same entries. Not themed.
 		|----------------------------------------------------------------
 		*/
 		$this->router->get( 'sitemap.xml', [SitemapController::class, 'index'] );
-		$this->router->get( 'sitemap-pages.xml', [SitemapController::class, 'pages'] );
-		$this->router->get( 'sitemap-{app_type:slug}-{page:int}.xml', [SitemapController::class, 'apps'] );
+		$this->router->get( 'sitemap-{group:slug}-{page:int}.xml', [SitemapController::class, 'group'] );
 
 		$urlmanager = $this->container->get( URLManager::class );
 
@@ -953,9 +957,11 @@ final class HttpDispatcher {
 		$this->router->group( $urlmanager->repository_url_prefix(),
 			function() {
 				// Pages; {app_type} is checked against HostedAppsRegistry by the handler.
-				$this->pages->get( '/', [RepositoryPages::class, 'index'] );
-				$this->pages->get( '{app_type:slug}', [RepositoryPages::class, 'app_type'] );
-				$this->pages->get( '{app_type:slug}/{app_slug:slug}', [RepositoryPages::class, 'app'] );
+				$this->pages->get( '/', [RepositoryPages::class, 'index'] )->sitemap();
+				$this->pages->get( '{app_type:slug}', [RepositoryPages::class, 'app_type'] )
+					->sitemap( 'pages', AppTypesSource::class );
+				$this->pages->get( '{app_type:slug}/{app_slug:slug}', [RepositoryPages::class, 'app'] )
+					->sitemap( 'apps', ActiveAppsSource::class );
 
 				$this->router->get(
 					pattern: '{app_type}/{app_slug}/assets/{asset_name:.+}',
@@ -995,7 +1001,8 @@ final class HttpDispatcher {
 				);
 
 				// An app's downloads page: its package and artifacts, linking to the routes above.
-				$this->pages->get( "{app_type:{$app_types}}/{app_slug:slug}", [RepositoryPages::class, 'downloads'] );
+				$this->pages->get( "{app_type:{$app_types}}/{app_slug:slug}", [RepositoryPages::class, 'downloads'] )
+					->sitemap( 'downloads', ActiveAppsSource::class );
 			},
 			middleware: []
 		);

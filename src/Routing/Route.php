@@ -20,6 +20,13 @@ final class Route {
 	private ?string $name = null;
 
 	/**
+	 * Sitemap listing, or null when the route is not in the sitemap.
+	 *
+	 * @var array{group: string, source: mixed}|null
+	 */
+	private ?array $sitemap = null;
+
+	/**
 	 * @param string[] $methods    Uppercase HTTP methods this route responds to.
 	 * @param array<int,mixed> $middleware Resolved middleware stack for this route —
 	 *                          group middleware (outer to inner) followed by any
@@ -68,6 +75,44 @@ final class Route {
 
 	public function getName() : ?string {
 		return $this->name;
+	}
+
+	/**
+	 * Lists this route in the sitemap.
+	 *
+	 * A route without parameters is listed as its own URL. A route with
+	 * parameters needs a source that yields the parameter sets to list;
+	 * the router only carries it (data, like the handler), the sitemap
+	 * resolves and calls it.
+	 *
+	 * @param string $group  Sitemap the URLs go in, as a slug ("pages", "apps").
+	 * @param mixed  $source Parameter source, for a route with parameters.
+	 * @return self
+	 * @throws InvalidRouteException On a bad group, or a route with parameters and no source.
+	 */
+	public function sitemap( string $group = 'pages', mixed $source = null ) : self {
+		if ( ! preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $group ) || preg_match( '/-\d+$/', $group ) ) {
+			throw new InvalidRouteException( sprintf( 'Invalid sitemap group "%s".', $group ) );
+		}
+
+		if ( null === $source && [] !== $this->compiled->paramNames ) {
+			throw new InvalidRouteException(
+				sprintf( 'Route "%s" has parameters, so its sitemap listing needs a source.', $this->pattern )
+			);
+		}
+
+		$this->sitemap = [ 'group' => $group, 'source' => $source ];
+
+		return $this;
+	}
+
+	/**
+	 * The sitemap listing, or null when the route is not in the sitemap.
+	 *
+	 * @return array{group: string, source: mixed}|null
+	 */
+	public function getSitemap() : ?array {
+		return $this->sitemap;
 	}
 
 	/**

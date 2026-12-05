@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-05 17:51+0000\n"
+"POT-Creation-Date: 2026-12-05 18:20+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: العربية\n"
 "Language: ar\n"
@@ -266,6 +266,12 @@ msgstr "%1$s ليس نوعًا مقبولًا (%2$s)."
 msgid "%1$s is set to \"%2$s\", but that is not a PHP %3$s command-line binary."
 msgstr "قيمة %1$s هي «%2$s»، لكنه ليس ملفًا تنفيذيًا لسطر أوامر PHP %3$s."
 
+#. translators: 1: checksums file name, 2: artifact name
+#: src/HostedApps/AppHealth.php:456
+#, php-format
+msgid "%1$s lists %2$s, which is not an artifact of this app."
+msgstr "يسرد %1$s الملف %2$s، وهو ليس من حزم هذا التطبيق."
+
 #. translators: 1: database name. 2: PHP extension names.
 #: src/Environments/Application/Installation/AppInstaller.php:363
 #, php-format
@@ -302,13 +308,13 @@ msgid "%1$s · %2$s installer"
 msgstr "%1$s · مثبّت %2$s"
 
 #. translators: 1: file size, 2: MIME type, 3: date.
-#: themes/default/templates/pages/client/app.php:219
+#: themes/default/templates/pages/client/app.php:227
 #, php-format
 msgid "%1$s · %2$s · updated %3$s"
 msgstr "%1$s · %2$s · حُدّث %3$s"
 
 #. translators: 1: a file name, or "Upload" for the upload as a whole, 2: why it failed.
-#: src/ClientDashboard/ActionHandlers/AppActions.php:195
+#: src/ClientDashboard/ActionHandlers/AppActions.php:215
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
@@ -336,6 +342,18 @@ msgstr "%1$sبدء الإعداد%2$s"
 msgid "%d already existed"
 msgstr "%d موجودة مسبقًا"
 
+#. translators: %d: number of errors
+#: assets/js/app-health.js:68
+#, javascript-format
+msgid "%d error"
+msgid_plural "%d errors"
+msgstr[0] "لا أخطاء (%d)"
+msgstr[1] "خطأ واحد (%d)"
+msgstr[2] "خطآن (%d)"
+msgstr[3] "%d أخطاء"
+msgstr[4] "%d خطأً"
+msgstr[5] "%d خطأ"
+
 #: src/Admin/ActionHandlers/ExtensionManagement.php:177
 #, php-format
 msgid "%d extension update(s) available."
@@ -357,7 +375,7 @@ msgid "%d file(s) do not match the release: %s"
 msgstr "%d ملف (ملفات) لا تطابق الإصدار: %s"
 
 #. translators: %d: number of images uploaded.
-#: src/ClientDashboard/ActionHandlers/AppActions.php:205
+#: src/ClientDashboard/ActionHandlers/AppActions.php:225
 #, php-format
 msgid "%d image is uploaded."
 msgid_plural "%d images are uploaded."
@@ -382,6 +400,18 @@ msgstr "%d مهمة (مهام) قيد التشغيل حاليًا."
 #, php-format
 msgid "%d job(s) ready to run; the oldest since %s"
 msgstr "%d مهمة (مهام) جاهزة للتشغيل؛ أقدمها منذ %s"
+
+#. translators: %d: number of notices
+#: assets/js/app-health.js:78
+#, javascript-format
+msgid "%d notice"
+msgid_plural "%d notices"
+msgstr[0] "لا ملاحظات (%d)"
+msgstr[1] "ملاحظة واحدة (%d)"
+msgstr[2] "ملاحظتان (%d)"
+msgstr[3] "%d ملاحظات"
+msgstr[4] "%d ملاحظةً"
+msgstr[5] "%d ملاحظة"
 
 #: src/Environments/Application/Health/SystemHealth.php:456 src/Environments/Application/Health/SystemHealth.php:472
 #, php-format
@@ -429,6 +459,18 @@ msgstr "%d مهمة، %d عملية خلال %s ثانية"
 #, php-format
 msgid "%d theme update(s) available."
 msgstr "%d تحديث (تحديثات) متاحة للقوالب."
+
+#. translators: %d: number of warnings
+#: assets/js/app-health.js:73
+#, javascript-format
+msgid "%d warning"
+msgid_plural "%d warnings"
+msgstr[0] "لا تحذيرات (%d)"
+msgstr[1] "تحذير واحد (%d)"
+msgstr[2] "تحذيران (%d)"
+msgstr[3] "%d تحذيرات"
+msgstr[4] "%d تحذيرًا"
+msgstr[5] "%d تحذير"
 
 #: src/HostedApps/HostingAttestation.php:210
 #, php-format
@@ -501,7 +543,7 @@ msgstr "%s فعّل الترخيص على هذا النطاق مرة أخرى ل
 msgid "%s Assets"
 msgstr "أصول %s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:734
+#: src/Admin/ContentHandlers/RepositoryPage.php:737
 #, php-format
 msgid "%s Distributable Artifacts"
 msgstr "الحزم القابلة للتوزيع لـ %s"
@@ -931,8 +973,8 @@ msgstr "(مؤرشف)"
 msgid "(Get-Acl -LiteralPath '"
 msgstr "(Get-Acl -LiteralPath '"
 
-#: themes/default/templates/pages/client/app-new.php:47 themes/default/templates/pages/client/app.php:134 themes/default/templates/pages/client/app.php:140 themes/default/templates/pages/client/app.php:149
-#: themes/default/templates/pages/client/app.php:278
+#: themes/default/templates/pages/client/app-new.php:47 themes/default/templates/pages/client/app.php:142 themes/default/templates/pages/client/app.php:148 themes/default/templates/pages/client/app.php:157
+#: themes/default/templates/pages/client/app.php:286
 msgid "(optional)"
 msgstr "(اختياري)"
 
@@ -1161,7 +1203,7 @@ msgstr "أحد المعاملات له نوع أو تنسيق غير متوقع.
 msgid "A passkey was removed from your account. It can no longer be used to sign in."
 msgstr "تمت إزالة مفتاح مرور من حسابك. لم يعد بالإمكان استخدامه لتسجيل الدخول."
 
-#: themes/default/templates/pages/client/app.php:319
+#: themes/default/templates/pages/client/app.php:327
 msgid "A person, by their email address"
 msgstr "شخص، عبر بريده الإلكتروني"
 
@@ -1219,7 +1261,7 @@ msgstr "ملف واحد؛ لا حاجة إلى خادم قاعدة بيانات.
 msgid "A status update for your application."
 msgstr "تحديث بخصوص حالة تطبيقك."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:469
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:477
 msgid "A suspended app cannot be transferred."
 msgstr "لا يمكن نقل تطبيق معلّق."
 
@@ -1332,7 +1374,7 @@ msgstr "لم يتم تقديم مفتاح API."
 msgid "APP ID"
 msgstr "معرّف التطبيق"
 
-#: themes/default/templates/pages/client/app.php:142 assets/js/admin/apps-uploader.js:1398 assets/js/manifest-editor.js:107
+#: themes/default/templates/pages/client/app.php:150 assets/js/admin/apps-uploader.js:1398 assets/js/manifest-editor.js:107
 msgid "APP JSON Editor"
 msgstr "محرر JSON للتطبيق"
 
@@ -1576,16 +1618,16 @@ msgid "Adapters"
 msgstr "المحوّلات"
 
 #. translators: %s: kind of image, e.g. icons.
-#: templates/admin/contents/accounts/principals.php:23 themes/default/templates/pages/client/app.php:200
+#: templates/admin/contents/accounts/principals.php:23 themes/default/templates/pages/client/app.php:208
 #, php-format
 msgid "Add %s"
 msgstr "إضافة %s"
 
-#: templates/admin/contents/repository/edit-artifacts.php:110 themes/default/templates/pages/client/app.php:285
+#: templates/admin/contents/repository/edit-artifacts.php:110 themes/default/templates/pages/client/app.php:293
 msgid "Add Artifact"
 msgstr "إضافة حزمة"
 
-#: src/Admin/ContentHandlers/LicensePage.php:479 src/Admin/ContentHandlers/RepositoryPage.php:733 src/Admin/ContentHandlers/RepositoryPage.php:824 templates/admin/contents/license/index.php:27
+#: src/Admin/ContentHandlers/LicensePage.php:479 src/Admin/ContentHandlers/RepositoryPage.php:736 src/Admin/ContentHandlers/RepositoryPage.php:827 templates/admin/contents/license/index.php:27
 #: templates/admin/contents/license/search.php:26
 msgid "Add New"
 msgstr "إضافة جديد"
@@ -1614,7 +1656,7 @@ msgstr "إضافة ملاحظة"
 msgid "Add a passkey"
 msgstr "إضافة مفتاح مرور"
 
-#: themes/default/templates/pages/client/app.php:273
+#: themes/default/templates/pages/client/app.php:281
 msgid "Add an artifact"
 msgstr "إضافة حزمة"
 
@@ -1720,7 +1762,7 @@ msgstr "تنبيه"
 msgid "Algorithm"
 msgstr "الخوارزمية"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:176 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21
 #: themes/default/templates/partials/repository/toolbar.php:26
 msgid "All"
 msgstr "الكل"
@@ -1818,7 +1860,7 @@ msgstr "كل الحالات"
 msgid "All time"
 msgstr "منذ البداية"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:185 assets/js/admin/repository-browser.js:290
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:190 assets/js/admin/repository-browser.js:290
 msgid "All types"
 msgstr "جميع الأنواع"
 
@@ -1894,17 +1936,17 @@ msgstr "مصفوفة من أنواع التطبيقات للتصفية (مثل [
 msgid "An array of app types to filter by (e.g., plugin, theme)."
 msgstr "مصفوفة من أنواع التطبيقات للتصفية (مثل plugin وtheme)."
 
-#: src/FileSystem/Repository.php:1191
+#: src/FileSystem/Repository.php:1250
 #, php-format
 msgid "An artifact named \"%s\" already exists."
 msgstr "توجد بالفعل حزمة باسم «%s»."
 
-#: src/FileSystem/Repository.php:1131
+#: src/FileSystem/Repository.php:1190
 #, php-format
 msgid "An artifact named \"%s\" already exists. Edit that artifact to replace it, or choose another name."
 msgstr "توجد بالفعل حزمة باسم «%s». عدّل تلك الحزمة لاستبدالها، أو اختر اسمًا آخر."
 
-#: src/FileSystem/Repository.php:813
+#: src/FileSystem/Repository.php:872
 #, php-format
 msgid "An asset named \"%s\" already exists."
 msgstr "يوجد بالفعل أصل باسم «%s»."
@@ -1929,7 +1971,7 @@ msgstr "حدث خطأ أثناء كتابة الملف على القرص."
 msgid "An external dependency or microservice failed to respond correctly."
 msgstr "فشل اعتماد خارجي أو خدمة مصغّرة في الاستجابة بشكل صحيح."
 
-#: themes/default/templates/pages/client/app.php:361
+#: themes/default/templates/pages/client/app.php:369
 msgid "An inactive app is not offered for download or sale."
 msgstr "لا يُعرض التطبيق غير النشط للتنزيل أو البيع."
 
@@ -1959,7 +2001,7 @@ msgstr "يرد مسؤول المؤسسة على هذا العرض."
 msgid "An organization is an account that represents a group, business, or other entity under which users, service accounts, resources, and access policies can be managed collectively."
 msgstr "المؤسسة حساب يمثل مجموعة أو شركة أو كيانًا آخر، يمكن تحته إدارة المستخدمين وحسابات الخدمة والموارد وسياسات الوصول بشكل جماعي."
 
-#: themes/default/templates/pages/client/app.php:320
+#: themes/default/templates/pages/client/app.php:328
 msgid "An organization, by its slug"
 msgstr "مؤسسة، عبر المعرّف المختصر"
 
@@ -2072,7 +2114,7 @@ msgstr "مؤلف التطبيق"
 msgid "App Download Tokens"
 msgstr "رموز تنزيل التطبيقات"
 
-#: templates/admin/contents/repository/view.php:425
+#: templates/admin/contents/repository/view.php:436
 msgid "App ID"
 msgstr "معرّف التطبيق"
 
@@ -2100,7 +2142,7 @@ msgstr "لم يتم العثور على التطبيق"
 msgid "App Slug Conflict"
 msgstr "تعارض في معرّف التطبيق"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:464 src/Admin/ContentHandlers/RepositoryPage.php:836
+#: src/Admin/ContentHandlers/RepositoryPage.php:467 src/Admin/ContentHandlers/RepositoryPage.php:839
 msgid "App Storage"
 msgstr "تخزين التطبيقات"
 
@@ -2157,7 +2199,7 @@ msgstr "طلبات معلومات التطبيق"
 msgid "App licenses"
 msgstr "تراخيص التطبيقات"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:783
+#: src/Admin/ContentHandlers/RepositoryPage.php:786
 msgid "App monetization"
 msgstr "تحقيق الدخل من التطبيق"
 
@@ -2165,7 +2207,7 @@ msgstr "تحقيق الدخل من التطبيق"
 msgid "App no longer available"
 msgstr "التطبيق لم يعد متاحًا"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:300
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:306
 msgid "App not found"
 msgstr "لم يتم العثور على التطبيق"
 
@@ -2178,7 +2220,7 @@ msgstr "حزم التطبيقات موقّعة. بصمة المفتاح: %s."
 msgid "App page"
 msgstr "صفحة التطبيق"
 
-#: src/FileSystem/Repository.php:1088
+#: src/FileSystem/Repository.php:1147
 msgid "App slug is required to upload artifact."
 msgstr "معرّف التطبيق مطلوب لرفع حزمة."
 
@@ -2269,7 +2311,7 @@ msgstr "تمت الموافقة (%d)"
 msgid "Approved. License #%d was issued and is being emailed to %s."
 msgstr "تمت الموافقة. صدر الترخيص رقم %d ويجري إرساله بالبريد إلى %s."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:97 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:29 templates/admin/contents/broadcasts/index.php:53
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:102 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:29 templates/admin/contents/broadcasts/index.php:53
 #: templates/admin/contents/broadcasts/search.php:40 templates/admin/contents/options/email/templates.php:60
 msgid "Apps"
 msgstr "التطبيقات"
@@ -2349,7 +2391,7 @@ msgstr "اسم ملف الحزمة:"
 msgid "Artifact file name is required."
 msgstr "اسم ملف الحزمة مطلوب."
 
-#: src/FileSystem/Repository.php:1094
+#: src/FileSystem/Repository.php:1153
 msgid "Artifact file was not uploaded"
 msgstr "لم يتم رفع ملف الحزمة"
 
@@ -2357,7 +2399,7 @@ msgstr "لم يتم رفع ملف الحزمة"
 msgid "Artifact upload request failed with an unknown error."
 msgstr "فشل طلب رفع الحزمة بخطأ غير معروف."
 
-#: templates/admin/contents/repository/view.php:293 templates/admin/contents/system/signing-key.php:141 themes/default/templates/pages/client/app.php:210 assets/js/admin/repository-browser.js:40
+#: templates/admin/contents/repository/view.php:293 templates/admin/contents/system/signing-key.php:141 themes/default/templates/pages/client/app.php:218 assets/js/admin/repository-browser.js:40
 msgid "Artifacts"
 msgstr "الحزم"
 
@@ -2393,7 +2435,7 @@ msgstr "رابط الأصل مطلوب."
 msgid "Asset Uploader"
 msgstr "رافع الأصول"
 
-#: src/FileSystem/Repository.php:794
+#: src/FileSystem/Repository.php:853
 msgid "Asset cannot be reliably moved to the repository."
 msgstr "لا يمكن نقل الأصل إلى المستودع بشكل موثوق."
 
@@ -2517,19 +2559,19 @@ msgstr "تعذّر بدء تسجيل تطبيق المصادقة. يرجى ال�
 msgid "Authenticator or recovery code"
 msgstr "رمز المصادقة أو الاسترداد"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:353 templates/admin/contents/repository/view.php:445 themes/default/templates/pages/client/app-new.php:42
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:359 templates/admin/contents/repository/view.php:456 themes/default/templates/pages/client/app-new.php:42
 msgid "Author"
 msgstr "المؤلف"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:627
+#: src/Admin/ContentHandlers/RepositoryPage.php:630
 msgid "Author Name"
 msgstr "اسم المؤلف"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:641
+#: src/Admin/ContentHandlers/RepositoryPage.php:644
 msgid "Author Profile URL"
 msgstr "رابط الملف الشخصي للمؤلف"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:354 themes/default/templates/pages/client/app-new.php:47
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:360 themes/default/templates/pages/client/app-new.php:47
 msgid "Author profile URL"
 msgstr "رابط الملف الشخصي للمؤلف"
 
@@ -2922,12 +2964,12 @@ msgid "Cancel and sign in again"
 msgstr "إلغاء وتسجيل الدخول مجددًا"
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:303 themes/default/templates/pages/client/transfers.php:121
+#: themes/default/templates/pages/client/app.php:311 themes/default/templates/pages/client/transfers.php:121
 #, php-format
 msgid "Cancel the transfer of %s?"
 msgstr "هل تريد إلغاء نقل %s؟"
 
-#: themes/default/templates/pages/client/app.php:303 themes/default/templates/pages/client/app.php:306 themes/default/templates/pages/client/transfers.php:121 themes/default/templates/pages/client/transfers.php:124
+#: themes/default/templates/pages/client/app.php:311 themes/default/templates/pages/client/app.php:314 themes/default/templates/pages/client/transfers.php:121 themes/default/templates/pages/client/transfers.php:124
 msgid "Cancel transfer"
 msgstr "إلغاء النقل"
 
@@ -2995,7 +3037,7 @@ msgstr "تغيير الدور"
 msgid "Change slug"
 msgstr "تغيير المعرّف"
 
-#: themes/default/templates/pages/client/app.php:372
+#: themes/default/templates/pages/client/app.php:380
 msgid "Change status"
 msgstr "تغيير الحالة"
 
@@ -3029,7 +3071,7 @@ msgstr "مجموعة الأحرف"
 msgid "Check"
 msgstr "تحقق"
 
-#: templates/admin/contents/system/background.php:75
+#: templates/admin/contents/system/background.php:75 assets/js/app-health.js:93
 msgid "Check again"
 msgstr "تحقق مجددًا"
 
@@ -3106,6 +3148,10 @@ msgid ""
 msgstr ""
 "جارٍ التحقق من أحدث إصدار...\n"
 "توقيع الحزمة مفقود أو غير صالح؛ قد لا تكون صادرة عن الناشر. لم يتم تغيير أي شيء."
+
+#: assets/js/app-health.js:91
+msgid "Checking the app's files…"
+msgstr "جارٍ فحص ملفات التطبيق…"
 
 #: src/Monetization/Providers/RemoteProvider.php:94
 msgid "Checkout URL"
@@ -3599,7 +3645,7 @@ msgstr "تم النسخ!"
 msgid "Copied."
 msgstr "تم النسخ."
 
-#: templates/admin/contents/license/view.php:162 templates/admin/contents/license/view.php:168 templates/admin/contents/repository/view.php:480 templates/admin/contents/system/background.php:134
+#: templates/admin/contents/license/view.php:162 templates/admin/contents/license/view.php:168 templates/admin/contents/repository/view.php:491 templates/admin/contents/system/background.php:134
 #: templates/admin/contents/system/signing-key.php:64 themes/default/templates/partials/route.php:13 assets/js/admin/json-editor.js:285 assets/js/admin/json-editor.js:1825
 msgid "Copy"
 msgstr "نسخ"
@@ -3961,7 +4007,7 @@ msgstr "أنشئ حساب المسؤول"
 msgid "Create your administrator account. You will use it to sign in and manage everything else, including other users."
 msgstr "أنشئ حساب المسؤول. ستستخدمه لتسجيل الدخول وإدارة كل شيء آخر، بما في ذلك المستخدمون الآخرون."
 
-#: templates/admin/contents/repository/view.php:429 templates/admin/contents/system/queues.php:140
+#: templates/admin/contents/repository/view.php:440 templates/admin/contents/system/queues.php:140
 msgid "Created"
 msgstr "تم الإنشاء"
 
@@ -3996,7 +4042,7 @@ msgstr "Cron (smliser cron)"
 msgid "Cron URL (external service)"
 msgstr "رابط Cron (خدمة خارجية)"
 
-#: themes/default/templates/pages/client/app.php:144
+#: themes/default/templates/pages/client/app.php:152
 msgid "Current app.json"
 msgstr "ملف app.json الحالي"
 
@@ -4293,20 +4339,20 @@ msgid "Defines whether this repository operates in production, staging, or devel
 msgstr "يحدد ما إذا كان هذا المستودع يعمل في وضع الإنتاج أو التجهيز أو التطوير."
 
 #: templates/admin/contents/accounts/access-control-form.php:218 templates/admin/contents/accounts/owners.php:70 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:61
-#: templates/admin/contents/license/purchase-request.php:201 templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:179
-#: themes/default/templates/pages/client/app.php:182 themes/default/templates/pages/client/app.php:236 themes/default/templates/pages/client/app.php:239 themes/default/templates/pages/client/organization.php:179
+#: templates/admin/contents/license/purchase-request.php:201 templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:187
+#: themes/default/templates/pages/client/app.php:190 themes/default/templates/pages/client/app.php:244 themes/default/templates/pages/client/app.php:247 themes/default/templates/pages/client/organization.php:179
 #: assets/js/admin/apps-uploader.js:1232 assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
 msgid "Delete"
 msgstr "حذف"
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:352
+#: themes/default/templates/pages/client/app.php:360
 #, php-format
 msgid "Delete %s for good? Its files go too, and this cannot be undone."
 msgstr "حذف %s نهائيًا؟ ستُحذف ملفاته أيضًا، ولا يمكن التراجع عن ذلك."
 
 #. translators: %s: file name.
-#: themes/default/templates/pages/client/app.php:179 themes/default/templates/pages/client/app.php:236
+#: themes/default/templates/pages/client/app.php:187 themes/default/templates/pages/client/app.php:244
 #, php-format
 msgid "Delete %s?"
 msgstr "حذف %s؟"
@@ -4353,7 +4399,7 @@ msgstr "فشل الحذف"
 msgid "Delete failed job records older than %d days? They are the audit trail of past failures."
 msgstr "حذف سجلات المهام الفاشلة الأقدم من %d يومًا؟ إنها سجل تدقيق الإخفاقات السابقة."
 
-#: themes/default/templates/pages/client/app.php:352 themes/default/templates/pages/client/app.php:355
+#: themes/default/templates/pages/client/app.php:360 themes/default/templates/pages/client/app.php:363
 msgid "Delete for good"
 msgstr "حذف نهائي"
 
@@ -4542,7 +4588,7 @@ msgstr "تفصيل"
 msgid "Detail card"
 msgstr "بطاقة التفاصيل"
 
-#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/repository/uploader.php:44 themes/default/templates/pages/client/app.php:117
+#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/repository/uploader.php:44 themes/default/templates/pages/client/app.php:125
 #: themes/default/templates/pages/client/licenses.php:141
 msgid "Details"
 msgstr "التفاصيل"
@@ -4653,7 +4699,7 @@ msgstr "رابط تنزيل المستند (عام)"
 msgid "Documentation"
 msgstr "التوثيق"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:367 templates/admin/contents/repository/edit-generic.php:41 templates/admin/contents/repository/edit-software.php:59
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:373 templates/admin/contents/repository/edit-generic.php:41 templates/admin/contents/repository/edit-software.php:59
 msgid "Documentation URL"
 msgstr "رابط التوثيق"
 
@@ -4665,7 +4711,7 @@ msgstr "لم يتم العثور على قيمة النطاق"
 msgid "Done"
 msgstr "تم"
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:356 assets/js/admin/background.js:71 assets/js/admin/maintenance.js:96 assets/js/admin/maintenance.js:113
+#: src/ClientDashboard/ActionHandlers/AppActions.php:376 assets/js/admin/background.js:71 assets/js/admin/maintenance.js:96 assets/js/admin/maintenance.js:113
 #: assets/js/admin/modules.js:151 assets/js/admin/modules.js:335 assets/js/page-forms.js:94
 msgid "Done."
 msgstr "تم."
@@ -4674,7 +4720,7 @@ msgstr "تم."
 msgid "Dot-only path segments are not allowed."
 msgstr "لا يُسمح بمقاطع المسار المكوّنة من نقاط فقط."
 
-#: templates/admin/contents/repository/view.php:152 themes/default/templates/pages/client/app.php:230 themes/default/templates/pages/repository/downloads.php:83 themes/default/templates/pages/repository/downloads.php:96
+#: templates/admin/contents/repository/view.php:152 themes/default/templates/pages/client/app.php:238 themes/default/templates/pages/repository/downloads.php:83 themes/default/templates/pages/repository/downloads.php:96
 #: assets/js/admin/json-editor.js:1819 assets/js/admin/json-editor.js:1866 assets/js/admin/json-editor.js:1892 assets/js/admin/repository-browser.js:730
 msgid "Download"
 msgstr "تنزيل"
@@ -4722,7 +4768,7 @@ msgstr "تنزيل ملف الترخيص"
 msgid "Download Token Generated"
 msgstr "تم إنشاء رمز التنزيل"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:380 templates/admin/contents/repository/edit-generic.php:23 templates/admin/contents/repository/edit-software.php:33
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:386 templates/admin/contents/repository/edit-generic.php:23 templates/admin/contents/repository/edit-software.php:33
 msgid "Download URL"
 msgstr "رابط التنزيل"
 
@@ -4846,7 +4892,7 @@ msgid "Drag to reorder  ·  Click to edit"
 msgstr "اسحب لإعادة الترتيب  ·  انقر للتعديل"
 
 #. translators: %s: kind of image, e.g. icons.
-#: themes/default/templates/pages/client/app.php:198
+#: themes/default/templates/pages/client/app.php:206
 #, php-format
 msgid "Drop %s images here, or choose them"
 msgstr "أفلت صور %s هنا، أو اخترها"
@@ -4859,7 +4905,7 @@ msgstr "أفلت"
 msgid "Drop a file here or click to choose"
 msgstr "أفلت ملفًا هنا أو انقر للاختيار"
 
-#: themes/default/templates/pages/client/app.php:150
+#: themes/default/templates/pages/client/app.php:158
 msgid "Drop an app.json file here, or choose it"
 msgstr "أفلت ملف app.json هنا، أو اختره"
 
@@ -4871,15 +4917,15 @@ msgstr "أفلت الملف هنا"
 msgid "Drop files here or click to choose"
 msgstr "أفلت الملفات هنا أو انقر للاختيار"
 
-#: themes/default/templates/pages/client/app.php:283
+#: themes/default/templates/pages/client/app.php:291
 msgid "Drop the artifact here, or choose it"
 msgstr "أفلت الحزمة هنا، أو اخترها"
 
-#: themes/default/templates/pages/client/app.php:135
+#: themes/default/templates/pages/client/app.php:143
 msgid "Drop the new zip file here, or choose it"
 msgstr "أفلت ملف zip الجديد هنا، أو اختره"
 
-#: themes/default/templates/pages/client/app.php:262
+#: themes/default/templates/pages/client/app.php:270
 msgid "Drop the replacement file here, or choose it"
 msgstr "أفلت الملف البديل هنا، أو اختره"
 
@@ -4931,22 +4977,22 @@ msgstr "كل رمز يعمل مرة واحدة فقط. لن تُعرض مرة أ
 msgid "Each runner records its last run. This list refreshes every 30 seconds while the page is open."
 msgstr "يسجّل كل مشغّل آخر تشغيل له. تُحدَّث هذه القائمة كل 30 ثانية ما دامت الصفحة مفتوحة."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:758 templates/admin/contents/accounts/access-control-form.php:210 templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54
+#: src/Admin/ContentHandlers/RepositoryPage.php:761 templates/admin/contents/accounts/access-control-form.php:210 templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54
 #: templates/admin/contents/repository/monetization.php:126 templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155 assets/js/admin/apps-uploader.js:1226
 msgid "Edit"
 msgstr "تعديل"
 
 #. translators: 1: app type, e.g. Software. 2: app name.
-#: src/Admin/ContentHandlers/RepositoryPage.php:731 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:15
+#: src/Admin/ContentHandlers/RepositoryPage.php:734 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:15
 #, php-format
 msgid "Edit %s: %s"
 msgstr "تعديل %s: %s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:757 src/Admin/ContentHandlers/RepositoryPage.php:842
+#: src/Admin/ContentHandlers/RepositoryPage.php:760 src/Admin/ContentHandlers/RepositoryPage.php:845
 msgid "Edit App"
 msgstr "تعديل التطبيق"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:860
+#: src/Admin/ContentHandlers/RepositoryPage.php:863
 msgid "Edit App Artifacts"
 msgstr "تعديل حزم التطبيق"
 
@@ -4997,7 +5043,7 @@ msgstr "تعديل الحزمة"
 msgid "Edit license"
 msgstr "تعديل الترخيص"
 
-#: themes/default/templates/pages/client/app.php:143
+#: themes/default/templates/pages/client/app.php:151
 msgid "Edit the app's manifest. Its name, slug and version come from the app: change the name above and the version with a new package."
 msgstr "عدّل بيان التطبيق. اسمه ومعرّفه وإصداره تأتي من التطبيق: غيّر الاسم أعلاه والإصدار بحزمة جديدة."
 
@@ -5066,7 +5112,7 @@ msgstr "عنوان البريد الإلكتروني"
 msgid "Email address changed"
 msgstr "تم تغيير عنوان البريد الإلكتروني"
 
-#: themes/default/templates/pages/client/app.php:324
+#: themes/default/templates/pages/client/app.php:332
 msgid "Email address or organization slug"
 msgstr "البريد الإلكتروني أو المعرّف المختصر للمؤسسة"
 
@@ -5298,12 +5344,12 @@ msgstr "أدخل اسم الدور"
 msgid "Enter role slug"
 msgstr "أدخل معرّف الدور"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:671
+#: src/Admin/ContentHandlers/RepositoryPage.php:674
 #, php-format
 msgid "Enter the %s status"
 msgstr "أدخل حالة %s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:642
+#: src/Admin/ContentHandlers/RepositoryPage.php:645
 #, php-format
 msgid "Enter the URL of the %s author profile."
 msgstr "أدخل رابط الملف الشخصي لمؤلف %s."
@@ -5318,7 +5364,7 @@ msgstr "أدخل الرمز المُرسَل إلى %s."
 msgid "Enter the maximum number of domains allowed to install this license."
 msgstr "أدخل الحد الأقصى لعدد النطاقات المسموح لها بتثبيت هذا الترخيص."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:628
+#: src/Admin/ContentHandlers/RepositoryPage.php:631
 #, php-format
 msgid "Enter the name of the %s author."
 msgstr "أدخل اسم مؤلف %s."
@@ -5355,7 +5401,7 @@ msgstr "أدخل اسمك."
 msgid "Environment Mode"
 msgstr "وضع البيئة"
 
-#: templates/admin/contents/options/email/editor.php:389 templates/admin/contents/system/queues.php:142 assets/js/admin/email-editor.js:1001
+#: templates/admin/contents/options/email/editor.php:389 templates/admin/contents/system/queues.php:142 assets/js/admin/email-editor.js:1001 assets/js/app-health.js:33
 msgid "Error"
 msgstr "خطأ"
 
@@ -5547,7 +5593,7 @@ msgstr "رابط المستودع الخارجي"
 msgid "External cron service"
 msgstr "خدمة cron خارجية"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:362
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:368
 msgid "External repository URL"
 msgstr "رابط المستودع الخارجي"
 
@@ -5685,7 +5731,7 @@ msgstr "لم يتم العثور على الملف"
 msgid "File Reading Error"
 msgstr "خطأ في قراءة الملف"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:390
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:396
 msgid "File Size"
 msgstr "حجم الملف"
 
@@ -5705,7 +5751,7 @@ msgstr "خطأ في كتابة الملف"
 msgid "File imported successfully"
 msgstr "تم استيراد الملف بنجاح"
 
-#: src/FileSystem/Repository.php:789
+#: src/FileSystem/Repository.php:848
 msgid "File is not a valid HTTP uploaded file."
 msgstr "الملف ليس ملفًا مرفوعًا عبر HTTP بشكل صالح."
 
@@ -5713,7 +5759,7 @@ msgstr "الملف ليس ملفًا مرفوعًا عبر HTTP بشكل صال�
 msgid "File is too large. Maximum size is 2MB."
 msgstr "الملف كبير جدًا. الحد الأقصى 2 ميغابايت."
 
-#: themes/default/templates/pages/client/app.php:278
+#: themes/default/templates/pages/client/app.php:286
 msgid "File name"
 msgstr "اسم الملف"
 
@@ -5750,7 +5796,7 @@ msgstr "اسم الملف"
 msgid "Files"
 msgstr "الملفات"
 
-#: themes/default/templates/pages/client/app.php:211
+#: themes/default/templates/pages/client/app.php:219
 msgid "Files distributed beside the main package, such as checksums, signatures or other builds. The main package changes only with a new version."
 msgstr "ملفات تُوزَّع إلى جانب الحزمة الرئيسية، مثل المجاميع الاختبارية أو التواقيع أو إصدارات بناء أخرى. لا تتغير الحزمة الرئيسية إلا بإصدار جديد."
 
@@ -5887,7 +5933,7 @@ msgstr "تنسيق JSON"
 msgid "Format JSON (prettify)"
 msgstr "تنسيق JSON (تجميل)"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:391 assets/js/admin/modules.js:920
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:397 assets/js/admin/modules.js:920
 msgid "Free"
 msgstr "مجاني"
 
@@ -5905,7 +5951,7 @@ msgstr "حرّر موقعًا للسماح بتفعيل الترخيص في مك
 msgid "Free site"
 msgstr "تحرير الموقع"
 
-#: src/FileSystem/WPPluginRepository.php:230
+#: src/FileSystem/WPPluginRepository.php:237
 msgid "Frequently Asked Questions"
 msgstr "الأسئلة الشائعة"
 
@@ -6128,6 +6174,10 @@ msgstr "الترويسة"
 msgid "Headers Sent"
 msgstr "تم إرسال الترويسات بالفعل"
 
+#: templates/admin/contents/repository/view.php:373 themes/default/templates/pages/client/app.php:116
+msgid "Health"
+msgstr "الصحة"
+
 #. translators: %s: display name
 #. translators: %s: invitee name
 #. translators: %s: member name
@@ -6200,11 +6250,11 @@ msgstr "الإصابات"
 msgid "Home"
 msgstr "الرئيسية"
 
-#: templates/admin/contents/repository/view.php:466 themes/default/templates/pages/repository/app.php:69
+#: templates/admin/contents/repository/view.php:477 themes/default/templates/pages/repository/app.php:69
 msgid "Homepage"
 msgstr "الصفحة الرئيسية"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:355 templates/admin/contents/repository/edit-generic.php:32 templates/admin/contents/repository/edit-software.php:46
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:361 templates/admin/contents/repository/edit-generic.php:32 templates/admin/contents/repository/edit-software.php:46
 msgid "Homepage URL"
 msgstr "رابط الصفحة الرئيسية"
 
@@ -6212,7 +6262,7 @@ msgstr "رابط الصفحة الرئيسية"
 msgid "Hosted Application"
 msgstr "تطبيق مستضاف"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:875
+#: src/Admin/ContentHandlers/RepositoryPage.php:878
 msgid "Hosted apps"
 msgstr "التطبيقات المستضافة"
 
@@ -6298,7 +6348,7 @@ msgstr "عنوان IP"
 msgid "IP address"
 msgstr "عنوان IP"
 
-#: src/FileSystem/Repository.php:934
+#: src/FileSystem/Repository.php:993
 #, php-format
 msgid "Icon file must be one of: %s"
 msgstr "يجب أن يكون ملف الأيقونة أحد الأنواع التالية: %s"
@@ -6606,7 +6656,7 @@ msgstr "فشل جلب الصورة: %s"
 msgid "Image has been converted to PNG."
 msgstr "تم تحويل الصورة إلى PNG."
 
-#: themes/default/templates/pages/client/app.php:161
+#: themes/default/templates/pages/client/app.php:169
 msgid "Images"
 msgstr "الصور"
 
@@ -7166,7 +7216,7 @@ msgstr "آخر تحقق %s"
 msgid "Last log lines:"
 msgstr "آخر أسطر السجل:"
 
-#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/repository/view.php:433
+#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/repository/view.php:444
 msgid "Last modified"
 msgstr "آخر تعديل"
 
@@ -7208,11 +7258,11 @@ msgstr "اتركه فارغًا للمنفذ القياسي ("
 msgid "Leave empty for unlimited"
 msgstr "اتركه فارغًا لعدد غير محدود"
 
-#: themes/default/templates/pages/client/app.php:136
+#: themes/default/templates/pages/client/app.php:144
 msgid "Leave empty to keep the current version."
 msgstr "اتركه فارغًا للاحتفاظ بالإصدار الحالي."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:384
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:390
 #, php-format
 msgid "Leave empty to serve downloads from this site, at %s"
 msgstr "اتركه فارغًا لتقديم التنزيلات من هذا الموقع على %s"
@@ -7233,7 +7283,7 @@ msgstr "السماح لمالكي التطبيقات بتحرير المواقع
 msgid "Let app owners transfer their apps to another owner"
 msgstr "السماح لمالكي التطبيقات بنقلها إلى مالك آخر"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:389 templates/admin/contents/license/purchase-request.php:104 templates/admin/contents/options/email/templates.php:57 templates/admin/contents/repository/view.php:455
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:395 templates/admin/contents/license/purchase-request.php:104 templates/admin/contents/options/email/templates.php:57 templates/admin/contents/repository/view.php:466
 #: themes/default/templates/pages/repository/app.php:129
 msgid "License"
 msgstr "الترخيص"
@@ -7360,7 +7410,7 @@ msgstr "تم تعليق الترخيص"
 msgid "License Term:"
 msgstr "مدة الترخيص:"
 
-#: src/FileSystem/WPPluginRepository.php:238
+#: src/FileSystem/WPPluginRepository.php:245
 msgid "License URI:"
 msgstr "رابط الترخيص:"
 
@@ -7485,11 +7535,11 @@ msgstr "المرخّص له:"
 msgid "Licenses"
 msgstr "التراخيص"
 
-#: templates/admin/contents/repository/view.php:373
+#: templates/admin/contents/repository/view.php:384
 msgid "Licenses and sales"
 msgstr "التراخيص والمبيعات"
 
-#: templates/admin/contents/repository/view.php:397
+#: templates/admin/contents/repository/view.php:408
 msgid "Licenses issued"
 msgstr "التراخيص الصادرة"
 
@@ -7608,7 +7658,7 @@ msgstr "معرّف الدور المقروء آليًا"
 msgid "Main %s file"
 msgstr "الملف الرئيسي لـ %s"
 
-#: src/HostedApps/ContentHandlers/RepositoryPages.php:330 themes/default/templates/pages/client/app.php:222 assets/js/admin/repository-browser.js:55
+#: src/HostedApps/ContentHandlers/RepositoryPages.php:330 themes/default/templates/pages/client/app.php:230 assets/js/admin/repository-browser.js:55
 msgid "Main package"
 msgstr "الحزمة الرئيسية"
 
@@ -7616,7 +7666,7 @@ msgstr "الحزمة الرئيسية"
 msgid "Main packages"
 msgstr "الحزم الرئيسية"
 
-#: src/FileSystem/WPThemeRepository.php:70
+#: src/FileSystem/WPThemeRepository.php:77
 msgid "Main screenshot"
 msgstr "لقطة الشاشة الرئيسية"
 
@@ -7719,7 +7769,7 @@ msgstr "أدر الحزم الأخرى القابلة للتوزيع لهذا %s
 msgid "Manage users"
 msgstr "إدارة المستخدمين"
 
-#: templates/admin/contents/repository/view.php:490
+#: templates/admin/contents/repository/view.php:501
 msgid "Manifest"
 msgstr "ملف التعريف"
 
@@ -7995,8 +8045,8 @@ msgstr "تفاصيل الوحدة"
 msgid "Modules"
 msgstr "الوحدات"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:926 src/Admin/ContentHandlers/RepositoryPage.php:784 src/ClientDashboard/ContentHandlers/AppsPage.php:391 src/Schema/Definitions/MonetizationSchema.php:30
-#: templates/admin/contents/options/email/templates.php:61 templates/admin/contents/repository/view.php:375
+#: src/Admin/ContentHandlers/OptionsPage.php:926 src/Admin/ContentHandlers/RepositoryPage.php:787 src/ClientDashboard/ContentHandlers/AppsPage.php:397 src/Schema/Definitions/MonetizationSchema.php:30
+#: templates/admin/contents/options/email/templates.php:61 templates/admin/contents/repository/view.php:386
 msgid "Monetization"
 msgstr "تحقيق الدخل"
 
@@ -8044,11 +8094,11 @@ msgstr "تم تحديث تحقيق الدخل"
 msgid "Monetizations"
 msgstr "عمليات تحقيق الدخل"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:854
+#: src/Admin/ContentHandlers/RepositoryPage.php:857
 msgid "Monetize App"
 msgstr "تحقيق الدخل من التطبيق"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:391
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:397
 msgid "Monetized"
 msgstr "مُدِرّ للدخل"
 
@@ -8066,7 +8116,7 @@ msgid "Monthly on day(s) "
 msgstr "شهريًا في الأيام "
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:379
+#: themes/default/templates/pages/client/app.php:387
 #, php-format
 msgid "Move %s to the trash? It stops being offered, and is deleted for good after a while unless you restore it."
 msgstr "نقل %s إلى سلة المهملات؟ سيتوقف عرضه، ويُحذف نهائيًا بعد فترة ما لم تستعده."
@@ -8075,7 +8125,7 @@ msgstr "نقل %s إلى سلة المهملات؟ سيتوقف عرضه، وي�
 msgid "Move email provider secrets from the database to the .env file"
 msgstr "نقل بيانات الاعتماد السرية لمزوّدي البريد من قاعدة البيانات إلى ملف .env"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:365 themes/default/templates/pages/client/app.php:379 themes/default/templates/pages/client/app.php:382
+#: src/Admin/ContentHandlers/RepositoryPage.php:368 themes/default/templates/pages/client/app.php:387 themes/default/templates/pages/client/app.php:390
 msgid "Move to trash"
 msgstr "نقل إلى سلة المهملات"
 
@@ -8105,12 +8155,12 @@ msgstr "مشترياتي"
 msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "MySQL وMariaDB وPostgreSQL وSQLite عبر طبقة تجريد واحدة."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:597 src/ClientDashboard/ContentHandlers/AppsPage.php:352 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
+#: src/Admin/ContentHandlers/RepositoryPage.php:600 src/ClientDashboard/ContentHandlers/AppsPage.php:358 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
 #: themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
 msgid "Name"
 msgstr "الاسم"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:315
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:321
 #, php-format
 msgid "Name each file %s, with its image extension."
 msgstr "سمِّ كل ملف %s، مع امتداد الصورة الخاص به."
@@ -8222,7 +8272,7 @@ msgstr "تم إنشاء رابط تجاوز جديد؛ تتوقف الروابط
 msgid "New email address"
 msgstr "عنوان البريد الإلكتروني الجديد"
 
-#: themes/default/templates/pages/client/app.php:251
+#: themes/default/templates/pages/client/app.php:259
 msgid "New file name"
 msgstr "اسم الملف الجديد"
 
@@ -8248,7 +8298,7 @@ msgstr "لا يمكن أن تكون كلمة المرور الجديدة فار�
 msgid "New purchase request #%d to review"
 msgstr "طلب شراء جديد رقم %d للمراجعة"
 
-#: themes/default/templates/pages/client/app.php:134
+#: themes/default/templates/pages/client/app.php:142
 msgid "New version"
 msgstr "إصدار جديد"
 
@@ -8456,7 +8506,7 @@ msgstr "لم يتم اختيار ملف."
 msgid "No file selected. Do you want to proceed with changing the artifact filename from \"%1$s\" to \"%2$s\"?"
 msgstr "لم يتم اختيار ملف. هل تريد المتابعة بتغيير اسم ملف الحزمة من «%1$s» إلى «%2$s»؟"
 
-#: src/FileSystem/Repository.php:240
+#: src/FileSystem/Repository.php:252
 msgid "No file uploaded."
 msgstr "لم يتم رفع أي ملف."
 
@@ -8542,6 +8592,10 @@ msgstr "لا توجد ملاحظات بعد."
 msgid "No organizations yet"
 msgstr "لا توجد مؤسسات بعد"
 
+#: src/HostedApps/AppHealth.php:123
+msgid "No package is stored here: downloads go to the app's custom download URL, which is not checked."
+msgstr "لا توجد حزمة مخزنة هنا: تذهب التنزيلات إلى رابط التنزيل المخصص للتطبيق، ولا يتم فحصه."
+
 #: themes/default/templates/partials/route.php:24
 msgid "No parameters."
 msgstr "لا توجد معاملات."
@@ -8561,6 +8615,10 @@ msgstr "لا يبيع متجرك أي فئة تسعير بهذا المعرّف.
 #: templates/admin/contents/repository/monetization.php:84 assets/js/admin/core.js:1537
 msgid "No pricing tiers has been set"
 msgstr "لم يتم تعيين أي فئات تسعير"
+
+#: assets/js/app-health.js:81
+msgid "No problems found."
+msgstr "لم يتم العثور على مشكلات."
 
 #: themes/default/templates/pages/client/purchases.php:25
 msgid "No purchases yet"
@@ -8680,7 +8738,7 @@ msgstr "لم يتم تشغيل أي تحديث على هذا التثبيت."
 msgid "No user account exists."
 msgstr "لا يوجد حساب مستخدم."
 
-#: src/FileSystem/Repository.php:259
+#: src/FileSystem/Repository.php:271
 #, php-format
 msgid "No valid slug can be made from \"%s\"."
 msgstr "لا يمكن إنشاء معرّف صالح من «%s»."
@@ -8689,7 +8747,7 @@ msgstr "لا يمكن إنشاء معرّف صالح من «%s»."
 msgid "No, Cancel"
 msgstr "لا، إلغاء"
 
-#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/repository/view.php:442
+#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/repository/view.php:453
 msgid "None"
 msgstr "لا شيء"
 
@@ -8713,7 +8771,7 @@ msgstr "لا شيء مسجل"
 msgid "None uploaded"
 msgstr "لم يُرفع شيء"
 
-#: themes/default/templates/pages/client/app.php:168
+#: themes/default/templates/pages/client/app.php:176
 msgid "None yet."
 msgstr "لا شيء بعد."
 
@@ -8721,7 +8779,7 @@ msgstr "لا شيء بعد."
 msgid "None. Every app type can be uploaded without a key."
 msgstr "لا شيء. يمكن رفع كل أنواع التطبيقات دون مفتاح."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1232
+#: src/Environments/Application/Web/HttpDispatcher.php:1241
 msgid "Not Allowed"
 msgstr "غير مسموح"
 
@@ -8763,7 +8821,7 @@ msgstr "لا يُفحص من سطر الأوامر؛ افتح «صحة المو�
 msgid "Not enabled"
 msgstr "غير مفعّل"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1233 themes/default/templates/pages/client/not-found.php:14
+#: src/Environments/Application/Web/HttpDispatcher.php:1242 themes/default/templates/pages/client/not-found.php:14
 msgid "Not found"
 msgstr "غير موجود"
 
@@ -8787,7 +8845,7 @@ msgstr "لم يُبلَّغ عنه"
 msgid "Not set"
 msgstr "غير محدد"
 
-#: src/Background/BackgroundSetup.php:160 templates/admin/contents/repository/view.php:388
+#: src/Background/BackgroundSetup.php:160 templates/admin/contents/repository/view.php:399
 msgid "Not set up"
 msgstr "غير مُعدّ"
 
@@ -8859,7 +8917,7 @@ msgstr "لا يوجد ما يمنع تثبيت التحديثات."
 msgid "Nothing runs on its own. Update checks, security updates, license expiry, emails and clean-up wait until an administrator runs them from the Schedules and Queue Monitor pages."
 msgstr "لا يعمل شيء تلقائيًا. تنتظر عمليات التحقق من التحديثات والتحديثات الأمنية وانتهاء التراخيص والرسائل والتنظيف حتى يشغّلها مسؤول من صفحتي الجداول ومراقبة قائمة الانتظار."
 
-#: src/Exceptions/AbstractErrorHandler.php:782
+#: src/Exceptions/AbstractErrorHandler.php:782 assets/js/app-health.js:35
 msgid "Notice"
 msgstr "تنبيه"
 
@@ -8899,7 +8957,7 @@ msgstr "عدد الأيام أو الأشهر أو السنوات"
 msgid "Number of messages per page."
 msgstr "عدد الرسائل في كل صفحة."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:316
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:322
 msgid "Numbered in the order added; name a file screenshot-2 to give it that place."
 msgstr "مرقّمة حسب ترتيب الإضافة؛ سمِّ ملفًا screenshot-2 ليأخذ ذلك المكان."
 
@@ -8911,7 +8969,7 @@ msgstr "كائن"
 msgid "Occurred At"
 msgstr "وقت الحدوث"
 
-#: templates/admin/contents/repository/view.php:386
+#: templates/admin/contents/repository/view.php:397
 msgid "Off"
 msgstr "متوقف"
 
@@ -8920,7 +8978,7 @@ msgid "Off on the command line (opcache.enable_cli=0), which is normal; open Sit
 msgstr "معطّل في سطر الأوامر (opcache.enable_cli=0)، وهذا طبيعي؛ افتح «صحة الموقع» في المتصفح لمعرفة حالته لطلبات الويب"
 
 #. translators: %d: number of days the offer stays open.
-#: themes/default/templates/pages/client/app.php:312
+#: themes/default/templates/pages/client/app.php:320
 #, php-format
 msgid "Offer this app to another person or organization with an account here. It moves only if they accept within %d day; its files, pricing and licenses go with it, and licenses already issued stay valid."
 msgid_plural "Offer this app to another person or organization with an account here. It moves only if they accept within %d days; its files, pricing and licenses go with it, and licenses already issued stay valid."
@@ -8931,7 +8989,7 @@ msgstr[3] "اعرض هذا التطبيق على شخص أو مؤسسة أخرى
 msgstr[4] "اعرض هذا التطبيق على شخص أو مؤسسة أخرى لديها حساب هنا. لا ينتقل إلا إذا قبلوا خلال %d يوم؛ تنتقل معه ملفاته وتسعيره وتراخيصه، وتبقى التراخيص الصادرة سارية."
 msgstr[5] "اعرض هذا التطبيق على شخص أو مؤسسة أخرى لديها حساب هنا. لا ينتقل إلا إذا قبلوا خلال %d يوم؛ تنتقل معه ملفاته وتسعيره وتراخيصه، وتبقى التراخيص الصادرة سارية."
 
-#: themes/default/templates/pages/client/app.php:332
+#: themes/default/templates/pages/client/app.php:340
 msgid "Offer transfer"
 msgstr "عرض النقل"
 
@@ -8948,7 +9006,7 @@ msgid "Offered by you"
 msgstr "معروض منك"
 
 #. translators: 1: who the app is offered to, 2: date.
-#: themes/default/templates/pages/client/app.php:299
+#: themes/default/templates/pages/client/app.php:307
 #, php-format
 msgid "Offered to %1$s until %2$s. The app stays yours unless they accept."
 msgstr "معروض على %1$s حتى %2$s. يبقى التطبيق ملكك ما لم يقبلوا."
@@ -8957,7 +9015,7 @@ msgstr "معروض على %1$s حتى %2$s. يبقى التطبيق ملكك م�
 msgid "Offered to you"
 msgstr "معروض عليك"
 
-#: templates/admin/contents/repository/view.php:384
+#: templates/admin/contents/repository/view.php:395
 msgid "On"
 msgstr "مفعّل"
 
@@ -8969,7 +9027,7 @@ msgstr "على أي حاسوب مثبت عليه PHP، أنشئ مفتاحًا:"
 msgid "Once it is set up, its first run shows under Live status, usually within a few minutes."
 msgstr "بعد إعداده، يظهر أول تشغيل له ضمن الحالة المباشرة، عادةً خلال دقائق."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:317
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:323
 msgid "One image; delete the current one to upload another."
 msgstr "صورة واحدة؛ احذف الحالية لرفع أخرى."
 
@@ -9235,12 +9293,12 @@ msgid "Overwrite"
 msgstr "استبدال"
 
 #. translators: %s: the owner's name.
-#: themes/default/templates/pages/client/app.php:294
+#: themes/default/templates/pages/client/app.php:302
 #, php-format
 msgid "Owned by %s."
 msgstr "مملوك لـ %s."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:808 src/Admin/ContentHandlers/RepositoryPage.php:655 templates/admin/contents/repository/view.php:441
+#: src/Admin/ContentHandlers/AccessControlPage.php:808 src/Admin/ContentHandlers/RepositoryPage.php:658 templates/admin/contents/repository/view.php:452
 msgid "Owner"
 msgstr "المالك"
 
@@ -9260,7 +9318,7 @@ msgstr "نوع المالك"
 msgid "Owners"
 msgstr "المالكون"
 
-#: themes/default/templates/pages/client/app.php:292
+#: themes/default/templates/pages/client/app.php:300
 msgid "Ownership"
 msgstr "الملكية"
 
@@ -9348,13 +9406,17 @@ msgstr "تنزيلات الحزمة"
 msgid "Package signing key"
 msgstr "مفتاح توقيع الحزم"
 
-#: templates/admin/contents/repository/view.php:437
+#: templates/admin/contents/repository/view.php:448
 msgid "Package uploaded"
 msgstr "تاريخ رفع الحزمة"
 
 #: templates/admin/contents/system/signing-key.php:46
 msgid "Packages are not signed"
 msgstr "الحزم غير موقّعة"
+
+#: src/HostedApps/AppHealth.php:389
+msgid "Packages are served unsigned: this installation has no signing key (SMLISER_ATTESTATION_SIGNING_KEY)."
+msgstr "تُقدَّم الحزم دون توقيع: لا يوجد مفتاح توقيع في هذا التثبيت (SMLISER_ATTESTATION_SIGNING_KEY)."
 
 #: templates/admin/contents/system/signing-key.php:34
 msgid "Packages are signed"
@@ -9808,7 +9870,7 @@ msgstr "المنفذ %d مستخدم بالفعل على %s."
 msgid "Postmark message stream ID. Defaults to \"outbound\" if not specified."
 msgstr "معرّف تدفق رسائل Postmark. القيمة الافتراضية «outbound» إذا لم يُحدَّد."
 
-#: src/FileSystem/Repository.php:942
+#: src/FileSystem/Repository.php:1001
 msgid "Potentially malicious content detected in the image."
 msgstr "تم اكتشاف محتوى قد يكون ضارًا في الصورة."
 
@@ -9840,7 +9902,7 @@ msgstr "منسّق (بمسافات بادئة)"
 msgid "Preview"
 msgstr "معاينة"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:361
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:367
 msgid "Preview URL"
 msgstr "رابط المعاينة"
 
@@ -9901,7 +9963,7 @@ msgstr "فئات التسعير"
 msgid "Pricing tier deleted successfully."
 msgstr "تم حذف فئة التسعير بنجاح."
 
-#: templates/admin/contents/repository/view.php:393
+#: templates/admin/contents/repository/view.php:404
 msgid "Pricing tiers"
 msgstr "فئات التسعير"
 
@@ -9948,6 +10010,14 @@ msgstr "رابط سياسة الخصوصية"
 #: src/Cache/Adapters/MemcachedCacheAdapter.php:650 src/Cache/Adapters/RedisCacheAdapter.php:658
 msgid "Probe read returned unexpected data — the value was corrupted in transit."
 msgstr "أعادت قراءة الاختبار بيانات غير متوقعة — تلفت القيمة أثناء النقل."
+
+#: templates/admin/contents/repository/view.php:374
+msgid "Problems found in the app's stored files"
+msgstr "المشكلات الموجودة في ملفات التطبيق المخزنة"
+
+#: themes/default/templates/pages/client/app.php:117
+msgid "Problems found in the app's stored files. Uploads are never blocked by them; fix them when you next publish."
+msgstr "المشكلات الموجودة في ملفات التطبيق المخزنة. لا تمنع هذه المشكلات عمليات الرفع أبدًا؛ أصلحها عند النشر التالي."
 
 #: templates/admin/contents/system/queues.php:105
 msgid "Process queue"
@@ -10030,11 +10100,11 @@ msgstr "تقليم سجلات نشاط التراخيص"
 msgid "Prune License Meta"
 msgstr "تقليم البيانات الوصفية للتراخيص"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:392
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:398
 msgid "Public Download URL"
 msgstr "رابط التنزيل العام"
 
-#: templates/admin/contents/repository/view.php:477
+#: templates/admin/contents/repository/view.php:488
 msgid "Public download URL"
 msgstr "رابط التنزيل العام"
 
@@ -10269,7 +10339,7 @@ msgstr "موصى به"
 msgid "Recommended: %s"
 msgstr "مستحسن: %s"
 
-#: templates/admin/contents/repository/view.php:420
+#: templates/admin/contents/repository/view.php:431
 msgid "Record"
 msgstr "السجل"
 
@@ -10479,7 +10549,7 @@ msgstr "إزالة هذا الملف"
 msgid "Removes license activity log entries older than the configured retention window."
 msgstr "يزيل إدخالات سجل نشاط التراخيص الأقدم من فترة الاحتفاظ المضبوطة."
 
-#: themes/default/templates/pages/client/app.php:254 themes/default/templates/pages/client/organization.php:136 assets/js/admin/repository-browser.js:740
+#: themes/default/templates/pages/client/app.php:262 themes/default/templates/pages/client/organization.php:136 assets/js/admin/repository-browser.js:740
 msgid "Rename"
 msgstr "إعادة التسمية"
 
@@ -10495,7 +10565,7 @@ msgstr "إعادة تسمية العنصر"
 msgid "Rename key"
 msgstr "إعادة تسمية المفتاح"
 
-#: themes/default/templates/pages/client/app.php:246
+#: themes/default/templates/pages/client/app.php:254
 msgid "Rename or replace"
 msgstr "إعادة التسمية أو الاستبدال"
 
@@ -10528,11 +10598,11 @@ msgstr "تحويل صفحات إيصال الدفع بصيغة PDF إلى صور
 msgid "Replace"
 msgstr "استبدال"
 
-#: themes/default/templates/pages/client/app.php:149
+#: themes/default/templates/pages/client/app.php:157
 msgid "Replace app.json"
 msgstr "استبدال app.json"
 
-#: themes/default/templates/pages/client/app.php:264
+#: themes/default/templates/pages/client/app.php:272
 msgid "Replace file"
 msgstr "استبدال الملف"
 
@@ -10571,7 +10641,7 @@ msgstr "استبدل الحزمة %s."
 msgid "Replaced the package of version %s."
 msgstr "استبدل حزمة الإصدار %s."
 
-#: themes/default/templates/pages/client/app.php:151
+#: themes/default/templates/pages/client/app.php:159
 msgid "Replaces the app's manifest."
 msgstr "يستبدل بيان التطبيق."
 
@@ -10591,8 +10661,8 @@ msgstr "تم إنشاء التقرير ونسخه. الصقه في طلب الد
 msgid "Report generated. Press Ctrl+C (Cmd+C) to copy the selected text."
 msgstr "تم إنشاء التقرير. اضغط Ctrl+C (Cmd+C) لنسخ النص المحدد."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:85 src/Admin/ContentHandlers/RepositoryPage.php:146 src/Admin/ContentHandlers/RepositoryPage.php:147 src/Admin/ContentHandlers/RepositoryPage.php:190
-#: src/Admin/ContentHandlers/RepositoryPage.php:191 src/Admin/ContentHandlers/RepositoryPage.php:459 src/Admin/ContentHandlers/RepositoryPage.php:741 src/Admin/ContentHandlers/RepositoryPage.php:874
+#: src/Admin/ContentHandlers/RepositoryPage.php:86 src/Admin/ContentHandlers/RepositoryPage.php:147 src/Admin/ContentHandlers/RepositoryPage.php:148 src/Admin/ContentHandlers/RepositoryPage.php:191
+#: src/Admin/ContentHandlers/RepositoryPage.php:192 src/Admin/ContentHandlers/RepositoryPage.php:462 src/Admin/ContentHandlers/RepositoryPage.php:744 src/Admin/ContentHandlers/RepositoryPage.php:877
 #: src/HostedApps/ContentHandlers/RepositoryPages.php:112 templates/admin/contents/repository/index.php:28 templates/admin/contents/repository/index.php:29 templates/admin/contents/repository/upload.php:20
 #: themes/default/templates/pages/repository/app.php:30 themes/default/templates/pages/repository/downloads.php:25 themes/default/templates/partials/header.php:12
 msgid "Repository"
@@ -10705,7 +10775,7 @@ msgstr "مطلوب: %s"
 msgid "Requirements"
 msgstr "المتطلبات"
 
-#: src/FileSystem/WPPluginRepository.php:238
+#: src/FileSystem/WPPluginRepository.php:245
 msgid "Requires PHP:"
 msgstr "يتطلب PHP:"
 
@@ -10713,7 +10783,7 @@ msgstr "يتطلب PHP:"
 msgid "Requires a license"
 msgstr "يتطلب ترخيصًا"
 
-#: src/FileSystem/WPPluginRepository.php:238
+#: src/FileSystem/WPPluginRepository.php:245
 msgid "Requires at least:"
 msgstr "يتطلب على الأقل:"
 
@@ -10765,7 +10835,7 @@ msgstr "مالك الموارد"
 msgid "Resource owners are individual users or organizations that own or host resources in this repository."
 msgstr "مالكو الموارد هم مستخدمون أفراد أو مؤسسات يملكون موارد أو يستضيفونها في هذا المستودع."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:358 themes/default/templates/pages/client/app.php:347
+#: src/Admin/ContentHandlers/RepositoryPage.php:361 themes/default/templates/pages/client/app.php:355
 msgid "Restore"
 msgstr "استعادة"
 
@@ -10774,7 +10844,7 @@ msgstr "استعادة"
 msgid "Restore %s"
 msgstr "استعادة %s"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:470
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:478
 msgid "Restore the app from the trash to transfer it."
 msgstr "استعد التطبيق من سلة المهملات لنقله."
 
@@ -11166,7 +11236,7 @@ msgstr "حفظ الترخيص"
 msgid "Save Template"
 msgstr "حفظ القالب"
 
-#: templates/admin/contents/accounts/access-control-form.php:312 templates/admin/contents/options/index.php:68 templates/admin/contents/options/routing.php:59 themes/default/templates/pages/client/app.php:154
+#: templates/admin/contents/accounts/access-control-form.php:312 templates/admin/contents/options/index.php:68 templates/admin/contents/options/routing.php:59 themes/default/templates/pages/client/app.php:162
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
@@ -11313,7 +11383,7 @@ msgstr "البحث في التراخيص"
 msgid "Search Messages"
 msgstr "البحث في الرسائل"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:150 src/Admin/ContentHandlers/RepositoryPage.php:830 templates/admin/contents/repository/index.php:133
+#: src/Admin/ContentHandlers/RepositoryPage.php:151 src/Admin/ContentHandlers/RepositoryPage.php:833 templates/admin/contents/repository/index.php:133
 msgid "Search Repository"
 msgstr "البحث في المستودع"
 
@@ -11494,7 +11564,7 @@ msgstr "اختر طلبات الشراء المراد حذفها."
 msgid "Selected file"
 msgstr "الملف المحدد"
 
-#: templates/admin/contents/repository/view.php:381
+#: templates/admin/contents/repository/view.php:392
 msgid "Selling"
 msgstr "البيع"
 
@@ -12140,7 +12210,7 @@ msgstr "خرائط الموقع"
 msgid "Sites"
 msgstr "المواقع"
 
-#: templates/admin/contents/repository/view.php:412
+#: templates/admin/contents/repository/view.php:423
 msgid "Sites activated"
 msgstr "المواقع المفعّلة"
 
@@ -12252,7 +12322,7 @@ msgstr "ترتيب المفاتيح أبجديًا"
 msgid "Source"
 msgstr "المصدر"
 
-#: src/FileSystem/WPPluginRepository.php:238
+#: src/FileSystem/WPPluginRepository.php:245
 msgid "Stable tag:"
 msgstr "الوسم المستقر:"
 
@@ -12301,10 +12371,10 @@ msgid "Statistics"
 msgstr "الإحصاءات"
 
 #: src/Admin/ContentHandlers/AccessControlPage.php:242 src/Admin/ContentHandlers/AccessControlPage.php:384 src/Admin/ContentHandlers/AccessControlPage.php:519 src/Admin/ContentHandlers/AccessControlPage.php:685
-#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:399 src/Admin/ContentHandlers/RepositoryPage.php:670 templates/admin/contents/accounts/owners.php:55
+#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:399 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/owners.php:55
 #: templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59 templates/admin/contents/options/email/templates.php:100
 #: templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144 themes/default/templates/pages/client/app-license.php:129
-#: themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:339 themes/default/templates/pages/client/app.php:365 themes/default/templates/pages/client/licenses.php:41
+#: themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:347 themes/default/templates/pages/client/app.php:373 themes/default/templates/pages/client/licenses.php:41
 #: themes/default/templates/pages/client/organizations.php:75
 msgid "Status"
 msgstr "الحالة"
@@ -12322,7 +12392,7 @@ msgstr "تم تحديث الحالة."
 msgid "Status:"
 msgstr "الحالة:"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:89
+#: src/Admin/ContentHandlers/RepositoryPage.php:90
 #, php-format
 msgid "Status: %s"
 msgstr "الحالة: %s"
@@ -12512,7 +12582,7 @@ msgstr "تمت المصادقة بنجاح."
 msgid "Sucessfully deleted."
 msgstr "تم الحذف بنجاح."
 
-#: templates/admin/contents/repository/view.php:472 themes/default/templates/pages/repository/app.php:73
+#: templates/admin/contents/repository/view.php:483 themes/default/templates/pages/repository/app.php:73
 msgid "Support"
 msgstr "الدعم"
 
@@ -12524,7 +12594,7 @@ msgstr "بريد الدعم"
 msgid "Support Report"
 msgstr "تقرير الدعم"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:371 templates/admin/contents/repository/edit-generic.php:14 templates/admin/contents/repository/edit-software.php:20
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:377 templates/admin/contents/repository/edit-generic.php:14 templates/admin/contents/repository/edit-software.php:20
 msgid "Support URL"
 msgstr "رابط الدعم"
 
@@ -12556,7 +12626,7 @@ msgstr "شغّل وضع الصيانة قبل نسخ قاعدة البيانات
 msgid "Switch maintenance on"
 msgstr "تشغيل الصيانة"
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:88
+#: src/ClientDashboard/ActionHandlers/AppActions.php:108
 msgid "Switch to an account or organization that can host apps first."
 msgstr "انتقل أولًا إلى حساب أو مؤسسة يمكنها استضافة التطبيقات."
 
@@ -12707,7 +12777,7 @@ msgstr "نجح الاختبار"
 msgid "Tested WordPress Version"
 msgstr "إصدار WordPress المختبَر"
 
-#: src/FileSystem/WPPluginRepository.php:238
+#: src/FileSystem/WPPluginRepository.php:245
 msgid "Tested up to:"
 msgstr "تم الاختبار حتى:"
 
@@ -12894,7 +12964,7 @@ msgstr "تعذر نقل %s «%s» إلى سلة المهملات."
 msgid "The %s \"%s\" could not be renamed to \"%s\"."
 msgstr "تعذرت إعادة تسمية %s «%s» إلى «%s»."
 
-#: src/FileSystem/Repository.php:772 src/FileSystem/Repository.php:844 src/Monetization/Controller.php:314
+#: src/FileSystem/Repository.php:831 src/FileSystem/Repository.php:903 src/Monetization/Controller.php:314
 #, php-format
 msgid "The %s \"%s\" does not exist."
 msgstr "%s «%s» غير موجود."
@@ -13223,6 +13293,12 @@ msgstr "لا يمكن استخدام القالب النشط «%s»، لذا ي�
 msgid "The app already belongs to this owner. Choose someone else."
 msgstr "التطبيق مملوك بالفعل لهذا المالك. اختر شخصًا آخر."
 
+#. translators: %s: error message
+#: assets/js/app-health.js:129
+#, javascript-format
+msgid "The app could not be checked: %s"
+msgstr "تعذّر فحص التطبيق: %s"
+
 #: src/HostedApps/HostedApplicationService.php:533
 msgid "The app could not be deleted. Please try again."
 msgstr "تعذر حذف التطبيق. يرجى المحاولة مجددًا."
@@ -13234,6 +13310,22 @@ msgstr "تعذّر العثور على التطبيق."
 #: src/HostedApps/Transfers/DatabaseAppTransferRepository.php:185
 msgid "The app could not be saved."
 msgstr "تعذر حفظ التطبيق."
+
+#: src/HostedApps/AppHealth.php:525
+msgid "The app has no icon; the repository and update screens show a placeholder. Upload one under Images."
+msgstr "ليس للتطبيق أيقونة؛ تعرض شاشات المستودع والتحديث صورة بديلة. ارفع أيقونة ضمن الصور."
+
+#: src/HostedApps/AppHealth.php:299
+msgid "The app has no version. Set it in the app.json editor; it can be set once without a new package."
+msgstr "ليس للتطبيق إصدار. عيّنه في محرر app.json؛ يمكن تعيينه مرة واحدة دون حزمة جديدة."
+
+#: src/HostedApps/AppHealth.php:298
+msgid "The app has no version: its package does not state one. Upload a package that does."
+msgstr "ليس للتطبيق إصدار: حزمته لا تذكر إصدارًا. ارفع حزمة تذكره."
+
+#: src/HostedApps/AppHealth.php:101
+msgid "The app is in the trash, so its files were not checked. Restore it to check them."
+msgstr "التطبيق في سلة المهملات، لذا لم تُفحص ملفاته. استعده لفحصها."
 
 #: src/ClientDashboard/ActionHandlers/AppTransferActions.php:122
 msgid "The app is now yours."
@@ -13267,11 +13359,19 @@ msgstr "نوع التطبيق «%s» غير مدعوم."
 msgid "The app's address on this site is made from it. Only an administrator can change the address later."
 msgstr "يُبنى عنوان التطبيق على هذا الموقع منه. يمكن للمسؤول فقط تغيير العنوان لاحقًا."
 
+#: src/HostedApps/AppHealth.php:114
+msgid "The app's folder is missing from the repository. Upload its package again to restore it."
+msgstr "مجلد التطبيق مفقود من المستودع. ارفع حزمته مجددًا لاستعادته."
+
+#: src/HostedApps/AppHealth.php:352
+msgid "The app.json file is missing or is not valid JSON. Save the app once to rebuild it."
+msgstr "ملف app.json مفقود أو ليس JSON صالحًا. احفظ التطبيق مرة لإعادة بنائه."
+
 #: src/HostedApps/HostingController.php:79
 msgid "The app_type parameter is required."
 msgstr "المعامل app_type مطلوب."
 
-#: src/FileSystem/Repository.php:252
+#: src/FileSystem/Repository.php:264
 msgid "The application archive file must be in ZIP format."
 msgstr "يجب أن يكون ملف أرشيف التطبيق بصيغة ZIP."
 
@@ -13307,17 +13407,23 @@ msgstr "إصدار التطبيق. بالنسبة لإضافات WordPress وق�
 msgid "The apps you host here, for whoever you act for."
 msgstr "التطبيقات التي تستضيفها هنا، للجهة التي تعمل نيابةً عنها."
 
-#: src/FileSystem/Repository.php:1121 src/RESTAPI/Handlers/HostedApps.php:681
+#: src/FileSystem/Repository.php:1180 src/RESTAPI/Handlers/HostedApps.php:681
 #, php-format
 msgid "The artifact \"%s\" does not exist."
 msgstr "العنصر «%s» غير موجود."
 
-#: src/FileSystem/Repository.php:1271
+#. translators: 1: artifact name, 2: checksums file name
+#: src/HostedApps/AppHealth.php:464
+#, php-format
+msgid "The artifact %1$s does not match its checksum in %2$s, so verifying clients refuse it. Upload the right file or new checksums."
+msgstr "الحزمة %1$s لا تطابق مجموعها الاختباري في %2$s، لذا يرفضها العملاء الذين يتحققون منها. ارفع الملف الصحيح أو مجاميع اختبارية جديدة."
+
+#: src/FileSystem/Repository.php:1330
 #, php-format
 msgid "The artifact file \"%s\" does not exist."
 msgstr "ملف العنصر «%s» غير موجود."
 
-#: src/FileSystem/Repository.php:1175
+#: src/FileSystem/Repository.php:1234
 #, php-format
 msgid "The artifact file with name \"%s\" cannot be renamed to \"%s\" because it does not exist."
 msgstr "لا يمكن إعادة تسمية ملف العنصر «%s» إلى «%s» لأنه غير موجود."
@@ -13338,7 +13444,7 @@ msgstr "اسم ملف العنصر مطلوب."
 msgid "The artifact filename must not contain directory separators."
 msgstr "يجب ألا يحتوي اسم ملف العنصر على فواصل مجلدات."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:297
+#: src/ClientDashboard/ActionHandlers/AppActions.php:317
 msgid "The artifact is deleted."
 msgstr "حُذفت الحزمة."
 
@@ -13346,15 +13452,15 @@ msgstr "حُذفت الحزمة."
 msgid "The artifact is saved under this exact name, extension included (e.g. \"my-app-1.0.0.zip.sha256\"). Leave it empty to use the uploaded file's name. Unsafe characters are sanitized, e.g. \"my artifact.zip\" becomes \"my-artifact.zip\"."
 msgstr "يُحفظ العنصر بهذا الاسم تمامًا، بما في ذلك الامتداد (مثل «my-app-1.0.0.zip.sha256»). اتركه فارغًا لاستخدام اسم الملف المرفوع. تُنظَّف الأحرف غير الآمنة، فمثلًا يصبح «my artifact.zip» ‏«my-artifact.zip»."
 
-#: themes/default/templates/pages/client/app.php:280
+#: themes/default/templates/pages/client/app.php:288
 msgid "The artifact is saved under this exact name, extension included. Leave it empty to use the uploaded file's name."
 msgstr "تُحفظ الحزمة بهذا الاسم تمامًا، بما في ذلك الامتداد. اتركه فارغًا لاستخدام اسم الملف المرفوع."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:277
+#: src/ClientDashboard/ActionHandlers/AppActions.php:297
 msgid "The artifact is saved."
 msgstr "حُفظت الحزمة."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:252
+#: src/ClientDashboard/ActionHandlers/AppActions.php:272
 msgid "The artifact is uploaded."
 msgstr "رُفعت الحزمة."
 
@@ -13373,6 +13479,14 @@ msgstr "يجب ألا يحتوي اسم العنصر على فواصل مجلد�
 #: src/Exceptions/FileRequestException.php:45
 msgid "The associated repository/filesystem for this application type is not available."
 msgstr "المستودع/نظام الملفات المرتبط بنوع التطبيق هذا غير متاح."
+
+#: src/HostedApps/AppHealth.php:399
+msgid "The attestation names another app or file, so clients refuse the package. Upload the package again to sign it."
+msgstr "تذكر الشهادة تطبيقًا أو ملفًا آخر، لذا يرفض العملاء الحزمة. ارفع الحزمة مجددًا لتوقيعها."
+
+#: src/HostedApps/AppHealth.php:422
+msgid "The attestation was not signed with this installation's current key (was the key changed?). Clients that pin the current key refuse it. Upload the package again to sign it."
+msgstr "لم تُوقَّع الشهادة بمفتاح هذا التثبيت الحالي (هل تغيّر المفتاح؟). يرفضها العملاء الذين يثبّتون المفتاح الحالي. ارفع الحزمة مجددًا لتوقيعها."
 
 #: src/Exceptions/FileRequestException.php:118
 msgid "The authenticated user does not have permission to access this resource."
@@ -13715,7 +13829,7 @@ msgstr "تتطلب الإضافة «%s» إصدار التطبيق %s أو أح�
 msgid "The extension \"%s\" was removed."
 msgstr "تمت إزالة الإضافة «%s»."
 
-#: src/FileSystem/Repository.php:928
+#: src/FileSystem/Repository.php:987
 msgid "The extension for the for this image could not be trusted."
 msgstr "لا يمكن الوثوق بامتداد ملف هذه الصورة."
 
@@ -14012,13 +14126,29 @@ msgstr "بريد المرخَّص له مطلوب."
 msgid "The log directory %s could not be created."
 msgstr "تعذر إنشاء مجلد السجلات %s."
 
-#: src/FileSystem/Repository.php:1277
+#: src/FileSystem/Repository.php:1336
 msgid "The main application package cannot be deleted as an artifact."
 msgstr "لا يمكن حذف حزمة التطبيق الرئيسية كعنصر."
 
-#: src/FileSystem/Repository.php:1182
+#: src/FileSystem/Repository.php:1241
 msgid "The main application package cannot be renamed as an artifact."
 msgstr "لا يمكن إعادة تسمية حزمة التطبيق الرئيسية كعنصر."
+
+#: src/HostedApps/AppHealth.php:122
+msgid "The main package (the app's ZIP file) is missing, so the app cannot be downloaded or updated. Upload it again."
+msgstr "الحزمة الرئيسية (ملف ZIP للتطبيق) مفقودة، لذا لا يمكن تنزيل التطبيق أو تحديثه. ارفعها مجددًا."
+
+#: src/HostedApps/AppHealth.php:129
+msgid "The main package cannot be opened as a ZIP file. Upload it again."
+msgstr "لا يمكن فتح الحزمة الرئيسية كملف ZIP. ارفعها مجددًا."
+
+#: src/HostedApps/AppHealth.php:406
+msgid "The main package does not match its attestation: it changed after it was signed, so clients refuse it. Upload the package again."
+msgstr "الحزمة الرئيسية لا تطابق شهادتها: تغيّرت بعد توقيعها، لذا يرفضها العملاء. ارفع الحزمة مجددًا."
+
+#: src/HostedApps/AppHealth.php:379
+msgid "The main package has no attestation (signed checksums), so clients cannot verify it. Upload the package again to sign it."
+msgstr "ليس للحزمة الرئيسية شهادة (مجاميع اختبارية موقّعة)، لذا لا يستطيع العملاء التحقق منها. ارفع الحزمة مجددًا لتوقيعها."
 
 #: src/Environments/Application/Modules/ModuleInstaller.php:918
 #, php-format
@@ -14135,7 +14265,7 @@ msgstr "إصدار الوحدة ليس إصدارًا من release()."
 msgid "The name can be at most %d characters long."
 msgstr "يمكن أن يتكون الاسم من %d حرفًا كحد أقصى."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:598
+#: src/Admin/ContentHandlers/RepositoryPage.php:601
 msgid "The name of the application"
 msgstr "اسم التطبيق"
 
@@ -14163,7 +14293,7 @@ msgstr "مساحة الأسماء «%s» للإضافة «%s» محجوزة لل
 msgid "The new email address is not valid."
 msgstr "عنوان البريد الإلكتروني الجديد غير صالح."
 
-#: src/FileSystem/Repository.php:244
+#: src/FileSystem/Repository.php:256
 msgid "The new filename cannot be empty."
 msgstr "لا يمكن أن يكون اسم الملف الجديد فارغًا."
 
@@ -14241,7 +14371,7 @@ msgstr "تعذّرت إعادة ترتيب الحزمة: تعذّرت إضافة
 msgid "The package could not be rearranged: a file could not be read."
 msgstr "تعذّرت إعادة ترتيب الحزمة: تعذّرت قراءة ملف."
 
-#: src/FileSystem/Repository.php:323
+#: src/FileSystem/Repository.php:335
 msgid "The package could not be rearranged: no temporary folder is available."
 msgstr "تعذّرت إعادة ترتيب الحزمة: لا يتوفر مجلد مؤقت."
 
@@ -14343,7 +14473,7 @@ msgstr "بُنيت الحزمة لـ «%s»، ولا يمكن لهذا التث�
 msgid "The package was downloaded from {{package_source}} and verified before it was installed."
 msgstr "تم تنزيل الحزمة من {{package_source}} والتحقق منها قبل تثبيتها."
 
-#: src/FileSystem/Repository.php:384
+#: src/FileSystem/Repository.php:396
 #, php-format
 msgid "The package was stored but its attestation could not be updated: %s"
 msgstr "تم تخزين الحزمة لكن تعذر تحديث شهادتها: %s"
@@ -14351,6 +14481,12 @@ msgstr "تم تخزين الحزمة لكن تعذر تحديث شهادتها: 
 #: assets/js/admin/modules.js:297
 msgid "The package will be installed even if its signature is missing or invalid. Continue only for a package you built or received directly."
 msgstr "سيتم تثبيت الحزمة حتى لو كان توقيعها مفقودًا أو غير صالح. لا تتابع إلا مع حزمة أنشأتها أو استلمتها مباشرة."
+
+#. translators: 1: file name in the package, e.g. readme.txt, 2: version stated there, 3: the app's version
+#: src/HostedApps/AppHealth.php:309
+#, php-format
+msgid "The package's %1$s says version %2$s, but the app is published as version %3$s. Update clients compare against %3$s."
+msgstr "يذكر الملف %1$s في الحزمة الإصدار %2$s، لكن التطبيق منشور بالإصدار %3$s. يقارن عملاء التحديث بالإصدار %3$s."
 
 #: src/Core/Pdf/PdfRasterizer.php:163
 msgid "The page directory could not be created."
@@ -14403,7 +14539,7 @@ msgstr "يرجى تقديم معامل الطلب المفقود."
 msgid "The please provide the required file."
 msgstr "يرجى تقديم الملف المطلوب."
 
-#: src/FileSystem/WPPluginRepository.php:51
+#: src/FileSystem/WPPluginRepository.php:58
 msgid "The plugin ZIP file must contain a readme.txt file."
 msgstr "يجب أن يحتوي ملف ZIP للإضافة على ملف readme.txt."
 
@@ -14628,6 +14764,10 @@ msgstr "لم تنتهِ عمليات إعادة التوجيه عند صفحة. 
 msgid "The report could not be built."
 msgstr "تعذر إنشاء التقرير."
 
+#: assets/js/app-health.js:109
+msgid "The report could not be loaded."
+msgstr "تعذّر تحميل التقرير."
+
 #: src/Exceptions/RequestException.php:39
 msgid "The request body could not be parsed as valid JSON."
 msgstr "تعذر تحليل محتوى الطلب كـ JSON صالح."
@@ -14660,7 +14800,7 @@ msgstr "فشل الطلب. يرجى المحاولة مجددًا."
 msgid "The request format or parameters provided are improperly structured."
 msgstr "تنسيق الطلب أو معاملاته غير منظمة بشكل صحيح."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1227
+#: src/Environments/Application/Web/HttpDispatcher.php:1236
 msgid "The request method is not allowed on this server."
 msgstr "طريقة الطلب غير مسموحة على هذا الخادم."
 
@@ -14712,13 +14852,19 @@ msgstr "التطبيق المطلوب لا يحتوي على شيء للتنزي
 msgid "The requested range cannot be satisfied."
 msgstr "لا يمكن تلبية النطاق المطلوب."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1228 themes/default/templates/pages/errors/404.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1237 themes/default/templates/pages/errors/404.php:15
 msgid "The requested resource could not be found."
 msgstr "تعذر العثور على المورد المطلوب."
 
 #: src/Exceptions/RequestException.php:135
 msgid "The requested resource could not be located."
 msgstr "تعذر تحديد موقع المورد المطلوب."
+
+#. translators: %s: file name, e.g. readme.txt
+#: src/HostedApps/AppHealth.php:333
+#, php-format
+msgid "The required file %s is missing, so the app's details cannot be read from it. Upload a package that contains it."
+msgstr "الملف المطلوب %s مفقود، لذا لا يمكن قراءة تفاصيل التطبيق منه. ارفع حزمة تحتويه."
 
 #: src/Exceptions/RequestException.php:150
 msgid "The resource owner does not exist."
@@ -14837,6 +14983,16 @@ msgstr "تعذر حفظ الإعداد."
 msgid "The sign-in code could not be sent. Please try again."
 msgstr "تعذر إرسال رمز تسجيل الدخول. يرجى المحاولة مجددًا."
 
+#. translators: 1: signature file name, 2: checksums file name
+#: src/HostedApps/AppHealth.php:445
+#, php-format
+msgid "The signature %1$s has no checksums file %2$s to sign. Upload it, or delete the signature."
+msgstr "ليس للتوقيع %1$s ملف مجاميع اختبارية %2$s ليوقّعه. ارفعه، أو احذف التوقيع."
+
+#: src/HostedApps/AppHealth.php:384
+msgid "The signing key (SMLISER_ATTESTATION_SIGNING_KEY) is not a valid Ed25519 secret key, so packages are not signed. Fix it in .env."
+msgstr "مفتاح التوقيع (SMLISER_ATTESTATION_SIGNING_KEY) ليس مفتاح Ed25519 سريًا صالحًا، لذا لا تُوقَّع الحزم. أصلحه في ‎.env."
+
 #: templates/admin/contents/system/signing-key.php:40
 msgid "The signing key is not valid"
 msgstr "مفتاح التوقيع غير صالح"
@@ -14896,7 +15052,7 @@ msgstr "سر الموقع غير صالح لهذا النطاق."
 msgid "The sites this license is activated on. To free a site, ask the app's owner."
 msgstr "المواقع المفعّل عليها هذا الترخيص. لتحرير موقع، اطلب ذلك من مالك التطبيق."
 
-#: src/FileSystem/Repository.php:279
+#: src/FileSystem/Repository.php:291
 #, php-format
 msgid "The slug \"%s\" belongs to a %s in the trash. Restore or permanently delete it, or change the %s name and try again."
 msgstr "المعرّف «%s» يخص %s في سلة المهملات. استعده أو احذفه نهائيًا، أو غيّر اسم %s وحاول مجددًا."
@@ -14906,7 +15062,7 @@ msgstr "المعرّف «%s» يخص %s في سلة المهملات. استعد
 msgid "The slug \"%s\" cannot be used to store this %s."
 msgstr "لا يمكن استخدام المعرّف «%s» لتخزين هذا الـ %s."
 
-#: src/FileSystem/Repository.php:265
+#: src/FileSystem/Repository.php:277
 #, php-format
 msgid "The slug \"%s\" is not available, you can change the %s name and try again."
 msgstr "المعرّف «%s» غير متاح، يمكنك تغيير اسم %s والمحاولة مجددًا."
@@ -14972,7 +15128,7 @@ msgstr "الحالة المقدمة غير مسموحة."
 msgid "The system was unable to connect to the database after 3 consecutive attempts."
 msgstr "تعذر على النظام الاتصال بقاعدة البيانات بعد 3 محاولات متتالية."
 
-#: src/FileSystem/Repository.php:248
+#: src/FileSystem/Repository.php:260
 msgid "The temporary file is not valid."
 msgstr "الملف المؤقت غير صالح."
 
@@ -15044,7 +15200,7 @@ msgstr "معرّف القالب «%s» لا يطابق مجلده «%s»."
 msgid "The theme slug \"%s\" is invalid: use lowercase letters, digits and hyphens."
 msgstr "معرّف القالب «%s» غير صالح: استخدم أحرفًا صغيرة وأرقامًا وشرطات."
 
-#: src/FileSystem/WPThemeRepository.php:49
+#: src/FileSystem/WPThemeRepository.php:56
 msgid "The theme zip file must contain a style.css file"
 msgstr "يجب أن يحتوي ملف zip للقالب على ملف style.css"
 
@@ -15214,7 +15370,7 @@ msgstr "الملف المرفوع أو المطلوب له امتداد غير �
 msgid "The uploaded package could not be stored; check the permissions of the storage folder."
 msgstr "تعذر تخزين الحزمة المرفوعة؛ تحقق من صلاحيات مجلد التخزين."
 
-#: src/FileSystem/SoftwareRepository.php:47
+#: src/FileSystem/SoftwareRepository.php:54
 msgid "The uploaded software ZIP file is missing the required readme.md file."
 msgstr "ملف ZIP للبرنامج المرفوع ينقصه ملف readme.md المطلوب."
 
@@ -15247,7 +15403,7 @@ msgstr "رمز التحقق غير صالح أو منتهي الصلاحية."
 msgid "The version of \"%s\" changes only with a new package. Upload the ZIP of version %s to change it from %s."
 msgstr "لا يتغير إصدار «%s» إلا بحزمة جديدة. ارفع ملف ZIP للإصدار %s لتغييره من %s."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:704 themes/default/templates/pages/client/app-new.php:38
+#: src/Admin/ContentHandlers/RepositoryPage.php:707 themes/default/templates/pages/client/app-new.php:38
 msgid "The version of the package you are uploading, e.g. 1.0.0. Later versions come with new packages."
 msgstr "إصدار الحزمة التي ترفعها، مثل 1.0.0. الإصدارات اللاحقة تأتي مع حزم جديدة."
 
@@ -15404,7 +15560,7 @@ msgstr "تُحذف هذه السجلات تلقائيًا بعد %d يومًا"
 msgid "They get an email with a link to join, valid for 48 hours. Someone without an account can create one from the link."
 msgstr "يتلقون بريدًا يحتوي على رابط للانضمام، صالح لمدة 48 ساعة. يمكن لمن ليس لديه حساب إنشاء حساب من الرابط."
 
-#: themes/default/templates/pages/client/app.php:326
+#: themes/default/templates/pages/client/app.php:334
 msgid "They must already have an account or organization here."
 msgstr "يجب أن يكون لديهم حساب أو مؤسسة هنا بالفعل."
 
@@ -15418,7 +15574,7 @@ msgstr "لا يحتوي هذا الـ %s على حزمة."
 msgid "This %s is in the trash. Restore it before renaming it."
 msgstr "هذا الـ %s في سلة المهملات. استعده قبل إعادة تسميته."
 
-#: src/FileSystem/Repository.php:274
+#: src/FileSystem/Repository.php:286
 #, php-format
 msgid "This %s is in the trash. Restore it before uploading a new version."
 msgstr "هذا الـ %s في سلة المهملات. استعده قبل رفع إصدار جديد."
@@ -15449,11 +15605,12 @@ msgstr "لدى هذا التطبيق نقل قيد الانتظار بالفعل
 msgid "This app does not exist in the repository <a href=\"%s\">Back</a>"
 msgstr "هذا التطبيق غير موجود في المستودع <a href=\"%s\">رجوع</a>"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:294
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:300
 msgid "This app does not exist, or it belongs to someone else. Switch to its owner to manage it."
 msgstr "هذا التطبيق غير موجود، أو يخص شخصًا آخر. انتقل إلى مالكه لإدارته."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:383 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/HostedApps/HostingController.php:966 src/HostedApps/Transfers/AppTransferService.php:579
+#: src/ClientDashboard/ActionHandlers/AppActions.php:403 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/HostedApps/HostingController.php:966 src/HostedApps/HostingController.php:1063
+#: src/HostedApps/Transfers/AppTransferService.php:579
 msgid "This app does not exist."
 msgstr "هذا التطبيق غير موجود."
 
@@ -15557,7 +15714,7 @@ msgstr "هذا الملف كبير جدًا للمعاينة. نزّله بدل�
 msgid "This file type is not shown here. Download it to open it."
 msgstr "لا يُعرض هذا النوع من الملفات هنا. نزّله لفتحه."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:178
+#: src/Admin/ContentHandlers/RepositoryPage.php:179
 msgid "This hosted app type is not registered."
 msgstr "نوع التطبيق المستضاف هذا غير مسجل."
 
@@ -16063,7 +16220,7 @@ msgstr "معرّف المعاملة"
 msgid "Transfer hosted applications to another owner"
 msgstr "نقل التطبيقات المستضافة إلى مالك آخر"
 
-#: themes/default/templates/pages/client/app.php:317
+#: themes/default/templates/pages/client/app.php:325
 msgid "Transfer to"
 msgstr "النقل إلى"
 
@@ -16114,6 +16271,10 @@ msgstr "تشغيل الصيانة"
 #: assets/js/admin/maintenance.js:49
 msgid "Turn on"
 msgstr "تشغيل"
+
+#: templates/admin/contents/repository/view.php:378 themes/default/templates/pages/client/app.php:119
+msgid "Turn on JavaScript to check this app's files."
+msgstr "فعّل JavaScript لفحص ملفات هذا التطبيق."
 
 #: src/Email/Templates/Security/TwoFactorDisabledEmail.php:59
 msgid "Two-Factor Authentication Disabled"
@@ -16656,7 +16817,7 @@ msgstr "لا يمكن تثبيت التحديثات: "
 msgid "Updating preview..."
 msgstr "جارٍ تحديث المعاينة..."
 
-#: src/FileSystem/WPPluginRepository.php:230
+#: src/FileSystem/WPPluginRepository.php:237
 msgid "Upgrade Notice"
 msgstr "إشعار الترقية"
 
@@ -16664,7 +16825,7 @@ msgstr "إشعار الترقية"
 msgid "Upgrade successful!"
 msgstr "تمت الترقية بنجاح!"
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:195 themes/default/templates/pages/client/app-new.php:56
+#: src/ClientDashboard/ActionHandlers/AppActions.php:215 themes/default/templates/pages/client/app-new.php:56
 msgid "Upload"
 msgstr "رفع"
 
@@ -16693,16 +16854,16 @@ msgstr "رفع أيقونة الموقع"
 msgid "Upload Image"
 msgstr "رفع صورة"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:156 src/Admin/ContentHandlers/RepositoryPage.php:470 templates/admin/contents/repository/index.php:47
+#: src/Admin/ContentHandlers/RepositoryPage.php:157 src/Admin/ContentHandlers/RepositoryPage.php:473 templates/admin/contents/repository/index.php:47
 msgid "Upload New"
 msgstr "رفع جديد"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:185
+#: src/Admin/ContentHandlers/RepositoryPage.php:186
 #, php-format
 msgid "Upload New %s"
 msgstr "رفع %s جديد"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:155 src/Admin/ContentHandlers/RepositoryPage.php:469 templates/admin/contents/repository/index.php:46
+#: src/Admin/ContentHandlers/RepositoryPage.php:156 src/Admin/ContentHandlers/RepositoryPage.php:472 templates/admin/contents/repository/index.php:46
 msgid "Upload New Application"
 msgstr "رفع تطبيق جديد"
 
@@ -16710,7 +16871,7 @@ msgstr "رفع تطبيق جديد"
 msgid "Upload a Hosted App"
 msgstr "رفع تطبيق مستضاف"
 
-#: themes/default/templates/pages/client/app.php:118
+#: themes/default/templates/pages/client/app.php:126
 msgid "Upload a new zip file to publish a new version; its version and requirements are read from the package."
 msgstr "ارفع ملف zip جديدًا لنشر إصدار جديد؛ يُقرأ إصداره ومتطلباته من الحزمة."
 
@@ -16722,7 +16883,7 @@ msgstr "ارفع إضافة أو قالبًا أو حزمة برمجية لاس�
 msgid "Upload a theme"
 msgstr "رفع قالب"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:108 themes/default/templates/pages/client/apps.php:28
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:113 themes/default/templates/pages/client/apps.php:28
 msgid "Upload an app"
 msgstr "رفع تطبيق"
 
@@ -16739,7 +16900,7 @@ msgid "Upload and install"
 msgstr "رفع وتثبيت"
 
 #. translators: %s: app type in the plural, e.g. "Desktop Apps".
-#: src/Admin/ContentHandlers/RepositoryPage.php:563
+#: src/Admin/ContentHandlers/RepositoryPage.php:566
 #, php-format
 msgid "Upload and manage %s."
 msgstr "ارفع %s وأدرها."
@@ -16805,7 +16966,7 @@ msgstr "ارفع قوالب لمواقع WordPress."
 msgid "Upload to repository"
 msgstr "الرفع إلى المستودع"
 
-#: src/FileSystem/Repository.php:784
+#: src/FileSystem/Repository.php:843
 msgid "Upload was not success."
 msgstr "لم ينجح الرفع."
 
@@ -16822,7 +16983,7 @@ msgstr "تم الرفع"
 msgid "Uploaded %s assets."
 msgstr "تم رفع %s من الأصول."
 
-#: src/FileSystem/PackageNormalizer.php:67 src/FileSystem/Repository.php:400
+#: src/FileSystem/PackageNormalizer.php:67 src/FileSystem/Repository.php:412
 msgid "Uploaded ZIP could not be opened."
 msgstr "تعذر فتح ملف ZIP المرفوع."
 
@@ -16852,7 +17013,7 @@ msgstr "رفع الإصدار %1$s (كان %2$s)."
 msgid "Uptime"
 msgstr "مدة التشغيل"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:613
+#: src/Admin/ContentHandlers/RepositoryPage.php:616
 #, php-format
 msgid "Use %s file to edit %s version"
 msgstr "استخدم ملف %s لتعديل إصدار %s"
@@ -17074,7 +17235,7 @@ msgstr "تحقق من عنوان بريدك، %s. تُضاف التراخيص ا
 msgid "Verify your sign-in"
 msgstr "تحقق من تسجيل دخولك"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:612 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/repository/index.php:147
+#: src/Admin/ContentHandlers/RepositoryPage.php:615 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/repository/index.php:147
 #: templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app-new.php:36 themes/default/templates/pages/client/app.php:56 themes/default/templates/pages/repository/app.php:118
 msgid "Version"
 msgstr "الإصدار"
@@ -17201,7 +17362,7 @@ msgstr "الإصدار {{new_version}} من {{product_name}} متاح."
 msgid "Version:"
 msgstr "الإصدار:"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:771 templates/admin/contents/system/queues.php:191 templates/admin/contents/system/queues.php:219 themes/default/templates/pages/client/overview.php:53
+#: src/Admin/ContentHandlers/RepositoryPage.php:774 templates/admin/contents/system/queues.php:191 templates/admin/contents/system/queues.php:219 themes/default/templates/pages/client/overview.php:53
 #: assets/js/admin/repository-browser.js:726
 msgid "View"
 msgstr "عرض"
@@ -17215,8 +17376,8 @@ msgstr "عرض %s بالحجم الكامل"
 msgid "View Activity Logs"
 msgstr "عرض سجلات النشاط"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:234 src/Admin/ContentHandlers/RepositoryPage.php:235 src/Admin/ContentHandlers/RepositoryPage.php:288 src/Admin/ContentHandlers/RepositoryPage.php:289
-#: src/Admin/ContentHandlers/RepositoryPage.php:770 src/Admin/ContentHandlers/RepositoryPage.php:848
+#: src/Admin/ContentHandlers/RepositoryPage.php:235 src/Admin/ContentHandlers/RepositoryPage.php:236 src/Admin/ContentHandlers/RepositoryPage.php:289 src/Admin/ContentHandlers/RepositoryPage.php:290
+#: src/Admin/ContentHandlers/RepositoryPage.php:773 src/Admin/ContentHandlers/RepositoryPage.php:851
 msgid "View App"
 msgstr "عرض التطبيق"
 
@@ -17296,7 +17457,7 @@ msgstr "بانتظار الرد"
 msgid "Warn developers first"
 msgstr "تحذير المطورين أولًا"
 
-#: src/Exceptions/AbstractErrorHandler.php:780 templates/admin/contents/options/email/editor.php:385 templates/admin/contents/system/health.php:34
+#: src/Exceptions/AbstractErrorHandler.php:780 templates/admin/contents/options/email/editor.php:385 templates/admin/contents/system/health.php:34 assets/js/app-health.js:34
 msgid "Warning"
 msgstr "تحذير"
 
@@ -17498,7 +17659,7 @@ msgstr "بدونه يُخمَّن نوع الملف المرفوع من اسمه
 msgid "Without it, uploaded avatars are not fully decoded to check they are real images."
 msgstr "بدونه لا تُفك الصور الرمزية المرفوعة بالكامل للتحقق من أنها صور حقيقية."
 
-#: src/FileSystem/WPPluginRepository.php:238
+#: src/FileSystem/WPPluginRepository.php:245
 msgid "WooCommerce tested up to:"
 msgstr "تم اختبار WooCommerce حتى:"
 
@@ -17881,7 +18042,7 @@ msgstr "نوع تطبيقك والـ slug الخاص به موجودان في ع
 msgid "Your application is now live."
 msgstr "تطبيقك متاح الآن."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:296 themes/default/templates/pages/client/app.php:78
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:302 themes/default/templates/pages/client/app.php:78
 msgid "Your apps"
 msgstr "تطبيقاتك"
 
@@ -17898,7 +18059,7 @@ msgstr "تم رفض بطاقتك. يرجى التحقق من بيانات الد
 msgid "Your code is %s. It expires in %d minutes."
 msgstr "رمزك هو %s. تنتهي صلاحيته خلال %d دقيقة."
 
-#: themes/default/templates/pages/client/app.php:329
+#: themes/default/templates/pages/client/app.php:337
 msgid "Your current password"
 msgstr "كلمة المرور الحالية"
 
@@ -18112,7 +18273,7 @@ msgstr "دورك"
 msgid "Your role does not allow managing the licenses of this app."
 msgstr "لا يسمح لك دورك بإدارة تراخيص هذا التطبيق."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:392 src/HostedApps/Transfers/AppTransferService.php:587
+#: src/ClientDashboard/ActionHandlers/AppActions.php:412 src/HostedApps/Transfers/AppTransferService.php:587
 msgid "Your role here does not allow this."
 msgstr "دورك هنا لا يسمح بذلك."
 

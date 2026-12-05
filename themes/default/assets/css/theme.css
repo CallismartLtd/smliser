@@ -2742,3 +2742,66 @@ code {
 .download-license .notice {
 	margin-bottom: 16px;
 }
+
+/* App page: the health report (app-health.js). */
+.app-health .smliser-app-health_summary {
+	margin: 0 0 10px;
+	font-weight: 600;
+}
+
+.app-health .smliser-app-health_summary[data-state="loading"] {
+	font-weight: 400;
+	color: var(--muted);
+}
+
+.app-health .smliser-app-health_summary[data-state="ok"] {
+	color: var(--success);
+}
+
+.app-health .smliser-app-health_summary[data-state="failed"] {
+	color: var(--failure);
+}
+
+.app-health .smliser-app-health_list {
+	list-style: none;
+	margin: 0 0 12px;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+}
+
+.app-health .smliser-app-health_list:empty {
+	display: none;
+}
+
+.app-health .smliser-app-health_item {
+	--health-color: var(--neutral);
+	display: grid;
+	gap: 4px;
+	padding: 8px 12px;
+	border: 1px solid var(--border);
+	border-inline-start: 3px solid var(--health-color);
+	border-radius: 6px;
+	background: var(--surface);
+}
+
+.app-health .smliser-app-health_item[data-severity="error"] {
+	--health-color: var(--failure);
+	background: var(--failure-bg);
+}
+
+.app-health .smliser-app-health_item[data-severity="warning"] {
+	--health-color: var(--failure);
+}
+
+.app-health .smliser-app-health_severity {
+	font-size: .75em;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+	color: var(--health-color);
+}
+
+.app-health .smliser-app-health_message {
+	overflow-wrap: anywhere;
+}

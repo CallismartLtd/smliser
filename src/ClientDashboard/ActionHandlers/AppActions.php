@@ -17,6 +17,7 @@ use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\HostedApps\HostingController;
+use SmartLicenseServer\HostedApps\AppHealth;
 use SmartLicenseServer\HostedApps\OwnerAppScope;
 
 /**
@@ -42,6 +43,8 @@ use SmartLicenseServer\HostedApps\OwnerAppScope;
  *                               name), "canonical_filename", optional "artifact_file":
  *                               renames, or replaces with the file.
  *   POST apps/artifacts/delete  "app_type", "app_slug", "artifact_filename".
+ *   GET  apps/health            "app_type", "app_id": the app's health report (AppHealth),
+ *                               { success, data: { issues, counts } }; read only.
  *
  * Each action is checked twice: here, against the owner's apps and the
  * capabilities of OwnerAppScope::ACTIONS, before anything is touched; then
@@ -65,8 +68,25 @@ final class AppActions {
 	public function __construct(
 		private OwnerAppScope $scope,
 		private HostingController $hosting,
-		private URLManager $urlmanager
+		private URLManager $urlmanager,
+		private AppHealth $health
 	) {}
+
+	/**
+	 * An app's health report: problems found in its stored files. Read only.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function health( Request $request ) : Response {
+		$app = $this->scope->find( (string) $request->get( 'app_type', '' ), (int) $request->get( 'app_id', 0 ) );
+
+		if ( null === $app ) {
+			return $this->not_found();
+		}
+
+		return Response::json( [ 'success' => true, 'data' => HostingController::health_report( $this->health->check( $app ) ) ], 200 );
+	}
 
 	/**
 	 * Create or update an app.

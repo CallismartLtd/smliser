@@ -58,7 +58,7 @@ final class AppTemplateTest extends TestCase {
 			'actions'   => [
 				'save' => 'S', 'status' => 'ST', 'delete' => 'D', 'asset_upload' => 'AU', 'asset_delete' => 'AD',
 				'artifact_upload' => 'ARU', 'artifact_update' => 'ARE', 'artifact_delete' => 'ARD',
-				'transfer_request' => 'TR', 'transfer_cancel' => 'TC',
+				'transfer_request' => 'TR', 'transfer_cancel' => 'TC', 'health' => 'H',
 			],
 		];
 
@@ -77,6 +77,7 @@ final class AppTemplateTest extends TestCase {
 		$this->assertStringNotContainsString( '<form', $html );
 		$this->assertStringNotContainsString( 'Download package', $html );
 		$this->assertStringNotContainsString( 'Total Downloads', $html );
+		$this->assertStringContainsString( 'data-smliser-app-health data-button-class="btn" data-url="H"', $html, 'read-only roles still see the health report' );
 	}
 
 	public function test_artifact_forms_follow_their_actions() : void {

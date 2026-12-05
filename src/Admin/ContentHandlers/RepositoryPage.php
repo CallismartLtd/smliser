@@ -45,6 +45,7 @@ class RepositoryPage implements AdminPageInterface {
 		$this->assets_manager->set_script_category( 'admin-repository', AssetsManager::CATEGORY_ADMIN_DASHBOARD );
 		$this->assets_manager->set_script_category( 'apps-uploader', AssetsManager::CATEGORY_ADMIN_DASHBOARD );
 		$this->assets_manager->set_script_category( 'repository-browser', AssetsManager::CATEGORY_ADMIN_DASHBOARD );
+		$this->assets_manager->set_script_category( 'app-health', AssetsManager::CATEGORY_ADMIN_DASHBOARD );
 		$this->assets_manager->set_style_category( 'repository-browser', AssetsManager::CATEGORY_ADMIN_DASHBOARD );
 	}
 
@@ -349,6 +350,8 @@ class RepositoryPage implements AdminPageInterface {
 			'artifacts'    => $this->urlmanager->admin_repo_url( 'edit-artifacts', $app_query )->url(),
 			'files'        => $this->urlmanager->admin_repo_url( 'files', [ 'type' => $app->get_type(), 'slug' => $app->get_slug() ] )->url(),
 			'monetization' => $this->urlmanager->admin_repo_url( 'monetization', $app_query )->url(),
+			'health'       => $this->urlmanager->admin_url( 'admin/json' )->append_path( 'app-health' )
+				->add_query_params( [ 'app_type' => $app->get_type(), 'app_id' => $app->get_id() ] )->url(),
 		];
 
 		$status_action = null;

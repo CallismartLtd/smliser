@@ -85,4 +85,12 @@ interface AppManagementHandlerInterface {
 	 * @return Response
 	 */
 	public function handle_app_slug_rename_request( Request $request ) : Response;
+
+	/**
+	 * Answer an app's health report (read only).
+	 *
+	 * @param  Request $request
+	 * @return Response
+	 */
+	public function handle_app_health_request( Request $request ) : Response;
 }

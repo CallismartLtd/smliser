@@ -10,6 +10,7 @@ namespace SmartLicenseServer\Admin\ActionHandlers;
 use SmartLicenseServer\Contracts\AdminRequests\AppManagementHandlerInterface;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
+use SmartLicenseServer\HostedApps\AppHealth;
 use SmartLicenseServer\HostedApps\HostingController;
 
 /**
@@ -17,7 +18,8 @@ use SmartLicenseServer\HostedApps\HostingController;
  */
 class AppManagement implements AppManagementHandlerInterface {
 	public function __construct(
-		protected HostingController $hosting_controller
+		protected HostingController $hosting_controller,
+		protected AppHealth $health
 	) {}
 
 	public function handle_save_app_request( Request $request ) : Response {
@@ -50,5 +52,9 @@ class AppManagement implements AppManagementHandlerInterface {
 
 	public function handle_app_slug_rename_request( Request $request ) : Response {
 		return $this->hosting_controller->rename_app_slug( $request );
+	}
+
+	public function handle_app_health_request( Request $request ) : Response {
+		return $this->hosting_controller->app_health( $request, $this->health );
 	}
 }

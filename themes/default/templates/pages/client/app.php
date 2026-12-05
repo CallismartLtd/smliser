@@ -112,6 +112,14 @@ $app_ref = [ 'app_type' => $app['type'], 'app_slug' => $app['slug'] ];
 	</section>
 <?php endif; ?>
 
+<section class="dash-section" aria-labelledby="health-title">
+	<h2 id="health-title"><?php smliser_esc_html_e( 'Health' ); ?></h2>
+	<p class="muted"><?php smliser_esc_html_e( 'Problems found in the app\'s stored files. Uploads are never blocked by them; fix them when you next publish.' ); ?></p>
+	<div class="app-health" data-smliser-app-health data-button-class="btn" data-url="<?php echo escUrl( $actions['health'] ); ?>">
+		<noscript><p class="muted"><?php smliser_esc_html_e( 'Turn on JavaScript to check this app\'s files.' ); ?></p></noscript>
+	</div>
+</section>
+
 <?php if ( $can['update'] && ! $in_trash ) : ?>
 	<section class="dash-section" aria-labelledby="details-title">
 		<h2 id="details-title"><?php smliser_esc_html_e( 'Details' ); ?></h2>

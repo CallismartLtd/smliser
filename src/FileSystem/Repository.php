@@ -97,6 +97,18 @@ abstract class Repository {
 	abstract protected function package_documents( ZipArchive $zip, string $root ) : array;
 
 	/**
+	 * The documents every package of this type must carry, e.g. "readme.txt".
+	 *
+	 * Uploads are refused without them (package_documents()); the app
+	 * health report (AppHealth) says when a stored app is missing one.
+	 *
+	 * @return list<string>
+	 */
+	public function required_documents() : array {
+		return [];
+	}
+
+	/**
 	 * Check an uploaded asset and choose the name to store it under.
 	 *
 	 * @param UploadedFile $file The uploaded asset.
@@ -540,6 +552,53 @@ abstract class Repository {
 				$this->fs->delete( $temp );
 			}
 		}
+	}
+
+	/**
+	 * Read an app's stored package without changing it.
+	 *
+	 * @template T
+	 * @param string $slug The app slug.
+	 * @param callable(ZipArchive, string): T $callback Receives the open ZIP and its top folder.
+	 * @return T|null Null when the app has no package or it is not a ZIP.
+	 */
+	public function inspect_package( string $slug, callable $callback ) : mixed {
+		return $this->with_package_zip( $slug, $callback );
+	}
+
+	/**
+	 * Read one file from the top folder of a ZIP opened by inspect_package().
+	 *
+	 * @param ZipArchive $zip  The open ZIP.
+	 * @param string     $root Its top folder.
+	 * @param string     $name The file name; matched case-insensitively.
+	 * @return string|null
+	 */
+	public static function package_entry( ZipArchive $zip, string $root, string $name ) : ?string {
+		return static::zip_entry( $zip, $root, $name );
+	}
+
+	/**
+	 * The SHA-256 of an app's stored package, read as a stream.
+	 *
+	 * @param string $slug The app slug.
+	 * @return string|null Lowercase hex; null when there is no readable package.
+	 */
+	public function package_sha256( string $slug ) : ?string {
+		try {
+			$stream = $this->storage->read_stream( $this->package_file( $slug ) );
+		} catch ( StorageException ) {
+			return null;
+		}
+
+		$context = hash_init( 'sha256' );
+		hash_update_stream( $context, $stream );
+
+		if ( is_resource( $stream ) ) {
+			fclose( $stream );
+		}
+
+		return hash_final( $context );
 	}
 
 	/*

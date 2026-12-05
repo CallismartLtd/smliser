@@ -38,6 +38,13 @@ class WPThemeRepository extends Repository {
 
 	/**
 	 * {@inheritdoc}
+	 */
+	public function required_documents() : array {
+		return [ 'style.css' ];
+	}
+
+	/**
+	 * {@inheritdoc}
 	 *
 	 * A theme package must carry a style.css, and may carry a
 	 * changelog.txt and an installation.txt.

@@ -135,6 +135,12 @@ final class JS {
 				'version'      => SMLISER_VER,
 				'footer'       => true
 			],
+			'app-health' => [
+				'url'          => $this->urlmanager->assets_url( sprintf( 'js/app-health%s.js', $suffix ) ),
+				'dependencies' => [ 'i18n', 'gobals' ],
+				'version'      => SMLISER_VER,
+				'footer'       => true
+			],
 			'datetime-picker' => [
 				'url'          => $this->urlmanager->assets_url( sprintf( 'js/datetime-picker%s.js', $suffix ) ),
 				'dependencies' => ['i18n'],

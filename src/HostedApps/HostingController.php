@@ -1044,6 +1044,51 @@ class HostingController {
 	}
 
 	/**
+	 * The health report of an app: problems found in its stored files.
+	 *
+	 * Read only; see AppHealth for what is checked. Request params:
+	 * app_type, app_id.
+	 *
+	 * @param Request   $request
+	 * @param AppHealth $health
+	 * @return Response JSON: { success, data: { issues: list<{code, severity, message}>, counts: {error, warning, notice} } }.
+	 */
+	public function app_health( Request $request, AppHealth $health ) : Response {
+		try {
+			static::check_permissions( 'hosted_apps.update' );
+
+			$app = HostedApplicationService::get_app_by_id( (string) $request->get( 'app_type', '' ), (int) $request->get( 'app_id', 0 ) );
+
+			if ( ! $app instanceof AbstractHostedApp ) {
+				throw new RequestException( 'resource_not_found', smliser__( 'This app does not exist.' ), [ 'status' => 404 ] );
+			}
+
+			static::check_app_ownership( $app );
+
+			return Response::json( [ 'success' => true, 'data' => self::health_report( $health->check( $app ) ) ], 200 );
+		} catch ( RequestException $e ) {
+			return Response::error( $e )
+				->set_header( 'Content-Type', 'application/json; charset=UTF-8' );
+		}
+	}
+
+	/**
+	 * A health report as the app pages read it.
+	 *
+	 * @param list<array{code: string, severity: string, message: string}> $issues From AppHealth::check().
+	 * @return array{issues: list<array{code: string, severity: string, message: string}>, counts: array<string, int>}
+	 */
+	public static function health_report( array $issues ) : array {
+		$counts = array_fill_keys( AppHealth::SEVERITIES, 0 );
+
+		foreach ( $issues as $issue ) {
+			$counts[ $issue['severity'] ] = ( $counts[ $issue['severity'] ] ?? 0 ) + 1;
+		}
+
+		return [ 'issues' => $issues, 'counts' => $counts ];
+	}
+
+	/**
 	 * Record a change in the app's activity log.
 	 *
 	 * @param HostedAppsInterface  $app

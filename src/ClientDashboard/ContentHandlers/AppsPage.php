@@ -69,6 +69,11 @@ final class AppsPage implements ClientPageInterface {
 	public const MANIFEST_EDITOR_ASSET = 'manifest-editor';
 
 	/**
+	 * Core script that shows the app's health report.
+	 */
+	public const APP_HEALTH_ASSET = 'app-health';
+
+	/**
 	 * Core style of the JSON editor.
 	 */
 	public const JSON_EDITOR_STYLE = 'json-editor';
@@ -434,11 +439,14 @@ final class AppsPage implements ClientPageInterface {
 					'artifact_delete'  => $this->action_url( 'apps/artifacts/delete' ),
 					'transfer_request' => $this->action_url( 'apps/transfer/request' ),
 					'transfer_cancel'  => $this->action_url( 'apps/transfer/cancel' ),
+					'health'           => $this->urlmanager->client_dashboard_url( 'json/apps/health' )
+						->add_query_params( [ 'app_type' => $app->get_type(), 'app_id' => $app->get_id() ] )->url(),
 				],
 			]
 		)
 			->set_title( $app->get_name() )
 			->add_script( View::UPLOADER_ASSET )
+			->add_script( self::APP_HEALTH_ASSET )
 			->add_style( View::UPLOADER_ASSET );
 
 		if ( $can['update'] ) {

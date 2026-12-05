@@ -41,6 +41,13 @@ class WPPluginRepository extends Repository {
 
 	/**
 	 * {@inheritdoc}
+	 */
+	public function required_documents() : array {
+		return [ 'readme.txt' ];
+	}
+
+	/**
+	 * {@inheritdoc}
 	 *
 	 * A plugin package must carry a readme.txt.
 	 */

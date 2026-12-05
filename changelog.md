@@ -33,6 +33,13 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
   - images uploaded or deleted;
   - artifacts uploaded, replaced, renamed or deleted.
 - The admin page of an app has a new **Activity** panel with the 50 newest entries. The log is stored as `activity.log` in the app's folder and keeps the newest 500 entries.
+- App pages in the admin and client dashboards have a **Health** report that lists problems in the app's stored files, from most to least serious, each with how to fix it. It never blocks an upload. It reports:
+  - a missing app folder, main package (ZIP) or app.json, and a package that cannot be opened;
+  - a missing required document (readme.txt for plugins, style.css for themes, readme.md for software);
+  - a missing version, or a package whose readme.txt, plugin header, style.css or app.json states a different version;
+  - a missing attestation, one that names another app, one whose checksum no longer matches the package, one signed with an older key, and a missing or invalid signing key;
+  - artifacts that don't match their `.sha256` checksums files, and checksums or signatures without the file they cover;
+  - a missing icon.
 
 ### Changed
 

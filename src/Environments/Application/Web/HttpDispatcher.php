@@ -357,6 +357,12 @@ final class HttpDispatcher {
 						handler: [AppManagement::class, 'handle_repository_browse_request']
 					);
 
+					// An app's health report (AppHealth), fetched by its view page.
+					$this->router->get(
+						pattern: 'app-health',
+						handler: [AppManagement::class, 'handle_app_health_request']
+					);
+
 					$this->router->get(
 						pattern: 'repository-browser/file',
 						handler: [FileRequestController::class, 'get_admin_app_file']
@@ -843,6 +849,9 @@ final class HttpDispatcher {
 						pattern: 'apps/status',
 						handler: [AppActions::class, 'status']
 					);
+
+					// An app's health report (AppHealth), fetched by its page.
+					$this->router->get( 'apps/health', [ AppActions::class, 'health' ] );
 
 					$this->router->post(
 						pattern: 'apps/delete',

@@ -103,8 +103,7 @@ jobs:
           cp "release/smart-license-server-${{ steps.version.outputs.version }}-setup.php" release/setup.php
 
       - name: Publish to Smart License Server
-        # CallismartLtd/smliser-publish, first release.
-        uses: CallismartLtd/smliser-publish@fe1d762853b4dfd450f72b8933dfe0b40d4d09ad
+        uses: CallismartLtd/smliser-publish@v1.0.0
         with:
           server: https://smliser.callismart.com.ng
           api-key: ${{ secrets.SMLISER_API_KEY }}

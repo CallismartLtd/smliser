@@ -45,7 +45,7 @@ final class DateTimeDisplayTest extends TestCase {
 		$this->assertSame( 'Europe/Berlin', DateTimeDisplay::timezone( 'Europe/Berlin' )->getName() );
 		$this->assertSame( DateTimeDisplay::DEFAULT_DATE_FORMAT, DateTimeDisplay::date_format( 'Y-m-d <script>' ) );
 		$this->assertSame( 'd/m/Y', DateTimeDisplay::date_format( 'd/m/Y' ) );
-		$this->assertSame( DateTimeDisplay::DEFAULT_TIME_FORMAT, DateTimeDisplay::time_format( 'U' ) );
+		$this->assertSame( DateTimeDisplay::DEFAULT_TIME_FORMAT, DateTimeDisplay::time_format( 'at' . "\n" ) );
 		$this->assertSame( 'H:i', DateTimeDisplay::time_format( 'H:i' ) );
 	}
 
@@ -58,10 +58,26 @@ final class DateTimeDisplayTest extends TestCase {
 		$this->assertSame( 'Asia/Kolkata (UTC+05:30)', $options['Asia/Kolkata'] );
 	}
 
-	public function test_format_options_show_an_example() : void {
-		$options = DateTimeDisplay::format_options( [ 'F j, Y', 'H:i' ], new DateTimeImmutable( '2026-12-01 14:30:00' ) );
+	public function test_custom_formats_are_accepted_when_they_write_a_date_or_time() : void {
+		$this->assertTrue( DateTimeDisplay::is_format( 'l, jS F Y' ) );
+		$this->assertTrue( DateTimeDisplay::is_format( 'H\\h i' ) );
+		$this->assertTrue( DateTimeDisplay::is_format( 'D \\a\\t g:i A' ) );
+		$this->assertTrue( DateTimeDisplay::is_format( 'Y年n月j日' ) );
+		$this->assertSame( 'l, jS F Y', DateTimeDisplay::date_format( 'l, jS F Y' ) );
+		$this->assertSame( 'Monday at 2:30 PM', DateTimeDisplay::format( '2026-11-30 14:30:00', DateTimeDisplay::time_format( 'l \\a\\t g:i A' ), new DateTimeZone( 'UTC' ) ) );
+	}
 
-		$this->assertSame( 'December 1, 2026  (F j, Y)', $options['F j, Y'] );
-		$this->assertSame( '14:30  (H:i)', $options['H:i'] );
+	public function test_custom_formats_are_refused_when_they_cannot_be_shown_safely() : void {
+		$this->assertFalse( DateTimeDisplay::is_format( '' ) );
+		$this->assertFalse( DateTimeDisplay::is_format( '   ' ) );
+		$this->assertFalse( DateTimeDisplay::is_format( '\\a\\t' ), 'Only escaped characters: no date in it.' );
+		$this->assertFalse( DateTimeDisplay::is_format( '---' ) );
+		$this->assertFalse( DateTimeDisplay::is_format( 'Y-m-d <b>' ) );
+		$this->assertFalse( DateTimeDisplay::is_format( 'Y-m-d "x"' ) );
+		$this->assertFalse( DateTimeDisplay::is_format( "Y\tm" ) );
+		$this->assertFalse( DateTimeDisplay::is_format( "Y-m-d\xC3" ) );
+		$this->assertFalse( DateTimeDisplay::is_format( str_repeat( 'Y', DateTimeDisplay::MAX_FORMAT_LENGTH + 1 ) ) );
+		$this->assertFalse( DateTimeDisplay::is_format( [ 'Y' ] ) );
+		$this->assertTrue( DateTimeDisplay::is_format( str_repeat( 'Y', DateTimeDisplay::MAX_FORMAT_LENGTH ) ) );
 	}
 }

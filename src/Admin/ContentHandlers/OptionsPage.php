@@ -463,26 +463,22 @@ class OptionsPage implements AdminPageInterface {
 							'options' => DateTimeDisplay::timezone_options(),
 						],
 					],
-					[
-						'label' => smliser__( 'Date format' ),
-						'help'  => smliser__( 'How dates are written.' ),
-						'input' => [
-							'type'    => 'select',
-							'name'    => Settings::DATE_FORMAT,
-							'value'   => smliser_locale_date_format()[0],
-							'options' => DateTimeDisplay::format_options( DateTimeDisplay::DATE_FORMATS, $now ),
-						],
-					],
-					[
-						'label' => smliser__( 'Time format' ),
-						'help'  => smliser__( 'How times are written.' ),
-						'input' => [
-							'type'    => 'select',
-							'name'    => Settings::TIME_FORMAT,
-							'value'   => smliser_locale_date_format()[1],
-							'options' => DateTimeDisplay::format_options( DateTimeDisplay::TIME_FORMATS, $now ),
-						],
-					],
+					$this->datetime_format_field(
+						smliser__( 'Date format' ),
+						smliser__( 'How dates are written. Pick one, or write your own with PHP date() characters.' ),
+						Settings::DATE_FORMAT,
+						smliser_locale_date_format()[0],
+						DateTimeDisplay::DATE_FORMATS,
+						$now
+					),
+					$this->datetime_format_field(
+						smliser__( 'Time format' ),
+						smliser__( 'How times are written. Pick one, or write your own with PHP date() characters.' ),
+						Settings::TIME_FORMAT,
+						smliser_locale_date_format()[1],
+						DateTimeDisplay::TIME_FORMATS,
+						$now
+					),
 				],
 			],
 			'contacts' => [
@@ -598,6 +594,53 @@ class OptionsPage implements AdminPageInterface {
 	 */
 	public function general_settings_fields() : array {
 		return array_merge( ...array_values( array_column( $this->general_settings_sections(), 'fields' ) ) );
+	}
+
+	/**
+	 * A date or time format field: its presets, each shown as it writes now,
+	 * and a custom format. Rendered by the
+	 * admin.contents.options.datetime-format-field template; the format
+	 * itself is posted as the text input named $name, so the presets only
+	 * fill it in.
+	 *
+	 * @param string            $label   Field label.
+	 * @param string            $help    Field help.
+	 * @param string            $name    Setting key.
+	 * @param string            $value   Saved format.
+	 * @param list<string>      $presets Formats to pick from.
+	 * @param DateTimeImmutable $now     Moment the presets are shown at.
+	 * @return array{
+	 *     label: string,
+	 *     help: string,
+	 *     template: string,
+	 *     input: array{type: string, name: string, value: string},
+	 *     presets: array<string, string>,
+	 *     is_custom: bool,
+	 *     max_length: int,
+	 *     preview: string
+	 * }
+	 */
+	private function datetime_format_field( string $label, string $help, string $name, string $value, array $presets, DateTimeImmutable $now ) : array {
+		$examples = [];
+
+		foreach ( $presets as $format ) {
+			$examples[ $format ] = $now->format( $format );
+		}
+
+		return [
+			'label'      => $label,
+			'help'       => $help,
+			'template'   => 'admin.contents.options.datetime-format-field',
+			'input'      => [
+				'type'  => 'text',
+				'name'  => $name,
+				'value' => $value,
+			],
+			'presets'    => $examples,
+			'is_custom'  => ! in_array( $value, $presets, true ),
+			'max_length' => DateTimeDisplay::MAX_FORMAT_LENGTH,
+			'preview'    => $now->format( $value ),
+		];
 	}
 
 	/**

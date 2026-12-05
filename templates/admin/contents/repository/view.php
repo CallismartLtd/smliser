@@ -1,0 +1,477 @@
+<?php
+/**
+ * Admin hosted app page: what an administrator reads about one app.
+ *
+ * Traffic (downloads, client access, active installs, growth), licenses and
+ * monetization, the stored package and artifacts, and the app's record.
+ * How the app looks to the public (screenshots, changelog, installation)
+ * is on its repository page, linked from here.
+ *
+ * Every app type shares this page, unless the type registers its own
+ * (RepositoryPage::render_app_template()).
+ *
+ * @author Callistus Nwachukwu
+ * @package SmartLicenseServer\templates
+ *
+ * @var \SmartLicenseServer\HostedApps\AbstractHostedApp $app
+ * @var \SmartLicenseServer\Core\Request $request
+ * @var \SmartLicenseServer\Admin\ContentHandlers\RepositoryPage $repo_page
+ * @var \SmartLicenseServer\Core\URLManager $urlmanager
+ * @var string $type_label
+ * @var array $overview See \SmartLicenseServer\Admin\AppOverview::for_app().
+ * @var array<string, string> $links repository, download, edit, artifacts, files, monetization.
+ * @var array{label: string, icon: string, class: string, args: array}|null $status_action Trash or restore.
+ * @var array $chart The 30-day timeline, as admin-repository.js draws it.
+ * @var int $package_size Bytes.
+ */
+
+use SmartLicenseServer\Admin\AppOverview;
+use SmartLicenseServer\HostedApps\AbstractHostedApp;
+use SmartLicenseServer\Monetization\License;
+use SmartLicenseServer\Utils\Format;
+
+defined( 'SMLISER_ROOT' ) || exit;
+
+$traffic      = $overview['traffic'];
+$downloads    = $traffic['downloads'];
+$access       = $traffic['access'];
+$licenses     = $overview['licenses'];
+$monetization = $overview['monetization'];
+$artifacts    = $overview['artifacts'];
+$dates        = $overview['dates'];
+
+$status_tones = [
+	AbstractHostedApp::STATUS_ACTIVE    => 'success',
+	AbstractHostedApp::STATUS_SUSPENDED => 'warning',
+	AbstractHostedApp::STATUS_TRASH     => 'danger',
+];
+
+/**
+ * A growth percentage as a signed figure, and its tone.
+ *
+ * @param float $growth
+ * @return array{0: string, 1: string}
+ */
+$growth = static function ( float $growth ) : array {
+	if ( 0.0 === round( $growth, 1 ) ) {
+		return [ '0%', '' ];
+	}
+
+	return [ ( $growth > 0 ? '+' : '−' ) . Format::number( abs( $growth ), 1 ) . '%', $growth > 0 ? 'up' : 'down' ];
+};
+
+/**
+ * A moment as a date and how long ago it was.
+ *
+ * @param \DateTimeInterface|int $moment
+ * @return string HTML.
+ */
+$when = static function ( \DateTimeInterface|int $moment ) : string {
+	$timestamp = $moment instanceof \DateTimeInterface ? $moment->getTimestamp() : $moment;
+
+	if ( $timestamp <= 0 ) {
+		return '<span class="smliser-app-overview_muted">' . smliser_esc_html__( 'Never' ) . '</span>';
+	}
+
+	return sprintf(
+		'<time datetime="%1$s" title="%2$s">%2$s</time> <span class="smliser-app-overview_muted">%3$s</span>',
+		escAttr( gmdate( 'c', $timestamp ) ),
+		escHtml( smliser_format_datetime( $timestamp ) ),
+		escHtml( Format::time_ago( $timestamp ) )
+	);
+};
+
+[ $download_growth, $download_trend ] = $growth( (float) $downloads['growth'] );
+[ $access_growth, $access_trend ]     = $growth( (float) $access['growth'] );
+
+$active_licenses = $licenses['statuses'][ License::STATUS_ACTIVE ] + $licenses['statuses'][ License::STATUS_LIFETIME ];
+$license_info    = $app->get_license();
+$owner           = $app->get_owner();
+$author_url      = $app->get_author_profile()?->is_valid() ? $app->get_author_profile()->url() : '';
+$support_url     = $app->get_support_url()?->is_valid() ? $app->get_support_url()->url() : '';
+// Without its own homepage an app's is its repository page, linked above.
+$homepage        = $app->get_homepage()->url();
+$homepage        = $homepage === $links['repository'] ? '' : $homepage;
+$public_download = $app->is_monetized() ? (string) $app->monetized_url_sample() : $app->get_download_url()->url();
+$manifest        = $app->get_manifest();
+
+unset( $manifest['name'], $manifest['slug'], $manifest['version'] );
+
+// Only what the manifest says: empty entries are left out.
+$manifest = array_filter( $manifest, static fn ( $value ) : bool => is_array( $value ) ? [] !== array_filter( $value ) : '' !== trim( (string) $value ) );
+
+$traffic_rows   = [
+	[ smliser__( 'Downloads' ), $downloads ],
+	[ smliser__( 'Client access' ), $access ],
+];
+$unlisted       = $artifacts['count'] - count( $artifacts['recent'] );
+$text           = [
+	/* translators: %s: app version, such as 1.4.2. */
+	'version'          => sprintf( smliser__( 'v%s' ), $app->get_version() ),
+	/* translators: %s: number of downloads. */
+	'downloads_period' => sprintf( smliser__( '%s in the last 30 days' ), Format::number( $downloads['period'] ) ),
+	/* translators: %s: number of active licenses. */
+	'active_licenses'  => sprintf( smliser__( '%s active' ), Format::number( $active_licenses ) ),
+	/* translators: %s: number of artifacts not listed. */
+	'more_artifacts'   => sprintf( smliser_n( 'and %s more artifact', 'and %s more artifacts', max( 0, $unlisted ) ), Format::number( $unlisted ) ),
+];
+?>
+<div class="smliser-admin-page smliser-app-overview">
+	<?php smliser_print_admin_content_header( $repo_page->get_menu_args( $request, $app ) ); ?>
+
+	<header class="smliser-app-overview_head">
+		<div class="smliser-app-overview_identity">
+			<span class="smliser-app-overview_icon">
+				<?php if ( '' !== (string) $app->get_icon() ) : ?>
+					<img src="<?php echo escUrl( (string) $app->get_icon() ); ?>" alt="" width="48" height="48">
+				<?php else : ?>
+					<i class="ti ti-app-window" aria-hidden="true"></i>
+				<?php endif; ?>
+			</span>
+
+			<div>
+				<h1 class="smliser-page-title"><?php echo escHtml( $app->get_name() ); ?></h1>
+				<p class="smliser-app-overview_subtitle">
+					<span class="smliser-pill smliser-pill--<?php echo escAttr( $status_tones[ $app->get_status() ] ?? 'neutral' ); ?>"><?php echo escHtml( AbstractHostedApp::get_statuses()[ $app->get_status() ] ?? $app->get_status() ); ?></span>
+					<span class="smliser-pill"><?php echo escHtml( $type_label ); ?></span>
+					<?php if ( '' !== $app->get_version() ) : ?>
+						<span class="smliser-pill"><?php echo escHtml( $text['version'] ); ?></span>
+					<?php endif; ?>
+					<code><?php echo escHtml( $app->get_slug() ); ?></code>
+				</p>
+			</div>
+		</div>
+
+		<div class="smliser-app-overview_actions">
+			<a class="smliser-btn smliser-btn-secondary" href="<?php echo escUrl( $links['repository'] ); ?>" target="_blank" rel="noopener">
+				<i class="ti ti-external-link" aria-hidden="true"></i> <?php smliser_esc_html_e( 'Repository page' ); ?>
+			</a>
+			<a class="smliser-btn smliser-btn-secondary" href="<?php echo escUrl( $links['download'] ); ?>">
+				<i class="ti ti-download" aria-hidden="true"></i> <?php smliser_esc_html_e( 'Download' ); ?>
+			</a>
+			<a class="smliser-btn smliser-btn-primary" href="<?php echo escUrl( $links['edit'] ); ?>">
+				<i class="ti ti-edit" aria-hidden="true"></i> <?php smliser_esc_html_e( 'Edit' ); ?>
+			</a>
+		</div>
+	</header>
+
+	<section class="smliser-app-overview_kpis" aria-label="<?php smliser_esc_attr_e( 'Key figures' ); ?>">
+		<div class="smliser-app-overview_kpi">
+			<span class="smliser-app-overview_kpi-label"><?php smliser_esc_html_e( 'Total downloads' ); ?></span>
+			<strong class="smliser-app-overview_kpi-value"><?php echo escHtml( Format::number( $downloads['total'] ) ); ?></strong>
+			<span class="smliser-app-overview_kpi-note"><?php echo escHtml( $text['downloads_period'] ); ?></span>
+		</div>
+
+		<div class="smliser-app-overview_kpi">
+			<span class="smliser-app-overview_kpi-label"><?php smliser_esc_html_e( 'Download growth' ); ?></span>
+			<strong class="smliser-app-overview_kpi-value smliser-app-overview_trend<?php echo '' !== $download_trend ? ' is-' . escAttr( $download_trend ) : ''; ?>"><?php echo escHtml( $download_growth ); ?></strong>
+			<span class="smliser-app-overview_kpi-note"><?php smliser_esc_html_e( 'Last 30 days against the 30 before' ); ?></span>
+		</div>
+
+		<div class="smliser-app-overview_kpi">
+			<span class="smliser-app-overview_kpi-label"><?php smliser_esc_html_e( 'Active installs' ); ?></span>
+			<strong class="smliser-app-overview_kpi-value">~<?php echo escHtml( Format::number( $access['active_installs'] ) ); ?></strong>
+			<span class="smliser-app-overview_kpi-note"><?php smliser_esc_html_e( 'Distinct clients in the last 30 days' ); ?></span>
+		</div>
+
+		<div class="smliser-app-overview_kpi">
+			<span class="smliser-app-overview_kpi-label"><?php smliser_esc_html_e( 'Client access' ); ?></span>
+			<strong class="smliser-app-overview_kpi-value"><?php echo escHtml( Format::number( $access['period'] ) ); ?></strong>
+			<span class="smliser-app-overview_kpi-note">
+				<span class="smliser-app-overview_trend<?php echo '' !== $access_trend ? ' is-' . escAttr( $access_trend ) : ''; ?>"><?php echo escHtml( $access_growth ); ?></span>
+				<?php smliser_esc_html_e( 'in the last 30 days' ); ?>
+			</span>
+		</div>
+
+		<div class="smliser-app-overview_kpi">
+			<span class="smliser-app-overview_kpi-label"><?php smliser_esc_html_e( 'Licenses' ); ?></span>
+			<strong class="smliser-app-overview_kpi-value"><?php echo escHtml( Format::number( $licenses['total'] ) ); ?></strong>
+			<span class="smliser-app-overview_kpi-note"><?php echo escHtml( $text['active_licenses'] ); ?></span>
+		</div>
+
+		<div class="smliser-app-overview_kpi">
+			<span class="smliser-app-overview_kpi-label"><?php smliser_esc_html_e( 'Licensed sites' ); ?></span>
+			<strong class="smliser-app-overview_kpi-value"><?php echo escHtml( Format::number( $licenses['sites'] ) ); ?></strong>
+			<span class="smliser-app-overview_kpi-note"><?php smliser_esc_html_e( 'Sites activated on its licenses' ); ?></span>
+		</div>
+	</section>
+
+	<div class="smliser-app-overview_grid">
+		<div class="smliser-app-overview_main">
+			<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="app-traffic-title">
+				<header class="smliser-app-overview_panel-head">
+					<h2 id="app-traffic-title"><?php smliser_esc_html_e( 'Traffic' ); ?></h2>
+					<span class="smliser-app-overview_muted"><?php smliser_esc_html_e( 'Last 30 days, by day (UTC)' ); ?></span>
+				</header>
+
+				<div class="smliser-app-overview_chart">
+					<?php if ( 0 === $downloads['period'] && 0 === $access['period'] ) : ?>
+						<div class="smliser-empty-state">
+							<i class="ti ti-chart-bar-off" aria-hidden="true"></i>
+							<strong><?php smliser_esc_html_e( 'No traffic in the last 30 days' ); ?></strong>
+							<p><?php smliser_esc_html_e( 'Downloads and client requests show here as they come in.' ); ?></p>
+						</div>
+					<?php else : ?>
+						<canvas class="smliser-app-mini-analytics" data-analytics="<?php echo escAttr( smliser_json_encode_attr( $chart ) ); ?>" aria-label="<?php smliser_esc_attr_e( 'Downloads and client access per day' ); ?>" role="img"></canvas>
+					<?php endif; ?>
+				</div>
+
+				<table class="smliser-app-overview_table">
+					<thead>
+						<tr>
+							<th scope="col"><span class="screen-reader-text"><?php smliser_esc_html_e( 'Measure' ); ?></span></th>
+							<th scope="col"><?php smliser_esc_html_e( 'Today' ); ?></th>
+							<th scope="col"><?php smliser_esc_html_e( 'Average a day' ); ?></th>
+							<th scope="col"><?php smliser_esc_html_e( 'Busiest day (past year)' ); ?></th>
+							<th scope="col"><?php smliser_esc_html_e( 'All time' ); ?></th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php foreach ( $traffic_rows as [ $label, $row ] ) : ?>
+							<tr>
+								<th scope="row"><?php echo escHtml( $label ); ?></th>
+								<td><?php echo escHtml( Format::number( $row['today'] ) ); ?></td>
+								<td><?php echo escHtml( Format::number( $row['average'], 1 ) ); ?></td>
+								<td>
+									<?php if ( null === $row['peak'] ) : ?>
+										<span class="smliser-app-overview_muted">—</span>
+									<?php else : ?>
+										<?php echo escHtml( Format::number( $row['peak']['count'] ) ); ?>
+										<span class="smliser-app-overview_muted"><?php echo escHtml( smliser_format_date( $row['peak']['date'] ) ); ?></span>
+									<?php endif; ?>
+								</td>
+								<td><?php echo escHtml( Format::number( $row['total'] ) ); ?></td>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
+			</section>
+
+			<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="app-access-title">
+				<header class="smliser-app-overview_panel-head">
+					<h2 id="app-access-title"><?php smliser_esc_html_e( 'Requests by kind' ); ?></h2>
+					<span class="smliser-app-overview_muted"><?php smliser_esc_html_e( 'Last 30 days' ); ?></span>
+				</header>
+
+				<?php if ( [] === $traffic['events'] ) : ?>
+					<p class="smliser-app-overview_empty"><?php smliser_esc_html_e( 'No requests for this app in the last 30 days.' ); ?></p>
+				<?php else : ?>
+					<?php $events_total = max( 1, array_sum( $traffic['events'] ) ); ?>
+					<ul class="smliser-app-overview_bars">
+						<?php foreach ( $traffic['events'] as $event => $count ) : ?>
+							<?php $share = $count / $events_total * 100; ?>
+							<li>
+								<span class="smliser-app-overview_bar-label"><?php echo escHtml( AppOverview::event_label( (string) $event ) ); ?></span>
+								<span class="smliser-app-overview_bar" aria-hidden="true"><span style="width: <?php echo escAttr( number_format( $share, 2, '.', '' ) ); ?>%"></span></span>
+								<span class="smliser-app-overview_bar-value">
+									<?php echo escHtml( Format::number( $count ) ); ?>
+									<span class="smliser-app-overview_muted"><?php echo escHtml( Format::number( $share, 0 ) . '%' ); ?></span>
+								</span>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+			</section>
+
+			<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="app-files-title">
+				<header class="smliser-app-overview_panel-head">
+					<h2 id="app-files-title"><?php smliser_esc_html_e( 'Package and artifacts' ); ?></h2>
+					<span class="smliser-app-overview_panel-links">
+						<a href="<?php echo escUrl( $links['artifacts'] ); ?>"><?php smliser_esc_html_e( 'Manage artifacts' ); ?></a>
+						<a href="<?php echo escUrl( $links['files'] ); ?>"><?php smliser_esc_html_e( 'Browse storage' ); ?></a>
+					</span>
+				</header>
+
+				<dl class="smliser-app-overview_facts smliser-app-overview_facts--row">
+					<div>
+						<dt><?php smliser_esc_html_e( 'Package' ); ?></dt>
+						<dd><?php echo escHtml( null === $artifacts['package'] ? smliser__( 'None uploaded' ) : Format::bytes( $package_size ) ); ?></dd>
+					</div>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Artifacts' ); ?></dt>
+						<dd><?php echo escHtml( Format::number( $artifacts['count'] ) ); ?></dd>
+					</div>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Stored in all' ); ?></dt>
+						<dd><?php echo escHtml( Format::bytes( $artifacts['total_size'] ) ); ?></dd>
+					</div>
+				</dl>
+
+				<?php if ( null === $artifacts['package'] && [] === $artifacts['recent'] ) : ?>
+					<p class="smliser-app-overview_empty"><?php smliser_esc_html_e( 'Nothing is stored for this app yet.' ); ?></p>
+				<?php else : ?>
+					<table class="smliser-app-overview_table">
+						<thead>
+							<tr>
+								<th scope="col"><?php smliser_esc_html_e( 'File' ); ?></th>
+								<th scope="col"><?php smliser_esc_html_e( 'Size' ); ?></th>
+								<th scope="col"><?php smliser_esc_html_e( 'Uploaded' ); ?></th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php foreach ( array_filter( [ $artifacts['package'], ...$artifacts['recent'] ] ) as $index => $file ) : ?>
+								<tr>
+									<td>
+										<code><?php echo escHtml( $file['filename'] ); ?></code>
+										<?php if ( 0 === $index && null !== $artifacts['package'] ) : ?>
+											<span class="smliser-pill smliser-pill--accent"><?php smliser_esc_html_e( 'Package' ); ?></span>
+										<?php endif; ?>
+									</td>
+									<td><?php echo escHtml( Format::bytes( $file['size'] ) ); ?></td>
+									<td><?php echo $when( $file['mtime'] ); // phpcs:ignore -- escaped in $when. ?></td>
+								</tr>
+							<?php endforeach; ?>
+						</tbody>
+					</table>
+
+					<?php if ( $unlisted > 0 ) : ?>
+						<p class="smliser-app-overview_more">
+							<a href="<?php echo escUrl( $links['artifacts'] ); ?>"><?php echo escHtml( $text['more_artifacts'] ); ?></a>
+						</p>
+					<?php endif; ?>
+				<?php endif; ?>
+			</section>
+		</div>
+
+		<aside class="smliser-app-overview_aside">
+			<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="app-licenses-title">
+				<header class="smliser-app-overview_panel-head">
+					<h2 id="app-licenses-title"><?php smliser_esc_html_e( 'Licenses and sales' ); ?></h2>
+					<span class="smliser-app-overview_panel-links">
+						<a href="<?php echo escUrl( $links['monetization'] ); ?>"><?php smliser_esc_html_e( 'Monetization' ); ?></a>
+					</span>
+				</header>
+
+				<dl class="smliser-app-overview_facts">
+					<div>
+						<dt><?php smliser_esc_html_e( 'Selling' ); ?></dt>
+						<dd>
+							<?php if ( $monetization['enabled'] ) : ?>
+								<span class="smliser-pill smliser-pill--success"><?php smliser_esc_html_e( 'On' ); ?></span>
+							<?php elseif ( $monetization['exists'] ) : ?>
+								<span class="smliser-pill"><?php smliser_esc_html_e( 'Off' ); ?></span>
+							<?php else : ?>
+								<span class="smliser-pill"><?php smliser_esc_html_e( 'Not set up' ); ?></span>
+							<?php endif; ?>
+						</dd>
+					</div>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Pricing tiers' ); ?></dt>
+						<dd><?php echo escHtml( Format::number( $monetization['tiers'] ) ); ?></dd>
+					</div>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Licenses issued' ); ?></dt>
+						<dd><?php echo escHtml( Format::number( $licenses['total'] ) ); ?></dd>
+					</div>
+					<?php foreach ( License::get_status_labels() as $status => $label ) : ?>
+						<?php
+						if ( 0 === $licenses['statuses'][ $status ] ) {
+							continue;
+						}
+						?>
+						<div class="smliser-app-overview_fact--sub">
+							<dt><?php echo escHtml( $label ); ?></dt>
+							<dd><?php echo escHtml( Format::number( $licenses['statuses'][ $status ] ) ); ?></dd>
+						</div>
+					<?php endforeach; ?>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Sites activated' ); ?></dt>
+						<dd><?php echo escHtml( Format::number( $licenses['sites'] ) ); ?></dd>
+					</div>
+				</dl>
+			</section>
+
+			<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="app-record-title">
+				<header class="smliser-app-overview_panel-head">
+					<h2 id="app-record-title"><?php smliser_esc_html_e( 'Record' ); ?></h2>
+				</header>
+
+				<dl class="smliser-app-overview_facts">
+					<div>
+						<dt><?php smliser_esc_html_e( 'App ID' ); ?></dt>
+						<dd>#<?php echo escHtml( (string) $app->get_id() ); ?></dd>
+					</div>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Created' ); ?></dt>
+						<dd><?php echo $when( $dates['created'] ); // phpcs:ignore -- escaped in $when. ?></dd>
+					</div>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Last modified' ); ?></dt>
+						<dd><?php echo $when( $dates['updated'] ); // phpcs:ignore -- escaped in $when. ?></dd>
+					</div>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Package uploaded' ); ?></dt>
+						<dd><?php echo $when( $dates['released'] ); // phpcs:ignore -- escaped in $when. ?></dd>
+					</div>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Owner' ); ?></dt>
+						<dd><?php echo null === $owner ? '<span class="smliser-app-overview_muted">' . smliser_esc_html__( 'None' ) . '</span>' : escHtml( $owner->get_name() ); ?></dd>
+					</div>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Author' ); ?></dt>
+						<dd>
+							<?php if ( '' !== $author_url ) : ?>
+								<a href="<?php echo escUrl( $author_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo escHtml( $app->get_author() ); ?></a>
+							<?php else : ?>
+								<?php echo escHtml( $app->get_author() ); ?>
+							<?php endif; ?>
+						</dd>
+					</div>
+					<div>
+						<dt><?php smliser_esc_html_e( 'License' ); ?></dt>
+						<dd>
+							<?php if ( ! empty( $license_info['license_uri'] ) ) : ?>
+								<a href="<?php echo escUrl( (string) $license_info['license_uri'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo escHtml( (string) ( $license_info['license'] ?? '' ) ); ?></a>
+							<?php else : ?>
+								<?php echo escHtml( (string) ( $license_info['license'] ?? '' ) ); ?>
+							<?php endif; ?>
+						</dd>
+					</div>
+					<?php if ( '' !== $homepage ) : ?>
+						<div>
+							<dt><?php smliser_esc_html_e( 'Homepage' ); ?></dt>
+							<dd><a href="<?php echo escUrl( $homepage ); ?>" target="_blank" rel="noopener noreferrer"><?php echo escHtml( (string) parse_url( $homepage, PHP_URL_HOST ) ?: $homepage ); ?></a></dd>
+						</div>
+					<?php endif; ?>
+					<?php if ( '' !== $support_url ) : ?>
+						<div>
+							<dt><?php smliser_esc_html_e( 'Support' ); ?></dt>
+							<dd><a href="<?php echo escUrl( $support_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo escHtml( (string) parse_url( $support_url, PHP_URL_HOST ) ?: $support_url ); ?></a></dd>
+						</div>
+					<?php endif; ?>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Public download URL' ); ?></dt>
+						<dd>
+							<button type="button" class="smliser-btn smliser-btn-ghost smliser-btn-sm smliser-click-to-copy" data-copy-value="<?php echo escAttr( $public_download ); ?>" title="<?php echo escAttr( $public_download ); ?>">
+								<i class="ti ti-copy" aria-hidden="true"></i> <?php smliser_esc_html_e( 'Copy' ); ?>
+							</button>
+						</dd>
+					</div>
+				</dl>
+			</section>
+
+			<?php if ( [] !== $manifest ) : ?>
+				<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="app-manifest-title">
+					<header class="smliser-app-overview_panel-head">
+						<h2 id="app-manifest-title"><?php smliser_esc_html_e( 'Manifest' ); ?></h2>
+					</header>
+
+					<dl class="smliser-app-overview_facts">
+						<?php foreach ( $manifest as $key => $value ) : ?>
+							<div>
+								<dt><?php echo escHtml( Format::label( (string) $key ) ); ?></dt>
+								<dd><?php echo escHtml( is_array( $value ) ? Format::implode_deep( $value ) : (string) $value ); ?></dd>
+							</div>
+						<?php endforeach; ?>
+					</dl>
+				</section>
+			<?php endif; ?>
+
+			<?php if ( null !== $status_action ) : ?>
+				<a href="#" class="<?php echo escAttr( $status_action['class'] ); ?>" data-action-args="<?php echo escAttr( smliser_json_encode_attr( $status_action['args'] ) ); ?>">
+					<i class="<?php echo escAttr( $status_action['icon'] ); ?>" aria-hidden="true"></i> <?php echo escHtml( $status_action['label'] ); ?>
+				</a>
+			<?php endif; ?>
+		</aside>
+	</div>
+</div>

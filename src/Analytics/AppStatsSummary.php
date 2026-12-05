@@ -16,9 +16,8 @@ use SmartLicenseServer\Utils\Format;
 /**
  * An app's download and client access figures, as the dashboards show them.
  *
- * The admin dashboard's app page draws them as a chart with stat cards; the
- * client dashboard shows the same cards for the owner's apps. Both read them
- * here, so the figures and their labels are the same in both.
+ * The client dashboard shows them as stat cards for the owner's apps. The
+ * admin app page reads its fuller figures from Admin\AppOverview.
  */
 final class AppStatsSummary {
 
@@ -26,6 +25,11 @@ final class AppStatsSummary {
 	 * Days the averages, growth and timelines cover.
 	 */
 	public const DAYS = 30;
+
+	/**
+	 * Days searched for the busiest day.
+	 */
+	public const PEAK_DAYS = 365;
 
 	/**
 	 * @param AppsAnalytics $analytics
@@ -37,9 +41,9 @@ final class AppStatsSummary {
 	 *
 	 * @param AbstractHostedApp $app
 	 * @return array{
-	 *     downloads: array{total: int, today: int, average: float, growth: float, peak_day: mixed,
+	 *     downloads: array{total: int, today: int, average: float, growth: float, peak_day: array{date: string, count: int}|null,
 	 *         timeline: array{days: list<string>, values: list<int>}},
-	 *     client_access: array{total: int, average: float, growth: float, peak_day: mixed, active_installs: int,
+	 *     client_access: array{total: int, average: float, growth: float, peak_day: array{date: string, count: int}|null, active_installs: int,
 	 *         timeline: array{days: list<string>, values: list<int>}}
 	 * }
 	 */
@@ -56,7 +60,7 @@ final class AppStatsSummary {
 				'today'    => $this->analytics->get_todays_downloads( $app ),
 				'average'  => $this->analytics->get_average_daily_downloads( $app, self::DAYS ),
 				'growth'   => $this->analytics->get_download_growth_percentage( $app, self::DAYS ),
-				'peak_day' => $this->analytics->get_peak_download_day( $app, 365 ),
+				'peak_day' => self::peak( $this->analytics->get_downloads_per_day( $app, self::PEAK_DAYS ) ),
 				'timeline' => [
 					'days'   => array_keys( $downloads_daily ),
 					'values' => array_values( $downloads_daily ),
@@ -66,7 +70,7 @@ final class AppStatsSummary {
 				'total'           => $this->analytics->get_total_client_accesses( $app ),
 				'average'         => $this->analytics->get_average_daily_client_accesses( $app, self::DAYS ),
 				'growth'          => $this->analytics->get_client_access_growth_percentage( $app, self::DAYS ),
-				'peak_day'        => $this->analytics->get_peak_client_access_day( $app, 365 ),
+				'peak_day'        => self::peak( $this->analytics->get_client_access_per_day( $app, self::PEAK_DAYS ) ),
 				'active_installs' => $this->analytics->get_estimated_active_installations( $app, self::DAYS ),
 				'timeline'        => [
 					'days'   => array_keys( $access_daily ),
@@ -74,6 +78,25 @@ final class AppStatsSummary {
 				],
 			],
 		];
+	}
+
+	/**
+	 * The busiest day: its date and its count, as the Peak Day cards show it.
+	 *
+	 * @param array<string, int> $daily Counts by Y-m-d date.
+	 * @return array{date: string, count: int}|null Null when no day has a count; the earliest of ties.
+	 */
+	public static function peak( array $daily ) : ?array {
+		$daily = array_filter( array_map( 'intval', $daily ) );
+
+		if ( [] === $daily ) {
+			return null;
+		}
+
+		ksort( $daily );
+		$count = max( $daily );
+
+		return [ 'date' => (string) array_search( $count, $daily, true ), 'count' => $count ];
 	}
 
 	/**
@@ -131,7 +154,7 @@ final class AppStatsSummary {
 					'icon'     => 'ti ti-trophy',
 					'label'    => smliser__( 'Peak Day' ),
 					'value'    => Format::number( $downloads['peak_day']['count'] ),
-					'subtitle' => date( 'M j, Y', strtotime( $downloads['peak_day']['date'] ) ),
+					'subtitle' => smliser_format_date( $downloads['peak_day']['date'] ),
 					'color'    => '#8b5cf6',
 				];
 			}
@@ -184,7 +207,7 @@ final class AppStatsSummary {
 					'icon'     => 'ti ti-trophy',
 					'label'    => smliser__( 'Peak Access Day' ),
 					'value'    => Format::number( $access['peak_day']['count'] ),
-					'subtitle' => date( 'M j, Y', strtotime( $access['peak_day']['date'] ) ),
+					'subtitle' => smliser_format_date( $access['peak_day']['date'] ),
 					'color'    => '#8b5cf6',
 				];
 			}

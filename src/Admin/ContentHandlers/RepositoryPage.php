@@ -8,22 +8,20 @@
 
 namespace SmartLicenseServer\Admin\ContentHandlers;
 
+use SmartLicenseServer\Admin\AppOverview;
 use SmartLicenseServer\Admin\Contracts\AdminPageInterface;
-use SmartLicenseServer\Analytics\AppStatsSummary;
 use SmartLicenseServer\Analytics\AppsAnalytics;
 use SmartLicenseServer\Assets\AssetsManager;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\HostedApps\HostedApplicationService;
-use SmartLicenseServer\FileSystem\FileSystemHelper;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\HostedApps\Software;
 use SmartLicenseServer\Monetization\Monetization;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Templates\TemplateLocator;
-use SmartLicenseServer\Utils\Format;
 
 use function compact;
 
@@ -338,117 +336,58 @@ class RepositoryPage implements AdminPageInterface {
 			return;
 		}
 
-		$url = $this->urlmanager->admin_repo_url();
+		$registry   = HostedAppsRegistry::instance();
+		$type_label = $registry->get_app_type_label( $app->get_type() );
+		$overview   = ( new AppOverview( $this->apps_analytics ) )->for_app( $app, $registry->get_app_type_directory_class( $app->get_type() ) );
+		$app_query  = [ 'app_id' => $app->get_id(), 'type' => $app->get_type() ];
 
-		$download_url        = $this->urlmanager->admin_app_downloads_url( $app->get_type(), $app->get_id() );
-		$last_updated_string = Format::time_ago( $app->get_updated_at()->getTimestamp() );
-		$file_size           = FileSystemHelper::format_file_size( $this->package_size( $app ) );
-
-		$template_header = [
-			'icon'              => $app->get_icon(),
-			'name'              => $app->get_name(),
-			'badges'            => [ $app->get_status(), HostedAppsRegistry::instance()->get_app_type_label( $app->get_type() ), $app->get_version() ],
-			'short_description' => $app->get_short_description(),
-			'buttons'           => [
-				[
-					'text'  => smliser__( 'Repository' ),
-					'url'   => $url->url(),
-					'icon'  => 'ti ti-home',
-					'class' => ['smliser-btn', 'smliser-btn-glass'],
-					'attr'  => []
-				],
-				
-				[
-					'text'  => smliser__( 'Artifacts' ),
-					'url'   => $this->urlmanager->admin_repo_url( 'edit-artifacts', ['app_id' => $app->get_id(), 'type' => $app->get_type()] )->url(),
-					'icon'  => 'ti ti-files',
-					'class' => ['smliser-btn', 'smliser-btn-glass'],
-					'attr'  => []
-				],
-
-				[
-					'text'  => smliser__( 'Files' ),
-					'url'   => $this->urlmanager->admin_repo_url( 'files', ['type' => $app->get_type(), 'slug' => $app->get_slug()] )->url(),
-					'icon'  => 'ti ti-folder-open',
-					'class' => ['smliser-btn', 'smliser-btn-glass'],
-					'attr'  => []
-				],
-
-				[
-					'text'  => smliser__( 'Monetization' ),
-					'url'   => $this->urlmanager->admin_repo_url( 'monetization', ['app_id' => $app->get_id(), 'type' => $app->get_type()] )->url(),
-					'icon'  => 'ti ti-basket-dollar',
-					'class' => ['smliser-btn', 'smliser-btn-glass'],
-					'attr'  => []
-				],
-
-				[
-					'text'  => sprintf( smliser__( 'Edit %s' ), HostedAppsRegistry::instance()->get_app_type_label( $app->get_type() ) ),
-					'url'   => $this->urlmanager->admin_repo_url( 'edit', ['app_id' => $app->get_id(), 'type' => $app->get_type()] )->url(),
-					'icon'  => 'ti ti-edit',
-					'class' => ['smliser-btn', 'smliser-btn-glass'],
-					'attr'  => []
-				],
-
-				[
-					'text'  => sprintf( smliser__( 'Download %s' ), HostedAppsRegistry::instance()->get_app_type_label( $app->get_type() ) ),
-					'url'   => $download_url->url(),
-					'icon'  => 'ti ti-download',
-					'class' => ['smliser-btn', 'smliser-btn-glass'],
-					'attr'  => []
-				]
-			]
+		$links = [
+			'repository'   => $this->urlmanager->app_repository_url( $app->get_type(), $app->get_slug() )->url(),
+			'download'     => $this->urlmanager->admin_app_downloads_url( $app->get_type(), $app->get_id() )->url(),
+			'edit'         => $this->urlmanager->admin_repo_url( 'edit', $app_query )->url(),
+			'artifacts'    => $this->urlmanager->admin_repo_url( 'edit-artifacts', $app_query )->url(),
+			'files'        => $this->urlmanager->admin_repo_url( 'files', [ 'type' => $app->get_type(), 'slug' => $app->get_slug() ] )->url(),
+			'monetization' => $this->urlmanager->admin_repo_url( 'monetization', $app_query )->url(),
 		];
 
+		$status_action = null;
+
 		if ( $app->can_be_restored() ) {
-			$template_header['buttons'][] = [
-				'text'  => sprintf( smliser__( 'Restore %s' ), HostedAppsRegistry::instance()->get_app_type_label( $app->get_type() ) ),
-				'url'   => '',
+			$status_action = [
+				'label' => smliser__( 'Restore' ),
 				'icon'  => 'ti ti-arrow-back-up',
-				'class' => ['smliser-btn', 'smliser-btn-glass', 'smliser-app-restore-button'],
-				'attr'  => ['data-action-args' => smliser_json_encode_attr( ['slug' => $app->get_slug(), 'type' => $app->get_type(), 'status' => AbstractHostedApp::STATUS_ACTIVE] )]
+				'class' => 'smliser-btn smliser-btn-secondary smliser-app-restore-button',
+				'args'  => [ 'slug' => $app->get_slug(), 'type' => $app->get_type(), 'status' => AbstractHostedApp::STATUS_ACTIVE ],
 			];
 		} elseif ( $app->can_be_trashed() ) {
-			$template_header['buttons'][] = [
-				'text'  => sprintf( smliser__( 'Trash %s' ), HostedAppsRegistry::instance()->get_app_type_label( $app->get_type() ) ),
-				'url'   => '',
+			$status_action = [
+				'label' => smliser__( 'Move to trash' ),
 				'icon'  => 'ti ti-trash',
-				'class' => ['smliser-btn', 'smliser-btn-danger', 'smliser-app-delete-button'],
-				'attr'  => ['data-action-args' => smliser_json_encode_attr( ['slug' => $app->get_slug(), 'type' => $app->get_type(), 'status' => AbstractHostedApp::STATUS_TRASH] )]
+				'class' => 'smliser-btn smliser-btn-ghost smliser-app-overview_trash smliser-app-delete-button',
+				'args'  => [ 'slug' => $app->get_slug(), 'type' => $app->get_type(), 'status' => AbstractHostedApp::STATUS_TRASH ],
 			];
 		}
 
-		$template_content = [
-			'FAQ'          => $app->get_section( 'faq' ),
-			'Installation' => $app->get_installation(),
-			'Changelog'    => $app->get_changelog(),
-		];
-
-		$template_sidebar = [
-			'Author' => [
-				'icon'    => 'ti ti-user',
-				'content' => ''
+		$chart = [
+			'downloads'     => [
+				'timeline' => [
+					'days'   => $overview['traffic']['timeline']['days'],
+					'values' => $overview['traffic']['timeline']['downloads'],
+				],
 			],
-			'Performance Metrics (30 days)' => [
-				'icon'    => 'ti ti-chart-histogram',
-				'content' => self::build_analytics_html( $app )
-			],
-			'Application Details' => [
-				'icon'    => 'ti ti-info-circle',
-				'content' => self::build_info_html( $app, $file_size, $last_updated_string )
-			],
-			'Technical Details' => [
-				'icon'    => 'ti ti-cpu',
-				'content' => self::build_tech_details( $app->get_manifest() )
+			'client_access' => [
+				'timeline' => [
+					'days'   => $overview['traffic']['timeline']['days'],
+					'values' => $overview['traffic']['timeline']['access'],
+				],
 			],
 		];
 
-		$urlmanager = $this->urlmanager;
-		$repo_page  = $this;
-		$vars       = compact( 'repo_page', 'urlmanager', 'app', 'request', 'template_content',
-			'template_header', 'template_sidebar'
-		);
-		
+		$urlmanager   = $this->urlmanager;
+		$repo_page    = $this;
+		$package_size = $overview['artifacts']['package']['size'] ?? $this->package_size( $app );
+		$vars         = compact( 'repo_page', 'urlmanager', 'app', 'request', 'type_label', 'overview', 'links', 'status_action', 'chart', 'package_size' );
+
 		$this->render_app_template( 'view', $type, $app, $vars );
 	}
 
@@ -457,10 +396,11 @@ class RepositoryPage implements AdminPageInterface {
 	 *
 	 * In order: a template named after the type (edit-<type>.php, from the
 	 * core or a theme), the template file the type registered (see
-	 * HostedAppsRegistry::get_app_type_template()), the Software template
-	 * when the app's class extends Software, else the generic one. Custom
-	 * types built on Software (most are) so get its icon, cover and
-	 * screenshot uploaders.
+	 * HostedAppsRegistry::get_app_type_template()), then for the edit page
+	 * the Software template when the app's class extends Software, else the
+	 * generic one, and for the view page the shared view.php. Custom types
+	 * built on Software (most are) so get its icon, cover and screenshot
+	 * uploaders.
 	 *
 	 * A registered edit template sets $title, $other_fields and $assets and
 	 * includes $uploader_template, as edit-software.php does.
@@ -483,6 +423,12 @@ class RepositoryPage implements AdminPageInterface {
 
 		if ( null !== $registered ) {
 			$this->locator->render_file( $registered, $vars );
+			return;
+		}
+
+		// Every type shares the view page: it shows the app's figures, not how it looks.
+		if ( 'view' === $kind ) {
+			$this->locator->render( 'admin.contents.repository.view', $vars );
 			return;
 		}
 
@@ -819,58 +765,6 @@ class RepositoryPage implements AdminPageInterface {
 	}
 
 	/**
-	 * Build the INFO list (common to all hosted apps)
-	 *
-	 * @param AbstractHostedApp $app Hosted app instance.
-	 * @param string            $file_size Human-readable size.
-	 * @param string            $last_updated_string Time string.
-	 * @return string
-	 */
-	private function build_info_html( $app, $file_size, $last_updated_string ) {
-
-		$license_uri = $app->get_license()['license_uri'] ?? '';
-		$license     = $app->get_license()['license'] ?? '';
-
-		return sprintf(
-			'<ul class="smliser-app-meta">
-                <li><span>%1$s</span> <span>#%2$s</span></li>
-                <li><span>%3$s</span>
-                    <span class="smliser-click-to-copy"
-                    data-copy-value="%4$s" 
-                        title="copy">%4$s</span>
-                </li>
-                <li><span>%5$s</span> <a href="%17$s">%6$s</a></li>
-                <li><span>%7$s</span> <span>%8$s</span></li>
-                <li><span>%9$s</span> <i class="ti ti-circle-%10$s-filled"></i></li>
-                <li title="%12$s"><span>%11$s</span> 
-                    <i class="ti ti-copy smliser-click-to-copy" 
-                        data-copy-value="%12$s" 
-                        title="copy"></i>
-                </li>
-                <li><span>%13$s</span> <span>%14$s</span></li>
-                <li><span>%15$s</span> <span>%16$s</span></li>
-            </ul>',
-			__( 'APP ID', 'smliser' ),
-			$app->get_id(),
-			__( 'Slug', 'smliser' ),
-			$app->get_slug(),
-			__( 'License', 'smliser' ),
-			$license,
-			__( 'Status', 'smliser' ),
-			$app->get_status(),
-			__( 'Monetization', 'smliser' ),
-			$app->is_monetized() ? 'check' : 'x',
-			__( 'Public Download URL', 'smliser' ),//11
-			$app->is_monetized() ? $app->monetized_url_sample() : $app->get_download_url(),
-			__( 'File Size', 'smliser' ),
-			$file_size,
-			__( 'Last Updated', 'smliser' ),
-			$last_updated_string,
-			$license_uri
-		);
-	}
-
-	/**
 	 * Get the size of an app's stored package.
 	 *
 	 * @param HostedAppsInterface $app Hosted app instance.
@@ -878,109 +772,6 @@ class RepositoryPage implements AdminPageInterface {
 	 */
 	private function package_size( HostedAppsInterface $app ) : int {
 		return HostedApplicationService::get_package_size( $app );
-	}
-
-	/**
-	 * Build the Technical Details section
-	 * 
-	 * @param array $data
-	 */
-	private function build_tech_details( array $data ) : string {
-
-		unset( $data['name'], $data['slug'], $data['version'] );
-		$details = '<ul class="smliser-app-meta">';
-
-		foreach( $data as $key => $value ) {
-
-			if ( is_array( $value ) ) {
-				// Detect if associative array
-				$is_assoc = array_keys( $value ) !== range( 0, count( $value ) - 1 );
-
-				$value = smliser_implode_deep_smart( $value );
-			}
-
-			$details .= sprintf(
-				'<li><span class="list-title">%1$s</span> <span class="list-value">%2$s</span></li>',
-				ucwords( str_replace( '_', ' ', $key ) ),
-				$value
-			);
-		}
-
-		$details .= '</ul>';
-
-		return $details;
-	}
-
-	/**
-	 * Build analytics HTML payload for an app.
-	 *
-	 * The figures and the stat cards are AppStatsSummary's, shared with the
-	 * client dashboard.
-	 *
-	 * @param AbstractHostedApp $app
-	 * @return string
-	 */
-	private function build_analytics_html( AbstractHostedApp $app ) {
-		$analytics = ( new AppStatsSummary( $this->apps_analytics ) )->analytics( $app );
-
-		$json = smliser_json_encode_attr( $analytics );
-
-		$html = '<div class="smliser-app-analytics">';
-
-		$html .= '<div class="chart-container">';
-		$html .= sprintf(
-			'<canvas class="smliser-app-mini-analytics" data-analytics="%s"></canvas>',
-			escAttr( $json )
-		);
-		$html .= '</div>';
-
-		// Stats Footer
-		$html .= self::build_stats_footer( $analytics );
-
-		$html .= '</div>';
-
-		return $html;
-	}
-
-	/**
-	 * Build stats footer HTML.
-	 *
-	 * @param array $analytics Analytics data array.
-	 * @return string HTML for stats footer.
-	 */
-	private function build_stats_footer( array $analytics ) {
-		$stats = AppStatsSummary::stats( $analytics );
-
-		// No stats to display
-		if ( empty( $stats ) ) {
-			return '';
-		}
-
-		// Build HTML
-		$html = '<div class="analytics-stats-footer">';
-
-		foreach ( $stats as $stat ) {
-			$highlight = ! empty( $stat['highlight'] ) ? ' highlight' : '';
-
-			$html .= sprintf( '<div class="stat-card%s">', $highlight );
-			$html .= '<div class="stat-card_header">';
-			$html .= sprintf( '<span class="%s"></span>', $stat['icon'] );
-			$html .= sprintf( '<span class="stat-card_header-title">%s</span>', escHtml( $stat['label'] ) );
-			$html .= '</div>';
-			$html .= '<div class="stat-card_content">';
-			$html .= sprintf( '<span class="stat-card_content-value">%s</span>', escHtml( $stat['value'] ) );
-
-			if ( ! empty( $stat['subtitle'] ) ) {
-				$html .= sprintf( '<span class="stat-card_content-subtitle">%s</span>', escHtml( $stat['subtitle'] ) );
-			}
-			$html .= '</div>';
-
-			$html .= '</div>'; // Stat card.
-		}
-
-		$html .= '</div>'; // Close footer
-
-		return $html;
 	}
 
 	/*

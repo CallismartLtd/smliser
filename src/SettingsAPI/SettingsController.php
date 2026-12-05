@@ -62,7 +62,9 @@ class SettingsController {
 					continue;
 				}
 
-				$value = $this->sanitize_auto( $request->get( $key ) );
+				$value = in_array( $key, [ Settings::DATE_FORMAT, Settings::TIME_FORMAT ], true )
+					? $this->raw_format( $request->get( $key, '', false ) )
+					: $this->sanitize_auto( $request->get( $key ) );
 
 				if ( Settings::SITE_LOCALE === $key ) {
 					$value = $this->validate_site_locale( (string) $value );
@@ -99,6 +101,18 @@ class SettingsController {
 	}
 
 	/**
+	 * A submitted date or time format, unsanitized: the sanitizer strips
+	 * backslashes, which escape characters in a format ("\a\t"). It is
+	 * checked by assert_display_setting() instead.
+	 *
+	 * @param mixed $value
+	 * @return string
+	 */
+	private function raw_format( mixed $value ) : string {
+		return is_string( $value ) ? trim( $value ) : '';
+	}
+
+	/**
 	 * Refuse a timezone, date format or time format the dashboards cannot show.
 	 *
 	 * @param string $key   Setting key.
@@ -109,8 +123,8 @@ class SettingsController {
 	private function assert_display_setting( string $key, string $value ) : void {
 		$valid = match ( $key ) {
 			Settings::TIMEZONE    => DateTimeDisplay::is_timezone( $value ),
-			Settings::DATE_FORMAT => in_array( $value, DateTimeDisplay::DATE_FORMATS, true ),
-			Settings::TIME_FORMAT => in_array( $value, DateTimeDisplay::TIME_FORMATS, true ),
+			Settings::DATE_FORMAT,
+			Settings::TIME_FORMAT => DateTimeDisplay::is_format( $value ),
 			default               => true,
 		};
 

@@ -20,7 +20,8 @@ use Throwable;
  *
  * Dates are stored in UTC. They are shown in the site's timezone (Settings
  * "timezone", an IANA name such as "Africa/Lagos") with its date and time
- * formats (PHP date() formats chosen from DATE_FORMATS and TIME_FORMATS).
+ * formats (PHP date() formats: one of DATE_FORMATS and TIME_FORMATS, or a
+ * custom one that is_format() accepts).
  * smliser_format_datetime() and smliser_display_timezone() read the
  * settings and call this; nothing here touches the database.
  */
@@ -56,6 +57,11 @@ final class DateTimeDisplay {
 	public const TIME_FORMATS = [ 'g:i a', 'g:i A', 'H:i', 'H:i:s' ];
 
 	/**
+	 * Longest custom format accepted.
+	 */
+	public const MAX_FORMAT_LENGTH = 40;
+
+	/**
 	 * A timezone from its setting.
 	 *
 	 * @param mixed $name IANA timezone name.
@@ -85,20 +91,53 @@ final class DateTimeDisplay {
 	 * A date format from its setting.
 	 *
 	 * @param mixed $format
-	 * @return string DEFAULT_DATE_FORMAT when it is not one of DATE_FORMATS.
+	 * @return string DEFAULT_DATE_FORMAT when it is not a format is_format() accepts.
 	 */
 	public static function date_format( mixed $format ) : string {
-		return is_string( $format ) && in_array( $format, self::DATE_FORMATS, true ) ? $format : self::DEFAULT_DATE_FORMAT;
+		return self::is_format( $format ) ? $format : self::DEFAULT_DATE_FORMAT;
 	}
 
 	/**
 	 * A time format from its setting.
 	 *
 	 * @param mixed $format
-	 * @return string DEFAULT_TIME_FORMAT when it is not one of TIME_FORMATS.
+	 * @return string DEFAULT_TIME_FORMAT when it is not a format is_format() accepts.
 	 */
 	public static function time_format( mixed $format ) : string {
-		return is_string( $format ) && in_array( $format, self::TIME_FORMATS, true ) ? $format : self::DEFAULT_TIME_FORMAT;
+		return self::is_format( $format ) ? $format : self::DEFAULT_TIME_FORMAT;
+	}
+
+	/**
+	 * Whether a PHP date() format can be saved and shown.
+	 *
+	 * The presets and any custom format of at most MAX_FORMAT_LENGTH
+	 * printable characters, without markup characters, that writes at
+	 * least one part of a date or time (an unescaped date() character).
+	 *
+	 * @param mixed $format
+	 * @return bool
+	 */
+	public static function is_format( mixed $format ) : bool {
+		if ( ! is_string( $format ) ) {
+			return false;
+		}
+
+		if ( in_array( $format, self::DATE_FORMATS, true ) || in_array( $format, self::TIME_FORMATS, true ) ) {
+			return true;
+		}
+
+		if ( '' === trim( $format ) || ! mb_check_encoding( $format, 'UTF-8' ) || mb_strlen( $format ) > self::MAX_FORMAT_LENGTH ) {
+			return false;
+		}
+
+		if ( 0 !== preg_match( '/[\x00-\x1F\x7F<>"]/u', $format ) ) {
+			return false;
+		}
+
+		// Drop escaped characters (a backslash and the next one), then look for a date() character.
+		$unescaped = (string) preg_replace( '/\\\\./su', '', $format );
+
+		return 1 === preg_match( '/[dDjlNSwzWFmMntLoXxYyaABgGhHisuveIOPpTZcrU]/', $unescaped );
 	}
 
 	/**
@@ -134,23 +173,6 @@ final class DateTimeDisplay {
 
 			$offset           = ( new DateTimeZone( $name ) )->getOffset( $at );
 			$options[ $name ] = sprintf( '%s (UTC%s%02d:%02d)', str_replace( '_', ' ', $name ), $offset < 0 ? '-' : '+', intdiv( abs( $offset ), 3600 ), intdiv( abs( $offset ) % 3600, 60 ) );
-		}
-
-		return $options;
-	}
-
-	/**
-	 * Each format as a select option, labelled with how it shows a moment.
-	 *
-	 * @param list<string>      $formats
-	 * @param DateTimeInterface $example The moment shown.
-	 * @return array<string, string> Format => "December 1, 2026".
-	 */
-	public static function format_options( array $formats, DateTimeInterface $example ) : array {
-		$options = [];
-
-		foreach ( $formats as $format ) {
-			$options[ $format ] = sprintf( '%s  (%s)', $example->format( $format ), $format );
 		}
 
 		return $options;

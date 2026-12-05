@@ -301,6 +301,25 @@
 		const forms = document.querySelectorAll( 'form.smliser-options-form' );
 
 		forms.forEach( ( form ) => {
+			// The Save bar's status: clean, dirty (unsaved changes) or saved.
+			const actions = form.querySelector( '.smliser-settings-actions' );
+			const status  = actions?.querySelector( '.smliser-settings-actions_status' );
+			const setState = ( state ) => {
+				if ( ! actions ) {
+					return;
+				}
+
+				actions.dataset.state = state;
+
+				if ( status ) {
+					status.textContent = status.dataset[ `text${ state.charAt( 0 ).toUpperCase() }${ state.slice( 1 ) }` ] || '';
+				}
+			};
+
+			form.addEventListener( 'input', () => setState( 'dirty' ) );
+			form.addEventListener( 'change', () => setState( 'dirty' ) );
+			window.jQuery?.( form ).on( 'change', 'select', () => setState( 'dirty' ) );
+
 			form.addEventListener( 'submit', async ( e ) => {
 				e.preventDefault();
 
@@ -325,6 +344,7 @@
 						credentials: 'same-origin',
 					} );
 
+					setState( 'saved' );
 					form.dispatchEvent( new CustomEvent( 'smliser:options-saved', { detail: response } ) );
 					await SmliserModal.success( response?.data?.message ?? smliserI18n.__( 'Success' ), smliserI18n.__( 'Saved' ) );
 
@@ -483,6 +503,106 @@
 				buttonsRow?.querySelector( '.clear' )?.classList.remove( 'smliser-hide' );
 			} );
 		} );
+	}
+
+	/**
+	 * The date and time format fields of the general settings
+	 * (templates/admin/contents/options/datetime-format-field.php).
+	 *
+	 * A preset fills in the format input; typing in it picks "Custom". The
+	 * preview shows the current moment with the format, in the timezone
+	 * chosen in the same form, and updates as either changes. Timezone
+	 * names and offsets (e, T, O, P) show the browser's zone: the server
+	 * writes them for the chosen one once saved.
+	 */
+	function initDatetimeFormatFields() {
+		const fields = document.querySelectorAll( '.smliser-format-field' );
+
+		if ( ! fields.length ) {
+			return;
+		}
+
+		const form     = fields[ 0 ].closest( 'form' );
+		const timezone = form?.querySelector( 'select[name="timezone"]' );
+
+		/**
+		 * Now, as the wall clock reads in a timezone, as a local Date.
+		 *
+		 * @param {string} zone IANA name.
+		 * @returns {Date}
+		 */
+		const nowIn = ( zone ) => {
+			const now = new Date();
+
+			try {
+				const parts = Object.fromEntries(
+					new Intl.DateTimeFormat( 'en-US', {
+						timeZone: zone,
+						hourCycle: 'h23',
+						year: 'numeric', month: 'numeric', day: 'numeric',
+						hour: 'numeric', minute: 'numeric', second: 'numeric',
+					} ).formatToParts( now ).map( ( part ) => [ part.type, part.value ] )
+				);
+
+				return new Date( +parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second );
+			} catch ( e ) {
+				return now; // Unknown zone: the browser's.
+			}
+		};
+
+		const render = () => {
+			const now = nowIn( timezone?.value || smliser_var?.timezone || 'UTC' );
+
+			fields.forEach( ( field ) => {
+				const input  = field.querySelector( '.smliser-format-field_input' );
+				const output = field.querySelector( '.smliser-format-field_output' );
+				const format = input.value.trim();
+
+				field.querySelectorAll( '.smliser-format-field_option:not(.smliser-format-field_option--custom) .smliser-format-field_example' ).forEach( ( example ) => {
+					const radio = example.parentElement.querySelector( 'input[type="radio"]' );
+
+					example.textContent = StringUtils.formatDate( now, radio.value );
+				} );
+
+				output.textContent = format ? StringUtils.formatDate( now, format ) : '';
+				output.classList.toggle( 'is-empty', ! format );
+			} );
+		};
+
+		fields.forEach( ( field ) => {
+			const input  = field.querySelector( '.smliser-format-field_input' );
+			const radios = field.querySelectorAll( 'input[type="radio"]' );
+			const custom = field.querySelector( '.smliser-format-field_option--custom input[type="radio"]' );
+
+			radios.forEach( ( radio ) => radio.addEventListener( 'change', () => {
+				if ( radio === custom ) {
+					input.focus();
+					input.select();
+				} else {
+					input.value = radio.value;
+				}
+
+				render();
+			} ) );
+
+			input.addEventListener( 'input', () => {
+				const preset = Array.from( radios ).find( ( radio ) => radio !== custom && radio.value === input.value.trim() );
+
+				( preset || custom ).checked = true;
+				render();
+			} );
+		} );
+
+		if ( timezone ) {
+			timezone.addEventListener( 'change', render );
+			// Select2 reports its changes through jQuery only.
+			window.jQuery?.( timezone ).on( 'change', render );
+		}
+
+		render();
+
+		// Keep the minutes current while the page is open.
+		window.setInterval( render, 30000 );
 	}
 
 	/**
@@ -2280,6 +2400,7 @@
 		initAccessControlForm,
 		initAvatarUploads,
 		initFaviconField,
+		initDatetimeFormatFields,
 		initEntityDelete,
 		initLicenseForm,
 		initEmailTemplateFilters,

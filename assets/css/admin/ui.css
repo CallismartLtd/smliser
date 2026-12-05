@@ -174,13 +174,16 @@ pre code {
 	font-size: var( --dashboard-font-size );
 }
 
+/*
+ * In the link's flow, at its end: positioned against the menu item, it was
+ * centred on the item and its open submenu, so it dropped below the title.
+ */
 .dashboard-menu-arrow {
-	right: 4px;
+	position: static;
 	width: 24px;
 	height: 24px;
-	margin: 0;
-	top: 50%;
-	transform: translateY( -50% );
+	margin: 0 -6px 0 auto;
+	transform: none;
 }
 
 .dashboard-menu-arrow::after {
@@ -189,6 +192,11 @@ pre code {
 	border-right-width: 1.5px;
 	border-bottom-width: 1.5px;
 	margin-top: -3px;
+}
+
+/* Pointing up, the chevron's tip sits low: centre it again. */
+.dashboard-menu-item.is-open > .dashboard-menu-link .dashboard-menu-arrow::after {
+	margin-top: 3px;
 }
 
 .dashboard-menu-item.is-current > .dashboard-menu-link {
@@ -781,7 +789,8 @@ table.striped tbody tr:nth-child( even ) {
 |------------------
 | A settings page: .smliser-settings-form holding .smliser-settings-section
 | cards (an icon, a title, what the section is for, its fields in a grid),
-| then .smliser-settings-actions, the Save bar that stays in view.
+| then .smliser-settings-actions, the Save bar docked at the bottom of the
+| view with what saving would do.
 */
 
 .smliser-options-form.smliser-settings-form {
@@ -858,19 +867,148 @@ table.striped tbody tr:nth-child( even ) {
 
 .smliser-settings-actions {
 	position: sticky;
-	bottom: 16px;
+	bottom: 0;
 	z-index: 5;
 	display: flex;
 	align-items: center;
-	justify-content: flex-end;
+	gap: 12px;
+	margin-top: 4px;
+	padding: 12px 0;
+	border-top: 1px solid var( --dashboard-border );
+	background: var( --dashboard-bg );
+}
+
+/* What the Save button would do: nothing yet, unsaved changes, or saved. */
+.smliser-settings-actions_status {
+	display: inline-flex;
+	align-items: center;
 	gap: 8px;
-	padding: 10px 12px;
+	margin: 0 auto 0 0;
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size-sm );
+}
+
+.smliser-settings-actions_status::before {
+	content: '';
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var( --dashboard-text-subtle );
+}
+
+.smliser-settings-actions[data-state="dirty"] .smliser-settings-actions_status {
+	color: var( --dashboard-warning-text );
+}
+
+.smliser-settings-actions[data-state="dirty"] .smliser-settings-actions_status::before {
+	background: currentColor;
+}
+
+.smliser-settings-actions[data-state="saved"] .smliser-settings-actions_status {
+	color: var( --dashboard-success-text );
+}
+
+.smliser-settings-actions[data-state="saved"] .smliser-settings-actions_status::before {
+	background: currentColor;
+}
+
+/*
+|---------------------
+| DATE FORMAT FIELDS
+|---------------------
+| A date or time format: presets as a list of radios, each showing how it
+| writes now, a custom format input, and a preview of the chosen format.
+*/
+
+.smliser-format-field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.smliser-format-field > legend {
+	margin-bottom: 6px;
+	padding: 0;
+}
+
+.smliser-format-field_options {
+	display: flex;
+	flex-direction: column;
 	border: 1px solid var( --dashboard-border );
-	border-radius: var( --dashboard-radius-lg );
-	background: var( --dashboard-surface-overlay );
-	box-shadow: var( --dashboard-shadow-lg );
-	-webkit-backdrop-filter: blur( 10px );
-	backdrop-filter: blur( 10px );
+	border-radius: var( --dashboard-radius );
+	background: var( --dashboard-surface );
+}
+
+.smliser-format-field_option {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 36px;
+	margin: 0;
+	padding: 6px 10px;
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.smliser-format-field_option + .smliser-format-field_option {
+	border-top: 1px solid var( --dashboard-border );
+}
+
+.smliser-format-field_option:has( input[type="radio"]:checked ) {
+	background: var( --dashboard-surface-subtle );
+}
+
+.smliser-format-field_option input[type="radio"] {
+	flex: none;
+	margin: 0;
+}
+
+.smliser-format-field_example {
+	flex: 1 1 auto;
+	min-width: 0;
+	color: var( --dashboard-text );
+}
+
+.smliser-format-field_code {
+	flex: none;
+	padding: 1px 6px;
+	border-radius: 4px;
+	background: var( --dashboard-hover-bg );
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size-sm );
+}
+
+.smliser-format-field_option--custom .smliser-format-field_example {
+	flex: none;
+}
+
+.smliser-format-field_option--custom .smliser-format-field_input {
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 0;
+	min-height: 28px;
+	padding: 3px 8px;
+	box-shadow: none;
+	font-family: var( --dashboard-font-mono );
+	font-size: var( --dashboard-font-size-sm );
+}
+
+.smliser-format-field_preview {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	color: var( --dashboard-text-muted );
+	font-size: var( --dashboard-font-size-sm );
+}
+
+.smliser-format-field_output {
+	color: var( --dashboard-text );
+	font-weight: 600;
 }
 
 /*

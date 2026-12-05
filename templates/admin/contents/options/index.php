@@ -45,7 +45,11 @@ unset( $menu_args['breadcrumbs'][0] );
 
 				<div class="smliser-settings-section-fields">
 					<?php foreach ( $section['fields'] as $field ) : ?>
-						<?php smliser_render_input_field( $field ); ?>
+						<?php if ( isset( $field['template'] ) ) : ?>
+							<?php $this->render( $field['template'], [ 'field' => $field ] ); ?>
+						<?php else : ?>
+							<?php smliser_render_input_field( $field ); ?>
+						<?php endif; ?>
 					<?php endforeach; ?>
 
 					<?php if ( 'site' === $key ) : ?>
@@ -55,8 +59,13 @@ unset( $menu_args['breadcrumbs'][0] );
 			</section>
 		<?php endforeach; ?>
 
-		<div class="smliser-settings-actions">
-			<button type="submit" class="smliser-btn smliser-btn-primary"><i class="ti ti-device-floppy"></i> <?php smliser_esc_html_e( 'Save changes' ); ?></button>
+		<div class="smliser-settings-actions" data-state="clean">
+			<p class="smliser-settings-actions_status" aria-live="polite"
+				data-text-clean="<?php smliser_esc_attr_e( 'No unsaved changes' ); ?>"
+				data-text-dirty="<?php smliser_esc_attr_e( 'Unsaved changes' ); ?>"
+				data-text-saved="<?php smliser_esc_attr_e( 'All changes saved' ); ?>"
+			><?php smliser_esc_html_e( 'No unsaved changes' ); ?></p>
+			<button type="submit" class="smliser-btn smliser-btn-primary"><?php smliser_esc_html_e( 'Save changes' ); ?></button>
 		</div>
 	</form>
 </div>

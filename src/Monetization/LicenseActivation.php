@@ -157,6 +157,29 @@ class LicenseActivation extends DataStore {
 	}
 
 	/**
+	 * Count the sites activated on the licenses of some apps.
+	 *
+	 * @param list<string> $app_props The apps, as "type/slug" (License::get_app_prop( 'view' )).
+	 * @return int
+	 */
+	public static function count_for_apps( array $app_props ) : int {
+		$app_props = array_values( array_unique( array_filter( array_map( 'strval', $app_props ) ) ) );
+
+		if ( [] === $app_props ) {
+			return 0;
+		}
+
+		$sql = static::query()->select( 'COUNT(*)' )->from( TableName::LICENSE_ACTIVATIONS->table() )
+			->where_in_subquery(
+				'license_id',
+				static fn ( $licenses ) => $licenses->select( 'id' )->from( TableName::LICENSES->table() )
+					->where_in( 'app_prop', $app_props )
+			);
+
+		return (int) static::$DB->get_var( $sql->build(), $sql->get_bindings() );
+	}
+
+	/**
 	 * Hydrate from a database row.
 	 *
 	 * @param array<string, mixed> $data

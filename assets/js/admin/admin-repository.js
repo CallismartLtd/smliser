@@ -1,5 +1,6 @@
 /**
- * Script for admin repository page.
+ * Script for the admin app page (templates/admin/contents/repository/view.php):
+ * draws its traffic chart.
  */
 class SmliserAdminRepository {
     /**
@@ -21,50 +22,14 @@ class SmliserAdminRepository {
     _cacheElements() {
         if ( ! this.baseEl ) return;
 
-        this.galleryPreviewSection  = this.baseEl?.querySelector( '.smliser-screenshot-gallery' );
-        this.allPreviewImages       = this.galleryPreviewSection?.querySelectorAll( 'img.repo-image-preview' );
-        this.currentPreviewImage    = this.galleryPreviewSection?.querySelector( '.smliser-gallery-preview_image img' );
-        this.currentImageTitle      = this.galleryPreviewSection?.querySelector( '.smliser-gallery-preview_title' );
-        this.allMiniAnalytics       = document.querySelectorAll( 'canvas.smliser-app-mini-analytics' );
+        this.allMiniAnalytics = this.baseEl.querySelectorAll( 'canvas.smliser-app-mini-analytics' );
     }
 
     /**
      * Bind eventlisteners
      */
     _bindEvents() {
-        this.galleryPreviewSection?.addEventListener( 'click', this.handleGalleryClicks.bind(this) );
-        this.galleryPreviewSection?.addEventListener( 'dblclick', this.toggleImageFullScreen.bind(this) );
-        this.allMiniAnalytics.forEach( canvas => this._buildChart(canvas) );
-    }
-
-    /**
-     * Handle clicks on the gallery preview section of the repository
-     * 
-     * @param {Event} ev The event object.
-     */
-    handleGalleryClicks( ev ) {
-        const clickedImage = ev.target.closest( 'img.repo-image-preview' );
-        if ( ! clickedImage ) return;
-        
-        this.allPreviewImages.forEach( img => img.classList.remove( 'active' ) );
-        this.currentPreviewImage?.setAttribute( 'src', clickedImage.src );
-        this.currentImageTitle.textContent = clickedImage.getAttribute( 'data-repo-image-title' );
-        clickedImage.classList.add( 'active' );
-
-        
-    }
-
-    /**
-     * Toggle image fullscreen mode
-     * 
-     * @param {Event} ev
-     */
-    toggleImageFullScreen( ev ) {
-        const mainImage = ev.target.closest( '.smliser-request-fullscreen' );
-
-        if ( mainImage ) {
-            mainImage.requestFullscreen();
-        }
+        this.allMiniAnalytics?.forEach( canvas => this._buildChart(canvas) );
     }
 
     /**
@@ -462,7 +427,7 @@ class SmliserAdminRepository {
 }
 
 document.addEventListener( 'DOMContentLoaded', (e) => {
-    const repoBase = document.querySelector( '.smliser-admin-repository-template.repo-page' );
+    const repoBase = document.querySelector( '.smliser-app-overview' );
 
     if ( repoBase ) {
         new SmliserAdminRepository( repoBase );

@@ -1264,23 +1264,7 @@ class License extends DataStore {
 		}
 
 		$table  = TableName::LICENSES->table();
-		$filter = function ( $query ) use ( $app_props, $status, $search ) {
-			$query->where_in( 'app_prop', $app_props );
-
-			if ( '' !== $status ) {
-				$query->where_group( fn ( $group ) => static::status_condition( $group, $status ) );
-			}
-
-			if ( '' !== $search ) {
-				$query->where_group(
-					fn ( $group ) => $group->where_starts_with( 'license_key', $search )
-						->or_where_contains( 'licensee_email', $search )
-						->or_where_contains( 'licensee_fullname', $search )
-				);
-			}
-
-			return $query;
-		};
+		$filter = static::apps_filter( $app_props, $status, $search );
 
 		$count = $filter( static::query()->select( 'COUNT(*)' )->from( $table ) );
 		$total = (int) static::$DB->get_var( $count->build(), $count->get_bindings() );
@@ -1304,6 +1288,68 @@ class License extends DataStore {
 				'total_pages' => (int) ceil( $total / $limit ),
 			],
 		];
+	}
+
+	/**
+	 * Count the licenses issued for some apps, of every status.
+	 *
+	 * @param list<string> $app_props The apps, as "type/slug" (get_app_prop( 'view' )).
+	 * @return array{total: int, statuses: array<string, int>} statuses: each of
+	 *         get_allowed_statuses() => its count, as search_for_apps() filters them.
+	 */
+	public static function count_for_apps( array $app_props ) : array {
+		$app_props = array_values( array_unique( array_filter( array_map( 'strval', $app_props ) ) ) );
+		$counts    = [ 'total' => 0, 'statuses' => array_fill_keys( static::get_allowed_statuses(), 0 ) ];
+
+		if ( [] === $app_props ) {
+			return $counts;
+		}
+
+		$table = TableName::LICENSES->table();
+		$sql   = static::apps_filter( $app_props, '', '' )( static::query()->select( 'COUNT(*)' )->from( $table ) );
+
+		$counts['total'] = (int) static::$DB->get_var( $sql->build(), $sql->get_bindings() );
+
+		if ( 0 === $counts['total'] ) {
+			return $counts;
+		}
+
+		foreach ( static::get_allowed_statuses() as $status ) {
+			$sql = static::apps_filter( $app_props, $status, '' )( static::query()->select( 'COUNT(*)' )->from( $table ) );
+
+			$counts['statuses'][ $status ] = (int) static::$DB->get_var( $sql->build(), $sql->get_bindings() );
+		}
+
+		return $counts;
+	}
+
+	/**
+	 * The conditions of search_for_apps() and count_for_apps(): licenses of
+	 * these apps, of a status, matching a search.
+	 *
+	 * @param list<string> $app_props The apps, as "type/slug"; not empty.
+	 * @param string       $status    One of get_allowed_statuses(), or empty for any.
+	 * @param string       $search    See search_for_apps(); empty for none.
+	 * @return callable(object): object Adds the conditions to a query and returns it.
+	 */
+	private static function apps_filter( array $app_props, string $status, string $search ) : callable {
+		return static function ( $query ) use ( $app_props, $status, $search ) {
+			$query->where_in( 'app_prop', $app_props );
+
+			if ( '' !== $status ) {
+				$query->where_group( fn ( $group ) => static::status_condition( $group, $status ) );
+			}
+
+			if ( '' !== $search ) {
+				$query->where_group(
+					fn ( $group ) => $group->where_starts_with( 'license_key', $search )
+						->or_where_contains( 'licensee_email', $search )
+						->or_where_contains( 'licensee_fullname', $search )
+				);
+			}
+
+			return $query;
+		};
 	}
 
 	/**

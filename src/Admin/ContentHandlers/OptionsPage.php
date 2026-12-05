@@ -29,6 +29,9 @@ use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateLocator;
 use DateTimeImmutable;
 use SmartLicenseServer\Utils\DateTimeDisplay;
+use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\Security\Actors\User;
+use SmartLicenseServer\SettingsAPI\UserSettings;
 
 use function compact;
 
@@ -44,7 +47,8 @@ class OptionsPage implements AdminPageInterface {
 		protected EmailProviderIcons $email_icons_provider,
 		protected CacheProviderIcons $cache_provider_icons,
 		protected AssetsManager $assets_manager,
-		protected SiteFavicon $favicon
+		protected SiteFavicon $favicon,
+		protected Guard $guard
 	) {
 		$this->register_scripts();
 	}
@@ -174,6 +178,22 @@ class OptionsPage implements AdminPageInterface {
 	}
 
 	/**
+	 * Whether the signed-in user keeps the email editor in full screen.
+	 *
+	 * The admin shell reads the same preference to put the full-screen class
+	 * on <html> (templates/admin/index.php); the editor shows its button in
+	 * that state from the start.
+	 *
+	 * @return bool
+	 */
+	private function editor_fullscreen() : bool {
+		$actor = $this->guard->get_principal()?->get_actor();
+
+		return $actor instanceof User
+			&& '1' === (string) UserSettings::for( $actor )->get( UserSettings::EMAIL_EDITOR_FULLSCREEN_NAME, '0' );
+	}
+
+	/**
 	 * Email template list or individual template view.
 	 *
 	 * Dispatches to the single template view when a template key
@@ -208,8 +228,9 @@ class OptionsPage implements AdminPageInterface {
 		$page_handler   = $this;
 		$urlmanager     = $this->urlmanager;
 		$assets_manager = $this->assets_manager;
+		$fullscreen     = $this->editor_fullscreen();
 		$vars           = compact( 'entry', 'current_url', 'preview', 'preview_html', 'page_handler',
-			'urlmanager', 'assets_manager'
+			'urlmanager', 'assets_manager', 'fullscreen'
 		);
 
 		$this->locator->render( 'admin.contents.options.email.editor', $vars );

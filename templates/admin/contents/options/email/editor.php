@@ -14,6 +14,7 @@
  * @var string $preview_html
  * @var \SmartLicenseServer\Assets\AssetsManager $assets_manager
  * @var \SmartLicenseServer\Core\URLManager $urlmanager
+ * @var bool $fullscreen Whether the user keeps the editor in full screen.
  * @package SmartLicenseServer\templates
  * @since   0.2.0
  */
@@ -128,10 +129,10 @@ $header_args = [
             <button type="button"
                     class="smliser-editor-btn smliser-editor-btn--ghost"
                     id="smliser-fullscreen-btn"
-                    aria-pressed="false"
+                    aria-pressed="<?php echo $fullscreen ? 'true' : 'false'; ?>"
                     title="<?php smliser_esc_attr_e( 'Full screen (Esc to leave)' ); ?>">
-                <span class="ti ti-maximize" id="smliser-fullscreen-icon"></span>
-                <span id="smliser-fullscreen-label"><?php smliser_esc_html_e( 'Full screen' ); ?></span>
+                <span class="ti <?php echo $fullscreen ? 'ti-minimize' : 'ti-maximize'; ?>" id="smliser-fullscreen-icon"></span>
+                <span id="smliser-fullscreen-label"><?php echo $fullscreen ? smliser_esc_html__( 'Exit full screen' ) : smliser_esc_html__( 'Full screen' ); ?></span>
             </button>
 
             <button type="button"

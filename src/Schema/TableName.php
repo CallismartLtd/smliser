@@ -45,6 +45,7 @@ enum TableName : string {
 	case USERS                    = 'users';
 	case USER_OPTIONS             = 'user_options';
 	case SERVICE_ACCOUNTS         = 'service_accounts';
+	case SERVICE_ACCOUNT_APPS     = 'service_account_apps';
 	case ROLES                    = 'roles';
 	case ROLE_CAPS                = 'role_caps';
 	case PRINCIPAL_ROLES          = 'principal_roles';

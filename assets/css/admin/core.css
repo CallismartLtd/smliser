@@ -2831,3 +2831,56 @@ textarea[data-support-report-text] {
     padding: 2px 6px;
     font-size: .85em;
 }
+
+/* App view: the activity log. */
+.smliser-app-activity {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 480px;
+    overflow-y: auto;
+}
+
+.smliser-app-activity_item {
+    display: grid;
+    grid-template-columns: minmax( 0, 1fr ) auto;
+    gap: 4px 16px;
+    padding: 12px 16px;
+    border-top: 1px solid var( --dashboard-border );
+}
+
+.smliser-app-activity_item:first-child {
+    border-top: 0;
+}
+
+.smliser-app-activity_what {
+    color: var( --dashboard-text );
+    overflow-wrap: anywhere;
+}
+
+.smliser-app-activity_meta {
+    grid-column: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: baseline;
+}
+
+.smliser-app-activity_when {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    text-align: end;
+    white-space: nowrap;
+}
+
+@media ( max-width: 600px ) {
+    .smliser-app-activity_item {
+        grid-template-columns: 1fr;
+    }
+
+    .smliser-app-activity_when {
+        grid-column: 1;
+        grid-row: auto;
+        text-align: start;
+    }
+}

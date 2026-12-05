@@ -14,6 +14,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
+use SmartLicenseServer\HostedApps\AppActivityLog;
 use SmartLicenseServer\Security\Accounts\PasswordConfirmation;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Principal;
@@ -61,10 +62,12 @@ final class AppTransferService {
 	/**
 	 * @param AppTransferRepository $repository The offers, apps, owners and roles.
 	 * @param AppTransferEvents     $events     Emails and logs.
+	 * @param AppActivityLog|null   $activity   The apps' activity logs; the site's when null.
 	 */
 	public function __construct(
 		private AppTransferRepository $repository,
-		private AppTransferEvents $events
+		private AppTransferEvents $events,
+		private ?AppActivityLog $activity = null
 	) {}
 
 	/**
@@ -311,6 +314,9 @@ final class AppTransferService {
 		[ $accepted, $new_owner_id, $new_role ] = $outcome;
 
 		$this->events->accepted( $accepted, $app, $new_owner_id, $new_role );
+
+		$this->activity ??= new AppActivityLog();
+		$this->activity->record( $app, AppActivityLog::OWNER_CHANGED, [ 'from' => $transfer->from_owner_id, 'to' => $new_owner_id ], $principal );
 
 		return $accepted;
 	}

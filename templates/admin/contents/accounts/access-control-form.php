@@ -17,6 +17,7 @@
  * @var \SmartLicenseServer\Core\URLManager $urlmanager
  * @var string $form_slug
  * @var \SmartLicenseServer\Core\URL $back_url
+ * @var array{apps: list<array{id: int, name: string, type: string, slug: string, status: string}>, selected: int[]}|null $app_scope Optional. Service account edit page only.
  */
 
 defined( 'SMLISER_ROOT' ) || exit;
@@ -237,6 +238,49 @@ if ( $render_image_only ) {
 
                 </ul>
 
+            </section>
+
+        <?php endif; ?>
+
+        <?php if ( 'service-accounts' === $current_tab ) : ?>
+
+            <section class="smliser-sa-app-scope" aria-labelledby="smliser-sa-app-scope-title">
+                <h2 id="smliser-sa-app-scope-title" class="smliser-access-control-role-deading">
+                    <?php smliser_esc_html_e( 'Limit the API key to apps' ); ?>
+                </h2>
+
+                <?php if ( empty( $app_scope ) ) : ?>
+                    <p class="smliser-sa-app-scope_help">
+                        <?php smliser_esc_html_e( 'Save the service account first; then you can limit its API key to some of its owner\'s apps.' ); ?>
+                    </p>
+                <?php else : ?>
+                    <input type="hidden" name="app_scope_submitted" value="1">
+
+                    <p class="smliser-sa-app-scope_help">
+                        <?php smliser_esc_html_e( 'With no app ticked, the key works on every app of its owner, as its role allows. With apps ticked, it works only on those and cannot create new apps.' ); ?>
+                    </p>
+
+                    <?php if ( [] === $app_scope['apps'] ) : ?>
+                        <p class="smliser-sa-app-scope_help"><em><?php smliser_esc_html_e( 'The owner has no apps yet.' ); ?></em></p>
+                    <?php else : ?>
+                        <ul class="smliser-sa-app-scope_list" role="list">
+                            <?php foreach ( $app_scope['apps'] as $scope_app ) : ?>
+                                <li>
+                                    <label>
+                                        <input
+                                            type="checkbox"
+                                            name="app_ids[]"
+                                            value="<?php echo intval( $scope_app['id'] ); ?>"
+                                            <?php echo in_array( $scope_app['id'], $app_scope['selected'], true ) ? 'checked' : ''; ?>
+                                        >
+                                        <strong><?php echo escHtml( $scope_app['name'] ); ?></strong>
+                                        <span class="smliser-sa-app-scope_meta"><?php echo escHtml( $scope_app['type'] . ' · ' . $scope_app['slug'] ); ?></span>
+                                    </label>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
+                <?php endif; ?>
             </section>
 
         <?php endif; ?>

@@ -15,6 +15,8 @@ use SmartLicenseServer\Core\Collection;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Core\URLManager;
+use SmartLicenseServer\HostedApps\HostedApplicationService;
+use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\Security\Actors\ServiceAccount;
 use SmartLicenseServer\Security\Context\ContextServiceProvider;
 use SmartLicenseServer\Security\OwnerSubjects\Organization;
@@ -873,11 +875,36 @@ class AccessControlPage implements AdminPageInterface {
 		$page_handler = $this;
 		$urlmanager   = $this->urlmanager;
 		$back_url     = $urlmanager->admin_accounts_page_url( 'service-accounts' );
+		$app_scope    = $sa_acc ? $this->service_account_app_scope( $sa_acc ) : null;
 		$vars         = compact( 'request', 'form_fields', 'avatar_name', 'avatar_url', 'role',
-			'title', 'urlmanager', 'page_handler', 'back_url'
+			'title', 'urlmanager', 'page_handler', 'back_url', 'app_scope'
 		);
 
 		$this->locator->render( 'admin.contents.accounts.access-control-form', $vars );
+	}
+
+	/**
+	 * The apps a service account's key may be limited to: its owner's apps.
+	 *
+	 * @param ServiceAccount $sa_acc
+	 * @return array{apps: list<array{id: int, name: string, type: string, slug: string, status: string}>, selected: int[]}
+	 */
+	private function service_account_app_scope( ServiceAccount $sa_acc ) : array {
+		$apps = [];
+
+		foreach ( HostedApplicationService::get_apps_for_owner( $sa_acc->get_owner_id(), [ 'status' => '', 'limit' => 1000 ] )['items'] ?? [] as $app ) {
+			$apps[] = [
+				'id'     => $app->get_id(),
+				'name'   => $app->get_name(),
+				'type'   => HostedAppsRegistry::instance()->get_app_type_label( $app->get_type() ),
+				'slug'   => $app->get_slug(),
+				'status' => $app->get_status(),
+			];
+		}
+
+		usort( $apps, static fn( array $a, array $b ) : int => strnatcasecmp( $a['name'], $b['name'] ) );
+
+		return [ 'apps' => $apps, 'selected' => $sa_acc->get_app_ids() ];
 	}
 
 	/**

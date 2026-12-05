@@ -142,6 +142,14 @@ class ServiceAccount extends DataStore implements ActorInterface {
 	protected ?Collection $new_api_key_data = null;
 
 	/**
+	 * IDs of the apps this account's key is limited to; empty for every app
+	 * of its owner. Null until loaded.
+	 *
+	 * @var int[]|null
+	 */
+	protected ?array $app_ids = null;
+
+	/**
 	 * Constructor.
 	 *
 	 * Lightweight. Use setters or `from_array()` for hydration.
@@ -573,6 +581,123 @@ class ServiceAccount extends DataStore implements ActorInterface {
 
 	public function get_type() : string {
 		return 'service_account';
+	}
+
+	/*
+	|----------------------
+	| APP SCOPE
+	|----------------------
+	*/
+
+	/**
+	 * IDs of the apps this account's API key is limited to.
+	 *
+	 * An empty list means no limit: the key works on every app of the
+	 * account's owner, as its role allows. A limited key works only on the
+	 * listed apps and creates no apps.
+	 *
+	 * @return int[] Sorted app IDs.
+	 */
+	public function get_app_ids() : array {
+		if ( null === $this->app_ids ) {
+			$this->app_ids = [];
+
+			if ( $this->exists() ) {
+				$sql = static::query()->select( 'app_id' )
+					->from( TableName::SERVICE_ACCOUNT_APPS->table() )
+					->where( 'service_account_id', '=', $this->get_id() );
+
+				foreach ( (array) static::$DB->get_col( $sql->build(), $sql->get_bindings() ) as $app_id ) {
+					$this->app_ids[] = (int) $app_id;
+				}
+
+				sort( $this->app_ids );
+			}
+		}
+
+		return $this->app_ids;
+	}
+
+	/**
+	 * Set the apps this account's API key is limited to, in memory.
+	 *
+	 * save_app_ids() stores them.
+	 *
+	 * @param iterable<int|string> $app_ids App IDs; empty for no limit.
+	 * @return static
+	 */
+	public function set_app_ids( iterable $app_ids ) : static {
+		$ids = [];
+
+		foreach ( $app_ids as $app_id ) {
+			$app_id = (int) $app_id;
+
+			if ( $app_id > 0 ) {
+				$ids[ $app_id ] = $app_id;
+			}
+		}
+
+		$ids = array_values( $ids );
+		sort( $ids );
+
+		$this->app_ids = $ids;
+
+		return $this;
+	}
+
+	/**
+	 * Whether this account's API key is limited to some apps.
+	 *
+	 * @return bool
+	 */
+	public function is_app_scoped() : bool {
+		return [] !== $this->get_app_ids();
+	}
+
+	/**
+	 * Whether this account's API key may work on an app.
+	 *
+	 * @param int $app_id The app ID; 0 for an app that does not exist yet.
+	 * @return bool True for every existing app when the key is not limited.
+	 */
+	public function may_work_on_app( int $app_id ) : bool {
+		if ( ! $this->is_app_scoped() ) {
+			return true;
+		}
+
+		return $app_id > 0 && in_array( $app_id, $this->get_app_ids(), true );
+	}
+
+	/**
+	 * Store the app IDs set with set_app_ids(), replacing the stored ones.
+	 *
+	 * @return bool
+	 */
+	public function save_app_ids() : bool {
+		if ( ! $this->exists() ) {
+			return false;
+		}
+
+		$app_ids = $this->get_app_ids();
+
+		return (bool) static::$DB->transactional( function ( Database $db ) use ( $app_ids ) : bool {
+			$table = TableName::SERVICE_ACCOUNT_APPS->table();
+			$now   = ( new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) ) )->format( 'Y-m-d H:i:s' );
+
+			if ( false === $db->delete( $table, [ 'service_account_id' => $this->get_id() ] ) ) {
+				return false;
+			}
+
+			foreach ( $app_ids as $app_id ) {
+				$row = [ 'service_account_id' => $this->get_id(), 'app_id' => $app_id, 'created_at' => $now ];
+
+				if ( false === $db->insert( $table, $row ) ) {
+					return false;
+				}
+			}
+
+			return true;
+		} );
 	}
 
 	/**

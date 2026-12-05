@@ -15,6 +15,7 @@ use SmartLicenseServer\Assets\AssetsManager;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
+use SmartLicenseServer\HostedApps\AppActivityLog;
 use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
@@ -386,7 +387,8 @@ class RepositoryPage implements AdminPageInterface {
 		$urlmanager   = $this->urlmanager;
 		$repo_page    = $this;
 		$package_size = $overview['artifacts']['package']['size'] ?? $this->package_size( $app );
-		$vars         = compact( 'repo_page', 'urlmanager', 'app', 'request', 'type_label', 'overview', 'links', 'status_action', 'chart', 'package_size' );
+		$activity     = ( new AppActivityLog() )->entries( $app, 50 );
+		$vars         = compact( 'repo_page', 'urlmanager', 'app', 'request', 'type_label', 'overview', 'links', 'status_action', 'chart', 'package_size', 'activity' );
 
 		$this->render_app_template( 'view', $type, $app, $vars );
 	}

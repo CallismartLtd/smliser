@@ -10,6 +10,7 @@ namespace SmartLicenseServer\Security;
 
 use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
+use SmartLicenseServer\Security\Actors\ServiceAccount;
 use SmartLicenseServer\Security\Context\Guard;
 
 /**
@@ -43,18 +44,35 @@ trait SecurityAwareTrait {
 	 * belongs to no one but the platform, so only a system administrator
 	 * may work on it, the same as on an app another owner holds.
 	 *
+	 * A service account whose API key is limited to some apps works only on
+	 * those, whatever its role: another app does not exist for it (404), and
+	 * it creates no apps (403).
+	 *
 	 * @param HostedAppsInterface $app.
 	 * @throws RequestException On failure.
 	 */
 	private function check_app_ownership( HostedAppsInterface $app ) : void {
+		$principal = $this->guard->get_principal();
+		$account   = $principal?->get_actor();
+
 		if ( ! $app->exists() ) {
+			if ( $account instanceof ServiceAccount && $account->is_app_scoped() ) {
+				throw new RequestException(
+					'unauthorized_scope',
+					smliser__( 'This API key is limited to certain apps and cannot create new ones.' ),
+					[ 'status' => 403 ]
+				);
+			}
+
 			return;
 		}
 
-		$principal = $this->guard->get_principal();
-
 		if ( ! $principal ) {
 			throw new RequestException( 'missing_auth' );
+		}
+
+		if ( $account instanceof ServiceAccount && ! $account->may_work_on_app( $app->get_id() ) ) {
+			throw new RequestException( 'resource_not_found', smliser__( 'This resource does not exist.' ), [ 'status' => 404 ] );
 		}
 
 		if ( $principal->is( 'system_admin' ) ) {

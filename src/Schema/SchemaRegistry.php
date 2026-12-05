@@ -17,7 +17,7 @@ use SmartLicenseServer\Schema\Definitions\{
 	MonetizationSchema, PricingTierSchema, BulkMessagesSchema,
 	BulkMessagesAppsSchema, OptionsSchema, OwnersSchema, UsersSchema,
 	UserOptionsSchema, UserSecuritySchema, UserPasskeysSchema, AuthChallengesSchema,
-	ServiceAccountsSchema, RolesSchema,
+	ServiceAccountsSchema, ServiceAccountAppsSchema, RolesSchema,
 	RoleCapabilitiesSchema, RoleAssignmentSchema, OrganizationsSchema,
 	OrganizationMembersSchema, IdentityFederationSchema,
 	BackgroundJobsSchema, FailedJobsSchema
@@ -254,6 +254,7 @@ class SchemaRegistry extends AbstractRegistry {
 			UserPasskeysSchema::class,
 			AuthChallengesSchema::class,
 			ServiceAccountsSchema::class,
+			ServiceAccountAppsSchema::class,
 			RolesSchema::class,
 			RoleCapabilitiesSchema::class,
 			RoleAssignmentSchema::class,

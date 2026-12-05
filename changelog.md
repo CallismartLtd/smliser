@@ -1,0 +1,316 @@
+# Changelog
+
+All notable changes to Smart License Server are listed here, newest first.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Changes waiting for a release go under **Unreleased**. When a version is
+released, that section is renamed to the version and its date.
+
+Entries before 0.5.0 were written afterwards from the git history. Only
+0.4.9 was tagged (`v0.4.9-wordpress-final`). For the older versions, the date
+is the day the version number was set in the code. Versions that never
+appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
+
+## [Unreleased]
+
+### Added
+
+- REST API routes to publish packages and artifacts from CI, and a GitHub Actions workflow that publishes signed releases to the live server.
+- Public downloads page for each hosted app, and an XML sitemap at `/sitemap.xml` with pages and one sitemap per app type. Browsers see a readable version.
+- Paid apps download by exchanging a license for a 10-minute download token.
+- Marketplace: paid modules ask for a license key; previews open in a modal with tabs and a sanitized description.
+- Extensions can add routes and console commands. The sample extensions were renamed and their guide fixed.
+- Custom hosted app types can edit their icons, cover and screenshots.
+- New two-factor recovery codes are shown in a modal with copy and download buttons.
+- Console: Tab completion, shell completion scripts and help to enable them in your shell. Shell history is appended instead of replaced.
+- Settings are grouped in sections, with date and time format options, including custom formats.
+- The email template editor is available in the admin.
+- The admin app page shows the app's figures (downloads, licenses and so on).
+- The readme documents installation, release files and download URLs, building a release, and configuration (`.env` and admin settings).
+- Service account API keys can be limited to some of their owner's apps, from the service account's edit page in Access control. A limited key answers "not found" for any other app and cannot create new apps. With no app ticked, a key works as before.
+- Each app keeps an activity log of who did what to it, and through which channel (REST API, dashboard or command line). It records:
+  - app creation, new versions and edits to the app's details;
+  - status, owner and slug changes, including ownership transfers;
+  - images uploaded or deleted;
+  - artifacts uploaded, replaced, renamed or deleted.
+- The admin page of an app has a new **Activity** panel with the 50 newest entries. The log is stored as `activity.log` in the app's folder and keeps the newest 500 entries.
+
+### Changed
+
+- Email is sent through the `callismart/mail` library, installed from Packagist.
+- Email provider secrets are kept in `.env` instead of the database.
+- The app requires the PHP extensions it really uses. The pcntl and OPcache extensions are checked only where they are needed, and the installer checks the database you chose.
+- Release file names no longer include the build target or "standalone".
+- The admin has a refreshed look, rebuilt modules pages, and menus that open their submenus.
+- Uploaded packages get one top folder named after the app slug.
+- The official marketplace extension moved to its own repository.
+
+### Removed
+
+- The WordPress host environment: Smart License Server now runs only as a standalone application. Hosting WordPress plugins and themes as app types is still a core feature. The last version with the WordPress host is tag `v0.4.9-wordpress-final`.
+
+### Fixed
+
+- `update finish` records the code copied to the server.
+
+### Security
+
+- Renaming an app's slug now checks that the person making the change owns the app.
+- The console refuses to run as root unless explicitly allowed.
+
+### Upgrade notes
+
+- The version is 0.5.0.
+- Email provider secrets move from the database to `.env`. A migration moves them on update.
+- Database version 0.2.8 adds the `service_account_apps` table. The migration runs on update and can be reverted.
+
+## [0.4.9] - 2026-11-28
+
+### Added
+
+- The whole interface is translatable, with complete translations in Arabic, German, Spanish, French, Italian, Brazilian Portuguese, Russian and Simplified Chinese. The web and console installers have a language picker.
+- Client dashboard:
+  - full management of the owner's hosted apps;
+  - app owners manage the licenses issued for their apps: details, filters, freeing sites;
+  - license holders can deactivate their license;
+  - app ownership transfers to another user or organization;
+  - account features (profile, email and password changes, sessions, data export, account deletion);
+  - a Settings page with Language and Theme tabs;
+  - separate personal and organization contexts.
+- Organization admins can change the organization avatar.
+- Two-factor authentication with email codes, authenticator apps (TOTP) and passkeys, with an MFA reset email and security notice emails.
+- Security event log, and limits on signup and password reset attempts.
+- Sign-in uses the email address instead of the username.
+- Reversible database migrations.
+- A page that lists the public release signing key.
+- A site favicon setting.
+- `cache ttl` console command for the default cache lifetime.
+- Diagnostics for installed extensions and themes, and more detailed background processing health checks.
+- Sample marketplace extensions that show dependencies.
+- Pages built from readme files get styling and code copy buttons.
+- A development server command, with several workers and a `--daemon` option, and a dev container setup.
+
+### Changed
+
+- REST route arguments are enforced in the standalone environment.
+
+### Fixed
+
+- Removing an active domain from a license returned 404.
+- Records whose app is missing now fail closed: only a system admin can reach them.
+
+## [0.4.8] - 2026-10-31
+
+### Added
+
+- Extensions and modules: install, enable and update them, with a marketplace of official extensions and themes and attested marketplace artifacts.
+- The production update server URL is set at build time.
+- Redesigned diagnostics and health report pages.
+- Search modules and themes by name, slug or author.
+- A structured theme upload form.
+
+### Fixed
+
+- Overdue scheduled tasks are evaluated from their first scheduled time.
+
+## [0.4.7] - 2026-10-29
+
+### Added
+
+- Theming support, with new sign-in pages.
+- Repository visibility control for hosted apps, plugins and themes.
+- Admin pages for apps, WordPress plugins and WordPress themes, with upload and detail views.
+- Organization management pages, with role filtering.
+- Purchase request notes, with receipt uploads, a document viewer, PDF previews, receipt retention and bulk delete.
+- Email verification for new accounts.
+- Service account keyrings.
+- `diagnose` console command (site health checks and site probing), `user` console command, and a maintenance API.
+- Host resource monitoring.
+- Licensing: new activation and monetization features.
+
+### Changed
+
+- All hosted app types share one app storage.
+- The queue worker stops gracefully on signals.
+
+### Removed
+
+- The WooCommerce monetization provider.
+
+### Security
+
+- Deleting users or changing their roles cannot lock out the last administrator.
+- CLI commands go through the security guard.
+
+### Upgrade notes
+
+- A migration clears broken app links and flattens theme authors.
+
+## [0.4.6] - 2026-10-19
+
+### Added
+
+- `server` console command to run the app on PHP's built-in web server.
+- Database migrations run through a migration registry during updates.
+- Hosted app files are kept in a dedicated app storage. App slugs can be renamed.
+- Admin repository browser.
+- User agent parsing for logs, and a User-Agent header on outgoing requests.
+
+### Changed
+
+- `.env` values are mirrored into `$_ENV` and `$_SERVER`.
+- CSRF and session cookies are marked secure where possible.
+
+### Fixed
+
+- Background task lock files are deleted when tasks finish.
+- The app search API URL.
+- Console commands for hosted apps check that you are signed in.
+
+## [0.4.4] - 2026-10-13
+
+### Added
+
+- Background processing with cron support.
+- Update notifications by email.
+- Detection of code changed on the server.
+
+### Fixed
+
+- The password reset link points to the sign-in page.
+
+## [0.4.0] - 2026-10-10
+
+The largest release: the plugin was rebuilt into an application that also runs standalone.
+
+### Added
+
+- Standalone application: web installer and single-file setup, console installer with preflight checks, signed releases (Ed25519) with a release manifest, and an updater with progress reporting.
+- Accounts and access control: users, organizations with members, service accounts with API keys, resource owners, roles and capabilities with a role builder.
+- Sign-in, sign-up, password reset, sessions with "remember me", and CSRF protection.
+- Client dashboard for users and app owners.
+- Interactive console (`smliser`) with settings, cache, queue and `whoami` commands, and shell history.
+- Versioned REST API (v1) for hosted apps, licenses, plugins and themes, with browsable API documentation.
+- Hosted app artifacts: upload, rename, download and delete extra release files.
+- Custom hosted software, edited through an `app.json` editor, with FAQ sections, distribution licenses and screenshots.
+- Email: provider settings (SMTP and API providers) and email templates.
+- Cache API with several adapters (APCu, SQLite, runtime and others), cache statistics and a default TTL.
+- Background jobs and a task scheduler.
+- Unified Settings API, site health checks, dismissible admin notices and view transitions.
+- Analytics page, drag-and-drop uploads, fullscreen image previews, and Shift+click selection in tables.
+- Toast notifications and an accessible modal.
+- Database support for MySQL, MariaDB, PostgreSQL and SQLite through `callismart/dbprism`.
+- Release build tooling with asset minification.
+
+### Changed
+
+- PSR-4 file names and namespaces, Composer dependencies, and a dependency injection container.
+- All admin pages use the shared request object and router.
+
+### Removed
+
+- The old API credentials page, replaced by service accounts.
+- The Flysystem dependency.
+
+### Fixed
+
+- "Database is locked" errors on SQLite when several PHP processes write at once.
+
+### Security
+
+- Permission checks for asset uploads and edits in the hosted apps and themes REST handlers.
+- System admin check on file downloads.
+
+## [0.2.0] - 2025-12-08
+
+### Added
+
+- Several hosted app types: WordPress plugins, WordPress themes and software, sharing one hosted app base.
+- Plugin metadata is read from the plugin's `readme.txt`; theme metadata from `style.css`.
+- App tags, support URLs, preview and external repository URLs, screenshots and icons.
+- Trash and restore for hosted apps, and bulk actions in the app list.
+- Download tokens for every app type.
+- License activation logging.
+- The app type column in the app list.
+
+### Changed
+
+- License REST endpoints take the app type and slug. The `item_id` parameter is deprecated.
+- Database access goes through a database abstraction layer.
+
+### Fixed
+
+- Automated cleanup of expired download tokens.
+
+### Security
+
+- Critical: a monetized app could be downloaded with any authorization token.
+
+## [0.1.1] - 2025-11-13
+
+### Added
+
+- Database adapters for mysqli, PDO and WordPress.
+- Request, response and URL classes, and a download API for every hosted app type.
+- Licenses are handled by a new `License` class.
+
+### Changed
+
+- Error handling uses dedicated exception classes and consistent JSON responses.
+- Asset uploads and deletions validate requests better.
+
+## [0.1.0] - 2025-10-28
+
+### Added
+
+- Compose bulk messages in a rich text editor, with a REST endpoint to read them.
+
+## [0.0.9] - 2025-10-23
+
+### Added
+
+- Bulk messages: send messages to the users of your apps from the admin.
+- Sanitization helpers.
+
+## [0.0.7] - 2025-09-11
+
+### Added
+
+- WordPress themes and software as hosted app types, with a ZIP uploader.
+- An asset server for static files and images. Plugin icons are read from the package.
+- Monetization provider settings.
+
+### Changed
+
+- Better readme detection inside uploaded ZIP files.
+
+## [0.0.6] - 2025-09-03
+
+### Added
+
+- Monetization: pricing tiers and monetization providers, starting with WooCommerce.
+
+## [0.0.5] - 2025-08-24
+
+### Added
+
+- Redesigned admin with dashboard, licenses, repository and options pages.
+- REST API endpoints for licenses, plugins and the repository.
+
+## [0.0.3] - 2025-01-30
+
+### Added
+
+- Markdown parser for plugin readmes, and encryption helpers.
+- Uninstall cleanup.
+
+## [0.0.1] - 2024-10-03
+
+First release as a WordPress plugin. An internal 1.0.0 version number was used during early development in 2024.
+
+### Added
+
+- License management: add, edit and validate licenses remotely.
+- Plugin repository with automatic updates for hosted plugins.
+- Download tokens, with re-authentication.
+- REST API authentication with OAuth and API credentials. REST is served over HTTPS only.
+- Server statistics and charts.

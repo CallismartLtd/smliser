@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-05 14:04+0000\n"
+"POT-Creation-Date: 2026-12-05 17:05+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -496,12 +496,12 @@ msgstr "%s 请在此域名上重新激活许可证以获取新的。"
 msgid "%s Assets"
 msgstr "%s 资源"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:703
+#: src/Admin/ContentHandlers/RepositoryPage.php:705
 #, php-format
 msgid "%s Distributable Artifacts"
 msgstr "%s 可分发构件"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:431
+#: src/Admin/ContentHandlers/AccessControlPage.php:433
 #, php-format
 msgid "%s Member in %s "
 msgstr "%s 成员，属于 %s "
@@ -511,18 +511,18 @@ msgstr "%s 成员，属于 %s "
 msgid "%s Repository"
 msgstr "%s 存储库"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:587
+#: src/Admin/ContentHandlers/AccessControlPage.php:589
 #, php-format
 msgid "%s Resource Owner"
 msgstr "%s 资源所有者"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:741
+#: src/Admin/ContentHandlers/AccessControlPage.php:743
 #, php-format
 msgid "%s Service Account"
 msgstr "%s 服务账户"
 
 #. translators: %s: number of active licenses.
-#: templates/admin/contents/repository/view.php:114
+#: templates/admin/contents/repository/view.php:116
 #, php-format
 msgid "%s active"
 msgstr "%s 个有效"
@@ -562,7 +562,7 @@ msgstr "无法添加 %s。请重试。"
 msgid "%s could not be read for verification."
 msgstr "无法读取 %s 以进行验证。"
 
-#: src/Security/RequestController.php:177
+#: src/Security/RequestController.php:178
 #, php-format
 msgid "%s deleted successfully."
 msgstr "%s 已成功删除。"
@@ -572,7 +572,7 @@ msgstr "%s 已成功删除。"
 msgid "%s did not answer: %s."
 msgstr "%s 未应答：%s。"
 
-#: src/Security/RequestController.php:158
+#: src/Security/RequestController.php:159
 #, php-format
 msgid "%s does not exist in the database."
 msgstr "%s 在数据库中不存在。"
@@ -607,7 +607,7 @@ msgstr "%s 存在但不可读。"
 msgid "%s exists but is not writable."
 msgstr "%s 存在但不可写。"
 
-#: src/Security/RequestController.php:880
+#: src/Security/RequestController.php:923
 #, php-format
 msgid "%s has been successfully removed from %s."
 msgstr "已成功从 %s 中移除 %s。"
@@ -624,7 +624,7 @@ msgid "%s has no checksums file (accepted: --trust-unsigned). SHA-256 %s."
 msgstr "%s 没有校验和文件（接受：--trust-unsigned）。SHA-256 %s。"
 
 #. translators: %s: number of downloads.
-#: templates/admin/contents/repository/view.php:112
+#: templates/admin/contents/repository/view.php:114
 #, php-format
 msgid "%s in the last 30 days"
 msgstr "最近 30 天 %s"
@@ -670,7 +670,7 @@ msgstr "%s 已损坏或无法读取，因此无法记录已安装的版本。"
 msgid "%s is damaged or unreadable. Updates and the installer refuse to change it."
 msgstr "%s 已损坏或无法读取。更新和安装程序拒绝更改它。"
 
-#: src/HostedApps/HostingController.php:924
+#: src/HostedApps/HostingController.php:969
 #, php-format
 msgid "%s is deleted for good."
 msgstr "%s 已被永久删除。"
@@ -803,7 +803,7 @@ msgstr "%s，%s，由 %s"
 msgid "%s owns %d app(s), including any in the trash. Delete them, or move them to another owner, before deleting the organization."
 msgstr "%s 拥有 %d 个应用（包括回收站中的应用）。请在删除组织之前删除它们或将其转移给其他所有者。"
 
-#: src/HostedApps/HostingController.php:971
+#: src/HostedApps/HostingController.php:1020
 #, php-format
 msgid "%s renamed from \"%s\" to \"%s\"."
 msgstr "%s 已从“%s”重命名为“%s”。"
@@ -818,7 +818,7 @@ msgstr "%s 在首次引导时需要 %s。"
 msgid "%s runs background work; it last ran %s ago."
 msgstr "%s 负责运行后台工作；上次运行于 %s 前。"
 
-#: src/Security/RequestController.php:94
+#: src/Security/RequestController.php:95
 #, php-format
 msgid "%s saved successfully."
 msgstr "%s 已成功保存。"
@@ -839,7 +839,7 @@ msgstr "%s 设置已成功保存。"
 msgid "%s site(s)"
 msgstr "%s 个站点"
 
-#: src/HostedApps/HostingController.php:878
+#: src/HostedApps/HostingController.php:923
 #, php-format
 msgid "%s status changed from %s to %s"
 msgstr "%s 状态已从 %s 更改为 %s"
@@ -1197,7 +1197,11 @@ msgstr "已存在具有相同唯一标识符的资源。"
 msgid "A server is already running at %s (process %d)."
 msgstr "已有服务器在 %s 上运行（进程 %d）。"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:722
+#: src/Security/RequestController.php:446
+msgid "A service account can only be limited to apps of its owner."
+msgstr "服务账户只能限定为其所有者的应用。"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:724
 msgid "A service account is a non-human account used by software, an application, server, or automated process to authenticate and access resources."
 msgstr "服务账户是由软件、应用、服务器或自动化流程用来进行身份验证并访问资源的非人类账户。"
 
@@ -1306,7 +1310,7 @@ msgstr "API 区域"
 msgid "API and retention"
 msgstr "API 与保留"
 
-#: src/Security/Actors/ServiceAccount.php:709
+#: src/Security/Actors/ServiceAccount.php:834
 msgid "API cannot be verified."
 msgstr "无法验证 API。"
 
@@ -1418,7 +1422,7 @@ msgstr "访问次数"
 msgid "Account"
 msgstr "账户"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:790
+#: src/Admin/ContentHandlers/AccessControlPage.php:792
 msgid "Account Name"
 msgstr "账户名称"
 
@@ -1446,15 +1450,15 @@ msgstr "账户安全方式"
 msgid "Account type"
 msgstr "账户类型"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:1011
+#: src/Admin/ContentHandlers/AccessControlPage.php:1038
 msgid "Accounts"
 msgstr "账户"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:895 src/Admin/ContentHandlers/AccessControlPage.php:942
+#: src/Admin/ContentHandlers/AccessControlPage.php:922 src/Admin/ContentHandlers/AccessControlPage.php:969
 msgid "Accounts Overview"
 msgstr "账户概览"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:1012
+#: src/Admin/ContentHandlers/AccessControlPage.php:1039
 msgid "Accounts overview"
 msgstr "账户概览"
 
@@ -1545,11 +1549,11 @@ msgstr "活跃安装"
 msgid "Active Theme"
 msgstr "当前主题"
 
-#: templates/admin/contents/repository/view.php:172
+#: templates/admin/contents/repository/view.php:174
 msgid "Active installs"
 msgstr "活跃安装"
 
-#: themes/default/templates/pages/client/app-license.php:150
+#: templates/admin/contents/repository/view.php:339 themes/default/templates/pages/client/app-license.php:150
 msgid "Activity"
 msgstr "活动"
 
@@ -1575,7 +1579,7 @@ msgstr "添加 %s"
 msgid "Add Artifact"
 msgstr "添加构件"
 
-#: src/Admin/ContentHandlers/LicensePage.php:479 src/Admin/ContentHandlers/RepositoryPage.php:702 src/Admin/ContentHandlers/RepositoryPage.php:793 templates/admin/contents/license/index.php:27
+#: src/Admin/ContentHandlers/LicensePage.php:479 src/Admin/ContentHandlers/RepositoryPage.php:704 src/Admin/ContentHandlers/RepositoryPage.php:795 templates/admin/contents/license/index.php:27
 #: templates/admin/contents/license/search.php:26
 msgid "Add New"
 msgstr "新增"
@@ -1612,7 +1616,7 @@ msgstr "添加一个构件"
 msgid "Add item"
 msgstr "添加项目"
 
-#: templates/admin/contents/accounts/access-control-form.php:233
+#: templates/admin/contents/accounts/access-control-form.php:234
 msgid "Add member"
 msgstr "添加成员"
 
@@ -1628,7 +1632,7 @@ msgstr "添加新构件"
 msgid "Add new license"
 msgstr "添加新许可证"
 
-#: templates/admin/contents/accounts/access-control-form.php:230
+#: templates/admin/contents/accounts/access-control-form.php:231
 msgid "Add new member to organization"
 msgstr "向组织添加新成员"
 
@@ -1804,7 +1808,7 @@ msgstr "所有站点地图"
 msgid "All statuses"
 msgstr "所有状态"
 
-#: templates/admin/contents/repository/view.php:226
+#: templates/admin/contents/repository/view.php:228
 msgid "All time"
 msgstr "全部时间"
 
@@ -1945,7 +1949,7 @@ msgstr "邀请正在发送至 %s。有效期为 %d 小时。"
 msgid "An organization administrator answers this offer."
 msgstr "此报价由组织管理员处理。"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:302
+#: src/Admin/ContentHandlers/AccessControlPage.php:304
 msgid "An organization is an account that represents a group, business, or other entity under which users, service accounts, resources, and access policies can be managed collectively."
 msgstr "组织是代表一个团体、企业或其他实体的账户，可在其下集中管理用户、服务账户、资源和访问策略。"
 
@@ -2062,7 +2066,7 @@ msgstr "应用作者"
 msgid "App Download Tokens"
 msgstr "应用下载令牌"
 
-#: templates/admin/contents/repository/view.php:391
+#: templates/admin/contents/repository/view.php:425
 msgid "App ID"
 msgstr "应用 ID"
 
@@ -2090,7 +2094,7 @@ msgstr "未找到应用"
 msgid "App Slug Conflict"
 msgstr "应用别名冲突"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:462 src/Admin/ContentHandlers/RepositoryPage.php:805
+#: src/Admin/ContentHandlers/RepositoryPage.php:464 src/Admin/ContentHandlers/RepositoryPage.php:807
 msgid "App Storage"
 msgstr "应用存储"
 
@@ -2126,7 +2130,7 @@ msgstr "应用类型"
 msgid "App Type:"
 msgstr "应用类型："
 
-#: src/HostedApps/HostingController.php:89
+#: src/HostedApps/HostingController.php:96
 #, php-format
 msgid "App class for type \"%s\" not found."
 msgstr "未找到类型“%s”的应用类。"
@@ -2147,7 +2151,7 @@ msgstr "应用信息请求"
 msgid "App licenses"
 msgstr "应用许可证"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:752
+#: src/Admin/ContentHandlers/RepositoryPage.php:754
 msgid "App monetization"
 msgstr "应用变现"
 
@@ -2221,11 +2225,11 @@ msgstr "应用状态已变更"
 msgid "Application Updated"
 msgstr "应用已更新"
 
-#: src/HostedApps/HostingController.php:124
+#: src/HostedApps/HostingController.php:131
 msgid "Application author name is required."
 msgstr "应用作者名称为必填项。"
 
-#: src/HostedApps/HostingController.php:118
+#: src/HostedApps/HostingController.php:125
 msgid "Application name is required."
 msgstr "应用名称为必填项。"
 
@@ -2347,7 +2351,7 @@ msgstr "构件文件未上传"
 msgid "Artifact upload request failed with an unknown error."
 msgstr "构件上传请求因未知错误而失败。"
 
-#: templates/admin/contents/repository/view.php:291 templates/admin/contents/system/signing-key.php:141 themes/default/templates/pages/client/app.php:205 assets/js/admin/repository-browser.js:40
+#: templates/admin/contents/repository/view.php:293 templates/admin/contents/system/signing-key.php:141 themes/default/templates/pages/client/app.php:205 assets/js/admin/repository-browser.js:40
 msgid "Artifacts"
 msgstr "构件"
 
@@ -2387,7 +2391,7 @@ msgstr "资源上传器"
 msgid "Asset cannot be reliably moved to the repository."
 msgstr "无法可靠地将资源移动到存储库。"
 
-#: src/HostedApps/HostingController.php:565
+#: src/HostedApps/HostingController.php:590
 msgid "Asset deleted successfully."
 msgstr "资源已成功删除。"
 
@@ -2507,15 +2511,15 @@ msgstr "无法开始注册身份验证器。请重试。"
 msgid "Authenticator or recovery code"
 msgstr "身份验证器或恢复码"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:345 templates/admin/contents/repository/view.php:411 themes/default/templates/pages/client/app-new.php:35
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:345 templates/admin/contents/repository/view.php:445 themes/default/templates/pages/client/app-new.php:35
 msgid "Author"
 msgstr "作者"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:625
+#: src/Admin/ContentHandlers/RepositoryPage.php:627
 msgid "Author Name"
 msgstr "作者名称"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:639
+#: src/Admin/ContentHandlers/RepositoryPage.php:641
 msgid "Author Profile URL"
 msgstr "作者主页 URL"
 
@@ -2615,7 +2619,7 @@ msgstr "可用的 REST API 路由，按版本和类别分组。"
 msgid "Avatar"
 msgstr "头像"
 
-#: templates/admin/contents/accounts/access-control-form.php:83
+#: templates/admin/contents/accounts/access-control-form.php:84
 msgid "Avatar actions"
 msgstr "头像操作"
 
@@ -2628,7 +2632,7 @@ msgstr "%s 的头像"
 msgid "Avatar preview"
 msgstr "头像预览"
 
-#: templates/admin/contents/repository/view.php:224
+#: templates/admin/contents/repository/view.php:226
 msgid "Average a day"
 msgstr "日均"
 
@@ -2750,7 +2754,7 @@ msgstr "已损坏"
 msgid "Browse files…"
 msgstr "浏览文件…"
 
-#: templates/admin/contents/repository/view.php:281
+#: templates/admin/contents/repository/view.php:283
 msgid "Browse storage"
 msgstr "浏览存储"
 
@@ -2791,7 +2795,7 @@ msgstr "群发消息应用"
 msgid "Bulk action"
 msgstr "批量操作"
 
-#: templates/admin/contents/repository/view.php:225
+#: templates/admin/contents/repository/view.php:227
 msgid "Busiest day (past year)"
 msgstr "最繁忙的一天（过去一年）"
 
@@ -2925,7 +2929,7 @@ msgstr "取消转让"
 msgid "Cancelled On"
 msgstr "取消时间"
 
-#: src/Security/RequestController.php:262
+#: src/Security/RequestController.php:263
 msgid "Cannot reuse old password, please use new ones."
 msgstr "不能重复使用旧密码，请使用新密码。"
 
@@ -2996,6 +3000,12 @@ msgstr "更改筛选条件以查看更多许可证。"
 #: src/Security/Permission/Capability.php:48
 msgid "Change the status of app monetization"
 msgstr "更改应用变现的状态"
+
+#. translators: 1: previous status, 2: new status
+#: src/HostedApps/AppActivityLog.php:200
+#, php-format
+msgid "Changed the status from %1$s to %2$s."
+msgstr "将状态从 %1$s 改为 %2$s。"
 
 #: templates/admin/contents/options/routing.php:42
 msgid "Changing these values will update the public URLs of your hosted applications. Any existing links shared with users may stop working until they are updated."
@@ -3212,7 +3222,7 @@ msgstr "选择要上传的主题包（.zip）。"
 msgid "Choose what to do with the license."
 msgstr "请选择要对许可证执行的操作。"
 
-#: src/HostedApps/Transfers/AppTransferService.php:489
+#: src/HostedApps/Transfers/AppTransferService.php:495
 msgid "Choose whether to transfer the app to a person or an organization."
 msgstr "请选择将应用转让给个人还是组织。"
 
@@ -3236,7 +3246,7 @@ msgstr "清理回收站中的应用"
 msgid "Cleans the HTML of rich text, such as app descriptions and emails."
 msgstr "清理富文本的 HTML，例如应用描述和电子邮件。"
 
-#: templates/admin/contents/accounts/access-control-form.php:100 templates/admin/contents/repository/uploader.php:58 themes/default/templates/pages/client/app-licenses.php:55 assets/js/admin/apps-uploader.js:1495
+#: templates/admin/contents/accounts/access-control-form.php:101 templates/admin/contents/repository/uploader.php:58 themes/default/templates/pages/client/app-licenses.php:55 assets/js/admin/apps-uploader.js:1495
 msgid "Clear"
 msgstr "清除"
 
@@ -3252,7 +3262,7 @@ msgstr "清除日期"
 msgid "Clear filters"
 msgstr "清除筛选"
 
-#: templates/admin/contents/accounts/access-control-form.php:97
+#: templates/admin/contents/accounts/access-control-form.php:98
 msgid "Clear selected avatar image"
 msgstr "清除所选头像图片"
 
@@ -3316,7 +3326,7 @@ msgstr "客户仪表板 URL 前缀"
 msgid "Client IP Address"
 msgstr "客户 IP 地址"
 
-#: templates/admin/contents/repository/view.php:105 templates/admin/contents/repository/view.php:178
+#: templates/admin/contents/repository/view.php:107 templates/admin/contents/repository/view.php:180
 msgid "Client access"
 msgstr "客户访问"
 
@@ -3373,7 +3383,7 @@ msgstr "折叠菜单"
 msgid "Command"
 msgstr "命令"
 
-#: themes/default/templates/pages/home.php:36
+#: src/HostedApps/AppActivityLog.php:251 themes/default/templates/pages/home.php:36
 msgid "Command line"
 msgstr "命令行"
 
@@ -3465,7 +3475,7 @@ msgstr "确认操作"
 msgid "Confirm Member Removal"
 msgstr "确认移除成员"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:209
+#: src/Admin/ContentHandlers/AccessControlPage.php:211
 msgid "Confirm Password"
 msgstr "确认密码"
 
@@ -3473,7 +3483,7 @@ msgstr "确认密码"
 msgid "Confirm new email address"
 msgstr "确认新电子邮件地址"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:218
+#: src/Admin/ContentHandlers/AccessControlPage.php:220
 msgid "Confirm passowrd"
 msgstr "确认密码"
 
@@ -3583,7 +3593,7 @@ msgstr "已复制！"
 msgid "Copied."
 msgstr "已复制。"
 
-#: templates/admin/contents/license/view.php:162 templates/admin/contents/license/view.php:168 templates/admin/contents/repository/view.php:446 templates/admin/contents/system/background.php:134
+#: templates/admin/contents/license/view.php:162 templates/admin/contents/license/view.php:168 templates/admin/contents/repository/view.php:480 templates/admin/contents/system/background.php:134
 #: templates/admin/contents/system/signing-key.php:64 themes/default/templates/partials/route.php:13 assets/js/admin/json-editor.js:285 assets/js/admin/json-editor.js:1825
 msgid "Copy"
 msgstr "复制"
@@ -3921,6 +3931,10 @@ msgstr "创建应用所有权转让表"
 msgid "Create the database tables"
 msgstr "创建数据库表"
 
+#: src/Schema/Migrations/CreateServiceAccountAppsTable.php:28
+msgid "Create the service account apps table"
+msgstr "创建服务账户应用表"
+
 #: src/Environments/Application/Installation/InstallerPage.php:83
 msgid "Create the storage folders"
 msgstr "创建存储文件夹"
@@ -3941,7 +3955,7 @@ msgstr "创建您的管理员账户"
 msgid "Create your administrator account. You will use it to sign in and manage everything else, including other users."
 msgstr "创建您的管理员账户。您将用它登录并管理其他所有内容，包括其他用户。"
 
-#: templates/admin/contents/repository/view.php:395 templates/admin/contents/system/queues.php:140
+#: templates/admin/contents/repository/view.php:429 templates/admin/contents/system/queues.php:140
 msgid "Created"
 msgstr "已创建"
 
@@ -3949,6 +3963,12 @@ msgstr "已创建"
 #, php-format
 msgid "Created %s. %d member(s)."
 msgstr "已创建 %s。%d 名成员。"
+
+#. translators: %s: version
+#: src/HostedApps/AppActivityLog.php:192
+#, php-format
+msgid "Created the app with version %s."
+msgstr "创建了应用，版本 %s。"
 
 #: src/Environments/Application/Installation/InstallerPage.php:391
 msgid "Creating account&hellip;"
@@ -3974,11 +3994,11 @@ msgstr "Cron URL（外部服务）"
 msgid "Current app.json"
 msgstr "当前的 app.json"
 
-#: templates/admin/contents/accounts/access-control-form.php:123
+#: templates/admin/contents/accounts/access-control-form.php:124
 msgid "Current avatar"
 msgstr "当前头像"
 
-#: templates/admin/contents/accounts/access-control-form.php:129
+#: templates/admin/contents/accounts/access-control-form.php:130
 msgid "Current avatar image"
 msgstr "当前头像图片"
 
@@ -4008,7 +4028,8 @@ msgstr "面向客户的支持邮箱，用于许可证通信和支持回复。"
 msgid "Damaged or unreadable ("
 msgstr "已损坏或无法读取（"
 
-#: templates/admin/header.php:29 themes/default/templates/frames/client-dashboard.php:28 themes/default/templates/pages/home.php:20 themes/default/templates/partials/header.php:21
+#: src/HostedApps/AppActivityLog.php:252 templates/admin/header.php:29 themes/default/templates/frames/client-dashboard.php:28 themes/default/templates/pages/home.php:20
+#: themes/default/templates/partials/header.php:21
 msgid "Dashboard"
 msgstr "仪表板"
 
@@ -4265,7 +4286,7 @@ msgstr "默认：%1$s 和 %2$s。"
 msgid "Defines whether this repository operates in production, staging, or development mode."
 msgstr "定义此存储库以生产、预发布还是开发模式运行。"
 
-#: templates/admin/contents/accounts/access-control-form.php:217 templates/admin/contents/accounts/owners.php:70 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:61
+#: templates/admin/contents/accounts/access-control-form.php:218 templates/admin/contents/accounts/owners.php:70 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:61
 #: templates/admin/contents/license/purchase-request.php:201 templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:174
 #: themes/default/templates/pages/client/app.php:177 themes/default/templates/pages/client/app.php:231 themes/default/templates/pages/client/app.php:234 themes/default/templates/pages/client/organization.php:179
 #: assets/js/admin/apps-uploader.js:1232 assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
@@ -4435,9 +4456,21 @@ msgstr "已删除 %d 个%s。"
 msgid "Deleted %d %s. Not deleted: %s"
 msgstr "已删除 %d 个%s。未删除：%s"
 
-#: src/HostedApps/HostingController.php:758 assets/js/admin/core.js:801
+#: src/HostedApps/HostingController.php:793 assets/js/admin/core.js:801
 msgid "Deleted successfully"
 msgstr "删除成功"
+
+#. translators: %s: file name
+#: src/HostedApps/AppActivityLog.php:216
+#, php-format
+msgid "Deleted the artifact %s."
+msgstr "删除了构件 %s。"
+
+#. translators: %s: file name
+#: src/HostedApps/AppActivityLog.php:208
+#, php-format
+msgid "Deleted the image %s."
+msgstr "删除了图片 %s。"
 
 #: templates/admin/contents/license/purchase-request.php:70 templates/admin/contents/license/purchase-requests.php:99
 #, php-format
@@ -4482,7 +4515,7 @@ msgstr "演示插件 — 年付"
 msgid "Deprecated"
 msgstr "已弃用"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:851 src/Email/Templates/Monetization/PaymentFailedEmail.php:105 src/Email/Templates/Monetization/PaymentFailedEmail.php:233 src/Email/Templates/Monetization/PaymentReceivedEmail.php:83
+#: src/Admin/ContentHandlers/AccessControlPage.php:853 src/Email/Templates/Monetization/PaymentFailedEmail.php:105 src/Email/Templates/Monetization/PaymentFailedEmail.php:233 src/Email/Templates/Monetization/PaymentReceivedEmail.php:83
 #: src/Email/Templates/Monetization/PaymentReceivedEmail.php:214 templates/admin/contents/options/email/templates.php:99 assets/js/admin/modules.js:996
 msgid "Description"
 msgstr "描述"
@@ -4523,6 +4556,12 @@ msgstr "开发"
 #: src/Email/Templates/Security/SecurityEmailTemplate.php:216
 msgid "Device"
 msgstr "设备"
+
+#. translators: %s: action code
+#: src/HostedApps/AppActivityLog.php:218
+#, php-format
+msgid "Did \"%s\"."
+msgstr "执行了“%s”。"
 
 #: src/Exceptions/FileRequestException.php:154
 msgid "Directory Not Found"
@@ -4596,7 +4635,7 @@ msgstr "在后台异步分派事件。"
 msgid "Display name"
 msgstr "显示名称"
 
-#: templates/admin/contents/repository/view.php:174
+#: templates/admin/contents/repository/view.php:176
 msgid "Distinct clients in the last 30 days"
 msgstr "最近 30 天的不同客户端"
 
@@ -4629,7 +4668,7 @@ msgstr "完成。"
 msgid "Dot-only path segments are not allowed."
 msgstr "不允许仅由点组成的路径段。"
 
-#: templates/admin/contents/repository/view.php:150 themes/default/templates/pages/client/app.php:225 themes/default/templates/pages/repository/downloads.php:83 themes/default/templates/pages/repository/downloads.php:96
+#: templates/admin/contents/repository/view.php:152 themes/default/templates/pages/client/app.php:225 themes/default/templates/pages/repository/downloads.php:83 themes/default/templates/pages/repository/downloads.php:96
 #: assets/js/admin/json-editor.js:1819 assets/js/admin/json-editor.js:1866 assets/js/admin/json-editor.js:1892 assets/js/admin/repository-browser.js:730
 msgid "Download"
 msgstr "下载"
@@ -4702,7 +4741,7 @@ msgstr "下载构件"
 msgid "Download failed: %1$s %2$s (%3$s)"
 msgstr "下载失败：%1$s %2$s（%3$s）"
 
-#: templates/admin/contents/repository/view.php:166
+#: templates/admin/contents/repository/view.php:168
 msgid "Download growth"
 msgstr "下载增长"
 
@@ -4752,7 +4791,7 @@ msgid "Downloaded %s (%s) to %s."
 msgstr "已将 %s（%s）下载到 %s。"
 
 #: src/Admin/ContentHandlers/DashboardPage.php:258 src/Admin/ContentHandlers/DashboardPage.php:287 src/Admin/ContentHandlers/DashboardPage.php:315 src/Admin/ContentHandlers/DashboardPage.php:553
-#: templates/admin/contents/repository/view.php:104 assets/js/admin/admin-repository.js:70 assets/js/admin/admin-repository.js:370
+#: templates/admin/contents/repository/view.php:106 assets/js/admin/admin-repository.js:70 assets/js/admin/admin-repository.js:370
 msgid "Downloads"
 msgstr "下载"
 
@@ -4768,11 +4807,11 @@ msgstr "本周下载"
 msgid "Downloads URL Prefix"
 msgstr "下载 URL 前缀"
 
-#: templates/admin/contents/repository/view.php:215
+#: templates/admin/contents/repository/view.php:217
 msgid "Downloads and client access per day"
 msgstr "每日下载和客户访问"
 
-#: templates/admin/contents/repository/view.php:212
+#: templates/admin/contents/repository/view.php:214
 msgid "Downloads and client requests show here as they come in."
 msgstr "下载和客户端请求到达后会显示在这里。"
 
@@ -4886,22 +4925,22 @@ msgstr "每个代码只能使用一次。它们不会再次显示。"
 msgid "Each runner records its last run. This list refreshes every 30 seconds while the page is open."
 msgstr "每个运行器都会记录其上次运行。页面打开时此列表每 30 秒刷新一次。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:727 templates/admin/contents/accounts/access-control-form.php:209 templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54
-#: templates/admin/contents/repository/monetization.php:126 templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:153 assets/js/admin/apps-uploader.js:1226
+#: src/Admin/ContentHandlers/RepositoryPage.php:729 templates/admin/contents/accounts/access-control-form.php:210 templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54
+#: templates/admin/contents/repository/monetization.php:126 templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155 assets/js/admin/apps-uploader.js:1226
 msgid "Edit"
 msgstr "编辑"
 
 #. translators: 1: app type, e.g. Software. 2: app name.
-#: src/Admin/ContentHandlers/RepositoryPage.php:700 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:15
+#: src/Admin/ContentHandlers/RepositoryPage.php:702 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:15
 #, php-format
 msgid "Edit %s: %s"
 msgstr "编辑 %s：%s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:726 src/Admin/ContentHandlers/RepositoryPage.php:811
+#: src/Admin/ContentHandlers/RepositoryPage.php:728 src/Admin/ContentHandlers/RepositoryPage.php:813
 msgid "Edit App"
 msgstr "编辑应用"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:829
+#: src/Admin/ContentHandlers/RepositoryPage.php:831
 msgid "Edit App Artifacts"
 msgstr "编辑应用构件"
 
@@ -4972,7 +5011,7 @@ msgstr "编辑器工具栏"
 msgid "Editor view"
 msgstr "编辑器视图"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:178 src/Admin/ContentHandlers/OptionsPage.php:932 templates/admin/contents/options/email/index.php:27 themes/default/templates/pages/auth/forgot-password.php:18
+#: src/Admin/ContentHandlers/AccessControlPage.php:180 src/Admin/ContentHandlers/OptionsPage.php:932 templates/admin/contents/options/email/index.php:27 themes/default/templates/pages/auth/forgot-password.php:18
 #: themes/default/templates/pages/auth/sign-up.php:30 themes/default/templates/pages/purchase.php:73
 msgid "Email"
 msgstr "电子邮件"
@@ -5177,7 +5216,7 @@ msgstr "输入服务 ID"
 msgid "Enter a valid email address, for example you@example.com."
 msgstr "请输入有效的电子邮件地址，例如 you@example.com。"
 
-#: src/HostedApps/Transfers/AppTransferService.php:471 src/Security/Organizations/OrganizationInvitations.php:108
+#: src/HostedApps/Transfers/AppTransferService.php:477 src/Security/Organizations/OrganizationInvitations.php:108
 msgid "Enter a valid email address."
 msgstr "请输入有效的电子邮件地址。"
 
@@ -5189,15 +5228,15 @@ msgstr "请输入有效的电子邮件地址；许可证将发送到该地址。
 msgid "Enter both the license key and the service ID."
 msgstr "请同时输入许可证密钥和服务 ID。"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:859
+#: src/Admin/ContentHandlers/AccessControlPage.php:861
 msgid "Enter description"
 msgstr "输入描述"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:187
+#: src/Admin/ContentHandlers/AccessControlPage.php:189
 msgid "Enter email address"
 msgstr "输入电子邮件地址"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:171 src/Admin/ContentHandlers/AccessControlPage.php:356
+#: src/Admin/ContentHandlers/AccessControlPage.php:173 src/Admin/ContentHandlers/AccessControlPage.php:358
 msgid "Enter full name"
 msgstr "输入全名"
 
@@ -5225,15 +5264,15 @@ msgstr "输入新的属性名称："
 msgid "Enter or paste JSON here…"
 msgstr "在此输入或粘贴 JSON…"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:374
+#: src/Admin/ContentHandlers/AccessControlPage.php:376
 msgid "Enter organization slug"
 msgstr "输入组织别名"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:649
+#: src/Admin/ContentHandlers/AccessControlPage.php:651
 msgid "Enter owner name"
 msgstr "输入所有者名称"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:202
+#: src/Admin/ContentHandlers/AccessControlPage.php:204
 msgid "Enter password"
 msgstr "输入密码"
 
@@ -5241,7 +5280,7 @@ msgstr "输入密码"
 msgid "Enter property name:"
 msgstr "输入属性名称："
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:799
+#: src/Admin/ContentHandlers/AccessControlPage.php:801
 msgid "Enter rest api credential name"
 msgstr "输入 REST API 凭据名称"
 
@@ -5253,12 +5292,12 @@ msgstr "输入角色名称"
 msgid "Enter role slug"
 msgstr "输入角色别名"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:669
+#: src/Admin/ContentHandlers/RepositoryPage.php:671
 #, php-format
 msgid "Enter the %s status"
 msgstr "输入%s状态"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:640
+#: src/Admin/ContentHandlers/RepositoryPage.php:642
 #, php-format
 msgid "Enter the URL of the %s author profile."
 msgstr "输入%s作者主页的 URL。"
@@ -5273,7 +5312,7 @@ msgstr "输入发送到 %s 的验证码。"
 msgid "Enter the maximum number of domains allowed to install this license."
 msgstr "输入允许安装此许可证的最大域名数。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:626
+#: src/Admin/ContentHandlers/RepositoryPage.php:628
 #, php-format
 msgid "Enter the name of the %s author."
 msgstr "输入%s作者的名称。"
@@ -5525,12 +5564,12 @@ msgstr "失败的任务"
 msgid "Failed Jobs (%d)"
 msgstr "失败的任务（%d）"
 
-#: src/HostedApps/HostingController.php:844
+#: src/HostedApps/HostingController.php:885
 #, php-format
 msgid "Failed to %s the files of the %s \"%s\": %s"
 msgstr "无法%s%s“%s”的文件：%s"
 
-#: src/HostedApps/HostingController.php:860
+#: src/HostedApps/HostingController.php:901
 #, php-format
 msgid "Failed to change status for the %s from %s to %s, error: %s"
 msgstr "无法将%s的状态从 %s 更改为 %s，错误：%s"
@@ -5612,7 +5651,7 @@ msgstr "功能："
 msgid "Fetching…"
 msgstr "正在获取…"
 
-#: templates/admin/contents/repository/view.php:306
+#: templates/admin/contents/repository/view.php:308
 msgid "File"
 msgstr "文件"
 
@@ -5813,7 +5852,7 @@ msgstr "禁止访问"
 msgid "Forgot your password?"
 msgstr "忘记密码？"
 
-#: templates/admin/contents/accounts/access-control-form.php:50
+#: templates/admin/contents/accounts/access-control-form.php:51
 msgid "Form fields"
 msgstr "表单字段"
 
@@ -5879,7 +5918,7 @@ msgstr "从 URL"
 msgid "From the application folder, run the command below. It adds the missing key to the .env file and leaves every value already set untouched:"
 msgstr "在应用文件夹中运行以下命令。它会将缺少的密钥添加到 .env 文件，并保持所有已设置的值不变："
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:162 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:59 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:191 src/Email/Templates/Accounts/WelcomeEmail.php:65
+#: src/Admin/ContentHandlers/AccessControlPage.php:164 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:59 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:191 src/Email/Templates/Accounts/WelcomeEmail.php:65
 #: src/Email/Templates/Accounts/WelcomeEmail.php:154
 msgid "Full Name"
 msgstr "全名"
@@ -5937,7 +5976,7 @@ msgstr "生成下载令牌"
 msgid "Generate Download Token for %s"
 msgstr "为 %s 生成下载令牌"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:225
+#: src/Admin/ContentHandlers/AccessControlPage.php:227
 msgid "Generate Password"
 msgstr "生成密码"
 
@@ -6146,7 +6185,7 @@ msgstr "命中"
 msgid "Home"
 msgstr "首页"
 
-#: templates/admin/contents/repository/view.php:432 themes/default/templates/pages/repository/app.php:69
+#: templates/admin/contents/repository/view.php:466 themes/default/templates/pages/repository/app.php:69
 msgid "Homepage"
 msgstr "主页"
 
@@ -6158,7 +6197,7 @@ msgstr "主页 URL"
 msgid "Hosted Application"
 msgstr "托管应用"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:844
+#: src/Admin/ContentHandlers/RepositoryPage.php:846
 msgid "Hosted apps"
 msgstr "托管应用"
 
@@ -6714,7 +6753,7 @@ msgstr "接口和抽象类必须显式绑定。"
 msgid "Internal Server Error"
 msgstr "内部服务器错误"
 
-#: src/Security/RequestController.php:82
+#: src/Security/RequestController.php:83
 #, php-format
 msgid "Internal save method for \"%s\" does not exist."
 msgstr "“%s”的内部保存方法不存在。"
@@ -6723,11 +6762,11 @@ msgstr "“%s”的内部保存方法不存在。"
 msgid "Internal server error: The file exists but cannot be opened or read by the server."
 msgstr "内部服务器错误：文件存在，但服务器无法打开或读取。"
 
-#: src/Security/Actors/ServiceAccount.php:680
+#: src/Security/Actors/ServiceAccount.php:805
 msgid "Invalid API key payload"
 msgstr "API 密钥载荷无效"
 
-#: src/Security/Actors/ServiceAccount.php:669
+#: src/Security/Actors/ServiceAccount.php:794
 msgid "Invalid API key signature"
 msgstr "API 密钥签名无效"
 
@@ -6783,11 +6822,11 @@ msgstr "无效的语法"
 msgid "Invalid URL provided."
 msgstr "提供的 URL 无效。"
 
-#: src/Security/Actors/ServiceAccount.php:692
+#: src/Security/Actors/ServiceAccount.php:817
 msgid "Invalid api key credentials."
 msgstr "API 密钥凭据无效。"
 
-#: src/HostedApps/HostingController.php:409
+#: src/HostedApps/HostingController.php:428
 msgid "Invalid app.json file. JSON could not be parsed."
 msgstr "app.json 文件无效。无法解析 JSON。"
 
@@ -6858,7 +6897,7 @@ msgstr "许可证“%s”无效或已删除。<a href=\"%s\"> <i class=\"ti ti-a
 msgid "Invalid or deleted message. <a href=\"%s\">Go Back</a>"
 msgstr "消息无效或已删除。<a href=\"%s\">返回</a>"
 
-#: src/Security/RequestController.php:147
+#: src/Security/RequestController.php:148
 msgid "Invalid or unsupported permission domain."
 msgstr "权限域无效或不受支持。"
 
@@ -7035,7 +7074,7 @@ msgstr "密钥"
 msgid "Key Prefix"
 msgstr "密钥前缀"
 
-#: templates/admin/contents/repository/view.php:158
+#: templates/admin/contents/repository/view.php:160
 msgid "Key figures"
 msgstr "关键数据"
 
@@ -7071,15 +7110,15 @@ msgstr "管理和客户仪表板、电子邮件及公共页面的语言。用户
 msgid "Language: %1$s (%2$s)."
 msgstr "语言：%1$s（%2$s）。"
 
-#: templates/admin/contents/repository/view.php:253
+#: templates/admin/contents/repository/view.php:255
 msgid "Last 30 days"
 msgstr "最近 30 天"
 
-#: templates/admin/contents/repository/view.php:168
+#: templates/admin/contents/repository/view.php:170
 msgid "Last 30 days against the 30 before"
 msgstr "最近 30 天与之前 30 天相比"
 
-#: templates/admin/contents/repository/view.php:204
+#: templates/admin/contents/repository/view.php:206
 msgid "Last 30 days, by day (UTC)"
 msgstr "最近 30 天，按天（UTC）"
 
@@ -7112,7 +7151,7 @@ msgstr "上次检查 %s"
 msgid "Last log lines:"
 msgstr "最后的日志行："
 
-#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/repository/view.php:399
+#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/repository/view.php:433
 msgid "Last modified"
 msgstr "最后修改"
 
@@ -7179,7 +7218,7 @@ msgstr "允许应用所有者释放其应用许可证已激活的站点"
 msgid "Let app owners transfer their apps to another owner"
 msgstr "允许应用所有者将应用转让给其他所有者"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:381 templates/admin/contents/license/purchase-request.php:104 templates/admin/contents/options/email/templates.php:57 templates/admin/contents/repository/view.php:421
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:381 templates/admin/contents/license/purchase-request.php:104 templates/admin/contents/options/email/templates.php:57 templates/admin/contents/repository/view.php:455
 #: themes/default/templates/pages/repository/app.php:129
 msgid "License"
 msgstr "许可证"
@@ -7398,7 +7437,7 @@ msgstr "该许可证未签发给此应用。"
 msgid "Licensed App"
 msgstr "授权的应用"
 
-#: templates/admin/contents/repository/view.php:193
+#: templates/admin/contents/repository/view.php:195
 msgid "Licensed sites"
 msgstr "已授权站点"
 
@@ -7427,15 +7466,15 @@ msgid "Licensee:"
 msgstr "被许可人："
 
 #: src/Admin/ContentHandlers/LicensePage.php:297 src/Admin/ContentHandlers/LicensePage.php:303 src/Admin/ContentHandlers/LicensePage.php:529 src/Schema/Definitions/LicenseSchema.php:43
-#: templates/admin/contents/repository/view.php:187
+#: templates/admin/contents/repository/view.php:189
 msgid "Licenses"
 msgstr "许可证"
 
-#: templates/admin/contents/repository/view.php:339
+#: templates/admin/contents/repository/view.php:373
 msgid "Licenses and sales"
 msgstr "许可证与销售"
 
-#: templates/admin/contents/repository/view.php:363
+#: templates/admin/contents/repository/view.php:397
 msgid "Licenses issued"
 msgstr "已签发许可证"
 
@@ -7466,6 +7505,10 @@ msgstr "您购买的许可证签发后将显示在此处。验证您的电子邮
 #: themes/default/templates/pages/client/settings.php:69
 msgid "Light or dark colors for the admin and client dashboards. System follows your device's setting."
 msgstr "管理和客户仪表板使用浅色或深色。选择“跟随系统”时与设备的设置保持一致。"
+
+#: templates/admin/contents/accounts/access-control-form.php:249
+msgid "Limit the API key to apps"
+msgstr "将 API 密钥限定到应用"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:566
 msgid "Linked from sign-up, checkout and the public pages."
@@ -7615,7 +7658,7 @@ msgstr "生成新的绕行链接？之前的链接将失效；此浏览器保留
 msgid "Make sure the scheduler runs (see \"Scheduler\"), or use \"Check now\" on the Updates page."
 msgstr "请确保调度器正在运行（参见“调度器”），或在“更新”页面上使用“立即检查”。"
 
-#: src/Security/Actors/ServiceAccount.php:656
+#: src/Security/Actors/ServiceAccount.php:781
 msgid "Malformed API key"
 msgstr "格式错误的 API 密钥"
 
@@ -7635,7 +7678,7 @@ msgstr "格式错误的下载令牌。"
 msgid "Manage"
 msgstr "管理"
 
-#: templates/admin/contents/accounts/access-control-form.php:250
+#: templates/admin/contents/accounts/access-control-form.php:294
 msgid "Manage Roles & Permissions"
 msgstr "管理角色和权限"
 
@@ -7648,7 +7691,7 @@ msgstr "管理 <a href=\"%s\">%s</a> 的所有可分发构件"
 msgid "Manage applications, licenses and the installation from the terminal."
 msgstr "从终端管理应用、许可证和安装。"
 
-#: templates/admin/contents/repository/view.php:280
+#: templates/admin/contents/repository/view.php:282
 msgid "Manage artifacts"
 msgstr "管理构件"
 
@@ -7657,11 +7700,11 @@ msgstr "管理构件"
 msgid "Manage other distributable artifacts for this %s <a href=\"%s\">here</a>"
 msgstr "<a href=\"%2$s\">在此</a>管理此%1$s的其他可分发构件"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:117
+#: src/Admin/ContentHandlers/AccessControlPage.php:119
 msgid "Manage users"
 msgstr "管理用户"
 
-#: templates/admin/contents/repository/view.php:456
+#: templates/admin/contents/repository/view.php:490
 msgid "Manifest"
 msgstr "清单"
 
@@ -7738,39 +7781,39 @@ msgstr "每个客户在一分钟内允许的最大 API 请求数。"
 msgid "Maximum number of apps per page."
 msgstr "每页最大应用数。"
 
-#: templates/admin/contents/repository/view.php:222
+#: templates/admin/contents/repository/view.php:224
 msgid "Measure"
 msgstr "指标"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:501
+#: src/Admin/ContentHandlers/AccessControlPage.php:503
 msgid "Member"
 msgstr "成员"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:510
+#: src/Admin/ContentHandlers/AccessControlPage.php:512
 msgid "Member Name"
 msgstr "成员名称"
 
-#: templates/admin/contents/accounts/access-control-form.php:192
+#: templates/admin/contents/accounts/access-control-form.php:193
 msgid "Member Since:"
 msgstr "成员加入时间："
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:528
+#: src/Admin/ContentHandlers/AccessControlPage.php:530
 msgid "Member Status"
 msgstr "成员状态"
 
-#: templates/admin/contents/accounts/access-control-form.php:167
+#: templates/admin/contents/accounts/access-control-form.php:168
 msgid "Member avatar"
 msgstr "成员头像"
 
-#: templates/admin/contents/accounts/access-control-form.php:182
+#: templates/admin/contents/accounts/access-control-form.php:183
 msgid "Member details"
 msgstr "成员详情"
 
-#: src/Security/RequestController.php:526
+#: src/Security/RequestController.php:569
 msgid "Member must have a valid role."
 msgstr "成员必须具有有效的角色。"
 
-#: src/Security/RequestController.php:582
+#: src/Security/RequestController.php:625
 msgid "Member saved successfully."
 msgstr "成员保存成功。"
 
@@ -7911,11 +7954,11 @@ msgstr "缺少目录：%s（%s）"
 msgid "Missing or invalid cache probe token."
 msgstr "缺少或无效的缓存探测令牌。"
 
-#: src/Security/RequestController.php:786 src/Security/RequestController.php:829
+#: src/Security/RequestController.php:829 src/Security/RequestController.php:872
 msgid "Missing parameter \"search\"."
 msgstr "缺少参数“search”。"
 
-#: src/HostedApps/HostingController.php:439 src/HostedApps/HostingController.php:527
+#: src/HostedApps/HostingController.php:458 src/HostedApps/HostingController.php:550
 #, php-format
 msgid "Missing required parameters: %s"
 msgstr "缺少必填参数：%s"
@@ -7937,8 +7980,8 @@ msgstr "模块详情"
 msgid "Modules"
 msgstr "模块"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:926 src/Admin/ContentHandlers/RepositoryPage.php:753 src/ClientDashboard/ContentHandlers/AppsPage.php:383 src/Schema/Definitions/MonetizationSchema.php:30
-#: templates/admin/contents/options/email/templates.php:61 templates/admin/contents/repository/view.php:341
+#: src/Admin/ContentHandlers/OptionsPage.php:926 src/Admin/ContentHandlers/RepositoryPage.php:755 src/ClientDashboard/ContentHandlers/AppsPage.php:383 src/Schema/Definitions/MonetizationSchema.php:30
+#: templates/admin/contents/options/email/templates.php:61 templates/admin/contents/repository/view.php:375
 msgid "Monetization"
 msgstr "变现"
 
@@ -7986,7 +8029,7 @@ msgstr "变现已更新"
 msgid "Monetizations"
 msgstr "变现"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:823
+#: src/Admin/ContentHandlers/RepositoryPage.php:825
 msgid "Monetize App"
 msgstr "应用变现"
 
@@ -8017,9 +8060,15 @@ msgstr "将 %s 移到回收站？它将不再提供，并会在一段时间后�
 msgid "Move email provider secrets from the database to the .env file"
 msgstr "将邮件服务商的密钥从数据库移到 .env 文件"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:364 themes/default/templates/pages/client/app.php:374 themes/default/templates/pages/client/app.php:377
+#: src/Admin/ContentHandlers/RepositoryPage.php:365 themes/default/templates/pages/client/app.php:374 themes/default/templates/pages/client/app.php:377
 msgid "Move to trash"
 msgstr "移到回收站"
+
+#. translators: 1: previous owner ID, 2: new owner ID
+#: src/HostedApps/AppActivityLog.php:202
+#, php-format
+msgid "Moved the app from owner #%1$s to owner #%2$s."
+msgstr "将应用从所有者 #%1$s 移交给所有者 #%2$s。"
 
 #: templates/admin/contents/options/email/editor.php:262
 msgid "Muted Text"
@@ -8041,7 +8090,7 @@ msgstr "我的购买"
 msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "通过同一个抽象层支持 MySQL、MariaDB、PostgreSQL 和 SQLite。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:595 src/ClientDashboard/ContentHandlers/AppsPage.php:344 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
+#: src/Admin/ContentHandlers/RepositoryPage.php:597 src/ClientDashboard/ContentHandlers/AppsPage.php:344 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
 #: themes/default/templates/pages/client/app-new.php:29 themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
 msgid "Name"
 msgstr "名称"
@@ -8097,7 +8146,7 @@ msgstr "需要应用 %s"
 msgid "Network Error"
 msgstr "网络错误"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/repository/view.php:73
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/repository/view.php:75
 msgid "Never"
 msgstr "从不"
 
@@ -8258,7 +8307,7 @@ msgstr "无法启动 PHP 命令行程序（proc_open 可能已被禁用）。"
 msgid "No account?"
 msgstr "没有账户？"
 
-#: src/HostedApps/Transfers/AppTransferService.php:593
+#: src/HostedApps/Transfers/AppTransferService.php:599
 msgid "No active account or organization matches this recipient. Check the email address or organization slug; they need an account here before an app can be transferred to them."
 msgstr "没有与此接收方匹配的有效账户或组织。请检查电子邮件地址或组织 slug；对方需要先在此拥有账户才能接收应用。"
 
@@ -8326,6 +8375,10 @@ msgstr "未找到群发消息。"
 #: assets/js/admin/apps-uploader.js:1591
 msgid "No changes detected"
 msgstr "未检测到更改"
+
+#: templates/admin/contents/repository/view.php:344
+msgid "No changes have been recorded for this app yet."
+msgstr "此应用尚无变更记录。"
 
 #: src/Environments/Application/Update/PackageVerifier.php:77
 #, php-format
@@ -8462,7 +8515,7 @@ msgstr "未找到变现提供商"
 msgid "No name"
 msgstr "无名称"
 
-#: src/Security/Actors/ServiceAccount.php:280
+#: src/Security/Actors/ServiceAccount.php:288
 msgid "No new API key data available."
 msgstr "没有新的 API 密钥数据。"
 
@@ -8515,7 +8568,7 @@ msgstr "未配置发行签名密钥，因此无法验证任何软件包。"
 msgid "No repository is registered for the app type \"%s\"."
 msgstr "没有为应用类型“%s”注册存储库。"
 
-#: templates/admin/contents/repository/view.php:257
+#: templates/admin/contents/repository/view.php:259
 msgid "No requests for this app in the last 30 days."
 msgstr "最近 30 天没有此应用的请求。"
 
@@ -8591,7 +8644,7 @@ msgstr "没有与“%s”匹配的主题。"
 msgid "No third-party extensions or themes are installed."
 msgstr "未安装任何第三方扩展或主题。"
 
-#: templates/admin/contents/repository/view.php:211
+#: templates/admin/contents/repository/view.php:213
 msgid "No traffic in the last 30 days"
 msgstr "最近 30 天没有流量"
 
@@ -8621,7 +8674,7 @@ msgstr "无法从“%s”生成有效的别名。"
 msgid "No, Cancel"
 msgstr "不，取消"
 
-#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/repository/view.php:408
+#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/repository/view.php:442
 msgid "None"
 msgstr "无"
 
@@ -8641,7 +8694,7 @@ msgstr "未提供"
 msgid "None registered"
 msgstr "未注册"
 
-#: templates/admin/contents/repository/view.php:288
+#: templates/admin/contents/repository/view.php:290
 msgid "None uploaded"
 msgstr "未上传"
 
@@ -8719,7 +8772,7 @@ msgstr "未报告"
 msgid "Not set"
 msgstr "未设置"
 
-#: src/Background/BackgroundSetup.php:160 templates/admin/contents/repository/view.php:354
+#: src/Background/BackgroundSetup.php:160 templates/admin/contents/repository/view.php:388
 msgid "Not set up"
 msgstr "未设置"
 
@@ -8771,7 +8824,7 @@ msgstr "此处尚未托管任何内容。"
 msgid "Nothing is saved until the connection works."
 msgstr "在连接成功之前不会保存任何内容。"
 
-#: templates/admin/contents/repository/view.php:301
+#: templates/admin/contents/repository/view.php:303
 msgid "Nothing is stored for this app yet."
 msgstr "此应用尚未存储任何内容。"
 
@@ -8843,7 +8896,7 @@ msgstr "对象"
 msgid "Occurred At"
 msgstr "发生时间"
 
-#: templates/admin/contents/repository/view.php:352
+#: templates/admin/contents/repository/view.php:386
 msgid "Off"
 msgstr "关闭"
 
@@ -8884,7 +8937,7 @@ msgstr "已提供给 %1$s，有效期至 %2$s。除非对方接受，应用仍�
 msgid "Offered to you"
 msgstr "向您提供的转让"
 
-#: templates/admin/contents/repository/view.php:350
+#: templates/admin/contents/repository/view.php:384
 msgid "On"
 msgstr "开启"
 
@@ -8921,7 +8974,7 @@ msgstr "只有已停用的许可证才能重新激活。"
 msgid "Only a suspended license can be unsuspended."
 msgstr "只有已暂停的许可证才能取消暂停。"
 
-#: src/HostedApps/HostingController.php:815
+#: src/HostedApps/HostingController.php:850
 msgid "Only a system administrator can suspend an app."
 msgstr "只有系统管理员可以暂停应用。"
 
@@ -9115,15 +9168,15 @@ msgstr "组织邀请"
 msgid "Organization Member Removed"
 msgstr "组织成员已移除"
 
-#: src/Schema/Definitions/OrganizationMembersSchema.php:30 templates/admin/contents/accounts/access-control-form.php:153
+#: src/Schema/Definitions/OrganizationMembersSchema.php:30 templates/admin/contents/accounts/access-control-form.php:154
 msgid "Organization Members"
 msgstr "组织成员"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:347 src/Admin/ContentHandlers/AccessControlPage.php:360 src/Admin/ContentHandlers/AccessControlPage.php:471 src/Admin/ContentHandlers/AccessControlPage.php:480
+#: src/Admin/ContentHandlers/AccessControlPage.php:349 src/Admin/ContentHandlers/AccessControlPage.php:362 src/Admin/ContentHandlers/AccessControlPage.php:473 src/Admin/ContentHandlers/AccessControlPage.php:482
 msgid "Organization Name"
 msgstr "组织名称"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:366 src/Admin/ContentHandlers/AccessControlPage.php:376 src/Admin/ContentHandlers/AccessControlPage.php:486 src/Admin/ContentHandlers/AccessControlPage.php:495
+#: src/Admin/ContentHandlers/AccessControlPage.php:368 src/Admin/ContentHandlers/AccessControlPage.php:378 src/Admin/ContentHandlers/AccessControlPage.php:488 src/Admin/ContentHandlers/AccessControlPage.php:497
 msgid "Organization Slug"
 msgstr "组织别名"
 
@@ -9131,7 +9184,7 @@ msgstr "组织别名"
 msgid "Organization name"
 msgstr "组织名称"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:892 src/Admin/ContentHandlers/AccessControlPage.php:931 src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/AccessControlPage.php:996
+#: src/Admin/ContentHandlers/AccessControlPage.php:919 src/Admin/ContentHandlers/AccessControlPage.php:958 src/Admin/ContentHandlers/AccessControlPage.php:959 src/Admin/ContentHandlers/AccessControlPage.php:1023
 #: src/ClientDashboard/ContentHandlers/OrganizationsPage.php:59 src/Schema/Definitions/OrganizationsSchema.php:18
 msgid "Organizations"
 msgstr "组织"
@@ -9167,23 +9220,23 @@ msgstr "覆盖"
 msgid "Owned by %s."
 msgstr "所有者：%s。"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:806 src/Admin/ContentHandlers/RepositoryPage.php:653 templates/admin/contents/repository/view.php:407
+#: src/Admin/ContentHandlers/AccessControlPage.php:808 src/Admin/ContentHandlers/RepositoryPage.php:655 templates/admin/contents/repository/view.php:441
 msgid "Owner"
 msgstr "所有者"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:640
+#: src/Admin/ContentHandlers/AccessControlPage.php:642
 msgid "Owner Name"
 msgstr "所有者名称"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:654
+#: src/Admin/ContentHandlers/AccessControlPage.php:656
 msgid "Owner Subject"
 msgstr "所有者主体"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:668 src/Admin/ContentHandlers/AccessControlPage.php:821
+#: src/Admin/ContentHandlers/AccessControlPage.php:670 src/Admin/ContentHandlers/AccessControlPage.php:823
 msgid "Owner Type"
 msgstr "所有者类型"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:924 src/Schema/Definitions/OwnersSchema.php:18
+#: src/Admin/ContentHandlers/AccessControlPage.php:951 src/Schema/Definitions/OwnersSchema.php:18
 msgid "Owners"
 msgstr "所有者"
 
@@ -9243,7 +9296,7 @@ msgstr "PHP 无法写入 %s；这些文件归其他用户所有。"
 msgid "PNG, JPEG or WebP, up to %1$d KB, between %2$d and %3$d pixels per side. A square image looks best."
 msgstr "PNG、JPEG 或 WebP，不超过 %1$d KB，每边 %2$d 到 %3$d 像素。正方形图片效果最佳。"
 
-#: templates/admin/contents/repository/view.php:287 templates/admin/contents/repository/view.php:317
+#: templates/admin/contents/repository/view.php:289 templates/admin/contents/repository/view.php:319
 msgid "Package"
 msgstr "软件包"
 
@@ -9259,7 +9312,7 @@ msgstr "软件包签名"
 msgid "Package Signing Key"
 msgstr "软件包签名密钥"
 
-#: templates/admin/contents/repository/view.php:278
+#: templates/admin/contents/repository/view.php:280
 msgid "Package and artifacts"
 msgstr "软件包和构件"
 
@@ -9275,7 +9328,7 @@ msgstr "软件包下载"
 msgid "Package signing key"
 msgstr "软件包签名密钥"
 
-#: templates/admin/contents/repository/view.php:403
+#: templates/admin/contents/repository/view.php:437
 msgid "Package uploaded"
 msgstr "软件包上传时间"
 
@@ -9420,7 +9473,7 @@ msgstr "通行密钥登录已取消。"
 msgid "Passkeys"
 msgstr "通行密钥"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:193 src/Cache/Adapters/RedisCacheAdapter.php:437 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
+#: src/Admin/ContentHandlers/AccessControlPage.php:195 src/Cache/Adapters/RedisCacheAdapter.php:437 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
 #: themes/default/templates/pages/auth/sign-in.php:29 themes/default/templates/pages/auth/sign-up.php:34 themes/default/templates/pages/client/security.php:32
 msgid "Password"
 msgstr "密码"
@@ -9437,11 +9490,11 @@ msgstr "密码重置"
 msgid "Password accepted. Complete the additional verification to sign in."
 msgstr "密码已通过。请完成附加验证以登录。"
 
-#: src/Security/RequestController.php:249
+#: src/Security/RequestController.php:250
 msgid "Password exceeds maximum length."
 msgstr "密码超过最大长度。"
 
-#: src/Security/RequestController.php:245
+#: src/Security/RequestController.php:246
 msgid "Password mismatch, please check and try again."
 msgstr "密码不匹配，请检查后重试。"
 
@@ -9626,31 +9679,31 @@ msgid "Please paste or type some JSON."
 msgstr "请粘贴或输入一些 JSON。"
 
 #: src/Auth/ActionHandlers/AuthManagement.php:646 src/ClientDashboard/ActionHandlers/AccountManagement.php:132 src/Environments/Application/Auth/WebIdentityProvider.php:243 src/Security/Authentication/UserAuthenticator.php:54
-#: src/Security/RequestController.php:200
+#: src/Security/RequestController.php:201
 msgid "Please provide a valid email address."
 msgstr "请提供有效的电子邮件地址。"
 
-#: src/Security/RequestController.php:427
+#: src/Security/RequestController.php:470
 msgid "Please provide a valid organization name."
 msgstr "请提供有效的组织名称。"
 
-#: src/Security/RequestController.php:665
+#: src/Security/RequestController.php:708
 msgid "Please provide a valid resource owner name."
 msgstr "请提供有效的资源所有者名称。"
 
-#: src/Security/RequestController.php:646
+#: src/Security/RequestController.php:689
 msgid "Please provide a valid resource owner type."
 msgstr "请提供有效的资源所有者类型。"
 
-#: src/Security/RequestController.php:329
+#: src/Security/RequestController.php:330
 msgid "Please provide a valid service account display name."
 msgstr "请提供有效的服务账户显示名称。"
 
-#: src/Security/RequestController.php:634
+#: src/Security/RequestController.php:677
 msgid "Please provide a valid subject_id."
 msgstr "请提供有效的 subject_id。"
 
-#: src/Security/RequestController.php:254
+#: src/Security/RequestController.php:255
 msgid "Please provide new user passwords."
 msgstr "请提供新的用户密码。"
 
@@ -9662,7 +9715,7 @@ msgstr "请提供 X-Download-Token 标头的值"
 msgid "Please provide the license ID in the request parameter."
 msgstr "请在请求参数中提供许可证 ID。"
 
-#: src/Security/RequestController.php:63 src/Security/RequestController.php:129
+#: src/Security/RequestController.php:64 src/Security/RequestController.php:130
 msgid "Please provide the security entity."
 msgstr "请提供安全实体。"
 
@@ -9670,7 +9723,7 @@ msgstr "请提供安全实体。"
 msgid "Please select a file to upload."
 msgstr "请选择要上传的文件。"
 
-#: src/Security/RequestController.php:348
+#: src/Security/RequestController.php:349
 msgid "Please select a role for this service account"
 msgstr "请为此服务账户选择一个角色"
 
@@ -9690,11 +9743,11 @@ msgstr "请选择或拖放一个 JSON 文件。"
 msgid "Please upload an image."
 msgstr "请上传图片。"
 
-#: src/HostedApps/HostingController.php:382
+#: src/HostedApps/HostingController.php:401
 msgid "Please upload app.json file using \"app_json_file\" key in your file parameter."
 msgstr "请在文件参数中使用“app_json_file”键上传 app.json 文件。"
 
-#: src/HostedApps/HostingController.php:649
+#: src/HostedApps/HostingController.php:674
 msgid "Please upload the artifact file using \"artifact_file\" as file parameter key."
 msgstr "请使用“artifact_file”作为文件参数键上传构件文件。"
 
@@ -9828,7 +9881,7 @@ msgstr "定价层级"
 msgid "Pricing tier deleted successfully."
 msgstr "定价层级删除成功。"
 
-#: templates/admin/contents/repository/view.php:359
+#: templates/admin/contents/repository/view.php:393
 msgid "Pricing tiers"
 msgstr "价格层级"
 
@@ -9893,7 +9946,7 @@ msgstr "立即在此请求中处理排队的任务（最多 20 秒）？"
 msgid "Processed %d job(s); %d still pending."
 msgstr "已处理 %d 个任务；%d 个仍待处理。"
 
-#: templates/admin/contents/accounts/access-control-form.php:142
+#: templates/admin/contents/accounts/access-control-form.php:143
 msgid "Processing"
 msgstr "处理中"
 
@@ -9961,7 +10014,7 @@ msgstr "清理许可证元数据"
 msgid "Public Download URL"
 msgstr "公开下载 URL"
 
-#: templates/admin/contents/repository/view.php:443
+#: templates/admin/contents/repository/view.php:477
 msgid "Public download URL"
 msgstr "公开下载 URL"
 
@@ -10089,11 +10142,11 @@ msgstr "队列工作进程（smliser queue work）"
 msgid "Quota Exceeded"
 msgstr "超出配额"
 
-#: themes/default/templates/pages/home.php:48
+#: src/HostedApps/AppActivityLog.php:250 themes/default/templates/pages/home.php:48
 msgid "REST API"
 msgstr "REST API"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:915
+#: src/Admin/ContentHandlers/AccessControlPage.php:942
 msgid "REST API Service Accounts"
 msgstr "REST API 服务账户"
 
@@ -10196,7 +10249,7 @@ msgstr "推荐"
 msgid "Recommended: %s"
 msgstr "推荐：%s"
 
-#: templates/admin/contents/repository/view.php:386
+#: templates/admin/contents/repository/view.php:420
 msgid "Record"
 msgstr "记录"
 
@@ -10426,6 +10479,18 @@ msgstr "重命名键"
 msgid "Rename or replace"
 msgstr "重命名或替换"
 
+#. translators: 1: previous file name, 2: new file name
+#: src/HostedApps/AppActivityLog.php:214
+#, php-format
+msgid "Renamed the artifact %1$s to %2$s."
+msgstr "将构件 %1$s 重命名为 %2$s。"
+
+#. translators: 1: previous slug, 2: new slug
+#: src/HostedApps/AppActivityLog.php:204
+#, php-format
+msgid "Renamed the slug from %1$s to %2$s."
+msgstr "将 slug 从 %1$s 改为 %2$s。"
+
 #: src/ClientDashboard/ActionHandlers/OrganizationActions.php:219 assets/js/admin/repository-browser.js:940
 #, php-format, javascript-format
 msgid "Renamed to %s."
@@ -10470,6 +10535,18 @@ msgstr "已替换 %s/（旧副本位于 %s/%s/）。"
 msgid "Replaced the %s \"%s\" %s with %s."
 msgstr "已将%s“%s”%s替换为 %s。"
 
+#. translators: %s: file name
+#: src/HostedApps/AppActivityLog.php:212
+#, php-format
+msgid "Replaced the artifact %s."
+msgstr "替换了构件 %s。"
+
+#. translators: %s: version
+#: src/HostedApps/AppActivityLog.php:195
+#, php-format
+msgid "Replaced the package of version %s."
+msgstr "替换了版本 %s 的软件包。"
+
 #: themes/default/templates/pages/client/app.php:146
 msgid "Replaces the app's manifest."
 msgstr "替换应用的清单。"
@@ -10490,8 +10567,8 @@ msgstr "报告已生成并复制。请将其粘贴到您的支持请求中。"
 msgid "Report generated. Press Ctrl+C (Cmd+C) to copy the selected text."
 msgstr "报告已生成。按 Ctrl+C（Cmd+C）复制所选文本。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:84 src/Admin/ContentHandlers/RepositoryPage.php:145 src/Admin/ContentHandlers/RepositoryPage.php:146 src/Admin/ContentHandlers/RepositoryPage.php:189
-#: src/Admin/ContentHandlers/RepositoryPage.php:190 src/Admin/ContentHandlers/RepositoryPage.php:457 src/Admin/ContentHandlers/RepositoryPage.php:710 src/Admin/ContentHandlers/RepositoryPage.php:843
+#: src/Admin/ContentHandlers/RepositoryPage.php:85 src/Admin/ContentHandlers/RepositoryPage.php:146 src/Admin/ContentHandlers/RepositoryPage.php:147 src/Admin/ContentHandlers/RepositoryPage.php:190
+#: src/Admin/ContentHandlers/RepositoryPage.php:191 src/Admin/ContentHandlers/RepositoryPage.php:459 src/Admin/ContentHandlers/RepositoryPage.php:712 src/Admin/ContentHandlers/RepositoryPage.php:845
 #: src/HostedApps/ContentHandlers/RepositoryPages.php:112 templates/admin/contents/repository/index.php:28 templates/admin/contents/repository/index.php:29 templates/admin/contents/repository/upload.php:20
 #: themes/default/templates/pages/repository/app.php:30 themes/default/templates/pages/repository/downloads.php:25 themes/default/templates/partials/header.php:12
 msgid "Repository"
@@ -10513,7 +10590,7 @@ msgstr "存储库名称"
 msgid "Repository URL Prefix"
 msgstr "存储库 URL 前缀"
 
-#: templates/admin/contents/repository/view.php:147
+#: templates/admin/contents/repository/view.php:149
 msgid "Repository page"
 msgstr "存储库页面"
 
@@ -10569,7 +10646,7 @@ msgstr "请求成功，但没有响应消息。"
 msgid "Request-scoped"
 msgstr "请求范围"
 
-#: templates/admin/contents/repository/view.php:252
+#: templates/admin/contents/repository/view.php:254
 msgid "Requests by kind"
 msgstr "按类型的请求"
 
@@ -10652,7 +10729,7 @@ msgstr "未找到资源"
 msgid "Resource Owner Not Found"
 msgstr "未找到资源所有者"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:893 src/Admin/ContentHandlers/AccessControlPage.php:923 src/Admin/ContentHandlers/AccessControlPage.php:990
+#: src/Admin/ContentHandlers/AccessControlPage.php:920 src/Admin/ContentHandlers/AccessControlPage.php:950 src/Admin/ContentHandlers/AccessControlPage.php:1017
 msgid "Resource Owners"
 msgstr "资源所有者"
 
@@ -10664,7 +10741,7 @@ msgstr "资源所有者"
 msgid "Resource owners are individual users or organizations that own or host resources in this repository."
 msgstr "资源所有者是在此存储库中拥有或托管资源的个人用户或组织。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:357 themes/default/templates/pages/client/app.php:342
+#: src/Admin/ContentHandlers/RepositoryPage.php:358 themes/default/templates/pages/client/app.php:342
 msgid "Restore"
 msgstr "恢复"
 
@@ -10809,7 +10886,7 @@ msgstr "角色预设"
 msgid "Role slug must be set"
 msgstr "必须设置角色 slug"
 
-#: templates/admin/contents/accounts/access-control-form.php:185
+#: templates/admin/contents/accounts/access-control-form.php:186
 msgid "Role:"
 msgstr "角色："
 
@@ -11042,7 +11119,7 @@ msgstr "SQLite 探测写入失败。"
 msgid "SSL: encrypted from the start, usually port 465. STARTTLS: upgrades a plain connection, usually port 587 or 25. TLS: SSL on port 465, STARTTLS on any other port."
 msgstr "SSL：从一开始即加密，通常为 465 端口。STARTTLS：将普通连接升级为加密连接，通常为 587 或 25 端口。TLS：465 端口使用 SSL，其他端口使用 STARTTLS。"
 
-#: templates/admin/contents/accounts/access-control-form.php:270 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:49
+#: templates/admin/contents/accounts/access-control-form.php:314 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:49
 #: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/core.js:1430
 #: assets/js/admin/json-editor.js:956
 msgid "Save"
@@ -11065,7 +11142,7 @@ msgstr "保存许可证"
 msgid "Save Template"
 msgstr "保存模板"
 
-#: templates/admin/contents/accounts/access-control-form.php:268 templates/admin/contents/options/index.php:68 templates/admin/contents/options/routing.php:59 themes/default/templates/pages/client/app.php:149
+#: templates/admin/contents/accounts/access-control-form.php:312 templates/admin/contents/options/index.php:68 templates/admin/contents/options/routing.php:59 themes/default/templates/pages/client/app.php:149
 msgid "Save changes"
 msgstr "保存更改"
 
@@ -11088,6 +11165,10 @@ msgstr "保存个人资料"
 #: src/Console/Commands/CompletionCommand.php:88
 msgid "Save the script to this file instead of printing it."
 msgstr "将脚本保存到此文件，而不是输出。"
+
+#: templates/admin/contents/accounts/access-control-form.php:254
+msgid "Save the service account first; then you can limit its API key to some of its owner's apps."
+msgstr "请先保存服务账户，然后才能将其 API 密钥限定到所有者的部分应用。"
 
 #: src/Environments/Application/Installation/InstallerPage.php:82
 msgid "Save the site address"
@@ -11208,7 +11289,7 @@ msgstr "搜索许可证"
 msgid "Search Messages"
 msgstr "搜索消息"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:149 src/Admin/ContentHandlers/RepositoryPage.php:799 templates/admin/contents/repository/index.php:133
+#: src/Admin/ContentHandlers/RepositoryPage.php:150 src/Admin/ContentHandlers/RepositoryPage.php:801 templates/admin/contents/repository/index.php:133
 msgid "Search Repository"
 msgstr "搜索存储库"
 
@@ -11320,7 +11401,7 @@ msgstr "查看价格"
 msgid "See your license"
 msgstr "查看您的许可证"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:393
+#: src/Admin/ContentHandlers/AccessControlPage.php:395
 msgid "Select Organization Status"
 msgstr "选择组织状态"
 
@@ -11389,7 +11470,7 @@ msgstr "选择要删除的购买请求。"
 msgid "Selected file"
 msgstr "所选文件"
 
-#: templates/admin/contents/repository/view.php:347
+#: templates/admin/contents/repository/view.php:381
 msgid "Selling"
 msgstr "销售"
 
@@ -11750,15 +11831,19 @@ msgstr "服务器无法访问（DNS 或连接被拒绝）。"
 msgid "Server workers are not available on Windows."
 msgstr "Windows 上不支持服务器工作进程。"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:721
+#: src/Admin/ContentHandlers/AccessControlPage.php:723
 msgid "Service Account"
 msgstr "服务账户"
+
+#: src/Schema/Definitions/ServiceAccountAppsSchema.php:29
+msgid "Service Account Apps"
+msgstr "服务账户应用"
 
 #: templates/admin/contents/accounts/index.php:162
 msgid "Service Account Usage"
 msgstr "服务账户使用情况"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:894 src/Admin/ContentHandlers/AccessControlPage.php:916 src/Admin/ContentHandlers/AccessControlPage.php:984 src/Schema/Definitions/ServiceAccountsSchema.php:27
+#: src/Admin/ContentHandlers/AccessControlPage.php:921 src/Admin/ContentHandlers/AccessControlPage.php:943 src/Admin/ContentHandlers/AccessControlPage.php:1011 src/Schema/Definitions/ServiceAccountsSchema.php:27
 msgid "Service Accounts"
 msgstr "服务账户"
 
@@ -11771,7 +11856,11 @@ msgstr "服务 ID"
 msgid "Service Unavailable"
 msgstr "服务不可用"
 
-#: src/Security/Actors/ServiceAccount.php:700
+#: src/HostedApps/AppActivityLog.php:232
+msgid "Service account"
+msgstr "服务账户"
+
+#: src/Security/Actors/ServiceAccount.php:825
 msgid "Service account not active"
 msgstr "服务账户未激活"
 
@@ -12027,11 +12116,11 @@ msgstr "站点地图"
 msgid "Sites"
 msgstr "站点"
 
-#: templates/admin/contents/repository/view.php:378
+#: templates/admin/contents/repository/view.php:412
 msgid "Sites activated"
 msgstr "已激活站点"
 
-#: templates/admin/contents/repository/view.php:195
+#: templates/admin/contents/repository/view.php:197
 msgid "Sites activated on its licenses"
 msgstr "在其许可证上激活的站点"
 
@@ -12039,7 +12128,7 @@ msgstr "在其许可证上激活的站点"
 msgid "Sites:"
 msgstr "站点："
 
-#: templates/admin/contents/repository/view.php:307
+#: templates/admin/contents/repository/view.php:309
 msgid "Size"
 msgstr "大小"
 
@@ -12099,7 +12188,7 @@ msgstr "保存数据时出错。"
 msgid "Something went wrong!"
 msgstr "出错了！"
 
-#: src/HostedApps/HostingController.php:103
+#: src/HostedApps/HostingController.php:110
 msgid "Sorry there is no app matching the provided slug or ID."
 msgstr "抱歉，没有与所提供的 slug 或 ID 匹配的应用。"
 
@@ -12187,8 +12276,8 @@ msgstr "状态"
 msgid "Statistics"
 msgstr "统计"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:240 src/Admin/ContentHandlers/AccessControlPage.php:382 src/Admin/ContentHandlers/AccessControlPage.php:517 src/Admin/ContentHandlers/AccessControlPage.php:683
-#: src/Admin/ContentHandlers/AccessControlPage.php:836 src/Admin/ContentHandlers/LicensePage.php:399 src/Admin/ContentHandlers/RepositoryPage.php:668 templates/admin/contents/accounts/owners.php:55
+#: src/Admin/ContentHandlers/AccessControlPage.php:242 src/Admin/ContentHandlers/AccessControlPage.php:384 src/Admin/ContentHandlers/AccessControlPage.php:519 src/Admin/ContentHandlers/AccessControlPage.php:685
+#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:399 src/Admin/ContentHandlers/RepositoryPage.php:670 templates/admin/contents/accounts/owners.php:55
 #: templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59 templates/admin/contents/options/email/templates.php:100
 #: templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144 themes/default/templates/pages/client/app-license.php:129
 #: themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:334 themes/default/templates/pages/client/app.php:360 themes/default/templates/pages/client/licenses.php:41
@@ -12196,7 +12285,7 @@ msgstr "统计"
 msgid "Status"
 msgstr "状态"
 
-#: src/HostedApps/HostingController.php:803
+#: src/HostedApps/HostingController.php:838
 #, php-format
 msgid "Status is already \"%s\"."
 msgstr "状态已经是“%s”。"
@@ -12209,7 +12298,7 @@ msgstr "状态已刷新。"
 msgid "Status:"
 msgstr "状态："
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:88
+#: src/Admin/ContentHandlers/RepositoryPage.php:89
 #, php-format
 msgid "Status: %s"
 msgstr "状态：%s"
@@ -12226,7 +12315,7 @@ msgstr "商店服务账户"
 msgid "Store theme authors as a name and a profile URL"
 msgstr "以名称和个人资料 URL 的形式存储主题作者"
 
-#: templates/admin/contents/repository/view.php:295
+#: templates/admin/contents/repository/view.php:297
 msgid "Stored in all"
 msgstr "总存储"
 
@@ -12334,6 +12423,10 @@ msgstr "存储服务账户。"
 msgid "Stores short-lived authentication and factor-enrollment challenges."
 msgstr "存储短期有效的身份验证和因素注册质询。"
 
+#: src/Schema/Definitions/ServiceAccountAppsSchema.php:33
+msgid "Stores the apps a service account API key is limited to."
+msgstr "存储服务账户 API 密钥所限定的应用。"
+
 #: src/Schema/Definitions/LicenseActivationsSchema.php:32
 msgid "Stores the domains each license is activated on."
 msgstr "存储每个许可证所激活的域名。"
@@ -12395,7 +12488,7 @@ msgstr "身份验证成功。"
 msgid "Sucessfully deleted."
 msgstr "删除成功。"
 
-#: templates/admin/contents/repository/view.php:438 themes/default/templates/pages/repository/app.php:73
+#: templates/admin/contents/repository/view.php:472 themes/default/templates/pages/repository/app.php:73
 msgid "Support"
 msgstr "支持"
 
@@ -12471,7 +12564,7 @@ msgstr "切换失败，请重试。"
 msgid "Switching to a different plan."
 msgstr "正在切换到其他方案。"
 
-#: templates/admin/contents/options/email/templates.php:63
+#: src/HostedApps/AppActivityLog.php:233 src/HostedApps/AppActivityLog.php:237 templates/admin/contents/options/email/templates.php:63
 msgid "System"
 msgstr "系统"
 
@@ -12872,17 +12965,17 @@ msgstr "主题“%2$s”的 %1$s 需要“%3$s”。"
 msgid "The %s was changed or deleted while renaming it. Reload it and try again."
 msgstr "重命名期间%s已被更改或删除。请重新加载后重试。"
 
-#: src/HostedApps/HostingController.php:708
+#: src/HostedApps/HostingController.php:741
 #, php-format
 msgid "The %s with slug \"%s\" was not found."
 msgstr "未找到 slug 为“%2$s”的%1$s。"
 
-#: src/HostedApps/HostingController.php:788 src/HostedApps/HostingController.php:959
+#: src/HostedApps/HostingController.php:823 src/HostedApps/HostingController.php:1004
 #, php-format
 msgid "The %s with slug %s was not found"
 msgstr "未找到 slug 为 %2$s 的%1$s"
 
-#: src/HostedApps/HostingController.php:599
+#: src/HostedApps/HostingController.php:624
 #, php-format
 msgid "The %s with slug %s was not found."
 msgstr "未找到 slug 为 %2$s 的%1$s。"
@@ -13102,7 +13195,7 @@ msgstr "活动的缓存适配器是内存中的运行时缓存，因此一次请
 msgid "The active theme \"%s\" cannot be used, so the default theme renders the public pages. The error log says why."
 msgstr "无法使用活动主题“%s”，因此公共页面由默认主题渲染。错误日志中说明了原因。"
 
-#: src/HostedApps/Transfers/AppTransferService.php:148
+#: src/HostedApps/Transfers/AppTransferService.php:151
 msgid "The app already belongs to this owner. Choose someone else."
 msgstr "该应用已属于此所有者，请选择其他人。"
 
@@ -13136,12 +13229,12 @@ msgstr "在 %s 接受之前，应用仍归您所有。"
 msgid "The app this pricing tier belongs to does not exist."
 msgstr "此定价层级所属的应用不存在。"
 
-#: src/HostedApps/HostingController.php:78 src/HostedApps/HostingController.php:535
+#: src/HostedApps/HostingController.php:85 src/HostedApps/HostingController.php:558
 #, php-format
 msgid "The app type \"%s\" is not supported"
 msgstr "不支持应用类型“%s”"
 
-#: src/HostedApps/HostingController.php:446
+#: src/HostedApps/HostingController.php:465
 #, php-format
 msgid "The app type \"%s\" is not supported."
 msgstr "不支持应用类型“%s”。"
@@ -13150,7 +13243,7 @@ msgstr "不支持应用类型“%s”。"
 msgid "The app's address on this site is made from it. Only an administrator can change the address later."
 msgstr "应用在此站点上的地址由此生成。以后只有管理员可以更改该地址。"
 
-#: src/HostedApps/HostingController.php:72
+#: src/HostedApps/HostingController.php:79
 msgid "The app_type parameter is required."
 msgstr "app_type 参数为必填项。"
 
@@ -13209,15 +13302,15 @@ msgstr "名为“%s”的制品文件不存在，因此无法重命名为“%s�
 msgid "The artifact file, keyed in with this argument in a multipart/form-data request. Required to upload; without it, PUT only renames the artifact to canonical_filename."
 msgstr "制品文件，在 multipart/form-data 请求中以此参数提交。上传时必填；不提供时，PUT 只会将制品重命名为 canonical_filename。"
 
-#: src/HostedApps/HostingController.php:642
+#: src/HostedApps/HostingController.php:667
 msgid "The artifact filename is invalid."
 msgstr "制品文件名无效。"
 
-#: src/HostedApps/HostingController.php:616 src/HostedApps/HostingController.php:721
+#: src/HostedApps/HostingController.php:641 src/HostedApps/HostingController.php:754
 msgid "The artifact filename is required."
 msgstr "制品文件名为必填项。"
 
-#: src/HostedApps/HostingController.php:731
+#: src/HostedApps/HostingController.php:764
 msgid "The artifact filename must not contain directory separators."
 msgstr "制品文件名不能包含目录分隔符。"
 
@@ -13249,7 +13342,7 @@ msgstr "制品必须是 ZIP 制品的名称，例如“acme-1.2.0.zip”。"
 msgid "The artifact name is not valid."
 msgstr "工件名称无效。"
 
-#: src/HostedApps/HostingController.php:631
+#: src/HostedApps/HostingController.php:656
 msgid "The artifact name must not contain directory separators."
 msgstr "制品名称不能包含目录分隔符。"
 
@@ -13332,7 +13425,7 @@ msgstr "绕过链接允许另一个浏览器进入；新链接会使之前的链
 msgid "The cache adapter \"%s\" does not exists. <a href=\"%s\">Go Back</a>"
 msgstr "缓存适配器“%s”不存在。<a href=\"%s\">返回</a>"
 
-#: src/HostedApps/HostingController.php:623
+#: src/HostedApps/HostingController.php:648
 msgid "The canonical filename for this artifact is required."
 msgstr "此制品的规范文件名为必填项。"
 
@@ -13983,16 +14076,16 @@ msgstr "已读取市场。"
 msgid "The member could not be removed. Please try again."
 msgstr "无法移除成员，请重试。"
 
-#: src/Security/RequestController.php:543
+#: src/Security/RequestController.php:586
 msgid "The member must belong to an existing organization."
 msgstr "成员必须属于现有组织。"
 
-#: src/Security/RequestController.php:534
+#: src/Security/RequestController.php:577
 #, php-format
 msgid "The member status must be one of %s"
 msgstr "成员状态必须是以下之一：%s"
 
-#: src/Security/RequestController.php:551
+#: src/Security/RequestController.php:594
 msgid "The member subject must be an existing user."
 msgstr "成员主体必须是现有用户。"
 
@@ -14018,7 +14111,7 @@ msgstr "模块版本并非来自 release()。"
 msgid "The name can be at most %d characters long."
 msgstr "名称最多 %d 个字符。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:596
+#: src/Admin/ContentHandlers/RepositoryPage.php:598
 msgid "The name of the application"
 msgstr "应用名称"
 
@@ -14050,7 +14143,7 @@ msgstr "新电子邮件地址无效。"
 msgid "The new filename cannot be empty."
 msgstr "新文件名不能为空。"
 
-#: src/HostedApps/HostingController.php:953
+#: src/HostedApps/HostingController.php:998
 msgid "The new slug is required."
 msgstr "新 slug 为必填项。"
 
@@ -14107,6 +14200,10 @@ msgstr "无法重命名组织，请重试。"
 #: src/Background/Jobs/Accounts/OrganizationInviteEmailJob.php:65
 msgid "The organization no longer exists."
 msgstr "该组织已不存在。"
+
+#: templates/admin/contents/accounts/access-control-form.php:264
+msgid "The owner has no apps yet."
+msgstr "该所有者还没有应用。"
 
 #: src/Environments/Application/Update/Updater.php:191
 msgid "The package contents do not match its manifest: "
@@ -14359,15 +14456,15 @@ msgstr "提供的下载令牌无效、已过期或与文件不匹配。"
 msgid "The provided email is not available."
 msgstr "提供的邮箱不可用。"
 
-#: src/Security/RequestController.php:871
+#: src/Security/RequestController.php:914
 msgid "The provided member does not belong to this organization, try refreshing the current page."
 msgstr "所提供的成员不属于此组织，请尝试刷新当前页面。"
 
-#: src/Security/RequestController.php:867
+#: src/Security/RequestController.php:910
 msgid "The provided organization does not exist."
 msgstr "所提供的组织不存在。"
 
-#: src/Security/RequestController.php:135
+#: src/Security/RequestController.php:136
 msgid "The provided security entity is not supported."
 msgstr "不支持所提供的安全实体。"
 
@@ -14603,7 +14700,7 @@ msgstr "无法定位请求的资源。"
 msgid "The resource owner does not exist."
 msgstr "资源所有者不存在。"
 
-#: src/Security/RequestController.php:342
+#: src/Security/RequestController.php:343
 msgid "The resource owner for this service account was not found."
 msgstr "找不到此服务账户的资源所有者。"
 
@@ -14830,7 +14927,7 @@ msgstr "未找到指定的消息。"
 msgid "The standalone scheduler is running, but queued jobs need a queue worker to process them."
 msgstr "独立调度器正在运行，但排队的任务需要队列工作进程来处理。"
 
-#: src/HostedApps/HostingController.php:797
+#: src/HostedApps/HostingController.php:832
 #, php-format
 msgid "The status \"%s\" is not valid for the %s with slug \"%s\""
 msgstr "状态“%s”对 slug 为“%s”的%s无效"
@@ -14843,7 +14940,7 @@ msgstr "无法加载状态。"
 msgid "The status of {{app_name}} has been changed from {{old_status}} to {{new_status}}."
 msgstr "{{app_name}} 的状态已从 {{old_status}} 更改为 {{new_status}}。"
 
-#: src/Security/RequestController.php:227 src/Security/RequestController.php:335 src/Security/RequestController.php:433 src/Security/RequestController.php:675
+#: src/Security/RequestController.php:228 src/Security/RequestController.php:336 src/Security/RequestController.php:476 src/Security/RequestController.php:718
 msgid "The status provided is not allowed."
 msgstr "不允许所提供的状态。"
 
@@ -14935,7 +15032,7 @@ msgstr "显示日期和时间所用的时区。"
 msgid "The token is valid for 24 hours and is deleted when the installation finishes."
 msgstr "该令牌有效期为 24 小时，安装完成后会被删除。"
 
-#: src/HostedApps/Transfers/AppTransferService.php:304
+#: src/HostedApps/Transfers/AppTransferService.php:307
 msgid "The transfer could not be completed. Nothing was changed; please try again."
 msgstr "无法完成转让。未做任何更改，请重试。"
 
@@ -15121,7 +15218,7 @@ msgstr "验证码不正确或已过期。"
 msgid "The verification code is invalid or has expired."
 msgstr "验证码无效或已过期。"
 
-#: src/HostedApps/HostingController.php:185
+#: src/HostedApps/HostingController.php:192
 #, php-format
 msgid "The version of \"%s\" changes only with a new package. Upload the ZIP of version %s to change it from %s."
 msgstr "“%s”的版本只会随新软件包而改变。请上传版本 %s 的 ZIP 以将其从 %s 更改。"
@@ -15298,10 +15395,14 @@ msgstr "此%s在回收站中。请先恢复再重命名。"
 msgid "This %s is in the trash. Restore it before uploading a new version."
 msgstr "此%s在回收站中。请先恢复再上传新版本。"
 
-#: src/HostedApps/HostingController.php:814
+#: src/HostedApps/HostingController.php:849
 #, php-format
 msgid "This %s is suspended. Only a system administrator can lift the suspension."
 msgstr "此%s已被暂停。只有系统管理员才能解除暂停。"
+
+#: src/Security/SecurityAwareTrait.php:62
+msgid "This API key is limited to certain apps and cannot create new ones."
+msgstr "此 API 密钥仅限于特定应用，不能创建新应用。"
 
 #: src/Auth/ActionHandlers/AuthManagement.php:276 src/Auth/ActionHandlers/AuthManagement.php:366
 msgid "This account cannot sign in."
@@ -15311,7 +15412,7 @@ msgstr "此账户无法登录。"
 msgid "This account is not active. Contact the site administrator."
 msgstr "此账户未激活。请联系站点管理员。"
 
-#: src/HostedApps/Transfers/AppTransferService.php:585
+#: src/HostedApps/Transfers/AppTransferService.php:591
 msgid "This app already has a pending transfer. Cancel it before offering the app to someone else."
 msgstr "此应用已有待处理的转让。请先取消，再将应用提供给其他人。"
 
@@ -15324,7 +15425,7 @@ msgstr "存储库中不存在此应用 <a href=\"%s\">返回</a>"
 msgid "This app does not exist, or it belongs to someone else. Switch to its owner to manage it."
 msgstr "此应用不存在，或属于其他人。请切换到其所有者以管理它。"
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:383 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/HostedApps/HostingController.php:908 src/HostedApps/Transfers/AppTransferService.php:573
+#: src/ClientDashboard/ActionHandlers/AppActions.php:383 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/HostedApps/HostingController.php:953 src/HostedApps/Transfers/AppTransferService.php:579
 msgid "This app does not exist."
 msgstr "此应用不存在。"
 
@@ -15344,7 +15445,7 @@ msgstr "此应用没有该定价层级。"
 msgid "This app is in the trash. It is deleted for good after a while, unless you restore it."
 msgstr "此应用在回收站中。除非您恢复它，否则一段时间后将被永久删除。"
 
-#: src/HostedApps/Transfers/AppTransferService.php:128
+#: src/HostedApps/Transfers/AppTransferService.php:131
 msgid "This app is in the trash. Restore it before transferring it."
 msgstr "此应用在回收站中，请先恢复再转让。"
 
@@ -15352,11 +15453,11 @@ msgstr "此应用在回收站中，请先恢复再转让。"
 msgid "This app is suspended by the site's administrators, so it is not offered. Contact them to have the suspension lifted."
 msgstr "此应用已被站点管理员暂停，因此不对外提供。请联系他们解除暂停。"
 
-#: src/HostedApps/Transfers/AppTransferService.php:273
+#: src/HostedApps/Transfers/AppTransferService.php:276
 msgid "This app is suspended or in the trash, so it cannot change owner now. Try again once its owner or the site's administrators have restored it."
 msgstr "此应用已暂停或在回收站中，目前无法更换所有者。请在其所有者或站点管理员恢复后重试。"
 
-#: src/HostedApps/Transfers/AppTransferService.php:127
+#: src/HostedApps/Transfers/AppTransferService.php:130
 msgid "This app is suspended, so it cannot be transferred. Contact the site's administrators."
 msgstr "此应用已暂停，无法转让。请联系站点管理员。"
 
@@ -15364,7 +15465,7 @@ msgstr "此应用已暂停，无法转让。请联系站点管理员。"
 msgid "This app requires a license. Enter the license key and service ID you received with your purchase, then choose a file."
 msgstr "此应用需要许可证。请输入购买时获得的许可证密钥和服务 ID，然后选择文件。"
 
-#: src/HostedApps/Transfers/AppTransferService.php:269
+#: src/HostedApps/Transfers/AppTransferService.php:272
 msgid "This app was deleted or changed owner after it was offered, so the transfer was cancelled."
 msgstr "此应用在报价后已被删除或更换了所有者，因此转让已取消。"
 
@@ -15428,7 +15529,7 @@ msgstr "此文件太大，无法预览。请下载查看。"
 msgid "This file type is not shown here. Download it to open it."
 msgstr "此处不显示该文件类型。请下载后打开。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:177
+#: src/Admin/ContentHandlers/RepositoryPage.php:178
 msgid "This hosted app type is not registered."
 msgstr "此托管应用类型未注册。"
 
@@ -15613,7 +15714,7 @@ msgstr "此产品目前不出售。"
 msgid "This product is not sold here."
 msgstr "此处不销售此产品。"
 
-#: src/Security/RequestController.php:69
+#: src/Security/RequestController.php:70
 msgid "This provided security entity is not supported."
 msgstr "不支持所提供的安全实体。"
 
@@ -15639,7 +15740,7 @@ msgstr "此请求已获批准；其许可证为 #%d。"
 msgid "This request was rejected. If the payment has since been confirmed (e.g. a resolved dispute), approve it: the license is issued and emailed, and the rejection stays in the notes."
 msgstr "此请求已被拒绝。如果付款随后已确认（例如争议已解决），请批准它：将签发许可证并通过邮件发送，拒绝记录会保留在备注中。"
 
-#: src/Security/SecurityAwareTrait.php:93
+#: src/Security/SecurityAwareTrait.php:75 src/Security/SecurityAwareTrait.php:111
 msgid "This resource does not exist."
 msgstr "此资源不存在。"
 
@@ -15695,11 +15796,11 @@ msgstr "此站点运行的是 %s。请在“更新”页面检查并安装 %s。
 msgid "This storage does not serve the app type \"%s\"."
 msgstr "此存储不提供应用类型“%s”。"
 
-#: src/HostedApps/Transfers/AppTransferService.php:577
+#: src/HostedApps/Transfers/AppTransferService.php:583
 msgid "This transfer does not exist, or it is not addressed to who you act for."
 msgstr "此转让不存在，或并非发给您所代表的一方。"
 
-#: src/HostedApps/Transfers/AppTransferService.php:589
+#: src/HostedApps/Transfers/AppTransferService.php:595
 msgid "This transfer is no longer pending: it was accepted, declined, cancelled or it expired."
 msgstr "此转让已不再处于待处理状态：已被接受、拒绝、取消或已过期。"
 
@@ -15805,7 +15906,7 @@ msgstr "如需续订许可证或有任何问题，请通过 %s 联系我们。"
 msgid "To renew your license or if you have any questions, please contact us at {{support_email}}."
 msgstr "如需续订许可证或有任何问题，请通过 {{support_email}} 联系我们。"
 
-#: templates/admin/contents/repository/view.php:223
+#: templates/admin/contents/repository/view.php:225
 msgid "Today"
 msgstr "今天"
 
@@ -15918,11 +16019,11 @@ msgstr "日志总数："
 msgid "Total Requests"
 msgstr "总请求数"
 
-#: templates/admin/contents/repository/view.php:160
+#: templates/admin/contents/repository/view.php:162
 msgid "Total downloads"
 msgstr "总下载量"
 
-#: templates/admin/contents/repository/view.php:203
+#: templates/admin/contents/repository/view.php:205
 msgid "Traffic"
 msgstr "流量"
 
@@ -16114,7 +16215,7 @@ msgstr "无法检查当前的数据库连接。"
 msgid "Unable to process this request at the moment."
 msgstr "目前无法处理此请求。"
 
-#: src/HostedApps/HostingController.php:403
+#: src/HostedApps/HostingController.php:422
 msgid "Unable to read uploaded app.json file."
 msgstr "无法读取上传的 app.json 文件。"
 
@@ -16122,8 +16223,8 @@ msgstr "无法读取上传的 app.json 文件。"
 msgid "Unable to remove member"
 msgstr "无法移除成员"
 
-#: src/HostedApps/HostingController.php:466 src/HostedApps/HostingController.php:549 src/HostedApps/HostingController.php:608 src/HostedApps/HostingController.php:741
-#: src/HostedApps/HostingController.php:833 src/RESTAPI/Handlers/HostedApps.php:663
+#: src/HostedApps/HostingController.php:485 src/HostedApps/HostingController.php:572 src/HostedApps/HostingController.php:633 src/HostedApps/HostingController.php:774
+#: src/HostedApps/HostingController.php:874 src/RESTAPI/Handlers/HostedApps.php:663
 msgid "Unable to resolve repository class."
 msgstr "无法解析存储库类。"
 
@@ -16131,21 +16232,25 @@ msgstr "无法解析存储库类。"
 msgid "Unable to save license"
 msgstr "无法保存许可证"
 
-#: src/Security/RequestController.php:455
+#: src/Security/RequestController.php:498
 msgid "Unable to save organization"
 msgstr "无法保存组织"
 
-#: src/Security/RequestController.php:697
+#: src/Security/RequestController.php:740
 msgid "Unable to save resource owner."
 msgstr "无法保存资源所有者。"
 
-#: src/Security/RequestController.php:763
+#: src/Security/RequestController.php:806
 msgid "Unable to save role to the database."
 msgstr "无法将角色保存到数据库。"
 
-#: src/Security/RequestController.php:371
+#: src/Security/RequestController.php:373
 msgid "Unable to save service account"
 msgstr "无法保存服务账户"
+
+#: src/Security/RequestController.php:377
+msgid "Unable to save the apps of the service account."
+msgstr "无法保存服务账户的应用。"
 
 #: src/Monetization/Controller.php:335
 msgid "Unable to save the license"
@@ -16155,7 +16260,7 @@ msgstr "无法保存许可证"
 msgid "Unable to save token in the database"
 msgstr "无法将令牌保存到数据库"
 
-#: src/Security/RequestController.php:278
+#: src/Security/RequestController.php:279
 msgid "Unable to save user"
 msgstr "无法保存用户"
 
@@ -16499,6 +16604,10 @@ msgstr "已更新"
 msgid "Updated %s from %s to %s."
 msgstr "已将 %s 从 %s 更新到 %s。"
 
+#: src/HostedApps/AppActivityLog.php:198
+msgid "Updated the app details."
+msgstr "更新了应用详情。"
+
 #: src/Admin/ContentHandlers/ToolsPage.php:322 src/Admin/ContentHandlers/ToolsPage.php:358
 msgid "Updates"
 msgstr "更新"
@@ -16552,20 +16661,20 @@ msgstr "上传失败"
 msgid "Upload Favicon"
 msgstr "上传网站图标"
 
-#: templates/admin/contents/accounts/access-control-form.php:91
+#: templates/admin/contents/accounts/access-control-form.php:92
 msgid "Upload Image"
 msgstr "上传图片"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:155 src/Admin/ContentHandlers/RepositoryPage.php:468 templates/admin/contents/repository/index.php:47
+#: src/Admin/ContentHandlers/RepositoryPage.php:156 src/Admin/ContentHandlers/RepositoryPage.php:470 templates/admin/contents/repository/index.php:47
 msgid "Upload New"
 msgstr "上传新的"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:184
+#: src/Admin/ContentHandlers/RepositoryPage.php:185
 #, php-format
 msgid "Upload New %s"
 msgstr "上传新的%s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:154 src/Admin/ContentHandlers/RepositoryPage.php:467 templates/admin/contents/repository/index.php:46
+#: src/Admin/ContentHandlers/RepositoryPage.php:155 src/Admin/ContentHandlers/RepositoryPage.php:469 templates/admin/contents/repository/index.php:46
 msgid "Upload New Application"
 msgstr "上传新应用"
 
@@ -16593,7 +16702,7 @@ msgstr "上传应用"
 msgid "Upload an extension"
 msgstr "上传扩展"
 
-#: templates/admin/contents/accounts/access-control-form.php:106
+#: templates/admin/contents/accounts/access-control-form.php:107
 msgid "Upload an image (170 x 170 pixels recommended)."
 msgstr "上传一张图片（建议 170 × 170 像素）。"
 
@@ -16602,7 +16711,7 @@ msgid "Upload and install"
 msgstr "上传并安装"
 
 #. translators: %s: app type in the plural, e.g. "Desktop Apps".
-#: src/Admin/ContentHandlers/RepositoryPage.php:561
+#: src/Admin/ContentHandlers/RepositoryPage.php:563
 #, php-format
 msgid "Upload and manage %s."
 msgstr "上传并管理%s。"
@@ -16619,7 +16728,7 @@ msgstr "上传制品"
 msgid "Upload assets"
 msgstr "上传资源"
 
-#: src/HostedApps/HostingController.php:460
+#: src/HostedApps/HostingController.php:479
 msgid "Upload at least one asset using \"asset_file\" or \"asset_file[]\" key in your file parameter name."
 msgstr "请在文件参数名中使用“asset_file”或“asset_file[]”键至少上传一个资源。"
 
@@ -16676,7 +16785,7 @@ msgstr "上传未成功。"
 msgid "Upload your payment receipt."
 msgstr "上传您的付款凭证。"
 
-#: templates/admin/contents/repository/view.php:308 themes/default/templates/pages/client/app.php:60
+#: templates/admin/contents/repository/view.php:310 themes/default/templates/pages/client/app.php:60
 msgid "Uploaded"
 msgstr "已上传"
 
@@ -16693,11 +16802,29 @@ msgstr "无法打开上传的 ZIP。"
 msgid "Uploaded image preview"
 msgstr "已上传图片预览"
 
+#. translators: %s: file name
+#: src/HostedApps/AppActivityLog.php:210
+#, php-format
+msgid "Uploaded the artifact %s."
+msgstr "上传了构件 %s。"
+
+#. translators: 1: file name, 2: asset type, e.g. icon
+#: src/HostedApps/AppActivityLog.php:206
+#, php-format
+msgid "Uploaded the image %1$s (%2$s)."
+msgstr "上传了图片 %1$s（%2$s）。"
+
+#. translators: 1: new version, 2: previous version
+#: src/HostedApps/AppActivityLog.php:197
+#, php-format
+msgid "Uploaded version %1$s (was %2$s)."
+msgstr "上传了版本 %1$s（之前为 %2$s）。"
+
 #: templates/admin/contents/options/cache/stats.php:210 assets/js/admin/cache-stats.js:194
 msgid "Uptime"
 msgstr "运行时间"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:611
+#: src/Admin/ContentHandlers/RepositoryPage.php:613
 #, php-format
 msgid "Use %s file to edit %s version"
 msgstr "使用 %s 文件编辑 %s 版本"
@@ -16763,6 +16890,10 @@ msgstr "使用主题的 style.css 文件编辑安装此主题所需的最低 Wor
 msgid "Used when a license is created without its own values."
 msgstr "在创建许可证且未指定值时使用。"
 
+#: src/HostedApps/AppActivityLog.php:231
+msgid "User"
+msgstr "用户"
+
 #: templates/admin/contents/license/logs.php:42
 msgid "User Agent"
 msgstr "用户代理"
@@ -16795,7 +16926,7 @@ msgstr "用户安全因素"
 msgid "User Warning"
 msgstr "用户警告"
 
-#: templates/admin/contents/accounts/access-control-form.php:68
+#: templates/admin/contents/accounts/access-control-form.php:69
 msgid "User avatar preview"
 msgstr "用户头像预览"
 
@@ -16815,7 +16946,7 @@ msgstr "用户名"
 msgid "Username or email"
 msgstr "用户名或邮箱"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:891 src/Admin/ContentHandlers/AccessControlPage.php:907 src/Admin/ContentHandlers/AccessControlPage.php:908 src/Admin/ContentHandlers/AccessControlPage.php:978
+#: src/Admin/ContentHandlers/AccessControlPage.php:918 src/Admin/ContentHandlers/AccessControlPage.php:934 src/Admin/ContentHandlers/AccessControlPage.php:935 src/Admin/ContentHandlers/AccessControlPage.php:1005
 #: src/Schema/Definitions/UsersSchema.php:30
 msgid "Users"
 msgstr "用户"
@@ -16915,7 +17046,7 @@ msgstr "请验证您的邮箱地址，%s。验证后，使用该邮箱购买的�
 msgid "Verify your sign-in"
 msgstr "验证您的登录"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:610 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/repository/index.php:147
+#: src/Admin/ContentHandlers/RepositoryPage.php:612 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/repository/index.php:147
 #: templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app.php:56 themes/default/templates/pages/repository/app.php:118
 msgid "Version"
 msgstr "版本"
@@ -17042,7 +17173,7 @@ msgstr "{{product_name}} 的版本 {{new_version}} 已可用。"
 msgid "Version:"
 msgstr "版本："
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:740 templates/admin/contents/system/queues.php:191 templates/admin/contents/system/queues.php:219 themes/default/templates/pages/client/overview.php:53
+#: src/Admin/ContentHandlers/RepositoryPage.php:742 templates/admin/contents/system/queues.php:191 templates/admin/contents/system/queues.php:219 themes/default/templates/pages/client/overview.php:53
 #: assets/js/admin/repository-browser.js:726
 msgid "View"
 msgstr "查看"
@@ -17056,8 +17187,8 @@ msgstr "查看 %s 原图"
 msgid "View Activity Logs"
 msgstr "查看活动日志"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:233 src/Admin/ContentHandlers/RepositoryPage.php:234 src/Admin/ContentHandlers/RepositoryPage.php:287 src/Admin/ContentHandlers/RepositoryPage.php:288
-#: src/Admin/ContentHandlers/RepositoryPage.php:739 src/Admin/ContentHandlers/RepositoryPage.php:817
+#: src/Admin/ContentHandlers/RepositoryPage.php:234 src/Admin/ContentHandlers/RepositoryPage.php:235 src/Admin/ContentHandlers/RepositoryPage.php:288 src/Admin/ContentHandlers/RepositoryPage.php:289
+#: src/Admin/ContentHandlers/RepositoryPage.php:741 src/Admin/ContentHandlers/RepositoryPage.php:819
 msgid "View App"
 msgstr "查看应用"
 
@@ -17077,7 +17208,7 @@ msgstr "查看分析数据"
 msgid "View error"
 msgstr "查看错误"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:262 src/Admin/ContentHandlers/AccessControlPage.php:406 src/Admin/ContentHandlers/AccessControlPage.php:541 src/Admin/ContentHandlers/AccessControlPage.php:872
+#: src/Admin/ContentHandlers/AccessControlPage.php:264 src/Admin/ContentHandlers/AccessControlPage.php:408 src/Admin/ContentHandlers/AccessControlPage.php:543 src/Admin/ContentHandlers/AccessControlPage.php:874
 msgid "View image"
 msgstr "查看图片"
 
@@ -17291,9 +17422,17 @@ msgstr "通知发送到哪里，以及客户看到的地址。"
 msgid "While you install, visitors see a short “setting things up” notice."
 msgstr "安装期间，访客会看到一条简短的“正在设置”通知。"
 
+#: templates/admin/contents/repository/view.php:340
+msgid "Who changed this app, newest first"
+msgstr "谁更改了此应用，最新的在前"
+
 #: templates/admin/contents/system/signing-key.php:178
 msgid "With a terminal"
 msgstr "使用终端"
+
+#: templates/admin/contents/accounts/access-control-form.php:260
+msgid "With no app ticked, the key works on every app of its owner, as its role allows. With apps ticked, it works only on those and cannot create new apps."
+msgstr "未勾选任何应用时，该密钥可在其角色允许的范围内操作所有者的所有应用。勾选应用后，它只能操作这些应用，且不能创建新应用。"
 
 #: templates/admin/contents/system/signing-key.php:190
 msgid "Without a terminal"
@@ -17485,7 +17624,7 @@ msgstr "您不能更改自己的状态；必须由另一位管理员更改。"
 msgid "You cannot delete your own account."
 msgstr "您不能删除自己的账户。"
 
-#: src/Security/RequestController.php:168
+#: src/Security/RequestController.php:169
 msgid "You cannot delete your own active identity."
 msgstr "您不能删除自己当前使用的身份。"
 
@@ -17731,7 +17870,7 @@ msgid "Your current password"
 msgstr "当前密码"
 
 #: src/ClientDashboard/ActionHandlers/AccountManagement.php:416 src/ClientDashboard/ActionHandlers/SecurityManagement.php:56 src/ClientDashboard/ActionHandlers/SecurityManagement.php:106 src/ClientDashboard/ActionHandlers/SecurityManagement.php:164
-#: src/ClientDashboard/ActionHandlers/SecurityManagement.php:191 src/ClientDashboard/ActionHandlers/SecurityManagement.php:209 src/ClientDashboard/ActionHandlers/SecurityManagement.php:263 src/HostedApps/Transfers/AppTransferService.php:118
+#: src/ClientDashboard/ActionHandlers/SecurityManagement.php:191 src/ClientDashboard/ActionHandlers/SecurityManagement.php:209 src/ClientDashboard/ActionHandlers/SecurityManagement.php:263 src/HostedApps/Transfers/AppTransferService.php:121
 msgid "Your current password is incorrect."
 msgstr "当前密码不正确。"
 
@@ -17940,7 +18079,7 @@ msgstr "您的角色"
 msgid "Your role does not allow managing the licenses of this app."
 msgstr "您的角色无权管理此应用的许可证。"
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:392 src/HostedApps/Transfers/AppTransferService.php:581
+#: src/ClientDashboard/ActionHandlers/AppActions.php:392 src/HostedApps/Transfers/AppTransferService.php:587
 msgid "Your role here does not allow this."
 msgstr "您在此处的角色不允许执行此操作。"
 
@@ -18012,11 +18151,11 @@ msgstr "放大"
 msgid "Zoom out"
 msgstr "缩小"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:763
+#: src/Admin/ContentHandlers/AccessControlPage.php:765
 msgid "[Deleted Owner]"
 msgstr "[已删除的所有者]"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:604
+#: src/Admin/ContentHandlers/AccessControlPage.php:606
 msgid "[Deleted entity]"
 msgstr "[已删除的实体]"
 
@@ -18032,7 +18171,7 @@ msgid_plural "and %d more"
 msgstr[0] "以及另外 %d 个"
 
 #. translators: %s: number of artifacts not listed.
-#: templates/admin/contents/repository/view.php:116
+#: templates/admin/contents/repository/view.php:118
 #, php-format
 msgid "and %s more artifact"
 msgid_plural "and %s more artifacts"
@@ -18042,11 +18181,11 @@ msgstr[0] "以及另外 %s 个构件"
 msgid "and as the administrator's language. Without it, run asks when translations are installed;"
 msgstr "以及管理员的语言。不指定时，如果已安装翻译，run 会进行询问；"
 
-#: src/HostedApps/HostingController.php:396
+#: src/HostedApps/HostingController.php:415
 msgid "app.json files must be a json file."
 msgstr "app.json 文件必须是 JSON 文件。"
 
-#: src/HostedApps/HostingController.php:389
+#: src/HostedApps/HostingController.php:408
 msgid "app.json files must be correctly uploaded."
 msgstr "app.json 文件必须正确上传。"
 
@@ -18176,7 +18315,7 @@ msgstr "命中 ·"
 msgid "https://api.example.com/data.json"
 msgstr "https://api.example.com/data.json"
 
-#: templates/admin/contents/repository/view.php:182
+#: templates/admin/contents/repository/view.php:184
 msgid "in the last 30 days"
 msgstr "最近 30 天"
 
@@ -18393,7 +18532,7 @@ msgid "uses an unsupported type declaration"
 msgstr "使用了不受支持的类型声明"
 
 #. translators: %s: app version, such as 1.4.2.
-#: templates/admin/contents/repository/view.php:110
+#: templates/admin/contents/repository/view.php:112
 #, php-format
 msgid "v%s"
 msgstr "v%s"

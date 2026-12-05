@@ -16,6 +16,7 @@ use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Core\UploadedFile;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Exceptions\RequestException;
+use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\FileSystem\FileSystemHelper;
 use SmartLicenseServer\Security\Actors\ActorInterface;
 use SmartLicenseServer\Security\Actors\OrganizationMember;
@@ -366,9 +367,14 @@ class RequestController {
 
 			// Checked before anything is saved, so a refused image changes nothing.
 			$avatar_file = $this->submitted_avatar( $request );
+			$app_ids     = $request->hasValue( 'app_scope_submitted' ) ? $this->submitted_app_scope( $request, $owner ) : null;
 
 			if ( ! $sa_acc->save() ) {
 				throw new RequestException( 'database_error', smliser__( 'Unable to save service account' ), ['status' => 500] );
+			}
+
+			if ( null !== $app_ids && $app_ids !== $sa_acc->get_app_ids() && ! $sa_acc->set_app_ids( $app_ids )->save_app_ids() ) {
+				throw new RequestException( 'database_error', smliser__( 'Unable to save the apps of the service account.' ), [ 'status' => 500 ] );
 			}
 
 			// Unique ID change affects their hashed avatar.
@@ -410,6 +416,43 @@ class RequestController {
 				[ 'status' => 500 ]
 			);
 		}
+	}
+
+	/**
+	 * The app IDs a service account form limits the key to.
+	 *
+	 * Every ID must name an app of the account's owner.
+	 *
+	 * @param Request $request
+	 * @param Owner   $owner The service account's owner.
+	 * @return int[] Sorted app IDs; empty for no limit.
+	 * @throws RequestException 400 for an app the owner does not hold.
+	 */
+	protected function submitted_app_scope( Request $request, Owner $owner ) : array {
+		$submitted = $request->get( 'app_ids', [] );
+		$submitted = is_array( $submitted ) ? $submitted : [ $submitted ];
+		$owned     = [];
+
+		foreach ( HostedApplicationService::get_apps_for_owner( $owner->get_id(), [ 'status' => '', 'limit' => 1000 ] )['items'] ?? [] as $app ) {
+			$owned[ $app->get_id() ] = true;
+		}
+
+		$app_ids = [];
+
+		foreach ( $submitted as $app_id ) {
+			$app_id = $this->sanitize_int( $app_id );
+
+			if ( ! isset( $owned[ $app_id ] ) ) {
+				throw new RequestException( 'invalid_input', smliser__( 'A service account can only be limited to apps of its owner.' ), [ 'status' => 400 ] );
+			}
+
+			$app_ids[ $app_id ] = $app_id;
+		}
+
+		$app_ids = array_values( $app_ids );
+		sort( $app_ids );
+
+		return $app_ids;
 	}
 
 	/**

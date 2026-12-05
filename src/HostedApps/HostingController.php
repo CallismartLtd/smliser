@@ -36,6 +36,13 @@ use SmartLicenseServer\Utils\SanitizeAwareTrait;
 class HostingController {
 	use SanitizeAwareTrait, SecurityAwareTrait, QueueAwareTrait;
 
+	/**
+	 * The app activity log, created on first use.
+	 *
+	 * @var AppActivityLog|null
+	 */
+	protected ?AppActivityLog $activity_log = null;
+
 	public function __construct(
 		protected URLManager $urlmanager,
 		Guard $guard,
@@ -198,6 +205,18 @@ class HostingController {
 					$result->get_error_code() ?: 'save_failed', $result->get_error_message(),
 					$result->get_error_data()
 				);
+			}
+
+			if ( $is_new ) {
+				$this->log_activity( $app, AppActivityLog::APP_CREATED, [ 'version' => $app->get_version() ], $request );
+			} elseif ( $zip_uploaded ) {
+				$this->log_activity( $app, AppActivityLog::PACKAGE_UPDATED, [ 'from' => $version_before, 'to' => $app->get_version() ], $request );
+			} else {
+				$this->log_activity( $app, AppActivityLog::DETAILS_UPDATED, [], $request );
+			}
+
+			if ( $owner_changed ) {
+				$this->log_activity( $app, AppActivityLog::OWNER_CHANGED, [ 'from' => $old_owner_id, 'to' => $new_owner_id ], $request );
 			}
 
 			if ( ! $request->isEmpty( 'app_status' ) && AbstractHostedApp::STATUS_TRASH !== $request->get( 'app_status' ) ) {
@@ -487,6 +506,10 @@ class HostingController {
 				}
 			}
 
+			foreach ( $request->isPost() ? (array) ( $result['uploaded'] ?? [] ) : [ $result ] as $stored ) {
+				$this->log_activity( $app, AppActivityLog::ASSET_UPLOADED, [ 'name' => (string) ( $stored['asset_name'] ?? '' ), 'type' => $asset_type ], $request );
+			}
+
 			$this->cache->group( CacheGroup::DATA )->invalidate();
 			
 			return Response::json(
@@ -558,6 +581,8 @@ class HostingController {
 					$result->get_error_data()
 				);
 			}
+
+			$this->log_activity( $app, AppActivityLog::ASSET_DELETED, [ 'name' => (string) $asset_name ], $request );
 
 			$this->cache->group( CacheGroup::DATA )->invalidate();
 
@@ -671,6 +696,14 @@ class HostingController {
 				);
 			}
 
+			$stored_name = (string) ( $response_data['filename'] ?? $canonical_filename );
+
+			if ( null === $artifact_file ) {
+				$this->log_activity( $app, AppActivityLog::ARTIFACT_RENAMED, [ 'from' => $current_filename, 'to' => $stored_name ], $request );
+			} else {
+				$this->log_activity( $app, $is_edit ? AppActivityLog::ARTIFACT_REPLACED : AppActivityLog::ARTIFACT_UPLOADED, [ 'name' => $stored_name ], $request );
+			}
+
 			$response_data['download_url'] = $this->urlmanager->app_artifact_download_url(
 				$app->get_type(),
 				$app->get_slug(),
@@ -753,6 +786,8 @@ class HostingController {
 				);
 			}
 
+			$this->log_activity( $app, AppActivityLog::ARTIFACT_DELETED, [ 'name' => $artifact_filename ], $request );
+
 			$response_data = [
 				'success' => true,
 				'message' => smliser__( 'Deleted successfully' ),
@@ -827,6 +862,12 @@ class HostingController {
 			if ( $from_trash || $to_trash ) {
 				static::check_permissions( 'hosted_apps.delete' );
 
+				// A trashed app's files, its log among them, are out of reach:
+				// the move into the trash is recorded while they are not yet.
+				if ( $to_trash ) {
+					$this->log_activity( $app, AppActivityLog::STATUS_CHANGED, [ 'from' => $old_status, 'to' => $status ], $request );
+				}
+
 				$repo_class = HostedApplicationService::get_app_repository_class( $app_type );
 
 				if ( ! $repo_class ) {
@@ -858,6 +899,10 @@ class HostingController {
 				}
 
 				throw new RequestException( 'status_change_failed', sprintf( smliser__( 'Failed to change status for the %s from %s to %s, error: %s' ), $app_type, $old_status, $status, $saved->get_error_message() ), [ 'status' => 500 ] );
+			}
+
+			if ( ! $to_trash ) {
+				$this->log_activity( $app, AppActivityLog::STATUS_CHANGED, [ 'from' => $old_status, 'to' => $status ], $request );
 			}
 
 			// Dispatch status change notification — skip trash transitions
@@ -959,11 +1004,15 @@ class HostingController {
 				throw new RequestException( 'resource_not_found', sprintf( smliser__( 'The %s with slug %s was not found' ), $app_type, $app_slug ), [ 'status' => 404 ] );
 			}
 
+			static::check_app_ownership( $app );
+
 			$renamed = HostedApplicationService::rename_app_slug( $app, $new_slug );
 
 			if ( $renamed instanceof Exception ) {
 				throw new RequestException( $renamed->get_error_code(), $renamed->get_error_message(), [ 'status' => $renamed->get_error_data()['status'] ?? 500 ] );
 			}
+
+			$this->log_activity( $app, AppActivityLog::SLUG_RENAMED, [ 'from' => $app_slug, 'to' => $new_slug ], $request );
 
 			$this->cache->group( CacheGroup::DATA )->invalidate();
 
@@ -979,6 +1028,20 @@ class HostingController {
 			return Response::error( $e )
 				->set_header( 'Content-Type', 'application/json; charset=UTF-8' );
 		}
+	}
+
+	/**
+	 * Record a change in the app's activity log.
+	 *
+	 * @param HostedAppsInterface  $app
+	 * @param string               $action  One of the AppActivityLog action constants.
+	 * @param array<string, mixed> $details
+	 * @param Request              $request
+	 * @return void
+	 */
+	protected function log_activity( HostedAppsInterface $app, string $action, array $details, Request $request ) : void {
+		$this->activity_log ??= new AppActivityLog();
+		$this->activity_log->record( $app, $action, $details, $this->guard->get_principal(), $request );
 	}
 
 	/**

@@ -23,10 +23,12 @@
  * @var array{label: string, icon: string, class: string, args: array}|null $status_action Trash or restore.
  * @var array $chart The 30-day timeline, as admin-repository.js draws it.
  * @var int $package_size Bytes.
+ * @var array $activity Newest entries of the app's activity log, see \SmartLicenseServer\HostedApps\AppActivityLog::entries().
  */
 
 use SmartLicenseServer\Admin\AppOverview;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
+use SmartLicenseServer\HostedApps\AppActivityLog;
 use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Utils\Format;
 
@@ -329,6 +331,38 @@ $text           = [
 							<a href="<?php echo escUrl( $links['artifacts'] ); ?>"><?php echo escHtml( $text['more_artifacts'] ); ?></a>
 						</p>
 					<?php endif; ?>
+				<?php endif; ?>
+			</section>
+
+			<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="app-activity-title">
+				<header class="smliser-app-overview_panel-head">
+					<h2 id="app-activity-title"><?php smliser_esc_html_e( 'Activity' ); ?></h2>
+					<span class="smliser-app-overview_muted"><?php smliser_esc_html_e( 'Who changed this app, newest first' ); ?></span>
+				</header>
+
+				<?php if ( empty( $activity ) ) : ?>
+					<p class="smliser-app-overview_empty"><?php smliser_esc_html_e( 'No changes have been recorded for this app yet.' ); ?></p>
+				<?php else : ?>
+					<ol class="smliser-app-activity" role="list">
+						<?php foreach ( $activity as $entry ) : ?>
+							<?php
+							$entry_actor = AppActivityLog::describe_actor( $entry );
+							$entry_via   = AppActivityLog::describe_via( $entry );
+							$entry_time  = strtotime( $entry['time'] ) ?: 0;
+							?>
+							<li class="smliser-app-activity_item">
+								<span class="smliser-app-activity_what"><?php echo escHtml( AppActivityLog::describe( $entry ) ); ?></span>
+								<span class="smliser-app-activity_meta">
+									<strong><?php echo escHtml( $entry_actor['name'] ); ?></strong>
+									<span class="smliser-app-overview_muted"><?php echo escHtml( '' !== $entry_via ? $entry_actor['kind'] . ' · ' . $entry_via : $entry_actor['kind'] ); ?></span>
+									<?php if ( '' !== $entry['ip'] ) : ?>
+										<span class="smliser-app-overview_muted"><?php echo escHtml( $entry['ip'] ); ?></span>
+									<?php endif; ?>
+								</span>
+								<span class="smliser-app-activity_when"><?php echo $when( $entry_time ); // phpcs:ignore -- escaped by $when. ?></span>
+							</li>
+						<?php endforeach; ?>
+					</ol>
 				<?php endif; ?>
 			</section>
 		</div>

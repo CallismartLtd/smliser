@@ -408,6 +408,12 @@ class AppInstaller {
 
 		$label = smliser__( 'Persistent Cache' );
 
+		if ( null !== $active && in_array( $active, PhpRequirements::CACHE_WITHOUT_EXTENSION, true ) ) {
+			/* translators: %s: cache adapter ID, e.g. redis. */
+			$report( $label, true, sprintf( smliser__( 'The "%s" cache is in use; tokens and brute-force counters persist between requests.' ), $active ), 'CRITICAL' );
+			return;
+		}
+
 		if ( null !== $active && isset( PhpRequirements::CACHE_EXTENSIONS[ $active ] ) ) {
 			$extension = PhpRequirements::CACHE_EXTENSIONS[ $active ];
 
@@ -431,22 +437,15 @@ class AppInstaller {
 			return;
 		}
 
-		// The in-memory cache is in use, or nothing is installed yet.
-		$available = array_keys( array_filter(
-			PhpRequirements::CACHE_EXTENSIONS,
-			static fn( string $extension ) : bool => $requirements->is_loaded( $extension )
-		) );
-
-		if ( [] === $available ) {
-			$report(
-				$label,
-				false,
-				smliser__( 'No persistent cache is available (redis, memcached, apcu or sqlite3 extension). The in-memory cache forgets password-reset and two-factor tokens and brute-force counters when each request ends.' ),
-				'WARNING'
-			);
-
-			return;
-		}
+		// The in-memory cache is in use, or nothing is installed yet. The
+		// caches without an extension are always available.
+		$available = [
+			...array_keys( array_filter(
+				PhpRequirements::CACHE_EXTENSIONS,
+				static fn( string $extension ) : bool => $requirements->is_loaded( $extension )
+			) ),
+			...PhpRequirements::CACHE_WITHOUT_EXTENSION,
+		];
 
 		$report(
 			$label,

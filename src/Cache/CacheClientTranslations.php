@@ -50,11 +50,15 @@ final class CacheClientTranslations {
 			smliser__( 'APCu probe read failed — the key was not found immediately after writing.' ),
 			smliser__( 'APCu probe read returned unexpected data — the stored value was corrupted.' ),
 			smliser__( 'APCu probe write failed. Shared memory may be full or misconfigured.' ),
+			smliser__( 'Absolute path to the directory of the cache file. Use a local disk: file locks are not reliable on network file systems.' ),
 			smliser__( 'Absolute path to the directory where the SQLite cache database will be stored. Must be within the writable repository path.' ),
 			smliser__( 'Amount of memory SQLite can use for its page cache. Enter in megabytes(default: 4 MB).' ),
+			smliser__( 'Binary File Cache' ),
 			smliser__( 'Cache Directory' ),
 			smliser__( 'Cache File Name' ),
 			smliser__( 'Cache Memory (MB)' ),
+			/* translators: %s: directory path */
+			smliser__( 'Could not create a file in the cache directory: %s' ),
 			/* translators: 1: host name, 2: port */
 			smliser__( 'Could not connect to Redis at %s:%d. Check that the server is running and the host/port are correct.' ),
 			/* translators: 1: host name, 2: port, 3: Memcached result message */
@@ -74,11 +78,16 @@ final class CacheClientTranslations {
 			smliser__( 'Could not write to Memcached at %s:%d (result: %s). Check that the server is running and accepting connections.' ),
 			smliser__( 'Database Index' ),
 			smliser__( 'Disk Storage Limit (MB)' ),
+			/* translators: %s: directory path */
+			smliser__( 'File locking does not work in the cache directory: %s' ),
 			smliser__( 'Key Prefix' ),
 			smliser__( 'Leave blank if the server has no AUTH configured.' ),
+			smliser__( 'Maximum size of the cache file. When it is reached, expired and replaced entries are removed first, then the oldest entries.' ),
 			smliser__( 'Maximum disk space the cache database is allowed to occupy. Once reached, further writes will fail until space is cleared.' ),
 			smliser__( 'Memcached server hostname or IP address.' ),
 			smliser__( 'Memcached server port. Typically 11211.' ),
+			/* translators: %s: default file name */
+			smliser__( 'Name of the cache file (default: %s). Letters, digits, dots, hyphens and underscores.' ),
 			smliser__( 'Optional string prepended to every cache key to avoid collisions in shared environments.' ),
 			smliser__( 'Optional string prepended to every key to avoid collisions in shared environments.' ),
 			smliser__( 'Password' ),
@@ -106,6 +115,15 @@ final class CacheClientTranslations {
 			smliser__( 'SQLite probe read returned unexpected value.' ),
 			smliser__( 'SQLite probe write failed.' ),
 			smliser__( 'Server Host' ),
+			/* translators: %s: directory path */
+			smliser__( 'The cache directory does not exist: %s' ),
+			/* translators: %s: directory path */
+			smliser__( 'The cache directory is not writable: %s' ),
+			smliser__( 'The cache directory is not configured.' ),
+			smliser__( 'The cache file probe read returned an unexpected value.' ),
+			smliser__( 'The cache file probe write failed.' ),
+			/* translators: %s: file path */
+			smliser__( 'The cache file is not readable and writable: %s' ),
 			smliser__( 'The Memcached extension is not available on this server.' ),
 			smliser__( 'The Redis extension is not available on this server.' ),
 			/* translators: %s: default file name */

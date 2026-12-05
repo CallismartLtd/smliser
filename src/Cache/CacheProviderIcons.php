@@ -32,6 +32,7 @@ class CacheProviderIcons {
 		'redis'       => 'images/cache-adapters/redis-cache.svg',
 		'memcached'   => 'images/cache-adapters/memcached.svg',
 		'sqlitecache' => 'images/cache-adapters/sqlite-cache.svg',
+		'binaryfile'  => 'images/cache-adapters/binary-file-cache.svg',
 		'runtime'     => 'images/cache-adapters/runtime-cache.svg',
 	];
 

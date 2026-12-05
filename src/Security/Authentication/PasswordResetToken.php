@@ -10,7 +10,7 @@ declare( strict_types=1 );
 
 namespace SmartLicenseServer\Security\Authentication;
 
-use SmartLicenseServer\Cache\Cache;
+use Callismart\Cache\Cache;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\SettingsAPI\UserSettings;
 use SmartLicenseServer\Utils\TokenDeliveryTrait;

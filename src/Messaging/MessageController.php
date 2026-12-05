@@ -9,8 +9,8 @@
 
 namespace SmartLicenseServer\Messaging;
 
-use SmartLicenseServer\Cache\Cache;
-use SmartLicenseServer\Cache\CacheGroup;
+use Callismart\Cache\Cache;
+use Callismart\Cache\CacheGroup;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URLManager;

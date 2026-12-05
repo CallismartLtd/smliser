@@ -11,7 +11,7 @@ use SmartLicenseServer\Admin\AdminDashboardRegistry;
 use SmartLicenseServer\Background\Queue\JobQueue;
 use SmartLicenseServer\Background\Schedule\Scheduler;
 use SmartLicenseServer\Background\Workers\QueueWorker;
-use SmartLicenseServer\Cache\Cache;
+use Callismart\Cache\Cache;
 use SmartLicenseServer\ClientDashboard\ClientDashboardRegistry;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URL;

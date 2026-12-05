@@ -11,7 +11,7 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Console\Commands;
 
-use SmartLicenseServer\Cache\Cache;
+use Callismart\Cache\Cache;
 use SmartLicenseServer\Cache\CacheAdapterRegistry;
 use SmartLicenseServer\Console\CommandInput;
 use SmartLicenseServer\Console\Completion\CompletableCommandInterface;
@@ -362,7 +362,7 @@ class CacheCommand extends AbstractCommand implements CompletableCommandInterfac
 
 		if ( 'sqlitecache' === $this->cache->get_id() ) {
 			$cache = $this->cache;
-			/** @var \SmartLicenseServer\Cache\Adapters\SQLiteCacheAdapter $cache */
+			/** @var \Callismart\Cache\Adapters\SQLiteCacheAdapter $cache */
 			$pruned = $cache->prune_expired();
 
 			if ( $pruned > 0 ) {

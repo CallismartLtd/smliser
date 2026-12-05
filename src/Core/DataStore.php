@@ -13,8 +13,8 @@ namespace SmartLicenseServer\Core;
 use Callismart\DBPrism\Database;
 use Callismart\DBPrism\Query\SQLBuilder;
 use RuntimeException;
-use SmartLicenseServer\Cache\Cache;
-use SmartLicenseServer\Cache\CacheAwareTrait;
+use Callismart\Cache\Cache;
+use Callismart\Cache\CacheAwareTrait;
 use SmartLicenseServer\Schema\SchemaRegistry;
 use SmartLicenseServer\Utils\SanitizeAwareTrait;
 

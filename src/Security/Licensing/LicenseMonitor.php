@@ -11,7 +11,7 @@ declare( strict_types = 1 );
 namespace SmartLicenseServer\Security\Licensing;
 
 use InvalidArgumentException;
-use SmartLicenseServer\Cache\Cache;
+use Callismart\Cache\Cache;
 
 /**
  * Watches the license routes a licensed app calls, and says when a caller

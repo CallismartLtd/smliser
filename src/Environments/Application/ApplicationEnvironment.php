@@ -21,7 +21,7 @@ use SmartLicenseServer\Background\Queue\JobQueue;
 use SmartLicenseServer\Background\Schedule\Scheduler;
 use SmartLicenseServer\Background\Workers\QueueWorker;
 use SmartLicenseServer\Background\Workers\CodeChangeDetector;
-use SmartLicenseServer\Cache\Cache;
+use Callismart\Cache\Cache;
 use SmartLicenseServer\Contracts\URLManagerInterface;
 use SmartLicenseServer\Environments\Application\Boot\BootManager;
 use SmartLicenseServer\Environments\Application\Boot\BootMode;

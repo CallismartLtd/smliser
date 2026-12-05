@@ -8,8 +8,9 @@
 declare( strict_types = 1 );
 namespace SmartLicenseServer\Cache;
 
-use SmartLicenseServer\Cache\Adapters\CacheAdapterInterface;
-use SmartLicenseServer\Cache\Exceptions\CacheTestException;
+use Callismart\Cache\Adapters\CacheAdapterInterface;
+use Callismart\Cache\Cache;
+use Callismart\Cache\Exceptions\CacheTestException;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Exceptions\RequestException;
@@ -273,7 +274,7 @@ class CacheRequestController {
 				);
 			}
 
-			/** @var \SmartLicenseServer\Cache\Adapters\SQLiteCacheAdapter $cache */
+			/** @var \Callismart\Cache\Adapters\SQLiteCacheAdapter $cache */
 			$pruned = $cache->prune_expired();
 
 			return ( new Response( 200, [], [

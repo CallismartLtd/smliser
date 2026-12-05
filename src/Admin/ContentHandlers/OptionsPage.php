@@ -13,7 +13,7 @@ namespace SmartLicenseServer\Admin\ContentHandlers;
 
 use SmartLicenseServer\Admin\Contracts\AdminPageInterface;
 use SmartLicenseServer\Assets\AssetsManager;
-use SmartLicenseServer\Cache\Cache;
+use Callismart\Cache\Cache;
 use SmartLicenseServer\Cache\CacheAdapterRegistry;
 use SmartLicenseServer\Cache\CacheProviderIcons;
 use SmartLicenseServer\Contracts\URLManagerInterface;

@@ -4,7 +4,7 @@
  *
  * Renders global cache settings and the cache provider selection grid.
  * Variables available from OptionsPage::cache_options():
- *   @var array<string, SmartLicenseServer\Cache\Adapters\CacheAdapterInterface> $providers        — 
+ *   @var array<string, Callismart\Cache\Adapters\CacheAdapterInterface> $providers        — 
  *   @var string|null $default_provider
  *   @var array<int, array> $cache_fields
  *

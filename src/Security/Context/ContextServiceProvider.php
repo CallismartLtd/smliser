@@ -15,7 +15,7 @@ use Callismart\DBPrism\Query\QueryIntents\SelectionIntent;
 use DateTimeImmutable;
 use DateTimeZone;
 use InvalidArgumentException;
-use SmartLicenseServer\Cache\CacheAwareTrait;
+use Callismart\Cache\CacheAwareTrait;
 use SmartLicenseServer\Core\Collection;
 use SmartLicenseServer\Core\DataStore;
 use SmartLicenseServer\Exceptions\DatabaseException;

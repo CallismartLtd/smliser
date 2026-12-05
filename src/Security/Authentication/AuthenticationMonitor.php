@@ -10,7 +10,7 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Security\Authentication;
 
-use SmartLicenseServer\Cache\Cache;
+use Callismart\Cache\Cache;
 
 /**
  * Monitors authentication activity and detects suspicious login behavior.

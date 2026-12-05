@@ -3,7 +3,7 @@
  * Cache statistics / monitoring dashboard template.
  *
  * Variables injected by OptionsPage::cache_stats():
- *   @var \SmartLicenseServer\Cache\CacheStats   $stats        — live stats from active adapter
+ *   @var \Callismart\Cache\CacheStats   $stats        — live stats from active adapter
  *   @var string                                 $adapter_id   — active adapter ID
  *   @var string                                 $adapter_name — active adapter display name
  *   @var bool                                   $is_supported — adapter is_supported()
@@ -15,7 +15,7 @@
  * @since   0.2.0
  */
 
-use SmartLicenseServer\Cache\CacheStats;
+use Callismart\Cache\CacheStats;
 use SmartLicenseServer\Utils\Format;
 
 defined( 'SMLISER_ROOT' ) || exit;

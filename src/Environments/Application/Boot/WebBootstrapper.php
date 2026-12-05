@@ -17,7 +17,7 @@ use SmartLicenseServer\Assets\AssetsManager;
 use SmartLicenseServer\ClientDashboard\ClientDashboardRegistry;
 use SmartLicenseServer\Assets\CSS;
 use SmartLicenseServer\Assets\JS;
-use SmartLicenseServer\Cache\Cache;
+use Callismart\Cache\Cache;
 use SmartLicenseServer\Environments\Application\Boot\BootstrapperInterface;
 use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Core\Request;

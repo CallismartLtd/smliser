@@ -10,8 +10,8 @@ namespace SmartLicenseServer\Admin\ActionHandlers;
 
 use Callismart\Http\HttpClient;
 use Callismart\Http\Exceptions\HttpTimeoutException;
-use SmartLicenseServer\Cache\Adapters\RuntimeCacheAdapter;
-use SmartLicenseServer\Cache\Cache;
+use Callismart\Cache\Adapters\RuntimeCacheAdapter;
+use Callismart\Cache\Cache;
 use SmartLicenseServer\Contracts\AdminRequests\SystemSettingsHandlerInterface;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;

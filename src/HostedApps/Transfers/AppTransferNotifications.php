@@ -13,8 +13,8 @@ namespace SmartLicenseServer\HostedApps\Transfers;
 use SmartLicenseServer\Background\Jobs\Apps\AppTransferEmailJob;
 use SmartLicenseServer\Background\Queue\JobQueue;
 use SmartLicenseServer\Background\Queue\QueueAwareTrait;
-use SmartLicenseServer\Cache\Cache;
-use SmartLicenseServer\Cache\CacheGroup;
+use Callismart\Cache\Cache;
+use Callismart\Cache\CacheGroup;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\Security\SecurityLogger;
 

@@ -21,9 +21,9 @@ use SmartLicenseServer\Background\Queue\Adapters\DatabaseJobStorageAdapter;
 use SmartLicenseServer\Background\Queue\Adapters\JobStorageAdapterInterface;
 use SmartLicenseServer\Background\Queue\JobQueue;
 use SmartLicenseServer\Background\Workers\QueueWorker;
-use SmartLicenseServer\Cache\Adapters\CacheAdapterInterface;
-use SmartLicenseServer\Cache\Adapters\SQLiteCacheAdapter;
-use SmartLicenseServer\Cache\Cache;
+use Callismart\Cache\Adapters\CacheAdapterInterface;
+use Callismart\Cache\Adapters\SQLiteCacheAdapter;
+use Callismart\Cache\Cache;
 use SmartLicenseServer\Cache\CacheAdapterRegistry;
 use SmartLicenseServer\Core\CallableResolver;
 use SmartLicenseServer\Core\Container\Container;
@@ -32,6 +32,7 @@ use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Email\EmailProviderIcons;
 use SmartLicenseServer\Email\EmailProvidersRegistry;
+use SmartLicenseServer\Cache\CacheClientTranslations;
 use SmartLicenseServer\Email\MailClientTranslations;
 use Callismart\Mail\Mailer;
 use SmartLicenseServer\Exceptions\DatabaseException;
@@ -110,6 +111,7 @@ abstract class Environment {
 
 		// So does the mail client library (provider settings and errors).
 		MailClientTranslations::install();
+		CacheClientTranslations::install();
 	}
 
 	/**
@@ -300,7 +302,10 @@ abstract class Environment {
 			Cache::class,
 			fn ( Container $container ) : Cache => Cache::instance(
 				$container->get( CacheAdapterInterface::class ),
-				$container->get( Settings::class )
+				// Read on every call, so a changed setting applies at once.
+				static fn () : int => (int) $container->get( Settings::class )->get( 'default_cache_ttl', 0 ),
+				// Keeps the group keys the app wrote before the cache became a package.
+				'smliser'
 			)
 		);
 

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server 0.5.0\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-05 18:48+0000\n"
+"POT-Creation-Date: 2026-12-05 19:18+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -565,12 +565,12 @@ msgstr ""
 msgid "%s avatar"
 msgstr ""
 
-#: src/Cache/CacheRequestController.php:245
+#: src/Cache/CacheRequestController.php:246
 #, php-format
 msgid "%s cache cleared successfully."
 msgstr ""
 
-#: src/Cache/CacheRequestController.php:126
+#: src/Cache/CacheRequestController.php:127
 #, php-format
 msgid "%s connection test passed successfully."
 msgstr ""
@@ -846,12 +846,12 @@ msgstr ""
 msgid "%s saved successfully."
 msgstr ""
 
-#: src/Cache/CacheRequestController.php:166
+#: src/Cache/CacheRequestController.php:167
 #, php-format
 msgid "%s settings reset successfully."
 msgstr ""
 
-#: src/Cache/CacheRequestController.php:80 src/Email/RequestController.php:209
+#: src/Cache/CacheRequestController.php:81 src/Email/RequestController.php:209
 #, php-format
 msgid "%s settings saved successfully."
 msgstr ""
@@ -1285,23 +1285,23 @@ msgstr ""
 msgid "A zip holding the theme: theme.json, templates/ and an optional assets/. A package whose top folder has another name is rearranged on upload."
 msgstr ""
 
-#: src/Cache/Adapters/ApcuCacheAdapter.php:258
+#: src/Cache/CacheClientTranslations.php:48
 msgid "APCu Cache"
 msgstr ""
 
-#: src/Cache/Adapters/ApcuCacheAdapter.php:341
+#: src/Cache/CacheClientTranslations.php:49
 msgid "APCu is not available. Ensure the APCu extension is installed and apc.enabled (or apc.enable_cli for CLI environments) is set to 1 in your php.ini."
 msgstr ""
 
-#: src/Cache/Adapters/ApcuCacheAdapter.php:359
+#: src/Cache/CacheClientTranslations.php:50
 msgid "APCu probe read failed — the key was not found immediately after writing."
 msgstr ""
 
-#: src/Cache/Adapters/ApcuCacheAdapter.php:365
+#: src/Cache/CacheClientTranslations.php:51
 msgid "APCu probe read returned unexpected data — the stored value was corrupted."
 msgstr ""
 
-#: src/Cache/Adapters/ApcuCacheAdapter.php:350
+#: src/Cache/CacheClientTranslations.php:52
 msgid "APCu probe write failed. Shared memory may be full or misconfigured."
 msgstr ""
 
@@ -1379,7 +1379,7 @@ msgstr ""
 msgid "About your purchase request #%d"
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:559
+#: src/Cache/CacheClientTranslations.php:53
 msgid "Absolute path to the directory where the SQLite cache database will be stored. Must be within the writable repository path."
 msgstr ""
 
@@ -1589,7 +1589,7 @@ msgstr ""
 msgid "Activity Logs"
 msgstr ""
 
-#: src/Cache/CacheRequestController.php:158 src/Cache/CacheRequestController.php:321
+#: src/Cache/CacheRequestController.php:159 src/Cache/CacheRequestController.php:322
 msgid "Adapter ID is required."
 msgstr ""
 
@@ -1884,7 +1884,7 @@ msgstr ""
 msgid "Amount Paid: {{amount}} {{currency}}"
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:566
+#: src/Cache/CacheClientTranslations.php:54
 msgid "Amount of memory SQLite can use for its page cache. Enter in megabytes(default: 4 MB)."
 msgstr ""
 
@@ -2891,15 +2891,15 @@ msgstr ""
 msgid "Cache Adapters"
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:556
+#: src/Cache/CacheClientTranslations.php:55
 msgid "Cache Directory"
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:548
+#: src/Cache/CacheClientTranslations.php:56
 msgid "Cache File Name"
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:563
+#: src/Cache/CacheClientTranslations.php:57
 msgid "Cache Memory (MB)"
 msgstr ""
 
@@ -3705,7 +3705,8 @@ msgstr ""
 msgid "Could not check: %s"
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:601
+#. translators: 1: host name, 2: port
+#: src/Cache/CacheClientTranslations.php:59
 #, php-format
 msgid "Could not connect to Redis at %s:%d. Check that the server is running and the host/port are correct."
 msgstr ""
@@ -3741,17 +3742,19 @@ msgstr ""
 msgid "Could not create the update lock; check the permissions of the application folder."
 msgstr ""
 
-#: src/Cache/Adapters/MemcachedCacheAdapter.php:658
+#. translators: 1: host name, 2: port, 3: Memcached result message
+#: src/Cache/CacheClientTranslations.php:61
 #, php-format
 msgid "Could not delete probe key from Memcached at %s:%d (result: %s)."
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:666
+#. translators: 1: host name, 2: port
+#: src/Cache/CacheClientTranslations.php:63
 #, php-format
 msgid "Could not delete probe key from Redis at %s:%d."
 msgstr ""
 
-#: src/Cache/CacheRequestController.php:117
+#: src/Cache/CacheRequestController.php:118
 #, php-format
 msgid "Could not establish a connection to %s. Please check your settings and try again."
 msgstr ""
@@ -3786,7 +3789,7 @@ msgstr ""
 msgid "Could not open %s as a zip archive."
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:647
+#: src/Cache/CacheClientTranslations.php:64
 msgid "Could not open SQLite database."
 msgstr ""
 
@@ -3806,12 +3809,14 @@ msgstr ""
 msgid "Could not reach the update server: %s"
 msgstr ""
 
-#: src/Cache/Adapters/MemcachedCacheAdapter.php:640
+#. translators: 1: host name, 2: port, 3: Memcached result message
+#: src/Cache/CacheClientTranslations.php:66
 #, php-format
 msgid "Could not read probe key from Memcached at %s:%d (result: %s)."
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:649
+#. translators: 1: host name, 2: port
+#: src/Cache/CacheClientTranslations.php:68
 #, php-format
 msgid "Could not read probe key from Redis at %s:%d — key was not found immediately after writing."
 msgstr ""
@@ -3825,7 +3830,8 @@ msgstr ""
 msgid "Could not remove %s; check the permissions of the storage folder."
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:621
+#. translators: 1: database number, 2: host name, 3: port
+#: src/Cache/CacheClientTranslations.php:70
 #, php-format
 msgid "Could not select Redis database %d on %s:%d. The database index may be out of range."
 msgstr ""
@@ -3849,7 +3855,8 @@ msgstr ""
 msgid "Could not write %s; check the permissions of the storage folder."
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:636
+#. translators: 1: host name, 2: port
+#: src/Cache/CacheClientTranslations.php:72
 #, php-format
 msgid "Could not write probe key to Redis at %s:%d. The server may be read-only or out of memory."
 msgstr ""
@@ -3858,7 +3865,8 @@ msgstr ""
 msgid "Could not write the package record; check the permissions of the storage folder."
 msgstr ""
 
-#: src/Cache/Adapters/MemcachedCacheAdapter.php:625
+#. translators: 1: host name, 2: port, 3: Memcached result message
+#: src/Cache/CacheClientTranslations.php:74
 #, php-format
 msgid "Could not write to Memcached at %s:%d (result: %s). Check that the server is running and accepting connections."
 msgstr ""
@@ -4096,7 +4104,7 @@ msgstr ""
 msgid "Database Error"
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:444
+#: src/Cache/CacheClientTranslations.php:75
 msgid "Database Index"
 msgstr ""
 
@@ -4644,7 +4652,7 @@ msgstr ""
 msgid "Disk Space Error"
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:570
+#: src/Cache/CacheClientTranslations.php:76
 msgid "Disk Storage Limit (MB)"
 msgstr ""
 
@@ -5605,7 +5613,7 @@ msgstr ""
 msgid "Failed to change status for the %s from %s to %s, error: %s"
 msgstr ""
 
-#: src/Cache/CacheRequestController.php:236
+#: src/Cache/CacheRequestController.php:237
 #, php-format
 msgid "Failed to clear %s cache. The adapter may not support a full flush."
 msgstr ""
@@ -5844,7 +5852,7 @@ msgstr ""
 msgid "Flush Stale"
 msgstr ""
 
-#: src/Cache/CacheRequestController.php:283
+#: src/Cache/CacheRequestController.php:284
 #, php-format
 msgid "Flushed %d expired entry."
 msgid_plural "Flushed %d expired entries."
@@ -6878,7 +6886,7 @@ msgstr ""
 msgid "Invalid boolean — use the dropdown to select true or false"
 msgstr ""
 
-#: src/Cache/CacheRequestController.php:327
+#: src/Cache/CacheRequestController.php:328
 msgid "Invalid cache adapter."
 msgstr ""
 
@@ -7106,7 +7114,7 @@ msgstr ""
 msgid "Key"
 msgstr ""
 
-#: src/Cache/Adapters/MemcachedCacheAdapter.php:423 src/Cache/Adapters/RedisCacheAdapter.php:451
+#: src/Cache/CacheClientTranslations.php:77
 msgid "Key Prefix"
 msgstr ""
 
@@ -7217,7 +7225,7 @@ msgstr ""
 msgid "Leave %s? You will need a new invitation to come back."
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:440
+#: src/Cache/CacheClientTranslations.php:78
 msgid "Leave blank if the server has no AUTH configured."
 msgstr ""
 
@@ -7747,7 +7755,7 @@ msgstr ""
 msgid "Manual"
 msgstr ""
 
-#: src/Cache/CacheRequestController.php:272
+#: src/Cache/CacheRequestController.php:273
 msgid "Manual cache expiry flush is not supported by this driver."
 msgstr ""
 
@@ -7800,7 +7808,7 @@ msgstr ""
 msgid "Maximum allowed domains has been reached."
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:573
+#: src/Cache/CacheClientTranslations.php:79
 msgid "Maximum disk space the cache database is allowed to occupy. Once reached, further writes will fail until space is cleared."
 msgstr ""
 
@@ -7856,11 +7864,11 @@ msgstr ""
 msgid "Members"
 msgstr ""
 
-#: src/Cache/Adapters/MemcachedCacheAdapter.php:412
+#: src/Cache/CacheClientTranslations.php:80
 msgid "Memcached server hostname or IP address."
 msgstr ""
 
-#: src/Cache/Adapters/MemcachedCacheAdapter.php:419
+#: src/Cache/CacheClientTranslations.php:81
 msgid "Memcached server port. Typically 11211."
 msgstr ""
 
@@ -8432,7 +8440,7 @@ msgstr ""
 msgid "No diagnostic data available."
 msgstr ""
 
-#: src/Cache/CacheRequestController.php:284
+#: src/Cache/CacheRequestController.php:285
 msgid "No expired entries found."
 msgstr ""
 
@@ -9130,11 +9138,11 @@ msgstr ""
 msgid "Optional SES configuration set for tracking and event publishing."
 msgstr ""
 
-#: src/Cache/Adapters/MemcachedCacheAdapter.php:426
+#: src/Cache/CacheClientTranslations.php:82
 msgid "Optional string prepended to every cache key to avoid collisions in shared environments."
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:454
+#: src/Cache/CacheClientTranslations.php:83
 msgid "Optional string prepended to every key to avoid collisions in shared environments."
 msgstr ""
 
@@ -9521,7 +9529,7 @@ msgstr ""
 msgid "Passkeys"
 msgstr ""
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:195 src/Cache/Adapters/RedisCacheAdapter.php:437 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
+#: src/Admin/ContentHandlers/AccessControlPage.php:195 src/Cache/CacheClientTranslations.php:84 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
 #: themes/default/templates/pages/auth/sign-in.php:29 themes/default/templates/pages/auth/sign-up.php:34 themes/default/templates/pages/client/security.php:32
 msgid "Password"
 msgstr ""
@@ -9823,7 +9831,7 @@ msgstr ""
 msgid "Poppler (pdftoppm) is not installed."
 msgstr ""
 
-#: src/Cache/Adapters/MemcachedCacheAdapter.php:416 src/Cache/Adapters/RedisCacheAdapter.php:430 src/Email/MailClientTranslations.php:93 src/Environments/Application/Installation/InstallerPage.php:237
+#: src/Cache/CacheClientTranslations.php:85 src/Email/MailClientTranslations.php:93 src/Environments/Application/Installation/InstallerPage.php:237
 msgid "Port"
 msgstr ""
 
@@ -9973,7 +9981,7 @@ msgstr ""
 msgid "Privacy Policy URL"
 msgstr ""
 
-#: src/Cache/Adapters/MemcachedCacheAdapter.php:650 src/Cache/Adapters/RedisCacheAdapter.php:658
+#: src/Cache/CacheClientTranslations.php:86
 msgid "Probe read returned unexpected data — the value was corrupted in transit."
 msgstr ""
 
@@ -10336,29 +10344,31 @@ msgstr ""
 msgid "Recovery codes copied."
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:416
+#: src/Cache/CacheClientTranslations.php:87
 msgid "Redis Cache"
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:611
+#. translators: 1: host name, 2: port
+#: src/Cache/CacheClientTranslations.php:89
 #, php-format
 msgid "Redis authentication failed for %s:%d. Check your password."
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:680
+#. translators: 1: host name, 2: port, 3: error message
+#: src/Cache/CacheClientTranslations.php:91
 #, php-format
 msgid "Redis error on %s:%d — %s"
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:447
+#: src/Cache/CacheClientTranslations.php:92
 msgid "Redis logical database index (0–15). Defaults to 0."
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:426
+#: src/Cache/CacheClientTranslations.php:93
 msgid "Redis server hostname or IP address."
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:433
+#: src/Cache/CacheClientTranslations.php:94
 msgid "Redis server port. Typically 6379."
 msgstr ""
 
@@ -11039,23 +11049,23 @@ msgstr ""
 msgid "Running…"
 msgstr ""
 
-#: src/Cache/Adapters/RuntimeCacheAdapter.php:205
+#: src/Cache/CacheClientTranslations.php:95
 msgid "Runtime Cache"
 msgstr ""
 
-#: src/Cache/Adapters/RuntimeCacheAdapter.php:299
+#: src/Cache/CacheClientTranslations.php:96
 msgid "Runtime cache probe delete failed unexpectedly."
 msgstr ""
 
-#: src/Cache/Adapters/RuntimeCacheAdapter.php:303
+#: src/Cache/CacheClientTranslations.php:97
 msgid "Runtime cache probe key still exists after deletion."
 msgstr ""
 
-#: src/Cache/Adapters/RuntimeCacheAdapter.php:295
+#: src/Cache/CacheClientTranslations.php:98
 msgid "Runtime cache probe read returned unexpected data."
 msgstr ""
 
-#: src/Cache/Adapters/RuntimeCacheAdapter.php:289
+#: src/Cache/CacheClientTranslations.php:99
 msgid "Runtime cache probe write failed unexpectedly."
 msgstr ""
 
@@ -11147,29 +11157,31 @@ msgstr ""
 msgid "SMTPProvider: the CA certificate file \"%s\" does not exist or cannot be read."
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:462
+#: src/Cache/CacheClientTranslations.php:100
 msgid "SQLite Cache"
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:631
+#. translators: %s: directory path
+#: src/Cache/CacheClientTranslations.php:102
 #, php-format
 msgid "SQLite cache directory does not exist: %s"
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:637
+#. translators: %s: directory path
+#: src/Cache/CacheClientTranslations.php:104
 #, php-format
 msgid "SQLite cache directory is not writable: %s"
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:626
+#: src/Cache/CacheClientTranslations.php:105
 msgid "SQLite cache path is not configured."
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:659
+#: src/Cache/CacheClientTranslations.php:106
 msgid "SQLite probe read returned unexpected value."
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:655
+#: src/Cache/CacheClientTranslations.php:107
 msgid "SQLite probe write failed."
 msgstr ""
 
@@ -11869,7 +11881,7 @@ msgstr ""
 msgid "Server API Token"
 msgstr ""
 
-#: src/Cache/Adapters/MemcachedCacheAdapter.php:409 src/Cache/Adapters/RedisCacheAdapter.php:423
+#: src/Cache/CacheClientTranslations.php:108
 msgid "Server Host"
 msgstr ""
 
@@ -13062,7 +13074,7 @@ msgstr ""
 msgid "The Licensing API is for stores, which authenticate with a service account."
 msgstr ""
 
-#: src/Cache/Adapters/MemcachedCacheAdapter.php:607
+#: src/Cache/CacheClientTranslations.php:109
 msgid "The Memcached extension is not available on this server."
 msgstr ""
 
@@ -13096,7 +13108,7 @@ msgstr ""
 msgid "The REST API requires a secure (HTTPS) connection."
 msgstr ""
 
-#: src/Cache/Adapters/RedisCacheAdapter.php:585
+#: src/Cache/CacheClientTranslations.php:110
 msgid "The Redis extension is not available on this server."
 msgstr ""
 
@@ -13150,7 +13162,8 @@ msgstr ""
 msgid "The SMTP server sent an invalid reply: %s"
 msgstr ""
 
-#: src/Cache/Adapters/SQLiteCacheAdapter.php:551
+#. translators: %s: default file name
+#: src/Cache/CacheClientTranslations.php:112
 #, php-format
 msgid "The SQLite database file name(default: %s)."
 msgstr ""
@@ -13576,7 +13589,7 @@ msgid "The database file could not be created or opened. Make sure the database 
 msgstr ""
 
 #. translators: 1: database driver from .env, e.g. sqlite. 2: PHP extension names.
-#: src/Environment.php:269
+#: src/Environment.php:271
 #, php-format
 msgid "The database in .env (%1$s) needs the PHP extension %2$s, which is not loaded. Enable it in your PHP configuration or hosting control panel."
 msgstr ""
@@ -13877,7 +13890,7 @@ msgstr ""
 msgid "The folder that holds the database file. Leave empty to use the application&rsquo;s storage folder. Keep it outside your public web folder."
 msgstr ""
 
-#: src/Cache/CacheRequestController.php:367 src/Email/RequestController.php:175
+#: src/Cache/CacheRequestController.php:368 src/Email/RequestController.php:175
 #, php-format
 msgid "The following fields are required: %s."
 msgstr ""
@@ -16474,17 +16487,20 @@ msgstr ""
 msgid "Undo (Ctrl+Z)"
 msgstr ""
 
-#: src/Cache/Adapters/ApcuCacheAdapter.php:374
+#. translators: %s: error message
+#: src/Cache/CacheClientTranslations.php:114
 #, php-format
 msgid "Unexpected error while testing APCu — %s"
 msgstr ""
 
-#: src/Cache/Adapters/MemcachedCacheAdapter.php:673
+#. translators: 1: host name, 2: port, 3: error message
+#: src/Cache/CacheClientTranslations.php:116
 #, php-format
 msgid "Unexpected error while testing Memcached at %s:%d — %s"
 msgstr ""
 
-#: src/Cache/Adapters/RuntimeCacheAdapter.php:311
+#. translators: %s: error message
+#: src/Cache/CacheClientTranslations.php:118
 #, php-format
 msgid "Unexpected error while testing Runtime cache — %s"
 msgstr ""

@@ -18,6 +18,7 @@ Code is PSR-4 under `SmartLicenseServer\` → `src/`.
 | Hosted apps | `src/HostedApps/` (`HostedAppsRegistry`, `HostingController`, `OwnerAppScope`) |
 | Licenses, pricing | `src/Monetization/` (`License`, `LicensingService`, `Controller`) |
 | Public REST API | `src/RESTAPI/` (`Versions/V1.php`, `Handlers/`) |
+| Cache | Cache, groups and adapters (runtime, APCu, Redis, Memcached, SQLite) are the `callismart/cache` Composer package ([CallismartLtd/cache](https://github.com/CallismartLtd/cache)): change it there and release a new version. The app keeps `src/Cache/` (`CacheAdapterRegistry`, the admin cache page controller, provider icons) |
 | Email | Transport (`Mailer`, providers, SMTP) is the `callismart/mail` Composer package ([CallismartLtd/Mail](https://github.com/CallismartLtd/Mail)): change it there and release a new version. The app keeps `src/Email/` (`EmailProvidersRegistry`, templates, preferences) |
 | Security | `src/Security/` (`SecurityAwareTrait`, `Permission/DefaultRoles.php`, sessions) |
 | Settings | `src/SettingsAPI/` (`Settings` site-wide, `UserSettings` per user) |
@@ -102,7 +103,9 @@ The mail library (`callismart/mail`) translates through
 `Callismart\Mail\Translation::__()`, which the extractor does not read. When
 you add or change one of those strings, list it in
 `src/Email/MailClientTranslations::strings()` too (`MailClientTranslationsTest` fails
-until you do), then follow the steps above.
+until you do), then follow the steps above. The cache library (`callismart/cache`)
+works the same way: `Callismart\Cache\Translation::__()`, listed in
+`src/Cache/CacheClientTranslations::strings()` and checked by `CacheClientTranslationsTest`.
 
 The `smliser i18n make-pot|update|compile|status` CLI commands do the same when the
 app's console is available. Put one-off helper scripts outside the repo.

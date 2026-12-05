@@ -14,7 +14,7 @@ use SmartLicenseServer\Background\Jobs\Accounts\EmailOtpJob;
 use SmartLicenseServer\Background\Jobs\Accounts\SecurityNoticeEmailJob;
 use SmartLicenseServer\Background\Queue\JobQueue;
 use SmartLicenseServer\Background\Queue\QueueAwareTrait;
-use SmartLicenseServer\Cache\Cache;
+use Callismart\Cache\Cache;
 use SmartLicenseServer\Core\AvatarManager;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;

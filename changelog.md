@@ -43,6 +43,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Changed
 
+- The cache layer is now the separate `callismart/cache` library, installed by Composer. Cache settings, stored entries and the admin cache page are unchanged.
 - On the client dashboard's app page, the app.json editor is the only manifest control. The separate "Drop an app.json file here" field is gone (it remains for browsers without JavaScript); import a file with the editor's Import button or by dropping it on the editor.
 - Publishing an app asks only for its name, version, author, owner and package. Everything else is set on the edit page. WordPress plugins and themes take their version from the package, so they are not asked for one.
 - Email is sent through the `callismart/mail` library, installed from Packagist.
@@ -59,6 +60,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Fixed
 
+- Counters stored in APCu or Memcached (such as rate limits) now start from their initial value the first time they are counted. APCu ignored the initial value and Memcached returned it without counting.
 - An upload larger than the server accepts (PHP's `post_max_size`) now fails with "413 Payload Too Large" and a message that names the limit, on every route: the dashboards, the REST API and forms. Before, PHP silently dropped the body and the request failed with a misleading error, such as a missing security token or a missing field. A single file over `upload_max_filesize` in a PUT, PATCH or DELETE request also gets a message that names the limit.
 - The app.json editor on the client dashboard follows the dashboard theme you chose in Settings, not only the system's light or dark mode, and switches with it.
 - A new software app (or another type that does not carry its version in its package) was saved without a version, and the edit page then refused to set one without a new package. Publishing now asks for the version, and an app that has none can be given one once without a new package.

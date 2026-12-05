@@ -13,7 +13,7 @@ namespace SmartLicenseServer\Security\Organizations;
 use SmartLicenseServer\Background\Jobs\Accounts\OrganizationInviteEmailJob;
 use SmartLicenseServer\Background\Queue\JobQueue;
 use SmartLicenseServer\Background\Queue\QueueAwareTrait;
-use SmartLicenseServer\Cache\Cache;
+use Callismart\Cache\Cache;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\OwnerSubjects\Organization;

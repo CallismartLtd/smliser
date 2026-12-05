@@ -8,7 +8,7 @@ declare( strict_types = 1 );
 namespace SmartLicenseServer\Tests\Email;
 
 use PHPUnit\Framework\TestCase;
-use SmartLicenseServer\Cache\Cache;
+use Callismart\Cache\Cache;
 use SmartLicenseServer\Email\EmailProvidersRegistry;
 use SmartLicenseServer\RuntimeConfig;
 use SmartLicenseServer\SettingsAPI\Settings;

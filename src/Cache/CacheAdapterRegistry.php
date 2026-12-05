@@ -8,16 +8,17 @@
 
 namespace SmartLicenseServer\Cache;
 
-use SmartLicenseServer\Cache\Adapters\ApcuCacheAdapter;
-use SmartLicenseServer\Cache\Adapters\CacheAdapterInterface;
-use SmartLicenseServer\Cache\Adapters\RuntimeCacheAdapter;
-use SmartLicenseServer\Cache\Adapters\MemcachedCacheAdapter;
-use SmartLicenseServer\Cache\Adapters\RedisCacheAdapter;
-use SmartLicenseServer\Cache\Adapters\SQLiteCacheAdapter;
+use Callismart\Cache\Adapters\ApcuCacheAdapter;
+use Callismart\Cache\Adapters\CacheAdapterInterface;
+use Callismart\Cache\Adapters\RuntimeCacheAdapter;
+use Callismart\Cache\Adapters\MemcachedCacheAdapter;
+use Callismart\Cache\Adapters\RedisCacheAdapter;
+use Callismart\Cache\Adapters\SQLiteCacheAdapter;
 use SmartLicenseServer\Contracts\AbstractRegistry;
 use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Exceptions\EnvironmentBootstrapException;
 use SmartLicenseServer\SettingsAPI\Settings;
+use InvalidArgumentException;
 
 /**
  * Cache adapters manager file.
@@ -265,6 +266,29 @@ class CacheAdapterRegistry extends AbstractRegistry {
 		}
 
 		return $saved;
+	}
+
+	/**
+	 * Assert that a class is a cache adapter.
+	 *
+	 * Adapters come from callismart/cache, so they implement its
+	 * CacheAdapterInterface rather than the app's ServiceProviderInterface.
+	 *
+	 * @param string $class_string
+	 * @throws InvalidArgumentException
+	 */
+	protected function assert_implements_interface( string $class_string ) : void {
+		if ( ! class_exists( $class_string ) ) {
+			throw new InvalidArgumentException(
+				sprintf( '%s: class "%s" does not exist.', static::class, $class_string )
+			);
+		}
+
+		if ( ! is_subclass_of( $class_string, CacheAdapterInterface::class ) ) {
+			throw new InvalidArgumentException(
+				sprintf( '%s: "%s" must implement %s.', static::class, $class_string, CacheAdapterInterface::class )
+			);
+		}
 	}
 
 	/*

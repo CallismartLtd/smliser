@@ -114,10 +114,28 @@ Default roles and capabilities are stored in the database. Changing
 migration under `src/Schema/Migrations/`, register it, and bump `SMLISER_DB_VER` in
 `src/constants.php`.
 
+## Changelog
+
+Every pull request that changes how the app behaves (features, fixes, security,
+upgrade steps, removed features) adds its entries to `changelog.md`, in the same
+pull request, before it is opened:
+
+- Write under `## [Unreleased]`, in the sections `Added`, `Changed`, `Fixed`,
+  `Removed`, `Security` or `Upgrade notes`. Create a section if it is missing.
+- Describe what users and admins notice, not the code. Don't paste commit messages.
+- Mention database migrations (with the new `SMLISER_DB_VER`), new settings,
+  environment variables and anything an admin must do when updating.
+- Internal-only changes (tests, refactors, CI, translations alone) need no entry.
+- When merging, keep the entries from both sides.
+
+On release, rename `[Unreleased]` to `[<version>] - <YYYY-MM-DD>` and start a new
+empty `[Unreleased]` section above it.
+
 ## Git
 
 - Work on a branch, not `main`. Keep unrelated changes out of your commits.
 - `vendor/` and `GEMINI.md` are gitignored; never commit them.
+- Update `changelog.md` before opening a pull request (see "Changelog").
 - Several branches regenerating `languages/` always conflict: when merging, take
   either side for `languages/`, then regenerate once and refill translations from
   all branches.

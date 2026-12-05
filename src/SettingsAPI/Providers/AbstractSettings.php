@@ -145,6 +145,22 @@ abstract class AbstractSettings implements SettingsStorageInterface {
 	}
 
 	/**
+	 * Whether a setting is saved in storage, ignoring the in-memory cache.
+	 *
+	 * `get()` caches the default it returns for a missing key, so `has()` can
+	 * answer true for a key that was never saved. Use this when the difference
+	 * matters, for example to tell whether an admin ever made a choice.
+	 *
+	 * @param string $key The unique identifier/name of the setting.
+	 * @return bool
+	 */
+	public function stored( string $key ) : bool {
+		$key = $this->use_prefix ? $this->prefix_key( $key ) : $key;
+
+		return $this->do_has( $key );
+	}
+
+	/**
 	 * Retrieves a paginated collection of settings.
 	 *
 	 * @since 0.2.0

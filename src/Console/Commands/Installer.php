@@ -292,6 +292,7 @@ class Installer extends AbstractCommand {
 		}
 
 		$this->save_site_language();
+		$this->choose_default_cache();
 
 		if ( 0 !== $this->mark_installed( $input ) ) {
 			$this->output->error( sprintf( 'Resolve the issues above, then run `%s` again.', $this->command_prefix( 'run' ) ) );
@@ -402,6 +403,30 @@ class Installer extends AbstractCommand {
 		$key    = null === $choice ? false : array_search( $choice, $labels, true );
 
 		return false === $key ? null : Locale::try_parse( $codes[ $key ] );
+	}
+
+	/**
+	 * Make the binary file cache the default cache, unless one was chosen.
+	 *
+	 * A failure is only a warning: the in-memory cache stays in use.
+	 *
+	 * @return void
+	 */
+	protected function choose_default_cache() : void {
+		try {
+			if ( $this->installer->choose_default_cache() ) {
+				$this->output->success( smliser__( 'Cache set to the binary file cache: tokens and brute-force counters persist between requests.' ) );
+			}
+		} catch ( \Throwable $e ) {
+			\smliser_log_error( '[installer] Could not make the binary file cache the default: ' . $e->getMessage() );
+			$this->output->warning(
+				sprintf(
+					/* translators: %s: the reason, e.g. "The cache directory is not writable: /path". */
+					smliser__( 'The binary file cache could not be used (%s). The in-memory cache stays in use: choose a persistent cache later with "php smliser cache use-adapter".' ),
+					$e->getMessage()
+				)
+			);
+		}
 	}
 
 	/**

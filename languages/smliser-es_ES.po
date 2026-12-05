@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-05 22:57+0000\n"
+"POT-Creation-Date: 2026-12-05 23:20+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Español (España)\n"
 "Language: es_ES\n"
@@ -66,7 +66,7 @@ msgstr " No se pudo guardar el resultado: "
 msgid " Union-typed dependencies must be explicitly registered."
 msgstr " Las dependencias con tipo unión deben registrarse explícitamente."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1458
+#: src/Environments/Application/Installation/AppInstaller.php:1570
 msgid " Upload the release again."
 msgstr " Vuelve a subir la versión."
 
@@ -239,13 +239,13 @@ msgid "%1$s hits · %2$s misses"
 msgstr "%1$s aciertos · %2$s fallos"
 
 #. translators: 1: database name. 2: PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:336
+#: src/Environments/Application/Installation/AppInstaller.php:338
 #, php-format
 msgid "%1$s is configured and its PHP extension is loaded (%2$s)."
 msgstr "%1$s está configurado y su extensión de PHP está cargada (%2$s)."
 
 #. translators: 1: database name. 2: PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:342
+#: src/Environments/Application/Installation/AppInstaller.php:344
 #, php-format
 msgid "%1$s is configured, but PHP cannot connect to it: enable the %2$s extension."
 msgstr "%1$s está configurado, pero PHP no puede conectarse: habilite la extensión %2$s."
@@ -273,7 +273,7 @@ msgid "%1$s lists %2$s, which is not an artifact of this app."
 msgstr "%1$s incluye %2$s, que no es un artefacto de esta app."
 
 #. translators: 1: database name. 2: PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:363
+#: src/Environments/Application/Installation/AppInstaller.php:365
 #, php-format
 msgid "%1$s needs %2$s"
 msgstr "%1$s necesita %2$s"
@@ -2938,6 +2938,10 @@ msgstr "Estadísticas de caché"
 msgid "Cache adapters"
 msgstr "Adaptadores de caché"
 
+#: src/Console/Commands/Installer.php:418
+msgid "Cache set to the binary file cache: tokens and brute-force counters persist between requests."
+msgstr "Caché establecida en la caché en archivo binario: los tokens y los contadores de fuerza bruta se conservan entre solicitudes."
+
 #. translators: 1: cache adapter ID. 2: PHP extension name.
 #: src/Environments/Application/Health/SystemHealth.php:667
 #, php-format
@@ -3198,7 +3202,7 @@ msgid "Choose a new password that is different from your current one."
 msgstr "Elige una contraseña nueva que sea distinta de la actual."
 
 #. translators: %s: comma-separated cache adapter IDs.
-#: src/Environments/Application/Installation/AppInstaller.php:456
+#: src/Environments/Application/Installation/AppInstaller.php:480
 #, php-format
 msgid "Choose a persistent cache after installation, so tokens and brute-force counters persist between requests. Available on this server: %s."
 msgstr "Elija una caché persistente después de la instalación, para que los tokens y los contadores de fuerza bruta se conserven entre solicitudes. Disponible en este servidor: %s."
@@ -3252,7 +3256,7 @@ msgstr "Elige el tipo de aplicación que quieres subir a este repositorio. Antes
 msgid "Choose the extension package (.zip) to upload."
 msgstr "Elige el paquete de la extensión (.zip) que quieres subir."
 
-#: src/Console/Commands/Installer.php:399
+#: src/Console/Commands/Installer.php:400
 msgid "Choose the language of the installation. It is also saved as the site language and your account's language."
 msgstr "Elige el idioma de la instalación. También se guarda como idioma del sitio y de tu cuenta."
 
@@ -4118,12 +4122,12 @@ msgid "Database Connection Failed"
 msgstr "Falló la conexión con la base de datos"
 
 #. translators: %s: database name, e.g. MySQL / MariaDB.
-#: src/Environments/Application/Installation/AppInstaller.php:330
+#: src/Environments/Application/Installation/AppInstaller.php:332
 #, php-format
 msgid "Database Driver (%s)"
 msgstr "Controlador de base de datos (%s)"
 
-#: src/Environments/Application/Installation/AppInstaller.php:383
+#: src/Environments/Application/Installation/AppInstaller.php:385
 msgid "Database Drivers"
 msgstr "Controladores de base de datos"
 
@@ -5276,7 +5280,7 @@ msgstr "Fecha de fin"
 msgid "Enter Service ID"
 msgstr "Introduce el ID de servicio"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1102
+#: src/Environments/Application/Installation/AppInstaller.php:1126
 msgid "Enter a valid email address, for example you@example.com."
 msgstr "Introduce una dirección de correo válida, por ejemplo tu@ejemplo.com."
 
@@ -5405,7 +5409,7 @@ msgstr "Introducir la clave de configuración manualmente"
 msgid "Enter the version of the package you are uploading."
 msgstr "Introduce la versión del paquete que estás subiendo."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1098
+#: src/Environments/Application/Installation/AppInstaller.php:1122
 msgid "Enter your name."
 msgstr "Introduce tu nombre."
 
@@ -5490,7 +5494,7 @@ msgid "Every new release is installed automatically."
 msgstr "Cada nueva versión se instala automáticamente."
 
 #. translators: %s: comma-separated list of PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:217
+#: src/Environments/Application/Installation/AppInstaller.php:219
 #, php-format
 msgid "Every required extension is loaded: %s."
 msgstr "Todas las extensiones necesarias están cargadas: %s."
@@ -7175,7 +7179,7 @@ msgstr "Idioma"
 msgid "Language (run, make:admin):"
 msgstr "Idioma (run, make:admin):"
 
-#: src/Console/Commands/Installer.php:401
+#: src/Console/Commands/Installer.php:402
 msgid "Language number (press Enter for English)"
 msgstr "Número del idioma (pulsa Intro para inglés)"
 
@@ -7184,7 +7188,7 @@ msgid "Language of the admin and client dashboards, emails and public pages. Use
 msgstr "Idioma de los paneles de administración y del cliente, los correos y las páginas públicas. Los usuarios pueden elegir su propio idioma en sus preferencias. «Automático» sigue el idioma del navegador de cada visitante cuando hay una traducción instalada."
 
 #. translators: 1: language name, 2: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:373
+#: src/Console/Commands/Installer.php:374
 #, php-format
 msgid "Language: %1$s (%2$s)."
 msgstr "Idioma: %1$s (%2$s)."
@@ -8006,7 +8010,7 @@ msgstr "Tasa de fallos: %s%%"
 msgid "Misses"
 msgstr "Fallos"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1343
+#: src/Environments/Application/Installation/AppInstaller.php:1455
 #, php-format
 msgid "Missing .env file: %s"
 msgstr "Falta el archivo .env: %s"
@@ -8023,12 +8027,12 @@ msgstr "Falta el archivo"
 msgid "Missing Parameter"
 msgstr "Falta un parámetro"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1381
+#: src/Environments/Application/Installation/AppInstaller.php:1493
 #, php-format
 msgid "Missing default role: %s"
 msgstr "Falta el rol predeterminado: %s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1350
+#: src/Environments/Application/Installation/AppInstaller.php:1462
 #, php-format
 msgid "Missing directory: %s (%s)"
 msgstr "Falta el directorio: %s (%s)"
@@ -8046,7 +8050,7 @@ msgstr "Falta el parámetro «search»."
 msgid "Missing required parameters: %s"
 msgstr "Faltan parámetros obligatorios: %s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1372
+#: src/Environments/Application/Installation/AppInstaller.php:1484
 #, php-format
 msgid "Missing table: %s"
 msgstr "Falta la tabla: %s"
@@ -8474,7 +8478,7 @@ msgstr "Todavía no se ha registrado ningún cambio en esta app."
 msgid "No checksums file was found for %s, so the package cannot be verified."
 msgstr "No se encontró ningún archivo de sumas de comprobación para %s, así que el paquete no se puede verificar."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1359
+#: src/Environments/Application/Installation/AppInstaller.php:1471
 msgid "No database connection is configured."
 msgstr "No hay ninguna conexión de base de datos configurada."
 
@@ -8754,7 +8758,7 @@ msgstr "No hay cambios sin guardar"
 msgid "No update has run on this installation."
 msgstr "No se ha ejecutado ninguna actualización en esta instalación."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1387
+#: src/Environments/Application/Installation/AppInstaller.php:1499
 msgid "No user account exists."
 msgstr "No existe ninguna cuenta de usuario."
 
@@ -8824,7 +8828,7 @@ msgid "Not available"
 msgstr "No disponible"
 
 #. translators: %s: semicolon-separated list such as "PostgreSQL needs pdo_pgsql".
-#: src/Environments/Application/Installation/AppInstaller.php:378
+#: src/Environments/Application/Installation/AppInstaller.php:380
 #, php-format
 msgid "Not available: %s."
 msgstr "No disponible: %s."
@@ -9356,12 +9360,12 @@ msgstr "La propiedad de {{app_name}} se ha transferido a {{new_owner}}. Ya no ti
 
 #. translators: %s: PHP extension name, e.g. sodium.
 #. translators: %s: PHP extension name, e.g. intl.
-#: src/Environments/Application/Installation/AppInstaller.php:227 src/Environments/Application/Installation/AppInstaller.php:252
+#: src/Environments/Application/Installation/AppInstaller.php:229 src/Environments/Application/Installation/AppInstaller.php:254
 #, php-format
 msgid "PHP Extension: %s"
 msgstr "Extensión de PHP: %s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:213
+#: src/Environments/Application/Installation/AppInstaller.php:215
 msgid "PHP Extensions"
 msgstr "Extensiones de PHP"
 
@@ -9369,7 +9373,7 @@ msgstr "Extensiones de PHP"
 msgid "PHP Mail"
 msgstr "PHP Mail"
 
-#: src/Environments/Application/Installation/AppInstaller.php:368
+#: src/Environments/Application/Installation/AppInstaller.php:370
 msgid "PHP cannot connect to any supported database. Enable one of these extensions: mysqli (MySQL / MariaDB), pdo_pgsql (PostgreSQL) or sqlite3 (SQLite)."
 msgstr "PHP no puede conectarse a ninguna base de datos compatible. Habilite una de estas extensiones: mysqli (MySQL / MariaDB), pdo_pgsql (PostgreSQL) o sqlite3 (SQLite)."
 
@@ -9722,7 +9726,7 @@ msgstr "Elimina definitivamente las aplicaciones que llevan en la papelera más 
 msgid "Permission Denied"
 msgstr "Permiso denegado"
 
-#: src/Environments/Application/Installation/AppInstaller.php:409
+#: src/Environments/Application/Installation/AppInstaller.php:411
 msgid "Persistent Cache"
 msgstr "Caché persistente"
 
@@ -12212,7 +12216,7 @@ msgid "Site favicon preview"
 msgstr "Vista previa del favicon del sitio"
 
 #. translators: %s: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:423
+#: src/Console/Commands/Installer.php:448
 #, php-format
 msgid "Site language set to %s."
 msgstr "Idioma del sitio establecido en %s."
@@ -12865,13 +12869,13 @@ msgid "That theme is not available."
 msgstr "Ese tema no está disponible."
 
 #. translators: 1: cache adapter ID. 2: PHP extension name.
-#: src/Environments/Application/Installation/AppInstaller.php:429
+#: src/Environments/Application/Installation/AppInstaller.php:453
 #, php-format
 msgid "The \"%1$s\" cache is selected, but the %2$s extension is not loaded. Enable it, or choose another cache with \"php smliser cache use-adapter\"."
 msgstr "La caché «%1$s» está seleccionada, pero la extensión %2$s no está cargada. Habilítela o elija otra caché con «php smliser cache use-adapter»."
 
 #. translators: 1: PHP extension name. 2: what the application uses it for.
-#: src/Environments/Application/Installation/AppInstaller.php:231
+#: src/Environments/Application/Installation/AppInstaller.php:233
 #, php-format
 msgid "The \"%1$s\" extension is missing. %2$s Enable it in your PHP configuration or hosting control panel."
 msgstr "Falta la extensión «%1$s». %2$s Habilítela en la configuración de PHP o en el panel de control de su alojamiento."
@@ -12907,7 +12911,7 @@ msgid "The \"%s\" cache adapter kept a value between two separate requests, so p
 msgstr "El adaptador de caché «%s» conservó un valor entre dos solicitudes distintas, por lo que los restablecimientos de contraseña, los códigos OTP por correo y la limitación de solicitudes pueden depender de él."
 
 #. translators: %s: cache adapter ID, e.g. redis.
-#: src/Environments/Application/Installation/AppInstaller.php:413 src/Environments/Application/Installation/AppInstaller.php:422
+#: src/Environments/Application/Installation/AppInstaller.php:437 src/Environments/Application/Installation/AppInstaller.php:446
 #, php-format
 msgid "The \"%s\" cache is in use; tokens and brute-force counters persist between requests."
 msgstr "Se usa la caché «%s»; los tokens y los contadores de fuerza bruta se conservan entre solicitudes."
@@ -13567,6 +13571,22 @@ msgstr "Se eliminó la copia de seguridad."
 msgid "The base64 encoded download token issued during license activation or the last reauthentication token."
 msgstr "El token de descarga codificado en base64 emitido al activar la licencia o el último token de reautenticación."
 
+#. translators: %s: the reason, e.g. "The cache directory is not writable: /path".
+#: src/Environments/Application/Installation/AppInstaller.php:425
+#, php-format
+msgid "The binary file cache cannot be used (%s). Make the cache directory writable, or choose another cache after the installation."
+msgstr "No se puede usar la caché en archivo binario (%s). Dé permisos de escritura al directorio de caché o elija otra caché después de la instalación."
+
+#. translators: %s: the reason, e.g. "The cache directory is not writable: /path".
+#: src/Console/Commands/Installer.php:425
+#, php-format
+msgid "The binary file cache could not be used (%s). The in-memory cache stays in use: choose a persistent cache later with \"php smliser cache use-adapter\"."
+msgstr "No se pudo usar la caché en archivo binario (%s). Se sigue usando la caché en memoria: elija una caché persistente más tarde con \"php smliser cache use-adapter\"."
+
+#: src/Environments/Application/Installation/AppInstaller.php:418
+msgid "The binary file cache will be used: tokens and brute-force counters persist between requests."
+msgstr "Se usará la caché en archivo binario: los tokens y los contadores de fuerza bruta se conservan entre solicitudes."
+
 #: src/RESTAPI/Versions/V1.php:725
 msgid "The buyer's email address; the license is delivered to it."
 msgstr "La dirección de correo del comprador; la licencia se envía a ella."
@@ -13655,7 +13675,7 @@ msgstr "La conexión funciona; el servidor de actualizaciones puede estar caído
 msgid "The corresponding file could not be located on the server."
 msgstr "No se encontró el archivo correspondiente en el servidor."
 
-#: src/Environments/Application/Installation/AppInstaller.php:333
+#: src/Environments/Application/Installation/AppInstaller.php:335
 msgid "The database adapter was added by an extension; check its documentation for what it needs."
 msgstr "El adaptador de base de datos lo añadió una extensión; consulte su documentación para saber qué necesita."
 
@@ -13990,7 +14010,7 @@ msgstr "La certificación de alojamiento no menciona esta aplicación alojada ni
 msgid "The image could not be read. Please upload it again."
 msgstr "No se pudo leer la imagen. Vuelve a subirla."
 
-#: src/Environments/Application/Installation/AppInstaller.php:457
+#: src/Environments/Application/Installation/AppInstaller.php:481
 #, php-format
 msgid "The in-memory cache is in use: tokens and brute-force counters are forgotten when each request ends. Available on this server: %s. Switch with \"php smliser cache use-adapter <id>\"."
 msgstr "Se usa la caché en memoria: los tokens y los contadores de fuerza bruta se olvidan al terminar cada solicitud. Disponible en este servidor: %s. Cambie con «php smliser cache use-adapter <id>»."
@@ -14020,7 +14040,7 @@ msgid "The invitation payload is incomplete."
 msgstr "Los datos de la invitación están incompletos."
 
 #. translators: 1: the value given with --lang, 2: comma-separated locale codes, e.g. "en_US, fr_FR".
-#: src/Console/Commands/Installer.php:350
+#: src/Console/Commands/Installer.php:351
 #, php-format
 msgid "The language \"%1$s\" is not installed. Use one of: %2$s."
 msgstr "El idioma «%1$s» no está instalado. Usa uno de: %2$s."
@@ -14565,7 +14585,7 @@ msgstr "No se pudo iniciar sesión con la llave de acceso. Inténtalo de nuevo o
 msgid "The password could not be changed. Please try again."
 msgstr "No se pudo cambiar la contraseña. Inténtalo de nuevo."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1106
+#: src/Environments/Application/Installation/AppInstaller.php:1130
 #, php-format
 msgid "The password must be at least %d characters long."
 msgstr "La contraseña debe tener al menos %d caracteres."
@@ -14692,7 +14712,7 @@ msgstr "El slug proporcionado no está disponible."
 msgid "The provider \"%s\" is not supported."
 msgstr "El proveedor «%s» no es compatible."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1355
+#: src/Environments/Application/Installation/AppInstaller.php:1467
 #, php-format
 msgid "The public assets are not published: %s"
 msgstr "Los recursos públicos no están publicados: %s"
@@ -15048,7 +15068,7 @@ msgstr "La clave de firma (SMLISER_ATTESTATION_SIGNING_KEY) no es una clave secr
 msgid "The signing key is not valid"
 msgstr "La clave de firma no es válida"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1345
+#: src/Environments/Application/Installation/AppInstaller.php:1457
 #, php-format
 msgid "The site address (%s) is not set in the .env file."
 msgstr "La dirección del sitio (%s) no está definida en el archivo .env."
@@ -15091,7 +15111,7 @@ msgstr "El sitio está en mantenimiento mientras se instala."
 msgid "The site is open"
 msgstr "El sitio está abierto"
 
-#: src/Console/Commands/Installer.php:430
+#: src/Console/Commands/Installer.php:455
 msgid "The site language could not be saved. Choose it later in the admin settings (General)."
 msgstr "No se pudo guardar el idioma del sitio. Elígelo más tarde en los ajustes de administración (General)."
 
@@ -15401,7 +15421,7 @@ msgstr "La actualización a %s falló y se restauraron los archivos anteriores: 
 msgid "The update to %s migrated the database, so its files cannot be rolled back on their own. Restore a full backup instead."
 msgstr "La actualización a %s migró la base de datos, así que sus archivos no se pueden revertir por sí solos. Restaura una copia de seguridad completa."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1476
+#: src/Environments/Application/Installation/AppInstaller.php:1588
 msgid "The upload is incomplete or damaged. Upload the release again (FTP clients should use binary mode)."
 msgstr "La subida está incompleta o dañada. Vuelve a subir la versión (los clientes FTP deben usar el modo binario)."
 
@@ -15575,7 +15595,7 @@ msgstr "No hay ninguna copia de seguridad que restaurar."
 msgid "There is no backup."
 msgstr "No hay copia de seguridad."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1462
+#: src/Environments/Application/Installation/AppInstaller.php:1574
 msgid "There is no manifest.json, so the application files cannot be verified. This is expected for a source checkout."
 msgstr "No hay manifest.json, así que no se pueden verificar los archivos de la aplicación. Es lo esperado en una copia del código fuente."
 
@@ -15987,7 +16007,7 @@ msgid "This resource does not exist."
 msgstr "Este recurso no existe."
 
 #. translators: %s: comma-separated list of databases, each with its PHP extension.
-#: src/Environments/Application/Installation/AppInstaller.php:371
+#: src/Environments/Application/Installation/AppInstaller.php:373
 #, php-format
 msgid "This server can use: %s."
 msgstr "Este servidor puede usar: %s."
@@ -18172,7 +18192,7 @@ msgstr "Tu sesión del instalador caducó. Introduce el token de configuración 
 msgid "Your language"
 msgstr "Tu idioma"
 
-#: src/Console/Commands/Installer.php:1299
+#: src/Console/Commands/Installer.php:1324
 msgid "Your language could not be saved to your account. Choose it later in your preferences."
 msgstr "No se pudo guardar tu idioma en tu cuenta. Elígelo más tarde en tus preferencias."
 
@@ -18662,7 +18682,7 @@ msgctxt "license status"
 msgid "Suspended"
 msgstr "Suspendida"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1468
+#: src/Environments/Application/Installation/AppInstaller.php:1580
 #, php-format
 msgid "manifest.json is for version %s, but the code is version %s: files from two releases are mixed. Upload one release completely."
 msgstr "manifest.json es de la versión %s, pero el código es la versión %s: hay archivos de dos versiones mezclados. Sube una versión completa."

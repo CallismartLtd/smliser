@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-05 22:57+0000\n"
+"POT-Creation-Date: 2026-12-05 23:20+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -66,7 +66,7 @@ msgstr " 无法保存结果： "
 msgid " Union-typed dependencies must be explicitly registered."
 msgstr " 联合类型的依赖项必须显式注册。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1458
+#: src/Environments/Application/Installation/AppInstaller.php:1570
 msgid " Upload the release again."
 msgstr " 请重新上传该版本。"
 
@@ -239,13 +239,13 @@ msgid "%1$s hits · %2$s misses"
 msgstr "%1$s 次命中 · %2$s 次未命中"
 
 #. translators: 1: database name. 2: PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:336
+#: src/Environments/Application/Installation/AppInstaller.php:338
 #, php-format
 msgid "%1$s is configured and its PHP extension is loaded (%2$s)."
 msgstr "已配置 %1$s，且其 PHP 扩展已加载（%2$s）。"
 
 #. translators: 1: database name. 2: PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:342
+#: src/Environments/Application/Installation/AppInstaller.php:344
 #, php-format
 msgid "%1$s is configured, but PHP cannot connect to it: enable the %2$s extension."
 msgstr "已配置 %1$s，但 PHP 无法连接到它：请启用 %2$s 扩展。"
@@ -273,7 +273,7 @@ msgid "%1$s lists %2$s, which is not an artifact of this app."
 msgstr "%1$s 列出了 %2$s，但它不是此应用的构件。"
 
 #. translators: 1: database name. 2: PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:363
+#: src/Environments/Application/Installation/AppInstaller.php:365
 #, php-format
 msgid "%1$s needs %2$s"
 msgstr "%1$s 需要 %2$s"
@@ -2934,6 +2934,10 @@ msgstr "缓存统计"
 msgid "Cache adapters"
 msgstr "缓存适配器"
 
+#: src/Console/Commands/Installer.php:418
+msgid "Cache set to the binary file cache: tokens and brute-force counters persist between requests."
+msgstr "缓存已设为二进制文件缓存：令牌和暴力破解计数器会在请求之间保留。"
+
 #. translators: 1: cache adapter ID. 2: PHP extension name.
 #: src/Environments/Application/Health/SystemHealth.php:667
 #, php-format
@@ -3194,7 +3198,7 @@ msgid "Choose a new password that is different from your current one."
 msgstr "请选择与当前密码不同的新密码。"
 
 #. translators: %s: comma-separated cache adapter IDs.
-#: src/Environments/Application/Installation/AppInstaller.php:456
+#: src/Environments/Application/Installation/AppInstaller.php:480
 #, php-format
 msgid "Choose a persistent cache after installation, so tokens and brute-force counters persist between requests. Available on this server: %s."
 msgstr "安装后请选择持久缓存，以便令牌和暴力破解计数器在请求之间保留。此服务器可用：%s。"
@@ -3248,7 +3252,7 @@ msgstr "选择要上传到此存储库的应用类型。继续之前，请注意
 msgid "Choose the extension package (.zip) to upload."
 msgstr "选择要上传的扩展包（.zip）。"
 
-#: src/Console/Commands/Installer.php:399
+#: src/Console/Commands/Installer.php:400
 msgid "Choose the language of the installation. It is also saved as the site language and your account's language."
 msgstr "选择安装语言。它也会保存为站点语言和您账户的语言。"
 
@@ -4114,12 +4118,12 @@ msgid "Database Connection Failed"
 msgstr "数据库连接失败"
 
 #. translators: %s: database name, e.g. MySQL / MariaDB.
-#: src/Environments/Application/Installation/AppInstaller.php:330
+#: src/Environments/Application/Installation/AppInstaller.php:332
 #, php-format
 msgid "Database Driver (%s)"
 msgstr "数据库驱动（%s）"
 
-#: src/Environments/Application/Installation/AppInstaller.php:383
+#: src/Environments/Application/Installation/AppInstaller.php:385
 msgid "Database Drivers"
 msgstr "数据库驱动"
 
@@ -5272,7 +5276,7 @@ msgstr "结束日期"
 msgid "Enter Service ID"
 msgstr "输入服务 ID"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1102
+#: src/Environments/Application/Installation/AppInstaller.php:1126
 msgid "Enter a valid email address, for example you@example.com."
 msgstr "请输入有效的电子邮件地址，例如 you@example.com。"
 
@@ -5401,7 +5405,7 @@ msgstr "手动输入设置密钥"
 msgid "Enter the version of the package you are uploading."
 msgstr "请输入要上传的软件包的版本。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1098
+#: src/Environments/Application/Installation/AppInstaller.php:1122
 msgid "Enter your name."
 msgstr "输入您的名字。"
 
@@ -5486,7 +5490,7 @@ msgid "Every new release is installed automatically."
 msgstr "每个新版本都会自动安装。"
 
 #. translators: %s: comma-separated list of PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:217
+#: src/Environments/Application/Installation/AppInstaller.php:219
 #, php-format
 msgid "Every required extension is loaded: %s."
 msgstr "所有必需的扩展均已加载：%s。"
@@ -7170,7 +7174,7 @@ msgstr "语言"
 msgid "Language (run, make:admin):"
 msgstr "语言（run、make:admin）："
 
-#: src/Console/Commands/Installer.php:401
+#: src/Console/Commands/Installer.php:402
 msgid "Language number (press Enter for English)"
 msgstr "语言编号（按 Enter 使用英语）"
 
@@ -7179,7 +7183,7 @@ msgid "Language of the admin and client dashboards, emails and public pages. Use
 msgstr "管理和客户仪表板、电子邮件及公共页面的语言。用户仍可在偏好设置中选择自己的语言。安装了相应翻译时，“自动”会跟随每位访客的浏览器语言。"
 
 #. translators: 1: language name, 2: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:373
+#: src/Console/Commands/Installer.php:374
 #, php-format
 msgid "Language: %1$s (%2$s)."
 msgstr "语言：%1$s（%2$s）。"
@@ -8001,7 +8005,7 @@ msgstr "未命中率：%s%%"
 msgid "Misses"
 msgstr "未命中"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1343
+#: src/Environments/Application/Installation/AppInstaller.php:1455
 #, php-format
 msgid "Missing .env file: %s"
 msgstr "缺少 .env 文件：%s"
@@ -8018,12 +8022,12 @@ msgstr "缺少文件"
 msgid "Missing Parameter"
 msgstr "缺少参数"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1381
+#: src/Environments/Application/Installation/AppInstaller.php:1493
 #, php-format
 msgid "Missing default role: %s"
 msgstr "缺少默认角色：%s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1350
+#: src/Environments/Application/Installation/AppInstaller.php:1462
 #, php-format
 msgid "Missing directory: %s (%s)"
 msgstr "缺少目录：%s（%s）"
@@ -8041,7 +8045,7 @@ msgstr "缺少参数“search”。"
 msgid "Missing required parameters: %s"
 msgstr "缺少必填参数：%s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1372
+#: src/Environments/Application/Installation/AppInstaller.php:1484
 #, php-format
 msgid "Missing table: %s"
 msgstr "缺少数据表：%s"
@@ -8469,7 +8473,7 @@ msgstr "此应用尚无变更记录。"
 msgid "No checksums file was found for %s, so the package cannot be verified."
 msgstr "未找到 %s 的校验和文件，因此无法验证该软件包。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1359
+#: src/Environments/Application/Installation/AppInstaller.php:1471
 msgid "No database connection is configured."
 msgstr "未配置数据库连接。"
 
@@ -8749,7 +8753,7 @@ msgstr "没有未保存的更改"
 msgid "No update has run on this installation."
 msgstr "此安装尚未运行过任何更新。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1387
+#: src/Environments/Application/Installation/AppInstaller.php:1499
 msgid "No user account exists."
 msgstr "不存在用户账户。"
 
@@ -8819,7 +8823,7 @@ msgid "Not available"
 msgstr "不可用"
 
 #. translators: %s: semicolon-separated list such as "PostgreSQL needs pdo_pgsql".
-#: src/Environments/Application/Installation/AppInstaller.php:378
+#: src/Environments/Application/Installation/AppInstaller.php:380
 #, php-format
 msgid "Not available: %s."
 msgstr "不可用：%s。"
@@ -9350,12 +9354,12 @@ msgstr "{{app_name}} 的所有权已转移给 {{new_owner}}。您不再拥有所
 
 #. translators: %s: PHP extension name, e.g. sodium.
 #. translators: %s: PHP extension name, e.g. intl.
-#: src/Environments/Application/Installation/AppInstaller.php:227 src/Environments/Application/Installation/AppInstaller.php:252
+#: src/Environments/Application/Installation/AppInstaller.php:229 src/Environments/Application/Installation/AppInstaller.php:254
 #, php-format
 msgid "PHP Extension: %s"
 msgstr "PHP 扩展：%s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:213
+#: src/Environments/Application/Installation/AppInstaller.php:215
 msgid "PHP Extensions"
 msgstr "PHP 扩展"
 
@@ -9363,7 +9367,7 @@ msgstr "PHP 扩展"
 msgid "PHP Mail"
 msgstr "PHP Mail"
 
-#: src/Environments/Application/Installation/AppInstaller.php:368
+#: src/Environments/Application/Installation/AppInstaller.php:370
 msgid "PHP cannot connect to any supported database. Enable one of these extensions: mysqli (MySQL / MariaDB), pdo_pgsql (PostgreSQL) or sqlite3 (SQLite)."
 msgstr "PHP 无法连接到任何受支持的数据库。请启用以下扩展之一：mysqli（MySQL / MariaDB）、pdo_pgsql（PostgreSQL）或 sqlite3（SQLite）。"
 
@@ -9716,7 +9720,7 @@ msgstr "永久删除在回收站中超过保留期限的应用。"
 msgid "Permission Denied"
 msgstr "权限被拒绝"
 
-#: src/Environments/Application/Installation/AppInstaller.php:409
+#: src/Environments/Application/Installation/AppInstaller.php:411
 msgid "Persistent Cache"
 msgstr "持久缓存"
 
@@ -12206,7 +12210,7 @@ msgid "Site favicon preview"
 msgstr "网站图标预览"
 
 #. translators: %s: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:423
+#: src/Console/Commands/Installer.php:448
 #, php-format
 msgid "Site language set to %s."
 msgstr "站点语言已设置为 %s。"
@@ -12859,13 +12863,13 @@ msgid "That theme is not available."
 msgstr "该主题不可用。"
 
 #. translators: 1: cache adapter ID. 2: PHP extension name.
-#: src/Environments/Application/Installation/AppInstaller.php:429
+#: src/Environments/Application/Installation/AppInstaller.php:453
 #, php-format
 msgid "The \"%1$s\" cache is selected, but the %2$s extension is not loaded. Enable it, or choose another cache with \"php smliser cache use-adapter\"."
 msgstr "已选择“%1$s”缓存，但 %2$s 扩展未加载。请启用它，或使用“php smliser cache use-adapter”选择其他缓存。"
 
 #. translators: 1: PHP extension name. 2: what the application uses it for.
-#: src/Environments/Application/Installation/AppInstaller.php:231
+#: src/Environments/Application/Installation/AppInstaller.php:233
 #, php-format
 msgid "The \"%1$s\" extension is missing. %2$s Enable it in your PHP configuration or hosting control panel."
 msgstr "缺少“%1$s”扩展。%2$s 请在 PHP 配置或主机控制面板中启用它。"
@@ -12901,7 +12905,7 @@ msgid "The \"%s\" cache adapter kept a value between two separate requests, so p
 msgstr "“%s”缓存适配器在两个独立请求之间保留了值，因此密码重置、邮件一次性验证码和速率限制都可以依赖它。"
 
 #. translators: %s: cache adapter ID, e.g. redis.
-#: src/Environments/Application/Installation/AppInstaller.php:413 src/Environments/Application/Installation/AppInstaller.php:422
+#: src/Environments/Application/Installation/AppInstaller.php:437 src/Environments/Application/Installation/AppInstaller.php:446
 #, php-format
 msgid "The \"%s\" cache is in use; tokens and brute-force counters persist between requests."
 msgstr "正在使用“%s”缓存；令牌和暴力破解计数器会在请求之间保留。"
@@ -13561,6 +13565,22 @@ msgstr "备份已删除。"
 msgid "The base64 encoded download token issued during license activation or the last reauthentication token."
 msgstr "许可证激活时签发的 base64 编码下载令牌，或最近一次的重新认证令牌。"
 
+#. translators: %s: the reason, e.g. "The cache directory is not writable: /path".
+#: src/Environments/Application/Installation/AppInstaller.php:425
+#, php-format
+msgid "The binary file cache cannot be used (%s). Make the cache directory writable, or choose another cache after the installation."
+msgstr "无法使用二进制文件缓存（%s）。请让缓存目录可写，或在安装后选择其他缓存。"
+
+#. translators: %s: the reason, e.g. "The cache directory is not writable: /path".
+#: src/Console/Commands/Installer.php:425
+#, php-format
+msgid "The binary file cache could not be used (%s). The in-memory cache stays in use: choose a persistent cache later with \"php smliser cache use-adapter\"."
+msgstr "无法使用二进制文件缓存（%s）。仍在使用内存缓存：稍后可使用“php smliser cache use-adapter”选择持久缓存。"
+
+#: src/Environments/Application/Installation/AppInstaller.php:418
+msgid "The binary file cache will be used: tokens and brute-force counters persist between requests."
+msgstr "将使用二进制文件缓存：令牌和暴力破解计数器会在请求之间保留。"
+
 #: src/RESTAPI/Versions/V1.php:725
 msgid "The buyer's email address; the license is delivered to it."
 msgstr "买家的邮箱地址；许可证将发送到该地址。"
@@ -13649,7 +13669,7 @@ msgstr "连接正常；更新服务器可能已宕机或正在拒绝请求。请
 msgid "The corresponding file could not be located on the server."
 msgstr "在服务器上找不到对应的文件。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:333
+#: src/Environments/Application/Installation/AppInstaller.php:335
 msgid "The database adapter was added by an extension; check its documentation for what it needs."
 msgstr "数据库适配器由某个扩展添加；请查看其文档了解所需条件。"
 
@@ -13984,7 +14004,7 @@ msgstr "托管证明中未列出此托管应用和软件包。"
 msgid "The image could not be read. Please upload it again."
 msgstr "无法读取图片。请重新上传。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:457
+#: src/Environments/Application/Installation/AppInstaller.php:481
 #, php-format
 msgid "The in-memory cache is in use: tokens and brute-force counters are forgotten when each request ends. Available on this server: %s. Switch with \"php smliser cache use-adapter <id>\"."
 msgstr "正在使用内存缓存：令牌和暴力破解计数器会在每个请求结束时丢失。此服务器可用：%s。请使用“php smliser cache use-adapter <id>”切换。"
@@ -14014,7 +14034,7 @@ msgid "The invitation payload is incomplete."
 msgstr "邀请数据不完整。"
 
 #. translators: 1: the value given with --lang, 2: comma-separated locale codes, e.g. "en_US, fr_FR".
-#: src/Console/Commands/Installer.php:350
+#: src/Console/Commands/Installer.php:351
 #, php-format
 msgid "The language \"%1$s\" is not installed. Use one of: %2$s."
 msgstr "未安装语言“%1$s”。请使用以下之一：%2$s。"
@@ -14559,7 +14579,7 @@ msgstr "无法使用通行密钥登录。请重试，或使用密码登录。"
 msgid "The password could not be changed. Please try again."
 msgstr "无法更改密码，请重试。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1106
+#: src/Environments/Application/Installation/AppInstaller.php:1130
 #, php-format
 msgid "The password must be at least %d characters long."
 msgstr "密码长度至少为 %d 个字符。"
@@ -14686,7 +14706,7 @@ msgstr "提供的 slug 不可用。"
 msgid "The provider \"%s\" is not supported."
 msgstr "不支持提供商“%s”。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1355
+#: src/Environments/Application/Installation/AppInstaller.php:1467
 #, php-format
 msgid "The public assets are not published: %s"
 msgstr "公共资源未发布：%s"
@@ -15042,7 +15062,7 @@ msgstr "签名密钥（SMLISER_ATTESTATION_SIGNING_KEY）不是有效的 Ed25519
 msgid "The signing key is not valid"
 msgstr "签名密钥无效"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1345
+#: src/Environments/Application/Installation/AppInstaller.php:1457
 #, php-format
 msgid "The site address (%s) is not set in the .env file."
 msgstr "`.env` 文件中未设置站点地址（%s）。"
@@ -15085,7 +15105,7 @@ msgstr "安装期间站点处于维护状态。"
 msgid "The site is open"
 msgstr "站点已开放"
 
-#: src/Console/Commands/Installer.php:430
+#: src/Console/Commands/Installer.php:455
 msgid "The site language could not be saved. Choose it later in the admin settings (General)."
 msgstr "无法保存站点语言。请稍后在管理设置（常规）中选择。"
 
@@ -15395,7 +15415,7 @@ msgstr "更新到 %s 失败，已恢复之前的文件：%s"
 msgid "The update to %s migrated the database, so its files cannot be rolled back on their own. Restore a full backup instead."
 msgstr "更新到 %s 时迁移了数据库，因此无法单独回滚其文件。请改为恢复完整备份。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1476
+#: src/Environments/Application/Installation/AppInstaller.php:1588
 msgid "The upload is incomplete or damaged. Upload the release again (FTP clients should use binary mode)."
 msgstr "上传不完整或已损坏。请重新上传该版本（FTP 客户端应使用二进制模式）。"
 
@@ -15569,7 +15589,7 @@ msgstr "没有可恢复的备份。"
 msgid "There is no backup."
 msgstr "没有备份。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1462
+#: src/Environments/Application/Installation/AppInstaller.php:1574
 msgid "There is no manifest.json, so the application files cannot be verified. This is expected for a source checkout."
 msgstr "没有 manifest.json，因此无法验证应用文件。对于源代码检出，这是正常的。"
 
@@ -15981,7 +16001,7 @@ msgid "This resource does not exist."
 msgstr "此资源不存在。"
 
 #. translators: %s: comma-separated list of databases, each with its PHP extension.
-#: src/Environments/Application/Installation/AppInstaller.php:371
+#: src/Environments/Application/Installation/AppInstaller.php:373
 #, php-format
 msgid "This server can use: %s."
 msgstr "此服务器可以使用：%s。"
@@ -18165,7 +18185,7 @@ msgstr "您的安装会话已过期。请输入安装令牌以继续。"
 msgid "Your language"
 msgstr "您的语言"
 
-#: src/Console/Commands/Installer.php:1299
+#: src/Console/Commands/Installer.php:1324
 msgid "Your language could not be saved to your account. Choose it later in your preferences."
 msgstr "无法将语言保存到您的账户。请稍后在偏好设置中选择。"
 
@@ -18653,7 +18673,7 @@ msgctxt "license status"
 msgid "Suspended"
 msgstr "已暂停"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1468
+#: src/Environments/Application/Installation/AppInstaller.php:1580
 #, php-format
 msgid "manifest.json is for version %s, but the code is version %s: files from two releases are mixed. Upload one release completely."
 msgstr "manifest.json 对应版本 %s，但代码版本为 %s：混合了两个版本的文件。请完整上传一个版本。"

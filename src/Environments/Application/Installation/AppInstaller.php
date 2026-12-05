@@ -20,6 +20,7 @@ use Callismart\DBPrism\Utils\Table;
 use SmartLicenseServer\Background\Jobs\Accounts\SignupEmailJob;
 use SmartLicenseServer\Background\Queue\JobDTO;
 use SmartLicenseServer\Background\Queue\JobQueue;
+use Callismart\Cache\Exceptions\CacheTestException;
 use SmartLicenseServer\Cache\CacheAdapterRegistry;
 use SmartLicenseServer\Core\DotEnv;
 use SmartLicenseServer\Core\PhpRequirements;
@@ -40,6 +41,7 @@ use SmartLicenseServer\Security\Context\ContextServiceProvider;
 use SmartLicenseServer\Security\Owner;
 use SmartLicenseServer\Security\Permission\DefaultRoles;
 use SmartLicenseServer\Security\Permission\Role;
+use SmartLicenseServer\SettingsAPI\Providers\AbstractSettings;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\SettingsAPI\UserSettings;
 
@@ -407,6 +409,28 @@ class AppInstaller {
 		}
 
 		$label = smliser__( 'Persistent Cache' );
+
+		if ( ! $this->is_installed() && ! $this->has_cache_choice() ) {
+			// choose_default_cache() picks it when the installation finishes.
+			$problem = $this->default_cache_problem();
+
+			if ( null === $problem ) {
+				$report( $label, true, smliser__( 'The binary file cache will be used: tokens and brute-force counters persist between requests.' ), 'CRITICAL' );
+			} else {
+				$report(
+					$label,
+					false,
+					sprintf(
+						/* translators: %s: the reason, e.g. "The cache directory is not writable: /path". */
+						smliser__( 'The binary file cache cannot be used (%s). Make the cache directory writable, or choose another cache after the installation.' ),
+						$problem
+					),
+					'WARNING'
+				);
+			}
+
+			return;
+		}
 
 		if ( null !== $active && in_array( $active, PhpRequirements::CACHE_WITHOUT_EXTENSION, true ) ) {
 			/* translators: %s: cache adapter ID, e.g. redis. */
@@ -1224,6 +1248,94 @@ class AppInstaller {
 		}
 
 		return Settings::instance()->set( Settings::SITE_LOCALE, $code );
+	}
+
+	/**
+	 * Make the binary file cache the default cache of a new installation.
+	 *
+	 * The in-memory cache forgets password-reset and two-factor tokens and
+	 * brute-force counters after each request; the binary file cache keeps
+	 * them and needs no PHP extension. A cache an administrator already
+	 * chose is left alone. The cache directory is probed first; when it
+	 * cannot hold the cache file, nothing changes.
+	 *
+	 * @return bool True when the binary file cache was made the default, false when a cache was already chosen.
+	 * @throws DatabaseException When no database connection is active.
+	 * @throws CacheTestException When the cache directory cannot hold the cache file.
+	 */
+	public function choose_default_cache() : bool {
+		$this->assert_database_connection();
+
+		if ( $this->has_cache_choice() ) {
+			return false;
+		}
+
+		return CacheAdapterRegistry::set_default_adapter( $this->probe_default_cache() );
+	}
+
+	/**
+	 * Why the binary file cache could not become the default, if it could not.
+	 *
+	 * The cache directory is created during the installation, so a missing
+	 * directory is not a problem yet.
+	 *
+	 * @return string|null The reason, or null when nothing stands in the way.
+	 */
+	protected function default_cache_problem() : ?string {
+		if ( ! $this->fs->is_dir( \SMLISER_CACHE_DIR ) ) {
+			return null;
+		}
+
+		try {
+			$this->probe_default_cache();
+			return null;
+		} catch ( \Throwable $e ) {
+			return $e->getMessage();
+		}
+	}
+
+	/**
+	 * Check that the binary file cache works with its default settings.
+	 *
+	 * @return string The adapter ID.
+	 * @throws CacheTestException When the cache directory cannot hold the cache file.
+	 */
+	protected function probe_default_cache() : string {
+		$adapter = CacheAdapterRegistry::instance()->get_adapter( 'binaryfile', false );
+
+		if ( null === $adapter ) {
+			throw new CacheTestException( 'The binary file cache is not registered.' );
+		}
+
+		$settings = array_map(
+			static fn ( array $field ) : mixed => $field['default'] ?? '',
+			$adapter->get_settings_schema()
+		);
+
+		$adapter->test( $settings );
+
+		return $adapter::get_id();
+	}
+
+	/**
+	 * Whether a default cache is stored in the settings.
+	 *
+	 * @return bool False also without a database connection.
+	 */
+	protected function has_cache_choice() : bool {
+		if ( ! $this->has_database_connection() ) {
+			return false;
+		}
+
+		try {
+			// get() caches the 'runtime' fallback it returns, so ask storage directly.
+			$storage = Settings::instance()->get_adapter();
+			$key     = CacheAdapterRegistry::DEFAULT_ADAPTER_KEY;
+
+			return $storage instanceof AbstractSettings ? $storage->stored( $key ) : $storage->has( $key );
+		} catch ( \Throwable ) {
+			return false;
+		}
 	}
 
 	/**

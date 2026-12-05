@@ -9,6 +9,7 @@ namespace SmartLicenseServer\Core;
 
 use Callismart\RequestParser\Exceptions\ParserException;
 use Callismart\RequestParser\HttpRequestParser;
+use SmartLicenseServer\Utils\Format;
 use SmartLicenseServer\Utils\SanitizeAwareTrait;
 
 /**
@@ -205,7 +206,7 @@ class Request {
 	 * @param string $uri     The request URI, defaults to $_SERVER['REQUEST_URI'].
 	 */
 	/**
-	 * Why the body of a PUT, PATCH or DELETE request could not be read, if it could not.
+	 * Why the request body could not be read, if it could not.
 	 *
 	 * @var array{code: string, message: string}|null
 	 */
@@ -214,12 +215,33 @@ class Request {
 	/**
 	 * Why the request body could not be read (too large or malformed), or null.
 	 *
-	 * Set for PUT, PATCH and DELETE bodies, which PHP does not parse itself.
+	 * Set for PUT, PATCH and DELETE bodies, which PHP does not parse itself,
+	 * and for a POST body larger than post_max_size, which PHP drops.
 	 *
 	 * @return array{code: string, message: string}|null
 	 */
 	public function body_error() : ?array {
 		return $this->body_error;
+	}
+
+	/**
+	 * The body error for a body larger than PHP accepts, or null.
+	 *
+	 * @param mixed  $content_length The Content-Length header; null when the request has none.
+	 * @param string $post_max_size  The post_max_size setting, e.g. "8M"; 0 or less is no limit.
+	 * @return array{code: string, message: string}|null
+	 */
+	public static function oversized_body( mixed $content_length, string $post_max_size ) : ?array {
+		$limit = Format::parse_bytes( $post_max_size );
+
+		if ( ! is_numeric( $content_length ) || $limit <= 0 || (int) $content_length <= $limit ) {
+			return null;
+		}
+
+		return [
+			'code'    => 'post_max_size_exceeded',
+			'message' => sprintf( 'Content-Length (%d bytes) exceeds post_max_size (%d bytes).', (int) $content_length, $limit ),
+		];
 	}
 
 	public function __construct( array $params = [], array $headers = [], string $method = '', string $uri = '' ) {
@@ -258,6 +280,12 @@ class Request {
 			}
 
 		} else {
+			// PHP drops a POST body larger than post_max_size without telling the
+			// app: $_POST and $_FILES are just empty. Name the cause instead.
+			if ( static::POST === $this->method() ) {
+				$this->body_error = self::oversized_body( $this->server['CONTENT_LENGTH'] ?? null, (string) ini_get( 'post_max_size' ) );
+			}
+
 			$this->set_post_data( $_POST );
 			$this->set_uploaded_files( $_FILES );
 		}

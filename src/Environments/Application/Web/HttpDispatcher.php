@@ -41,6 +41,7 @@ use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Exceptions\RequestException;
+use SmartLicenseServer\Utils\Format;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Email\RequestController as EmailRequestController;
 use SmartLicenseServer\Environments\Application\Middlewares\AdminAccessMiddleware;
@@ -1092,7 +1093,7 @@ final class HttpDispatcher {
 		$body_error = $request->body_error();
 
 		if ( null !== $body_error ) {
-			return $this->body_error_response( $body_error );
+			return $this->body_error_response( $body_error, $request );
 		}
 
 		$path   = $this->app_path( $request->path() );
@@ -1117,23 +1118,66 @@ final class HttpDispatcher {
 	}
 
 	/**
-	 * Answer a request whose body could not be read, as JSON.
+	 * Answer a request whose body could not be read.
 	 *
-	 * Size limits give 413 (raise upload_max_filesize / post_max_size to
-	 * accept larger files), server-side failures 500, malformed bodies 400.
+	 * Runs before routing, so every route, middleware included, is spared a
+	 * body that was dropped or cut: an upload larger than post_max_size
+	 * otherwise arrives as an empty form and fails with a misleading error
+	 * (a missing CSRF token or field).
+	 *
+	 * Size limits give 413, saying the limit, server-side failures 500,
+	 * malformed bodies 400. JSON for API and script requests, an error page
+	 * for browser form posts.
 	 *
 	 * @param array{code: string, message: string} $error
+	 * @param Request                              $request
 	 * @return Response
 	 */
-	private function body_error_response( array $error ) : Response {
+	private function body_error_response( array $error, Request $request ) : Response {
 		$slug = match ( true ) {
-			in_array( $error['code'], [ 'file_too_large', 'field_too_large', 'headers_too_large', 'max_file_uploads_exceeded', 'memory_limit_exceeded' ], true ) => 'payload_too_large',
+			in_array( $error['code'], [ 'post_max_size_exceeded', 'file_too_large', 'field_too_large', 'headers_too_large', 'max_file_uploads_exceeded', 'memory_limit_exceeded' ], true ) => 'payload_too_large',
 			str_starts_with( $error['code'], 'tempfile_' ) || str_starts_with( $error['code'], 'stream_' ) || 'file_write_error' === $error['code'] => 'internal_server_error',
 			default => 'invalid_input',
 		};
 
-		return Response::error( new RequestException( $slug, $error['message'] ) )
-			->set_header( 'Content-Type', 'application/json; charset=UTF-8' );
+		$response = Response::error( new RequestException( $slug, self::body_error_message( $error ) ) );
+
+		if ( $request->expectsJson() || $request->isAjax() || $this->path_in( $this->app_path( $request->path() ), RESTProviderInterface::PREFIX ) ) {
+			$response->set_header( 'Content-Type', 'application/json; charset=UTF-8' );
+		}
+
+		return $response;
+	}
+
+	/**
+	 * What to tell the user about a body that could not be read.
+	 *
+	 * Size limits name the limit and what to do; other errors keep the
+	 * parser's own message.
+	 *
+	 * @param array{code: string, message: string} $error
+	 * @return string
+	 */
+	public static function body_error_message( array $error ) : string {
+		$limit = match ( $error['code'] ) {
+			'post_max_size_exceeded' => Format::parse_bytes( (string) ini_get( 'post_max_size' ) ),
+			'file_too_large'         => Format::parse_bytes( (string) ini_get( 'upload_max_filesize' ) ),
+			default                  => 0,
+		};
+
+		return match ( true ) {
+			'post_max_size_exceeded' === $error['code'] && $limit > 0 => sprintf(
+				/* translators: %s: size limit, e.g. 8 MB */
+				smliser__( 'The upload is too large: this server accepts up to %s per request. Upload a smaller file, or ask the site\'s administrators to raise the limit (post_max_size).' ),
+				Format::bytes( $limit )
+			),
+			'file_too_large' === $error['code'] && $limit > 0 => sprintf(
+				/* translators: %s: size limit, e.g. 2 MB */
+				smliser__( 'A file is too large: this server accepts files up to %s. Upload a smaller file, or ask the site\'s administrators to raise the limit (upload_max_filesize).' ),
+				Format::bytes( $limit )
+			),
+			default => $error['message'],
+		};
 	}
 
 	/*

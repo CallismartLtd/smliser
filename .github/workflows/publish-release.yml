@@ -1,0 +1,117 @@
+name: Publish release
+
+# Publishes a signed release to the live Smart License Server, from which
+# installations update.
+#
+# The release files are built and signed on a maintainer's machine, never
+# here: the signing key does not reach CI. Attach them to the GitHub release:
+#
+#   php tools/build/build.php --production --sign-key=<key>
+#   gh release create v<version> dist/release/smart-license-server-<version>*
+#
+# This workflow then downloads them, checks them with tools/release/verify.php
+# (signed by a key in ReleaseSignature::PUBLIC_KEYS, checksums match, the
+# version and a production build), and uploads them with the SMLISER_API_KEY
+# secret: the API key of a service account allowed to update
+# software/smart-license-server, with hosted_apps.edit_assets (each release
+# replaces the setup.php artifact). Pre-releases are not published.
+#
+# Re-run it from the Actions tab (Run workflow) with a tag.
+
+on:
+  release:
+    types: [ published ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, e.g. v0.5.1
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' || ! github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Read the version from the tag
+        id: version
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::The tag \"$TAG\" is not like v1.2.3."
+            exit 1
+          fi
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: sodium, zip
+          coverage: none
+
+      - name: Download the release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # Files attached after the release was published arrive a little
+          # later: wait for all five, up to 15 minutes.
+          base="smart-license-server-${VERSION}"
+          want=( "${base}.zip" "${base}.tar.gz" "${base}-setup.php" "${base}.sha256" "${base}.sha256.sig" )
+
+          for _ in $(seq 1 30); do
+            have=$(gh release view "$TAG" --json assets --jq '.assets[] | select( .state == "uploaded" ) | .name' 2>/dev/null || true)
+            missing=()
+            for name in "${want[@]}"; do
+              grep -qxF "$name" <<< "$have" || missing+=( "$name" )
+            done
+            [ ${#missing[@]} -eq 0 ] && break
+            echo "Waiting for: ${missing[*]}"
+            sleep 30
+          done
+
+          if [ ${#missing[@]} -ne 0 ]; then
+            echo "::error::The release $TAG lacks: ${missing[*]}. Attach the signed build files, then run this workflow again."
+            exit 1
+          fi
+
+          mkdir -p release
+          for name in "${want[@]}"; do
+            gh release download "$TAG" --pattern "$name" --dir release
+          done
+          ls -l release
+
+      - name: Check the signature, checksums and build
+        run: php tools/release/verify.php release "${{ steps.version.outputs.version }}"
+
+      - name: Name the installer for the download link
+        run: |
+          # The readme's download link serves the artifact setup.php: replace
+          # it with this version's installer.
+          cp "release/smart-license-server-${{ steps.version.outputs.version }}-setup.php" release/setup.php
+
+      - name: Publish to Smart License Server
+        # CallismartLtd/smliser-publish, first release.
+        uses: CallismartLtd/smliser-publish@fe1d762853b4dfd450f72b8933dfe0b40d4d09ad
+        with:
+          server: https://smliser.callismart.com.ng
+          api-key: ${{ secrets.SMLISER_API_KEY }}
+          app-type: software
+          app-slug: smart-license-server
+          version: ${{ steps.version.outputs.version }}
+          package: release/smart-license-server-${{ steps.version.outputs.version }}.zip
+          artifacts: |
+            release/smart-license-server-${{ steps.version.outputs.version }}*
+            release/setup.php

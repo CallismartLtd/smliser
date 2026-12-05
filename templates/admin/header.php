@@ -21,7 +21,7 @@ use SmartLicenseServer\Assets\AssetsManager;
 
 ?>
 <!DOCTYPE html>
-<html <?php echo smliser_language_attributes(); // phpcs:ignore -- escaped. ?> data-theme="<?php echo $theme ? escAttr( $theme ) : ''; ?>" data-menu-state="<?php echo $collapsed ? ' is-collapsed' : '' ?>">
+<html <?php echo smliser_language_attributes(); // phpcs:ignore -- escaped. ?> data-theme="<?php echo $theme ? escAttr( $theme ) : ''; ?>" data-menu-state="<?php echo $collapsed ? ' is-collapsed' : '' ?>"<?php echo ! empty( $html_class ) ? ' class="' . escAttr( $html_class ) . '"' : ''; ?>>
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">

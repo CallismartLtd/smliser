@@ -63,6 +63,11 @@ if ( $submenu_slug ) {
 	$current_submenu = $registry->get_submenu_by_slug( $current_slug, $submenu_slug );
 }
 
+// The email editor opens in full screen when the user left it so: set on <html>
+// before anything paints, so the admin bars never flash (email-editor.js toggles it).
+$editor_fullscreen = 'settings' === $current_slug && 'email' === $submenu_slug && ! $request->isEmpty( 'template' )
+	&& '1' === (string) $settings->get( UserSettings::EMAIL_EDITOR_FULLSCREEN_NAME, '0' );
+
 if ( $request->isEmpty( 'noheader' ) ) {
 
 	/*
@@ -77,6 +82,7 @@ if ( $request->isEmpty( 'noheader' ) ) {
 		'title'          => $current_menu ? $current_menu['title'] : SMLISER_APP_NAME,
 		'theme'          => $theme,
 		'collapsed'      => $collapsed,
+		'html_class'     => $editor_fullscreen ? 'smliser-editor-fullscreen' : '',
 		'registry'       => $registry,
 		'assets_manager' => $assets_manager,
 		'favicon'         => $favicon ?? null,

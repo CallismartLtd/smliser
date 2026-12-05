@@ -351,7 +351,8 @@ class SettingsController {
 			return Response::json( [
 				'success' => true,
 				'data'    => [
-					'message'      => "{$label} template saved successfully.",
+					/* translators: %s: email template name. */
+					'message'      => sprintf( smliser__( '%s template saved successfully.' ), $label ),
 					'template_key' => $template_key,
 				],
 			] );
@@ -403,7 +404,8 @@ class SettingsController {
 			return Response::json( [
 				'success' => true,
 				'data'    => [
-					'message'      => "{$label} template reset to default.",
+					/* translators: %s: email template name. */
+					'message'      => sprintf( smliser__( '%s template reset to default.' ), $label ),
 					'template_key' => $template_key,
 				],
 			] );

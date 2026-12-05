@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-01 14:41+0000\n"
+"POT-Creation-Date: 2026-12-01 14:48+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -837,6 +837,18 @@ msgstr "%s 状态已从 %s 更改为 %s"
 #, php-format
 msgid "%s stays yours."
 msgstr "%s 仍归您所有。"
+
+#. translators: %s: email template name.
+#: src/SettingsAPI/SettingsController.php:408
+#, php-format
+msgid "%s template reset to default."
+msgstr "模板“%s”已重置为默认。"
+
+#. translators: %s: email template name.
+#: src/SettingsAPI/SettingsController.php:355
+#, php-format
+msgid "%s template saved successfully."
+msgstr "模板“%s”已成功保存。"
 
 #: src/Email/Templates/System/UpdateFailedEmail.php:57
 #, php-format
@@ -4471,7 +4483,7 @@ msgid "Directory traversal sequences are not allowed."
 msgstr "不允许使用目录遍历序列。"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:262 src/Admin/ContentHandlers/ModulesPage.php:489 templates/admin/contents/options/email/editor.php:123 templates/admin/contents/options/email/templates.php:139
-#: assets/js/admin/core.js:1992 assets/js/admin/email-editor.js:987
+#: assets/js/admin/core.js:1992 assets/js/admin/email-editor.js:985
 msgid "Disable"
 msgstr "禁用"
 
@@ -4506,7 +4518,7 @@ msgid "Disable this template"
 msgstr "禁用此模板"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:467 templates/admin/contents/options/email/editor.php:92 templates/admin/contents/options/email/templates.php:125 assets/js/admin/core.js:1996
-#: assets/js/admin/email-editor.js:995
+#: assets/js/admin/email-editor.js:993
 msgid "Disabled"
 msgstr "已禁用"
 
@@ -5033,7 +5045,7 @@ msgid "Emails the site administration address when an update is available, insta
 msgstr "当有可用更新、自动安装更新或更新失败时，向站点管理邮箱发送电子邮件。"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:123 templates/admin/contents/options/email/templates.php:139 assets/js/admin/core.js:1992
-#: assets/js/admin/email-editor.js:987
+#: assets/js/admin/email-editor.js:985
 msgid "Enable"
 msgstr "启用"
 
@@ -5068,7 +5080,7 @@ msgid "Enable this template"
 msgstr "启用此模板"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:465 templates/admin/contents/options/email/editor.php:92 templates/admin/contents/options/email/templates.php:125 themes/default/templates/pages/client/security.php:97
-#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:1996 assets/js/admin/email-editor.js:995
+#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:1996 assets/js/admin/email-editor.js:993
 msgid "Enabled"
 msgstr "已启用"
 
@@ -5237,7 +5249,7 @@ msgstr "输入您的名字。"
 msgid "Environment Mode"
 msgstr "环境模式"
 
-#: templates/admin/contents/options/email/editor.php:388 templates/admin/contents/system/queues.php:142
+#: templates/admin/contents/options/email/editor.php:388 templates/admin/contents/system/queues.php:142 assets/js/admin/email-editor.js:1001
 msgid "Error"
 msgstr "错误"
 
@@ -5503,7 +5515,7 @@ msgstr "无法解析或加载 JSON 文件"
 msgid "Failed to paste from clipboard"
 msgstr "从剪贴板粘贴失败"
 
-#: src/SettingsAPI/SettingsController.php:397
+#: src/SettingsAPI/SettingsController.php:398
 msgid "Failed to reset template. Please try again."
 msgstr "重置模板失败。请重试。"
 
@@ -6813,7 +6825,7 @@ msgstr "无效的属性名称（请使用字母、数字、_ 或 $）"
 msgid "Invalid signature"
 msgstr "无效的签名"
 
-#: src/SettingsAPI/SettingsController.php:276 src/SettingsAPI/SettingsController.php:329 src/SettingsAPI/SettingsController.php:389
+#: src/SettingsAPI/SettingsController.php:276 src/SettingsAPI/SettingsController.php:329 src/SettingsAPI/SettingsController.php:390
 msgid "Invalid template key."
 msgstr "无效的模板键。"
 
@@ -8392,7 +8404,7 @@ msgstr "还没有购买"
 msgid "No queued job registered."
 msgstr "没有已注册的排队任务。"
 
-#: templates/admin/index.php:116
+#: templates/admin/index.php:122
 msgid "No registered handler for this page."
 msgstr "此页面没有已注册的处理程序。"
 
@@ -8815,7 +8827,7 @@ msgstr "只有系统管理员可以运行后台任务。"
 msgid "Only system administrators can switch maintenance mode."
 msgstr "只有系统管理员可以切换维护模式。"
 
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:69
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:70
 msgid "Only user accounts have preferences."
 msgstr "只有用户账户才有偏好设置。"
 
@@ -10442,13 +10454,17 @@ msgstr "重置"
 msgid "Reset My Password"
 msgstr "重置我的密码"
 
-#: assets/js/admin/email-editor.js:927
+#: assets/js/admin/email-editor.js:925
 msgid "Reset Template"
 msgstr "重置模板"
 
 #: src/Email/Templates/Accounts/PasswordResetEmail.php:43
 msgid "Reset Your Password"
 msgstr "重置您的密码"
+
+#: assets/js/admin/email-editor.js:952
+msgid "Reset failed"
+msgstr "重置失败"
 
 #: assets/js/admin/core.js:2103
 msgid "Reset successful"
@@ -10875,7 +10891,7 @@ msgstr "保存默认值"
 msgid "Save License"
 msgstr "保存许可证"
 
-#: templates/admin/contents/options/email/editor.php:152 assets/js/admin/email-editor.js:910 assets/js/admin/email-editor.js:916
+#: templates/admin/contents/options/email/editor.php:152 assets/js/admin/email-editor.js:908 assets/js/admin/email-editor.js:914
 msgid "Save Template"
 msgstr "保存模板"
 
@@ -10886,6 +10902,10 @@ msgstr "保存更改"
 #: themes/default/templates/pages/client/account.php:90
 msgid "Save email preferences"
 msgstr "保存电子邮件偏好"
+
+#: assets/js/admin/email-editor.js:913
+msgid "Save failed"
+msgstr "保存失败"
 
 #: themes/default/templates/pages/client/settings.php:60
 msgid "Save language"
@@ -10920,7 +10940,7 @@ msgid "Save to use this favicon."
 msgstr "保存后将使用此网站图标。"
 
 #: src/Monetization/Controller.php:146 src/Monetization/Controller.php:342 src/Monetization/Controller.php:434 assets/js/admin/apps-uploader.js:541
-#: assets/js/admin/core.js:329 assets/js/admin/email-editor.js:903
+#: assets/js/admin/core.js:329 assets/js/admin/email-editor.js:901
 msgid "Saved"
 msgstr "已保存"
 
@@ -10934,7 +10954,7 @@ msgstr "保存成功。"
 msgid "Saved the %1$s completion script to %2$s."
 msgstr "已将 %1$s 补全脚本保存到 %2$s。"
 
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:115 assets/js/admin/updates.js:100 assets/js/i18n.js:287
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:121 assets/js/admin/updates.js:100 assets/js/i18n.js:287
 msgid "Saved."
 msgstr "已保存。"
 
@@ -10943,7 +10963,7 @@ msgstr "已保存。"
 msgid "Saving the license meta \"%s\" failed: %s"
 msgstr "保存许可证元数据“%s”失败：%s"
 
-#: assets/js/admin/email-editor.js:878
+#: assets/js/admin/email-editor.js:877
 msgid "Saving..."
 msgstr "正在保存..."
 
@@ -12323,19 +12343,19 @@ msgstr "告诉买家请求被拒绝的原因。"
 msgid "Template"
 msgstr "模板"
 
-#: src/SettingsAPI/SettingsController.php:272 src/SettingsAPI/SettingsController.php:325 src/SettingsAPI/SettingsController.php:385
+#: src/SettingsAPI/SettingsController.php:272 src/SettingsAPI/SettingsController.php:325 src/SettingsAPI/SettingsController.php:386
 msgid "Template key is required."
 msgstr "模板键为必填项。"
 
-#: assets/js/admin/email-editor.js:948
+#: assets/js/admin/email-editor.js:945
 msgid "Template reset to default."
 msgstr "模板已重置为默认值。"
 
-#: assets/js/admin/email-editor.js:907
+#: assets/js/admin/email-editor.js:905
 msgid "Template saved successfully."
 msgstr "模板保存成功。"
 
-#: assets/js/admin/email-editor.js:998
+#: assets/js/admin/email-editor.js:996
 msgid "Template status updated."
 msgstr "模板状态已更新。"
 
@@ -12431,7 +12451,7 @@ msgstr "该电子邮件地址已被其他账户使用。"
 msgid "That factor is not enabled."
 msgstr "该验证因素未启用。"
 
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:88
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:89
 msgid "That language is not available."
 msgstr "该语言不可用。"
 
@@ -12443,7 +12463,7 @@ msgstr "找不到该通行密钥。"
 msgid "That setup token is not right. Copy it again from the file (only the letters and numbers between the quotes) and try again."
 msgstr "该安装令牌不正确。请从文件中重新复制（仅复制引号之间的字母和数字）后重试。"
 
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:96 assets/js/i18n.js:342
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:97 assets/js/i18n.js:342
 msgid "That theme is not available."
 msgstr "该主题不可用。"
 
@@ -13534,7 +13554,7 @@ msgid "The language \"%1$s\" is not installed. Use one of: %2$s."
 msgstr "未安装语言“%1$s”。请使用以下之一：%2$s。"
 
 #. translators: %s: a locale code such as fr_FR.
-#: src/SettingsAPI/SettingsController.php:473
+#: src/SettingsAPI/SettingsController.php:475
 #, php-format
 msgid "The language \"%s\" is not installed."
 msgstr "未安装语言“%s”。"
@@ -14080,12 +14100,12 @@ msgstr "插件 ZIP 文件必须包含 readme.txt 文件。"
 msgid "The plugin does not exist, please check the typography or the plugin slug."
 msgstr "插件不存在，请检查拼写或插件 slug。"
 
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:116 assets/js/dashboard-settings.js:140 assets/js/dashboard-settings.js:159 assets/js/i18n.js:284
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:122 assets/js/dashboard-settings.js:140 assets/js/dashboard-settings.js:159 assets/js/i18n.js:284
 msgid "The preference could not be saved."
 msgstr "无法保存偏好设置。"
 
 #. translators: %s: comma-separated list of preference names.
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:77
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:78
 #, php-format
 msgid "The preference must be one of: %s."
 msgstr "偏好设置必须是以下之一：%s。"
@@ -15519,7 +15539,7 @@ msgstr "此验证请求已过期。请重新开始。"
 msgid "This wasn't me — secure my account"
 msgstr "这不是我本人 — 保护我的账户"
 
-#: assets/js/admin/email-editor.js:926
+#: assets/js/admin/email-editor.js:924
 msgid "This will permanently remove your custom template and restore the system default. Are you sure?"
 msgstr "这将永久删除您的自定义模板并恢复系统默认模板。确定吗？"
 
@@ -17329,7 +17349,7 @@ msgstr "您必须同意条款和条件才能创建账户。"
 msgid "You must be logged in to access this resource."
 msgstr "您必须登录才能访问此资源。"
 
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:63
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:64
 msgid "You must be signed in to change your preferences."
 msgstr "您必须登录才能更改偏好设置。"
 

@@ -810,12 +810,11 @@
             this.loaderEl.style.display = '';
 
             const payload = new FormData();
-            payload.set( 'action',       'smliser_preview_email_template' );
             payload.set( 'security',     smliserEmailEditor.nonce );
             payload.set( 'template_key', this.editor.config.key );
             appendJSONFile( payload, 'blocks', this.editor.$state.blocks );
             appendJSONFile( payload, 'styles', this.editor.$state.styles );
-            smliserFetchJSON( new URL( smliserEmailEditor.ajaxURL ), {
+            smliserFetchJSON( smliserAjaxUrl( 'options-form/email-template-preview' ), {
                 method:      'POST',
                 credentials: 'same-origin',
                 body:        payload,
@@ -879,13 +878,12 @@
             icon.className        = 'ti ti-loader-2 smliser-spin';
             
             const payload = new FormData();
-            payload.set( 'action',       'smliser_save_email_template' );
             payload.set( 'security',     smliserEmailEditor.nonce );
             payload.set( 'template_key', key );
             appendJSONFile( payload, 'blocks', this.editor.$state.blocks );
             appendJSONFile( payload, 'styles', this.editor.$state.styles );
 
-            smliserFetchJSON( new URL( smliserEmailEditor.ajaxURL ), {
+            smliserFetchJSON( smliserAjaxUrl( 'options-form/email-template-save' ), {
                 method:      'POST',
                 credentials: 'same-origin',
                 body:        payload,
@@ -912,7 +910,7 @@
                 }
             } )
             .catch( err => {
-                SmliserModal.error( err.message, 'Save Failed' );
+                SmliserModal.error( err.message, smliserI18n.__( 'Save failed' ) );
                 label.textContent = smliserI18n.__( 'Save Template' );
                 icon.className    = 'ti ti-cloud-upload';
             } )
@@ -931,13 +929,12 @@
 
             const key     = this.editor.config.key;
             const payload = new FormData();
-            payload.set( 'action',       'smliser_reset_email_template' );
             payload.set( 'security',     smliserEmailEditor.nonce );
             payload.set( 'template_key', key );
 
             this.resetBtn.disabled = true;
 
-            smliserFetchJSON( new URL( smliserEmailEditor.ajaxURL ), {
+            smliserFetchJSON( smliserAjaxUrl( 'options-form/email-template-reset' ), {
                 method:      'POST',
                 credentials: 'same-origin',
                 body:        payload,
@@ -952,7 +949,7 @@
                 }
             } )
             .catch( err => {
-                SmliserModal.error( err.message, 'Reset Failed' );
+                SmliserModal.error( err.message, smliserI18n.__( 'Reset failed' ) );
                 this.resetBtn.disabled = false;
             } );
         }
@@ -963,28 +960,29 @@
             const enabled   = btn.dataset.enabled;
             const enabling  = enabled === '0';
             const payload   = new FormData();
-
-            payload.set( 'action',       'smliser_toggle_email_template' );
             payload.set( 'security',     smliserEmailEditor.nonce );
             payload.set( 'template_key', key );
             payload.set( 'new_state',    enabling ? '1' : '0' );
 
             btn.disabled = true;
 
-            smliserFetchJSON( new URL( smliserEmailEditor.ajaxURL ), {
+            smliserFetchJSON( smliserAjaxUrl( 'options-form/email-template-status-toggle' ), {
                 method:      'POST',
                 credentials: 'same-origin',
                 body:        payload,
             } )
             .then( async response => {
                 if ( response.success ) {
-                    btn.dataset.enabled = enabling ? '1' : '0';
+                    // The server says what the template is now.
+                    const now = 'boolean' === typeof response.data?.is_enabled ? response.data.is_enabled : enabling;
+
+                    btn.dataset.enabled = now ? '1' : '0';
 
                     // Update toggle button appearance.
                     const icon  = document.getElementById( 'smliser-toggle-icon' );
                     const label = document.getElementById( 'smliser-toggle-label' );
-                    icon.className    = enabling ? 'ti ti-eye-off' : 'ti ti-eye';
-                    label.textContent = enabling ? smliserI18n.__( 'Disable' ) : smliserI18n.__( 'Enable' );
+                    icon.className    = now ? 'ti ti-eye-off' : 'ti ti-eye';
+                    label.textContent = now ? smliserI18n.__( 'Disable' ) : smliserI18n.__( 'Enable' );
 
                     // Update status badge.
                     const badge      = document.getElementById( 'smliser-status-badge' );
@@ -992,7 +990,7 @@
                     badge.className  = 'smliser-editor-badge ' + ( enabling
                         ? 'smliser-editor-badge--enabled'
                         : 'smliser-editor-badge--disabled' );
-                    statusText.textContent = enabling ? smliserI18n.__( 'Enabled' ) : smliserI18n.__( 'Disabled' );
+                    statusText.textContent = now ? smliserI18n.__( 'Enabled' ) : smliserI18n.__( 'Disabled' );
 
                     await SmliserModal.success(
                         response?.data?.message || smliserI18n.__( 'Template status updated.' )
@@ -1000,7 +998,7 @@
                 }
             } )
             .catch( err => {
-                SmliserModal.error( err.message, 'Error' );
+                SmliserModal.error( err.message, smliserI18n.__( 'Error' ) );
             } )
             .finally( () => {
                 btn.disabled = false;
@@ -1036,8 +1034,11 @@
 
     /**
      * Full screen: hides the admin bars so the editor has the whole window
-     * (html.smliser-editor-fullscreen, see admin/email-editor.css). The
-     * choice is remembered; Escape leaves it.
+     * (html.smliser-editor-fullscreen, see admin/email-editor.css).
+     *
+     * The choice is the user's preference (email_editor_fullscreen), so the
+     * server sets the class on <html> before the page paints: no flash of
+     * the admin bars. Toggling saves it; Escape leaves full screen.
      */
     function initFullscreen() {
         const button = document.getElementById( 'smliser-fullscreen-btn' );
@@ -1046,12 +1047,11 @@
             return;
         }
 
-        const KEY   = 'smliser_email_editor_fullscreen';
         const root  = document.documentElement;
         const icon  = document.getElementById( 'smliser-fullscreen-icon' );
         const label = document.getElementById( 'smliser-fullscreen-label' );
 
-        const set = ( on ) => {
+        const show = ( on ) => {
             root.classList.toggle( 'smliser-editor-fullscreen', on );
             button.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
             icon?.classList.toggle( 'ti-maximize', ! on );
@@ -1060,23 +1060,19 @@
             if ( label ) {
                 label.textContent = on ? smliserI18n.__( 'Exit full screen' ) : smliserI18n.__( 'Full screen' );
             }
-
-            try {
-                window.localStorage.setItem( KEY, on ? '1' : '0' );
-            } catch ( e ) {
-                // Storage may be unavailable; the mode still applies to this visit.
-            }
         };
 
-        let remembered = false;
+        const set = ( on ) => {
+            show( on );
 
-        try {
-            remembered = '1' === window.localStorage.getItem( KEY );
-        } catch ( e ) {
-            remembered = false;
-        }
+            // Kept for the next visit; shown now even if saving fails.
+            window.smliserPreferences?.save( 'email_editor_fullscreen', on ? '1' : '0' ).catch( ( error ) => {
+                window.console?.warn( error.message );
+            } );
+        };
 
-        set( remembered );
+        // As the server rendered it.
+        show( root.classList.contains( 'smliser-editor-fullscreen' ) );
 
         button.addEventListener( 'click', () => set( ! root.classList.contains( 'smliser-editor-fullscreen' ) ) );
 

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-01 14:41+0000\n"
+"POT-Creation-Date: 2026-12-01 14:48+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Русский (Россия)\n"
 "Language: ru_RU\n"
@@ -839,6 +839,18 @@ msgstr "Статус %s изменён с %s на %s"
 #, php-format
 msgid "%s stays yours."
 msgstr "%s остаётся вашим."
+
+#. translators: %s: email template name.
+#: src/SettingsAPI/SettingsController.php:408
+#, php-format
+msgid "%s template reset to default."
+msgstr "Шаблон «%s» сброшен к стандартному."
+
+#. translators: %s: email template name.
+#: src/SettingsAPI/SettingsController.php:355
+#, php-format
+msgid "%s template saved successfully."
+msgstr "Шаблон «%s» сохранён."
 
 #: src/Email/Templates/System/UpdateFailedEmail.php:57
 #, php-format
@@ -4473,7 +4485,7 @@ msgid "Directory traversal sequences are not allowed."
 msgstr "Последовательности обхода каталогов не допускаются."
 
 #: src/Admin/ContentHandlers/ModulesPage.php:262 src/Admin/ContentHandlers/ModulesPage.php:489 templates/admin/contents/options/email/editor.php:123 templates/admin/contents/options/email/templates.php:139
-#: assets/js/admin/core.js:1992 assets/js/admin/email-editor.js:987
+#: assets/js/admin/core.js:1992 assets/js/admin/email-editor.js:985
 msgid "Disable"
 msgstr "Отключить"
 
@@ -4508,7 +4520,7 @@ msgid "Disable this template"
 msgstr "Отключить этот шаблон"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:467 templates/admin/contents/options/email/editor.php:92 templates/admin/contents/options/email/templates.php:125 assets/js/admin/core.js:1996
-#: assets/js/admin/email-editor.js:995
+#: assets/js/admin/email-editor.js:993
 msgid "Disabled"
 msgstr "Отключено"
 
@@ -5035,7 +5047,7 @@ msgid "Emails the site administration address when an update is available, insta
 msgstr "Отправляет письмо на административный адрес сайта, когда обновление доступно, установлено автоматически или завершилось ошибкой."
 
 #: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:123 templates/admin/contents/options/email/templates.php:139 assets/js/admin/core.js:1992
-#: assets/js/admin/email-editor.js:987
+#: assets/js/admin/email-editor.js:985
 msgid "Enable"
 msgstr "Включить"
 
@@ -5070,7 +5082,7 @@ msgid "Enable this template"
 msgstr "Включить этот шаблон"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:465 templates/admin/contents/options/email/editor.php:92 templates/admin/contents/options/email/templates.php:125 themes/default/templates/pages/client/security.php:97
-#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:1996 assets/js/admin/email-editor.js:995
+#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:1996 assets/js/admin/email-editor.js:993
 msgid "Enabled"
 msgstr "Включено"
 
@@ -5239,7 +5251,7 @@ msgstr "Введите ваше имя."
 msgid "Environment Mode"
 msgstr "Режим окружения"
 
-#: templates/admin/contents/options/email/editor.php:388 templates/admin/contents/system/queues.php:142
+#: templates/admin/contents/options/email/editor.php:388 templates/admin/contents/system/queues.php:142 assets/js/admin/email-editor.js:1001
 msgid "Error"
 msgstr "Ошибка"
 
@@ -5505,7 +5517,7 @@ msgstr "Не удалось разобрать или загрузить JSON-ф
 msgid "Failed to paste from clipboard"
 msgstr "Не удалось вставить из буфера обмена"
 
-#: src/SettingsAPI/SettingsController.php:397
+#: src/SettingsAPI/SettingsController.php:398
 msgid "Failed to reset template. Please try again."
 msgstr "Не удалось сбросить шаблон. Попробуйте ещё раз."
 
@@ -6817,7 +6829,7 @@ msgstr "Недопустимое имя свойства (используйте
 msgid "Invalid signature"
 msgstr "Недопустимая подпись"
 
-#: src/SettingsAPI/SettingsController.php:276 src/SettingsAPI/SettingsController.php:329 src/SettingsAPI/SettingsController.php:389
+#: src/SettingsAPI/SettingsController.php:276 src/SettingsAPI/SettingsController.php:329 src/SettingsAPI/SettingsController.php:390
 msgid "Invalid template key."
 msgstr "Недопустимый ключ шаблона."
 
@@ -8396,7 +8408,7 @@ msgstr "Пока нет покупок"
 msgid "No queued job registered."
 msgstr "Нет зарегистрированных заданий в очереди."
 
-#: templates/admin/index.php:116
+#: templates/admin/index.php:122
 msgid "No registered handler for this page."
 msgstr "Для этой страницы не зарегистрирован обработчик."
 
@@ -8821,7 +8833,7 @@ msgstr "Только системные администраторы могут 
 msgid "Only system administrators can switch maintenance mode."
 msgstr "Только системные администраторы могут переключать режим обслуживания."
 
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:69
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:70
 msgid "Only user accounts have preferences."
 msgstr "Настройки есть только у учётных записей пользователей."
 
@@ -10448,13 +10460,17 @@ msgstr "Сбросить"
 msgid "Reset My Password"
 msgstr "Сбросить мой пароль"
 
-#: assets/js/admin/email-editor.js:927
+#: assets/js/admin/email-editor.js:925
 msgid "Reset Template"
 msgstr "Сбросить шаблон"
 
 #: src/Email/Templates/Accounts/PasswordResetEmail.php:43
 msgid "Reset Your Password"
 msgstr "Сбросьте пароль"
+
+#: assets/js/admin/email-editor.js:952
+msgid "Reset failed"
+msgstr "Не удалось сбросить"
 
 #: assets/js/admin/core.js:2103
 msgid "Reset successful"
@@ -10881,7 +10897,7 @@ msgstr "Сохранить значения по умолчанию"
 msgid "Save License"
 msgstr "Сохранить лицензию"
 
-#: templates/admin/contents/options/email/editor.php:152 assets/js/admin/email-editor.js:910 assets/js/admin/email-editor.js:916
+#: templates/admin/contents/options/email/editor.php:152 assets/js/admin/email-editor.js:908 assets/js/admin/email-editor.js:914
 msgid "Save Template"
 msgstr "Сохранить шаблон"
 
@@ -10892,6 +10908,10 @@ msgstr "Сохранить изменения"
 #: themes/default/templates/pages/client/account.php:90
 msgid "Save email preferences"
 msgstr "Сохранить настройки писем"
+
+#: assets/js/admin/email-editor.js:913
+msgid "Save failed"
+msgstr "Не удалось сохранить"
 
 #: themes/default/templates/pages/client/settings.php:60
 msgid "Save language"
@@ -10926,7 +10946,7 @@ msgid "Save to use this favicon."
 msgstr "Сохраните, чтобы использовать этот фавикон."
 
 #: src/Monetization/Controller.php:146 src/Monetization/Controller.php:342 src/Monetization/Controller.php:434 assets/js/admin/apps-uploader.js:541
-#: assets/js/admin/core.js:329 assets/js/admin/email-editor.js:903
+#: assets/js/admin/core.js:329 assets/js/admin/email-editor.js:901
 msgid "Saved"
 msgstr "Сохранено"
 
@@ -10940,7 +10960,7 @@ msgstr "Успешно сохранено."
 msgid "Saved the %1$s completion script to %2$s."
 msgstr "Скрипт автодополнения %1$s сохранён в %2$s."
 
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:115 assets/js/admin/updates.js:100 assets/js/i18n.js:287
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:121 assets/js/admin/updates.js:100 assets/js/i18n.js:287
 msgid "Saved."
 msgstr "Сохранено."
 
@@ -10949,7 +10969,7 @@ msgstr "Сохранено."
 msgid "Saving the license meta \"%s\" failed: %s"
 msgstr "Не удалось сохранить метаданные лицензии «%s»: %s"
 
-#: assets/js/admin/email-editor.js:878
+#: assets/js/admin/email-editor.js:877
 msgid "Saving..."
 msgstr "Сохранение..."
 
@@ -12329,19 +12349,19 @@ msgstr "Объясните покупателю, почему запрос от�
 msgid "Template"
 msgstr "Шаблон"
 
-#: src/SettingsAPI/SettingsController.php:272 src/SettingsAPI/SettingsController.php:325 src/SettingsAPI/SettingsController.php:385
+#: src/SettingsAPI/SettingsController.php:272 src/SettingsAPI/SettingsController.php:325 src/SettingsAPI/SettingsController.php:386
 msgid "Template key is required."
 msgstr "Требуется ключ шаблона."
 
-#: assets/js/admin/email-editor.js:948
+#: assets/js/admin/email-editor.js:945
 msgid "Template reset to default."
 msgstr "Шаблон сброшен к значениям по умолчанию."
 
-#: assets/js/admin/email-editor.js:907
+#: assets/js/admin/email-editor.js:905
 msgid "Template saved successfully."
 msgstr "Шаблон успешно сохранён."
 
-#: assets/js/admin/email-editor.js:998
+#: assets/js/admin/email-editor.js:996
 msgid "Template status updated."
 msgstr "Статус шаблона обновлён."
 
@@ -12437,7 +12457,7 @@ msgstr "Этот адрес электронной почты уже испол�
 msgid "That factor is not enabled."
 msgstr "Этот фактор не включён."
 
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:88
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:89
 msgid "That language is not available."
 msgstr "Этот язык недоступен."
 
@@ -12449,7 +12469,7 @@ msgstr "Этот ключ доступа не найден."
 msgid "That setup token is not right. Copy it again from the file (only the letters and numbers between the quotes) and try again."
 msgstr "Неверный токен установки. Скопируйте его из файла ещё раз (только буквы и цифры между кавычками) и повторите попытку."
 
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:96 assets/js/i18n.js:342
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:97 assets/js/i18n.js:342
 msgid "That theme is not available."
 msgstr "Эта тема недоступна."
 
@@ -13540,7 +13560,7 @@ msgid "The language \"%1$s\" is not installed. Use one of: %2$s."
 msgstr "Язык «%1$s» не установлен. Используйте один из: %2$s."
 
 #. translators: %s: a locale code such as fr_FR.
-#: src/SettingsAPI/SettingsController.php:473
+#: src/SettingsAPI/SettingsController.php:475
 #, php-format
 msgid "The language \"%s\" is not installed."
 msgstr "Язык «%s» не установлен."
@@ -14086,12 +14106,12 @@ msgstr "ZIP-файл плагина должен содержать файл rea
 msgid "The plugin does not exist, please check the typography or the plugin slug."
 msgstr "Плагин не существует; проверьте написание или slug плагина."
 
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:116 assets/js/dashboard-settings.js:140 assets/js/dashboard-settings.js:159 assets/js/i18n.js:284
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:122 assets/js/dashboard-settings.js:140 assets/js/dashboard-settings.js:159 assets/js/i18n.js:284
 msgid "The preference could not be saved."
 msgstr "Не удалось сохранить настройку."
 
 #. translators: %s: comma-separated list of preference names.
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:77
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:78
 #, php-format
 msgid "The preference must be one of: %s."
 msgstr "Настройка должна быть одной из: %s."
@@ -15525,7 +15545,7 @@ msgstr "Срок действия запроса на подтверждение
 msgid "This wasn't me — secure my account"
 msgstr "Это был не я — защитить аккаунт"
 
-#: assets/js/admin/email-editor.js:926
+#: assets/js/admin/email-editor.js:924
 msgid "This will permanently remove your custom template and restore the system default. Are you sure?"
 msgstr "Ваш собственный шаблон будет удалён безвозвратно, а системный шаблон восстановлен. Вы уверены?"
 
@@ -17337,7 +17357,7 @@ msgstr "Чтобы создать аккаунт, необходимо прин�
 msgid "You must be logged in to access this resource."
 msgstr "Чтобы получить доступ к этому ресурсу, нужно войти."
 
-#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:63
+#: src/ClientDashboard/ActionHandlers/PreferenceManagement.php:64
 msgid "You must be signed in to change your preferences."
 msgstr "Чтобы изменить настройки, нужно войти."
 

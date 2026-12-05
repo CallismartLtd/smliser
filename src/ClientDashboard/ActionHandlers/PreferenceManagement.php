@@ -33,6 +33,7 @@ final class PreferenceManagement {
 	public const KEYS = [
 		UserSettings::DASHBOARD_THEME_NAME,
 		UserSettings::DASHBOARD_SIDEBAR_COLLAPSED_NAME,
+		UserSettings::EMAIL_EDITOR_FULLSCREEN_NAME,
 		UserSettings::LOCALE,
 	];
 
@@ -95,6 +96,11 @@ final class PreferenceManagement {
 			if ( null === $value ) {
 				return $this->answer( false, smliser__( 'That theme is not available.' ), 400 );
 			}
+		}
+
+		// The email editor's full screen: on or off.
+		if ( UserSettings::EMAIL_EDITOR_FULLSCREEN_NAME === $key ) {
+			$value = in_array( (string) $value, [ '1', 'true' ], true ) ? '1' : '0';
 		}
 
 		try {

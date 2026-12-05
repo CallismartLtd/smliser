@@ -23,6 +23,7 @@ class UserSettings extends DataStore {
 	const PWD_RESET_NAME                   = 'password_reset_key';
 	const DASHBOARD_THEME_NAME             = 'theme';
 	const DASHBOARD_SIDEBAR_COLLAPSED_NAME = 'sidebar_collapsed';
+	const EMAIL_EDITOR_FULLSCREEN_NAME     = 'email_editor_fullscreen';
 	const LOCALE                           = 'locale';
 	const SESSIONS_VALID_AFTER             = 'sessions_valid_after';
 	const EMAIL_OPT_OUTS                   = 'email_opt_outs';

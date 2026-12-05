@@ -87,6 +87,15 @@ final class PhpRequirements {
 	];
 
 	/**
+	 * Persistent cache adapters that need no PHP extension, by adapter ID.
+	 *
+	 * @var list<string>
+	 */
+	public const CACHE_WITHOUT_EXTENSION = [
+		'binaryfile',
+	];
+
+	/**
 	 * PDO driver extension of each engine, for adapters that connect through PDO.
 	 *
 	 * @var array<string, string>

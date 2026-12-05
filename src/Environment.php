@@ -22,6 +22,7 @@ use SmartLicenseServer\Background\Queue\Adapters\JobStorageAdapterInterface;
 use SmartLicenseServer\Background\Queue\JobQueue;
 use SmartLicenseServer\Background\Workers\QueueWorker;
 use Callismart\Cache\Adapters\CacheAdapterInterface;
+use Callismart\Cache\Adapters\BinaryFileCacheAdapter;
 use Callismart\Cache\Adapters\SQLiteCacheAdapter;
 use Callismart\Cache\Cache;
 use SmartLicenseServer\Cache\CacheAdapterRegistry;
@@ -199,6 +200,16 @@ abstract class Environment {
 				table: 'smliser_main_cache',
 				storage_limit: 512,
 				cache_memory: 4,
+				dir_perm: \SMLISER_DIR_PERMISSION
+			)
+		);
+
+		$this->container->set(
+			BinaryFileCacheAdapter::class,
+			fn () : BinaryFileCacheAdapter => new BinaryFileCacheAdapter(
+				base_dir: \SMLISER_CACHE_DIR,
+				filename: 'smliser-cache.bin',
+				storage_limit: 256,
 				dir_perm: \SMLISER_DIR_PERMISSION
 			)
 		);

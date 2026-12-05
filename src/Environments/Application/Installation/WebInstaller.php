@@ -930,6 +930,7 @@ final class WebInstaller implements ExecutionHandlerInterface {
 	 */
 	private function finish() : Response {
 		$this->save_site_language();
+		$this->choose_default_cache();
 		$this->installer->mark_installed();
 		$this->token->delete();
 		$this->session->release();
@@ -961,6 +962,22 @@ final class WebInstaller implements ExecutionHandlerInterface {
 			$this->installer->save_site_language( $this->language );
 		} catch ( \Throwable $e ) {
 			\smliser_log_error( '[WebInstaller] Could not save the site language: ' . $e->getMessage() );
+		}
+	}
+
+	/**
+	 * Make the binary file cache the default cache.
+	 *
+	 * A failure is only logged: the in-memory cache stays in use, and a
+	 * persistent cache can be chosen later in the admin cache settings.
+	 *
+	 * @return void
+	 */
+	private function choose_default_cache() : void {
+		try {
+			$this->installer->choose_default_cache();
+		} catch ( \Throwable $e ) {
+			\smliser_log_error( '[WebInstaller] Could not make the binary file cache the default: ' . $e->getMessage() );
 		}
 	}
 

@@ -14,6 +14,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Added
 
+- New **Binary File Cache**: a persistent cache kept in one file in the cache directory (`smliser-cache.bin`), with no PHP extension needed. It reads and writes in a few microseconds, far faster than the SQLite cache, and a damaged cache file never returns wrong data. Choose it on the admin cache page or with `php smliser cache use-adapter binaryfile`. Keep the cache directory on a local disk.
 - REST API routes to publish packages and artifacts from CI, and a GitHub Actions workflow that publishes signed releases to the live server.
 - Public downloads page for each hosted app, and an XML sitemap at `/sitemap.xml` with pages and one sitemap per app type. Browsers see a readable version.
 - Paid apps download by exchanging a license for a 10-minute download token.
@@ -43,6 +44,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Changed
 
+- The installer's cache check counts the binary file cache as persistent. It is always available, so the installer no longer warns that no persistent cache exists.
+- New installations use the binary file cache by default instead of the in-memory cache, so password-reset and two-factor tokens and brute-force counters survive between requests from the start. The installer tests the cache directory first; if it cannot hold the cache file, the in-memory cache stays in use and the installer says so. Existing sites keep the cache they use now.
 - The cache layer is now the separate `callismart/cache` library, installed by Composer. Cache settings, stored entries and the admin cache page are unchanged.
 - On the client dashboard's app page, the app.json editor is the only manifest control. The separate "Drop an app.json file here" field is gone (it remains for browsers without JavaScript); import a file with the editor's Import button or by dropping it on the editor.
 - Publishing an app asks only for its name, version, author, owner and package. Everything else is set on the edit page. WordPress plugins and themes take their version from the package, so they are not asked for one.

@@ -166,9 +166,10 @@ final class PhpRequirementsTest extends TestCase {
 	 *
 	 * @return array{passed: bool, errors: array<string, string>, warnings: array<string, string>, recommendations: array<string, string>, ok: array<string, string>}
 	 */
-	private function sanity( string $configured ) : array {
+	private function sanity( string $configured, ?callable $setup = null ) : array {
 		$installer = ( new \ReflectionClass( TestInstaller::class ) )->newInstanceWithoutConstructor();
 		$installer->driver = $configured;
+		$setup && $setup( $installer );
 
 		$db = $this->createStub( Database::class );
 		$db->method( 'has_null_adapter' )->willReturn( true );
@@ -239,6 +240,47 @@ final class PhpRequirementsTest extends TestCase {
 		$this->assertFalse( $results['passed'] );
 		$this->assertArrayHasKey( 'Database Driver (PostgreSQL)', $results['errors'] );
 	}
+
+	/*
+	|-----------------------------
+	| Installer report (cache)
+	|-----------------------------
+	*/
+
+	public function test_a_new_installation_reports_the_binary_file_cache() : void {
+		$results = $this->sanity( 'sqlite' );
+
+		$this->assertArrayHasKey( 'Persistent Cache', $results['ok'] );
+		$this->assertStringContainsString( 'binary file cache will be used', $results['ok']['Persistent Cache'] );
+	}
+
+	public function test_an_unusable_cache_directory_is_a_warning() : void {
+		$results = $this->sanity(
+			'sqlite',
+			static function ( TestInstaller $installer ) : void {
+				$installer->cache_problem = 'The cache directory is not writable: /srv/cache/';
+			}
+		);
+
+		$this->assertArrayNotHasKey( 'Persistent Cache', $results['ok'] );
+		$this->assertArrayHasKey( 'Persistent Cache', $results['warnings'] );
+		$this->assertStringContainsString( '/srv/cache/', $results['warnings']['Persistent Cache'] );
+		$this->assertArrayNotHasKey( 'Persistent Cache', $results['errors'] );
+	}
+
+	public function test_an_installed_site_reports_the_cache_it_uses() : void {
+		$results = $this->sanity(
+			'sqlite',
+			static function ( TestInstaller $installer ) : void {
+				$installer->installed = true;
+			}
+		);
+
+		$rows = array_merge( $results['ok'], $results['warnings'], $results['recommendations'] );
+
+		$this->assertArrayHasKey( 'Persistent Cache', $rows );
+		$this->assertStringNotContainsString( 'will be used', $rows['Persistent Cache'] );
+	}
 }
 
 /**
@@ -247,7 +289,19 @@ final class PhpRequirementsTest extends TestCase {
 class TestInstaller extends AppInstaller {
 	public string $driver = '';
 
+	public bool $installed = false;
+
+	public ?string $cache_problem = null;
+
 	protected function configured_driver() : string {
 		return $this->driver;
+	}
+
+	public function is_installed() : bool {
+		return $this->installed;
+	}
+
+	protected function default_cache_problem() : ?string {
+		return $this->cache_problem;
 	}
 }

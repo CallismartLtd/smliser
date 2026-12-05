@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-05 19:18+0000\n"
+"POT-Creation-Date: 2026-12-05 23:20+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Italiano (Italia)\n"
 "Language: it_IT\n"
@@ -66,7 +66,7 @@ msgstr " Non è stato possibile salvare il risultato: "
 msgid " Union-typed dependencies must be explicitly registered."
 msgstr " Le dipendenze con tipo unione devono essere registrate esplicitamente."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1459
+#: src/Environments/Application/Installation/AppInstaller.php:1570
 msgid " Upload the release again."
 msgstr " Carica di nuovo la versione."
 
@@ -239,13 +239,13 @@ msgid "%1$s hits · %2$s misses"
 msgstr "%1$s riscontri · %2$s mancati"
 
 #. translators: 1: database name. 2: PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:336
+#: src/Environments/Application/Installation/AppInstaller.php:338
 #, php-format
 msgid "%1$s is configured and its PHP extension is loaded (%2$s)."
 msgstr "%1$s è configurato e la sua estensione PHP è caricata (%2$s)."
 
 #. translators: 1: database name. 2: PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:342
+#: src/Environments/Application/Installation/AppInstaller.php:344
 #, php-format
 msgid "%1$s is configured, but PHP cannot connect to it: enable the %2$s extension."
 msgstr "%1$s è configurato, ma PHP non riesce a connettersi: abilita l’estensione %2$s."
@@ -273,7 +273,7 @@ msgid "%1$s lists %2$s, which is not an artifact of this app."
 msgstr "%1$s elenca %2$s, che non è un artefatto di questa app."
 
 #. translators: 1: database name. 2: PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:363
+#: src/Environments/Application/Installation/AppInstaller.php:365
 #, php-format
 msgid "%1$s needs %2$s"
 msgstr "%1$s richiede %2$s"
@@ -1390,6 +1390,10 @@ msgid "About your purchase request #%d"
 msgstr "Informazioni sulla tua richiesta di acquisto n. %d"
 
 #: src/Cache/CacheClientTranslations.php:53
+msgid "Absolute path to the directory of the cache file. Use a local disk: file locks are not reliable on network file systems."
+msgstr "Percorso assoluto della cartella del file di cache. Usa un disco locale: i blocchi dei file non sono affidabili sui file system di rete."
+
+#: src/Cache/CacheClientTranslations.php:54
 msgid "Absolute path to the directory where the SQLite cache database will be stored. Must be within the writable repository path."
 msgstr "Percorso assoluto della directory in cui verrà salvato il database della cache SQLite. Deve trovarsi nel percorso scrivibile del repository."
 
@@ -1894,7 +1898,7 @@ msgstr "Importo pagato"
 msgid "Amount Paid: {{amount}} {{currency}}"
 msgstr "Importo pagato: {{amount}} {{currency}}"
 
-#: src/Cache/CacheClientTranslations.php:54
+#: src/Cache/CacheClientTranslations.php:55
 msgid "Amount of memory SQLite can use for its page cache. Enter in megabytes(default: 4 MB)."
 msgstr "Quantità di memoria che SQLite può usare per la cache delle pagine. Inseriscila in megabyte (predefinito: 4 MB)."
 
@@ -2748,6 +2752,10 @@ msgstr "Prima di caricare"
 msgid "Best"
 msgstr "Ottimo"
 
+#: src/Cache/CacheClientTranslations.php:56
+msgid "Binary File Cache"
+msgstr "Cache su file binario"
+
 #: src/Schema/Migrations/BindDownloadTokensToActivations.php:45
 msgid "Bind download tokens to the license activation they were issued to"
 msgstr "Associa i token di download all’attivazione della licenza per cui sono stati emessi"
@@ -2902,15 +2910,15 @@ msgstr "Cache"
 msgid "Cache Adapters"
 msgstr "Adattatori di cache"
 
-#: src/Cache/CacheClientTranslations.php:55
+#: src/Cache/CacheClientTranslations.php:57
 msgid "Cache Directory"
 msgstr "Directory della cache"
 
-#: src/Cache/CacheClientTranslations.php:56
+#: src/Cache/CacheClientTranslations.php:58
 msgid "Cache File Name"
 msgstr "Nome del file di cache"
 
-#: src/Cache/CacheClientTranslations.php:57
+#: src/Cache/CacheClientTranslations.php:59
 msgid "Cache Memory (MB)"
 msgstr "Memoria cache (MB)"
 
@@ -2929,6 +2937,10 @@ msgstr "Statistiche cache"
 #: templates/admin/contents/options/cache/index.php:32
 msgid "Cache adapters"
 msgstr "Adattatori della cache"
+
+#: src/Console/Commands/Installer.php:418
+msgid "Cache set to the binary file cache: tokens and brute-force counters persist between requests."
+msgstr "Cache impostata sulla cache su file binario: token e contatori di forza bruta restano tra una richiesta e l’altra."
 
 #. translators: 1: cache adapter ID. 2: PHP extension name.
 #: src/Environments/Application/Health/SystemHealth.php:667
@@ -3190,7 +3202,7 @@ msgid "Choose a new password that is different from your current one."
 msgstr "Scegli una nuova password diversa da quella attuale."
 
 #. translators: %s: comma-separated cache adapter IDs.
-#: src/Environments/Application/Installation/AppInstaller.php:457
+#: src/Environments/Application/Installation/AppInstaller.php:480
 #, php-format
 msgid "Choose a persistent cache after installation, so tokens and brute-force counters persist between requests. Available on this server: %s."
 msgstr "Scegli una cache persistente dopo l’installazione, così token e contatori di forza bruta restano tra una richiesta e l’altra. Disponibile su questo server: %s."
@@ -3244,7 +3256,7 @@ msgstr "Scegli il tipo di app che vuoi caricare in questo repository. Prima di p
 msgid "Choose the extension package (.zip) to upload."
 msgstr "Scegli il pacchetto dell’estensione (.zip) da caricare."
 
-#: src/Console/Commands/Installer.php:399
+#: src/Console/Commands/Installer.php:400
 msgid "Choose the language of the installation. It is also saved as the site language and your account's language."
 msgstr "Scegli la lingua dell’installazione. Viene salvata anche come lingua del sito e del tuo account."
 
@@ -3284,7 +3296,7 @@ msgstr "Pulisci ricevute di acquisto"
 msgid "Clean Trashed Apps"
 msgstr "Pulisci app nel cestino"
 
-#: src/Core/PhpRequirements.php:319
+#: src/Core/PhpRequirements.php:328
 msgid "Cleans the HTML of rich text, such as app descriptions and emails."
 msgstr "Ripulisce l’HTML del testo formattato, come le descrizioni delle app e le email."
 
@@ -3602,7 +3614,7 @@ msgstr "Il valore dell’intestazione Content-Type deve essere multipart/form-da
 msgid "Continue"
 msgstr "Continua"
 
-#: src/Core/PhpRequirements.php:321
+#: src/Core/PhpRequirements.php:330
 msgid "Converts text encodings, for example in two-factor QR codes and file names."
 msgstr "Converte le codifiche del testo, ad esempio nei codici QR a due fattori e nei nomi dei file."
 
@@ -3719,7 +3731,7 @@ msgid "Could not check: %s"
 msgstr "Impossibile verificare: %s"
 
 #. translators: 1: host name, 2: port
-#: src/Cache/CacheClientTranslations.php:59
+#: src/Cache/CacheClientTranslations.php:63
 #, php-format
 msgid "Could not connect to Redis at %s:%d. Check that the server is running and the host/port are correct."
 msgstr "Impossibile connettersi a Redis su %s:%d. Verifica che il server sia in esecuzione e che host/porta siano corretti."
@@ -3746,6 +3758,12 @@ msgstr "Impossibile creare %s; controlla i permessi della cartella dell’applic
 msgid "Could not create %s; check the permissions of the storage folder."
 msgstr "Impossibile creare %s; controlla i permessi della cartella di archiviazione."
 
+#. translators: %s: directory path
+#: src/Cache/CacheClientTranslations.php:61
+#, php-format
+msgid "Could not create a file in the cache directory: %s"
+msgstr "Impossibile creare un file nella cartella della cache: %s"
+
 #: src/Environments/Application/Modules/ModuleInstaller.php:1116
 #, php-format
 msgid "Could not create the %s lock; check the permissions of the storage folder."
@@ -3756,13 +3774,13 @@ msgid "Could not create the update lock; check the permissions of the applicatio
 msgstr "Impossibile creare il blocco dell’aggiornamento; controlla i permessi della cartella dell’applicazione."
 
 #. translators: 1: host name, 2: port, 3: Memcached result message
-#: src/Cache/CacheClientTranslations.php:61
+#: src/Cache/CacheClientTranslations.php:65
 #, php-format
 msgid "Could not delete probe key from Memcached at %s:%d (result: %s)."
 msgstr "Impossibile eliminare la chiave di prova da Memcached su %s:%d (risultato: %s)."
 
 #. translators: 1: host name, 2: port
-#: src/Cache/CacheClientTranslations.php:63
+#: src/Cache/CacheClientTranslations.php:67
 #, php-format
 msgid "Could not delete probe key from Redis at %s:%d."
 msgstr "Impossibile eliminare la chiave di prova da Redis su %s:%d."
@@ -3802,7 +3820,7 @@ msgstr "Impossibile spostare il %s installato fuori da %s; controlla i permessi 
 msgid "Could not open %s as a zip archive."
 msgstr "Impossibile aprire %s come archivio zip."
 
-#: src/Cache/CacheClientTranslations.php:64
+#: src/Cache/CacheClientTranslations.php:68
 msgid "Could not open SQLite database."
 msgstr "Impossibile aprire il database SQLite."
 
@@ -3823,13 +3841,13 @@ msgid "Could not reach the update server: %s"
 msgstr "Impossibile raggiungere il server degli aggiornamenti: %s"
 
 #. translators: 1: host name, 2: port, 3: Memcached result message
-#: src/Cache/CacheClientTranslations.php:66
+#: src/Cache/CacheClientTranslations.php:70
 #, php-format
 msgid "Could not read probe key from Memcached at %s:%d (result: %s)."
 msgstr "Impossibile leggere la chiave di prova da Memcached su %s:%d (risultato: %s)."
 
 #. translators: 1: host name, 2: port
-#: src/Cache/CacheClientTranslations.php:68
+#: src/Cache/CacheClientTranslations.php:72
 #, php-format
 msgid "Could not read probe key from Redis at %s:%d — key was not found immediately after writing."
 msgstr "Impossibile leggere la chiave di prova da Redis su %s:%d — la chiave non è stata trovata subito dopo la scrittura."
@@ -3844,7 +3862,7 @@ msgid "Could not remove %s; check the permissions of the storage folder."
 msgstr "Impossibile rimuovere %s; controlla i permessi della cartella di archiviazione."
 
 #. translators: 1: database number, 2: host name, 3: port
-#: src/Cache/CacheClientTranslations.php:70
+#: src/Cache/CacheClientTranslations.php:74
 #, php-format
 msgid "Could not select Redis database %d on %s:%d. The database index may be out of range."
 msgstr "Impossibile selezionare il database Redis %d su %s:%d. L’indice del database potrebbe essere fuori intervallo."
@@ -3869,7 +3887,7 @@ msgid "Could not write %s; check the permissions of the storage folder."
 msgstr "Impossibile scrivere %s; controlla i permessi della cartella di archiviazione."
 
 #. translators: 1: host name, 2: port
-#: src/Cache/CacheClientTranslations.php:72
+#: src/Cache/CacheClientTranslations.php:76
 #, php-format
 msgid "Could not write probe key to Redis at %s:%d. The server may be read-only or out of memory."
 msgstr "Impossibile scrivere la chiave di prova in Redis su %s:%d. Il server potrebbe essere in sola lettura o senza memoria."
@@ -3879,7 +3897,7 @@ msgid "Could not write the package record; check the permissions of the storage 
 msgstr "Impossibile scrivere il record del pacchetto; controlla i permessi della cartella di archiviazione."
 
 #. translators: 1: host name, 2: port, 3: Memcached result message
-#: src/Cache/CacheClientTranslations.php:74
+#: src/Cache/CacheClientTranslations.php:78
 #, php-format
 msgid "Could not write to Memcached at %s:%d (result: %s). Check that the server is running and accepting connections."
 msgstr "Impossibile scrivere in Memcached su %s:%d (risultato: %s). Verifica che il server sia in esecuzione e accetti connessioni."
@@ -4104,12 +4122,12 @@ msgid "Database Connection Failed"
 msgstr "Connessione al database non riuscita"
 
 #. translators: %s: database name, e.g. MySQL / MariaDB.
-#: src/Environments/Application/Installation/AppInstaller.php:330
+#: src/Environments/Application/Installation/AppInstaller.php:332
 #, php-format
 msgid "Database Driver (%s)"
 msgstr "Driver del database (%s)"
 
-#: src/Environments/Application/Installation/AppInstaller.php:383
+#: src/Environments/Application/Installation/AppInstaller.php:385
 msgid "Database Drivers"
 msgstr "Driver dei database"
 
@@ -4117,7 +4135,7 @@ msgstr "Driver dei database"
 msgid "Database Error"
 msgstr "Errore del database"
 
-#: src/Cache/CacheClientTranslations.php:75
+#: src/Cache/CacheClientTranslations.php:79
 msgid "Database Index"
 msgstr "Indice del database"
 
@@ -4665,7 +4683,7 @@ msgstr "Disattivato"
 msgid "Disk Space Error"
 msgstr "Errore di spazio su disco"
 
-#: src/Cache/CacheClientTranslations.php:76
+#: src/Cache/CacheClientTranslations.php:80
 msgid "Disk Storage Limit (MB)"
 msgstr "Limite di archiviazione su disco (MB)"
 
@@ -5246,7 +5264,7 @@ msgstr "Crittografia"
 msgid "Encryption key"
 msgstr "Chiave di crittografia"
 
-#: src/Core/PhpRequirements.php:324
+#: src/Core/PhpRequirements.php:333
 msgid "Encrypts sessions and two-factor secrets, and checks the signatures of updates and packages."
 msgstr "Cifra le sessioni e i segreti a due fattori e verifica le firme degli aggiornamenti e dei pacchetti."
 
@@ -5262,7 +5280,7 @@ msgstr "Data di fine"
 msgid "Enter Service ID"
 msgstr "Inserisci l’ID del servizio"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1103
+#: src/Environments/Application/Installation/AppInstaller.php:1126
 msgid "Enter a valid email address, for example you@example.com."
 msgstr "Inserisci un indirizzo email valido, ad esempio tu@esempio.com."
 
@@ -5391,7 +5409,7 @@ msgstr "Inserisci manualmente la chiave di configurazione"
 msgid "Enter the version of the package you are uploading."
 msgstr "Inserisci la versione del pacchetto che stai caricando."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1099
+#: src/Environments/Application/Installation/AppInstaller.php:1122
 msgid "Enter your name."
 msgstr "Inserisci il tuo nome."
 
@@ -5476,7 +5494,7 @@ msgid "Every new release is installed automatically."
 msgstr "Ogni nuova versione viene installata automaticamente."
 
 #. translators: %s: comma-separated list of PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:217
+#: src/Environments/Application/Installation/AppInstaller.php:219
 #, php-format
 msgid "Every required extension is loaded: %s."
 msgstr "Tutte le estensioni richieste sono caricate: %s."
@@ -5756,6 +5774,12 @@ msgstr "Il file non è un file caricato via HTTP valido."
 #: assets/js/admin/core.js:489
 msgid "File is too large. Maximum size is 2MB."
 msgstr "Il file è troppo grande. La dimensione massima è 2 MB."
+
+#. translators: %s: directory path
+#: src/Cache/CacheClientTranslations.php:82
+#, php-format
+msgid "File locking does not work in the cache directory: %s"
+msgstr "Il blocco dei file non funziona nella cartella della cache: %s"
 
 #: themes/default/templates/pages/client/app.php:286
 msgid "File name"
@@ -6148,7 +6172,7 @@ msgstr "HTTP 405"
 msgid "HTTP Error %1$s: %2$s"
 msgstr "Errore HTTP %1$s: %2$s"
 
-#: src/Core/PhpRequirements.php:322
+#: src/Core/PhpRequirements.php:331
 msgid "Handles text in every language, including Markdown and passkeys."
 msgstr "Gestisce il testo in ogni lingua, inclusi Markdown e passkey."
 
@@ -7129,7 +7153,7 @@ msgstr "Conservata fino a circa %s (%d giorni dopo la decisione), poi eliminata 
 msgid "Key"
 msgstr "Chiave"
 
-#: src/Cache/CacheClientTranslations.php:77
+#: src/Cache/CacheClientTranslations.php:83
 msgid "Key Prefix"
 msgstr "Prefisso della chiave"
 
@@ -7155,7 +7179,7 @@ msgstr "Lingua"
 msgid "Language (run, make:admin):"
 msgstr "Lingua (run, make:admin):"
 
-#: src/Console/Commands/Installer.php:401
+#: src/Console/Commands/Installer.php:402
 msgid "Language number (press Enter for English)"
 msgstr "Numero della lingua (premi Invio per l’inglese)"
 
@@ -7164,7 +7188,7 @@ msgid "Language of the admin and client dashboards, emails and public pages. Use
 msgstr "Lingua delle dashboard di amministrazione e client, delle email e delle pagine pubbliche. Gli utenti possono comunque scegliere la propria lingua nelle preferenze. \"Automatica\" segue la lingua del browser di ogni visitatore quando è installata una traduzione."
 
 #. translators: 1: language name, 2: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:373
+#: src/Console/Commands/Installer.php:374
 #, php-format
 msgid "Language: %1$s (%2$s)."
 msgstr "Lingua: %1$s (%2$s)."
@@ -7240,7 +7264,7 @@ msgstr "Lascia"
 msgid "Leave %s? You will need a new invitation to come back."
 msgstr "Lasciare %s? Ti servirà un nuovo invito per tornare."
 
-#: src/Cache/CacheClientTranslations.php:78
+#: src/Cache/CacheClientTranslations.php:84
 msgid "Leave blank if the server has no AUTH configured."
 msgstr "Lascia vuoto se il server non ha AUTH configurato."
 
@@ -7824,7 +7848,7 @@ msgstr "Siti web massimi:"
 msgid "Maximum allowed domains has been reached."
 msgstr "È stato raggiunto il numero massimo di domini consentiti."
 
-#: src/Cache/CacheClientTranslations.php:79
+#: src/Cache/CacheClientTranslations.php:86
 msgid "Maximum disk space the cache database is allowed to occupy. Once reached, further writes will fail until space is cleared."
 msgstr "Spazio su disco massimo che il database della cache può occupare. Una volta raggiunto, le scritture successive non riusciranno finché non si libera spazio."
 
@@ -7839,6 +7863,10 @@ msgstr "Numero massimo di richieste API consentite per client in una finestra di
 #: src/RESTAPI/Versions/V1.php:848
 msgid "Maximum number of apps per page."
 msgstr "Numero massimo di app per pagina."
+
+#: src/Cache/CacheClientTranslations.php:85
+msgid "Maximum size of the cache file. When it is reached, expired and replaced entries are removed first, then the oldest entries."
+msgstr "Dimensione massima del file di cache. Una volta raggiunta, vengono rimosse prima le voci scadute e sostituite, poi le più vecchie."
 
 #: templates/admin/contents/repository/view.php:224
 msgid "Measure"
@@ -7880,11 +7908,11 @@ msgstr "Membro salvato correttamente."
 msgid "Members"
 msgstr "Membri"
 
-#: src/Cache/CacheClientTranslations.php:80
+#: src/Cache/CacheClientTranslations.php:87
 msgid "Memcached server hostname or IP address."
 msgstr "Nome host o indirizzo IP del server Memcached."
 
-#: src/Cache/CacheClientTranslations.php:81
+#: src/Cache/CacheClientTranslations.php:88
 msgid "Memcached server port. Typically 11211."
 msgstr "Porta del server Memcached. Di solito 11211."
 
@@ -7982,7 +8010,7 @@ msgstr "Tasso di mancati riscontri: %s%%"
 msgid "Misses"
 msgstr "Mancati riscontri"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1344
+#: src/Environments/Application/Installation/AppInstaller.php:1455
 #, php-format
 msgid "Missing .env file: %s"
 msgstr "File .env mancante: %s"
@@ -7999,12 +8027,12 @@ msgstr "File mancante"
 msgid "Missing Parameter"
 msgstr "Parametro mancante"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1382
+#: src/Environments/Application/Installation/AppInstaller.php:1493
 #, php-format
 msgid "Missing default role: %s"
 msgstr "Ruolo predefinito mancante: %s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1351
+#: src/Environments/Application/Installation/AppInstaller.php:1462
 #, php-format
 msgid "Missing directory: %s (%s)"
 msgstr "Directory mancante: %s (%s)"
@@ -8022,7 +8050,7 @@ msgstr "Parametro \"search\" mancante."
 msgid "Missing required parameters: %s"
 msgstr "Parametri obbligatori mancanti: %s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1373
+#: src/Environments/Application/Installation/AppInstaller.php:1484
 #, php-format
 msgid "Missing table: %s"
 msgstr "Tabella mancante: %s"
@@ -8162,6 +8190,12 @@ msgstr "Nomina ogni file %s, con la sua estensione di immagine."
 #: src/RESTAPI/Versions/V1.php:893
 msgid "Name of a ZIP artifact to download instead of the main package, e.g. \"acme-1.2.0.zip\". Its integrity is the developer's <name>.sha256 and <name>.sha256.sig artifacts; version and security are then null."
 msgstr "Nome di un artefatto ZIP da scaricare al posto del pacchetto principale, ad es. \"acme-1.2.0.zip\". La sua integrità è data dagli artefatti <name>.sha256 e <name>.sha256.sig dello sviluppatore; versione e sicurezza sono allora null."
+
+#. translators: %s: default file name
+#: src/Cache/CacheClientTranslations.php:90
+#, php-format
+msgid "Name of the cache file (default: %s). Letters, digits, dots, hyphens and underscores."
+msgstr "Nome del file di cache (predefinito: %s). Lettere, cifre, punti, trattini e trattini bassi."
 
 #: themes/default/templates/pages/purchase.php:68
 msgid "Name on the license"
@@ -8444,7 +8478,7 @@ msgstr "Non è ancora stata registrata alcuna modifica per questa app."
 msgid "No checksums file was found for %s, so the package cannot be verified."
 msgstr "Non è stato trovato alcun file di checksum per %s, quindi il pacchetto non può essere verificato."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1360
+#: src/Environments/Application/Installation/AppInstaller.php:1471
 msgid "No database connection is configured."
 msgstr "Non è configurata alcuna connessione al database."
 
@@ -8598,10 +8632,6 @@ msgstr "Nessun parametro."
 msgid "No passkeys are registered yet."
 msgstr "Non è ancora registrata alcuna passkey."
 
-#: src/Environments/Application/Installation/AppInstaller.php:444
-msgid "No persistent cache is available (redis, memcached, apcu or sqlite3 extension). The in-memory cache forgets password-reset and two-factor tokens and brute-force counters when each request ends."
-msgstr "Nessuna cache persistente disponibile (estensione redis, memcached, apcu o sqlite3). La cache in memoria dimentica i token di reimpostazione della password e a due fattori e i contatori di forza bruta al termine di ogni richiesta."
-
 #: src/RESTAPI/Handlers/Licensing.php:149
 msgid "No pricing tier with this ID is sold by your store."
 msgstr "Il tuo negozio non vende alcun livello di prezzo con questo ID."
@@ -8728,7 +8758,7 @@ msgstr "Nessuna modifica non salvata"
 msgid "No update has run on this installation."
 msgstr "Su questa installazione non è stato eseguito alcun aggiornamento."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1388
+#: src/Environments/Application/Installation/AppInstaller.php:1499
 msgid "No user account exists."
 msgstr "Non esiste alcun account utente."
 
@@ -8798,7 +8828,7 @@ msgid "Not available"
 msgstr "Non disponibile"
 
 #. translators: %s: semicolon-separated list such as "PostgreSQL needs pdo_pgsql".
-#: src/Environments/Application/Installation/AppInstaller.php:378
+#: src/Environments/Application/Installation/AppInstaller.php:380
 #, php-format
 msgid "Not available: %s."
 msgstr "Non disponibile: %s."
@@ -9130,7 +9160,7 @@ msgstr "Apri il %1$sFile Manager%2$s del pannello di controllo dell’hosting, o
 msgid "Open your hosting panel's cron jobs"
 msgstr "Apri i cron job del pannello di hosting"
 
-#: src/Core/PhpRequirements.php:325
+#: src/Core/PhpRequirements.php:334
 msgid "Opens uploaded packages, themes, extensions and updates."
 msgstr "Apre i pacchetti, i temi, le estensioni e gli aggiornamenti caricati."
 
@@ -9154,11 +9184,11 @@ msgstr "Opzione"
 msgid "Optional SES configuration set for tracking and event publishing."
 msgstr "Set di configurazione SES facoltativo per il tracciamento e la pubblicazione degli eventi."
 
-#: src/Cache/CacheClientTranslations.php:82
+#: src/Cache/CacheClientTranslations.php:91
 msgid "Optional string prepended to every cache key to avoid collisions in shared environments."
 msgstr "Stringa facoltativa anteposta a ogni chiave di cache per evitare collisioni in ambienti condivisi."
 
-#: src/Cache/CacheClientTranslations.php:83
+#: src/Cache/CacheClientTranslations.php:92
 msgid "Optional string prepended to every key to avoid collisions in shared environments."
 msgstr "Stringa facoltativa anteposta a ogni chiave per evitare collisioni in ambienti condivisi."
 
@@ -9330,12 +9360,12 @@ msgstr "La proprietà di {{app_name}} è stata trasferita a {{new_owner}}. Non h
 
 #. translators: %s: PHP extension name, e.g. sodium.
 #. translators: %s: PHP extension name, e.g. intl.
-#: src/Environments/Application/Installation/AppInstaller.php:227 src/Environments/Application/Installation/AppInstaller.php:252
+#: src/Environments/Application/Installation/AppInstaller.php:229 src/Environments/Application/Installation/AppInstaller.php:254
 #, php-format
 msgid "PHP Extension: %s"
 msgstr "Estensione PHP: %s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:213
+#: src/Environments/Application/Installation/AppInstaller.php:215
 msgid "PHP Extensions"
 msgstr "Estensioni PHP"
 
@@ -9343,7 +9373,7 @@ msgstr "Estensioni PHP"
 msgid "PHP Mail"
 msgstr "PHP Mail"
 
-#: src/Environments/Application/Installation/AppInstaller.php:368
+#: src/Environments/Application/Installation/AppInstaller.php:370
 msgid "PHP cannot connect to any supported database. Enable one of these extensions: mysqli (MySQL / MariaDB), pdo_pgsql (PostgreSQL) or sqlite3 (SQLite)."
 msgstr "PHP non riesce a connettersi a nessun database supportato. Abilita una di queste estensioni: mysqli (MySQL / MariaDB), pdo_pgsql (PostgreSQL) o sqlite3 (SQLite)."
 
@@ -9545,7 +9575,7 @@ msgstr "L’accesso con passkey è stato annullato."
 msgid "Passkeys"
 msgstr "Passkey"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:195 src/Cache/CacheClientTranslations.php:84 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
+#: src/Admin/ContentHandlers/AccessControlPage.php:195 src/Cache/CacheClientTranslations.php:93 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
 #: themes/default/templates/pages/auth/sign-in.php:29 themes/default/templates/pages/auth/sign-up.php:34 themes/default/templates/pages/client/security.php:32
 msgid "Password"
 msgstr "Password"
@@ -9696,7 +9726,7 @@ msgstr "Elimina definitivamente le app rimaste nel cestino oltre la soglia di co
 msgid "Permission Denied"
 msgstr "Permesso negato"
 
-#: src/Environments/Application/Installation/AppInstaller.php:409
+#: src/Environments/Application/Installation/AppInstaller.php:411
 msgid "Persistent Cache"
 msgstr "Cache persistente"
 
@@ -9847,7 +9877,7 @@ msgstr "Scarso"
 msgid "Poppler (pdftoppm) is not installed."
 msgstr "Poppler (pdftoppm) non è installato."
 
-#: src/Cache/CacheClientTranslations.php:85 src/Email/MailClientTranslations.php:93 src/Environments/Application/Installation/InstallerPage.php:237
+#: src/Cache/CacheClientTranslations.php:94 src/Email/MailClientTranslations.php:93 src/Environments/Application/Installation/InstallerPage.php:237
 msgid "Port"
 msgstr "Porta"
 
@@ -9997,7 +10027,7 @@ msgstr "Priorità"
 msgid "Privacy Policy URL"
 msgstr "URL dell’informativa sulla privacy"
 
-#: src/Cache/CacheClientTranslations.php:86
+#: src/Cache/CacheClientTranslations.php:95
 msgid "Probe read returned unexpected data — the value was corrupted in transit."
 msgstr "La lettura di prova ha restituito dati imprevisti — il valore è stato corrotto durante il trasferimento."
 
@@ -10360,31 +10390,31 @@ msgstr "Codici di recupero"
 msgid "Recovery codes copied."
 msgstr "Codici di recupero copiati."
 
-#: src/Cache/CacheClientTranslations.php:87
+#: src/Cache/CacheClientTranslations.php:96
 msgid "Redis Cache"
 msgstr "Cache Redis"
 
 #. translators: 1: host name, 2: port
-#: src/Cache/CacheClientTranslations.php:89
+#: src/Cache/CacheClientTranslations.php:98
 #, php-format
 msgid "Redis authentication failed for %s:%d. Check your password."
 msgstr "Autenticazione Redis non riuscita per %s:%d. Controlla la password."
 
 #. translators: 1: host name, 2: port, 3: error message
-#: src/Cache/CacheClientTranslations.php:91
+#: src/Cache/CacheClientTranslations.php:100
 #, php-format
 msgid "Redis error on %s:%d — %s"
 msgstr "Errore Redis su %s:%d — %s"
 
-#: src/Cache/CacheClientTranslations.php:92
+#: src/Cache/CacheClientTranslations.php:101
 msgid "Redis logical database index (0–15). Defaults to 0."
 msgstr "Indice del database logico Redis (0–15). Predefinito 0."
 
-#: src/Cache/CacheClientTranslations.php:93
+#: src/Cache/CacheClientTranslations.php:102
 msgid "Redis server hostname or IP address."
 msgstr "Nome host o indirizzo IP del server Redis."
 
-#: src/Cache/CacheClientTranslations.php:94
+#: src/Cache/CacheClientTranslations.php:103
 msgid "Redis server port. Typically 6379."
 msgstr "Porta del server Redis. Di solito 6379."
 
@@ -11067,23 +11097,23 @@ msgstr "In esecuzione: "
 msgid "Running…"
 msgstr "In esecuzione…"
 
-#: src/Cache/CacheClientTranslations.php:95
+#: src/Cache/CacheClientTranslations.php:104
 msgid "Runtime Cache"
 msgstr "Cache di runtime"
 
-#: src/Cache/CacheClientTranslations.php:96
+#: src/Cache/CacheClientTranslations.php:105
 msgid "Runtime cache probe delete failed unexpectedly."
 msgstr "L’eliminazione di prova della cache di runtime non è riuscita inaspettatamente."
 
-#: src/Cache/CacheClientTranslations.php:97
+#: src/Cache/CacheClientTranslations.php:106
 msgid "Runtime cache probe key still exists after deletion."
 msgstr "La chiave di prova della cache di runtime esiste ancora dopo l’eliminazione."
 
-#: src/Cache/CacheClientTranslations.php:98
+#: src/Cache/CacheClientTranslations.php:107
 msgid "Runtime cache probe read returned unexpected data."
 msgstr "La lettura di prova della cache di runtime ha restituito dati imprevisti."
 
-#: src/Cache/CacheClientTranslations.php:99
+#: src/Cache/CacheClientTranslations.php:108
 msgid "Runtime cache probe write failed unexpectedly."
 msgstr "La scrittura di prova della cache di runtime non è riuscita inaspettatamente."
 
@@ -11175,31 +11205,31 @@ msgstr "SMTPProvider: la risposta del server ha superato il limite massimo di ri
 msgid "SMTPProvider: the CA certificate file \"%s\" does not exist or cannot be read."
 msgstr "SMTPProvider: il file del certificato CA \"%s\" non esiste o non è leggibile."
 
-#: src/Cache/CacheClientTranslations.php:100
+#: src/Cache/CacheClientTranslations.php:109
 msgid "SQLite Cache"
 msgstr "Cache SQLite"
 
 #. translators: %s: directory path
-#: src/Cache/CacheClientTranslations.php:102
+#: src/Cache/CacheClientTranslations.php:111
 #, php-format
 msgid "SQLite cache directory does not exist: %s"
 msgstr "La cartella della cache SQLite non esiste: %s"
 
 #. translators: %s: directory path
-#: src/Cache/CacheClientTranslations.php:104
+#: src/Cache/CacheClientTranslations.php:113
 #, php-format
 msgid "SQLite cache directory is not writable: %s"
 msgstr "La cartella della cache SQLite non è scrivibile: %s"
 
-#: src/Cache/CacheClientTranslations.php:105
+#: src/Cache/CacheClientTranslations.php:114
 msgid "SQLite cache path is not configured."
 msgstr "Il percorso della cache SQLite non è configurato."
 
-#: src/Cache/CacheClientTranslations.php:106
+#: src/Cache/CacheClientTranslations.php:115
 msgid "SQLite probe read returned unexpected value."
 msgstr "La lettura di prova SQLite ha restituito un valore imprevisto."
 
-#: src/Cache/CacheClientTranslations.php:107
+#: src/Cache/CacheClientTranslations.php:116
 msgid "SQLite probe write failed."
 msgstr "Scrittura di prova SQLite non riuscita."
 
@@ -11899,7 +11929,7 @@ msgstr "Inviata con il codice monouso usato per accedere o per attivare o disatt
 msgid "Server API Token"
 msgstr "Token API del server"
 
-#: src/Cache/CacheClientTranslations.php:108
+#: src/Cache/CacheClientTranslations.php:117
 msgid "Server Host"
 msgstr "Host del server"
 
@@ -12186,7 +12216,7 @@ msgid "Site favicon preview"
 msgstr "Anteprima della favicon del sito"
 
 #. translators: %s: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:423
+#: src/Console/Commands/Installer.php:448
 #, php-format
 msgid "Site language set to %s."
 msgstr "Lingua del sito impostata su %s."
@@ -12839,13 +12869,13 @@ msgid "That theme is not available."
 msgstr "Quel tema non è disponibile."
 
 #. translators: 1: cache adapter ID. 2: PHP extension name.
-#: src/Environments/Application/Installation/AppInstaller.php:423
+#: src/Environments/Application/Installation/AppInstaller.php:453
 #, php-format
 msgid "The \"%1$s\" cache is selected, but the %2$s extension is not loaded. Enable it, or choose another cache with \"php smliser cache use-adapter\"."
 msgstr "La cache \"%1$s\" è selezionata, ma l’estensione %2$s non è caricata. Abilitala o scegli un’altra cache con \"php smliser cache use-adapter\"."
 
 #. translators: 1: PHP extension name. 2: what the application uses it for.
-#: src/Environments/Application/Installation/AppInstaller.php:231
+#: src/Environments/Application/Installation/AppInstaller.php:233
 #, php-format
 msgid "The \"%1$s\" extension is missing. %2$s Enable it in your PHP configuration or hosting control panel."
 msgstr "Manca l’estensione \"%1$s\". %2$s Abilitala nella configurazione di PHP o nel pannello di controllo dell’hosting."
@@ -12881,7 +12911,7 @@ msgid "The \"%s\" cache adapter kept a value between two separate requests, so p
 msgstr "L’adattatore di cache \"%s\" ha mantenuto un valore tra due richieste separate, quindi reimpostazioni della password, OTP via email e limitazione delle richieste possono farvi affidamento."
 
 #. translators: %s: cache adapter ID, e.g. redis.
-#: src/Environments/Application/Installation/AppInstaller.php:416
+#: src/Environments/Application/Installation/AppInstaller.php:437 src/Environments/Application/Installation/AppInstaller.php:446
 #, php-format
 msgid "The \"%s\" cache is in use; tokens and brute-force counters persist between requests."
 msgstr "È in uso la cache \"%s\"; token e contatori di forza bruta restano tra una richiesta e l’altra."
@@ -13093,7 +13123,7 @@ msgstr "L’ID con cui i siti dell’acquirente attivano la licenza, insieme all
 msgid "The Licensing API is for stores, which authenticate with a service account."
 msgstr "L’API Licensing è destinata agli store, che si autenticano con un account di servizio."
 
-#: src/Cache/CacheClientTranslations.php:109
+#: src/Cache/CacheClientTranslations.php:127
 msgid "The Memcached extension is not available on this server."
 msgstr "L’estensione Memcached non è disponibile su questo server."
 
@@ -13127,7 +13157,7 @@ msgstr "L’estensione PHP per questo tipo di database non è installata sul ser
 msgid "The REST API requires a secure (HTTPS) connection."
 msgstr "L’API REST richiede una connessione sicura (HTTPS)."
 
-#: src/Cache/CacheClientTranslations.php:110
+#: src/Cache/CacheClientTranslations.php:128
 msgid "The Redis extension is not available on this server."
 msgstr "L’estensione Redis non è disponibile su questo server."
 
@@ -13182,7 +13212,7 @@ msgid "The SMTP server sent an invalid reply: %s"
 msgstr "Il server SMTP ha inviato una risposta non valida: %s"
 
 #. translators: %s: default file name
-#: src/Cache/CacheClientTranslations.php:112
+#: src/Cache/CacheClientTranslations.php:130
 #, php-format
 msgid "The SQLite database file name(default: %s)."
 msgstr "Nome del file del database SQLite (predefinito: %s)."
@@ -13541,6 +13571,22 @@ msgstr "Il backup è stato eliminato."
 msgid "The base64 encoded download token issued during license activation or the last reauthentication token."
 msgstr "Il token di download codificato in base64 emesso all’attivazione della licenza o l’ultimo token di riautenticazione."
 
+#. translators: %s: the reason, e.g. "The cache directory is not writable: /path".
+#: src/Environments/Application/Installation/AppInstaller.php:425
+#, php-format
+msgid "The binary file cache cannot be used (%s). Make the cache directory writable, or choose another cache after the installation."
+msgstr "Impossibile usare la cache su file binario (%s). Rendi scrivibile la cartella della cache oppure scegli un’altra cache dopo l’installazione."
+
+#. translators: %s: the reason, e.g. "The cache directory is not writable: /path".
+#: src/Console/Commands/Installer.php:425
+#, php-format
+msgid "The binary file cache could not be used (%s). The in-memory cache stays in use: choose a persistent cache later with \"php smliser cache use-adapter\"."
+msgstr "Impossibile usare la cache su file binario (%s). Resta in uso la cache in memoria: scegli in seguito una cache persistente con \"php smliser cache use-adapter\"."
+
+#: src/Environments/Application/Installation/AppInstaller.php:418
+msgid "The binary file cache will be used: tokens and brute-force counters persist between requests."
+msgstr "Verrà usata la cache su file binario: token e contatori di forza bruta restano tra una richiesta e l’altra."
+
 #: src/RESTAPI/Versions/V1.php:725
 msgid "The buyer's email address; the license is delivered to it."
 msgstr "L’indirizzo email dell’acquirente; la licenza viene inviata qui."
@@ -13557,6 +13603,36 @@ msgstr "Il link di bypass consente l’accesso a un altro browser; un nuovo link
 #, php-format
 msgid "The cache adapter \"%s\" does not exists. <a href=\"%s\">Go Back</a>"
 msgstr "L’adattatore di cache \"%s\" non esiste. <a href=\"%s\">Torna indietro</a>"
+
+#. translators: %s: directory path
+#: src/Cache/CacheClientTranslations.php:119
+#, php-format
+msgid "The cache directory does not exist: %s"
+msgstr "La cartella della cache non esiste: %s"
+
+#: src/Cache/CacheClientTranslations.php:122
+msgid "The cache directory is not configured."
+msgstr "La cartella della cache non è configurata."
+
+#. translators: %s: directory path
+#: src/Cache/CacheClientTranslations.php:121
+#, php-format
+msgid "The cache directory is not writable: %s"
+msgstr "La cartella della cache non è scrivibile: %s"
+
+#. translators: %s: file path
+#: src/Cache/CacheClientTranslations.php:126
+#, php-format
+msgid "The cache file is not readable and writable: %s"
+msgstr "Il file di cache non è leggibile e scrivibile: %s"
+
+#: src/Cache/CacheClientTranslations.php:123
+msgid "The cache file probe read returned an unexpected value."
+msgstr "La lettura di prova del file di cache ha restituito un valore imprevisto."
+
+#: src/Cache/CacheClientTranslations.php:124
+msgid "The cache file probe write failed."
+msgstr "Scrittura di prova del file di cache non riuscita."
 
 #: src/HostedApps/HostingController.php:661
 msgid "The canonical filename for this artifact is required."
@@ -13599,7 +13675,7 @@ msgstr "La connessione funziona; il server degli aggiornamenti potrebbe essere i
 msgid "The corresponding file could not be located on the server."
 msgstr "Impossibile trovare il file corrispondente sul server."
 
-#: src/Environments/Application/Installation/AppInstaller.php:333
+#: src/Environments/Application/Installation/AppInstaller.php:335
 msgid "The database adapter was added by an extension; check its documentation for what it needs."
 msgstr "L’adattatore del database è stato aggiunto da un’estensione; consulta la sua documentazione per sapere di cosa ha bisogno."
 
@@ -13608,7 +13684,7 @@ msgid "The database file could not be created or opened. Make sure the database 
 msgstr "Impossibile creare o aprire il file del database. Assicurati che la cartella del database esista e sia scrivibile dal server web."
 
 #. translators: 1: database driver from .env, e.g. sqlite. 2: PHP extension names.
-#: src/Environment.php:271
+#: src/Environment.php:282
 #, php-format
 msgid "The database in .env (%1$s) needs the PHP extension %2$s, which is not loaded. Enable it in your PHP configuration or hosting control panel."
 msgstr "Il database in .env (%1$s) richiede l’estensione PHP %2$s, che non è caricata. Abilitala nella configurazione di PHP o nel pannello di controllo dell’hosting."
@@ -13934,7 +14010,7 @@ msgstr "L’attestazione di hosting non indica questa app ospitata e questo pacc
 msgid "The image could not be read. Please upload it again."
 msgstr "Impossibile leggere l’immagine. Caricala di nuovo."
 
-#: src/Environments/Application/Installation/AppInstaller.php:458
+#: src/Environments/Application/Installation/AppInstaller.php:481
 #, php-format
 msgid "The in-memory cache is in use: tokens and brute-force counters are forgotten when each request ends. Available on this server: %s. Switch with \"php smliser cache use-adapter <id>\"."
 msgstr "È in uso la cache in memoria: token e contatori di forza bruta vengono dimenticati al termine di ogni richiesta. Disponibile su questo server: %s. Cambia con \"php smliser cache use-adapter <id>\"."
@@ -13964,7 +14040,7 @@ msgid "The invitation payload is incomplete."
 msgstr "I dati dell’invito sono incompleti."
 
 #. translators: 1: the value given with --lang, 2: comma-separated locale codes, e.g. "en_US, fr_FR".
-#: src/Console/Commands/Installer.php:350
+#: src/Console/Commands/Installer.php:351
 #, php-format
 msgid "The language \"%1$s\" is not installed. Use one of: %2$s."
 msgstr "La lingua \"%1$s\" non è installata. Usa una tra: %2$s."
@@ -14509,7 +14585,7 @@ msgstr "Non è stato possibile accedere con la passkey. Riprova o accedi con la 
 msgid "The password could not be changed. Please try again."
 msgstr "Impossibile cambiare la password. Riprova."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1107
+#: src/Environments/Application/Installation/AppInstaller.php:1130
 #, php-format
 msgid "The password must be at least %d characters long."
 msgstr "La password deve contenere almeno %d caratteri."
@@ -14636,7 +14712,7 @@ msgstr "Lo slug fornito non è disponibile."
 msgid "The provider \"%s\" is not supported."
 msgstr "Il provider \"%s\" non è supportato."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1356
+#: src/Environments/Application/Installation/AppInstaller.php:1467
 #, php-format
 msgid "The public assets are not published: %s"
 msgstr "Le risorse pubbliche non sono pubblicate: %s"
@@ -14992,7 +15068,7 @@ msgstr "La chiave di firma (SMLISER_ATTESTATION_SIGNING_KEY) non è una chiave s
 msgid "The signing key is not valid"
 msgstr "La chiave di firma non è valida"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1346
+#: src/Environments/Application/Installation/AppInstaller.php:1457
 #, php-format
 msgid "The site address (%s) is not set in the .env file."
 msgstr "L’indirizzo del sito (%s) non è impostato nel file .env."
@@ -15035,7 +15111,7 @@ msgstr "Il sito è in manutenzione durante l’installazione."
 msgid "The site is open"
 msgstr "Il sito è aperto"
 
-#: src/Console/Commands/Installer.php:430
+#: src/Console/Commands/Installer.php:455
 msgid "The site language could not be saved. Choose it later in the admin settings (General)."
 msgstr "Impossibile salvare la lingua del sito. Sceglila più tardi nelle impostazioni di amministrazione (Generali)."
 
@@ -15345,7 +15421,7 @@ msgstr "L’aggiornamento a %s non è riuscito e i file precedenti sono stati ri
 msgid "The update to %s migrated the database, so its files cannot be rolled back on their own. Restore a full backup instead."
 msgstr "L’aggiornamento a %s ha migrato il database, quindi i suoi file non possono essere ripristinati da soli. Ripristina invece un backup completo."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1477
+#: src/Environments/Application/Installation/AppInstaller.php:1588
 msgid "The upload is incomplete or damaged. Upload the release again (FTP clients should use binary mode)."
 msgstr "Il caricamento è incompleto o danneggiato. Carica di nuovo la release (i client FTP devono usare la modalità binaria)."
 
@@ -15519,7 +15595,7 @@ msgstr "Non c’è alcun backup da ripristinare."
 msgid "There is no backup."
 msgstr "Non c’è alcun backup."
 
-#: src/Environments/Application/Installation/AppInstaller.php:1463
+#: src/Environments/Application/Installation/AppInstaller.php:1574
 msgid "There is no manifest.json, so the application files cannot be verified. This is expected for a source checkout."
 msgstr "Non c’è un manifest.json, quindi i file dell’applicazione non possono essere verificati. È normale per un checkout dei sorgenti."
 
@@ -15931,7 +16007,7 @@ msgid "This resource does not exist."
 msgstr "Questa risorsa non esiste."
 
 #. translators: %s: comma-separated list of databases, each with its PHP extension.
-#: src/Environments/Application/Installation/AppInstaller.php:371
+#: src/Environments/Application/Installation/AppInstaller.php:373
 #, php-format
 msgid "This server can use: %s."
 msgstr "Questo server può usare: %s."
@@ -16509,19 +16585,19 @@ msgid "Undo (Ctrl+Z)"
 msgstr "Annulla (Ctrl+Z)"
 
 #. translators: %s: error message
-#: src/Cache/CacheClientTranslations.php:114
+#: src/Cache/CacheClientTranslations.php:132
 #, php-format
 msgid "Unexpected error while testing APCu — %s"
 msgstr "Errore imprevisto durante il test di APCu — %s"
 
 #. translators: 1: host name, 2: port, 3: error message
-#: src/Cache/CacheClientTranslations.php:116
+#: src/Cache/CacheClientTranslations.php:134
 #, php-format
 msgid "Unexpected error while testing Memcached at %s:%d — %s"
 msgstr "Errore imprevisto durante il test di Memcached su %s:%d — %s"
 
 #. translators: %s: error message
-#: src/Cache/CacheClientTranslations.php:118
+#: src/Cache/CacheClientTranslations.php:136
 #, php-format
 msgid "Unexpected error while testing Runtime cache — %s"
 msgstr "Errore imprevisto durante il test della cache di runtime — %s"
@@ -17170,7 +17246,7 @@ msgstr "Valido"
 msgid "Valid JSON"
 msgstr "JSON valido"
 
-#: src/Core/PhpRequirements.php:320
+#: src/Core/PhpRequirements.php:329
 msgid "Validates email addresses, URLs, IP addresses and numbers."
 msgstr "Convalida indirizzi email, URL, indirizzi IP e numeri."
 
@@ -17186,7 +17262,7 @@ msgstr "Valore"
 msgid "Verification code"
 msgstr "Codice di verifica"
 
-#: src/Core/PhpRequirements.php:323
+#: src/Core/PhpRequirements.php:332
 msgid "Verifies passkeys and makes secure (HTTPS) connections to other servers."
 msgstr "Verifica le passkey e stabilisce connessioni sicure (HTTPS) con altri server."
 
@@ -17631,35 +17707,35 @@ msgstr "Se nessuna app è selezionata, la chiave funziona su tutte le app del su
 msgid "Without a terminal"
 msgstr "Senza un terminale"
 
-#: src/Core/PhpRequirements.php:342
+#: src/Core/PhpRequirements.php:351
 msgid "Without it (or Ghostscript or Poppler), PDF receipts cannot be previewed as images."
 msgstr "Senza di essa (o Ghostscript o Poppler), le ricevute PDF non possono essere visualizzate come immagini."
 
-#: src/Core/PhpRequirements.php:343
+#: src/Core/PhpRequirements.php:352
 msgid "Without it, PHP compiles the application on every request, which is much slower."
 msgstr "Senza di essa, PHP compila l’applicazione a ogni richiesta, il che è molto più lento."
 
-#: src/Core/PhpRequirements.php:339
+#: src/Core/PhpRequirements.php:348
 msgid "Without it, international domain names cannot be checked and languages are listed by their English names."
 msgstr "Senza di essa, i nomi di dominio internazionali non possono essere verificati e le lingue sono elencate con il nome inglese."
 
-#: src/Core/PhpRequirements.php:340
+#: src/Core/PhpRequirements.php:349
 msgid "Without it, requests to other servers (updates, email providers, payment platforms) use slower fallbacks."
 msgstr "Senza di essa, le richieste ad altri server (aggiornamenti, provider email, piattaforme di pagamento) usano alternative più lente."
 
-#: src/Core/PhpRequirements.php:344
+#: src/Core/PhpRequirements.php:353
 msgid "Without it, the command line cannot tell which user it runs as, so it cannot refuse root or check file ownership."
 msgstr "Senza di essa, la riga di comando non sa con quale utente viene eseguita, quindi non può rifiutare root né controllare il proprietario dei file."
 
-#: src/Core/PhpRequirements.php:345
+#: src/Core/PhpRequirements.php:354
 msgid "Without it, the queue worker and the interactive shell cannot stop cleanly when interrupted."
 msgstr "Senza di essa, il worker della coda e la shell interattiva non possono fermarsi in modo pulito quando vengono interrotti."
 
-#: src/Core/PhpRequirements.php:338
+#: src/Core/PhpRequirements.php:347
 msgid "Without it, the type of an uploaded file is guessed from its name instead of its contents."
 msgstr "Senza di essa, il tipo di un file caricato viene dedotto dal nome invece che dal contenuto."
 
-#: src/Core/PhpRequirements.php:341
+#: src/Core/PhpRequirements.php:350
 msgid "Without it, uploaded avatars are not fully decoded to check they are real images."
 msgstr "Senza di essa, gli avatar caricati non vengono decodificati completamente per verificare che siano immagini reali."
 
@@ -18116,7 +18192,7 @@ msgstr "La sessione di installazione è scaduta. Inserisci il token di configura
 msgid "Your language"
 msgstr "La tua lingua"
 
-#: src/Console/Commands/Installer.php:1299
+#: src/Console/Commands/Installer.php:1324
 msgid "Your language could not be saved to your account. Choose it later in your preferences."
 msgstr "Impossibile salvare la lingua nel tuo account. Sceglila più tardi nelle preferenze."
 
@@ -18606,7 +18682,7 @@ msgctxt "license status"
 msgid "Suspended"
 msgstr "Sospesa"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1469
+#: src/Environments/Application/Installation/AppInstaller.php:1580
 #, php-format
 msgid "manifest.json is for version %s, but the code is version %s: files from two releases are mixed. Upload one release completely."
 msgstr "manifest.json è per la versione %s, ma il codice è la versione %s: sono mescolati file di due release. Carica una release completa."

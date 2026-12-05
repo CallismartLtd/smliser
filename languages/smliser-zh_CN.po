@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-05 19:18+0000\n"
+"POT-Creation-Date: 2026-12-05 23:20+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -66,7 +66,7 @@ msgstr " 无法保存结果： "
 msgid " Union-typed dependencies must be explicitly registered."
 msgstr " 联合类型的依赖项必须显式注册。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1459
+#: src/Environments/Application/Installation/AppInstaller.php:1570
 msgid " Upload the release again."
 msgstr " 请重新上传该版本。"
 
@@ -239,13 +239,13 @@ msgid "%1$s hits · %2$s misses"
 msgstr "%1$s 次命中 · %2$s 次未命中"
 
 #. translators: 1: database name. 2: PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:336
+#: src/Environments/Application/Installation/AppInstaller.php:338
 #, php-format
 msgid "%1$s is configured and its PHP extension is loaded (%2$s)."
 msgstr "已配置 %1$s，且其 PHP 扩展已加载（%2$s）。"
 
 #. translators: 1: database name. 2: PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:342
+#: src/Environments/Application/Installation/AppInstaller.php:344
 #, php-format
 msgid "%1$s is configured, but PHP cannot connect to it: enable the %2$s extension."
 msgstr "已配置 %1$s，但 PHP 无法连接到它：请启用 %2$s 扩展。"
@@ -273,7 +273,7 @@ msgid "%1$s lists %2$s, which is not an artifact of this app."
 msgstr "%1$s 列出了 %2$s，但它不是此应用的构件。"
 
 #. translators: 1: database name. 2: PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:363
+#: src/Environments/Application/Installation/AppInstaller.php:365
 #, php-format
 msgid "%1$s needs %2$s"
 msgstr "%1$s 需要 %2$s"
@@ -1386,6 +1386,10 @@ msgid "About your purchase request #%d"
 msgstr "关于您的购买请求 #%d"
 
 #: src/Cache/CacheClientTranslations.php:53
+msgid "Absolute path to the directory of the cache file. Use a local disk: file locks are not reliable on network file systems."
+msgstr "缓存文件所在目录的绝对路径。请使用本地磁盘：文件锁在网络文件系统上不可靠。"
+
+#: src/Cache/CacheClientTranslations.php:54
 msgid "Absolute path to the directory where the SQLite cache database will be stored. Must be within the writable repository path."
 msgstr "存储 SQLite 缓存数据库的目录的绝对路径。必须位于可写的存储库路径内。"
 
@@ -1890,7 +1894,7 @@ msgstr "已付金额"
 msgid "Amount Paid: {{amount}} {{currency}}"
 msgstr "已付金额：{{amount}} {{currency}}"
 
-#: src/Cache/CacheClientTranslations.php:54
+#: src/Cache/CacheClientTranslations.php:55
 msgid "Amount of memory SQLite can use for its page cache. Enter in megabytes(default: 4 MB)."
 msgstr "SQLite 可用于页面缓存的内存量。以兆字节为单位输入（默认：4 MB）。"
 
@@ -2744,6 +2748,10 @@ msgstr "上传之前"
 msgid "Best"
 msgstr "最佳"
 
+#: src/Cache/CacheClientTranslations.php:56
+msgid "Binary File Cache"
+msgstr "二进制文件缓存"
+
 #: src/Schema/Migrations/BindDownloadTokensToActivations.php:45
 msgid "Bind download tokens to the license activation they were issued to"
 msgstr "将下载令牌绑定到为其签发的许可证激活"
@@ -2898,15 +2906,15 @@ msgstr "缓存"
 msgid "Cache Adapters"
 msgstr "缓存适配器"
 
-#: src/Cache/CacheClientTranslations.php:55
+#: src/Cache/CacheClientTranslations.php:57
 msgid "Cache Directory"
 msgstr "缓存目录"
 
-#: src/Cache/CacheClientTranslations.php:56
+#: src/Cache/CacheClientTranslations.php:58
 msgid "Cache File Name"
 msgstr "缓存文件名"
 
-#: src/Cache/CacheClientTranslations.php:57
+#: src/Cache/CacheClientTranslations.php:59
 msgid "Cache Memory (MB)"
 msgstr "缓存内存（MB）"
 
@@ -2925,6 +2933,10 @@ msgstr "缓存统计"
 #: templates/admin/contents/options/cache/index.php:32
 msgid "Cache adapters"
 msgstr "缓存适配器"
+
+#: src/Console/Commands/Installer.php:418
+msgid "Cache set to the binary file cache: tokens and brute-force counters persist between requests."
+msgstr "缓存已设为二进制文件缓存：令牌和暴力破解计数器会在请求之间保留。"
 
 #. translators: 1: cache adapter ID. 2: PHP extension name.
 #: src/Environments/Application/Health/SystemHealth.php:667
@@ -3186,7 +3198,7 @@ msgid "Choose a new password that is different from your current one."
 msgstr "请选择与当前密码不同的新密码。"
 
 #. translators: %s: comma-separated cache adapter IDs.
-#: src/Environments/Application/Installation/AppInstaller.php:457
+#: src/Environments/Application/Installation/AppInstaller.php:480
 #, php-format
 msgid "Choose a persistent cache after installation, so tokens and brute-force counters persist between requests. Available on this server: %s."
 msgstr "安装后请选择持久缓存，以便令牌和暴力破解计数器在请求之间保留。此服务器可用：%s。"
@@ -3240,7 +3252,7 @@ msgstr "选择要上传到此存储库的应用类型。继续之前，请注意
 msgid "Choose the extension package (.zip) to upload."
 msgstr "选择要上传的扩展包（.zip）。"
 
-#: src/Console/Commands/Installer.php:399
+#: src/Console/Commands/Installer.php:400
 msgid "Choose the language of the installation. It is also saved as the site language and your account's language."
 msgstr "选择安装语言。它也会保存为站点语言和您账户的语言。"
 
@@ -3280,7 +3292,7 @@ msgstr "清理购买凭证"
 msgid "Clean Trashed Apps"
 msgstr "清理回收站中的应用"
 
-#: src/Core/PhpRequirements.php:319
+#: src/Core/PhpRequirements.php:328
 msgid "Cleans the HTML of rich text, such as app descriptions and emails."
 msgstr "清理富文本的 HTML，例如应用描述和电子邮件。"
 
@@ -3598,7 +3610,7 @@ msgstr "Content-Type 标头的值必须为 multipart/form-data。"
 msgid "Continue"
 msgstr "继续"
 
-#: src/Core/PhpRequirements.php:321
+#: src/Core/PhpRequirements.php:330
 msgid "Converts text encodings, for example in two-factor QR codes and file names."
 msgstr "转换文本编码，例如用于双重验证二维码和文件名。"
 
@@ -3715,7 +3727,7 @@ msgid "Could not check: %s"
 msgstr "无法检查：%s"
 
 #. translators: 1: host name, 2: port
-#: src/Cache/CacheClientTranslations.php:59
+#: src/Cache/CacheClientTranslations.php:63
 #, php-format
 msgid "Could not connect to Redis at %s:%d. Check that the server is running and the host/port are correct."
 msgstr "无法连接到 %s:%d 上的 Redis。请检查服务器是否正在运行以及主机/端口是否正确。"
@@ -3742,6 +3754,12 @@ msgstr "无法创建 %s；请检查应用文件夹的权限。"
 msgid "Could not create %s; check the permissions of the storage folder."
 msgstr "无法创建 %s；请检查存储文件夹的权限。"
 
+#. translators: %s: directory path
+#: src/Cache/CacheClientTranslations.php:61
+#, php-format
+msgid "Could not create a file in the cache directory: %s"
+msgstr "无法在缓存目录中创建文件：%s"
+
 #: src/Environments/Application/Modules/ModuleInstaller.php:1116
 #, php-format
 msgid "Could not create the %s lock; check the permissions of the storage folder."
@@ -3752,13 +3770,13 @@ msgid "Could not create the update lock; check the permissions of the applicatio
 msgstr "无法创建更新锁；请检查应用文件夹的权限。"
 
 #. translators: 1: host name, 2: port, 3: Memcached result message
-#: src/Cache/CacheClientTranslations.php:61
+#: src/Cache/CacheClientTranslations.php:65
 #, php-format
 msgid "Could not delete probe key from Memcached at %s:%d (result: %s)."
 msgstr "无法从 %s:%d 上的 Memcached 删除探测键（结果：%s）。"
 
 #. translators: 1: host name, 2: port
-#: src/Cache/CacheClientTranslations.php:63
+#: src/Cache/CacheClientTranslations.php:67
 #, php-format
 msgid "Could not delete probe key from Redis at %s:%d."
 msgstr "无法从 %s:%d 上的 Redis 删除探测键。"
@@ -3798,7 +3816,7 @@ msgstr "无法将已安装的%s移出 %s；请检查存储文件夹的权限。"
 msgid "Could not open %s as a zip archive."
 msgstr "无法将 %s 作为 zip 压缩包打开。"
 
-#: src/Cache/CacheClientTranslations.php:64
+#: src/Cache/CacheClientTranslations.php:68
 msgid "Could not open SQLite database."
 msgstr "无法打开 SQLite 数据库。"
 
@@ -3819,13 +3837,13 @@ msgid "Could not reach the update server: %s"
 msgstr "无法访问更新服务器：%s"
 
 #. translators: 1: host name, 2: port, 3: Memcached result message
-#: src/Cache/CacheClientTranslations.php:66
+#: src/Cache/CacheClientTranslations.php:70
 #, php-format
 msgid "Could not read probe key from Memcached at %s:%d (result: %s)."
 msgstr "无法从 %s:%d 上的 Memcached 读取探测键（结果：%s）。"
 
 #. translators: 1: host name, 2: port
-#: src/Cache/CacheClientTranslations.php:68
+#: src/Cache/CacheClientTranslations.php:72
 #, php-format
 msgid "Could not read probe key from Redis at %s:%d — key was not found immediately after writing."
 msgstr "无法从 %s:%d 上的 Redis 读取探测键——写入后立即找不到该键。"
@@ -3840,7 +3858,7 @@ msgid "Could not remove %s; check the permissions of the storage folder."
 msgstr "无法删除 %s；请检查存储文件夹的权限。"
 
 #. translators: 1: database number, 2: host name, 3: port
-#: src/Cache/CacheClientTranslations.php:70
+#: src/Cache/CacheClientTranslations.php:74
 #, php-format
 msgid "Could not select Redis database %d on %s:%d. The database index may be out of range."
 msgstr "无法在 %2$s:%3$d 上选择 Redis 数据库 %1$d。数据库索引可能超出范围。"
@@ -3865,7 +3883,7 @@ msgid "Could not write %s; check the permissions of the storage folder."
 msgstr "无法写入 %s；请检查存储文件夹的权限。"
 
 #. translators: 1: host name, 2: port
-#: src/Cache/CacheClientTranslations.php:72
+#: src/Cache/CacheClientTranslations.php:76
 #, php-format
 msgid "Could not write probe key to Redis at %s:%d. The server may be read-only or out of memory."
 msgstr "无法将探测键写入 %s:%d 上的 Redis。服务器可能为只读或内存不足。"
@@ -3875,7 +3893,7 @@ msgid "Could not write the package record; check the permissions of the storage 
 msgstr "无法写入软件包记录；请检查存储文件夹的权限。"
 
 #. translators: 1: host name, 2: port, 3: Memcached result message
-#: src/Cache/CacheClientTranslations.php:74
+#: src/Cache/CacheClientTranslations.php:78
 #, php-format
 msgid "Could not write to Memcached at %s:%d (result: %s). Check that the server is running and accepting connections."
 msgstr "无法写入 %s:%d 上的 Memcached（结果：%s）。请检查服务器是否正在运行并接受连接。"
@@ -4100,12 +4118,12 @@ msgid "Database Connection Failed"
 msgstr "数据库连接失败"
 
 #. translators: %s: database name, e.g. MySQL / MariaDB.
-#: src/Environments/Application/Installation/AppInstaller.php:330
+#: src/Environments/Application/Installation/AppInstaller.php:332
 #, php-format
 msgid "Database Driver (%s)"
 msgstr "数据库驱动（%s）"
 
-#: src/Environments/Application/Installation/AppInstaller.php:383
+#: src/Environments/Application/Installation/AppInstaller.php:385
 msgid "Database Drivers"
 msgstr "数据库驱动"
 
@@ -4113,7 +4131,7 @@ msgstr "数据库驱动"
 msgid "Database Error"
 msgstr "数据库错误"
 
-#: src/Cache/CacheClientTranslations.php:75
+#: src/Cache/CacheClientTranslations.php:79
 msgid "Database Index"
 msgstr "数据库索引"
 
@@ -4661,7 +4679,7 @@ msgstr "已禁用"
 msgid "Disk Space Error"
 msgstr "磁盘空间错误"
 
-#: src/Cache/CacheClientTranslations.php:76
+#: src/Cache/CacheClientTranslations.php:80
 msgid "Disk Storage Limit (MB)"
 msgstr "磁盘存储上限（MB）"
 
@@ -5242,7 +5260,7 @@ msgstr "加密"
 msgid "Encryption key"
 msgstr "加密密钥"
 
-#: src/Core/PhpRequirements.php:324
+#: src/Core/PhpRequirements.php:333
 msgid "Encrypts sessions and two-factor secrets, and checks the signatures of updates and packages."
 msgstr "加密会话和双重验证密钥，并校验更新和软件包的签名。"
 
@@ -5258,7 +5276,7 @@ msgstr "结束日期"
 msgid "Enter Service ID"
 msgstr "输入服务 ID"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1103
+#: src/Environments/Application/Installation/AppInstaller.php:1126
 msgid "Enter a valid email address, for example you@example.com."
 msgstr "请输入有效的电子邮件地址，例如 you@example.com。"
 
@@ -5387,7 +5405,7 @@ msgstr "手动输入设置密钥"
 msgid "Enter the version of the package you are uploading."
 msgstr "请输入要上传的软件包的版本。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1099
+#: src/Environments/Application/Installation/AppInstaller.php:1122
 msgid "Enter your name."
 msgstr "输入您的名字。"
 
@@ -5472,7 +5490,7 @@ msgid "Every new release is installed automatically."
 msgstr "每个新版本都会自动安装。"
 
 #. translators: %s: comma-separated list of PHP extension names.
-#: src/Environments/Application/Installation/AppInstaller.php:217
+#: src/Environments/Application/Installation/AppInstaller.php:219
 #, php-format
 msgid "Every required extension is loaded: %s."
 msgstr "所有必需的扩展均已加载：%s。"
@@ -5752,6 +5770,12 @@ msgstr "该文件不是有效的 HTTP 上传文件。"
 #: assets/js/admin/core.js:489
 msgid "File is too large. Maximum size is 2MB."
 msgstr "文件过大。最大为 2 MB。"
+
+#. translators: %s: directory path
+#: src/Cache/CacheClientTranslations.php:82
+#, php-format
+msgid "File locking does not work in the cache directory: %s"
+msgstr "文件锁在缓存目录中不起作用：%s"
 
 #: themes/default/templates/pages/client/app.php:286
 msgid "File name"
@@ -6143,7 +6167,7 @@ msgstr "HTTP 405"
 msgid "HTTP Error %1$s: %2$s"
 msgstr "HTTP 错误 %1$s：%2$s"
 
-#: src/Core/PhpRequirements.php:322
+#: src/Core/PhpRequirements.php:331
 msgid "Handles text in every language, including Markdown and passkeys."
 msgstr "处理各种语言的文本，包括 Markdown 和通行密钥。"
 
@@ -7124,7 +7148,7 @@ msgstr "保留至约 %s（决定后 %d 天），之后自动删除。请求本�
 msgid "Key"
 msgstr "密钥"
 
-#: src/Cache/CacheClientTranslations.php:77
+#: src/Cache/CacheClientTranslations.php:83
 msgid "Key Prefix"
 msgstr "密钥前缀"
 
@@ -7150,7 +7174,7 @@ msgstr "语言"
 msgid "Language (run, make:admin):"
 msgstr "语言（run、make:admin）："
 
-#: src/Console/Commands/Installer.php:401
+#: src/Console/Commands/Installer.php:402
 msgid "Language number (press Enter for English)"
 msgstr "语言编号（按 Enter 使用英语）"
 
@@ -7159,7 +7183,7 @@ msgid "Language of the admin and client dashboards, emails and public pages. Use
 msgstr "管理和客户仪表板、电子邮件及公共页面的语言。用户仍可在偏好设置中选择自己的语言。安装了相应翻译时，“自动”会跟随每位访客的浏览器语言。"
 
 #. translators: 1: language name, 2: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:373
+#: src/Console/Commands/Installer.php:374
 #, php-format
 msgid "Language: %1$s (%2$s)."
 msgstr "语言：%1$s（%2$s）。"
@@ -7235,7 +7259,7 @@ msgstr "离开"
 msgid "Leave %s? You will need a new invitation to come back."
 msgstr "离开 %s？您需要新的邀请才能重新加入。"
 
-#: src/Cache/CacheClientTranslations.php:78
+#: src/Cache/CacheClientTranslations.php:84
 msgid "Leave blank if the server has no AUTH configured."
 msgstr "如果服务器未配置 AUTH，请留空。"
 
@@ -7819,7 +7843,7 @@ msgstr "最大网站数："
 msgid "Maximum allowed domains has been reached."
 msgstr "已达到允许的最大域名数。"
 
-#: src/Cache/CacheClientTranslations.php:79
+#: src/Cache/CacheClientTranslations.php:86
 msgid "Maximum disk space the cache database is allowed to occupy. Once reached, further writes will fail until space is cleared."
 msgstr "缓存数据库允许占用的最大磁盘空间。达到上限后，后续写入将失败，直到释放空间。"
 
@@ -7834,6 +7858,10 @@ msgstr "每个客户在一分钟内允许的最大 API 请求数。"
 #: src/RESTAPI/Versions/V1.php:848
 msgid "Maximum number of apps per page."
 msgstr "每页最大应用数。"
+
+#: src/Cache/CacheClientTranslations.php:85
+msgid "Maximum size of the cache file. When it is reached, expired and replaced entries are removed first, then the oldest entries."
+msgstr "缓存文件的最大大小。达到上限后，先删除已过期和已替换的条目，再删除最旧的条目。"
 
 #: templates/admin/contents/repository/view.php:224
 msgid "Measure"
@@ -7875,11 +7903,11 @@ msgstr "成员保存成功。"
 msgid "Members"
 msgstr "成员"
 
-#: src/Cache/CacheClientTranslations.php:80
+#: src/Cache/CacheClientTranslations.php:87
 msgid "Memcached server hostname or IP address."
 msgstr "Memcached 服务器主机名或 IP 地址。"
 
-#: src/Cache/CacheClientTranslations.php:81
+#: src/Cache/CacheClientTranslations.php:88
 msgid "Memcached server port. Typically 11211."
 msgstr "Memcached 服务器端口。通常为 11211。"
 
@@ -7977,7 +8005,7 @@ msgstr "未命中率：%s%%"
 msgid "Misses"
 msgstr "未命中"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1344
+#: src/Environments/Application/Installation/AppInstaller.php:1455
 #, php-format
 msgid "Missing .env file: %s"
 msgstr "缺少 .env 文件：%s"
@@ -7994,12 +8022,12 @@ msgstr "缺少文件"
 msgid "Missing Parameter"
 msgstr "缺少参数"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1382
+#: src/Environments/Application/Installation/AppInstaller.php:1493
 #, php-format
 msgid "Missing default role: %s"
 msgstr "缺少默认角色：%s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1351
+#: src/Environments/Application/Installation/AppInstaller.php:1462
 #, php-format
 msgid "Missing directory: %s (%s)"
 msgstr "缺少目录：%s（%s）"
@@ -8017,7 +8045,7 @@ msgstr "缺少参数“search”。"
 msgid "Missing required parameters: %s"
 msgstr "缺少必填参数：%s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1373
+#: src/Environments/Application/Installation/AppInstaller.php:1484
 #, php-format
 msgid "Missing table: %s"
 msgstr "缺少数据表：%s"
@@ -8157,6 +8185,12 @@ msgstr "将每个文件命名为 %s，并带上其图片扩展名。"
 #: src/RESTAPI/Versions/V1.php:893
 msgid "Name of a ZIP artifact to download instead of the main package, e.g. \"acme-1.2.0.zip\". Its integrity is the developer's <name>.sha256 and <name>.sha256.sig artifacts; version and security are then null."
 msgstr "要代替主软件包下载的 ZIP 构件名称，例如“acme-1.2.0.zip”。其完整性由开发者的 <name>.sha256 和 <name>.sha256.sig 构件保证；此时版本和安全性为 null。"
+
+#. translators: %s: default file name
+#: src/Cache/CacheClientTranslations.php:90
+#, php-format
+msgid "Name of the cache file (default: %s). Letters, digits, dots, hyphens and underscores."
+msgstr "缓存文件名（默认：%s）。可使用字母、数字、点、连字符和下划线。"
 
 #: themes/default/templates/pages/purchase.php:68
 msgid "Name on the license"
@@ -8439,7 +8473,7 @@ msgstr "此应用尚无变更记录。"
 msgid "No checksums file was found for %s, so the package cannot be verified."
 msgstr "未找到 %s 的校验和文件，因此无法验证该软件包。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1360
+#: src/Environments/Application/Installation/AppInstaller.php:1471
 msgid "No database connection is configured."
 msgstr "未配置数据库连接。"
 
@@ -8593,10 +8627,6 @@ msgstr "无参数。"
 msgid "No passkeys are registered yet."
 msgstr "尚未注册任何通行密钥。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:444
-msgid "No persistent cache is available (redis, memcached, apcu or sqlite3 extension). The in-memory cache forgets password-reset and two-factor tokens and brute-force counters when each request ends."
-msgstr "没有可用的持久缓存（redis、memcached、apcu 或 sqlite3 扩展）。内存缓存会在每个请求结束时丢失密码重置令牌、双重验证令牌和暴力破解计数器。"
-
 #: src/RESTAPI/Handlers/Licensing.php:149
 msgid "No pricing tier with this ID is sold by your store."
 msgstr "您的商店不销售此 ID 的定价层级。"
@@ -8723,7 +8753,7 @@ msgstr "没有未保存的更改"
 msgid "No update has run on this installation."
 msgstr "此安装尚未运行过任何更新。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1388
+#: src/Environments/Application/Installation/AppInstaller.php:1499
 msgid "No user account exists."
 msgstr "不存在用户账户。"
 
@@ -8793,7 +8823,7 @@ msgid "Not available"
 msgstr "不可用"
 
 #. translators: %s: semicolon-separated list such as "PostgreSQL needs pdo_pgsql".
-#: src/Environments/Application/Installation/AppInstaller.php:378
+#: src/Environments/Application/Installation/AppInstaller.php:380
 #, php-format
 msgid "Not available: %s."
 msgstr "不可用：%s。"
@@ -9124,7 +9154,7 @@ msgstr "打开主机控制面板的%1$s文件管理器%2$s，或使用 FTP 客�
 msgid "Open your hosting panel's cron jobs"
 msgstr "打开主机面板的 cron 任务"
 
-#: src/Core/PhpRequirements.php:325
+#: src/Core/PhpRequirements.php:334
 msgid "Opens uploaded packages, themes, extensions and updates."
 msgstr "打开上传的软件包、主题、扩展和更新。"
 
@@ -9148,11 +9178,11 @@ msgstr "选项"
 msgid "Optional SES configuration set for tracking and event publishing."
 msgstr "用于跟踪和事件发布的可选 SES 配置集。"
 
-#: src/Cache/CacheClientTranslations.php:82
+#: src/Cache/CacheClientTranslations.php:91
 msgid "Optional string prepended to every cache key to avoid collisions in shared environments."
 msgstr "添加到每个缓存键前的可选字符串，用于避免共享环境中的冲突。"
 
-#: src/Cache/CacheClientTranslations.php:83
+#: src/Cache/CacheClientTranslations.php:92
 msgid "Optional string prepended to every key to avoid collisions in shared environments."
 msgstr "添加到每个键前的可选字符串，用于避免共享环境中的冲突。"
 
@@ -9324,12 +9354,12 @@ msgstr "{{app_name}} 的所有权已转移给 {{new_owner}}。您不再拥有所
 
 #. translators: %s: PHP extension name, e.g. sodium.
 #. translators: %s: PHP extension name, e.g. intl.
-#: src/Environments/Application/Installation/AppInstaller.php:227 src/Environments/Application/Installation/AppInstaller.php:252
+#: src/Environments/Application/Installation/AppInstaller.php:229 src/Environments/Application/Installation/AppInstaller.php:254
 #, php-format
 msgid "PHP Extension: %s"
 msgstr "PHP 扩展：%s"
 
-#: src/Environments/Application/Installation/AppInstaller.php:213
+#: src/Environments/Application/Installation/AppInstaller.php:215
 msgid "PHP Extensions"
 msgstr "PHP 扩展"
 
@@ -9337,7 +9367,7 @@ msgstr "PHP 扩展"
 msgid "PHP Mail"
 msgstr "PHP Mail"
 
-#: src/Environments/Application/Installation/AppInstaller.php:368
+#: src/Environments/Application/Installation/AppInstaller.php:370
 msgid "PHP cannot connect to any supported database. Enable one of these extensions: mysqli (MySQL / MariaDB), pdo_pgsql (PostgreSQL) or sqlite3 (SQLite)."
 msgstr "PHP 无法连接到任何受支持的数据库。请启用以下扩展之一：mysqli（MySQL / MariaDB）、pdo_pgsql（PostgreSQL）或 sqlite3（SQLite）。"
 
@@ -9539,7 +9569,7 @@ msgstr "通行密钥登录已取消。"
 msgid "Passkeys"
 msgstr "通行密钥"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:195 src/Cache/CacheClientTranslations.php:84 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
+#: src/Admin/ContentHandlers/AccessControlPage.php:195 src/Cache/CacheClientTranslations.php:93 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
 #: themes/default/templates/pages/auth/sign-in.php:29 themes/default/templates/pages/auth/sign-up.php:34 themes/default/templates/pages/client/security.php:32
 msgid "Password"
 msgstr "密码"
@@ -9690,7 +9720,7 @@ msgstr "永久删除在回收站中超过保留期限的应用。"
 msgid "Permission Denied"
 msgstr "权限被拒绝"
 
-#: src/Environments/Application/Installation/AppInstaller.php:409
+#: src/Environments/Application/Installation/AppInstaller.php:411
 msgid "Persistent Cache"
 msgstr "持久缓存"
 
@@ -9841,7 +9871,7 @@ msgstr "差"
 msgid "Poppler (pdftoppm) is not installed."
 msgstr "未安装 Poppler（pdftoppm）。"
 
-#: src/Cache/CacheClientTranslations.php:85 src/Email/MailClientTranslations.php:93 src/Environments/Application/Installation/InstallerPage.php:237
+#: src/Cache/CacheClientTranslations.php:94 src/Email/MailClientTranslations.php:93 src/Environments/Application/Installation/InstallerPage.php:237
 msgid "Port"
 msgstr "端口"
 
@@ -9991,7 +10021,7 @@ msgstr "优先级"
 msgid "Privacy Policy URL"
 msgstr "隐私政策 URL"
 
-#: src/Cache/CacheClientTranslations.php:86
+#: src/Cache/CacheClientTranslations.php:95
 msgid "Probe read returned unexpected data — the value was corrupted in transit."
 msgstr "探测读取返回了意外数据——值在传输中已损坏。"
 
@@ -10354,31 +10384,31 @@ msgstr "恢复代码"
 msgid "Recovery codes copied."
 msgstr "恢复代码已复制。"
 
-#: src/Cache/CacheClientTranslations.php:87
+#: src/Cache/CacheClientTranslations.php:96
 msgid "Redis Cache"
 msgstr "Redis 缓存"
 
 #. translators: 1: host name, 2: port
-#: src/Cache/CacheClientTranslations.php:89
+#: src/Cache/CacheClientTranslations.php:98
 #, php-format
 msgid "Redis authentication failed for %s:%d. Check your password."
 msgstr "%s:%d 的 Redis 身份验证失败。请检查密码。"
 
 #. translators: 1: host name, 2: port, 3: error message
-#: src/Cache/CacheClientTranslations.php:91
+#: src/Cache/CacheClientTranslations.php:100
 #, php-format
 msgid "Redis error on %s:%d — %s"
 msgstr "%s:%d 上的 Redis 错误 — %s"
 
-#: src/Cache/CacheClientTranslations.php:92
+#: src/Cache/CacheClientTranslations.php:101
 msgid "Redis logical database index (0–15). Defaults to 0."
 msgstr "Redis 逻辑数据库索引（0–15）。默认为 0。"
 
-#: src/Cache/CacheClientTranslations.php:93
+#: src/Cache/CacheClientTranslations.php:102
 msgid "Redis server hostname or IP address."
 msgstr "Redis 服务器主机名或 IP 地址。"
 
-#: src/Cache/CacheClientTranslations.php:94
+#: src/Cache/CacheClientTranslations.php:103
 msgid "Redis server port. Typically 6379."
 msgstr "Redis 服务器端口。通常为 6379。"
 
@@ -11061,23 +11091,23 @@ msgstr "正在运行： "
 msgid "Running…"
 msgstr "正在运行…"
 
-#: src/Cache/CacheClientTranslations.php:95
+#: src/Cache/CacheClientTranslations.php:104
 msgid "Runtime Cache"
 msgstr "运行时缓存"
 
-#: src/Cache/CacheClientTranslations.php:96
+#: src/Cache/CacheClientTranslations.php:105
 msgid "Runtime cache probe delete failed unexpectedly."
 msgstr "运行时缓存探测删除意外失败。"
 
-#: src/Cache/CacheClientTranslations.php:97
+#: src/Cache/CacheClientTranslations.php:106
 msgid "Runtime cache probe key still exists after deletion."
 msgstr "删除后运行时缓存探测键仍然存在。"
 
-#: src/Cache/CacheClientTranslations.php:98
+#: src/Cache/CacheClientTranslations.php:107
 msgid "Runtime cache probe read returned unexpected data."
 msgstr "运行时缓存探测读取返回了意外数据。"
 
-#: src/Cache/CacheClientTranslations.php:99
+#: src/Cache/CacheClientTranslations.php:108
 msgid "Runtime cache probe write failed unexpectedly."
 msgstr "运行时缓存探测写入意外失败。"
 
@@ -11169,31 +11199,31 @@ msgstr "SMTPProvider：服务器响应超出最大行数限制。"
 msgid "SMTPProvider: the CA certificate file \"%s\" does not exist or cannot be read."
 msgstr "SMTPProvider：CA 证书文件“%s”不存在或无法读取。"
 
-#: src/Cache/CacheClientTranslations.php:100
+#: src/Cache/CacheClientTranslations.php:109
 msgid "SQLite Cache"
 msgstr "SQLite 缓存"
 
 #. translators: %s: directory path
-#: src/Cache/CacheClientTranslations.php:102
+#: src/Cache/CacheClientTranslations.php:111
 #, php-format
 msgid "SQLite cache directory does not exist: %s"
 msgstr "SQLite 缓存目录不存在：%s"
 
 #. translators: %s: directory path
-#: src/Cache/CacheClientTranslations.php:104
+#: src/Cache/CacheClientTranslations.php:113
 #, php-format
 msgid "SQLite cache directory is not writable: %s"
 msgstr "SQLite 缓存目录不可写：%s"
 
-#: src/Cache/CacheClientTranslations.php:105
+#: src/Cache/CacheClientTranslations.php:114
 msgid "SQLite cache path is not configured."
 msgstr "未配置 SQLite 缓存路径。"
 
-#: src/Cache/CacheClientTranslations.php:106
+#: src/Cache/CacheClientTranslations.php:115
 msgid "SQLite probe read returned unexpected value."
 msgstr "SQLite 探测读取返回了意外的值。"
 
-#: src/Cache/CacheClientTranslations.php:107
+#: src/Cache/CacheClientTranslations.php:116
 msgid "SQLite probe write failed."
 msgstr "SQLite 探测写入失败。"
 
@@ -11893,7 +11923,7 @@ msgstr "附带用于登录或启用/停用邮件双重身份验证的一次性�
 msgid "Server API Token"
 msgstr "服务器 API 令牌"
 
-#: src/Cache/CacheClientTranslations.php:108
+#: src/Cache/CacheClientTranslations.php:117
 msgid "Server Host"
 msgstr "服务器主机"
 
@@ -12180,7 +12210,7 @@ msgid "Site favicon preview"
 msgstr "网站图标预览"
 
 #. translators: %s: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:423
+#: src/Console/Commands/Installer.php:448
 #, php-format
 msgid "Site language set to %s."
 msgstr "站点语言已设置为 %s。"
@@ -12833,13 +12863,13 @@ msgid "That theme is not available."
 msgstr "该主题不可用。"
 
 #. translators: 1: cache adapter ID. 2: PHP extension name.
-#: src/Environments/Application/Installation/AppInstaller.php:423
+#: src/Environments/Application/Installation/AppInstaller.php:453
 #, php-format
 msgid "The \"%1$s\" cache is selected, but the %2$s extension is not loaded. Enable it, or choose another cache with \"php smliser cache use-adapter\"."
 msgstr "已选择“%1$s”缓存，但 %2$s 扩展未加载。请启用它，或使用“php smliser cache use-adapter”选择其他缓存。"
 
 #. translators: 1: PHP extension name. 2: what the application uses it for.
-#: src/Environments/Application/Installation/AppInstaller.php:231
+#: src/Environments/Application/Installation/AppInstaller.php:233
 #, php-format
 msgid "The \"%1$s\" extension is missing. %2$s Enable it in your PHP configuration or hosting control panel."
 msgstr "缺少“%1$s”扩展。%2$s 请在 PHP 配置或主机控制面板中启用它。"
@@ -12875,7 +12905,7 @@ msgid "The \"%s\" cache adapter kept a value between two separate requests, so p
 msgstr "“%s”缓存适配器在两个独立请求之间保留了值，因此密码重置、邮件一次性验证码和速率限制都可以依赖它。"
 
 #. translators: %s: cache adapter ID, e.g. redis.
-#: src/Environments/Application/Installation/AppInstaller.php:416
+#: src/Environments/Application/Installation/AppInstaller.php:437 src/Environments/Application/Installation/AppInstaller.php:446
 #, php-format
 msgid "The \"%s\" cache is in use; tokens and brute-force counters persist between requests."
 msgstr "正在使用“%s”缓存；令牌和暴力破解计数器会在请求之间保留。"
@@ -13087,7 +13117,7 @@ msgstr "买家站点与许可证密钥一起用于激活许可证的 ID。留空
 msgid "The Licensing API is for stores, which authenticate with a service account."
 msgstr "Licensing API 供商店使用，商店通过服务账户进行身份验证。"
 
-#: src/Cache/CacheClientTranslations.php:109
+#: src/Cache/CacheClientTranslations.php:127
 msgid "The Memcached extension is not available on this server."
 msgstr "此服务器上没有 Memcached 扩展。"
 
@@ -13121,7 +13151,7 @@ msgstr "服务器上未安装此数据库类型的 PHP 扩展。请让您的主�
 msgid "The REST API requires a secure (HTTPS) connection."
 msgstr "REST API 需要安全（HTTPS）连接。"
 
-#: src/Cache/CacheClientTranslations.php:110
+#: src/Cache/CacheClientTranslations.php:128
 msgid "The Redis extension is not available on this server."
 msgstr "此服务器上没有 Redis 扩展。"
 
@@ -13176,7 +13206,7 @@ msgid "The SMTP server sent an invalid reply: %s"
 msgstr "SMTP 服务器发送了无效的响应：%s"
 
 #. translators: %s: default file name
-#: src/Cache/CacheClientTranslations.php:112
+#: src/Cache/CacheClientTranslations.php:130
 #, php-format
 msgid "The SQLite database file name(default: %s)."
 msgstr "SQLite 数据库文件名（默认：%s）。"
@@ -13535,6 +13565,22 @@ msgstr "备份已删除。"
 msgid "The base64 encoded download token issued during license activation or the last reauthentication token."
 msgstr "许可证激活时签发的 base64 编码下载令牌，或最近一次的重新认证令牌。"
 
+#. translators: %s: the reason, e.g. "The cache directory is not writable: /path".
+#: src/Environments/Application/Installation/AppInstaller.php:425
+#, php-format
+msgid "The binary file cache cannot be used (%s). Make the cache directory writable, or choose another cache after the installation."
+msgstr "无法使用二进制文件缓存（%s）。请让缓存目录可写，或在安装后选择其他缓存。"
+
+#. translators: %s: the reason, e.g. "The cache directory is not writable: /path".
+#: src/Console/Commands/Installer.php:425
+#, php-format
+msgid "The binary file cache could not be used (%s). The in-memory cache stays in use: choose a persistent cache later with \"php smliser cache use-adapter\"."
+msgstr "无法使用二进制文件缓存（%s）。仍在使用内存缓存：稍后可使用“php smliser cache use-adapter”选择持久缓存。"
+
+#: src/Environments/Application/Installation/AppInstaller.php:418
+msgid "The binary file cache will be used: tokens and brute-force counters persist between requests."
+msgstr "将使用二进制文件缓存：令牌和暴力破解计数器会在请求之间保留。"
+
 #: src/RESTAPI/Versions/V1.php:725
 msgid "The buyer's email address; the license is delivered to it."
 msgstr "买家的邮箱地址；许可证将发送到该地址。"
@@ -13551,6 +13597,36 @@ msgstr "绕过链接允许另一个浏览器进入；新链接会使之前的链
 #, php-format
 msgid "The cache adapter \"%s\" does not exists. <a href=\"%s\">Go Back</a>"
 msgstr "缓存适配器“%s”不存在。<a href=\"%s\">返回</a>"
+
+#. translators: %s: directory path
+#: src/Cache/CacheClientTranslations.php:119
+#, php-format
+msgid "The cache directory does not exist: %s"
+msgstr "缓存目录不存在：%s"
+
+#: src/Cache/CacheClientTranslations.php:122
+msgid "The cache directory is not configured."
+msgstr "未配置缓存目录。"
+
+#. translators: %s: directory path
+#: src/Cache/CacheClientTranslations.php:121
+#, php-format
+msgid "The cache directory is not writable: %s"
+msgstr "缓存目录不可写：%s"
+
+#. translators: %s: file path
+#: src/Cache/CacheClientTranslations.php:126
+#, php-format
+msgid "The cache file is not readable and writable: %s"
+msgstr "缓存文件不可读写：%s"
+
+#: src/Cache/CacheClientTranslations.php:123
+msgid "The cache file probe read returned an unexpected value."
+msgstr "缓存文件探测读取返回了意外的值。"
+
+#: src/Cache/CacheClientTranslations.php:124
+msgid "The cache file probe write failed."
+msgstr "缓存文件探测写入失败。"
 
 #: src/HostedApps/HostingController.php:661
 msgid "The canonical filename for this artifact is required."
@@ -13593,7 +13669,7 @@ msgstr "连接正常；更新服务器可能已宕机或正在拒绝请求。请
 msgid "The corresponding file could not be located on the server."
 msgstr "在服务器上找不到对应的文件。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:333
+#: src/Environments/Application/Installation/AppInstaller.php:335
 msgid "The database adapter was added by an extension; check its documentation for what it needs."
 msgstr "数据库适配器由某个扩展添加；请查看其文档了解所需条件。"
 
@@ -13602,7 +13678,7 @@ msgid "The database file could not be created or opened. Make sure the database 
 msgstr "无法创建或打开数据库文件。请确保数据库文件夹存在且 Web 服务器可写。"
 
 #. translators: 1: database driver from .env, e.g. sqlite. 2: PHP extension names.
-#: src/Environment.php:271
+#: src/Environment.php:282
 #, php-format
 msgid "The database in .env (%1$s) needs the PHP extension %2$s, which is not loaded. Enable it in your PHP configuration or hosting control panel."
 msgstr ".env 中的数据库（%1$s）需要 PHP 扩展 %2$s，但它未加载。请在 PHP 配置或主机控制面板中启用它。"
@@ -13928,7 +14004,7 @@ msgstr "托管证明中未列出此托管应用和软件包。"
 msgid "The image could not be read. Please upload it again."
 msgstr "无法读取图片。请重新上传。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:458
+#: src/Environments/Application/Installation/AppInstaller.php:481
 #, php-format
 msgid "The in-memory cache is in use: tokens and brute-force counters are forgotten when each request ends. Available on this server: %s. Switch with \"php smliser cache use-adapter <id>\"."
 msgstr "正在使用内存缓存：令牌和暴力破解计数器会在每个请求结束时丢失。此服务器可用：%s。请使用“php smliser cache use-adapter <id>”切换。"
@@ -13958,7 +14034,7 @@ msgid "The invitation payload is incomplete."
 msgstr "邀请数据不完整。"
 
 #. translators: 1: the value given with --lang, 2: comma-separated locale codes, e.g. "en_US, fr_FR".
-#: src/Console/Commands/Installer.php:350
+#: src/Console/Commands/Installer.php:351
 #, php-format
 msgid "The language \"%1$s\" is not installed. Use one of: %2$s."
 msgstr "未安装语言“%1$s”。请使用以下之一：%2$s。"
@@ -14503,7 +14579,7 @@ msgstr "无法使用通行密钥登录。请重试，或使用密码登录。"
 msgid "The password could not be changed. Please try again."
 msgstr "无法更改密码，请重试。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1107
+#: src/Environments/Application/Installation/AppInstaller.php:1130
 #, php-format
 msgid "The password must be at least %d characters long."
 msgstr "密码长度至少为 %d 个字符。"
@@ -14630,7 +14706,7 @@ msgstr "提供的 slug 不可用。"
 msgid "The provider \"%s\" is not supported."
 msgstr "不支持提供商“%s”。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1356
+#: src/Environments/Application/Installation/AppInstaller.php:1467
 #, php-format
 msgid "The public assets are not published: %s"
 msgstr "公共资源未发布：%s"
@@ -14986,7 +15062,7 @@ msgstr "签名密钥（SMLISER_ATTESTATION_SIGNING_KEY）不是有效的 Ed25519
 msgid "The signing key is not valid"
 msgstr "签名密钥无效"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1346
+#: src/Environments/Application/Installation/AppInstaller.php:1457
 #, php-format
 msgid "The site address (%s) is not set in the .env file."
 msgstr "`.env` 文件中未设置站点地址（%s）。"
@@ -15029,7 +15105,7 @@ msgstr "安装期间站点处于维护状态。"
 msgid "The site is open"
 msgstr "站点已开放"
 
-#: src/Console/Commands/Installer.php:430
+#: src/Console/Commands/Installer.php:455
 msgid "The site language could not be saved. Choose it later in the admin settings (General)."
 msgstr "无法保存站点语言。请稍后在管理设置（常规）中选择。"
 
@@ -15339,7 +15415,7 @@ msgstr "更新到 %s 失败，已恢复之前的文件：%s"
 msgid "The update to %s migrated the database, so its files cannot be rolled back on their own. Restore a full backup instead."
 msgstr "更新到 %s 时迁移了数据库，因此无法单独回滚其文件。请改为恢复完整备份。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1477
+#: src/Environments/Application/Installation/AppInstaller.php:1588
 msgid "The upload is incomplete or damaged. Upload the release again (FTP clients should use binary mode)."
 msgstr "上传不完整或已损坏。请重新上传该版本（FTP 客户端应使用二进制模式）。"
 
@@ -15513,7 +15589,7 @@ msgstr "没有可恢复的备份。"
 msgid "There is no backup."
 msgstr "没有备份。"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1463
+#: src/Environments/Application/Installation/AppInstaller.php:1574
 msgid "There is no manifest.json, so the application files cannot be verified. This is expected for a source checkout."
 msgstr "没有 manifest.json，因此无法验证应用文件。对于源代码检出，这是正常的。"
 
@@ -15925,7 +16001,7 @@ msgid "This resource does not exist."
 msgstr "此资源不存在。"
 
 #. translators: %s: comma-separated list of databases, each with its PHP extension.
-#: src/Environments/Application/Installation/AppInstaller.php:371
+#: src/Environments/Application/Installation/AppInstaller.php:373
 #, php-format
 msgid "This server can use: %s."
 msgstr "此服务器可以使用：%s。"
@@ -16503,19 +16579,19 @@ msgid "Undo (Ctrl+Z)"
 msgstr "撤销（Ctrl+Z）"
 
 #. translators: %s: error message
-#: src/Cache/CacheClientTranslations.php:114
+#: src/Cache/CacheClientTranslations.php:132
 #, php-format
 msgid "Unexpected error while testing APCu — %s"
 msgstr "测试 APCu 时出现意外错误 — %s"
 
 #. translators: 1: host name, 2: port, 3: error message
-#: src/Cache/CacheClientTranslations.php:116
+#: src/Cache/CacheClientTranslations.php:134
 #, php-format
 msgid "Unexpected error while testing Memcached at %s:%d — %s"
 msgstr "测试 %s:%d 上的 Memcached 时出现意外错误 — %s"
 
 #. translators: %s: error message
-#: src/Cache/CacheClientTranslations.php:118
+#: src/Cache/CacheClientTranslations.php:136
 #, php-format
 msgid "Unexpected error while testing Runtime cache — %s"
 msgstr "测试运行时缓存时出现意外错误 — %s"
@@ -17164,7 +17240,7 @@ msgstr "有效"
 msgid "Valid JSON"
 msgstr "有效的 JSON"
 
-#: src/Core/PhpRequirements.php:320
+#: src/Core/PhpRequirements.php:329
 msgid "Validates email addresses, URLs, IP addresses and numbers."
 msgstr "验证电子邮件地址、URL、IP 地址和数字。"
 
@@ -17180,7 +17256,7 @@ msgstr "值"
 msgid "Verification code"
 msgstr "验证码"
 
-#: src/Core/PhpRequirements.php:323
+#: src/Core/PhpRequirements.php:332
 msgid "Verifies passkeys and makes secure (HTTPS) connections to other servers."
 msgstr "验证通行密钥，并与其他服务器建立安全（HTTPS）连接。"
 
@@ -17625,35 +17701,35 @@ msgstr "未勾选任何应用时，该密钥可在其角色允许的范围内操
 msgid "Without a terminal"
 msgstr "不使用终端"
 
-#: src/Core/PhpRequirements.php:342
+#: src/Core/PhpRequirements.php:351
 msgid "Without it (or Ghostscript or Poppler), PDF receipts cannot be previewed as images."
 msgstr "没有它（或 Ghostscript、Poppler），PDF 收据无法以图片形式预览。"
 
-#: src/Core/PhpRequirements.php:343
+#: src/Core/PhpRequirements.php:352
 msgid "Without it, PHP compiles the application on every request, which is much slower."
 msgstr "没有它，PHP 会在每个请求时重新编译应用，速度会慢很多。"
 
-#: src/Core/PhpRequirements.php:339
+#: src/Core/PhpRequirements.php:348
 msgid "Without it, international domain names cannot be checked and languages are listed by their English names."
 msgstr "没有它，无法检查国际化域名，语言也只能以英文名称列出。"
 
-#: src/Core/PhpRequirements.php:340
+#: src/Core/PhpRequirements.php:349
 msgid "Without it, requests to other servers (updates, email providers, payment platforms) use slower fallbacks."
 msgstr "没有它，对其他服务器的请求（更新、邮件服务商、支付平台）会使用较慢的备用方式。"
 
-#: src/Core/PhpRequirements.php:344
+#: src/Core/PhpRequirements.php:353
 msgid "Without it, the command line cannot tell which user it runs as, so it cannot refuse root or check file ownership."
 msgstr "没有它，命令行无法判断自己以哪个用户运行，因此无法拒绝 root 或检查文件所有者。"
 
-#: src/Core/PhpRequirements.php:345
+#: src/Core/PhpRequirements.php:354
 msgid "Without it, the queue worker and the interactive shell cannot stop cleanly when interrupted."
 msgstr "没有它，队列工作进程和交互式 shell 在被中断时无法干净地停止。"
 
-#: src/Core/PhpRequirements.php:338
+#: src/Core/PhpRequirements.php:347
 msgid "Without it, the type of an uploaded file is guessed from its name instead of its contents."
 msgstr "没有它，上传文件的类型将根据文件名而不是内容来猜测。"
 
-#: src/Core/PhpRequirements.php:341
+#: src/Core/PhpRequirements.php:350
 msgid "Without it, uploaded avatars are not fully decoded to check they are real images."
 msgstr "没有它，上传的头像不会被完整解码以确认其为真实图片。"
 
@@ -18109,7 +18185,7 @@ msgstr "您的安装会话已过期。请输入安装令牌以继续。"
 msgid "Your language"
 msgstr "您的语言"
 
-#: src/Console/Commands/Installer.php:1299
+#: src/Console/Commands/Installer.php:1324
 msgid "Your language could not be saved to your account. Choose it later in your preferences."
 msgstr "无法将语言保存到您的账户。请稍后在偏好设置中选择。"
 
@@ -18597,7 +18673,7 @@ msgctxt "license status"
 msgid "Suspended"
 msgstr "已暂停"
 
-#: src/Environments/Application/Installation/AppInstaller.php:1469
+#: src/Environments/Application/Installation/AppInstaller.php:1580
 #, php-format
 msgid "manifest.json is for version %s, but the code is version %s: files from two releases are mixed. Upload one release completely."
 msgstr "manifest.json 对应版本 %s，但代码版本为 %s：混合了两个版本的文件。请完整上传一个版本。"

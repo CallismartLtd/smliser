@@ -13,6 +13,7 @@ use Callismart\Cache\Adapters\CacheAdapterInterface;
 use Callismart\Cache\Adapters\RuntimeCacheAdapter;
 use Callismart\Cache\Adapters\MemcachedCacheAdapter;
 use Callismart\Cache\Adapters\RedisCacheAdapter;
+use Callismart\Cache\Adapters\BinaryFileCacheAdapter;
 use Callismart\Cache\Adapters\SQLiteCacheAdapter;
 use SmartLicenseServer\Contracts\AbstractRegistry;
 use SmartLicenseServer\Core\Container\Container;
@@ -62,6 +63,7 @@ class CacheAdapterRegistry extends AbstractRegistry {
 		MemcachedCacheAdapter::class,
 		RedisCacheAdapter::class,
 		SQLiteCacheAdapter::class,
+		BinaryFileCacheAdapter::class,
 	];
 
 	const DEFAULT_ADAPTER_KEY = 'cache_default_adapter';

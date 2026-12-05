@@ -153,6 +153,13 @@ class WPTheme extends AbstractHostedApp {
 	*/
 
 	/**
+	 * {@inheritdoc}
+	 */
+	public static function version_from_package() : bool {
+		return true;
+	}
+
+	/**
 	 * Converts associative array to object of this class.
 	 * 
 	 * @param array $result The associative array representing a theme.

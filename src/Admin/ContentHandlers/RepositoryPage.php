@@ -592,7 +592,7 @@ class RepositoryPage implements AdminPageInterface {
 			];
 		}
 
-		return [
+		$fields = [
 			[
 				'label' => __( 'Name', 'smliser' ),
 				'help'  => smliser__( 'The name of the application' ),
@@ -682,6 +682,35 @@ class RepositoryPage implements AdminPageInterface {
 				]
 			],
 		];
+
+		if ( null !== $app ) {
+			return $fields;
+		}
+
+		// Publishing asks only for what a new app needs; the rest is on the
+		// edit page. The version is asked for unless the package carries it.
+		$app_class    = HostedAppsRegistry::instance()->get_app_type_class( $type );
+		$from_package = is_string( $app_class ) && is_a( $app_class, AbstractHostedApp::class, true ) && $app_class::version_from_package();
+		$upload       = [];
+
+		foreach ( $fields as $field ) {
+			$name = $field['input']['name'];
+
+			if ( 'app_status' === $name || ( 'app_version' === $name && $from_package ) ) {
+				continue;
+			}
+
+			if ( 'app_version' === $name ) {
+				$field['help'] = smliser__( 'The version of the package you are uploading, e.g. 1.0.0. Later versions come with new packages.' );
+				unset( $field['input']['attr']['readonly'] );
+				$field['input']['attr']['required']    = true;
+				$field['input']['attr']['placeholder'] = '1.0.0';
+			}
+
+			$upload[] = $field;
+		}
+
+		return $upload;
 	}
 
 	/**

@@ -156,6 +156,17 @@ class HostingController {
 			$old_owner_id = $app->get_owner_id();
 			$is_admin     = $this->guard->get_principal()?->is( 'system_admin' ) ?? false;
 
+			// A version not read from the package is given when the app is
+			// published: without it the app would have no version, and the
+			// edit page could not give it one without a new package.
+			if ( $is_new && ! $app::version_from_package() && '' === trim( $app->get_version() ) ) {
+				throw new RequestException(
+					'invalid_input',
+					smliser__( 'Enter the version of the package you are uploading.' ),
+					[ 'status' => 400 ]
+				);
+			}
+
 			// Only a system administrator chooses an app's owner. Anyone else
 			// creates apps for the owner they act for, whatever the request says.
 			if ( $app->exists() ) {
@@ -185,7 +196,9 @@ class HostingController {
 			$new_owner_id  = $app->get_owner_id();
 			$owner_changed = ! $is_new && $new_owner_id !== $old_owner_id;
 
-			if ( ! $is_new && ! $zip_uploaded && $app->get_version() !== $version_before ) {
+			// An app saved without a version (before one was required) may be
+			// given one once, without a new package.
+			if ( ! $is_new && ! $zip_uploaded && '' !== $version_before && $app->get_version() !== $version_before ) {
 				throw new RequestException(
 					'package_required',
 					sprintf(

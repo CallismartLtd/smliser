@@ -1455,6 +1455,19 @@ abstract class AbstractHostedApp extends DataStore implements HostedAppsInterfac
 	}
 
 	/**
+	 * Whether the app's version is read from its package.
+	 *
+	 * When it is (WordPress plugins from readme.txt, themes from style.css),
+	 * the package decides the version. Otherwise the version is given when
+	 * the app is published and kept in its app.json.
+	 *
+	 * @return bool
+	 */
+	public static function version_from_package() : bool {
+		return false;
+	}
+
+	/**
 	 * Get all available statuses with their labels.
 	 * 
 	 * @return array

@@ -396,9 +396,9 @@ final class Container {
 	 *
 	 * @param ReflectionParameter $parameter
 	 *
-	 * @return object
+	 * @return object|null Null only as the parameter's own default.
 	 */
-	private function resolve_parameter( ReflectionParameter $parameter ) : object {
+	private function resolve_parameter( ReflectionParameter $parameter ) : ?object {
 		$type = $parameter->getType();
 
 		if ( null === $type ) {

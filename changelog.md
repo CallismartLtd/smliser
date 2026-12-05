@@ -36,6 +36,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Changed
 
+- Publishing an app asks only for its name, version, author, owner and package. Everything else is set on the edit page. WordPress plugins and themes take their version from the package, so they are not asked for one.
 - Email is sent through the `callismart/mail` library, installed from Packagist.
 - Email provider secrets are kept in `.env` instead of the database.
 - The app requires the PHP extensions it really uses. The pcntl and OPcache extensions are checked only where they are needed, and the installer checks the database you chose.
@@ -50,6 +51,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Fixed
 
+- A new software app (or another type that does not carry its version in its package) was saved without a version, and the edit page then refused to set one without a new package. Publishing now asks for the version, and an app that has none can be given one once without a new package.
+- The client dashboard's apps pages failed with an error.
 - `update finish` records the code copied to the server.
 
 ### Security

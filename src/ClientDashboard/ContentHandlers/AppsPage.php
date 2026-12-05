@@ -218,6 +218,7 @@ final class AppsPage implements ClientPageInterface {
 	 * View data (template client.app-new):
 	 *   array<string, string> $types App types, type => label.
 	 *   string $type The type chosen first (?type=); "" for the first one.
+	 *   list<string> $versioned Types whose version is given on upload (not read from the package).
 	 *   int $max_size Largest upload, in bytes.
 	 *   string $action The save action's URL.
 	 *
@@ -226,10 +227,16 @@ final class AppsPage implements ClientPageInterface {
 	 */
 	public function upload( Request $request ) : View {
 		$registry = HostedAppsRegistry::instance();
-		$types    = [];
+		$types     = [];
+		$versioned = [];
 
 		foreach ( $registry->app_types() as $type ) {
 			$types[ $type ] = $registry->get_app_type_label( $type );
+			$class          = $registry->get_app_type_class( $type );
+
+			if ( ! is_string( $class ) || ! is_a( $class, AbstractHostedApp::class, true ) || ! $class::version_from_package() ) {
+				$versioned[] = $type;
+			}
 		}
 
 		$chosen = $registry->normalize_app_type( (string) $request->get( 'type', '' ) );
@@ -239,6 +246,7 @@ final class AppsPage implements ClientPageInterface {
 			[
 				'types'        => $types,
 				'type'         => isset( $types[ $chosen ] ) ? $chosen : '',
+				'versioned'    => $versioned,
 				'max_size'     => \smliser_max_upload_size(),
 				'action'       => $this->action_url( 'apps/save' ),
 			]

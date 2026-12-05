@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-05 17:51+0000\n"
+"POT-Creation-Date: 2026-12-05 18:45+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Português (Brasil)\n"
 "Language: pt_BR\n"
@@ -1068,6 +1068,12 @@ msgstr "Um artefato distribuível é uma versão empacotada do seu %s pronta par
 #: src/RESTAPI/Handlers/Licenses.php:528
 msgid "A download token could not be issued; try again later."
 msgstr "Não foi possível emitir um token de download; tente novamente mais tarde."
+
+#. translators: %s: size limit, e.g. 2 MB
+#: src/Environments/Application/Web/HttpDispatcher.php:1167
+#, php-format
+msgid "A file is too large: this server accepts files up to %s. Upload a smaller file, or ask the site's administrators to raise the limit (upload_max_filesize)."
+msgstr "Um arquivo é grande demais: este servidor aceita arquivos de até %s. Envie um arquivo menor ou peça aos administradores do site que aumentem o limite (upload_max_filesize)."
 
 #: src/Exceptions/RequestException.php:248
 msgid "A file or directory operation failed unexpectedly."
@@ -5863,7 +5869,7 @@ msgstr "Esqueceu sua senha?"
 msgid "Form fields"
 msgstr "Campos do formulário"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:300
+#: src/Environments/Application/Web/HttpDispatcher.php:301
 msgid "Form slug or action path is required."
 msgstr "O slug do formulário ou o caminho da ação é obrigatório."
 
@@ -8713,7 +8719,7 @@ msgstr "Nenhum ainda."
 msgid "None. Every app type can be uploaded without a key."
 msgstr "Nenhum. Todos os tipos de aplicativo podem ser enviados sem chave."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1232
+#: src/Environments/Application/Web/HttpDispatcher.php:1276
 msgid "Not Allowed"
 msgstr "Não permitido"
 
@@ -8755,7 +8761,7 @@ msgstr "Não verificado pela linha de comando; abra \"Saúde do site\" no navega
 msgid "Not enabled"
 msgstr "Não ativado"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1233 themes/default/templates/pages/client/not-found.php:14
+#: src/Environments/Application/Web/HttpDispatcher.php:1277 themes/default/templates/pages/client/not-found.php:14
 msgid "Not found"
 msgstr "Não encontrado"
 
@@ -14648,7 +14654,7 @@ msgstr "A requisição falhou. Tente novamente."
 msgid "The request format or parameters provided are improperly structured."
 msgstr "O formato ou os parâmetros da requisição estão mal estruturados."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1227
+#: src/Environments/Application/Web/HttpDispatcher.php:1271
 msgid "The request method is not allowed on this server."
 msgstr "O método da requisição não é permitido neste servidor."
 
@@ -14700,7 +14706,7 @@ msgstr "O aplicativo solicitado não tem nada para baixar."
 msgid "The requested range cannot be satisfied."
 msgstr "O intervalo solicitado não pode ser atendido."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1228 themes/default/templates/pages/errors/404.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1272 themes/default/templates/pages/errors/404.php:15
 msgid "The requested resource could not be found."
 msgstr "O recurso solicitado não foi encontrado."
 
@@ -15185,6 +15191,12 @@ msgstr "A atualização para %s migrou o banco de dados, então seus arquivos n�
 #: src/Environments/Application/Installation/AppInstaller.php:1477
 msgid "The upload is incomplete or damaged. Upload the release again (FTP clients should use binary mode)."
 msgstr "O envio está incompleto ou danificado. Envie a versão novamente (clientes FTP devem usar o modo binário)."
+
+#. translators: %s: size limit, e.g. 8 MB
+#: src/Environments/Application/Web/HttpDispatcher.php:1162
+#, php-format
+msgid "The upload is too large: this server accepts up to %s per request. Upload a smaller file, or ask the site's administrators to raise the limit (post_max_size)."
+msgstr "O envio é grande demais: este servidor aceita até %s por requisição. Envie um arquivo menor ou peça aos administradores do site que aumentem o limite (post_max_size)."
 
 #: assets/js/admin/apps-uploader.js:439
 msgid "The uploaded file exceeds the max_upload_size; this server cannot process this request."

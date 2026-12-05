@@ -231,6 +231,13 @@ class WPPlugin extends AbstractHostedApp {
 	*/
 
 	/**
+	 * {@inheritdoc}
+	 */
+	public static function version_from_package() : bool {
+		return true;
+	}
+
+	/**
 	 * Converts associative array to object of this class.
 	 */
 	public static function from_array( $result ) : static {

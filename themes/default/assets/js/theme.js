@@ -8,6 +8,9 @@
  *  - A form with data-download-license (a premium app's downloads) asks the
  *    download token exchange for JSON instead of following its redirect, so
  *    an error shows on the page; on success it goes to the signed URL.
+ *  - On the app upload form, the Version field shows only for the app types
+ *    listed in the type select's data-versioned-types: the others read
+ *    their version from the package.
  */
 ( function () {
 	'use strict';
@@ -17,6 +20,28 @@
 
 		if ( form ) {
 			form.requestSubmit();
+		}
+	} );
+
+	const syncVersionField = ( select ) => {
+		const field = select.form?.querySelector( '[data-app-version-field]' );
+		const input = field?.querySelector( 'input' );
+
+		if ( ! input ) {
+			return;
+		}
+
+		const needed = ( select.dataset.versionedTypes || '' ).split( ' ' ).includes( select.value );
+
+		field.hidden   = ! needed;
+		input.disabled = ! needed;
+	};
+
+	document.querySelectorAll( 'select[data-versioned-types]' ).forEach( syncVersionField );
+
+	document.addEventListener( 'change', ( event ) => {
+		if ( event.target.matches( 'select[data-versioned-types]' ) ) {
+			syncVersionField( event.target );
 		}
 	} );
 

@@ -16,12 +16,53 @@
  * saved without edits keeps the app's manifest as it is. A file chosen in
  * the input is loaded into the editor, so both always agree.
  *
+ * The editor follows the page's theme: html[data-theme="light|dark"] when the
+ * user chose one, otherwise the system's colour scheme, and it switches when
+ * either changes.
+ *
  * Needs i18n.js and json-editor.js.
  */
 ( function () {
 	'use strict';
 
 	const SELECTOR = 'textarea[data-smliser-json-editor]';
+
+	const SYSTEM_DARK = window.matchMedia?.( '(prefers-color-scheme: dark)' );
+
+	/**
+	 * The page's theme: the one the user chose, else the system's.
+	 *
+	 * @return {'light'|'dark'}
+	 */
+	function pageTheme() {
+		const chosen = document.documentElement.dataset.theme;
+
+		if ( 'light' === chosen || 'dark' === chosen ) {
+			return chosen;
+		}
+
+		return SYSTEM_DARK?.matches ? 'dark' : 'light';
+	}
+
+	/**
+	 * Keep an editor in the page's theme when the user or the system changes it.
+	 *
+	 * @param {SmliserJsonEditor} editor
+	 */
+	function followPageTheme( editor ) {
+		const sync = () => {
+			if ( pageTheme() !== editor.options.theme ) {
+				editor.toggleTheme();
+			}
+		};
+
+		SYSTEM_DARK?.addEventListener?.( 'change', sync );
+
+		new MutationObserver( sync ).observe( document.documentElement, {
+			attributes: true,
+			attributeFilter: [ 'data-theme' ],
+		} );
+	}
 
 	document.addEventListener( 'DOMContentLoaded', () => {
 		if ( 'undefined' === typeof SmliserJsonEditor ) {
@@ -56,7 +97,6 @@
 		textarea.hidden = true;
 		textarea.after( frame );
 
-		const dark   = window.matchMedia?.( '(prefers-color-scheme: dark)' );
 		let writing  = false;
 		const editor = new SmliserJsonEditor( frame, {
 			title: textarea.dataset.title || smliserI18n.__( 'APP JSON Editor' ),
@@ -64,15 +104,11 @@
 			data,
 			autoFocus: false,
 			verbose: false,
-			theme: dark?.matches ? 'dark' : 'light',
+			theme: pageTheme(),
 			onChange: () => write( editor, input, () => writing = true, () => writing = false ),
 		} );
 
-		dark?.addEventListener?.( 'change', ( event ) => {
-			if ( ( 'dark' === editor.options.theme ) !== event.matches ) {
-				editor.toggleTheme();
-			}
-		} );
+		followPageTheme( editor );
 
 		// A file chosen in the input (not one written here) is loaded into the editor.
 		input.addEventListener( 'change', async () => {

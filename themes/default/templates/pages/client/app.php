@@ -140,8 +140,13 @@ $app_ref = [ 'app_type' => $app['type'], 'app_slug' => $app['slug'] ];
 				<span class="field-label">app.json <span class="muted"><?php smliser_esc_html_e( '(optional)' ); ?></span></span>
 				<textarea class="app-manifest" rows="10" readonly data-smliser-json-editor data-file-input="app-json-file"
 					data-title="<?php smliser_esc_attr_e( 'APP JSON Editor' ); ?>"
-					data-description="<?php smliser_esc_attr_e( 'Edit the app\'s manifest. Fields read from the package, such as its version, cannot be overridden here.' ); ?>"
+					data-description="<?php smliser_esc_attr_e( 'Edit the app\'s manifest. Its name, slug and version come from the app: change the name above and the version with a new package.' ); ?>"
 					aria-label="<?php smliser_esc_attr_e( 'Current app.json' ); ?>"><?php echo escHtml( $manifest ); ?></textarea>
+			</div>
+
+			<?php // Without JavaScript, a manifest is replaced by uploading it here; with it, the editor above sends its edits through this input, hidden. ?>
+			<div class="field" data-smliser-json-file-field>
+				<span class="field-label"><?php smliser_esc_html_e( 'Replace app.json' ); ?> <span class="muted"><?php smliser_esc_html_e( '(optional)' ); ?></span></span>
 				<input type="file" id="app-json-file" name="app_json_file" accept=".json,application/json" data-smliser-uploader data-label="<?php smliser_esc_attr_e( 'Drop an app.json file here, or choose it' ); ?>">
 				<span class="field-hint"><?php smliser_esc_html_e( 'Replaces the app\'s manifest.' ); ?></span>
 			</div>

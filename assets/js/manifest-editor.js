@@ -8,13 +8,18 @@
  *                                        read-only, for browsers without JavaScript.
  *     data-file-input="<id>"             The form's file input the edited manifest is
  *                                        written to, as app.json, so the form posts it
- *                                        like an uploaded file. Required.
+ *                                        like an uploaded file. Required. Its field
+ *                                        ([data-smliser-json-file-field], or the input
+ *                                        itself) is hidden once the editor is mounted:
+ *                                        it is only the editor's transport, and the
+ *                                        fallback for browsers without JavaScript.
+ *                                        Files are imported with the editor's own
+ *                                        Import button or by dropping them on it.
  *     data-title="…"                     The editor's title.
  *     data-description="…"               The editor's description.
  *
  * The file input is written only once the manifest is edited, so a form
- * saved without edits keeps the app's manifest as it is. A file chosen in
- * the input is loaded into the editor, so both always agree.
+ * saved without edits keeps the app's manifest as it is.
  *
  * The editor follows the page's theme: html[data-theme="light|dark"] when the
  * user chose one, otherwise the system's colour scheme, and it switches when
@@ -96,8 +101,8 @@
 		frame.className = 'smliser-manifest-editor';
 		textarea.hidden = true;
 		textarea.after( frame );
+		( input.closest( '[data-smliser-json-file-field]' ) || input ).hidden = true;
 
-		let writing  = false;
 		const editor = new SmliserJsonEditor( frame, {
 			title: textarea.dataset.title || smliserI18n.__( 'APP JSON Editor' ),
 			description: textarea.dataset.description || '',
@@ -105,25 +110,10 @@
 			autoFocus: false,
 			verbose: false,
 			theme: pageTheme(),
-			onChange: () => write( editor, input, () => writing = true, () => writing = false ),
+			onChange: () => write( editor, input ),
 		} );
 
 		followPageTheme( editor );
-
-		// A file chosen in the input (not one written here) is loaded into the editor.
-		input.addEventListener( 'change', async () => {
-			const file = input.files?.[ 0 ];
-
-			if ( writing || ! file ) {
-				return;
-			}
-
-			try {
-				await editor.setData( JSON.parse( await file.text() ) );
-			} catch {
-				editor.notification?.error?.( smliserI18n.__( 'Invalid JSON string' ) );
-			}
-		} );
 
 		editor.expandAll();
 	}
@@ -133,19 +123,13 @@
 	 *
 	 * @param {SmliserJsonEditor} editor
 	 * @param {HTMLInputElement}  input
-	 * @param {Function}          start Marks the write as this script's.
-	 * @param {Function}          end
 	 */
-	async function write( editor, input, start, end ) {
+	async function write( editor, input ) {
 		const json     = await editor.getJSON( true );
 		const transfer = new DataTransfer();
 
 		transfer.items.add( new File( [ json ], 'app.json', { type: 'application/json', lastModified: Date.now() } ) );
 
-		start();
 		input.files = transfer.files;
-		// The uploader (smliser-uploader.js) lists the file on "change".
-		input.dispatchEvent( new Event( 'change', { bubbles: true } ) );
-		end();
 	}
 } )();

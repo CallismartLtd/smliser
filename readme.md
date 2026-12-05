@@ -281,12 +281,13 @@ php tools/build/build.php --production --sign-key=/secure/path/release.key
 
 It writes the application to `dist/smart-license-server/` (with `server/` configurations and `manifest.json`), and the [release files](#release-files) to `dist/release/`, named after `SMLISER_VER` in `src/constants.php`.
 
-**Publishing.** The releases are hosted by a Smart License Server at smliser.callismart.com.ng, as the hosted app `software/smart-license-server`:
+**Publishing.** The releases are hosted by a Smart License Server at smliser.callismart.com.ng, as the hosted app `software/smart-license-server`. The signing key stays on the maintainer's machine; GitHub Actions only uploads what was signed:
 
-1. Bump `SMLISER_VER` in `src/constants.php`, then build with `--production` and the release key.
-2. Upload every file in `dist/release/` as an artifact of the hosted app.
-3. Upload `smart-license-server-<version>-setup.php` again as the artifact `setup.php`, replacing the previous one, so the [download link](#downloads) serves the new version.
-4. Upload `smart-license-server-<version>.zip` as the hosted app's main package, so `smart-license-server.zip` serves the new version and installations see the update.
+1. Bump `SMLISER_VER` in `src/constants.php`, commit, then build with `--production` and the release key.
+2. Create the GitHub release `v<version>` with every file in `dist/release/` attached, e.g. `gh release create v<version> dist/release/smart-license-server-<version>*`.
+3. The [Publish release](.github/workflows/publish-release.yml) workflow downloads them and checks them with `tools/release/verify.php`: signed by a key in `ReleaseSignature::PUBLIC_KEYS`, checksums matching, the tag matching `SMLISER_VER`, and a production build. It then uploads every file as an artifact, the installer again as `setup.php` (so the [download link](#downloads) serves the new version), and `smart-license-server-<version>.zip` as the main package, last, so installations see the update only once its files are there.
+
+The workflow needs the repository secret `SMLISER_API_KEY`: the API key of a service account allowed to update the hosted app, with `hosted_apps.edit_assets`. Pre-releases are not published. To publish again, run the workflow from the Actions tab with the tag. Without GitHub, upload the same files by hand in the same order.
 
 | Option | Purpose |
 |---|---|

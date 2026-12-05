@@ -62,6 +62,7 @@ Smart License Server also depends on the following Callismart Composer packages,
 
 - [`callismart/dbprism`](https://packagist.org/packages/callismart/dbprism) — multi-adapter database abstraction layer
 - [`callismart/dto`](https://packagist.org/packages/callismart/dto) — data transfer object library
+- [`callismart/cache`](https://packagist.org/packages/callismart/cache) — cache with runtime, binary file, APCu, Redis, Memcached and SQLite adapters
 - [`callismart/http`](https://packagist.org/packages/callismart/http) — HTTP abstraction layer
 - [`callismart/mail`](https://packagist.org/packages/callismart/mail) — email over SMTP, PHP mail() and the major email APIs
 - [`league/commonmark`](https://packagist.org/packages/league/commonmark) — Markdown parsing
@@ -96,11 +97,14 @@ Choose from any of the following, or fall back to PHP's native mail function:
 
 | Adapter | Identifier | Notes |
 |---|---|---|
-| Runtime (in-memory array) | `runtime` | **Default adapter** — no external dependency required |
-| APCu | `apcu` | |
-| Memcached | `memcached` | |
-| Redis | `redis` | |
-| SQLite Cache | `sqlitecache` | |
+| Binary File Cache | `binaryfile` | **Default for new installations.** Persistent, one file (`smliser-cache.bin`) in the cache directory; no PHP extension required. Keep the cache directory on a local disk |
+| Runtime (in-memory array) | `runtime` | Fallback when no other cache is chosen. Tokens and brute-force counters are lost after each request |
+| APCu | `apcu` | Requires the `apcu` extension |
+| Memcached | `memcached` | Requires the `memcached` extension |
+| Redis | `redis` | Requires the `redis` extension |
+| SQLite Cache | `sqlitecache` | Requires the `sqlite3` extension |
+
+The installer makes the binary file cache the default when the cache directory can hold its file; otherwise the in-memory cache stays in use. Choose another cache on the admin cache page or with `php smliser cache use-adapter <identifier>`.
 
 ## Installation
 

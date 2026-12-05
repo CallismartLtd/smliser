@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-05 17:51+0000\n"
+"POT-Creation-Date: 2026-12-05 18:20+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Deutsch (Deutschland)\n"
 "Language: de_DE\n"
@@ -266,6 +266,12 @@ msgstr "%1$s ist kein zulässiger Typ (%2$s)."
 msgid "%1$s is set to \"%2$s\", but that is not a PHP %3$s command-line binary."
 msgstr "%1$s ist auf „%2$s“ gesetzt, aber das ist keine Befehlszeilen-Binärdatei von PHP %3$s."
 
+#. translators: 1: checksums file name, 2: artifact name
+#: src/HostedApps/AppHealth.php:456
+#, php-format
+msgid "%1$s lists %2$s, which is not an artifact of this app."
+msgstr "%1$s führt %2$s auf, das kein Artefakt dieser App ist."
+
 #. translators: 1: database name. 2: PHP extension names.
 #: src/Environments/Application/Installation/AppInstaller.php:363
 #, php-format
@@ -302,13 +308,13 @@ msgid "%1$s · %2$s installer"
 msgstr "%1$s · %2$s-Installationsprogramm"
 
 #. translators: 1: file size, 2: MIME type, 3: date.
-#: themes/default/templates/pages/client/app.php:219
+#: themes/default/templates/pages/client/app.php:227
 #, php-format
 msgid "%1$s · %2$s · updated %3$s"
 msgstr "%1$s · %2$s · aktualisiert %3$s"
 
 #. translators: 1: a file name, or "Upload" for the upload as a whole, 2: why it failed.
-#: src/ClientDashboard/ActionHandlers/AppActions.php:195
+#: src/ClientDashboard/ActionHandlers/AppActions.php:215
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
@@ -336,6 +342,14 @@ msgstr "%1$sEinrichtung starten%2$s"
 msgid "%d already existed"
 msgstr "%d bereits vorhanden"
 
+#. translators: %d: number of errors
+#: assets/js/app-health.js:68
+#, javascript-format
+msgid "%d error"
+msgid_plural "%d errors"
+msgstr[0] "%d Fehler"
+msgstr[1] "%d Fehler"
+
 #: src/Admin/ActionHandlers/ExtensionManagement.php:177
 #, php-format
 msgid "%d extension update(s) available."
@@ -357,7 +371,7 @@ msgid "%d file(s) do not match the release: %s"
 msgstr "%d Datei(en) stimmen nicht mit der Version überein: %s"
 
 #. translators: %d: number of images uploaded.
-#: src/ClientDashboard/ActionHandlers/AppActions.php:205
+#: src/ClientDashboard/ActionHandlers/AppActions.php:225
 #, php-format
 msgid "%d image is uploaded."
 msgid_plural "%d images are uploaded."
@@ -378,6 +392,14 @@ msgstr "%d Job(s) werden gerade ausgeführt."
 #, php-format
 msgid "%d job(s) ready to run; the oldest since %s"
 msgstr "%d Job(s) bereit; der älteste seit %s"
+
+#. translators: %d: number of notices
+#: assets/js/app-health.js:78
+#, javascript-format
+msgid "%d notice"
+msgid_plural "%d notices"
+msgstr[0] "%d Hinweis"
+msgstr[1] "%d Hinweise"
 
 #: src/Environments/Application/Health/SystemHealth.php:456 src/Environments/Application/Health/SystemHealth.php:472
 #, php-format
@@ -425,6 +447,14 @@ msgstr "%d Aufgabe(n), %d Job(s) in %ss"
 #, php-format
 msgid "%d theme update(s) available."
 msgstr "%d Theme-Update(s) verfügbar."
+
+#. translators: %d: number of warnings
+#: assets/js/app-health.js:73
+#, javascript-format
+msgid "%d warning"
+msgid_plural "%d warnings"
+msgstr[0] "%d Warnung"
+msgstr[1] "%d Warnungen"
 
 #: src/HostedApps/HostingAttestation.php:210
 #, php-format
@@ -497,7 +527,7 @@ msgstr "%s Aktivieren Sie die Lizenz auf dieser Domain erneut, um eine neue zu e
 msgid "%s Assets"
 msgstr "%s-Ressourcen"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:734
+#: src/Admin/ContentHandlers/RepositoryPage.php:737
 #, php-format
 msgid "%s Distributable Artifacts"
 msgstr "Verteilbare Artefakte von %s"
@@ -927,8 +957,8 @@ msgstr "(Archiviert)"
 msgid "(Get-Acl -LiteralPath '"
 msgstr "(Get-Acl -LiteralPath '"
 
-#: themes/default/templates/pages/client/app-new.php:47 themes/default/templates/pages/client/app.php:134 themes/default/templates/pages/client/app.php:140 themes/default/templates/pages/client/app.php:149
-#: themes/default/templates/pages/client/app.php:278
+#: themes/default/templates/pages/client/app-new.php:47 themes/default/templates/pages/client/app.php:142 themes/default/templates/pages/client/app.php:148 themes/default/templates/pages/client/app.php:157
+#: themes/default/templates/pages/client/app.php:286
 msgid "(optional)"
 msgstr "(optional)"
 
@@ -1157,7 +1187,7 @@ msgstr "Ein Parameter hat einen unerwarteten Typ oder ein unerwartetes Format."
 msgid "A passkey was removed from your account. It can no longer be used to sign in."
 msgstr "Ein Passkey wurde aus Ihrem Konto entfernt. Er kann nicht mehr zur Anmeldung verwendet werden."
 
-#: themes/default/templates/pages/client/app.php:319
+#: themes/default/templates/pages/client/app.php:327
 msgid "A person, by their email address"
 msgstr "Eine Person, per E-Mail-Adresse"
 
@@ -1215,7 +1245,7 @@ msgstr "Eine einzelne Datei; kein Datenbankserver nötig. Gut für kleine Websit
 msgid "A status update for your application."
 msgstr "Ein Status-Update zu Ihrer Anwendung."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:469
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:477
 msgid "A suspended app cannot be transferred."
 msgstr "Eine gesperrte App kann nicht übertragen werden."
 
@@ -1328,7 +1358,7 @@ msgstr "Es wurde kein API-Schlüssel angegeben."
 msgid "APP ID"
 msgstr "APP-ID"
 
-#: themes/default/templates/pages/client/app.php:142 assets/js/admin/apps-uploader.js:1398 assets/js/manifest-editor.js:107
+#: themes/default/templates/pages/client/app.php:150 assets/js/admin/apps-uploader.js:1398 assets/js/manifest-editor.js:107
 msgid "APP JSON Editor"
 msgstr "APP-JSON-Editor"
 
@@ -1572,16 +1602,16 @@ msgid "Adapters"
 msgstr "Adapter"
 
 #. translators: %s: kind of image, e.g. icons.
-#: templates/admin/contents/accounts/principals.php:23 themes/default/templates/pages/client/app.php:200
+#: templates/admin/contents/accounts/principals.php:23 themes/default/templates/pages/client/app.php:208
 #, php-format
 msgid "Add %s"
 msgstr "%s hinzufügen"
 
-#: templates/admin/contents/repository/edit-artifacts.php:110 themes/default/templates/pages/client/app.php:285
+#: templates/admin/contents/repository/edit-artifacts.php:110 themes/default/templates/pages/client/app.php:293
 msgid "Add Artifact"
 msgstr "Artefakt hinzufügen"
 
-#: src/Admin/ContentHandlers/LicensePage.php:479 src/Admin/ContentHandlers/RepositoryPage.php:733 src/Admin/ContentHandlers/RepositoryPage.php:824 templates/admin/contents/license/index.php:27
+#: src/Admin/ContentHandlers/LicensePage.php:479 src/Admin/ContentHandlers/RepositoryPage.php:736 src/Admin/ContentHandlers/RepositoryPage.php:827 templates/admin/contents/license/index.php:27
 #: templates/admin/contents/license/search.php:26
 msgid "Add New"
 msgstr "Neu hinzufügen"
@@ -1610,7 +1640,7 @@ msgstr "Notiz hinzufügen"
 msgid "Add a passkey"
 msgstr "Passkey hinzufügen"
 
-#: themes/default/templates/pages/client/app.php:273
+#: themes/default/templates/pages/client/app.php:281
 msgid "Add an artifact"
 msgstr "Ein Artefakt hinzufügen"
 
@@ -1716,7 +1746,7 @@ msgstr "Warnung"
 msgid "Algorithm"
 msgstr "Algorithmus"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:176 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21
 #: themes/default/templates/partials/repository/toolbar.php:26
 msgid "All"
 msgstr "Alle"
@@ -1814,7 +1844,7 @@ msgstr "Alle Status"
 msgid "All time"
 msgstr "Gesamt"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:185 assets/js/admin/repository-browser.js:290
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:190 assets/js/admin/repository-browser.js:290
 msgid "All types"
 msgstr "Alle Typen"
 
@@ -1890,17 +1920,17 @@ msgstr "Ein Array von App-Typen zum Filtern (z. B. ['plugin', 'theme']); ohne An
 msgid "An array of app types to filter by (e.g., plugin, theme)."
 msgstr "Ein Array von App-Typen zum Filtern (z. B. plugin, theme)."
 
-#: src/FileSystem/Repository.php:1191
+#: src/FileSystem/Repository.php:1250
 #, php-format
 msgid "An artifact named \"%s\" already exists."
 msgstr "Ein Artefakt namens „%s“ existiert bereits."
 
-#: src/FileSystem/Repository.php:1131
+#: src/FileSystem/Repository.php:1190
 #, php-format
 msgid "An artifact named \"%s\" already exists. Edit that artifact to replace it, or choose another name."
 msgstr "Ein Artefakt namens „%s“ existiert bereits. Bearbeiten Sie dieses Artefakt, um es zu ersetzen, oder wählen Sie einen anderen Namen."
 
-#: src/FileSystem/Repository.php:813
+#: src/FileSystem/Repository.php:872
 #, php-format
 msgid "An asset named \"%s\" already exists."
 msgstr "Eine Ressource namens „%s“ existiert bereits."
@@ -1925,7 +1955,7 @@ msgstr "Beim Schreiben der Datei auf die Festplatte ist ein Fehler aufgetreten."
 msgid "An external dependency or microservice failed to respond correctly."
 msgstr "Eine externe Abhängigkeit oder ein Microservice hat nicht korrekt geantwortet."
 
-#: themes/default/templates/pages/client/app.php:361
+#: themes/default/templates/pages/client/app.php:369
 msgid "An inactive app is not offered for download or sale."
 msgstr "Eine inaktive App wird nicht zum Download oder Verkauf angeboten."
 
@@ -1955,7 +1985,7 @@ msgstr "Ein Organisationsadministrator beantwortet dieses Angebot."
 msgid "An organization is an account that represents a group, business, or other entity under which users, service accounts, resources, and access policies can be managed collectively."
 msgstr "Eine Organisation ist ein Konto für eine Gruppe, ein Unternehmen oder eine andere Einheit, unter dem Benutzer, Dienstkonten, Ressourcen und Zugriffsrichtlinien gemeinsam verwaltet werden können."
 
-#: themes/default/templates/pages/client/app.php:320
+#: themes/default/templates/pages/client/app.php:328
 msgid "An organization, by its slug"
 msgstr "Eine Organisation, per Slug"
 
@@ -2068,7 +2098,7 @@ msgstr "App-Autor"
 msgid "App Download Tokens"
 msgstr "App-Download-Tokens"
 
-#: templates/admin/contents/repository/view.php:425
+#: templates/admin/contents/repository/view.php:436
 msgid "App ID"
 msgstr "App-ID"
 
@@ -2096,7 +2126,7 @@ msgstr "App nicht gefunden"
 msgid "App Slug Conflict"
 msgstr "App-Slug-Konflikt"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:464 src/Admin/ContentHandlers/RepositoryPage.php:836
+#: src/Admin/ContentHandlers/RepositoryPage.php:467 src/Admin/ContentHandlers/RepositoryPage.php:839
 msgid "App Storage"
 msgstr "App-Speicher"
 
@@ -2153,7 +2183,7 @@ msgstr "App-Info-Anfragen"
 msgid "App licenses"
 msgstr "App-Lizenzen"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:783
+#: src/Admin/ContentHandlers/RepositoryPage.php:786
 msgid "App monetization"
 msgstr "App-Monetarisierung"
 
@@ -2161,7 +2191,7 @@ msgstr "App-Monetarisierung"
 msgid "App no longer available"
 msgstr "App nicht mehr verfügbar"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:300
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:306
 msgid "App not found"
 msgstr "App nicht gefunden"
 
@@ -2174,7 +2204,7 @@ msgstr "App-Pakete sind signiert. Schlüssel-Fingerabdruck: %s."
 msgid "App page"
 msgstr "App-Seite"
 
-#: src/FileSystem/Repository.php:1088
+#: src/FileSystem/Repository.php:1147
 msgid "App slug is required to upload artifact."
 msgstr "Zum Hochladen eines Artefakts ist der App-Slug erforderlich."
 
@@ -2265,7 +2295,7 @@ msgstr "Genehmigt (%d)"
 msgid "Approved. License #%d was issued and is being emailed to %s."
 msgstr "Genehmigt. Lizenz Nr. %d wurde ausgestellt und wird per E-Mail an %s gesendet."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:97 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:29 templates/admin/contents/broadcasts/index.php:53
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:102 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:29 templates/admin/contents/broadcasts/index.php:53
 #: templates/admin/contents/broadcasts/search.php:40 templates/admin/contents/options/email/templates.php:60
 msgid "Apps"
 msgstr "Apps"
@@ -2345,7 +2375,7 @@ msgstr "Dateiname des Artefakts:"
 msgid "Artifact file name is required."
 msgstr "Der Dateiname des Artefakts ist erforderlich."
 
-#: src/FileSystem/Repository.php:1094
+#: src/FileSystem/Repository.php:1153
 msgid "Artifact file was not uploaded"
 msgstr "Die Artefaktdatei wurde nicht hochgeladen"
 
@@ -2353,7 +2383,7 @@ msgstr "Die Artefaktdatei wurde nicht hochgeladen"
 msgid "Artifact upload request failed with an unknown error."
 msgstr "Die Upload-Anfrage für das Artefakt ist mit einem unbekannten Fehler fehlgeschlagen."
 
-#: templates/admin/contents/repository/view.php:293 templates/admin/contents/system/signing-key.php:141 themes/default/templates/pages/client/app.php:210 assets/js/admin/repository-browser.js:40
+#: templates/admin/contents/repository/view.php:293 templates/admin/contents/system/signing-key.php:141 themes/default/templates/pages/client/app.php:218 assets/js/admin/repository-browser.js:40
 msgid "Artifacts"
 msgstr "Artefakte"
 
@@ -2389,7 +2419,7 @@ msgstr "Die Ressourcen-URL ist erforderlich."
 msgid "Asset Uploader"
 msgstr "Ressourcen-Uploader"
 
-#: src/FileSystem/Repository.php:794
+#: src/FileSystem/Repository.php:853
 msgid "Asset cannot be reliably moved to the repository."
 msgstr "Die Ressource kann nicht zuverlässig in das Repository verschoben werden."
 
@@ -2513,19 +2543,19 @@ msgstr "Die Einrichtung der Authenticator-App konnte nicht gestartet werden. Bit
 msgid "Authenticator or recovery code"
 msgstr "Authenticator- oder Wiederherstellungscode"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:353 templates/admin/contents/repository/view.php:445 themes/default/templates/pages/client/app-new.php:42
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:359 templates/admin/contents/repository/view.php:456 themes/default/templates/pages/client/app-new.php:42
 msgid "Author"
 msgstr "Autor"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:627
+#: src/Admin/ContentHandlers/RepositoryPage.php:630
 msgid "Author Name"
 msgstr "Autorenname"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:641
+#: src/Admin/ContentHandlers/RepositoryPage.php:644
 msgid "Author Profile URL"
 msgstr "Autorenprofil-URL"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:354 themes/default/templates/pages/client/app-new.php:47
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:360 themes/default/templates/pages/client/app-new.php:47
 msgid "Author profile URL"
 msgstr "Autorenprofil-URL"
 
@@ -2918,12 +2948,12 @@ msgid "Cancel and sign in again"
 msgstr "Abbrechen und erneut anmelden"
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:303 themes/default/templates/pages/client/transfers.php:121
+#: themes/default/templates/pages/client/app.php:311 themes/default/templates/pages/client/transfers.php:121
 #, php-format
 msgid "Cancel the transfer of %s?"
 msgstr "Übertragung von %s stornieren?"
 
-#: themes/default/templates/pages/client/app.php:303 themes/default/templates/pages/client/app.php:306 themes/default/templates/pages/client/transfers.php:121 themes/default/templates/pages/client/transfers.php:124
+#: themes/default/templates/pages/client/app.php:311 themes/default/templates/pages/client/app.php:314 themes/default/templates/pages/client/transfers.php:121 themes/default/templates/pages/client/transfers.php:124
 msgid "Cancel transfer"
 msgstr "Übertragung stornieren"
 
@@ -2991,7 +3021,7 @@ msgstr "Rolle ändern"
 msgid "Change slug"
 msgstr "Slug ändern"
 
-#: themes/default/templates/pages/client/app.php:372
+#: themes/default/templates/pages/client/app.php:380
 msgid "Change status"
 msgstr "Status ändern"
 
@@ -3025,7 +3055,7 @@ msgstr "Zeichensatz"
 msgid "Check"
 msgstr "Prüfen"
 
-#: templates/admin/contents/system/background.php:75
+#: templates/admin/contents/system/background.php:75 assets/js/app-health.js:93
 msgid "Check again"
 msgstr "Erneut prüfen"
 
@@ -3102,6 +3132,10 @@ msgid ""
 msgstr ""
 "Suche nach der neuesten Version...\n"
 "Die Paketsignatur fehlt oder ist ungültig; es stammt möglicherweise nicht vom Herausgeber. Es wurde nichts geändert."
+
+#: assets/js/app-health.js:91
+msgid "Checking the app's files…"
+msgstr "Die Dateien der App werden geprüft…"
 
 #: src/Monetization/Providers/RemoteProvider.php:94
 msgid "Checkout URL"
@@ -3595,7 +3629,7 @@ msgstr "Kopiert!"
 msgid "Copied."
 msgstr "Kopiert."
 
-#: templates/admin/contents/license/view.php:162 templates/admin/contents/license/view.php:168 templates/admin/contents/repository/view.php:480 templates/admin/contents/system/background.php:134
+#: templates/admin/contents/license/view.php:162 templates/admin/contents/license/view.php:168 templates/admin/contents/repository/view.php:491 templates/admin/contents/system/background.php:134
 #: templates/admin/contents/system/signing-key.php:64 themes/default/templates/partials/route.php:13 assets/js/admin/json-editor.js:285 assets/js/admin/json-editor.js:1825
 msgid "Copy"
 msgstr "Kopieren"
@@ -3957,7 +3991,7 @@ msgstr "Erstellen Sie Ihr Administratorkonto"
 msgid "Create your administrator account. You will use it to sign in and manage everything else, including other users."
 msgstr "Erstellen Sie Ihr Administratorkonto. Damit melden Sie sich an und verwalten alles Weitere, einschließlich anderer Benutzer."
 
-#: templates/admin/contents/repository/view.php:429 templates/admin/contents/system/queues.php:140
+#: templates/admin/contents/repository/view.php:440 templates/admin/contents/system/queues.php:140
 msgid "Created"
 msgstr "Erstellt"
 
@@ -3992,7 +4026,7 @@ msgstr "Cron (smliser cron)"
 msgid "Cron URL (external service)"
 msgstr "Cron-URL (externer Dienst)"
 
-#: themes/default/templates/pages/client/app.php:144
+#: themes/default/templates/pages/client/app.php:152
 msgid "Current app.json"
 msgstr "Aktuelle app.json"
 
@@ -4289,20 +4323,20 @@ msgid "Defines whether this repository operates in production, staging, or devel
 msgstr "Legt fest, ob dieses Repository im Produktions-, Staging- oder Entwicklungsmodus arbeitet."
 
 #: templates/admin/contents/accounts/access-control-form.php:218 templates/admin/contents/accounts/owners.php:70 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:61
-#: templates/admin/contents/license/purchase-request.php:201 templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:179
-#: themes/default/templates/pages/client/app.php:182 themes/default/templates/pages/client/app.php:236 themes/default/templates/pages/client/app.php:239 themes/default/templates/pages/client/organization.php:179
+#: templates/admin/contents/license/purchase-request.php:201 templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:187
+#: themes/default/templates/pages/client/app.php:190 themes/default/templates/pages/client/app.php:244 themes/default/templates/pages/client/app.php:247 themes/default/templates/pages/client/organization.php:179
 #: assets/js/admin/apps-uploader.js:1232 assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
 msgid "Delete"
 msgstr "Löschen"
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:352
+#: themes/default/templates/pages/client/app.php:360
 #, php-format
 msgid "Delete %s for good? Its files go too, and this cannot be undone."
 msgstr "%s endgültig löschen? Seine Dateien werden ebenfalls entfernt; dies kann nicht rückgängig gemacht werden."
 
 #. translators: %s: file name.
-#: themes/default/templates/pages/client/app.php:179 themes/default/templates/pages/client/app.php:236
+#: themes/default/templates/pages/client/app.php:187 themes/default/templates/pages/client/app.php:244
 #, php-format
 msgid "Delete %s?"
 msgstr "%s löschen?"
@@ -4349,7 +4383,7 @@ msgstr "Löschen fehlgeschlagen"
 msgid "Delete failed job records older than %d days? They are the audit trail of past failures."
 msgstr "Datensätze fehlgeschlagener Jobs löschen, die älter als %d Tage sind? Sie bilden den Verlauf früherer Fehler."
 
-#: themes/default/templates/pages/client/app.php:352 themes/default/templates/pages/client/app.php:355
+#: themes/default/templates/pages/client/app.php:360 themes/default/templates/pages/client/app.php:363
 msgid "Delete for good"
 msgstr "Endgültig löschen"
 
@@ -4538,7 +4572,7 @@ msgstr "Detail"
 msgid "Detail card"
 msgstr "Detailkarte"
 
-#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/repository/uploader.php:44 themes/default/templates/pages/client/app.php:117
+#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/repository/uploader.php:44 themes/default/templates/pages/client/app.php:125
 #: themes/default/templates/pages/client/licenses.php:141
 msgid "Details"
 msgstr "Details"
@@ -4649,7 +4683,7 @@ msgstr "Download-URL des Dokuments (öffentlich)"
 msgid "Documentation"
 msgstr "Dokumentation"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:367 templates/admin/contents/repository/edit-generic.php:41 templates/admin/contents/repository/edit-software.php:59
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:373 templates/admin/contents/repository/edit-generic.php:41 templates/admin/contents/repository/edit-software.php:59
 msgid "Documentation URL"
 msgstr "Dokumentations-URL"
 
@@ -4661,7 +4695,7 @@ msgstr "Domain-Wert nicht gefunden"
 msgid "Done"
 msgstr "Fertig"
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:356 assets/js/admin/background.js:71 assets/js/admin/maintenance.js:96 assets/js/admin/maintenance.js:113
+#: src/ClientDashboard/ActionHandlers/AppActions.php:376 assets/js/admin/background.js:71 assets/js/admin/maintenance.js:96 assets/js/admin/maintenance.js:113
 #: assets/js/admin/modules.js:151 assets/js/admin/modules.js:335 assets/js/page-forms.js:94
 msgid "Done."
 msgstr "Fertig."
@@ -4670,7 +4704,7 @@ msgstr "Fertig."
 msgid "Dot-only path segments are not allowed."
 msgstr "Pfadsegmente, die nur aus Punkten bestehen, sind nicht erlaubt."
 
-#: templates/admin/contents/repository/view.php:152 themes/default/templates/pages/client/app.php:230 themes/default/templates/pages/repository/downloads.php:83 themes/default/templates/pages/repository/downloads.php:96
+#: templates/admin/contents/repository/view.php:152 themes/default/templates/pages/client/app.php:238 themes/default/templates/pages/repository/downloads.php:83 themes/default/templates/pages/repository/downloads.php:96
 #: assets/js/admin/json-editor.js:1819 assets/js/admin/json-editor.js:1866 assets/js/admin/json-editor.js:1892 assets/js/admin/repository-browser.js:730
 msgid "Download"
 msgstr "Herunterladen"
@@ -4718,7 +4752,7 @@ msgstr "Lizenzdatei herunterladen"
 msgid "Download Token Generated"
 msgstr "Download-Token erstellt"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:380 templates/admin/contents/repository/edit-generic.php:23 templates/admin/contents/repository/edit-software.php:33
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:386 templates/admin/contents/repository/edit-generic.php:23 templates/admin/contents/repository/edit-software.php:33
 msgid "Download URL"
 msgstr "Download-URL"
 
@@ -4842,7 +4876,7 @@ msgid "Drag to reorder  ·  Click to edit"
 msgstr "Zum Sortieren ziehen  ·  Zum Bearbeiten klicken"
 
 #. translators: %s: kind of image, e.g. icons.
-#: themes/default/templates/pages/client/app.php:198
+#: themes/default/templates/pages/client/app.php:206
 #, php-format
 msgid "Drop %s images here, or choose them"
 msgstr "%s-Bilder hier ablegen oder auswählen"
@@ -4855,7 +4889,7 @@ msgstr "Ablegen:"
 msgid "Drop a file here or click to choose"
 msgstr "Datei hier ablegen oder zum Auswählen klicken"
 
-#: themes/default/templates/pages/client/app.php:150
+#: themes/default/templates/pages/client/app.php:158
 msgid "Drop an app.json file here, or choose it"
 msgstr "app.json-Datei hier ablegen oder auswählen"
 
@@ -4867,15 +4901,15 @@ msgstr "Datei hier ablegen"
 msgid "Drop files here or click to choose"
 msgstr "Dateien hier ablegen oder zum Auswählen klicken"
 
-#: themes/default/templates/pages/client/app.php:283
+#: themes/default/templates/pages/client/app.php:291
 msgid "Drop the artifact here, or choose it"
 msgstr "Artefakt hier ablegen oder auswählen"
 
-#: themes/default/templates/pages/client/app.php:135
+#: themes/default/templates/pages/client/app.php:143
 msgid "Drop the new zip file here, or choose it"
 msgstr "Neue Zip-Datei hier ablegen oder auswählen"
 
-#: themes/default/templates/pages/client/app.php:262
+#: themes/default/templates/pages/client/app.php:270
 msgid "Drop the replacement file here, or choose it"
 msgstr "Ersatzdatei hier ablegen oder auswählen"
 
@@ -4927,22 +4961,22 @@ msgstr "Jeder Code funktioniert nur einmal. Sie werden nicht erneut angezeigt."
 msgid "Each runner records its last run. This list refreshes every 30 seconds while the page is open."
 msgstr "Jeder Runner protokolliert seinen letzten Lauf. Diese Liste aktualisiert sich alle 30 Sekunden, solange die Seite geöffnet ist."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:758 templates/admin/contents/accounts/access-control-form.php:210 templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54
+#: src/Admin/ContentHandlers/RepositoryPage.php:761 templates/admin/contents/accounts/access-control-form.php:210 templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54
 #: templates/admin/contents/repository/monetization.php:126 templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155 assets/js/admin/apps-uploader.js:1226
 msgid "Edit"
 msgstr "Bearbeiten"
 
 #. translators: 1: app type, e.g. Software. 2: app name.
-#: src/Admin/ContentHandlers/RepositoryPage.php:731 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:15
+#: src/Admin/ContentHandlers/RepositoryPage.php:734 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:15
 #, php-format
 msgid "Edit %s: %s"
 msgstr "%s bearbeiten: %s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:757 src/Admin/ContentHandlers/RepositoryPage.php:842
+#: src/Admin/ContentHandlers/RepositoryPage.php:760 src/Admin/ContentHandlers/RepositoryPage.php:845
 msgid "Edit App"
 msgstr "App bearbeiten"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:860
+#: src/Admin/ContentHandlers/RepositoryPage.php:863
 msgid "Edit App Artifacts"
 msgstr "App-Artefakte bearbeiten"
 
@@ -4993,7 +5027,7 @@ msgstr "Artefakt bearbeiten"
 msgid "Edit license"
 msgstr "Lizenz bearbeiten"
 
-#: themes/default/templates/pages/client/app.php:143
+#: themes/default/templates/pages/client/app.php:151
 msgid "Edit the app's manifest. Its name, slug and version come from the app: change the name above and the version with a new package."
 msgstr "Bearbeiten Sie das Manifest der App. Name, Slug und Version stammen von der App: Ändern Sie den Namen oben und die Version mit einem neuen Paket."
 
@@ -5062,7 +5096,7 @@ msgstr "E-Mail-Adresse"
 msgid "Email address changed"
 msgstr "E-Mail-Adresse geändert"
 
-#: themes/default/templates/pages/client/app.php:324
+#: themes/default/templates/pages/client/app.php:332
 msgid "Email address or organization slug"
 msgstr "E-Mail-Adresse oder Organisations-Slug"
 
@@ -5294,12 +5328,12 @@ msgstr "Rollenname eingeben"
 msgid "Enter role slug"
 msgstr "Rollen-Slug eingeben"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:671
+#: src/Admin/ContentHandlers/RepositoryPage.php:674
 #, php-format
 msgid "Enter the %s status"
 msgstr "Status von %s eingeben"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:642
+#: src/Admin/ContentHandlers/RepositoryPage.php:645
 #, php-format
 msgid "Enter the URL of the %s author profile."
 msgstr "Geben Sie die URL des Autorenprofils von %s ein."
@@ -5314,7 +5348,7 @@ msgstr "Geben Sie den an %s gesendeten Code ein."
 msgid "Enter the maximum number of domains allowed to install this license."
 msgstr "Geben Sie die maximale Anzahl an Domains ein, auf denen diese Lizenz installiert werden darf."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:628
+#: src/Admin/ContentHandlers/RepositoryPage.php:631
 #, php-format
 msgid "Enter the name of the %s author."
 msgstr "Geben Sie den Namen des Autors von %s ein."
@@ -5351,7 +5385,7 @@ msgstr "Geben Sie Ihren Namen ein."
 msgid "Environment Mode"
 msgstr "Umgebungsmodus"
 
-#: templates/admin/contents/options/email/editor.php:389 templates/admin/contents/system/queues.php:142 assets/js/admin/email-editor.js:1001
+#: templates/admin/contents/options/email/editor.php:389 templates/admin/contents/system/queues.php:142 assets/js/admin/email-editor.js:1001 assets/js/app-health.js:33
 msgid "Error"
 msgstr "Fehler"
 
@@ -5543,7 +5577,7 @@ msgstr "URL des externen Repositorys"
 msgid "External cron service"
 msgstr "Externer Cron-Dienst"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:362
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:368
 msgid "External repository URL"
 msgstr "URL des externen Repositorys"
 
@@ -5681,7 +5715,7 @@ msgstr "Datei nicht gefunden"
 msgid "File Reading Error"
 msgstr "Fehler beim Lesen der Datei"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:390
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:396
 msgid "File Size"
 msgstr "Dateigröße"
 
@@ -5701,7 +5735,7 @@ msgstr "Fehler beim Schreiben der Datei"
 msgid "File imported successfully"
 msgstr "Datei erfolgreich importiert"
 
-#: src/FileSystem/Repository.php:789
+#: src/FileSystem/Repository.php:848
 msgid "File is not a valid HTTP uploaded file."
 msgstr "Die Datei ist keine gültige per HTTP hochgeladene Datei."
 
@@ -5709,7 +5743,7 @@ msgstr "Die Datei ist keine gültige per HTTP hochgeladene Datei."
 msgid "File is too large. Maximum size is 2MB."
 msgstr "Die Datei ist zu groß. Die maximale Größe beträgt 2 MB."
 
-#: themes/default/templates/pages/client/app.php:278
+#: themes/default/templates/pages/client/app.php:286
 msgid "File name"
 msgstr "Dateiname"
 
@@ -5746,7 +5780,7 @@ msgstr "Dateiname"
 msgid "Files"
 msgstr "Dateien"
 
-#: themes/default/templates/pages/client/app.php:211
+#: themes/default/templates/pages/client/app.php:219
 msgid "Files distributed beside the main package, such as checksums, signatures or other builds. The main package changes only with a new version."
 msgstr "Dateien, die neben dem Hauptpaket verteilt werden, etwa Prüfsummen, Signaturen oder andere Builds. Das Hauptpaket ändert sich nur mit einer neuen Version."
 
@@ -5879,7 +5913,7 @@ msgstr "JSON formatieren"
 msgid "Format JSON (prettify)"
 msgstr "JSON formatieren (verschönern)"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:391 assets/js/admin/modules.js:920
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:397 assets/js/admin/modules.js:920
 msgid "Free"
 msgstr "Kostenlos"
 
@@ -5897,7 +5931,7 @@ msgstr "Geben Sie eine Website frei, damit die Lizenz anderswo aktiviert werden 
 msgid "Free site"
 msgstr "Website freigeben"
 
-#: src/FileSystem/WPPluginRepository.php:230
+#: src/FileSystem/WPPluginRepository.php:237
 msgid "Frequently Asked Questions"
 msgstr "Häufig gestellte Fragen"
 
@@ -6120,6 +6154,10 @@ msgstr "Kopfzeile"
 msgid "Headers Sent"
 msgstr "Header bereits gesendet"
 
+#: templates/admin/contents/repository/view.php:373 themes/default/templates/pages/client/app.php:116
+msgid "Health"
+msgstr "Zustand"
+
 #. translators: %s: display name
 #. translators: %s: invitee name
 #. translators: %s: member name
@@ -6192,11 +6230,11 @@ msgstr "Treffer"
 msgid "Home"
 msgstr "Startseite"
 
-#: templates/admin/contents/repository/view.php:466 themes/default/templates/pages/repository/app.php:69
+#: templates/admin/contents/repository/view.php:477 themes/default/templates/pages/repository/app.php:69
 msgid "Homepage"
 msgstr "Homepage"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:355 templates/admin/contents/repository/edit-generic.php:32 templates/admin/contents/repository/edit-software.php:46
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:361 templates/admin/contents/repository/edit-generic.php:32 templates/admin/contents/repository/edit-software.php:46
 msgid "Homepage URL"
 msgstr "Homepage-URL"
 
@@ -6204,7 +6242,7 @@ msgstr "Homepage-URL"
 msgid "Hosted Application"
 msgstr "Gehostete Anwendung"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:875
+#: src/Admin/ContentHandlers/RepositoryPage.php:878
 msgid "Hosted apps"
 msgstr "Gehostete Apps"
 
@@ -6290,7 +6328,7 @@ msgstr "IP-Adresse"
 msgid "IP address"
 msgstr "IP-Adresse"
 
-#: src/FileSystem/Repository.php:934
+#: src/FileSystem/Repository.php:993
 #, php-format
 msgid "Icon file must be one of: %s"
 msgstr "Die Icon-Datei muss einer dieser Typen sein: %s"
@@ -6598,7 +6636,7 @@ msgstr "Bild konnte nicht abgerufen werden: %s"
 msgid "Image has been converted to PNG."
 msgstr "Das Bild wurde in PNG umgewandelt."
 
-#: themes/default/templates/pages/client/app.php:161
+#: themes/default/templates/pages/client/app.php:169
 msgid "Images"
 msgstr "Bilder"
 
@@ -7158,7 +7196,7 @@ msgstr "Zuletzt geprüft %s"
 msgid "Last log lines:"
 msgstr "Letzte Protokollzeilen:"
 
-#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/repository/view.php:433
+#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/repository/view.php:444
 msgid "Last modified"
 msgstr "Zuletzt geändert"
 
@@ -7200,11 +7238,11 @@ msgstr "Leer lassen für den Standardport ("
 msgid "Leave empty for unlimited"
 msgstr "Leer lassen für unbegrenzt"
 
-#: themes/default/templates/pages/client/app.php:136
+#: themes/default/templates/pages/client/app.php:144
 msgid "Leave empty to keep the current version."
 msgstr "Leer lassen, um die aktuelle Version zu behalten."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:384
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:390
 #, php-format
 msgid "Leave empty to serve downloads from this site, at %s"
 msgstr "Leer lassen, um Downloads von dieser Website unter %s bereitzustellen"
@@ -7225,7 +7263,7 @@ msgstr "App-Eigentümern erlauben, die Websites freizugeben, auf denen eine Lize
 msgid "Let app owners transfer their apps to another owner"
 msgstr "App-Inhabern erlauben, ihre Apps an einen anderen Inhaber zu übertragen"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:389 templates/admin/contents/license/purchase-request.php:104 templates/admin/contents/options/email/templates.php:57 templates/admin/contents/repository/view.php:455
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:395 templates/admin/contents/license/purchase-request.php:104 templates/admin/contents/options/email/templates.php:57 templates/admin/contents/repository/view.php:466
 #: themes/default/templates/pages/repository/app.php:129
 msgid "License"
 msgstr "Lizenz"
@@ -7352,7 +7390,7 @@ msgstr "Lizenz gesperrt"
 msgid "License Term:"
 msgstr "Lizenzlaufzeit:"
 
-#: src/FileSystem/WPPluginRepository.php:238
+#: src/FileSystem/WPPluginRepository.php:245
 msgid "License URI:"
 msgstr "Lizenz-URI:"
 
@@ -7477,11 +7515,11 @@ msgstr "Lizenznehmer:"
 msgid "Licenses"
 msgstr "Lizenzen"
 
-#: templates/admin/contents/repository/view.php:373
+#: templates/admin/contents/repository/view.php:384
 msgid "Licenses and sales"
 msgstr "Lizenzen und Verkäufe"
 
-#: templates/admin/contents/repository/view.php:397
+#: templates/admin/contents/repository/view.php:408
 msgid "Licenses issued"
 msgstr "Ausgestellte Lizenzen"
 
@@ -7600,7 +7638,7 @@ msgstr "Maschinenlesbare Kennung der Rolle"
 msgid "Main %s file"
 msgstr "Hauptdatei von %s"
 
-#: src/HostedApps/ContentHandlers/RepositoryPages.php:330 themes/default/templates/pages/client/app.php:222 assets/js/admin/repository-browser.js:55
+#: src/HostedApps/ContentHandlers/RepositoryPages.php:330 themes/default/templates/pages/client/app.php:230 assets/js/admin/repository-browser.js:55
 msgid "Main package"
 msgstr "Hauptpaket"
 
@@ -7608,7 +7646,7 @@ msgstr "Hauptpaket"
 msgid "Main packages"
 msgstr "Hauptpakete"
 
-#: src/FileSystem/WPThemeRepository.php:70
+#: src/FileSystem/WPThemeRepository.php:77
 msgid "Main screenshot"
 msgstr "Haupt-Screenshot"
 
@@ -7711,7 +7749,7 @@ msgstr "Weitere verteilbare Artefakte dieses %s <a href=\"%s\">hier</a> verwalte
 msgid "Manage users"
 msgstr "Benutzer verwalten"
 
-#: templates/admin/contents/repository/view.php:490
+#: templates/admin/contents/repository/view.php:501
 msgid "Manifest"
 msgstr "Manifest"
 
@@ -7987,8 +8025,8 @@ msgstr "Moduldetails"
 msgid "Modules"
 msgstr "Module"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:926 src/Admin/ContentHandlers/RepositoryPage.php:784 src/ClientDashboard/ContentHandlers/AppsPage.php:391 src/Schema/Definitions/MonetizationSchema.php:30
-#: templates/admin/contents/options/email/templates.php:61 templates/admin/contents/repository/view.php:375
+#: src/Admin/ContentHandlers/OptionsPage.php:926 src/Admin/ContentHandlers/RepositoryPage.php:787 src/ClientDashboard/ContentHandlers/AppsPage.php:397 src/Schema/Definitions/MonetizationSchema.php:30
+#: templates/admin/contents/options/email/templates.php:61 templates/admin/contents/repository/view.php:386
 msgid "Monetization"
 msgstr "Monetarisierung"
 
@@ -8036,11 +8074,11 @@ msgstr "Monetarisierung aktualisiert"
 msgid "Monetizations"
 msgstr "Monetarisierungen"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:854
+#: src/Admin/ContentHandlers/RepositoryPage.php:857
 msgid "Monetize App"
 msgstr "App monetarisieren"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:391
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:397
 msgid "Monetized"
 msgstr "Monetarisiert"
 
@@ -8058,7 +8096,7 @@ msgid "Monthly on day(s) "
 msgstr "Monatlich an Tag(en) "
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:379
+#: themes/default/templates/pages/client/app.php:387
 #, php-format
 msgid "Move %s to the trash? It stops being offered, and is deleted for good after a while unless you restore it."
 msgstr "%s in den Papierkorb verschieben? Es wird nicht mehr angeboten und nach einiger Zeit endgültig gelöscht, sofern Sie es nicht wiederherstellen."
@@ -8067,7 +8105,7 @@ msgstr "%s in den Papierkorb verschieben? Es wird nicht mehr angeboten und nach 
 msgid "Move email provider secrets from the database to the .env file"
 msgstr "Geheime Zugangsdaten der E-Mail-Anbieter aus der Datenbank in die .env-Datei verschieben"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:365 themes/default/templates/pages/client/app.php:379 themes/default/templates/pages/client/app.php:382
+#: src/Admin/ContentHandlers/RepositoryPage.php:368 themes/default/templates/pages/client/app.php:387 themes/default/templates/pages/client/app.php:390
 msgid "Move to trash"
 msgstr "In den Papierkorb"
 
@@ -8097,12 +8135,12 @@ msgstr "Meine Käufe"
 msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "MySQL, MariaDB, PostgreSQL und SQLite über eine einzige Abstraktionsschicht."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:597 src/ClientDashboard/ContentHandlers/AppsPage.php:352 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
+#: src/Admin/ContentHandlers/RepositoryPage.php:600 src/ClientDashboard/ContentHandlers/AppsPage.php:358 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
 #: themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
 msgid "Name"
 msgstr "Name"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:315
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:321
 #, php-format
 msgid "Name each file %s, with its image extension."
 msgstr "Benennen Sie jede Datei %s, mit ihrer Bilderweiterung."
@@ -8214,7 +8252,7 @@ msgstr "Neuer Umgehungslink erstellt; frühere Links funktionieren nicht mehr."
 msgid "New email address"
 msgstr "Neue E-Mail-Adresse"
 
-#: themes/default/templates/pages/client/app.php:251
+#: themes/default/templates/pages/client/app.php:259
 msgid "New file name"
 msgstr "Neuer Dateiname"
 
@@ -8240,7 +8278,7 @@ msgstr "Das neue Passwort darf nicht leer sein."
 msgid "New purchase request #%d to review"
 msgstr "Neue Kaufanfrage Nr. %d zur Prüfung"
 
-#: themes/default/templates/pages/client/app.php:134
+#: themes/default/templates/pages/client/app.php:142
 msgid "New version"
 msgstr "Neue Version"
 
@@ -8448,7 +8486,7 @@ msgstr "Keine Datei ausgewählt."
 msgid "No file selected. Do you want to proceed with changing the artifact filename from \"%1$s\" to \"%2$s\"?"
 msgstr "Keine Datei ausgewählt. Möchten Sie fortfahren und den Dateinamen des Artefakts von „%1$s“ in „%2$s“ ändern?"
 
-#: src/FileSystem/Repository.php:240
+#: src/FileSystem/Repository.php:252
 msgid "No file uploaded."
 msgstr "Keine Datei hochgeladen."
 
@@ -8534,6 +8572,10 @@ msgstr "Noch keine Notizen."
 msgid "No organizations yet"
 msgstr "Noch keine Organisationen"
 
+#: src/HostedApps/AppHealth.php:123
+msgid "No package is stored here: downloads go to the app's custom download URL, which is not checked."
+msgstr "Hier ist kein Paket gespeichert: Downloads gehen an die eigene Download-URL der App, die nicht geprüft wird."
+
 #: themes/default/templates/partials/route.php:24
 msgid "No parameters."
 msgstr "Keine Parameter."
@@ -8553,6 +8595,10 @@ msgstr "Ihr Shop verkauft keine Preisstufe mit dieser ID."
 #: templates/admin/contents/repository/monetization.php:84 assets/js/admin/core.js:1537
 msgid "No pricing tiers has been set"
 msgstr "Es wurden keine Preisstufen festgelegt"
+
+#: assets/js/app-health.js:81
+msgid "No problems found."
+msgstr "Keine Probleme gefunden."
 
 #: themes/default/templates/pages/client/purchases.php:25
 msgid "No purchases yet"
@@ -8672,7 +8718,7 @@ msgstr "Auf dieser Installation wurde noch kein Update ausgeführt."
 msgid "No user account exists."
 msgstr "Es existiert kein Benutzerkonto."
 
-#: src/FileSystem/Repository.php:259
+#: src/FileSystem/Repository.php:271
 #, php-format
 msgid "No valid slug can be made from \"%s\"."
 msgstr "Aus „%s“ lässt sich kein gültiger Slug bilden."
@@ -8681,7 +8727,7 @@ msgstr "Aus „%s“ lässt sich kein gültiger Slug bilden."
 msgid "No, Cancel"
 msgstr "Nein, abbrechen"
 
-#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/repository/view.php:442
+#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/repository/view.php:453
 msgid "None"
 msgstr "Keine"
 
@@ -8705,7 +8751,7 @@ msgstr "Keine registriert"
 msgid "None uploaded"
 msgstr "Nichts hochgeladen"
 
-#: themes/default/templates/pages/client/app.php:168
+#: themes/default/templates/pages/client/app.php:176
 msgid "None yet."
 msgstr "Noch keine."
 
@@ -8713,7 +8759,7 @@ msgstr "Noch keine."
 msgid "None. Every app type can be uploaded without a key."
 msgstr "Keine. Jeder App-Typ kann ohne Schlüssel hochgeladen werden."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1232
+#: src/Environments/Application/Web/HttpDispatcher.php:1241
 msgid "Not Allowed"
 msgstr "Nicht erlaubt"
 
@@ -8755,7 +8801,7 @@ msgstr "Wird nicht über die Befehlszeile geprüft; „Website-Zustand“ im Bro
 msgid "Not enabled"
 msgstr "Nicht aktiviert"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1233 themes/default/templates/pages/client/not-found.php:14
+#: src/Environments/Application/Web/HttpDispatcher.php:1242 themes/default/templates/pages/client/not-found.php:14
 msgid "Not found"
 msgstr "Nicht gefunden"
 
@@ -8779,7 +8825,7 @@ msgstr "Nicht gemeldet"
 msgid "Not set"
 msgstr "Nicht festgelegt"
 
-#: src/Background/BackgroundSetup.php:160 templates/admin/contents/repository/view.php:388
+#: src/Background/BackgroundSetup.php:160 templates/admin/contents/repository/view.php:399
 msgid "Not set up"
 msgstr "Nicht eingerichtet"
 
@@ -8851,7 +8897,7 @@ msgstr "Nichts verhindert die Installation von Updates."
 msgid "Nothing runs on its own. Update checks, security updates, license expiry, emails and clean-up wait until an administrator runs them from the Schedules and Queue Monitor pages."
 msgstr "Nichts läuft von selbst. Update-Prüfungen, Sicherheitsupdates, Lizenzabläufe, E-Mails und Bereinigung warten, bis ein Administrator sie über die Seiten „Zeitpläne“ und „Warteschlangenmonitor“ ausführt."
 
-#: src/Exceptions/AbstractErrorHandler.php:782
+#: src/Exceptions/AbstractErrorHandler.php:782 assets/js/app-health.js:35
 msgid "Notice"
 msgstr "Hinweis"
 
@@ -8891,7 +8937,7 @@ msgstr "Anzahl der Tage, Monate oder Jahre"
 msgid "Number of messages per page."
 msgstr "Anzahl der Nachrichten pro Seite."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:316
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:322
 msgid "Numbered in the order added; name a file screenshot-2 to give it that place."
 msgstr "In der Reihenfolge des Hinzufügens nummeriert; nennen Sie eine Datei screenshot-2, um ihr diesen Platz zu geben."
 
@@ -8903,7 +8949,7 @@ msgstr "Objekt"
 msgid "Occurred At"
 msgstr "Aufgetreten am"
 
-#: templates/admin/contents/repository/view.php:386
+#: templates/admin/contents/repository/view.php:397
 msgid "Off"
 msgstr "Aus"
 
@@ -8912,14 +8958,14 @@ msgid "Off on the command line (opcache.enable_cli=0), which is normal; open Sit
 msgstr "In der Befehlszeile aus (opcache.enable_cli=0), was normal ist; für Webanfragen „Website-Zustand“ im Browser öffnen"
 
 #. translators: %d: number of days the offer stays open.
-#: themes/default/templates/pages/client/app.php:312
+#: themes/default/templates/pages/client/app.php:320
 #, php-format
 msgid "Offer this app to another person or organization with an account here. It moves only if they accept within %d day; its files, pricing and licenses go with it, and licenses already issued stay valid."
 msgid_plural "Offer this app to another person or organization with an account here. It moves only if they accept within %d days; its files, pricing and licenses go with it, and licenses already issued stay valid."
 msgstr[0] "Bieten Sie diese App einer anderen Person oder Organisation mit Konto hier an. Sie wechselt nur, wenn das Angebot innerhalb von %d Tag angenommen wird; Dateien, Preise und Lizenzen gehen mit, bereits ausgestellte Lizenzen bleiben gültig."
 msgstr[1] "Bieten Sie diese App einer anderen Person oder Organisation mit Konto hier an. Sie wechselt nur, wenn das Angebot innerhalb von %d Tagen angenommen wird; Dateien, Preise und Lizenzen gehen mit, bereits ausgestellte Lizenzen bleiben gültig."
 
-#: themes/default/templates/pages/client/app.php:332
+#: themes/default/templates/pages/client/app.php:340
 msgid "Offer transfer"
 msgstr "Übertragung anbieten"
 
@@ -8936,7 +8982,7 @@ msgid "Offered by you"
 msgstr "Von Ihnen angeboten"
 
 #. translators: 1: who the app is offered to, 2: date.
-#: themes/default/templates/pages/client/app.php:299
+#: themes/default/templates/pages/client/app.php:307
 #, php-format
 msgid "Offered to %1$s until %2$s. The app stays yours unless they accept."
 msgstr "An %1$s angeboten bis %2$s. Die App bleibt Ihre, solange das Angebot nicht angenommen wird."
@@ -8945,7 +8991,7 @@ msgstr "An %1$s angeboten bis %2$s. Die App bleibt Ihre, solange das Angebot nic
 msgid "Offered to you"
 msgstr "Ihnen angeboten"
 
-#: templates/admin/contents/repository/view.php:384
+#: templates/admin/contents/repository/view.php:395
 msgid "On"
 msgstr "An"
 
@@ -8957,7 +9003,7 @@ msgstr "Erzeugen Sie auf einem beliebigen Computer mit PHP einen Schlüssel:"
 msgid "Once it is set up, its first run shows under Live status, usually within a few minutes."
 msgstr "Nach der Einrichtung erscheint der erste Lauf unter „Live-Status“, meist innerhalb weniger Minuten."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:317
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:323
 msgid "One image; delete the current one to upload another."
 msgstr "Ein Bild; löschen Sie das aktuelle, um ein anderes hochzuladen."
 
@@ -9223,12 +9269,12 @@ msgid "Overwrite"
 msgstr "Überschreiben"
 
 #. translators: %s: the owner's name.
-#: themes/default/templates/pages/client/app.php:294
+#: themes/default/templates/pages/client/app.php:302
 #, php-format
 msgid "Owned by %s."
 msgstr "Im Besitz von %s."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:808 src/Admin/ContentHandlers/RepositoryPage.php:655 templates/admin/contents/repository/view.php:441
+#: src/Admin/ContentHandlers/AccessControlPage.php:808 src/Admin/ContentHandlers/RepositoryPage.php:658 templates/admin/contents/repository/view.php:452
 msgid "Owner"
 msgstr "Inhaber"
 
@@ -9248,7 +9294,7 @@ msgstr "Inhabertyp"
 msgid "Owners"
 msgstr "Inhaber"
 
-#: themes/default/templates/pages/client/app.php:292
+#: themes/default/templates/pages/client/app.php:300
 msgid "Ownership"
 msgstr "Inhaberschaft"
 
@@ -9336,13 +9382,17 @@ msgstr "Paket-Downloads"
 msgid "Package signing key"
 msgstr "Paket-Signaturschlüssel"
 
-#: templates/admin/contents/repository/view.php:437
+#: templates/admin/contents/repository/view.php:448
 msgid "Package uploaded"
 msgstr "Paket hochgeladen"
 
 #: templates/admin/contents/system/signing-key.php:46
 msgid "Packages are not signed"
 msgstr "Pakete sind nicht signiert"
+
+#: src/HostedApps/AppHealth.php:389
+msgid "Packages are served unsigned: this installation has no signing key (SMLISER_ATTESTATION_SIGNING_KEY)."
+msgstr "Pakete werden unsigniert ausgeliefert: Diese Installation hat keinen Signaturschlüssel (SMLISER_ATTESTATION_SIGNING_KEY)."
 
 #: templates/admin/contents/system/signing-key.php:34
 msgid "Packages are signed"
@@ -9796,7 +9846,7 @@ msgstr "Port %d wird auf %s bereits verwendet."
 msgid "Postmark message stream ID. Defaults to \"outbound\" if not specified."
 msgstr "Postmark-Nachrichtenstrom-ID. Standardmäßig „outbound“, wenn nicht angegeben."
 
-#: src/FileSystem/Repository.php:942
+#: src/FileSystem/Repository.php:1001
 msgid "Potentially malicious content detected in the image."
 msgstr "Im Bild wurde potenziell schädlicher Inhalt erkannt."
 
@@ -9828,7 +9878,7 @@ msgstr "Formatiert (eingerückt)"
 msgid "Preview"
 msgstr "Vorschau"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:361
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:367
 msgid "Preview URL"
 msgstr "Vorschau-URL"
 
@@ -9889,7 +9939,7 @@ msgstr "Preisstufen"
 msgid "Pricing tier deleted successfully."
 msgstr "Preisstufe erfolgreich gelöscht."
 
-#: templates/admin/contents/repository/view.php:393
+#: templates/admin/contents/repository/view.php:404
 msgid "Pricing tiers"
 msgstr "Preisstufen"
 
@@ -9936,6 +9986,14 @@ msgstr "URL der Datenschutzerklärung"
 #: src/Cache/Adapters/MemcachedCacheAdapter.php:650 src/Cache/Adapters/RedisCacheAdapter.php:658
 msgid "Probe read returned unexpected data — the value was corrupted in transit."
 msgstr "Testlesen lieferte unerwartete Daten — der Wert wurde bei der Übertragung beschädigt."
+
+#: templates/admin/contents/repository/view.php:374
+msgid "Problems found in the app's stored files"
+msgstr "Probleme in den gespeicherten Dateien der App"
+
+#: themes/default/templates/pages/client/app.php:117
+msgid "Problems found in the app's stored files. Uploads are never blocked by them; fix them when you next publish."
+msgstr "Probleme in den gespeicherten Dateien der App. Sie blockieren nie einen Upload; beheben Sie sie bei der nächsten Veröffentlichung."
 
 #: templates/admin/contents/system/queues.php:105
 msgid "Process queue"
@@ -10018,11 +10076,11 @@ msgstr "Lizenzaktivitätsprotokolle bereinigen"
 msgid "Prune License Meta"
 msgstr "Lizenzmetadaten bereinigen"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:392
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:398
 msgid "Public Download URL"
 msgstr "Öffentliche Download-URL"
 
-#: templates/admin/contents/repository/view.php:477
+#: templates/admin/contents/repository/view.php:488
 msgid "Public download URL"
 msgstr "Öffentliche Download-URL"
 
@@ -10257,7 +10315,7 @@ msgstr "Empfohlen"
 msgid "Recommended: %s"
 msgstr "Empfohlen: %s"
 
-#: templates/admin/contents/repository/view.php:420
+#: templates/admin/contents/repository/view.php:431
 msgid "Record"
 msgstr "Datensatz"
 
@@ -10467,7 +10525,7 @@ msgstr "Diese Datei entfernen"
 msgid "Removes license activity log entries older than the configured retention window."
 msgstr "Entfernt Einträge des Lizenzaktivitätsprotokolls, die älter als der konfigurierte Aufbewahrungszeitraum sind."
 
-#: themes/default/templates/pages/client/app.php:254 themes/default/templates/pages/client/organization.php:136 assets/js/admin/repository-browser.js:740
+#: themes/default/templates/pages/client/app.php:262 themes/default/templates/pages/client/organization.php:136 assets/js/admin/repository-browser.js:740
 msgid "Rename"
 msgstr "Umbenennen"
 
@@ -10483,7 +10541,7 @@ msgstr "Artefakt umbenennen"
 msgid "Rename key"
 msgstr "Schlüssel umbenennen"
 
-#: themes/default/templates/pages/client/app.php:246
+#: themes/default/templates/pages/client/app.php:254
 msgid "Rename or replace"
 msgstr "Umbenennen oder ersetzen"
 
@@ -10516,11 +10574,11 @@ msgstr "Die Seiten eines PDF-Zahlungsbelegs als Bilder rendern, damit Prüfer ih
 msgid "Replace"
 msgstr "Ersetzen"
 
-#: themes/default/templates/pages/client/app.php:149
+#: themes/default/templates/pages/client/app.php:157
 msgid "Replace app.json"
 msgstr "app.json ersetzen"
 
-#: themes/default/templates/pages/client/app.php:264
+#: themes/default/templates/pages/client/app.php:272
 msgid "Replace file"
 msgstr "Datei ersetzen"
 
@@ -10559,7 +10617,7 @@ msgstr "Artefakt %s ersetzt."
 msgid "Replaced the package of version %s."
 msgstr "Paket der Version %s ersetzt."
 
-#: themes/default/templates/pages/client/app.php:151
+#: themes/default/templates/pages/client/app.php:159
 msgid "Replaces the app's manifest."
 msgstr "Ersetzt das Manifest der App."
 
@@ -10579,8 +10637,8 @@ msgstr "Bericht erstellt und kopiert. Fügen Sie ihn in Ihre Supportanfrage ein.
 msgid "Report generated. Press Ctrl+C (Cmd+C) to copy the selected text."
 msgstr "Bericht erstellt. Drücken Sie Strg+C (Cmd+C), um den markierten Text zu kopieren."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:85 src/Admin/ContentHandlers/RepositoryPage.php:146 src/Admin/ContentHandlers/RepositoryPage.php:147 src/Admin/ContentHandlers/RepositoryPage.php:190
-#: src/Admin/ContentHandlers/RepositoryPage.php:191 src/Admin/ContentHandlers/RepositoryPage.php:459 src/Admin/ContentHandlers/RepositoryPage.php:741 src/Admin/ContentHandlers/RepositoryPage.php:874
+#: src/Admin/ContentHandlers/RepositoryPage.php:86 src/Admin/ContentHandlers/RepositoryPage.php:147 src/Admin/ContentHandlers/RepositoryPage.php:148 src/Admin/ContentHandlers/RepositoryPage.php:191
+#: src/Admin/ContentHandlers/RepositoryPage.php:192 src/Admin/ContentHandlers/RepositoryPage.php:462 src/Admin/ContentHandlers/RepositoryPage.php:744 src/Admin/ContentHandlers/RepositoryPage.php:877
 #: src/HostedApps/ContentHandlers/RepositoryPages.php:112 templates/admin/contents/repository/index.php:28 templates/admin/contents/repository/index.php:29 templates/admin/contents/repository/upload.php:20
 #: themes/default/templates/pages/repository/app.php:30 themes/default/templates/pages/repository/downloads.php:25 themes/default/templates/partials/header.php:12
 msgid "Repository"
@@ -10693,7 +10751,7 @@ msgstr "Erforderlich: %s"
 msgid "Requirements"
 msgstr "Anforderungen"
 
-#: src/FileSystem/WPPluginRepository.php:238
+#: src/FileSystem/WPPluginRepository.php:245
 msgid "Requires PHP:"
 msgstr "Erfordert PHP:"
 
@@ -10701,7 +10759,7 @@ msgstr "Erfordert PHP:"
 msgid "Requires a license"
 msgstr "Erfordert eine Lizenz"
 
-#: src/FileSystem/WPPluginRepository.php:238
+#: src/FileSystem/WPPluginRepository.php:245
 msgid "Requires at least:"
 msgstr "Erfordert mindestens:"
 
@@ -10753,7 +10811,7 @@ msgstr "Ressourceninhaber"
 msgid "Resource owners are individual users or organizations that own or host resources in this repository."
 msgstr "Ressourceninhaber sind einzelne Benutzer oder Organisationen, die in diesem Repository Ressourcen besitzen oder hosten."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:358 themes/default/templates/pages/client/app.php:347
+#: src/Admin/ContentHandlers/RepositoryPage.php:361 themes/default/templates/pages/client/app.php:355
 msgid "Restore"
 msgstr "Wiederherstellen"
 
@@ -10762,7 +10820,7 @@ msgstr "Wiederherstellen"
 msgid "Restore %s"
 msgstr "%s wiederherstellen"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:470
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:478
 msgid "Restore the app from the trash to transfer it."
 msgstr "Stellen Sie die App aus dem Papierkorb wieder her, um sie zu übertragen."
 
@@ -11154,7 +11212,7 @@ msgstr "Lizenz speichern"
 msgid "Save Template"
 msgstr "Vorlage speichern"
 
-#: templates/admin/contents/accounts/access-control-form.php:312 templates/admin/contents/options/index.php:68 templates/admin/contents/options/routing.php:59 themes/default/templates/pages/client/app.php:154
+#: templates/admin/contents/accounts/access-control-form.php:312 templates/admin/contents/options/index.php:68 templates/admin/contents/options/routing.php:59 themes/default/templates/pages/client/app.php:162
 msgid "Save changes"
 msgstr "Änderungen speichern"
 
@@ -11301,7 +11359,7 @@ msgstr "Lizenzen durchsuchen"
 msgid "Search Messages"
 msgstr "Nachrichten durchsuchen"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:150 src/Admin/ContentHandlers/RepositoryPage.php:830 templates/admin/contents/repository/index.php:133
+#: src/Admin/ContentHandlers/RepositoryPage.php:151 src/Admin/ContentHandlers/RepositoryPage.php:833 templates/admin/contents/repository/index.php:133
 msgid "Search Repository"
 msgstr "Repository durchsuchen"
 
@@ -11482,7 +11540,7 @@ msgstr "Wählen Sie die zu löschenden Kaufanfragen aus."
 msgid "Selected file"
 msgstr "Ausgewählte Datei"
 
-#: templates/admin/contents/repository/view.php:381
+#: templates/admin/contents/repository/view.php:392
 msgid "Selling"
 msgstr "Verkauf"
 
@@ -12128,7 +12186,7 @@ msgstr "Sitemaps"
 msgid "Sites"
 msgstr "Websites"
 
-#: templates/admin/contents/repository/view.php:412
+#: templates/admin/contents/repository/view.php:423
 msgid "Sites activated"
 msgstr "Aktivierte Websites"
 
@@ -12240,7 +12298,7 @@ msgstr "Schlüssel alphabetisch sortieren"
 msgid "Source"
 msgstr "Herkunft"
 
-#: src/FileSystem/WPPluginRepository.php:238
+#: src/FileSystem/WPPluginRepository.php:245
 msgid "Stable tag:"
 msgstr "Stabiler Tag:"
 
@@ -12289,10 +12347,10 @@ msgid "Statistics"
 msgstr "Statistiken"
 
 #: src/Admin/ContentHandlers/AccessControlPage.php:242 src/Admin/ContentHandlers/AccessControlPage.php:384 src/Admin/ContentHandlers/AccessControlPage.php:519 src/Admin/ContentHandlers/AccessControlPage.php:685
-#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:399 src/Admin/ContentHandlers/RepositoryPage.php:670 templates/admin/contents/accounts/owners.php:55
+#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:399 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/owners.php:55
 #: templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59 templates/admin/contents/options/email/templates.php:100
 #: templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144 themes/default/templates/pages/client/app-license.php:129
-#: themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:339 themes/default/templates/pages/client/app.php:365 themes/default/templates/pages/client/licenses.php:41
+#: themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:347 themes/default/templates/pages/client/app.php:373 themes/default/templates/pages/client/licenses.php:41
 #: themes/default/templates/pages/client/organizations.php:75
 msgid "Status"
 msgstr "Status"
@@ -12310,7 +12368,7 @@ msgstr "Status aktualisiert."
 msgid "Status:"
 msgstr "Status:"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:89
+#: src/Admin/ContentHandlers/RepositoryPage.php:90
 #, php-format
 msgid "Status: %s"
 msgstr "Status: %s"
@@ -12500,7 +12558,7 @@ msgstr "Erfolgreich authentifiziert."
 msgid "Sucessfully deleted."
 msgstr "Erfolgreich gelöscht."
 
-#: templates/admin/contents/repository/view.php:472 themes/default/templates/pages/repository/app.php:73
+#: templates/admin/contents/repository/view.php:483 themes/default/templates/pages/repository/app.php:73
 msgid "Support"
 msgstr "Support"
 
@@ -12512,7 +12570,7 @@ msgstr "Support-E-Mail"
 msgid "Support Report"
 msgstr "Supportbericht"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:371 templates/admin/contents/repository/edit-generic.php:14 templates/admin/contents/repository/edit-software.php:20
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:377 templates/admin/contents/repository/edit-generic.php:14 templates/admin/contents/repository/edit-software.php:20
 msgid "Support URL"
 msgstr "Support-URL"
 
@@ -12544,7 +12602,7 @@ msgstr "Schalten Sie den Wartungsmodus vor einer Datenbanksicherung oder einem I
 msgid "Switch maintenance on"
 msgstr "Wartungsmodus einschalten"
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:88
+#: src/ClientDashboard/ActionHandlers/AppActions.php:108
 msgid "Switch to an account or organization that can host apps first."
 msgstr "Wechseln Sie zuerst zu einem Konto oder einer Organisation, die Apps hosten kann."
 
@@ -12695,7 +12753,7 @@ msgstr "Test bestanden"
 msgid "Tested WordPress Version"
 msgstr "Getestete WordPress-Version"
 
-#: src/FileSystem/WPPluginRepository.php:238
+#: src/FileSystem/WPPluginRepository.php:245
 msgid "Tested up to:"
 msgstr "Getestet bis:"
 
@@ -12882,7 +12940,7 @@ msgstr "%s „%s“ konnte nicht in den Papierkorb verschoben werden."
 msgid "The %s \"%s\" could not be renamed to \"%s\"."
 msgstr "%s „%s“ konnte nicht in „%s“ umbenannt werden."
 
-#: src/FileSystem/Repository.php:772 src/FileSystem/Repository.php:844 src/Monetization/Controller.php:314
+#: src/FileSystem/Repository.php:831 src/FileSystem/Repository.php:903 src/Monetization/Controller.php:314
 #, php-format
 msgid "The %s \"%s\" does not exist."
 msgstr "%s „%s“ existiert nicht."
@@ -13211,6 +13269,12 @@ msgstr "Das aktive Theme „%s“ kann nicht verwendet werden, daher stellt das 
 msgid "The app already belongs to this owner. Choose someone else."
 msgstr "Die App gehört bereits diesem Inhaber. Wählen Sie jemand anderen."
 
+#. translators: %s: error message
+#: assets/js/app-health.js:129
+#, javascript-format
+msgid "The app could not be checked: %s"
+msgstr "Die App konnte nicht geprüft werden: %s"
+
 #: src/HostedApps/HostedApplicationService.php:533
 msgid "The app could not be deleted. Please try again."
 msgstr "Die App konnte nicht gelöscht werden. Bitte versuchen Sie es erneut."
@@ -13222,6 +13286,22 @@ msgstr "Die App wurde nicht gefunden."
 #: src/HostedApps/Transfers/DatabaseAppTransferRepository.php:185
 msgid "The app could not be saved."
 msgstr "Die App konnte nicht gespeichert werden."
+
+#: src/HostedApps/AppHealth.php:525
+msgid "The app has no icon; the repository and update screens show a placeholder. Upload one under Images."
+msgstr "Die App hat kein Symbol; Repository- und Update-Ansichten zeigen einen Platzhalter. Laden Sie eines unter „Bilder“ hoch."
+
+#: src/HostedApps/AppHealth.php:299
+msgid "The app has no version. Set it in the app.json editor; it can be set once without a new package."
+msgstr "Die App hat keine Version. Legen Sie sie im app.json-Editor fest; sie kann einmal ohne neues Paket gesetzt werden."
+
+#: src/HostedApps/AppHealth.php:298
+msgid "The app has no version: its package does not state one. Upload a package that does."
+msgstr "Die App hat keine Version: Ihr Paket gibt keine an. Laden Sie ein Paket hoch, das eine angibt."
+
+#: src/HostedApps/AppHealth.php:101
+msgid "The app is in the trash, so its files were not checked. Restore it to check them."
+msgstr "Die App ist im Papierkorb, daher wurden ihre Dateien nicht geprüft. Stellen Sie sie wieder her, um sie zu prüfen."
 
 #: src/ClientDashboard/ActionHandlers/AppTransferActions.php:122
 msgid "The app is now yours."
@@ -13255,11 +13335,19 @@ msgstr "Der App-Typ „%s“ wird nicht unterstützt."
 msgid "The app's address on this site is made from it. Only an administrator can change the address later."
 msgstr "Daraus wird die Adresse der App auf dieser Website gebildet. Nur ein Administrator kann die Adresse später ändern."
 
+#: src/HostedApps/AppHealth.php:114
+msgid "The app's folder is missing from the repository. Upload its package again to restore it."
+msgstr "Der Ordner der App fehlt im Repository. Laden Sie ihr Paket erneut hoch, um ihn wiederherzustellen."
+
+#: src/HostedApps/AppHealth.php:352
+msgid "The app.json file is missing or is not valid JSON. Save the app once to rebuild it."
+msgstr "Die Datei app.json fehlt oder ist kein gültiges JSON. Speichern Sie die App einmal, um sie neu zu erstellen."
+
 #: src/HostedApps/HostingController.php:79
 msgid "The app_type parameter is required."
 msgstr "Der Parameter app_type ist erforderlich."
 
-#: src/FileSystem/Repository.php:252
+#: src/FileSystem/Repository.php:264
 msgid "The application archive file must be in ZIP format."
 msgstr "Das Anwendungsarchiv muss im ZIP-Format vorliegen."
 
@@ -13295,17 +13383,23 @@ msgstr "Die Anwendungsversion. Bei WordPress-Plugins und -Themes wird die Versio
 msgid "The apps you host here, for whoever you act for."
 msgstr "Die Apps, die Sie hier hosten, für die Partei, für die Sie handeln."
 
-#: src/FileSystem/Repository.php:1121 src/RESTAPI/Handlers/HostedApps.php:681
+#: src/FileSystem/Repository.php:1180 src/RESTAPI/Handlers/HostedApps.php:681
 #, php-format
 msgid "The artifact \"%s\" does not exist."
 msgstr "Das Artefakt „%s“ existiert nicht."
 
-#: src/FileSystem/Repository.php:1271
+#. translators: 1: artifact name, 2: checksums file name
+#: src/HostedApps/AppHealth.php:464
+#, php-format
+msgid "The artifact %1$s does not match its checksum in %2$s, so verifying clients refuse it. Upload the right file or new checksums."
+msgstr "Das Artefakt %1$s stimmt nicht mit seiner Prüfsumme in %2$s überein, daher lehnen prüfende Clients es ab. Laden Sie die richtige Datei oder neue Prüfsummen hoch."
+
+#: src/FileSystem/Repository.php:1330
 #, php-format
 msgid "The artifact file \"%s\" does not exist."
 msgstr "Die Artefaktdatei „%s“ existiert nicht."
 
-#: src/FileSystem/Repository.php:1175
+#: src/FileSystem/Repository.php:1234
 #, php-format
 msgid "The artifact file with name \"%s\" cannot be renamed to \"%s\" because it does not exist."
 msgstr "Die Artefaktdatei „%s“ kann nicht in „%s“ umbenannt werden, da sie nicht existiert."
@@ -13326,7 +13420,7 @@ msgstr "Der Dateiname des Artefakts ist erforderlich."
 msgid "The artifact filename must not contain directory separators."
 msgstr "Der Dateiname des Artefakts darf keine Verzeichnistrenner enthalten."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:297
+#: src/ClientDashboard/ActionHandlers/AppActions.php:317
 msgid "The artifact is deleted."
 msgstr "Das Artefakt wurde gelöscht."
 
@@ -13334,15 +13428,15 @@ msgstr "Das Artefakt wurde gelöscht."
 msgid "The artifact is saved under this exact name, extension included (e.g. \"my-app-1.0.0.zip.sha256\"). Leave it empty to use the uploaded file's name. Unsafe characters are sanitized, e.g. \"my artifact.zip\" becomes \"my-artifact.zip\"."
 msgstr "Das Artefakt wird unter genau diesem Namen samt Endung gespeichert (z. B. „my-app-1.0.0.zip.sha256“). Leer lassen, um den Namen der hochgeladenen Datei zu verwenden. Unsichere Zeichen werden bereinigt, z. B. wird „my artifact.zip“ zu „my-artifact.zip“."
 
-#: themes/default/templates/pages/client/app.php:280
+#: themes/default/templates/pages/client/app.php:288
 msgid "The artifact is saved under this exact name, extension included. Leave it empty to use the uploaded file's name."
 msgstr "Das Artefakt wird genau unter diesem Namen gespeichert, einschließlich Erweiterung. Leer lassen, um den Namen der hochgeladenen Datei zu verwenden."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:277
+#: src/ClientDashboard/ActionHandlers/AppActions.php:297
 msgid "The artifact is saved."
 msgstr "Das Artefakt wurde gespeichert."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:252
+#: src/ClientDashboard/ActionHandlers/AppActions.php:272
 msgid "The artifact is uploaded."
 msgstr "Das Artefakt wurde hochgeladen."
 
@@ -13361,6 +13455,14 @@ msgstr "Der Artefaktname darf keine Verzeichnistrenner enthalten."
 #: src/Exceptions/FileRequestException.php:45
 msgid "The associated repository/filesystem for this application type is not available."
 msgstr "Das zugehörige Repository/Dateisystem für diesen Anwendungstyp ist nicht verfügbar."
+
+#: src/HostedApps/AppHealth.php:399
+msgid "The attestation names another app or file, so clients refuse the package. Upload the package again to sign it."
+msgstr "Die Bestätigung nennt eine andere App oder Datei, daher lehnen Clients das Paket ab. Laden Sie das Paket erneut hoch, um es zu signieren."
+
+#: src/HostedApps/AppHealth.php:422
+msgid "The attestation was not signed with this installation's current key (was the key changed?). Clients that pin the current key refuse it. Upload the package again to sign it."
+msgstr "Die Bestätigung wurde nicht mit dem aktuellen Schlüssel dieser Installation signiert (wurde der Schlüssel geändert?). Clients, die den aktuellen Schlüssel festlegen, lehnen sie ab. Laden Sie das Paket erneut hoch, um es zu signieren."
 
 #: src/Exceptions/FileRequestException.php:118
 msgid "The authenticated user does not have permission to access this resource."
@@ -13703,7 +13805,7 @@ msgstr "Die Erweiterung „%s“ erfordert App-Version %s oder neuer; diese ist 
 msgid "The extension \"%s\" was removed."
 msgstr "Die Erweiterung „%s“ wurde entfernt."
 
-#: src/FileSystem/Repository.php:928
+#: src/FileSystem/Repository.php:987
 msgid "The extension for the for this image could not be trusted."
 msgstr "Der Dateiendung dieses Bildes kann nicht vertraut werden."
 
@@ -14000,13 +14102,29 @@ msgstr "Die E-Mail-Adresse des Lizenznehmers ist erforderlich."
 msgid "The log directory %s could not be created."
 msgstr "Das Protokollverzeichnis %s konnte nicht erstellt werden."
 
-#: src/FileSystem/Repository.php:1277
+#: src/FileSystem/Repository.php:1336
 msgid "The main application package cannot be deleted as an artifact."
 msgstr "Das Hauptpaket der Anwendung kann nicht als Artefakt gelöscht werden."
 
-#: src/FileSystem/Repository.php:1182
+#: src/FileSystem/Repository.php:1241
 msgid "The main application package cannot be renamed as an artifact."
 msgstr "Das Hauptpaket der Anwendung kann nicht als Artefakt umbenannt werden."
+
+#: src/HostedApps/AppHealth.php:122
+msgid "The main package (the app's ZIP file) is missing, so the app cannot be downloaded or updated. Upload it again."
+msgstr "Das Hauptpaket (die ZIP-Datei der App) fehlt, daher kann die App weder heruntergeladen noch aktualisiert werden. Laden Sie es erneut hoch."
+
+#: src/HostedApps/AppHealth.php:129
+msgid "The main package cannot be opened as a ZIP file. Upload it again."
+msgstr "Das Hauptpaket kann nicht als ZIP-Datei geöffnet werden. Laden Sie es erneut hoch."
+
+#: src/HostedApps/AppHealth.php:406
+msgid "The main package does not match its attestation: it changed after it was signed, so clients refuse it. Upload the package again."
+msgstr "Das Hauptpaket stimmt nicht mit seiner Bestätigung überein: Es wurde nach dem Signieren geändert, daher lehnen Clients es ab. Laden Sie das Paket erneut hoch."
+
+#: src/HostedApps/AppHealth.php:379
+msgid "The main package has no attestation (signed checksums), so clients cannot verify it. Upload the package again to sign it."
+msgstr "Das Hauptpaket hat keine Bestätigung (signierte Prüfsummen), daher können Clients es nicht prüfen. Laden Sie das Paket erneut hoch, um es zu signieren."
 
 #: src/Environments/Application/Modules/ModuleInstaller.php:918
 #, php-format
@@ -14123,7 +14241,7 @@ msgstr "Das Modul-Release stammt nicht aus release()."
 msgid "The name can be at most %d characters long."
 msgstr "Der Name darf höchstens %d Zeichen lang sein."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:598
+#: src/Admin/ContentHandlers/RepositoryPage.php:601
 msgid "The name of the application"
 msgstr "Der Name der Anwendung"
 
@@ -14151,7 +14269,7 @@ msgstr "Der Namespace „%s“ der Erweiterung „%s“ ist für die App reservi
 msgid "The new email address is not valid."
 msgstr "Die neue E-Mail-Adresse ist ungültig."
 
-#: src/FileSystem/Repository.php:244
+#: src/FileSystem/Repository.php:256
 msgid "The new filename cannot be empty."
 msgstr "Der neue Dateiname darf nicht leer sein."
 
@@ -14229,7 +14347,7 @@ msgstr "Das Paket konnte nicht neu angeordnet werden: Eine Datei konnte nicht hi
 msgid "The package could not be rearranged: a file could not be read."
 msgstr "Das Paket konnte nicht neu angeordnet werden: Eine Datei konnte nicht gelesen werden."
 
-#: src/FileSystem/Repository.php:323
+#: src/FileSystem/Repository.php:335
 msgid "The package could not be rearranged: no temporary folder is available."
 msgstr "Das Paket konnte nicht neu angeordnet werden: Es ist kein temporärer Ordner verfügbar."
 
@@ -14331,7 +14449,7 @@ msgstr "Das Paket wurde für „%s“ erstellt, das diese Installation nicht aus
 msgid "The package was downloaded from {{package_source}} and verified before it was installed."
 msgstr "Das Paket wurde von {{package_source}} heruntergeladen und vor der Installation überprüft."
 
-#: src/FileSystem/Repository.php:384
+#: src/FileSystem/Repository.php:396
 #, php-format
 msgid "The package was stored but its attestation could not be updated: %s"
 msgstr "Das Paket wurde gespeichert, aber seine Bestätigung konnte nicht aktualisiert werden: %s"
@@ -14339,6 +14457,12 @@ msgstr "Das Paket wurde gespeichert, aber seine Bestätigung konnte nicht aktual
 #: assets/js/admin/modules.js:297
 msgid "The package will be installed even if its signature is missing or invalid. Continue only for a package you built or received directly."
 msgstr "Das Paket wird installiert, auch wenn seine Signatur fehlt oder ungültig ist. Fahren Sie nur bei einem Paket fort, das Sie selbst erstellt oder direkt erhalten haben."
+
+#. translators: 1: file name in the package, e.g. readme.txt, 2: version stated there, 3: the app's version
+#: src/HostedApps/AppHealth.php:309
+#, php-format
+msgid "The package's %1$s says version %2$s, but the app is published as version %3$s. Update clients compare against %3$s."
+msgstr "Die Datei %1$s im Paket nennt Version %2$s, aber die App ist als Version %3$s veröffentlicht. Update-Clients vergleichen mit %3$s."
 
 #: src/Core/Pdf/PdfRasterizer.php:163
 msgid "The page directory could not be created."
@@ -14391,7 +14515,7 @@ msgstr "Bitte geben Sie den fehlenden Anfrageparameter an."
 msgid "The please provide the required file."
 msgstr "Bitte stellen Sie die erforderliche Datei bereit."
 
-#: src/FileSystem/WPPluginRepository.php:51
+#: src/FileSystem/WPPluginRepository.php:58
 msgid "The plugin ZIP file must contain a readme.txt file."
 msgstr "Die Plugin-ZIP-Datei muss eine readme.txt enthalten."
 
@@ -14616,6 +14740,10 @@ msgstr "Die Weiterleitungen endeten nicht auf einer Seite. Prüfen Sie, ob eine 
 msgid "The report could not be built."
 msgstr "Der Bericht konnte nicht erstellt werden."
 
+#: assets/js/app-health.js:109
+msgid "The report could not be loaded."
+msgstr "Der Bericht konnte nicht geladen werden."
+
 #: src/Exceptions/RequestException.php:39
 msgid "The request body could not be parsed as valid JSON."
 msgstr "Der Anfragetext konnte nicht als gültiges JSON gelesen werden."
@@ -14648,7 +14776,7 @@ msgstr "Die Anfrage ist fehlgeschlagen. Bitte versuchen Sie es erneut."
 msgid "The request format or parameters provided are improperly structured."
 msgstr "Format oder Parameter der Anfrage sind fehlerhaft aufgebaut."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1227
+#: src/Environments/Application/Web/HttpDispatcher.php:1236
 msgid "The request method is not allowed on this server."
 msgstr "Die Anfragemethode ist auf diesem Server nicht erlaubt."
 
@@ -14700,13 +14828,19 @@ msgstr "Die angeforderte Anwendung hat nichts zum Herunterladen."
 msgid "The requested range cannot be satisfied."
 msgstr "Der angeforderte Bereich kann nicht erfüllt werden."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1228 themes/default/templates/pages/errors/404.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1237 themes/default/templates/pages/errors/404.php:15
 msgid "The requested resource could not be found."
 msgstr "Die angeforderte Ressource wurde nicht gefunden."
 
 #: src/Exceptions/RequestException.php:135
 msgid "The requested resource could not be located."
 msgstr "Die angeforderte Ressource konnte nicht gefunden werden."
+
+#. translators: %s: file name, e.g. readme.txt
+#: src/HostedApps/AppHealth.php:333
+#, php-format
+msgid "The required file %s is missing, so the app's details cannot be read from it. Upload a package that contains it."
+msgstr "Die erforderliche Datei %s fehlt, daher können die Angaben der App nicht daraus gelesen werden. Laden Sie ein Paket hoch, das sie enthält."
 
 #: src/Exceptions/RequestException.php:150
 msgid "The resource owner does not exist."
@@ -14825,6 +14959,16 @@ msgstr "Die Einstellung konnte nicht gespeichert werden."
 msgid "The sign-in code could not be sent. Please try again."
 msgstr "Der Anmeldecode konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
 
+#. translators: 1: signature file name, 2: checksums file name
+#: src/HostedApps/AppHealth.php:445
+#, php-format
+msgid "The signature %1$s has no checksums file %2$s to sign. Upload it, or delete the signature."
+msgstr "Zur Signatur %1$s gibt es keine Prüfsummendatei %2$s. Laden Sie sie hoch oder löschen Sie die Signatur."
+
+#: src/HostedApps/AppHealth.php:384
+msgid "The signing key (SMLISER_ATTESTATION_SIGNING_KEY) is not a valid Ed25519 secret key, so packages are not signed. Fix it in .env."
+msgstr "Der Signaturschlüssel (SMLISER_ATTESTATION_SIGNING_KEY) ist kein gültiger geheimer Ed25519-Schlüssel, daher werden Pakete nicht signiert. Korrigieren Sie ihn in .env."
+
 #: templates/admin/contents/system/signing-key.php:40
 msgid "The signing key is not valid"
 msgstr "Der Signaturschlüssel ist ungültig"
@@ -14884,7 +15028,7 @@ msgstr "Das Website-Geheimnis ist für diese Domain ungültig."
 msgid "The sites this license is activated on. To free a site, ask the app's owner."
 msgstr "Die Websites, auf denen diese Lizenz aktiviert ist. Um eine Website freizugeben, wenden Sie sich an den Eigentümer der App."
 
-#: src/FileSystem/Repository.php:279
+#: src/FileSystem/Repository.php:291
 #, php-format
 msgid "The slug \"%s\" belongs to a %s in the trash. Restore or permanently delete it, or change the %s name and try again."
 msgstr "Der Slug „%s“ gehört zu einem %s im Papierkorb. Stellen Sie ihn wieder her oder löschen Sie ihn endgültig, oder ändern Sie den Namen von %s und versuchen Sie es erneut."
@@ -14894,7 +15038,7 @@ msgstr "Der Slug „%s“ gehört zu einem %s im Papierkorb. Stellen Sie ihn wie
 msgid "The slug \"%s\" cannot be used to store this %s."
 msgstr "Der Slug „%s“ kann nicht zum Speichern dieses %s verwendet werden."
 
-#: src/FileSystem/Repository.php:265
+#: src/FileSystem/Repository.php:277
 #, php-format
 msgid "The slug \"%s\" is not available, you can change the %s name and try again."
 msgstr "Der Slug „%s“ ist nicht verfügbar; Sie können den Namen von %s ändern und es erneut versuchen."
@@ -14960,7 +15104,7 @@ msgstr "Der angegebene Status ist nicht erlaubt."
 msgid "The system was unable to connect to the database after 3 consecutive attempts."
 msgstr "Das System konnte nach 3 aufeinanderfolgenden Versuchen keine Verbindung zur Datenbank herstellen."
 
-#: src/FileSystem/Repository.php:248
+#: src/FileSystem/Repository.php:260
 msgid "The temporary file is not valid."
 msgstr "Die temporäre Datei ist ungültig."
 
@@ -15032,7 +15176,7 @@ msgstr "Der Theme-Slug „%s“ passt nicht zu seinem Ordner „%s“."
 msgid "The theme slug \"%s\" is invalid: use lowercase letters, digits and hyphens."
 msgstr "Der Theme-Slug „%s“ ist ungültig: Verwenden Sie Kleinbuchstaben, Ziffern und Bindestriche."
 
-#: src/FileSystem/WPThemeRepository.php:49
+#: src/FileSystem/WPThemeRepository.php:56
 msgid "The theme zip file must contain a style.css file"
 msgstr "Die ZIP-Datei des Themes muss eine style.css enthalten"
 
@@ -15202,7 +15346,7 @@ msgstr "Die hochgeladene oder angeforderte Datei hat eine nicht unterstützte od
 msgid "The uploaded package could not be stored; check the permissions of the storage folder."
 msgstr "Das hochgeladene Paket konnte nicht gespeichert werden; prüfen Sie die Berechtigungen des Speicherordners."
 
-#: src/FileSystem/SoftwareRepository.php:47
+#: src/FileSystem/SoftwareRepository.php:54
 msgid "The uploaded software ZIP file is missing the required readme.md file."
 msgstr "In der hochgeladenen Software-ZIP-Datei fehlt die erforderliche readme.md."
 
@@ -15235,7 +15379,7 @@ msgstr "Der Bestätigungscode ist ungültig oder abgelaufen."
 msgid "The version of \"%s\" changes only with a new package. Upload the ZIP of version %s to change it from %s."
 msgstr "Die Version von „%s“ ändert sich nur mit einem neuen Paket. Laden Sie die ZIP-Datei von Version %s hoch, um sie von %s zu ändern."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:704 themes/default/templates/pages/client/app-new.php:38
+#: src/Admin/ContentHandlers/RepositoryPage.php:707 themes/default/templates/pages/client/app-new.php:38
 msgid "The version of the package you are uploading, e.g. 1.0.0. Later versions come with new packages."
 msgstr "Die Version des Pakets, das Sie hochladen, z. B. 1.0.0. Spätere Versionen kommen mit neuen Paketen."
 
@@ -15392,7 +15536,7 @@ msgstr "Diese Datensätze werden nach %d Tagen automatisch bereinigt"
 msgid "They get an email with a link to join, valid for 48 hours. Someone without an account can create one from the link."
 msgstr "Sie erhalten eine E-Mail mit einem Beitrittslink, der 48 Stunden gültig ist. Wer kein Konto hat, kann über den Link eines erstellen."
 
-#: themes/default/templates/pages/client/app.php:326
+#: themes/default/templates/pages/client/app.php:334
 msgid "They must already have an account or organization here."
 msgstr "Der Empfänger muss hier bereits ein Konto oder eine Organisation haben."
 
@@ -15406,7 +15550,7 @@ msgstr "Dieses %s hat kein Paket."
 msgid "This %s is in the trash. Restore it before renaming it."
 msgstr "Dieses %s ist im Papierkorb. Stellen Sie es wieder her, bevor Sie es umbenennen."
 
-#: src/FileSystem/Repository.php:274
+#: src/FileSystem/Repository.php:286
 #, php-format
 msgid "This %s is in the trash. Restore it before uploading a new version."
 msgstr "Dieses %s ist im Papierkorb. Stellen Sie es wieder her, bevor Sie eine neue Version hochladen."
@@ -15437,11 +15581,12 @@ msgstr "Für diese App gibt es bereits eine ausstehende Übertragung. Stornieren
 msgid "This app does not exist in the repository <a href=\"%s\">Back</a>"
 msgstr "Diese App existiert nicht im Repository <a href=\"%s\">Zurück</a>"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:294
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:300
 msgid "This app does not exist, or it belongs to someone else. Switch to its owner to manage it."
 msgstr "Diese App existiert nicht oder gehört jemand anderem. Wechseln Sie zu ihrem Inhaber, um sie zu verwalten."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:383 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/HostedApps/HostingController.php:966 src/HostedApps/Transfers/AppTransferService.php:579
+#: src/ClientDashboard/ActionHandlers/AppActions.php:403 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/HostedApps/HostingController.php:966 src/HostedApps/HostingController.php:1063
+#: src/HostedApps/Transfers/AppTransferService.php:579
 msgid "This app does not exist."
 msgstr "Diese App existiert nicht."
 
@@ -15545,7 +15690,7 @@ msgstr "Diese Datei ist für eine Vorschau zu groß. Laden Sie sie stattdessen h
 msgid "This file type is not shown here. Download it to open it."
 msgstr "Dieser Dateityp wird hier nicht angezeigt. Laden Sie die Datei herunter, um sie zu öffnen."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:178
+#: src/Admin/ContentHandlers/RepositoryPage.php:179
 msgid "This hosted app type is not registered."
 msgstr "Dieser Typ gehosteter Apps ist nicht registriert."
 
@@ -16051,7 +16196,7 @@ msgstr "Transaktions-ID"
 msgid "Transfer hosted applications to another owner"
 msgstr "Gehostete Anwendungen an einen anderen Inhaber übertragen"
 
-#: themes/default/templates/pages/client/app.php:317
+#: themes/default/templates/pages/client/app.php:325
 msgid "Transfer to"
 msgstr "Übertragen an"
 
@@ -16102,6 +16247,10 @@ msgstr "Wartungsmodus einschalten"
 #: assets/js/admin/maintenance.js:49
 msgid "Turn on"
 msgstr "Einschalten"
+
+#: templates/admin/contents/repository/view.php:378 themes/default/templates/pages/client/app.php:119
+msgid "Turn on JavaScript to check this app's files."
+msgstr "Aktivieren Sie JavaScript, um die Dateien dieser App zu prüfen."
 
 #: src/Email/Templates/Security/TwoFactorDisabledEmail.php:59
 msgid "Two-Factor Authentication Disabled"
@@ -16644,7 +16793,7 @@ msgstr "Updates können nicht installiert werden: "
 msgid "Updating preview..."
 msgstr "Vorschau wird aktualisiert..."
 
-#: src/FileSystem/WPPluginRepository.php:230
+#: src/FileSystem/WPPluginRepository.php:237
 msgid "Upgrade Notice"
 msgstr "Upgrade-Hinweis"
 
@@ -16652,7 +16801,7 @@ msgstr "Upgrade-Hinweis"
 msgid "Upgrade successful!"
 msgstr "Upgrade erfolgreich!"
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:195 themes/default/templates/pages/client/app-new.php:56
+#: src/ClientDashboard/ActionHandlers/AppActions.php:215 themes/default/templates/pages/client/app-new.php:56
 msgid "Upload"
 msgstr "Hochladen"
 
@@ -16681,16 +16830,16 @@ msgstr "Favicon hochladen"
 msgid "Upload Image"
 msgstr "Bild hochladen"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:156 src/Admin/ContentHandlers/RepositoryPage.php:470 templates/admin/contents/repository/index.php:47
+#: src/Admin/ContentHandlers/RepositoryPage.php:157 src/Admin/ContentHandlers/RepositoryPage.php:473 templates/admin/contents/repository/index.php:47
 msgid "Upload New"
 msgstr "Neu hochladen"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:185
+#: src/Admin/ContentHandlers/RepositoryPage.php:186
 #, php-format
 msgid "Upload New %s"
 msgstr "Neues %s hochladen"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:155 src/Admin/ContentHandlers/RepositoryPage.php:469 templates/admin/contents/repository/index.php:46
+#: src/Admin/ContentHandlers/RepositoryPage.php:156 src/Admin/ContentHandlers/RepositoryPage.php:472 templates/admin/contents/repository/index.php:46
 msgid "Upload New Application"
 msgstr "Neue Anwendung hochladen"
 
@@ -16698,7 +16847,7 @@ msgstr "Neue Anwendung hochladen"
 msgid "Upload a Hosted App"
 msgstr "Gehostete App hochladen"
 
-#: themes/default/templates/pages/client/app.php:118
+#: themes/default/templates/pages/client/app.php:126
 msgid "Upload a new zip file to publish a new version; its version and requirements are read from the package."
 msgstr "Laden Sie eine neue ZIP-Datei hoch, um eine neue Version zu veröffentlichen; Version und Anforderungen werden aus dem Paket gelesen."
 
@@ -16710,7 +16859,7 @@ msgstr "Laden Sie ein Plugin, Theme oder Softwarepaket hoch, um es hier zu hoste
 msgid "Upload a theme"
 msgstr "Theme hochladen"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:108 themes/default/templates/pages/client/apps.php:28
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:113 themes/default/templates/pages/client/apps.php:28
 msgid "Upload an app"
 msgstr "App hochladen"
 
@@ -16727,7 +16876,7 @@ msgid "Upload and install"
 msgstr "Hochladen und installieren"
 
 #. translators: %s: app type in the plural, e.g. "Desktop Apps".
-#: src/Admin/ContentHandlers/RepositoryPage.php:563
+#: src/Admin/ContentHandlers/RepositoryPage.php:566
 #, php-format
 msgid "Upload and manage %s."
 msgstr "%s hochladen und verwalten."
@@ -16793,7 +16942,7 @@ msgstr "Themes für WordPress-Websites hochladen."
 msgid "Upload to repository"
 msgstr "Ins Repository hochladen"
 
-#: src/FileSystem/Repository.php:784
+#: src/FileSystem/Repository.php:843
 msgid "Upload was not success."
 msgstr "Das Hochladen war nicht erfolgreich."
 
@@ -16810,7 +16959,7 @@ msgstr "Hochgeladen"
 msgid "Uploaded %s assets."
 msgstr "%s Ressourcen hochgeladen."
 
-#: src/FileSystem/PackageNormalizer.php:67 src/FileSystem/Repository.php:400
+#: src/FileSystem/PackageNormalizer.php:67 src/FileSystem/Repository.php:412
 msgid "Uploaded ZIP could not be opened."
 msgstr "Die hochgeladene ZIP-Datei konnte nicht geöffnet werden."
 
@@ -16840,7 +16989,7 @@ msgstr "Version %1$s hochgeladen (vorher %2$s)."
 msgid "Uptime"
 msgstr "Betriebszeit"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:613
+#: src/Admin/ContentHandlers/RepositoryPage.php:616
 #, php-format
 msgid "Use %s file to edit %s version"
 msgstr "Verwenden Sie die Datei %s, um die Version von %s zu bearbeiten"
@@ -17062,7 +17211,7 @@ msgstr "Bestätigen Sie Ihre E-Mail-Adresse, %s. Damit gekaufte Lizenzen werden 
 msgid "Verify your sign-in"
 msgstr "Bestätigen Sie Ihre Anmeldung"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:612 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/repository/index.php:147
+#: src/Admin/ContentHandlers/RepositoryPage.php:615 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/repository/index.php:147
 #: templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app-new.php:36 themes/default/templates/pages/client/app.php:56 themes/default/templates/pages/repository/app.php:118
 msgid "Version"
 msgstr "Version"
@@ -17189,7 +17338,7 @@ msgstr "Version {{new_version}} von {{product_name}} ist verfügbar."
 msgid "Version:"
 msgstr "Version:"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:771 templates/admin/contents/system/queues.php:191 templates/admin/contents/system/queues.php:219 themes/default/templates/pages/client/overview.php:53
+#: src/Admin/ContentHandlers/RepositoryPage.php:774 templates/admin/contents/system/queues.php:191 templates/admin/contents/system/queues.php:219 themes/default/templates/pages/client/overview.php:53
 #: assets/js/admin/repository-browser.js:726
 msgid "View"
 msgstr "Ansehen"
@@ -17203,8 +17352,8 @@ msgstr "%s in voller Größe ansehen"
 msgid "View Activity Logs"
 msgstr "Aktivitätsprotokolle ansehen"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:234 src/Admin/ContentHandlers/RepositoryPage.php:235 src/Admin/ContentHandlers/RepositoryPage.php:288 src/Admin/ContentHandlers/RepositoryPage.php:289
-#: src/Admin/ContentHandlers/RepositoryPage.php:770 src/Admin/ContentHandlers/RepositoryPage.php:848
+#: src/Admin/ContentHandlers/RepositoryPage.php:235 src/Admin/ContentHandlers/RepositoryPage.php:236 src/Admin/ContentHandlers/RepositoryPage.php:289 src/Admin/ContentHandlers/RepositoryPage.php:290
+#: src/Admin/ContentHandlers/RepositoryPage.php:773 src/Admin/ContentHandlers/RepositoryPage.php:851
 msgid "View App"
 msgstr "App ansehen"
 
@@ -17284,7 +17433,7 @@ msgstr "Warten auf Antwort"
 msgid "Warn developers first"
 msgstr "Zuerst Entwickler warnen"
 
-#: src/Exceptions/AbstractErrorHandler.php:780 templates/admin/contents/options/email/editor.php:385 templates/admin/contents/system/health.php:34
+#: src/Exceptions/AbstractErrorHandler.php:780 templates/admin/contents/options/email/editor.php:385 templates/admin/contents/system/health.php:34 assets/js/app-health.js:34
 msgid "Warning"
 msgstr "Warnung"
 
@@ -17486,7 +17635,7 @@ msgstr "Ohne sie wird der Typ einer hochgeladenen Datei anhand ihres Namens stat
 msgid "Without it, uploaded avatars are not fully decoded to check they are real images."
 msgstr "Ohne sie werden hochgeladene Avatare nicht vollständig dekodiert, um zu prüfen, ob es echte Bilder sind."
 
-#: src/FileSystem/WPPluginRepository.php:238
+#: src/FileSystem/WPPluginRepository.php:245
 msgid "WooCommerce tested up to:"
 msgstr "WooCommerce getestet bis:"
 
@@ -17865,7 +18014,7 @@ msgstr "Typ und Slug Ihrer App stehen in der Adresse ihrer Seite im %1$sReposito
 msgid "Your application is now live."
 msgstr "Ihre Anwendung ist jetzt live."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:296 themes/default/templates/pages/client/app.php:78
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:302 themes/default/templates/pages/client/app.php:78
 msgid "Your apps"
 msgstr "Ihre Apps"
 
@@ -17882,7 +18031,7 @@ msgstr "Ihre Karte wurde abgelehnt. Bitte prüfen Sie Ihre Zahlungsdaten."
 msgid "Your code is %s. It expires in %d minutes."
 msgstr "Ihr Code lautet %s. Er läuft in %d Minuten ab."
 
-#: themes/default/templates/pages/client/app.php:329
+#: themes/default/templates/pages/client/app.php:337
 msgid "Your current password"
 msgstr "Ihr aktuelles Passwort"
 
@@ -18096,7 +18245,7 @@ msgstr "Ihre Rolle"
 msgid "Your role does not allow managing the licenses of this app."
 msgstr "Ihre Rolle erlaubt es nicht, die Lizenzen dieser App zu verwalten."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:392 src/HostedApps/Transfers/AppTransferService.php:587
+#: src/ClientDashboard/ActionHandlers/AppActions.php:412 src/HostedApps/Transfers/AppTransferService.php:587
 msgid "Your role here does not allow this."
 msgstr "Ihre Rolle hier erlaubt das nicht."
 

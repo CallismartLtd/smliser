@@ -37,6 +37,13 @@ class SoftwareRepository extends Repository {
 
 	/**
 	 * {@inheritdoc}
+	 */
+	public function required_documents() : array {
+		return [ 'readme.md' ];
+	}
+
+	/**
+	 * {@inheritdoc}
 	 *
 	 * A software package must carry a readme.md.
 	 */

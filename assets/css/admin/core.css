@@ -2884,3 +2884,73 @@ textarea[data-support-report-text] {
         text-align: start;
     }
 }
+
+/* App view: the health report (app-health.js). */
+.smliser-app-health {
+    padding: 12px 16px 16px;
+}
+
+.smliser-app-health_summary {
+    margin: 0 0 10px;
+    font-weight: 600;
+    color: var( --dashboard-text );
+}
+
+.smliser-app-health_summary[data-state="loading"] {
+    font-weight: 400;
+    color: var( --dashboard-text-muted );
+}
+
+.smliser-app-health_summary[data-state="ok"] {
+    color: var( --dashboard-success-text );
+}
+
+.smliser-app-health_summary[data-state="failed"] {
+    color: var( --dashboard-danger-text );
+}
+
+.smliser-app-health_list {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.smliser-app-health_list:empty {
+    display: none;
+}
+
+.smliser-app-health_item {
+    --smliser-app-health-color: var( --dashboard-text-muted );
+    --smliser-app-health-bg: var( --dashboard-hover-bg );
+    display: grid;
+    gap: 4px;
+    padding: 8px 10px;
+    border-inline-start: 3px solid var( --smliser-app-health-color );
+    border-radius: 4px;
+    background: var( --smliser-app-health-bg );
+}
+
+.smliser-app-health_item[data-severity="error"] {
+    --smliser-app-health-color: var( --dashboard-danger );
+    --smliser-app-health-bg: var( --dashboard-danger-bg );
+}
+
+.smliser-app-health_item[data-severity="warning"] {
+    --smliser-app-health-color: var( --dashboard-warning );
+    --smliser-app-health-bg: var( --dashboard-warning-bg );
+}
+
+.smliser-app-health_severity {
+    font-size: .75em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var( --smliser-app-health-color );
+}
+
+.smliser-app-health_message {
+    color: var( --dashboard-text );
+    overflow-wrap: anywhere;
+}

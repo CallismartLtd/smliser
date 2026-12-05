@@ -368,6 +368,17 @@ $text           = [
 		</div>
 
 		<aside class="smliser-app-overview_aside">
+			<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="app-health-title">
+				<header class="smliser-app-overview_panel-head">
+					<h2 id="app-health-title"><?php smliser_esc_html_e( 'Health' ); ?></h2>
+					<span class="smliser-app-overview_muted"><?php smliser_esc_html_e( 'Problems found in the app\'s stored files' ); ?></span>
+				</header>
+
+				<div class="smliser-app-health" data-smliser-app-health data-button-class="smliser-btn smliser-btn-secondary" data-url="<?php echo escUrl( $links['health'] ); ?>">
+					<noscript><p class="smliser-app-overview_empty"><?php smliser_esc_html_e( 'Turn on JavaScript to check this app\'s files.' ); ?></p></noscript>
+				</div>
+			</section>
+
 			<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="app-licenses-title">
 				<header class="smliser-app-overview_panel-head">
 					<h2 id="app-licenses-title"><?php smliser_esc_html_e( 'Licenses and sales' ); ?></h2>

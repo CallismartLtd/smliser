@@ -50,6 +50,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Fixed
 
+- On phones, the client dashboard's bottom bar spreads its buttons evenly across the screen, and page content no longer shows through it.
 - `update finish` records the code copied to the server.
 
 ### Security

@@ -257,9 +257,126 @@ pre code {
 	background: var( --dashboard-accent );
 }
 
-.dashboard-wrapper.is-collapsed .dashboard-menu-link {
-	justify-content: center;
-	padding: 6px;
+/*
+ * A closed submenu is hidden from keyboard focus and screen readers too,
+ * not only squeezed to no height. Visibility waits for the closing
+ * animation, and comes back at once when the submenu opens.
+ */
+.dashboard-submenu {
+	visibility: hidden;
+	transition: max-height var( --dashboard-transition ), visibility 0s linear 0.2s;
+}
+
+.dashboard-menu-item.is-open > .dashboard-submenu {
+	max-height: 1000px;
+	/* Not "visible": inside the closed phone menu it must stay hidden too. */
+	visibility: inherit;
+	transition-delay: 0s;
+}
+
+/* The menu's name, shown at the top of a collapsed menu's flyout only. */
+.dashboard-submenu-heading {
+	display: none;
+}
+
+/*
+ * Collapsed to icons (desktop only). The names stay in the page for screen
+ * readers; pointing at or tabbing to an icon shows its name, or its
+ * submenu as a flyout beside the sidebar.
+ */
+@media ( min-width: 783px ) {
+	.dashboard-wrapper.is-collapsed .dashboard-left-menu {
+		overflow: visible;
+	}
+
+	.dashboard-wrapper.is-collapsed .dashboard-menu-link {
+		justify-content: center;
+		padding: 6px;
+	}
+
+	.dashboard-wrapper.is-collapsed .dashboard-menu-arrow {
+		display: none;
+	}
+
+	.dashboard-wrapper.is-collapsed .dashboard-menu-text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset( 50% );
+		white-space: nowrap;
+	}
+
+	/* A menu without a submenu: its name in a label beside the icon. */
+	.dashboard-wrapper.is-collapsed .dashboard-menu-item:not( .has-submenu ):is( :hover, :focus-within ) .dashboard-menu-text {
+		inset-inline-start: calc( 100% + 8px );
+		top: 50%;
+		z-index: 1000;
+		width: auto;
+		height: auto;
+		padding: 5px 10px;
+		overflow: visible;
+		clip-path: none;
+		transform: translateY( -50% );
+		border-radius: var( --dashboard-radius-sm );
+		background: var( --dashboard-text );
+		color: var( --dashboard-surface );
+		font-size: var( --dashboard-font-size-sm );
+		font-weight: 500;
+		pointer-events: none;
+		box-shadow: var( --dashboard-shadow-lg );
+	}
+
+	/* A menu with a submenu: the submenu as a flyout, headed by the menu's name. */
+	.dashboard-wrapper.is-collapsed .dashboard-submenu {
+		display: none;
+	}
+
+	.dashboard-wrapper.is-collapsed .dashboard-menu-item.has-submenu:is( :hover, :focus-within ) > .dashboard-submenu {
+		display: block;
+		position: absolute;
+		top: -4px;
+		inset-inline-start: 100%;
+		z-index: 1000;
+		min-width: 220px;
+		max-height: none;
+		margin: 0;
+		padding: 6px;
+		border: 1px solid var( --dashboard-border );
+		border-radius: var( --dashboard-radius );
+		background: var( --dashboard-surface );
+		box-shadow: var( --dashboard-shadow-lg );
+		visibility: inherit;
+		transition: none;
+	}
+
+	.dashboard-wrapper.is-collapsed .dashboard-submenu-heading {
+		display: block;
+		padding: 6px 10px 4px;
+		color: var( --dashboard-text );
+		font-size: var( --dashboard-font-size-sm );
+		font-weight: 600;
+	}
+
+	.dashboard-wrapper.is-collapsed .dashboard-submenu-item.is-current .dashboard-submenu-link::before {
+		display: none;
+	}
+}
+
+/*
+ * Phone: the sidebar slides in over the page. Closed, it is out of the
+ * keyboard's and screen readers' way.
+ */
+@media ( max-width: 782px ) {
+	.dashboard-left-menu {
+		visibility: hidden;
+		transition: transform var( --dashboard-transition ), visibility 0s linear 0.2s;
+	}
+
+	.dashboard-wrapper.mobile-menu-open .dashboard-left-menu {
+		visibility: visible;
+		transition-delay: 0s;
+	}
 }
 
 /*

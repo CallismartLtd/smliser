@@ -66,6 +66,8 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
 
                 <?php if ( $has_submenu ) : ?>
                     <ul class="dashboard-submenu" id="<?php echo escAttr( $submenu_id ); ?>">
+                        <?php // The menu's name atop the flyout of the collapsed sidebar; the link already names it for screen readers. ?>
+                        <li class="dashboard-submenu-heading" aria-hidden="true"><?php echo escHtml( $menu['title'] ); ?></li>
                         <?php if ( null === $index_submenu ) : ?>
                             <li class="dashboard-submenu-item<?php echo $is_index_page ? ' is-current' : ''; ?>">
                                 <a

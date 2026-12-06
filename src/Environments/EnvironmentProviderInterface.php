@@ -8,9 +8,9 @@
 namespace SmartLicenseServer\Environments;
 
 use SmartLicenseServer\Admin\AdminDashboardRegistry;
-use SmartLicenseServer\Background\Queue\JobQueue;
-use SmartLicenseServer\Background\Schedule\Scheduler;
-use SmartLicenseServer\Background\Workers\QueueWorker;
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Schedule\Scheduler;
+use Callismart\Background\Workers\QueueWorker;
 use Callismart\Cache\Cache;
 use SmartLicenseServer\ClientDashboard\ClientDashboardRegistry;
 use SmartLicenseServer\Core\Request;

@@ -11,8 +11,8 @@ declare( strict_types=1 );
 namespace SmartLicenseServer\Environments\Application\Update;
 
 use SmartLicenseServer\Background\Jobs\Updates\UpdateNotificationJob;
-use SmartLicenseServer\Background\Queue\JobQueue;
-use SmartLicenseServer\Background\Queue\QueueAwareTrait;
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Queue\QueueAwareTrait;
 use SmartLicenseServer\Core\Process\PhpRuntime;
 use SmartLicenseServer\Environments\Application\Boot\InstallationState;
 use SmartLicenseServer\Environments\Application\Release\ReleaseManifest;

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-05 23:20+0000\n"
+"POT-Creation-Date: 2026-12-06 00:46+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -221,6 +221,18 @@ msgstr "%1$s %2$s 的状态已从 %3$s 更改为 %4$s。"
 msgid "%1$s Verify My Email %2$s"
 msgstr "%1$s 验证我的邮箱 %2$s"
 
+#. translators: 1: day pattern, e.g. "Daily". 2: times, e.g. "08:00, 20:00".
+#: src/Background/BackgroundClientTranslations.php:51
+#, php-format
+msgid "%1$s at %2$s"
+msgstr "%1$s %2$s"
+
+#. translators: 1: day pattern, e.g. "Daily". 2: times, e.g. "08:00, 20:00". 3: time zone, e.g. "Africa/Lagos".
+#: src/Background/BackgroundClientTranslations.php:53
+#, php-format
+msgid "%1$s at %2$s (%3$s)"
+msgstr "%1$s %2$s（%3$s）"
+
 #. translators: 1: who the app was offered to, 2: app name.
 #: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:28
 #, php-format
@@ -318,6 +330,12 @@ msgstr "%1$s · %2$s · 更新于 %3$s"
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s：%2$s"
+
+#. translators: 1: exception class. 2: message. 3: file. 4: line number.
+#: src/Background/BackgroundClientTranslations.php:49
+#, php-format
+msgid "%1$s: %2$s in %3$s on line %4$d"
+msgstr "%1$s：%2$s，位于 %3$s 第 %4$d 行"
 
 #. translators: 1: opening <span> tag, 2: closing <span> tag
 #: src/Environments/Application/Installation/InstallerPage.php:652
@@ -435,7 +453,7 @@ msgstr "已注册 %d 个"
 msgid "%d scheduled task(s) recorded an error on their last run."
 msgstr "%d 个计划任务在上次运行时记录了错误。"
 
-#: src/Background/BackgroundSetup.php:524
+#: src/Background/BackgroundSetup.php:525
 #, php-format
 msgid "%d task(s), %d job(s) in %ss"
 msgstr "%d 个计划任务，%d 个任务，用时 %ss"
@@ -780,7 +798,7 @@ msgstr "%s 已设置，但它不是 base64 编码的 Ed25519 私钥。软件包�
 msgid "%s is temporarily unavailable. Please try again shortly."
 msgstr "%s 暂时不可用。请稍后再试。"
 
-#: src/Background/BackgroundSetup.php:476
+#: src/Background/BackgroundSetup.php:477
 #, php-format
 msgid "%s is the PHP %s command-line binary on this server, the same version this site runs on."
 msgstr "%s 是此服务器上的 PHP %s 命令行程序，与本站运行的版本相同。"
@@ -934,11 +952,6 @@ msgstr "%s，由 %s 于 %s"
 #, php-format
 msgid "%s, custom"
 msgstr "%s，自定义"
-
-#: src/Background/Workers/QueueWorker.php:293
-#, php-format
-msgid "%s: %s in %s on line %d"
-msgstr "%s：%s，位于 %s 第 %d 行"
 
 #: assets/js/admin/support-report.js:216
 #, javascript-format
@@ -2744,7 +2757,7 @@ msgstr "发布前，请确认上方的指纹与站点所有者在其他地方（
 msgid "Before you upload"
 msgstr "上传之前"
 
-#: src/Background/BackgroundSetup.php:227
+#: src/Background/BackgroundSetup.php:228
 msgid "Best"
 msgstr "最佳"
 
@@ -3073,7 +3086,7 @@ msgstr "检查"
 msgid "Check again"
 msgstr "再次检查"
 
-#: src/Background/Schedule/Scheduler.php:631
+#: src/Background/Schedule/CoreSchedules.php:144
 msgid "Check for Updates"
 msgstr "检查更新"
 
@@ -3280,15 +3293,15 @@ msgstr "请选择将应用转让给个人还是组织。"
 msgid "Choose who to act for."
 msgstr "选择代表谁操作。"
 
-#: src/Background/Schedule/Scheduler.php:590
+#: src/Background/Schedule/CoreSchedules.php:103
 msgid "Clean Expired Download Tokens"
 msgstr "清理过期的下载令牌"
 
-#: src/Background/Jobs/Purchases/CleanPurchaseReceiptsJob.php:90 src/Background/Schedule/Scheduler.php:614
+#: src/Background/Jobs/Purchases/CleanPurchaseReceiptsJob.php:90 src/Background/Schedule/CoreSchedules.php:127
 msgid "Clean Purchase Receipts"
 msgstr "清理购买凭证"
 
-#: src/Background/Schedule/Scheduler.php:598
+#: src/Background/Schedule/CoreSchedules.php:111
 msgid "Clean Trashed Apps"
 msgstr "清理回收站中的应用"
 
@@ -3429,7 +3442,7 @@ msgstr "折叠所有节点"
 msgid "Collapse menu"
 msgstr "折叠菜单"
 
-#: src/Background/BackgroundSetup.php:393
+#: src/Background/BackgroundSetup.php:394
 msgid "Command"
 msgstr "命令"
 
@@ -3867,7 +3880,7 @@ msgstr "无法在 %2$s:%3$d 上选择 Redis 数据库 %1$d。数据库索引可�
 msgid "Could not tell which shell you use ($SHELL is not bash, zsh or fish). The examples below cover all three."
 msgstr "无法判断你使用的 shell（$SHELL 不是 bash、zsh 或 fish）。下面的示例涵盖这三种。"
 
-#: src/Environments/Application/ApplicationEnvironment.php:386
+#: src/Environments/Application/ApplicationEnvironment.php:384
 msgid "Could not verify an existing installation: "
 msgstr "无法验证现有安装： "
 
@@ -3911,7 +3924,7 @@ msgstr "封面"
 msgid "Create %s if missing and ensure the web server process can read and write to it."
 msgstr "如果 %s 不存在请创建它，并确保 Web 服务器进程可以读写它。"
 
-#: src/Background/BackgroundSetup.php:413
+#: src/Background/BackgroundSetup.php:414
 msgid "Create a cron job at an external service"
 msgstr "在外部服务中创建 cron 任务"
 
@@ -4046,11 +4059,11 @@ msgstr "严重"
 msgid "Critical Issues"
 msgstr "严重问题"
 
-#: src/Background/BackgroundSetup.php:184
+#: src/Background/BackgroundSetup.php:185
 msgid "Cron (smliser cron)"
 msgstr "Cron（smliser cron）"
 
-#: src/Background/BackgroundSetup.php:190
+#: src/Background/BackgroundSetup.php:191
 msgid "Cron URL (external service)"
 msgstr "Cron URL（外部服务）"
 
@@ -4087,6 +4100,10 @@ msgstr "自定义"
 #: src/Admin/ContentHandlers/OptionsPage.php:503
 msgid "Customer-facing support email address used in license communications and support responses."
 msgstr "面向客户的支持邮箱，用于许可证通信和支持回复。"
+
+#: src/Background/BackgroundClientTranslations.php:54
+msgid "Daily"
+msgstr "每天"
 
 #: src/Environments/Application/Health/SystemHealth.php:427
 msgid "Damaged or unreadable ("
@@ -4977,7 +4994,7 @@ msgstr "EHLO 主机名"
 msgid "Each app's main package is signed when it is uploaded, and the signature names the app, so it cannot be reused for another app. Packages uploaded before the key was set stay unsigned until they are uploaded again."
 msgstr "每个应用的主软件包在上传时都会签名，且签名中包含应用名称，因此不能用于其他应用。设置密钥之前上传的软件包在重新上传之前保持未签名状态。"
 
-#: src/Background/BackgroundSetup.php:430
+#: src/Background/BackgroundSetup.php:431
 msgid "Each call runs as a web request, so jobs are processed for up to 25 seconds per call. If your hosting offers cron jobs, the hosting panel option is more reliable."
 msgstr "每次调用都作为一个 Web 请求运行，因此每次调用最多处理 25 秒的任务。如果您的主机提供 cron 任务，主机面板选项更可靠。"
 
@@ -5446,20 +5463,29 @@ msgstr "事件"
 msgid "Events"
 msgstr "事件"
 
-#: src/Background/Schedule/DayMatchers/EveryNDays.php:78
+#. translators: 1: number of months. 2: day of the month.
+#: src/Background/BackgroundClientTranslations.php:56
+#, php-format
+msgid "Every %1$d month(s) on day %2$d"
+msgstr "每 %1$d 个月的第 %2$d 天"
+
+#. translators: %d: number of days.
+#: src/Background/BackgroundClientTranslations.php:58
 #, php-format
 msgid "Every %d day(s)"
 msgstr "每 %d 天"
 
-#: src/Background/Schedule/DayMatchers/EveryNMonths.php:82
+#. translators: %d: number of hours.
+#: src/Background/BackgroundClientTranslations.php:60
 #, php-format
-msgid "Every %d month(s) on day %d"
-msgstr "每 %d 个月的第 %d 天"
+msgid "Every %d hours"
+msgstr "每 %d 小时"
 
-#: src/Background/Schedule/ScheduledTask.php:613
+#. translators: %d: number of minutes.
+#: src/Background/BackgroundClientTranslations.php:62
 #, php-format
-msgid "Every %d seconds"
-msgstr "每 %d 秒"
+msgid "Every %d minutes"
+msgstr "每 %d 分钟"
 
 #: themes/default/templates/pages/signing-key.php:54
 msgid "Every app package this site serves is signed with the private half of this key, which only this site has. An app that knows the public key can check, before it installs an update, that the package came from this site and was not changed on the way."
@@ -5469,7 +5495,7 @@ msgstr "此站点提供的每个应用包都使用此密钥的私钥部分签名
 msgid "Every app package uploaded from now on is signed with this site's key, so apps that trust the public key below can check their updates."
 msgstr "从现在起上传的每个应用包都将使用此站点的密钥签名，因此信任下方公钥的应用可以验证其更新。"
 
-#: src/Background/Schedule/ScheduledTask.php:612
+#: src/Background/BackgroundClientTranslations.php:63
 msgid "Every hour"
 msgstr "每小时"
 
@@ -5481,7 +5507,7 @@ msgstr "所有市场扩展均为最新版本。"
 msgid "Every marketplace theme is up to date."
 msgstr "所有市场主题均为最新版本。"
 
-#: src/Background/Schedule/ScheduledTask.php:611
+#: src/Background/BackgroundClientTranslations.php:64
 msgid "Every minute"
 msgstr "每分钟"
 
@@ -5535,11 +5561,11 @@ msgstr "全部展开"
 msgid "Expand all nodes"
 msgstr "展开所有节点"
 
-#: src/Background/Schedule/Scheduler.php:606
+#: src/Background/Schedule/CoreSchedules.php:119
 msgid "Expire App Transfers"
 msgstr "使应用转让过期"
 
-#: src/Background/Schedule/Scheduler.php:558
+#: src/Background/Schedule/CoreSchedules.php:71
 msgid "Expire Licenses"
 msgstr "使许可证过期"
 
@@ -5601,7 +5627,7 @@ msgstr "扩展为此安装添加功能。已启用扩展的 PHP 会在每个请�
 msgid "External Repository URL"
 msgstr "外部存储库 URL"
 
-#: src/Background/BackgroundSetup.php:241
+#: src/Background/BackgroundSetup.php:242
 msgid "External cron service"
 msgstr "外部 cron 服务"
 
@@ -5906,15 +5932,15 @@ msgstr "页脚"
 msgid "For %s."
 msgstr "适用于 %s。"
 
-#: src/Background/BackgroundSetup.php:229
+#: src/Background/BackgroundSetup.php:230
 msgid "For a VPS or dedicated server. Cron runs the scheduled tasks every minute and a worker, kept running by systemd or supervisord, starts each job as soon as it is queued."
 msgstr "适用于 VPS 或独立服务器。cron 每分钟运行计划任务，由 systemd 或 supervisord 保持运行的工作进程会在任务排队后立即启动。"
 
-#: src/Background/BackgroundSetup.php:244
+#: src/Background/BackgroundSetup.php:245
 msgid "For hosting without cron. A free service such as cron-job.org requests this site's cron URL every 5 to 10 minutes; each request runs what is due. Visits to the site never run it."
 msgstr "适用于没有 cron 的主机。cron-job.org 等免费服务每 5 到 10 分钟请求一次此站点的 cron URL；每次请求都会运行到期的任务。站点访问永远不会运行它。"
 
-#: src/Background/BackgroundSetup.php:235
+#: src/Background/BackgroundSetup.php:236
 msgid "For shared hosting with a \"Cron Jobs\" page (cPanel, Plesk, DirectAdmin). One cron job runs the due tasks and then the queued jobs, every minute or every 5 minutes."
 msgstr "适用于带有“Cron 作业”页面的共享主机（cPanel、Plesk、DirectAdmin）。一个 cron 作业每分钟或每 5 分钟先运行到期任务，再运行排队的任务。"
 
@@ -5967,6 +5993,10 @@ msgstr "释放站点"
 #: src/FileSystem/WPPluginRepository.php:237
 msgid "Frequently Asked Questions"
 msgstr "常见问题"
+
+#: src/Background/BackgroundClientTranslations.php:65
+msgid "Friday"
+msgstr "星期五"
 
 #: src/Email/Templates/Apps/AppTransferEmail.php:131 themes/default/templates/pages/client/transfers.php:50
 msgid "From"
@@ -6287,7 +6317,7 @@ msgstr "托管邮箱"
 msgid "Hosting attestation"
 msgstr "托管证明"
 
-#: src/Background/BackgroundSetup.php:232
+#: src/Background/BackgroundSetup.php:233
 msgid "Hosting panel cron job"
 msgstr "主机面板 cron 任务"
 
@@ -7364,11 +7394,11 @@ msgstr "许可证到期"
 msgid "License Expiry Reminder"
 msgstr "许可证到期提醒"
 
-#: src/Background/Schedule/Scheduler.php:574
+#: src/Background/Schedule/CoreSchedules.php:87
 msgid "License Expiry Reminder - 3 Days"
 msgstr "许可证到期提醒 - 3 天"
 
-#: src/Background/Schedule/Scheduler.php:566
+#: src/Background/Schedule/CoreSchedules.php:79
 msgid "License Expiry Reminder - 7 Days"
 msgstr "许可证到期提醒 - 7 天"
 
@@ -7786,7 +7816,7 @@ msgstr "管理用户"
 msgid "Manifest"
 msgstr "清单"
 
-#: src/Background/BackgroundSetup.php:249
+#: src/Background/BackgroundSetup.php:250
 msgid "Manual"
 msgstr "手动"
 
@@ -8062,6 +8092,10 @@ msgstr "模块详情"
 msgid "Modules"
 msgstr "模块"
 
+#: src/Background/BackgroundClientTranslations.php:66
+msgid "Monday"
+msgstr "星期一"
+
 #: src/Admin/ContentHandlers/OptionsPage.php:926 src/Admin/ContentHandlers/RepositoryPage.php:787 src/ClientDashboard/ContentHandlers/AppsPage.php:396 src/Schema/Definitions/MonetizationSchema.php:30
 #: templates/admin/contents/options/email/templates.php:61 templates/admin/contents/repository/view.php:386
 msgid "Monetization"
@@ -8123,14 +8157,17 @@ msgstr "已变现"
 msgid "Month"
 msgstr "月"
 
-#: src/Background/Schedule/DayMatchers/EveryNMonths.php:81
+#. translators: %d: day of the month.
+#: src/Background/BackgroundClientTranslations.php:68
 #, php-format
 msgid "Monthly on day %d"
 msgstr "每月第 %d 天"
 
-#: src/Background/Schedule/DayMatchers/DaysOfMonth.php:65
-msgid "Monthly on day(s) "
-msgstr "每月的第 "
+#. translators: %s: days of the month, e.g. "1, 15".
+#: src/Background/BackgroundClientTranslations.php:70
+#, php-format
+msgid "Monthly on day(s) %s"
+msgstr "每月的第 %s 天"
 
 #. translators: %s: app name.
 #: themes/default/templates/pages/client/app.php:387
@@ -8238,7 +8275,7 @@ msgstr "网络错误"
 msgid "Never"
 msgstr "从不"
 
-#: src/Background/BackgroundSetup.php:205
+#: src/Background/BackgroundSetup.php:206
 msgid "Never ran"
 msgstr "从未运行"
 
@@ -8672,7 +8709,7 @@ msgstr "未找到结果"
 msgid "No routes are registered."
 msgstr "没有已注册的路由。"
 
-#: src/Background/Schedule/ScheduledTask.php:606
+#: src/Background/BackgroundClientTranslations.php:71
 msgid "No schedule defined."
 msgstr "未定义计划。"
 
@@ -8848,7 +8885,7 @@ msgstr "未找到"
 msgid "Not loading"
 msgstr "未加载"
 
-#: src/Background/BackgroundSetup.php:250
+#: src/Background/BackgroundSetup.php:251
 msgid "Not recommended"
 msgstr "不推荐"
 
@@ -8864,7 +8901,7 @@ msgstr "未报告"
 msgid "Not set"
 msgstr "未设置"
 
-#: src/Background/BackgroundSetup.php:160 templates/admin/contents/repository/view.php:399
+#: src/Background/BackgroundSetup.php:161 templates/admin/contents/repository/view.php:399
 msgid "Not set up"
 msgstr "未设置"
 
@@ -8900,11 +8937,11 @@ msgstr "备注"
 msgid "Nothing answered at that server address and port. Check both; leave the port empty to use the standard one."
 msgstr "该服务器地址和端口没有响应。请检查两者；端口留空则使用标准端口。"
 
-#: src/Background/BackgroundSetup.php:162
+#: src/Background/BackgroundSetup.php:163
 msgid "Nothing has run background work on this site yet. Choose how it should run below and follow the steps."
 msgstr "此站点尚未运行过后台工作。请在下方选择其运行方式并按步骤操作。"
 
-#: src/Background/BackgroundSetup.php:163
+#: src/Background/BackgroundSetup.php:164
 msgid "Nothing has run background work recently. Check the cron job or external service, or set one up below."
 msgstr "最近没有运行后台工作。请检查 cron 任务或外部服务，或在下方进行设置。"
 
@@ -8932,7 +8969,7 @@ msgstr "此服务器上没有阻止更新的因素。试运行还会检查版本
 msgid "Nothing prevents installing updates."
 msgstr "没有任何因素阻止安装更新。"
 
-#: src/Background/BackgroundSetup.php:252
+#: src/Background/BackgroundSetup.php:253
 msgid "Nothing runs on its own. Update checks, security updates, license expiry, emails and clean-up wait until an administrator runs them from the Schedules and Queue Monitor pages."
 msgstr "没有任何内容会自动运行。更新检查、安全更新、许可证到期、电子邮件和清理将等待管理员在“计划”和“队列监控”页面上运行。"
 
@@ -9150,7 +9187,7 @@ msgstr "在另一个浏览器中打开此链接，以便在访客等待时使用
 msgid "Open your hosting control panel’s %1$sFile Manager%2$s, or connect with your FTP client."
 msgstr "打开主机控制面板的%1$s文件管理器%2$s，或使用 FTP 客户端连接。"
 
-#: src/Background/BackgroundSetup.php:383
+#: src/Background/BackgroundSetup.php:384
 msgid "Open your hosting panel's cron jobs"
 msgstr "打开主机面板的 cron 任务"
 
@@ -9244,7 +9281,7 @@ msgstr "或在此设备上%1$s打开身份验证器应用%2$s。"
 msgid "Or install it for every user of this machine (asks for your password):"
 msgstr "或为本机所有用户安装（会要求输入密码）："
 
-#: src/Background/BackgroundSetup.php:347
+#: src/Background/BackgroundSetup.php:348
 msgid "Or supervisord: /etc/supervisor/conf.d/smliser-worker.conf"
 msgstr "或 supervisord：/etc/supervisor/conf.d/smliser-worker.conf"
 
@@ -9493,7 +9530,7 @@ msgstr "%s 的父级"
 msgid "Parse Error"
 msgstr "解析错误"
 
-#: src/Background/BackgroundSetup.php:150
+#: src/Background/BackgroundSetup.php:151
 msgid "Partly running"
 msgstr "部分运行中"
 
@@ -10037,7 +10074,7 @@ msgstr "应用已存储文件中发现的问题。它们从不阻止上传；请
 msgid "Process queue"
 msgstr "处理队列"
 
-#: src/Background/BackgroundSetup.php:449
+#: src/Background/BackgroundSetup.php:450
 msgid "Process queued jobs"
 msgstr "处理排队的任务"
 
@@ -10110,7 +10147,7 @@ msgstr "清理分析日志"
 msgid "Prune License Activity Logs"
 msgstr "清理许可证活动日志"
 
-#: src/Background/Schedule/Scheduler.php:582
+#: src/Background/Schedule/CoreSchedules.php:95
 msgid "Prune License Meta"
 msgstr "清理许可证元数据"
 
@@ -10190,11 +10227,11 @@ msgstr "买家为通过手动付款销售的层级提交的购买请求将显示
 msgid "Purchases you paid for by transfer, and what became of them."
 msgstr "您通过转账支付的购买及其处理结果。"
 
-#: src/Background/Schedule/Scheduler.php:639
+#: src/Background/Schedule/CoreSchedules.php:152
 msgid "Purge Completed Jobs"
 msgstr "清理已完成的任务"
 
-#: src/Background/Schedule/Scheduler.php:647
+#: src/Background/Schedule/CoreSchedules.php:160
 msgid "Purge Failed Jobs"
 msgstr "清理失败的任务"
 
@@ -10238,7 +10275,7 @@ msgstr "队列监控"
 msgid "Queue Worker"
 msgstr "队列工作进程"
 
-#: src/Background/BackgroundSetup.php:186
+#: src/Background/BackgroundSetup.php:187
 msgid "Queue worker (smliser queue work)"
 msgstr "队列工作进程（smliser queue work）"
 
@@ -10482,7 +10519,7 @@ msgstr "版本"
 msgid "Release Not Found"
 msgstr "未找到版本"
 
-#: src/Background/Schedule/Scheduler.php:622
+#: src/Background/Schedule/CoreSchedules.php:135
 msgid "Release Stale Running Jobs"
 msgstr "释放卡住的运行中任务"
 
@@ -11039,7 +11076,7 @@ msgstr "在控制台运行 `smliser update finish`：它会执行待处理的数
 msgid "Run again"
 msgstr "再次运行"
 
-#: src/Background/BackgroundSetup.php:444 templates/admin/contents/system/index.php:45
+#: src/Background/BackgroundSetup.php:445 templates/admin/contents/system/index.php:45
 msgid "Run due tasks"
 msgstr "运行到期任务"
 
@@ -11065,7 +11102,7 @@ msgstr "运行安装"
 msgid "Run the checks again. If this keeps failing, check the server error log."
 msgstr "请再次运行检查。如果仍然失败，请查看服务器错误日志。"
 
-#: src/Background/BackgroundSetup.php:315
+#: src/Background/BackgroundSetup.php:316
 msgid "Run the scheduler every minute"
 msgstr "每分钟运行调度器"
 
@@ -11083,7 +11120,7 @@ msgstr "立即运行此任务，无论是否到期"
 msgid "Running now"
 msgstr "正在运行"
 
-#: src/Background/BackgroundSetup.php:135
+#: src/Background/BackgroundSetup.php:136
 msgid "Running: "
 msgstr "正在运行： "
 
@@ -11231,6 +11268,10 @@ msgstr "SQLite 探测写入失败。"
 msgid "SSL: encrypted from the start, usually port 465. STARTTLS: upgrades a plain connection, usually port 587 or 25. TLS: SSL on port 465, STARTTLS on any other port."
 msgstr "SSL：从一开始即加密，通常为 465 端口。STARTTLS：将普通连接升级为加密连接，通常为 587 或 25 端口。TLS：465 端口使用 SSL，其他端口使用 STARTTLS。"
 
+#: src/Background/BackgroundClientTranslations.php:72
+msgid "Saturday"
+msgstr "星期六"
+
 #: templates/admin/contents/accounts/access-control-form.php:314 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:49
 #: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/core.js:1430
 #: assets/js/admin/json-editor.js:956
@@ -11342,7 +11383,7 @@ msgstr "使用身份验证器应用扫描此二维码"
 msgid "Scan this code with your authenticator app."
 msgstr "使用身份验证器应用扫描此代码。"
 
-#: src/Background/BackgroundSetup.php:388 src/Background/BackgroundSetup.php:423
+#: src/Background/BackgroundSetup.php:389 src/Background/BackgroundSetup.php:424
 msgid "Schedule"
 msgstr "计划"
 
@@ -11350,15 +11391,15 @@ msgstr "计划"
 msgid "Scheduled Task Errors"
 msgstr "计划任务错误"
 
-#: src/Background/BackgroundSetup.php:137
+#: src/Background/BackgroundSetup.php:138
 msgid "Scheduled tasks and queued jobs run each time the external cron service calls this site. Cron on the server is more reliable when your hosting offers it."
 msgstr "每当外部 cron 服务调用此站点时，计划任务和排队任务就会运行。如果您的主机提供服务器 cron，它会更可靠。"
 
-#: src/Background/BackgroundSetup.php:138
+#: src/Background/BackgroundSetup.php:139
 msgid "Scheduled tasks and queued jobs run on their own."
 msgstr "计划任务和排队任务会自动运行。"
 
-#: src/Background/BackgroundSetup.php:185
+#: src/Background/BackgroundSetup.php:186
 msgid "Scheduler command (smliser schedule run)"
 msgstr "调度器命令（smliser schedule run）"
 
@@ -11496,7 +11537,7 @@ msgstr "有可用的安全更新：%s"
 msgid "Security update: %s %s is available"
 msgstr "安全更新：%s %s 已可用"
 
-#: src/Background/BackgroundSetup.php:455
+#: src/Background/BackgroundSetup.php:456
 msgid "Security updates cannot install themselves in this mode."
 msgstr "在此模式下，安全更新无法自动安装。"
 
@@ -11931,7 +11972,7 @@ msgstr "服务器主机"
 msgid "Server address"
 msgstr "服务器地址"
 
-#: src/Background/BackgroundSetup.php:226
+#: src/Background/BackgroundSetup.php:227
 msgid "Server cron and queue worker"
 msgstr "服务器 cron 与队列工作进程"
 
@@ -12043,7 +12084,7 @@ msgstr "安装令牌"
 msgid "Severity"
 msgstr "严重程度"
 
-#: src/Background/BackgroundSetup.php:233
+#: src/Background/BackgroundSetup.php:234
 msgid "Shared hosting"
 msgstr "共享主机"
 
@@ -12415,7 +12456,7 @@ msgstr "状态："
 msgid "Status: %s"
 msgstr "状态：%s"
 
-#: src/Background/BackgroundSetup.php:160
+#: src/Background/BackgroundSetup.php:161
 msgid "Stopped"
 msgstr "已停止"
 
@@ -12599,6 +12640,10 @@ msgstr "身份验证成功。"
 #: assets/js/admin/apps-uploader.js:1709
 msgid "Sucessfully deleted."
 msgstr "删除成功。"
+
+#: src/Background/BackgroundClientTranslations.php:73
+msgid "Sunday"
+msgstr "星期日"
 
 #: templates/admin/contents/repository/view.php:483 themes/default/templates/pages/repository/app.php:73
 msgid "Support"
@@ -13138,7 +13183,7 @@ msgstr "无法绘制 PDF。%s"
 msgid "The PDF does not exist."
 msgstr "PDF 不存在。"
 
-#: src/Background/BackgroundSetup.php:481
+#: src/Background/BackgroundSetup.php:482
 #, php-format
 msgid "The PHP %s command-line binary could not be located from here, so the commands use \"php\". If \"php -v\" on this server shows another version, replace it with the path your host gives for PHP %s (for example /usr/local/bin/ea-php%d%d on cPanel)."
 msgstr "无法在此处找到 PHP %s 的命令行程序，因此命令使用“php”。如果此服务器上的“php -v”显示其他版本，请将其替换为主机提供的 PHP %s 路径（例如 cPanel 上的 /usr/local/bin/ea-php%d%d）。"
@@ -13225,7 +13270,7 @@ msgstr "与 SMTP 服务器的 TLS 握手失败：%s"
 msgid "The URL must return a valid JSON response. CORS must be enabled on the server."
 msgstr "该 URL 必须返回有效的 JSON 响应。服务器必须启用 CORS。"
 
-#: src/Background/BackgroundSetup.php:429
+#: src/Background/BackgroundSetup.php:430
 msgid "The URL needs no secret: every caller gets the same empty answer, and it only ever runs work that is already due."
 msgstr "该 URL 不需要密钥：每个调用者都会得到相同的空响应，并且它只会运行已经到期的工作。"
 
@@ -13678,7 +13723,7 @@ msgid "The database file could not be created or opened. Make sure the database 
 msgstr "无法创建或打开数据库文件。请确保数据库文件夹存在且 Web 服务器可写。"
 
 #. translators: 1: database driver from .env, e.g. sqlite. 2: PHP extension names.
-#: src/Environment.php:282
+#: src/Environment.php:292
 #, php-format
 msgid "The database in .env (%1$s) needs the PHP extension %2$s, which is not loaded. Enable it in your PHP configuration or hosting control panel."
 msgstr ".env 中的数据库（%1$s）需要 PHP 扩展 %2$s，但它未加载。请在 PHP 配置或主机控制面板中启用它。"
@@ -14741,7 +14786,7 @@ msgstr "队列工作进程正在运行，但没有任何东西运行计划任务
 msgid "The queue worker is running, but scheduled tasks need an automatic scheduler trigger."
 msgstr "队列工作进程正在运行，但计划任务需要一个自动调度触发器。"
 
-#: src/Background/BackgroundSetup.php:145
+#: src/Background/BackgroundSetup.php:146
 msgid "The queue worker runs jobs, but no automatic trigger runs scheduled tasks: add the scheduler cron job below."
 msgstr "队列工作进程会运行任务，但没有自动触发器运行计划任务：请添加下方的调度器 cron 任务。"
 
@@ -14947,7 +14992,7 @@ msgstr "无法更改角色，请重试。"
 msgid "The rollback did not complete. Check the Updates page."
 msgstr "回滚未完成。请查看“更新”页面。"
 
-#: src/Background/BackgroundSetup.php:144
+#: src/Background/BackgroundSetup.php:145
 msgid "The scheduler runs scheduled tasks, but no queue worker processes dispatched jobs: start the queue worker below."
 msgstr "调度器会运行计划任务，但没有队列工作进程处理已分派的任务：请启动下方的队列工作进程。"
 
@@ -16090,6 +16135,10 @@ msgstr "这不是我本人 — 保护我的账户"
 msgid "This will permanently remove your custom template and restore the system default. Are you sure?"
 msgstr "这将永久删除您的自定义模板并恢复系统默认模板。确定吗？"
 
+#: src/Background/BackgroundClientTranslations.php:74
+msgid "Thursday"
+msgstr "星期四"
+
 #: themes/default/templates/pages/client/app-license.php:54 themes/default/templates/pages/client/app-licenses.php:85
 msgid "Tier"
 msgstr "套餐"
@@ -16326,6 +16375,10 @@ msgstr "重试"
 #: src/Console/Commands/CompletionCommand.php:195
 msgid "Try it in this terminal only:"
 msgstr "仅在当前终端中试用："
+
+#: src/Background/BackgroundClientTranslations.php:75
+msgid "Tuesday"
+msgstr "星期二"
 
 #: src/Environments/Application/Health/SystemHealth.php:1212
 msgid "Turn maintenance mode off once the work is done: Tools > Maintenance, or `smliser maintenance off`."
@@ -16658,7 +16711,7 @@ msgstr "未知的应用类型“%s”。已注册的应用类型：%s。"
 msgid "Unknown automatic update mode \"%s\"; use off, security or all."
 msgstr "未知的自动更新模式“%s”；请使用 off、security 或 all。"
 
-#: src/Background/Schedule/ScheduledTask.php:666
+#: src/Background/BackgroundClientTranslations.php:76
 msgid "Unknown callable"
 msgstr "未知的可调用对象"
 
@@ -17603,9 +17656,15 @@ msgstr "Web 请求最多只能使用 %d MB 内存（memory_limit），且无法�
 msgid "Website"
 msgstr "网站"
 
-#: src/Background/Schedule/DayMatchers/Weekdays.php:73
-msgid "Weekly on "
-msgstr "每周的 "
+#: src/Background/BackgroundClientTranslations.php:77
+msgid "Wednesday"
+msgstr "星期三"
+
+#. translators: %s: weekday names, e.g. "Monday, Thursday".
+#: src/Background/BackgroundClientTranslations.php:79
+#, php-format
+msgid "Weekly on %s"
+msgstr "每周的%s"
 
 #: src/Email/Templates/Accounts/WelcomeEmail.php:121
 msgid "Welcome"
@@ -17769,7 +17828,7 @@ msgstr "WordPress 主题安装"
 msgid "WordPress Themes"
 msgstr "WordPress 主题"
 
-#: src/Background/BackgroundSetup.php:242
+#: src/Background/BackgroundSetup.php:243
 msgid "Works anywhere"
 msgstr "随处可用"
 
@@ -18753,7 +18812,7 @@ msgstr "运行 `theme publish`"
 msgid "select all"
 msgstr "全选"
 
-#: src/Background/BackgroundSetup.php:320
+#: src/Background/BackgroundSetup.php:321
 msgid "systemd: /etc/systemd/system/smliser-worker.service"
 msgstr "systemd：/etc/systemd/system/smliser-worker.service"
 

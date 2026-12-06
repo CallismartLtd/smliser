@@ -19,7 +19,7 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Background\Jobs\Apps;
 
-use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
+use Callismart\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\HostedApps\Transfers\AppTransferService;
 
 /**

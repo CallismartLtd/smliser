@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Background\Workers;
 
+use Callismart\Background\PauseSignalInterface;
 use SmartLicenseServer\Environments\Application\Boot\InstallationState;
 use SmartLicenseServer\Environments\Application\Boot\MaintenanceFlag;
 
@@ -40,14 +41,14 @@ use SmartLicenseServer\Environments\Application\Boot\MaintenanceFlag;
  * Processes that start fresh for every run (cron, web-triggered workers)
  * do not need it.
  */
-final class CodeChangeDetector {
+final class CodeChangeDetector implements PauseSignalInterface {
 
 	/**
 	 * Reasons.
 	 */
-	public const REASON_UPDATING = 'updating';
-	public const REASON_CHANGED  = 'changed';
-	public const REASON_PAUSED   = 'paused';
+	public const REASON_UPDATING = PauseSignalInterface::REASON_UPDATING;
+	public const REASON_CHANGED  = PauseSignalInterface::REASON_CHANGED;
+	public const REASON_PAUSED   = PauseSignalInterface::REASON_PAUSED;
 
 	/**
 	 * The version this process loaded.

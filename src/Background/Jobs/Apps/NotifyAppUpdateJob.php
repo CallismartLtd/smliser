@@ -26,8 +26,8 @@ namespace SmartLicenseServer\Background\Jobs\Apps;
 
 use SmartLicenseServer\Schema\TableName;
 use Callismart\DBPrism\Database;
-use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
-use SmartLicenseServer\Background\Queue\QueueAwareTrait;
+use Callismart\Background\Jobs\JobHandlerInterface;
+use Callismart\Background\Queue\QueueAwareTrait;
 use Callismart\Mail\Mailer;
 use SmartLicenseServer\Email\Templates\Apps\NewAppVersionNotificationEmail;
 use SmartLicenseServer\HostedApps\HostedApplicationService;

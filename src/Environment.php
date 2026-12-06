@@ -17,10 +17,13 @@ use Callismart\DBPrism\Adapters\NullDBAdapter;
 use Callismart\DBPrism\Database;
 use Callismart\DBPrism\DBConfigDTO;
 use Callismart\Http\HttpClient;
-use SmartLicenseServer\Background\Queue\Adapters\DatabaseJobStorageAdapter;
-use SmartLicenseServer\Background\Queue\Adapters\JobStorageAdapterInterface;
-use SmartLicenseServer\Background\Queue\JobQueue;
-use SmartLicenseServer\Background\Workers\QueueWorker;
+use Callismart\Background\Queue\Storage\DatabaseJobStorageAdapter;
+use Callismart\Background\Queue\Storage\JobStorageAdapterInterface;
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Workers\QueueWorker;
+use Callismart\Background\Schedule\Scheduler;
+use Callismart\Background\Schedule\State\CallbackScheduleStateStore;
+use SmartLicenseServer\Background\Schedule\CoreSchedules;
 use Callismart\Cache\Adapters\CacheAdapterInterface;
 use Callismart\Cache\Adapters\BinaryFileCacheAdapter;
 use Callismart\Cache\Adapters\SQLiteCacheAdapter;
@@ -33,6 +36,7 @@ use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Email\EmailProviderIcons;
 use SmartLicenseServer\Email\EmailProvidersRegistry;
+use SmartLicenseServer\Background\BackgroundClientTranslations;
 use SmartLicenseServer\Cache\CacheClientTranslations;
 use SmartLicenseServer\Email\MailClientTranslations;
 use Callismart\Mail\Mailer;
@@ -81,6 +85,11 @@ use SmartLicenseServer\Utils\MDParser;
  */
 abstract class Environment {
 	/**
+	 * Settings key holding the scheduler's state (when each task last ran).
+	 */
+	public const SCHEDULER_STATE_KEY = 'smliser_scheduler_state';
+
+	/**
 	 * Resolved database configuration: false until resolved, null when no
 	 * database is configured.
 	 *
@@ -113,6 +122,7 @@ abstract class Environment {
 		// So does the mail client library (provider settings and errors).
 		MailClientTranslations::install();
 		CacheClientTranslations::install();
+		BackgroundClientTranslations::install();
 	}
 
 	/**
@@ -344,8 +354,8 @@ abstract class Environment {
 			DatabaseJobStorageAdapter::class,
 			fn ( Container $c ) : DatabaseJobStorageAdapter => new DatabaseJobStorageAdapter(
 				$c->get( Database::class ),
-				TableName::BACKGROUND_JOBS,
-				TableName::FAILED_JOBS
+				TableName::BACKGROUND_JOBS->table(),
+				TableName::FAILED_JOBS->table()
 			)
 		);
 
@@ -363,9 +373,28 @@ abstract class Environment {
 			QueueWorker::class,
 			fn ( Container $c ) : QueueWorker => new QueueWorker(
 				queue: $c->get( JobQueue::class ),
-				container: $c,
+				handlers: static fn ( string $job_class ) : object => $c->get( $job_class ),
 				memory_limit_mb: safe_worker_memory_limit_mb()
 			)
+		);
+
+		$this->container->singleton(
+			Scheduler::class,
+			static function ( Container $c ) : Scheduler {
+				$settings  = $c->get( Settings::class );
+				$scheduler = new Scheduler(
+					new CallbackScheduleStateStore(
+						static fn () : array => (array) $settings->get( self::SCHEDULER_STATE_KEY, [] ),
+						static fn ( array $state ) => $settings->set( self::SCHEDULER_STATE_KEY, $state )
+					),
+					$c->get( JobQueue::class )
+				);
+
+				$c->get( CoreSchedules::class )->register( $scheduler );
+				$scheduler->synchronize_state();
+
+				return $scheduler;
+			}
 		);
 
 		$this->container->singleton(

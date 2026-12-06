@@ -12,8 +12,8 @@ namespace SmartLicenseServer\Monetization;
 
 use SmartLicenseServer\Background\Jobs\Purchases\PurchaseRequestEmailJob;
 use SmartLicenseServer\Background\Jobs\Purchases\RasterizeReceiptJob;
-use SmartLicenseServer\Background\Queue\JobQueue;
-use SmartLicenseServer\Background\Queue\QueueAwareTrait;
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Queue\QueueAwareTrait;
 use SmartLicenseServer\Core\Pdf\PdfRasterizer;
 use SmartLicenseServer\Core\UploadedFile;
 use SmartLicenseServer\Exceptions\Exception;

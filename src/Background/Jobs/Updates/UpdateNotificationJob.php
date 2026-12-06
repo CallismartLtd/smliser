@@ -10,7 +10,7 @@ declare( strict_types=1 );
 
 namespace SmartLicenseServer\Background\Jobs\Updates;
 
-use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
+use Callismart\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\Core\URLManager;
 use Callismart\Mail\Mailer;
 use SmartLicenseServer\Email\Templates\System\UpdateAvailableEmail;

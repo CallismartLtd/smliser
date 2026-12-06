@@ -13,8 +13,8 @@ namespace SmartLicenseServer\Analytics;
 
 use SmartLicenseServer\Schema\TableName;
 use SmartLicenseServer\Background\Jobs\Analytics\LogLicenseActivityJob;
-use SmartLicenseServer\Background\Queue\JobDTO;
-use SmartLicenseServer\Background\Queue\JobQueue;
+use Callismart\Background\Queue\JobDTO;
+use Callismart\Background\Queue\JobQueue;
 use SmartLicenseServer\Core\DataStore;
 use SmartLicenseServer\Core\Dates\TimestampValue;
 use SmartLicenseServer\SettingsAPI\Settings;

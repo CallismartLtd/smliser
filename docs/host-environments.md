@@ -68,7 +68,7 @@ without them.
 | `FileSystem\Adapters\FileSystemAdapterInterface` | `FileSystem\Adapters\DirectFileSystem`. Wrapped by `FileSystem\FileSystem`. |
 | `Cache\Adapters\CacheAdapterInterface` | Chosen by `Cache\CacheAdapterRegistry` (APCu, Redis, Memcached, SQLite, runtime) from the settings. Wrapped by `Cache\Cache`. |
 | `Core\Request` | `Request::createFromGlobals()`. |
-| `Background\Queue\Adapters\JobStorageAdapterInterface` | `DatabaseJobStorageAdapter`. Wrapped by `JobQueue`, run by `QueueWorker`. |
+| `Callismart\Background\Queue\Storage\JobStorageAdapterInterface` | `DatabaseJobStorageAdapter`. Wrapped by `JobQueue`, run by `QueueWorker` (all from `callismart/background`). |
 | `Callismart\Mail\Mailer` (its `EmailProviderInterface`) | The provider selected in `Email\EmailProvidersRegistry`. The providers come from the `callismart/mail` package. |
 | `HostedApps\Transfers\AppTransferRepository` | `DatabaseAppTransferRepository`. |
 | `HostedApps\Transfers\AppTransferEvents` | `AppTransferNotifications`. |

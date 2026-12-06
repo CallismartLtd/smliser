@@ -12,7 +12,7 @@ declare( strict_types = 1 );
 namespace SmartLicenseServer\Background\Jobs\Analytics;
 
 use SmartLicenseServer\Analytics\RepositoryAnalytics;
-use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
+use Callismart\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\SettingsAPI\Settings;
 
 /**

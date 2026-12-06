@@ -10,6 +10,7 @@ declare( strict_types=1 );
 
 namespace SmartLicenseServer\Background;
 
+use Callismart\Background\BackgroundStatus;
 use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Core\Process\PhpCli;
 
@@ -94,10 +95,10 @@ final class BackgroundSetup {
 	 * @return array{mode: ?string, cron: bool, scheduler: bool, worker: bool, url: bool, last: ?array{source: string, at: string, age: int}}
 	 */
 	public function detect() : array {
-		$cron      = $this->alive( BackgroundStatus::SOURCE_CLI_CRON, self::CRON_ALIVE );
-		$scheduler = $this->alive( BackgroundStatus::SOURCE_SCHEDULE_RUN, self::CRON_ALIVE );
-		$worker    = $this->alive( BackgroundStatus::SOURCE_WORKER, self::WORKER_ALIVE );
-		$url       = $this->alive( BackgroundStatus::SOURCE_CRON_URL, self::CRON_ALIVE );
+		$cron      = $this->alive( BackgroundSources::SOURCE_CLI_CRON, self::CRON_ALIVE );
+		$scheduler = $this->alive( BackgroundSources::SOURCE_SCHEDULE_RUN, self::CRON_ALIVE );
+		$worker    = $this->alive( BackgroundSources::SOURCE_WORKER, self::WORKER_ALIVE );
+		$url       = $this->alive( BackgroundSources::SOURCE_CRON_URL, self::CRON_ALIVE );
 
 		$mode = match ( true ) {
 			$worker && ( $cron || $scheduler ) => self::MODE_SERVER,
@@ -112,7 +113,7 @@ final class BackgroundSetup {
 			'scheduler' => $scheduler,
 			'worker'    => $worker,
 			'url'       => $url,
-			'last'      => $this->status->latest_runner(),
+			'last'      => $this->status->latest( BackgroundSources::runners() ),
 		];
 	}
 
@@ -181,13 +182,13 @@ final class BackgroundSetup {
 	 */
 	public function runners() : array {
 		$sources = [
-			BackgroundStatus::SOURCE_CLI_CRON     => [ smliser__( 'Cron (smliser cron)' ), self::CRON_ALIVE ],
-			BackgroundStatus::SOURCE_SCHEDULE_RUN => [ smliser__( 'Scheduler command (smliser schedule run)' ), self::CRON_ALIVE ],
-			BackgroundStatus::SOURCE_WORKER       => [ smliser__( 'Queue worker (smliser queue work)' ), self::WORKER_ALIVE ],
+			BackgroundSources::SOURCE_CLI_CRON     => [ smliser__( 'Cron (smliser cron)' ), self::CRON_ALIVE ],
+			BackgroundSources::SOURCE_SCHEDULE_RUN => [ smliser__( 'Scheduler command (smliser schedule run)' ), self::CRON_ALIVE ],
+			BackgroundSources::SOURCE_WORKER       => [ smliser__( 'Queue worker (smliser queue work)' ), self::WORKER_ALIVE ],
 		];
 
 		if ( null !== $this->cron_url ) {
-			$sources[ BackgroundStatus::SOURCE_CRON_URL ] = [ smliser__( 'Cron URL (external service)' ), self::CRON_ALIVE ];
+			$sources[ BackgroundSources::SOURCE_CRON_URL ] = [ smliser__( 'Cron URL (external service)' ), self::CRON_ALIVE ];
 		}
 
 		$runners = [];

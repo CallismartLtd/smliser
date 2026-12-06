@@ -10,7 +10,7 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Background\Jobs\Purchases;
 
-use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
+use Callismart\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Monetization\PurchaseRequest;
 use SmartLicenseServer\Monetization\PurchaseRequestService;

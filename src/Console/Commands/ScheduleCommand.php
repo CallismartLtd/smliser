@@ -16,8 +16,9 @@ use SmartLicenseServer\Console\Commands\AbstractCommand;
 use SmartLicenseServer\Console\Contracts\InputInterface;
 use SmartLicenseServer\Console\Contracts\OutputInterface;
 use SmartLicenseServer\Console\ScriptName;
-use SmartLicenseServer\Background\BackgroundStatus;
-use SmartLicenseServer\Background\Schedule\Scheduler;
+use Callismart\Background\BackgroundStatus;
+use SmartLicenseServer\Background\BackgroundSources;
+use Callismart\Background\Schedule\Scheduler;
 use SmartLicenseServer\Background\Workers\CodeChangeDetector;
 
 /**
@@ -122,7 +123,7 @@ class ScheduleCommand extends AbstractCommand {
 		}
 
 		if ( empty( $tasks_to_run ) ) {
-			$this->status->record( BackgroundStatus::SOURCE_SCHEDULE_RUN, [ 'tasks' => 0, 'failed' => 0 ] );
+			$this->status->record( BackgroundSources::SOURCE_SCHEDULE_RUN, [ BackgroundStatus::KEY_SCHEDULES => true, 'tasks' => 0, 'failed' => 0 ] );
 			$this->output->warning( 'No tasks were due for execution.' );
 			return 0;
 		}
@@ -146,7 +147,7 @@ class ScheduleCommand extends AbstractCommand {
 
 		$failed = count( array_filter( $rows, static fn( array $row ) : bool => 'FAILED' === $row[2] ) );
 
-		$this->status->record( BackgroundStatus::SOURCE_SCHEDULE_RUN, [ 'tasks' => count( $rows ), 'failed' => $failed ] );
+		$this->status->record( BackgroundSources::SOURCE_SCHEDULE_RUN, [ BackgroundStatus::KEY_SCHEDULES => true, 'tasks' => count( $rows ), 'failed' => $failed ] );
 
 		if ( empty( $rows ) ) {
 			return 0;

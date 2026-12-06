@@ -12,7 +12,7 @@ namespace SmartLicenseServer\Background\Jobs\Purchases;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
+use Callismart\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Monetization\PurchaseRequest;
 use SmartLicenseServer\Monetization\PurchaseRequestService;

@@ -11,8 +11,8 @@ declare( strict_types = 1 );
 namespace SmartLicenseServer\HostedApps\Transfers;
 
 use SmartLicenseServer\Background\Jobs\Apps\AppTransferEmailJob;
-use SmartLicenseServer\Background\Queue\JobQueue;
-use SmartLicenseServer\Background\Queue\QueueAwareTrait;
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Queue\QueueAwareTrait;
 use Callismart\Cache\Cache;
 use Callismart\Cache\CacheGroup;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;

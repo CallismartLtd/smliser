@@ -50,6 +50,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - On the client dashboard's app page, the app.json editor is the only manifest control. The separate "Drop an app.json file here" field is gone (it remains for browsers without JavaScript); import a file with the editor's Import button or by dropping it on the editor.
 - Publishing an app asks only for its name, version, author, owner and package. Everything else is set on the edit page. WordPress plugins and themes take their version from the package, so they are not asked for one.
 - Email is sent through the `callismart/mail` library, installed from Packagist.
+- Background work (the job queue, scheduled tasks, the queue worker and the cron runner) now uses the separate `callismart/background` library, installed by Composer. Queued jobs, failed jobs, task history and heartbeats are kept as they are; nothing needs migrating.
+- Schedule descriptions are translated, and interval schedules read "Every 15 minutes" instead of "Every 900 seconds".
 - Email provider secrets are kept in `.env` instead of the database.
 - The app requires the PHP extensions it really uses. The pcntl and OPcache extensions are checked only where they are needed, and the installer checks the database you chose.
 - Release file names no longer include the build target or "standalone".
@@ -70,6 +72,11 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - The client dashboard's apps pages failed with an error.
 - On phones, the client dashboard's bottom bar spreads its buttons evenly across the screen, and page content no longer shows through it.
 - `update finish` records the code copied to the server.
+- Background runs no longer delete their lock file when they finish. Deleting it could let two runs, from cron and the cron URL for example, run at the same time.
+- On SQLite, two workers could claim the same queued job; a claim now checks the job is still waiting.
+- A job that returned a single value (a number or a text) showed an empty result in the Queue Monitor.
+- A queued job whose class no longer exists, after an extension was removed for example, broke the Queue Monitor. The worker now fails that job with a clear error instead.
+- Dates of queued jobs are always stored in UTC, even when PHP's default time zone is not UTC.
 
 ### Security
 

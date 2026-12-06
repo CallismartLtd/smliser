@@ -10,8 +10,9 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Console\Commands;
 
-use SmartLicenseServer\Background\BackgroundRunner;
-use SmartLicenseServer\Background\BackgroundStatus;
+use Callismart\Background\BackgroundRunner;
+use Callismart\Background\BackgroundStatus;
+use SmartLicenseServer\Background\BackgroundSources;
 use SmartLicenseServer\Console\CommandInput;
 use SmartLicenseServer\Console\Contracts\InputInterface;
 use SmartLicenseServer\Console\Contracts\OutputInterface;
@@ -125,7 +126,7 @@ class CronCommand extends AbstractCommand {
 		$verbose = (bool) $input->get_option( 'verbose', false );
 
 		$result = $this->runner->run(
-			BackgroundStatus::SOURCE_CLI_CRON,
+			BackgroundSources::SOURCE_CLI_CRON,
 			[],
 			null !== $timeout ? max( 1, (int) $timeout ) : null,
 			$verbose ? fn( string $line ) => $this->output->writeln( $line ) : null

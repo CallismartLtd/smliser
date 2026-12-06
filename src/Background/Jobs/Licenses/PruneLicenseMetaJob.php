@@ -23,7 +23,7 @@ namespace SmartLicenseServer\Background\Jobs\Licenses;
 use SmartLicenseServer\Schema\TableName;
 use Callismart\DBPrism\Database;
 use Callismart\DBPrism\Query\QueryIntents\SelectionIntent;
-use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
+use Callismart\Background\Jobs\JobHandlerInterface;
 
 /**
  * Removes orphaned rows from the license meta table.

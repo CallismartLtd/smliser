@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-05 23:20+0000\n"
+"POT-Creation-Date: 2026-12-06 00:46+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Português (Brasil)\n"
 "Language: pt_BR\n"
@@ -221,6 +221,18 @@ msgstr "%1$s O status de %2$s foi alterado de %3$s para %4$s."
 msgid "%1$s Verify My Email %2$s"
 msgstr "%1$s Verificar meu e-mail %2$s"
 
+#. translators: 1: day pattern, e.g. "Daily". 2: times, e.g. "08:00, 20:00".
+#: src/Background/BackgroundClientTranslations.php:51
+#, php-format
+msgid "%1$s at %2$s"
+msgstr "%1$s às %2$s"
+
+#. translators: 1: day pattern, e.g. "Daily". 2: times, e.g. "08:00, 20:00". 3: time zone, e.g. "Africa/Lagos".
+#: src/Background/BackgroundClientTranslations.php:53
+#, php-format
+msgid "%1$s at %2$s (%3$s)"
+msgstr "%1$s às %2$s (%3$s)"
+
 #. translators: 1: who the app was offered to, 2: app name.
 #: src/Email/Templates/Apps/AppTransferDeclinedEmail.php:28
 #, php-format
@@ -318,6 +330,12 @@ msgstr "%1$s · %2$s · atualizado %3$s"
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
+
+#. translators: 1: exception class. 2: message. 3: file. 4: line number.
+#: src/Background/BackgroundClientTranslations.php:49
+#, php-format
+msgid "%1$s: %2$s in %3$s on line %4$d"
+msgstr "%1$s: %2$s em %3$s na linha %4$d"
 
 #. translators: 1: opening <span> tag, 2: closing <span> tag
 #: src/Environments/Application/Installation/InstallerPage.php:652
@@ -438,7 +456,7 @@ msgstr "%d registrado(s)"
 msgid "%d scheduled task(s) recorded an error on their last run."
 msgstr "%d tarefa(s) agendada(s) registraram um erro na última execução."
 
-#: src/Background/BackgroundSetup.php:524
+#: src/Background/BackgroundSetup.php:525
 #, php-format
 msgid "%d task(s), %d job(s) in %ss"
 msgstr "%d tarefa(s), %d job(s) em %ss"
@@ -784,7 +802,7 @@ msgstr "%s está definido, mas não é uma chave secreta Ed25519 em base64. Os p
 msgid "%s is temporarily unavailable. Please try again shortly."
 msgstr "%s está temporariamente indisponível. Tente novamente em breve."
 
-#: src/Background/BackgroundSetup.php:476
+#: src/Background/BackgroundSetup.php:477
 #, php-format
 msgid "%s is the PHP %s command-line binary on this server, the same version this site runs on."
 msgstr "%s é o binário de linha de comando do PHP %s neste servidor, a mesma versão que este site usa."
@@ -938,11 +956,6 @@ msgstr "%s, por %s às %s"
 #, php-format
 msgid "%s, custom"
 msgstr "%s, personalizado"
-
-#: src/Background/Workers/QueueWorker.php:293
-#, php-format
-msgid "%s: %s in %s on line %d"
-msgstr "%s: %s em %s na linha %d"
 
 #: assets/js/admin/support-report.js:216
 #, javascript-format
@@ -2748,7 +2761,7 @@ msgstr "Antes de publicar, verifique se a impressão digital acima corresponde �
 msgid "Before you upload"
 msgstr "Antes de enviar"
 
-#: src/Background/BackgroundSetup.php:227
+#: src/Background/BackgroundSetup.php:228
 msgid "Best"
 msgstr "Melhor"
 
@@ -3077,7 +3090,7 @@ msgstr "Verificar"
 msgid "Check again"
 msgstr "Verificar novamente"
 
-#: src/Background/Schedule/Scheduler.php:631
+#: src/Background/Schedule/CoreSchedules.php:144
 msgid "Check for Updates"
 msgstr "Verificar atualizações"
 
@@ -3284,15 +3297,15 @@ msgstr "Escolha se vai transferir o aplicativo para uma pessoa ou uma organizaç
 msgid "Choose who to act for."
 msgstr "Escolha em nome de quem atuar."
 
-#: src/Background/Schedule/Scheduler.php:590
+#: src/Background/Schedule/CoreSchedules.php:103
 msgid "Clean Expired Download Tokens"
 msgstr "Limpar tokens de download expirados"
 
-#: src/Background/Jobs/Purchases/CleanPurchaseReceiptsJob.php:90 src/Background/Schedule/Scheduler.php:614
+#: src/Background/Jobs/Purchases/CleanPurchaseReceiptsJob.php:90 src/Background/Schedule/CoreSchedules.php:127
 msgid "Clean Purchase Receipts"
 msgstr "Limpar comprovantes de compra"
 
-#: src/Background/Schedule/Scheduler.php:598
+#: src/Background/Schedule/CoreSchedules.php:111
 msgid "Clean Trashed Apps"
 msgstr "Limpar aplicativos da lixeira"
 
@@ -3433,7 +3446,7 @@ msgstr "Recolher todos os nós"
 msgid "Collapse menu"
 msgstr "Recolher menu"
 
-#: src/Background/BackgroundSetup.php:393
+#: src/Background/BackgroundSetup.php:394
 msgid "Command"
 msgstr "Comando"
 
@@ -3871,7 +3884,7 @@ msgstr "Não foi possível selecionar o banco de dados Redis %d em %s:%d. O índ
 msgid "Could not tell which shell you use ($SHELL is not bash, zsh or fish). The examples below cover all three."
 msgstr "Não foi possível identificar o shell que você usa ($SHELL não é bash, zsh nem fish). Os exemplos abaixo cobrem os três."
 
-#: src/Environments/Application/ApplicationEnvironment.php:386
+#: src/Environments/Application/ApplicationEnvironment.php:384
 msgid "Could not verify an existing installation: "
 msgstr "Não foi possível verificar uma instalação existente: "
 
@@ -3915,7 +3928,7 @@ msgstr "Capa"
 msgid "Create %s if missing and ensure the web server process can read and write to it."
 msgstr "Crie %s se estiver ausente e garanta que o processo do servidor web possa ler e gravar nele."
 
-#: src/Background/BackgroundSetup.php:413
+#: src/Background/BackgroundSetup.php:414
 msgid "Create a cron job at an external service"
 msgstr "Crie um cron job em um serviço externo"
 
@@ -4050,11 +4063,11 @@ msgstr "Crítico"
 msgid "Critical Issues"
 msgstr "Problemas críticos"
 
-#: src/Background/BackgroundSetup.php:184
+#: src/Background/BackgroundSetup.php:185
 msgid "Cron (smliser cron)"
 msgstr "Cron (smliser cron)"
 
-#: src/Background/BackgroundSetup.php:190
+#: src/Background/BackgroundSetup.php:191
 msgid "Cron URL (external service)"
 msgstr "URL do cron (serviço externo)"
 
@@ -4091,6 +4104,10 @@ msgstr "Personalizado"
 #: src/Admin/ContentHandlers/OptionsPage.php:503
 msgid "Customer-facing support email address used in license communications and support responses."
 msgstr "E-mail de suporte voltado aos clientes, usado nas comunicações de licença e nas respostas do suporte."
+
+#: src/Background/BackgroundClientTranslations.php:54
+msgid "Daily"
+msgstr "Diariamente"
 
 #: src/Environments/Application/Health/SystemHealth.php:427
 msgid "Damaged or unreadable ("
@@ -4981,7 +4998,7 @@ msgstr "Nome de host EHLO"
 msgid "Each app's main package is signed when it is uploaded, and the signature names the app, so it cannot be reused for another app. Packages uploaded before the key was set stay unsigned until they are uploaded again."
 msgstr "O pacote principal de cada aplicativo é assinado ao ser enviado, e a assinatura nomeia o aplicativo, então não pode ser reutilizada para outro. Os pacotes enviados antes de a chave ser definida continuam sem assinatura até serem enviados novamente."
 
-#: src/Background/BackgroundSetup.php:430
+#: src/Background/BackgroundSetup.php:431
 msgid "Each call runs as a web request, so jobs are processed for up to 25 seconds per call. If your hosting offers cron jobs, the hosting panel option is more reliable."
 msgstr "Cada chamada é executada como uma requisição web, então os jobs são processados por até 25 segundos por chamada. Se sua hospedagem oferece cron jobs, a opção do painel de hospedagem é mais confiável."
 
@@ -5450,20 +5467,29 @@ msgstr "Evento"
 msgid "Events"
 msgstr "Eventos"
 
-#: src/Background/Schedule/DayMatchers/EveryNDays.php:78
+#. translators: 1: number of months. 2: day of the month.
+#: src/Background/BackgroundClientTranslations.php:56
+#, php-format
+msgid "Every %1$d month(s) on day %2$d"
+msgstr "A cada %1$d mês(es) no dia %2$d"
+
+#. translators: %d: number of days.
+#: src/Background/BackgroundClientTranslations.php:58
 #, php-format
 msgid "Every %d day(s)"
 msgstr "A cada %d dia(s)"
 
-#: src/Background/Schedule/DayMatchers/EveryNMonths.php:82
+#. translators: %d: number of hours.
+#: src/Background/BackgroundClientTranslations.php:60
 #, php-format
-msgid "Every %d month(s) on day %d"
-msgstr "A cada %d mês(es) no dia %d"
+msgid "Every %d hours"
+msgstr "A cada %d horas"
 
-#: src/Background/Schedule/ScheduledTask.php:613
+#. translators: %d: number of minutes.
+#: src/Background/BackgroundClientTranslations.php:62
 #, php-format
-msgid "Every %d seconds"
-msgstr "A cada %d segundos"
+msgid "Every %d minutes"
+msgstr "A cada %d minutos"
 
 #: themes/default/templates/pages/signing-key.php:54
 msgid "Every app package this site serves is signed with the private half of this key, which only this site has. An app that knows the public key can check, before it installs an update, that the package came from this site and was not changed on the way."
@@ -5473,7 +5499,7 @@ msgstr "Cada pacote de aplicativo fornecido por este site é assinado com a meta
 msgid "Every app package uploaded from now on is signed with this site's key, so apps that trust the public key below can check their updates."
 msgstr "Cada pacote de aplicativo enviado a partir de agora é assinado com a chave deste site, para que os aplicativos que confiam na chave pública abaixo possam verificar suas atualizações."
 
-#: src/Background/Schedule/ScheduledTask.php:612
+#: src/Background/BackgroundClientTranslations.php:63
 msgid "Every hour"
 msgstr "A cada hora"
 
@@ -5485,7 +5511,7 @@ msgstr "Todas as extensões do marketplace estão atualizadas."
 msgid "Every marketplace theme is up to date."
 msgstr "Todos os temas do marketplace estão atualizados."
 
-#: src/Background/Schedule/ScheduledTask.php:611
+#: src/Background/BackgroundClientTranslations.php:64
 msgid "Every minute"
 msgstr "A cada minuto"
 
@@ -5539,11 +5565,11 @@ msgstr "Expandir tudo"
 msgid "Expand all nodes"
 msgstr "Expandir todos os nós"
 
-#: src/Background/Schedule/Scheduler.php:606
+#: src/Background/Schedule/CoreSchedules.php:119
 msgid "Expire App Transfers"
 msgstr "Expirar transferências de aplicativos"
 
-#: src/Background/Schedule/Scheduler.php:558
+#: src/Background/Schedule/CoreSchedules.php:71
 msgid "Expire Licenses"
 msgstr "Expirar licenças"
 
@@ -5605,7 +5631,7 @@ msgstr "As extensões adicionam recursos a esta instalação. O PHP de uma exten
 msgid "External Repository URL"
 msgstr "URL do repositório externo"
 
-#: src/Background/BackgroundSetup.php:241
+#: src/Background/BackgroundSetup.php:242
 msgid "External cron service"
 msgstr "Serviço de cron externo"
 
@@ -5911,15 +5937,15 @@ msgstr "Rodapé"
 msgid "For %s."
 msgstr "Para %s."
 
-#: src/Background/BackgroundSetup.php:229
+#: src/Background/BackgroundSetup.php:230
 msgid "For a VPS or dedicated server. Cron runs the scheduled tasks every minute and a worker, kept running by systemd or supervisord, starts each job as soon as it is queued."
 msgstr "Para um VPS ou servidor dedicado. O cron executa as tarefas agendadas a cada minuto e um worker, mantido em execução pelo systemd ou supervisord, inicia cada job assim que ele entra na fila."
 
-#: src/Background/BackgroundSetup.php:244
+#: src/Background/BackgroundSetup.php:245
 msgid "For hosting without cron. A free service such as cron-job.org requests this site's cron URL every 5 to 10 minutes; each request runs what is due. Visits to the site never run it."
 msgstr "Para hospedagem sem cron. Um serviço gratuito como o cron-job.org acessa a URL do cron deste site a cada 5 a 10 minutos; cada acesso executa o que estiver pendente. As visitas ao site nunca o executam."
 
-#: src/Background/BackgroundSetup.php:235
+#: src/Background/BackgroundSetup.php:236
 msgid "For shared hosting with a \"Cron Jobs\" page (cPanel, Plesk, DirectAdmin). One cron job runs the due tasks and then the queued jobs, every minute or every 5 minutes."
 msgstr "Para hospedagem compartilhada com uma página \"Cron Jobs\" (cPanel, Plesk, DirectAdmin). Um cron job executa as tarefas pendentes e depois os jobs na fila, a cada minuto ou a cada 5 minutos."
 
@@ -5972,6 +5998,10 @@ msgstr "Liberar site"
 #: src/FileSystem/WPPluginRepository.php:237
 msgid "Frequently Asked Questions"
 msgstr "Perguntas frequentes"
+
+#: src/Background/BackgroundClientTranslations.php:65
+msgid "Friday"
+msgstr "sexta-feira"
 
 #: src/Email/Templates/Apps/AppTransferEmail.php:131 themes/default/templates/pages/client/transfers.php:50
 msgid "From"
@@ -6292,7 +6322,7 @@ msgstr "E-mail de hospedagem"
 msgid "Hosting attestation"
 msgstr "Atestado de hospedagem"
 
-#: src/Background/BackgroundSetup.php:232
+#: src/Background/BackgroundSetup.php:233
 msgid "Hosting panel cron job"
 msgstr "Cron job do painel de hospedagem"
 
@@ -7369,11 +7399,11 @@ msgstr "Expiração da licença"
 msgid "License Expiry Reminder"
 msgstr "Lembrete de expiração da licença"
 
-#: src/Background/Schedule/Scheduler.php:574
+#: src/Background/Schedule/CoreSchedules.php:87
 msgid "License Expiry Reminder - 3 Days"
 msgstr "Lembrete de expiração da licença - 3 dias"
 
-#: src/Background/Schedule/Scheduler.php:566
+#: src/Background/Schedule/CoreSchedules.php:79
 msgid "License Expiry Reminder - 7 Days"
 msgstr "Lembrete de expiração da licença - 7 dias"
 
@@ -7791,7 +7821,7 @@ msgstr "Gerenciar usuários"
 msgid "Manifest"
 msgstr "Manifesto"
 
-#: src/Background/BackgroundSetup.php:249
+#: src/Background/BackgroundSetup.php:250
 msgid "Manual"
 msgstr "Manual"
 
@@ -8067,6 +8097,10 @@ msgstr "Detalhes do módulo"
 msgid "Modules"
 msgstr "Módulos"
 
+#: src/Background/BackgroundClientTranslations.php:66
+msgid "Monday"
+msgstr "segunda-feira"
+
 #: src/Admin/ContentHandlers/OptionsPage.php:926 src/Admin/ContentHandlers/RepositoryPage.php:787 src/ClientDashboard/ContentHandlers/AppsPage.php:396 src/Schema/Definitions/MonetizationSchema.php:30
 #: templates/admin/contents/options/email/templates.php:61 templates/admin/contents/repository/view.php:386
 msgid "Monetization"
@@ -8128,14 +8162,17 @@ msgstr "Monetizado"
 msgid "Month"
 msgstr "Mês"
 
-#: src/Background/Schedule/DayMatchers/EveryNMonths.php:81
+#. translators: %d: day of the month.
+#: src/Background/BackgroundClientTranslations.php:68
 #, php-format
 msgid "Monthly on day %d"
 msgstr "Mensal no dia %d"
 
-#: src/Background/Schedule/DayMatchers/DaysOfMonth.php:65
-msgid "Monthly on day(s) "
-msgstr "Mensal no(s) dia(s) "
+#. translators: %s: days of the month, e.g. "1, 15".
+#: src/Background/BackgroundClientTranslations.php:70
+#, php-format
+msgid "Monthly on day(s) %s"
+msgstr "Mensal no(s) dia(s) %s"
 
 #. translators: %s: app name.
 #: themes/default/templates/pages/client/app.php:387
@@ -8243,7 +8280,7 @@ msgstr "Erro de rede"
 msgid "Never"
 msgstr "Nunca"
 
-#: src/Background/BackgroundSetup.php:205
+#: src/Background/BackgroundSetup.php:206
 msgid "Never ran"
 msgstr "Nunca executado"
 
@@ -8677,7 +8714,7 @@ msgstr "Nenhum resultado encontrado"
 msgid "No routes are registered."
 msgstr "Nenhuma rota está registrada."
 
-#: src/Background/Schedule/ScheduledTask.php:606
+#: src/Background/BackgroundClientTranslations.php:71
 msgid "No schedule defined."
 msgstr "Nenhum agendamento definido."
 
@@ -8853,7 +8890,7 @@ msgstr "Não encontrado"
 msgid "Not loading"
 msgstr "Não carregado"
 
-#: src/Background/BackgroundSetup.php:250
+#: src/Background/BackgroundSetup.php:251
 msgid "Not recommended"
 msgstr "Não recomendado"
 
@@ -8869,7 +8906,7 @@ msgstr "Não informado"
 msgid "Not set"
 msgstr "Não definido"
 
-#: src/Background/BackgroundSetup.php:160 templates/admin/contents/repository/view.php:399
+#: src/Background/BackgroundSetup.php:161 templates/admin/contents/repository/view.php:399
 msgid "Not set up"
 msgstr "Não configurado"
 
@@ -8905,11 +8942,11 @@ msgstr "Notas"
 msgid "Nothing answered at that server address and port. Check both; leave the port empty to use the standard one."
 msgstr "Nada respondeu nesse endereço e porta do servidor. Verifique ambos; deixe a porta vazia para usar a padrão."
 
-#: src/Background/BackgroundSetup.php:162
+#: src/Background/BackgroundSetup.php:163
 msgid "Nothing has run background work on this site yet. Choose how it should run below and follow the steps."
 msgstr "Nenhum trabalho em segundo plano foi executado neste site ainda. Escolha abaixo como ele deve ser executado e siga os passos."
 
-#: src/Background/BackgroundSetup.php:163
+#: src/Background/BackgroundSetup.php:164
 msgid "Nothing has run background work recently. Check the cron job or external service, or set one up below."
 msgstr "Nenhum trabalho em segundo plano foi executado recentemente. Verifique o cron job ou o serviço externo, ou configure um abaixo."
 
@@ -8937,7 +8974,7 @@ msgstr "Nada neste servidor bloqueia uma atualização. Uma simulação também 
 msgid "Nothing prevents installing updates."
 msgstr "Nada impede a instalação de atualizações."
 
-#: src/Background/BackgroundSetup.php:252
+#: src/Background/BackgroundSetup.php:253
 msgid "Nothing runs on its own. Update checks, security updates, license expiry, emails and clean-up wait until an administrator runs them from the Schedules and Queue Monitor pages."
 msgstr "Nada é executado sozinho. Verificações de atualização, atualizações de segurança, expiração de licenças, e-mails e limpeza aguardam até que um administrador os execute nas páginas Agendamentos e Monitor da fila."
 
@@ -9156,7 +9193,7 @@ msgstr "Abra este link em outro navegador para usar o site enquanto os visitante
 msgid "Open your hosting control panel’s %1$sFile Manager%2$s, or connect with your FTP client."
 msgstr "Abra o %1$sGerenciador de Arquivos%2$s do painel de controle da sua hospedagem ou conecte-se com seu cliente FTP."
 
-#: src/Background/BackgroundSetup.php:383
+#: src/Background/BackgroundSetup.php:384
 msgid "Open your hosting panel's cron jobs"
 msgstr "Abra os cron jobs do painel da sua hospedagem"
 
@@ -9250,7 +9287,7 @@ msgstr "Ou %1$sabra o aplicativo autenticador%2$s neste dispositivo."
 msgid "Or install it for every user of this machine (asks for your password):"
 msgstr "Ou instale para todos os usuários desta máquina (pede sua senha):"
 
-#: src/Background/BackgroundSetup.php:347
+#: src/Background/BackgroundSetup.php:348
 msgid "Or supervisord: /etc/supervisor/conf.d/smliser-worker.conf"
 msgstr "Ou supervisord: /etc/supervisor/conf.d/smliser-worker.conf"
 
@@ -9499,7 +9536,7 @@ msgstr "Pai de %s"
 msgid "Parse Error"
 msgstr "Erro de análise"
 
-#: src/Background/BackgroundSetup.php:150
+#: src/Background/BackgroundSetup.php:151
 msgid "Partly running"
 msgstr "Parcialmente em execução"
 
@@ -10043,7 +10080,7 @@ msgstr "Problemas encontrados nos arquivos armazenados do app. Eles nunca bloque
 msgid "Process queue"
 msgstr "Processar fila"
 
-#: src/Background/BackgroundSetup.php:449
+#: src/Background/BackgroundSetup.php:450
 msgid "Process queued jobs"
 msgstr "Processar jobs na fila"
 
@@ -10116,7 +10153,7 @@ msgstr "Limpar logs de análise"
 msgid "Prune License Activity Logs"
 msgstr "Limpar logs de atividade de licenças"
 
-#: src/Background/Schedule/Scheduler.php:582
+#: src/Background/Schedule/CoreSchedules.php:95
 msgid "Prune License Meta"
 msgstr "Limpar metadados de licenças"
 
@@ -10196,11 +10233,11 @@ msgstr "As solicitações de compra que os compradores enviarem para níveis ven
 msgid "Purchases you paid for by transfer, and what became of them."
 msgstr "Compras que você pagou por transferência e o que aconteceu com elas."
 
-#: src/Background/Schedule/Scheduler.php:639
+#: src/Background/Schedule/CoreSchedules.php:152
 msgid "Purge Completed Jobs"
 msgstr "Limpar jobs concluídos"
 
-#: src/Background/Schedule/Scheduler.php:647
+#: src/Background/Schedule/CoreSchedules.php:160
 msgid "Purge Failed Jobs"
 msgstr "Limpar jobs com falha"
 
@@ -10244,7 +10281,7 @@ msgstr "Monitor da fila"
 msgid "Queue Worker"
 msgstr "Worker da fila"
 
-#: src/Background/BackgroundSetup.php:186
+#: src/Background/BackgroundSetup.php:187
 msgid "Queue worker (smliser queue work)"
 msgstr "Worker da fila (smliser queue work)"
 
@@ -10488,7 +10525,7 @@ msgstr "Versão"
 msgid "Release Not Found"
 msgstr "Versão não encontrada"
 
-#: src/Background/Schedule/Scheduler.php:622
+#: src/Background/Schedule/CoreSchedules.php:135
 msgid "Release Stale Running Jobs"
 msgstr "Liberar jobs travados em execução"
 
@@ -11045,7 +11082,7 @@ msgstr "Execute `smliser update finish` no console: ele executa as migrações d
 msgid "Run again"
 msgstr "Executar novamente"
 
-#: src/Background/BackgroundSetup.php:444 templates/admin/contents/system/index.php:45
+#: src/Background/BackgroundSetup.php:445 templates/admin/contents/system/index.php:45
 msgid "Run due tasks"
 msgstr "Executar tarefas pendentes"
 
@@ -11071,7 +11108,7 @@ msgstr "Executar configuração"
 msgid "Run the checks again. If this keeps failing, check the server error log."
 msgstr "Execute as verificações novamente. Se continuar falhando, verifique o log de erros do servidor."
 
-#: src/Background/BackgroundSetup.php:315
+#: src/Background/BackgroundSetup.php:316
 msgid "Run the scheduler every minute"
 msgstr "Executar o agendador a cada minuto"
 
@@ -11089,7 +11126,7 @@ msgstr "Executar esta tarefa agora, esteja pendente ou não"
 msgid "Running now"
 msgstr "Em execução agora"
 
-#: src/Background/BackgroundSetup.php:135
+#: src/Background/BackgroundSetup.php:136
 msgid "Running: "
 msgstr "Executando: "
 
@@ -11237,6 +11274,10 @@ msgstr "Falha na gravação de teste do SQLite."
 msgid "SSL: encrypted from the start, usually port 465. STARTTLS: upgrades a plain connection, usually port 587 or 25. TLS: SSL on port 465, STARTTLS on any other port."
 msgstr "SSL: criptografado desde o início, geralmente porta 465. STARTTLS: criptografa uma conexão sem criptografia, geralmente porta 587 ou 25. TLS: SSL na porta 465, STARTTLS em qualquer outra porta."
 
+#: src/Background/BackgroundClientTranslations.php:72
+msgid "Saturday"
+msgstr "sábado"
+
 #: templates/admin/contents/accounts/access-control-form.php:314 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:49
 #: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/core.js:1430
 #: assets/js/admin/json-editor.js:956
@@ -11348,7 +11389,7 @@ msgstr "Escaneie este código QR com seu aplicativo autenticador"
 msgid "Scan this code with your authenticator app."
 msgstr "Escaneie este código com seu aplicativo autenticador."
 
-#: src/Background/BackgroundSetup.php:388 src/Background/BackgroundSetup.php:423
+#: src/Background/BackgroundSetup.php:389 src/Background/BackgroundSetup.php:424
 msgid "Schedule"
 msgstr "Agendamento"
 
@@ -11356,15 +11397,15 @@ msgstr "Agendamento"
 msgid "Scheduled Task Errors"
 msgstr "Erros de tarefas agendadas"
 
-#: src/Background/BackgroundSetup.php:137
+#: src/Background/BackgroundSetup.php:138
 msgid "Scheduled tasks and queued jobs run each time the external cron service calls this site. Cron on the server is more reliable when your hosting offers it."
 msgstr "Tarefas agendadas e jobs na fila são executados sempre que o serviço cron externo chama este site. O cron do servidor é mais confiável quando a hospedagem o oferece."
 
-#: src/Background/BackgroundSetup.php:138
+#: src/Background/BackgroundSetup.php:139
 msgid "Scheduled tasks and queued jobs run on their own."
 msgstr "Tarefas agendadas e jobs na fila são executados sozinhos."
 
-#: src/Background/BackgroundSetup.php:185
+#: src/Background/BackgroundSetup.php:186
 msgid "Scheduler command (smliser schedule run)"
 msgstr "Comando do agendador (smliser schedule run)"
 
@@ -11502,7 +11543,7 @@ msgstr "Atualização de segurança disponível: %s"
 msgid "Security update: %s %s is available"
 msgstr "Atualização de segurança: %s %s está disponível"
 
-#: src/Background/BackgroundSetup.php:455
+#: src/Background/BackgroundSetup.php:456
 msgid "Security updates cannot install themselves in this mode."
 msgstr "Atualizações de segurança não podem se instalar sozinhas neste modo."
 
@@ -11937,7 +11978,7 @@ msgstr "Host do servidor"
 msgid "Server address"
 msgstr "Endereço do servidor"
 
-#: src/Background/BackgroundSetup.php:226
+#: src/Background/BackgroundSetup.php:227
 msgid "Server cron and queue worker"
 msgstr "Cron do servidor e worker da fila"
 
@@ -12049,7 +12090,7 @@ msgstr "Token de configuração"
 msgid "Severity"
 msgstr "Gravidade"
 
-#: src/Background/BackgroundSetup.php:233
+#: src/Background/BackgroundSetup.php:234
 msgid "Shared hosting"
 msgstr "Hospedagem compartilhada"
 
@@ -12421,7 +12462,7 @@ msgstr "Status:"
 msgid "Status: %s"
 msgstr "Status: %s"
 
-#: src/Background/BackgroundSetup.php:160
+#: src/Background/BackgroundSetup.php:161
 msgid "Stopped"
 msgstr "Parado"
 
@@ -12605,6 +12646,10 @@ msgstr "Autenticado com sucesso."
 #: assets/js/admin/apps-uploader.js:1709
 msgid "Sucessfully deleted."
 msgstr "Excluído com sucesso."
+
+#: src/Background/BackgroundClientTranslations.php:73
+msgid "Sunday"
+msgstr "domingo"
 
 #: templates/admin/contents/repository/view.php:483 themes/default/templates/pages/repository/app.php:73
 msgid "Support"
@@ -13144,7 +13189,7 @@ msgstr "Não foi possível desenhar o PDF. %s"
 msgid "The PDF does not exist."
 msgstr "O PDF não existe."
 
-#: src/Background/BackgroundSetup.php:481
+#: src/Background/BackgroundSetup.php:482
 #, php-format
 msgid "The PHP %s command-line binary could not be located from here, so the commands use \"php\". If \"php -v\" on this server shows another version, replace it with the path your host gives for PHP %s (for example /usr/local/bin/ea-php%d%d on cPanel)."
 msgstr "O binário de linha de comando do PHP %s não foi encontrado a partir daqui, então os comandos usam \"php\". Se \"php -v\" neste servidor mostrar outra versão, substitua-o pelo caminho que sua hospedagem informa para o PHP %s (por exemplo, /usr/local/bin/ea-php%d%d no cPanel)."
@@ -13231,7 +13276,7 @@ msgstr "O handshake TLS com o servidor SMTP falhou: %s"
 msgid "The URL must return a valid JSON response. CORS must be enabled on the server."
 msgstr "A URL deve retornar uma resposta JSON válida. O CORS deve estar ativado no servidor."
 
-#: src/Background/BackgroundSetup.php:429
+#: src/Background/BackgroundSetup.php:430
 msgid "The URL needs no secret: every caller gets the same empty answer, and it only ever runs work that is already due."
 msgstr "A URL não precisa de segredo: todo chamador recebe a mesma resposta vazia, e ela só executa trabalho que já está pendente."
 
@@ -13684,7 +13729,7 @@ msgid "The database file could not be created or opened. Make sure the database 
 msgstr "Não foi possível criar ou abrir o arquivo do banco de dados. Verifique se a pasta do banco de dados existe e se o servidor web pode gravar nela."
 
 #. translators: 1: database driver from .env, e.g. sqlite. 2: PHP extension names.
-#: src/Environment.php:282
+#: src/Environment.php:292
 #, php-format
 msgid "The database in .env (%1$s) needs the PHP extension %2$s, which is not loaded. Enable it in your PHP configuration or hosting control panel."
 msgstr "O banco de dados do .env (%1$s) precisa da extensão do PHP %2$s, que não está carregada. Ative-a na configuração do PHP ou no painel de controle da sua hospedagem."
@@ -14747,7 +14792,7 @@ msgstr "O worker da fila está em execução, mas nada executa as tarefas agenda
 msgid "The queue worker is running, but scheduled tasks need an automatic scheduler trigger."
 msgstr "O worker da fila está em execução, mas as tarefas agendadas precisam de um gatilho automático do agendador."
 
-#: src/Background/BackgroundSetup.php:145
+#: src/Background/BackgroundSetup.php:146
 msgid "The queue worker runs jobs, but no automatic trigger runs scheduled tasks: add the scheduler cron job below."
 msgstr "O worker da fila executa jobs, mas nenhum gatilho automático executa as tarefas agendadas: adicione a tarefa cron do agendador abaixo."
 
@@ -14953,7 +14998,7 @@ msgstr "Não foi possível alterar a função. Tente novamente."
 msgid "The rollback did not complete. Check the Updates page."
 msgstr "A reversão não foi concluída. Verifique a página Atualizações."
 
-#: src/Background/BackgroundSetup.php:144
+#: src/Background/BackgroundSetup.php:145
 msgid "The scheduler runs scheduled tasks, but no queue worker processes dispatched jobs: start the queue worker below."
 msgstr "O agendador executa as tarefas agendadas, mas nenhum worker da fila processa os jobs despachados: inicie o worker da fila abaixo."
 
@@ -16096,6 +16141,10 @@ msgstr "Não fui eu — proteger minha conta"
 msgid "This will permanently remove your custom template and restore the system default. Are you sure?"
 msgstr "Isso removerá permanentemente seu modelo personalizado e restaurará o padrão do sistema. Tem certeza?"
 
+#: src/Background/BackgroundClientTranslations.php:74
+msgid "Thursday"
+msgstr "quinta-feira"
+
 #: themes/default/templates/pages/client/app-license.php:54 themes/default/templates/pages/client/app-licenses.php:85
 msgid "Tier"
 msgstr "Plano"
@@ -16332,6 +16381,10 @@ msgstr "Tentar novamente"
 #: src/Console/Commands/CompletionCommand.php:195
 msgid "Try it in this terminal only:"
 msgstr "Experimente só neste terminal:"
+
+#: src/Background/BackgroundClientTranslations.php:75
+msgid "Tuesday"
+msgstr "terça-feira"
 
 #: src/Environments/Application/Health/SystemHealth.php:1212
 msgid "Turn maintenance mode off once the work is done: Tools > Maintenance, or `smliser maintenance off`."
@@ -16664,7 +16717,7 @@ msgstr "Tipo de aplicativo desconhecido \"%s\". Tipos de aplicativo registrados:
 msgid "Unknown automatic update mode \"%s\"; use off, security or all."
 msgstr "Modo de atualização automática desconhecido \"%s\"; use off, security ou all."
 
-#: src/Background/Schedule/ScheduledTask.php:666
+#: src/Background/BackgroundClientTranslations.php:76
 msgid "Unknown callable"
 msgstr "Callable desconhecido"
 
@@ -17609,9 +17662,15 @@ msgstr "As requisições web só podem usar %d MB de memória (memory_limit) e o
 msgid "Website"
 msgstr "Site"
 
-#: src/Background/Schedule/DayMatchers/Weekdays.php:73
-msgid "Weekly on "
-msgstr "Semanalmente em "
+#: src/Background/BackgroundClientTranslations.php:77
+msgid "Wednesday"
+msgstr "quarta-feira"
+
+#. translators: %s: weekday names, e.g. "Monday, Thursday".
+#: src/Background/BackgroundClientTranslations.php:79
+#, php-format
+msgid "Weekly on %s"
+msgstr "Semanalmente em %s"
 
 #: src/Email/Templates/Accounts/WelcomeEmail.php:121
 msgid "Welcome"
@@ -17775,7 +17834,7 @@ msgstr "Instalações de temas do WordPress"
 msgid "WordPress Themes"
 msgstr "Temas do WordPress"
 
-#: src/Background/BackgroundSetup.php:242
+#: src/Background/BackgroundSetup.php:243
 msgid "Works anywhere"
 msgstr "Funciona em qualquer lugar"
 
@@ -18762,7 +18821,7 @@ msgstr "execute `theme publish`"
 msgid "select all"
 msgstr "selecionar tudo"
 
-#: src/Background/BackgroundSetup.php:320
+#: src/Background/BackgroundSetup.php:321
 msgid "systemd: /etc/systemd/system/smliser-worker.service"
 msgstr "systemd: /etc/systemd/system/smliser-worker.service"
 

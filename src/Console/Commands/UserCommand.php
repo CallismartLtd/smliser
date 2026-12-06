@@ -12,8 +12,8 @@ namespace SmartLicenseServer\Console\Commands;
 
 use SmartLicenseServer\Background\Jobs\Accounts\EmailVerificationJob;
 use SmartLicenseServer\Background\Jobs\Accounts\MfaResetEmailJob;
-use SmartLicenseServer\Background\Queue\JobQueue;
-use SmartLicenseServer\Background\Queue\QueueAwareTrait;
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Queue\QueueAwareTrait;
 use SmartLicenseServer\Console\CommandInput;
 use SmartLicenseServer\Console\Contracts\InputInterface;
 use SmartLicenseServer\Console\Contracts\OutputInterface;

@@ -9,11 +9,11 @@
 namespace SmartLicenseServer\Admin\ActionHandlers;
 
 use SmartLicenseServer\Background\Jobs\Updates\ApplyUpdateJob;
-use SmartLicenseServer\Background\Queue\JobDTO;
-use SmartLicenseServer\Background\Queue\JobQueue;
-use SmartLicenseServer\Background\Schedule\Scheduler;
+use Callismart\Background\Queue\JobDTO;
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Schedule\Scheduler;
 use SmartLicenseServer\Background\Workers\CodeChangeDetector;
-use SmartLicenseServer\Background\Workers\QueueWorker;
+use Callismart\Background\Workers\QueueWorker;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Process\PhpRuntime;
 use SmartLicenseServer\Core\Response;

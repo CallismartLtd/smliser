@@ -6,6 +6,7 @@
  *   php tools/build/build.php [options]
  *   php tools/build/build.php --link [options]
  *   php tools/build/build.php --generate-key=<path>
+ *   php tools/build/build.php --release [--out=<dir>] [--gh=<path>] [--prerelease]
  *
  * Every build writes the application folder and the release artifacts:
  *   <out>/                                   The built application, with server/ (nginx,
@@ -27,6 +28,17 @@
  * is live on the next request. Running it again only repairs links; .env, storage/ and
  * the installation are kept. Installs vendor/ with Composer when it is missing. Use a
  * normal build to test what ships.
+ *
+ * Releasing is two commands: build and sign, then create the GitHub release.
+ *   php tools/build/build.php --production --sign-key=<key>
+ *   php tools/build/build.php --release
+ * --release builds nothing. It takes the newest version in the release folder, checks it
+ * with tools/release/verify.php (the check the "Publish release" workflow makes), and runs
+ * `gh release create v<version>` with the five release files, the version's changelog.md
+ * section as notes, and the tag on HEAD. HEAD must be pushed and carry that SMLISER_VER.
+ * When GitHub already has the release it does nothing. Publishing the release starts the
+ * workflow, which sends it to the live server; pre-releases (1.2.0-rc.1, or --prerelease)
+ * are not sent.
  *
  * Options:
  *   --link              Link the application to this checkout instead of copying it, for
@@ -51,6 +63,11 @@
  *   --generate-key=<path>
  *                       Create a signing key (no build). Keep it outside the repository,
  *                       and put the printed public key in ReleaseSignature::PUBLIC_KEYS.
+ *   --release           Create the GitHub release for the newest build (see above). Needs the
+ *                       GitHub CLI, signed in with `gh auth login`.
+ *   --gh=<path>         GitHub CLI binary, for --release. Default: gh
+ *   --prerelease        With --release: mark the release as a pre-release, so it is not
+ *                       published to the live server.
  *   --help              Show this help.
  *
  * @author  Callistus Nwachukwu
@@ -63,6 +80,7 @@ use SmartLicenseServer\Build\BuildConsole;
 use SmartLicenseServer\Build\BuildContext;
 use SmartLicenseServer\Build\BuildException;
 use SmartLicenseServer\Build\Builder;
+use SmartLicenseServer\Build\GitHubRelease;
 use SmartLicenseServer\Build\Layout;
 use SmartLicenseServer\Build\LinkedBuilder;
 use SmartLicenseServer\Build\ProjectInfo;
@@ -100,7 +118,7 @@ spl_autoload_register(
 $console = new BuildConsole();
 
 try {
-	$allowed = [ 'out' => true, 'composer' => true, 'npm' => true, 'node' => true, 'no-minify' => false, 'production' => false, 'help' => false, 'sign-key' => true, 'generate-key' => true, 'allow-unsigned' => false, 'link' => false, 'legacy-package' => false ];
+	$allowed = [ 'out' => true, 'composer' => true, 'npm' => true, 'node' => true, 'no-minify' => false, 'production' => false, 'help' => false, 'sign-key' => true, 'generate-key' => true, 'allow-unsigned' => false, 'link' => false, 'legacy-package' => false, 'release' => false, 'gh' => true, 'prerelease' => false ];
 	$options = [];
 
 	foreach ( array_slice( $argv, 1 ) as $arg ) {
@@ -147,6 +165,16 @@ try {
 	$linked    = isset( $options['link'] );
 	$out_dir   = (string) ( $options['out'] ?? $repo_root . '/dist/' . ( $linked ? 'dev' : $project->name ) );
 
+	if ( isset( $options['release'] ) ) {
+		foreach ( [ 'link', 'production', 'sign-key', 'allow-unsigned', 'no-minify', 'npm', 'node', 'composer', 'legacy-package' ] as $build_only ) {
+			if ( isset( $options[ $build_only ] ) ) {
+				throw new BuildException( "--release builds nothing, so --{$build_only} does not apply. Build first, then run --release on its own." );
+			}
+		}
+	} elseif ( isset( $options['gh'] ) || isset( $options['prerelease'] ) ) {
+		throw new BuildException( '--gh and --prerelease only go with --release.' );
+	}
+
 	if ( $linked ) {
 		foreach ( [ 'production', 'sign-key', 'allow-unsigned', 'no-minify', 'npm', 'node', 'legacy-package' ] as $release_only ) {
 			if ( isset( $options[ $release_only ] ) ) {
@@ -166,6 +194,19 @@ try {
 
 	if ( false !== $parent ) {
 		$out_dir = $parent . '/' . basename( $out_dir );
+	}
+
+	if ( isset( $options['release'] ) ) {
+		( new GitHubRelease(
+			$repo_root,
+			dirname( $out_dir ) . '/release',
+			$project,
+			$console,
+			(string) ( $options['gh'] ?? 'gh' ),
+			'git',
+			isset( $options['prerelease'] )
+		) )->run();
+		exit( 0 );
 	}
 
 	$context = new BuildContext(

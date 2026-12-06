@@ -51,6 +51,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - Publishing an app asks only for its name, version, author, owner and package. Everything else is set on the edit page. WordPress plugins and themes take their version from the package, so they are not asked for one.
 - Email is sent through the `callismart/mail` library, installed from Packagist.
 - Background work (the job queue, scheduled tasks, the queue worker and the cron runner) now uses the separate `callismart/background` library, installed by Composer. Queued jobs, failed jobs, task history and heartbeats are kept as they are; nothing needs migrating.
+- Translations now use the separate `callismart/i18n` library, installed by Composer. Languages, translation files, the language picker and the `smliser i18n` commands work as before.
 - Schedule descriptions are translated, and interval schedules read "Every 15 minutes" instead of "Every 900 seconds".
 - Email provider secrets are kept in `.env` instead of the database.
 - The app requires the PHP extensions it really uses. The pcntl and OPcache extensions are checked only where they are needed, and the installer checks the database you chose.
@@ -90,6 +91,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - The version is 0.5.0.
 - Email provider secrets move from the database to `.env`. A migration moves them on update.
 - Database version 0.2.8 adds the `service_account_apps` table. The migration runs on update and can be reverted.
+- Extensions: the translation classes are now `Callismart\I18n\*` (for example `Callismart\I18n\I18n::add_text_domain()`). The old `SmartLicenseServer\I18n\*` names still work. `TranslatorInterface::DEFAULT_DOMAIN` is gone: use `SmartLicenseServer\I18n\TextDomain::DOMAIN`, or leave the domain out. A host that binds its own translator should build it with `TextDomain::translator()`.
 
 ## [0.4.9] - 2026-11-28
 

@@ -12,8 +12,8 @@ namespace SmartLicenseServer\ClientDashboard\ActionHandlers;
 
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
-use SmartLicenseServer\I18n\I18n;
-use SmartLicenseServer\I18n\Locale;
+use Callismart\I18n\I18n;
+use Callismart\I18n\Locale;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\SettingsAPI\UserSettings;

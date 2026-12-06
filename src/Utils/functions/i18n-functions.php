@@ -24,13 +24,35 @@
  * @since   0.5.0
  */
 
-use SmartLicenseServer\I18n\I18n;
-use SmartLicenseServer\I18n\Locale;
-use SmartLicenseServer\I18n\Translator;
-use SmartLicenseServer\I18n\TranslatorInterface;
+use Callismart\I18n\I18n;
+use Callismart\I18n\Locale;
+use Callismart\I18n\Translator;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\SettingsAPI\UserSettings;
+use SmartLicenseServer\I18n\TextDomain;
+
+/*
+ * Smart License Server 0.4.9 shipped the translation classes as
+ * `SmartLicenseServer\I18n\*`; they are now the `callismart/i18n` package.
+ * Extensions written for 0.4.9 keep working: the old names resolve to the
+ * package's classes. Use `Callismart\I18n\*` in new code.
+ */
+spl_autoload_register(
+	static function ( string $class ) : void {
+		$prefix = 'SmartLicenseServer\\I18n\\';
+
+		if ( ! str_starts_with( $class, $prefix ) ) {
+			return;
+		}
+
+		$target = 'Callismart\\I18n\\' . substr( $class, strlen( $prefix ) );
+
+		if ( class_exists( $target ) || interface_exists( $target ) ) {
+			class_alias( $target, $class );
+		}
+	}
+);
 
 /**
  * Normalize WordPress' `default` domain to the application's domain.
@@ -39,7 +61,7 @@ use SmartLicenseServer\SettingsAPI\UserSettings;
  * @return string
  */
 function smliser_i18n_domain( string $domain ) : string {
-	return ( '' === $domain || 'default' === $domain ) ? TranslatorInterface::DEFAULT_DOMAIN : $domain;
+	return ( '' === $domain || 'default' === $domain ) ? TextDomain::DOMAIN : $domain;
 }
 
 /**
@@ -49,7 +71,7 @@ function smliser_i18n_domain( string $domain ) : string {
  * @param string $domain Text domain.
  * @return string
  */
-function smliser__( string $text, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : string {
+function smliser__( string $text, string $domain = TextDomain::DOMAIN ) : string {
 	return I18n::translator()->translate( $text, smliser_i18n_domain( $domain ) );
 }
 
@@ -60,7 +82,7 @@ function smliser__( string $text, string $domain = TranslatorInterface::DEFAULT_
  * @param string $domain
  * @return void
  */
-function smliser_e( string $text, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : void {
+function smliser_e( string $text, string $domain = TextDomain::DOMAIN ) : void {
 	echo smliser__( $text, $domain ); // phpcs:ignore
 }
 
@@ -73,7 +95,7 @@ function smliser_e( string $text, string $domain = TranslatorInterface::DEFAULT_
  * @param string $domain
  * @return string
  */
-function smliser_x( string $text, string $context, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : string {
+function smliser_x( string $text, string $context, string $domain = TextDomain::DOMAIN ) : string {
 	return I18n::translator()->translate( $text, smliser_i18n_domain( $domain ), $context );
 }
 
@@ -87,7 +109,7 @@ function smliser_x( string $text, string $context, string $domain = TranslatorIn
  * @param string $domain
  * @return string
  */
-function smliser_n( string $singular, string $plural, int $count, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : string {
+function smliser_n( string $singular, string $plural, int $count, string $domain = TextDomain::DOMAIN ) : string {
 	return I18n::translator()->translate_plural( $singular, $plural, $count, smliser_i18n_domain( $domain ) );
 }
 
@@ -101,7 +123,7 @@ function smliser_n( string $singular, string $plural, int $count, string $domain
  * @param string $domain
  * @return string
  */
-function smliser_nx( string $singular, string $plural, int $count, string $context, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : string {
+function smliser_nx( string $singular, string $plural, int $count, string $context, string $domain = TextDomain::DOMAIN ) : string {
 	return I18n::translator()->translate_plural( $singular, $plural, $count, smliser_i18n_domain( $domain ), $context );
 }
 
@@ -112,7 +134,7 @@ function smliser_nx( string $singular, string $plural, int $count, string $conte
  * @param string $domain
  * @return string
  */
-function smliser_esc_html__( string $text, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : string {
+function smliser_esc_html__( string $text, string $domain = TextDomain::DOMAIN ) : string {
 	return escHtml( smliser__( $text, $domain ) );
 }
 
@@ -123,7 +145,7 @@ function smliser_esc_html__( string $text, string $domain = TranslatorInterface:
  * @param string $domain
  * @return void
  */
-function smliser_esc_html_e( string $text, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : void {
+function smliser_esc_html_e( string $text, string $domain = TextDomain::DOMAIN ) : void {
 	echo smliser_esc_html__( $text, $domain ); // phpcs:ignore
 }
 
@@ -135,7 +157,7 @@ function smliser_esc_html_e( string $text, string $domain = TranslatorInterface:
  * @param string $domain
  * @return string
  */
-function smliser_esc_html_x( string $text, string $context, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : string {
+function smliser_esc_html_x( string $text, string $context, string $domain = TextDomain::DOMAIN ) : string {
 	return escHtml( smliser_x( $text, $context, $domain ) );
 }
 
@@ -146,7 +168,7 @@ function smliser_esc_html_x( string $text, string $context, string $domain = Tra
  * @param string $domain
  * @return string
  */
-function smliser_esc_attr__( string $text, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : string {
+function smliser_esc_attr__( string $text, string $domain = TextDomain::DOMAIN ) : string {
 	return escAttr( smliser__( $text, $domain ) );
 }
 
@@ -157,7 +179,7 @@ function smliser_esc_attr__( string $text, string $domain = TranslatorInterface:
  * @param string $domain
  * @return void
  */
-function smliser_esc_attr_e( string $text, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : void {
+function smliser_esc_attr_e( string $text, string $domain = TextDomain::DOMAIN ) : void {
 	echo smliser_esc_attr__( $text, $domain ); // phpcs:ignore
 }
 
@@ -170,7 +192,7 @@ function smliser_esc_attr_e( string $text, string $domain = TranslatorInterface:
  * @param string $domain
  * @return void
  */
-function smliser_ex( string $text, string $context, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : void {
+function smliser_ex( string $text, string $context, string $domain = TextDomain::DOMAIN ) : void {
 	echo smliser_x( $text, $context, $domain ); // phpcs:ignore
 }
 
@@ -182,7 +204,7 @@ function smliser_ex( string $text, string $context, string $domain = TranslatorI
  * @param string $domain
  * @return string
  */
-function smliser_esc_attr_x( string $text, string $context, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : string {
+function smliser_esc_attr_x( string $text, string $context, string $domain = TextDomain::DOMAIN ) : string {
 	return escAttr( smliser_x( $text, $context, $domain ) );
 }
 
@@ -195,7 +217,7 @@ function smliser_esc_attr_x( string $text, string $context, string $domain = Tra
  * @param string $domain Unused at runtime; read by the extractor.
  * @return string The text unchanged.
  */
-function smliser__noop( string $text, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : string {
+function smliser__noop( string $text, string $domain = TextDomain::DOMAIN ) : string {
 	return $text;
 }
 
@@ -214,7 +236,7 @@ function smliser__noop( string $text, string $domain = TranslatorInterface::DEFA
  * @param string $domain
  * @return array{0: string, 1: string, singular: string, plural: string, context: null, domain: string}
  */
-function smliser_n_noop( string $singular, string $plural, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : array {
+function smliser_n_noop( string $singular, string $plural, string $domain = TextDomain::DOMAIN ) : array {
 	return [
 		0          => $singular,
 		1          => $plural,
@@ -235,7 +257,7 @@ function smliser_n_noop( string $singular, string $plural, string $domain = Tran
  * @param string $domain
  * @return array{0: string, 1: string, 2: string, singular: string, plural: string, context: string, domain: string}
  */
-function smliser_nx_noop( string $singular, string $plural, string $context, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : array {
+function smliser_nx_noop( string $singular, string $plural, string $context, string $domain = TextDomain::DOMAIN ) : array {
 	return [
 		0          => $singular,
 		1          => $plural,
@@ -256,7 +278,7 @@ function smliser_nx_noop( string $singular, string $plural, string $context, str
  * @param string $domain Used when the array names no domain.
  * @return string
  */
-function smliser_translate_nooped_plural( array $nooped, int $count, string $domain = TranslatorInterface::DEFAULT_DOMAIN ) : string {
+function smliser_translate_nooped_plural( array $nooped, int $count, string $domain = TextDomain::DOMAIN ) : string {
 	$singular = (string) ( $nooped['singular'] ?? $nooped[0] ?? '' );
 	$plural   = (string) ( $nooped['plural'] ?? $nooped[1] ?? $singular );
 	$context  = $nooped['context'] ?? null;

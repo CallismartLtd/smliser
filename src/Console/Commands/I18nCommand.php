@@ -15,13 +15,11 @@ use SmartLicenseServer\Console\CommandInput;
 use SmartLicenseServer\Console\Contracts\InputInterface;
 use SmartLicenseServer\Console\Contracts\OutputInterface;
 use SmartLicenseServer\Console\ScriptName;
-use SmartLicenseServer\I18n\I18nException;
-use SmartLicenseServer\I18n\Locale;
-use SmartLicenseServer\I18n\Po\PoDocument;
-use SmartLicenseServer\I18n\Tools\CatalogCompiler;
-use SmartLicenseServer\I18n\Tools\PoMerger;
-use SmartLicenseServer\I18n\Tools\StringExtractor;
-use SmartLicenseServer\I18n\TranslatorInterface;
+use Callismart\I18n\I18nException;
+use Callismart\I18n\Locale;
+use Callismart\I18n\Po\PoDocument;
+use Callismart\I18n\Tools\PoMerger;
+use SmartLicenseServer\I18n\TextDomain;
 
 /**
  * Manage translations.
@@ -142,7 +140,7 @@ class I18nCommand extends AbstractCommand {
 		] );
 
 		$this->start_timer();
-		$extractor = new StringExtractor( $domain, $root );
+		$extractor = TextDomain::extractor( $domain, $root );
 		$extractor->extract( $sources, $template );
 
 		$path = $this->dir( $input ) . '/' . $domain . '.pot';
@@ -228,7 +226,7 @@ class I18nCommand extends AbstractCommand {
 	 * Compile translations.
 	 */
 	public function handle_compile( CommandInput $input ) : int {
-		$compiler = new CatalogCompiler();
+		$compiler = TextDomain::compiler();
 		$status   = 0;
 		$files    = $this->po_files( $input );
 
@@ -292,9 +290,9 @@ class I18nCommand extends AbstractCommand {
 	 * The text domain option.
 	 */
 	private function domain( CommandInput $input ) : string {
-		$domain = (string) $input->get_option( 'domain', TranslatorInterface::DEFAULT_DOMAIN );
+		$domain = (string) $input->get_option( 'domain', TextDomain::DOMAIN );
 
-		return preg_match( '/^[a-z0-9][a-z0-9_-]*$/i', $domain ) ? $domain : TranslatorInterface::DEFAULT_DOMAIN;
+		return preg_match( '/^[a-z0-9][a-z0-9_-]*$/i', $domain ) ? $domain : TextDomain::DOMAIN;
 	}
 
 	/**

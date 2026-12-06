@@ -6,9 +6,8 @@ namespace SmartLicenseServer\Tests\ClientDashboard;
 use PHPUnit\Framework\TestCase;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\PreferenceManagement;
 use SmartLicenseServer\ClientDashboard\ContentHandlers\SettingsPage;
-use SmartLicenseServer\I18n\I18n;
-use SmartLicenseServer\I18n\Tools\CatalogCompiler;
-use SmartLicenseServer\I18n\Translator;
+use Callismart\I18n\I18n;
+use SmartLicenseServer\I18n\TextDomain;
 
 /**
  * The client dashboard Settings page's choices and the validation of what
@@ -21,7 +20,7 @@ final class SettingsPreferencesTest extends TestCase {
 	protected function setUp() : void {
 		$this->tmp = sys_get_temp_dir() . '/smliser-settings-' . bin2hex( random_bytes( 4 ) );
 		mkdir( $this->tmp );
-		I18n::set_translator( new Translator( 'en_US' ) );
+		I18n::set_translator( TextDomain::translator( 'en_US' ) );
 	}
 
 	protected function tearDown() : void {
@@ -29,7 +28,7 @@ final class SettingsPreferencesTest extends TestCase {
 			unlink( $file );
 		}
 		rmdir( $this->tmp );
-		I18n::set_translator( null );
+		I18n::reset();
 	}
 
 	/**
@@ -37,9 +36,9 @@ final class SettingsPreferencesTest extends TestCase {
 	 */
 	private function with_french() : void {
 		copy( dirname( __DIR__ ) . '/I18n/fixtures/smliser-fr_FR.po', $this->tmp . '/smliser-fr_FR.po' );
-		( new CatalogCompiler() )->compile( $this->tmp . '/smliser-fr_FR.po' );
+		TextDomain::compiler()->compile( $this->tmp . '/smliser-fr_FR.po' );
 
-		$translator = new Translator( 'en_US' );
+		$translator = TextDomain::translator( 'en_US' );
 		$translator->add_directory( 'smliser', $this->tmp );
 		I18n::set_translator( $translator );
 	}

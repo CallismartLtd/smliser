@@ -23,7 +23,7 @@ use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Email\EmailProviderIcons;
 use SmartLicenseServer\Email\EmailProvidersRegistry;
 use SmartLicenseServer\Email\Templates\EmailTemplateRegistry;
-use SmartLicenseServer\I18n\I18n;
+use Callismart\I18n\I18n;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateLocator;

@@ -33,8 +33,8 @@ constructor is `final private`; an environment is created with
 2. `registerDependencies()`: the host's bindings. A binding registered here
    replaces the core default for the same id.
 3. `validateEnvironment()`.
-4. `I18n::set_translator()` with the bound `TranslatorInterface`, so the
-   global `smliser__()` helpers use the host's translator.
+4. `I18n\TextDomain::install()` with the bound `TranslatorInterface`, so
+   the global `smliser__()` helpers use the host's translator.
 
 A host implements:
 
@@ -63,7 +63,7 @@ without them.
 | Binding | Core default |
 |---|---|
 | `Callismart\DBPrism\Adapters\Contracts\DatabaseAdapterInterface` | Chosen by `Schema\DatabaseAdapterRegistry` from `createDatabaseConfig()`'s driver (MySQL/MariaDB, PostgreSQL, SQLite); `NullDBAdapter` when the config is `null`. Wrapped by `Database`. |
-| `I18n\TranslatorInterface` | `I18n\Translator` reading `languages/` and `<storage>/languages`. |
+| `Callismart\I18n\TranslatorInterface` | `I18n\TextDomain::translator()` reading `languages/` and `<storage>/languages`. A host that binds its own translator builds it with `TextDomain::translator()` (or gives it the default domain `smliser`), so calls without a domain find the application's strings. |
 | `SettingsAPI\Providers\SettingsStorageInterface` | `SettingsAPI\Providers\Options` (database table). Wrapped by `SettingsAPI\Settings`. |
 | `FileSystem\Adapters\FileSystemAdapterInterface` | `FileSystem\Adapters\DirectFileSystem`. Wrapped by `FileSystem\FileSystem`. |
 | `Cache\Adapters\CacheAdapterInterface` | Chosen by `Cache\CacheAdapterRegistry` (APCu, Redis, Memcached, SQLite, runtime) from the settings. Wrapped by `Cache\Cache`. |

@@ -19,8 +19,8 @@ use SmartLicenseServer\FileSystem\Repository;
 use SmartLicenseServer\FileSystem\SoftwareRepository;
 use SmartLicenseServer\FileSystem\WPThemeRepository;
 use SmartLicenseServer\HostedApps\Storage\AppFile;
-use SmartLicenseServer\I18n\I18n;
-use SmartLicenseServer\I18n\TranslatorInterface;
+use Callismart\I18n\I18n;
+use SmartLicenseServer\I18n\TextDomain;
 
 /**
  * Centralized registry for managing any type of 
@@ -409,7 +409,7 @@ class HostedAppsRegistry extends AbstractRegistry {
 	 * @return string
 	 */
 	protected function translate_registered( string $text, array $entry ) : string {
-		$domain = isset( $entry['text_domain'] ) && is_string( $entry['text_domain'] ) ? $entry['text_domain'] : TranslatorInterface::DEFAULT_DOMAIN;
+		$domain = isset( $entry['text_domain'] ) && is_string( $entry['text_domain'] ) ? $entry['text_domain'] : TextDomain::DOMAIN;
 
 		return I18n::translator()->translate( $text, $domain );
 	}

@@ -44,9 +44,8 @@ use SmartLicenseServer\FileSystem\Adapters\FileSystemAdapterInterface;
 use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\HostedApps\Transfers\AppTransferEvents;
 use SmartLicenseServer\HostedApps\Transfers\AppTransferRepository;
-use SmartLicenseServer\I18n\I18n;
-use SmartLicenseServer\I18n\Translator;
-use SmartLicenseServer\I18n\TranslatorInterface;
+use Callismart\I18n\I18n;
+use Callismart\I18n\TranslatorInterface;
 use SmartLicenseServer\RESTAPI\RESTProviderInterface;
 use SmartLicenseServer\RuntimeConfig;
 use SmartLicenseServer\Security\Actors\User;
@@ -58,6 +57,7 @@ use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateDiscovery;
 use SmartLicenseServer\Templates\TemplateLocator;
 use SmartLicenseServer\Tests\HostedApps\InMemoryAppTransferRepository;
+use SmartLicenseServer\I18n\TextDomain;
 
 require_once dirname( __DIR__ ) . '/HostedApps/InMemoryAppTransferRepository.php';
 
@@ -178,6 +178,7 @@ final class HostContractTest extends TestCase {
 
 	public function test_environment_translator_becomes_the_global_translator() : void {
 		$this->assertSame( $this->host->container()->get( TranslatorInterface::class ), I18n::translator() );
+		$this->assertSame( TextDomain::DOMAIN, I18n::translator()->default_domain(), 'hosts bind TextDomain::translator()' );
 	}
 
 	public function test_mail_client_providers_resolve_through_the_registry() : void {
@@ -197,8 +198,8 @@ final class HostContractTest extends TestCase {
 	}
 
 	public function test_mail_client_strings_use_the_app_translator() : void {
-		$translator = new Translator();
-		$translator->add_directory( TranslatorInterface::DEFAULT_DOMAIN, dirname( __DIR__, 2 ) . '/languages' );
+		$translator = TextDomain::translator();
+		$translator->add_directory( TextDomain::DOMAIN, dirname( __DIR__, 2 ) . '/languages' );
 		$translator->set_locale( 'de_DE' );
 		I18n::set_translator( $translator );
 
@@ -222,7 +223,7 @@ class TestHost extends Environment {
 	protected function registerDependencies() : void {
 		$c = $this->container;
 
-		$c->singleton( TranslatorInterface::class, fn () : TranslatorInterface => new Translator() );
+		$c->singleton( TranslatorInterface::class, fn () : TranslatorInterface => TextDomain::translator() );
 		$c->singleton( Request::class, fn () : Request => new Request( [], [], 'GET', '/' ) );
 		$c->singleton( FileSystemAdapterInterface::class, fn () : FileSystemAdapterInterface => new DirectFileSystem( 0644, 0755 ) );
 		$c->singleton( SettingsStorageInterface::class, fn () : SettingsStorageInterface => new InMemorySettings() );
@@ -259,7 +260,7 @@ class TestHost extends Environment {
 final class BareHost extends Environment {
 
 	protected function registerDependencies() : void {
-		$this->container->singleton( TranslatorInterface::class, fn () : TranslatorInterface => new Translator() );
+		$this->container->singleton( TranslatorInterface::class, fn () : TranslatorInterface => TextDomain::translator() );
 	}
 
 	public function boot() : void {}

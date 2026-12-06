@@ -47,7 +47,16 @@ final class Dispatcher {
 			$this->favicon
 		);
 		$rest_base = $this->urlmanager->client_dashboard_url();
-		
-		return $renderer->asResponse ( $rest_base->url() );
+		$response  = $renderer->asResponse( $rest_base->url() );
+
+		// A page or tab no menu registers: the shell shows "not found".
+		$page = (string) $request->route_param( 'page', 'overview' );
+		$tab  = (string) $request->route_param( 'tab', '' );
+
+		if ( null === $this->registry->resolve_page( $page, $tab ) ) {
+			$response->set_status_code( 404 );
+		}
+
+		return $response;
 	}
 }

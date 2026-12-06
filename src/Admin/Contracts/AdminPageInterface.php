@@ -20,6 +20,11 @@ use SmartLicenseServer\Core\Request;
 interface AdminPageInterface extends DashboardPageInterface {
 	/**
 	 * Get the main page callback.
+	 *
+	 * A menu with a page of its own returns that page; the menu lists it
+	 * first, titled by `index_title`. A menu without one returns one of its
+	 * submenu callbacks (Tools returns Schedules): that submenu is then the
+	 * menu's page, listed once, and current at the menu's URL.
 	 * 
 	 * @return callable(Request $request) The handler should accept the request object as 
 	 * its first argument.

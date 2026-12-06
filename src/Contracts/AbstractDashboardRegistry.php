@@ -632,6 +632,121 @@ abstract class AbstractDashboardRegistry {
 	}
 
 	/**
+	 * The submenu that is also the menu's own page, if any.
+	 *
+	 * A menu without a page of its own returns one of its submenu callbacks
+	 * from index_page_handler() (Tools opens on Schedules). That submenu is
+	 * then the menu's page: the menu's URL shows it as the current submenu,
+	 * and the menu does not list its page a second time.
+	 *
+	 * @param string $key Menu key.
+	 * @return array{
+	 *      title: string,
+	 *      slug: string,
+	 *      callback: callable,
+	 *      visibility: bool|callable():bool
+	 * }|null
+	 */
+	public function get_index_submenu( string $key ) : ?array {
+		$menu = $this->get( $key );
+
+		if ( null === $menu ) {
+			return null;
+		}
+
+		$index = $menu['handler']->index_page_handler();
+
+		foreach ( $this->get_submenu( $key ) ?? [] as $submenu ) {
+			if ( self::same_callable( $index, $submenu['callback'] ) ) {
+				return $submenu;
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Resolve the page a dashboard request asks for.
+	 *
+	 * - An unknown menu, or a tab that is not one of the menu's submenus,
+	 *   resolves to null: the dashboard answers "not found" instead of
+	 *   showing another page.
+	 * - A submenu hidden from the menu (visibility false) still resolves:
+	 *   visibility decides what is listed, not what can be opened.
+	 * - With no tab, the menu's own page; when that page is one of its
+	 *   submenus (see get_index_submenu()), that submenu is the current one.
+	 *
+	 * @param string $page Menu key or slug from the URL.
+	 * @param string $tab  Submenu slug from the URL; '' for the menu's own page.
+	 * @return array{
+	 *      key: string,
+	 *      menu: array,
+	 *      submenu: array|null,
+	 *      callback: callable
+	 * }|null
+	 */
+	public function resolve_page( string $page, string $tab = '' ) : ?array {
+		$key  = $this->canonical_key( $page );
+		$menu = $this->get( $key );
+
+		if ( null === $menu ) {
+			return null;
+		}
+
+		$tab = trim( $tab, '/' );
+
+		if ( '' !== $tab ) {
+			$submenu = $this->get_submenu_by_slug( $key, $tab );
+
+			return null === $submenu ? null : [
+				'key'      => $key,
+				'menu'     => $menu,
+				'submenu'  => $submenu,
+				'callback' => $submenu['callback'],
+			];
+		}
+
+		$submenu = $this->get_index_submenu( $key );
+
+		return [
+			'key'      => $key,
+			'menu'     => $menu,
+			'submenu'  => $submenu,
+			'callback' => $submenu['callback'] ?? $menu['handler']->index_page_handler(),
+		];
+	}
+
+	/**
+	 * Whether two callables name the same function or method.
+	 *
+	 * @param callable $a
+	 * @param callable $b
+	 * @return bool
+	 */
+	protected static function same_callable( callable $a, callable $b ) : bool {
+		if ( is_string( $a ) && is_string( $b ) ) {
+			return 0 === strcasecmp( ltrim( $a, '\\' ), ltrim( $b, '\\' ) );
+		}
+
+		if ( is_array( $a ) && is_array( $b ) && 2 === count( $a ) && 2 === count( $b ) ) {
+			[ $a_target, $a_method ] = array_values( $a );
+			[ $b_target, $b_method ] = array_values( $b );
+
+			if ( 0 !== strcasecmp( (string) $a_method, (string) $b_method ) ) {
+				return false;
+			}
+
+			if ( is_object( $a_target ) || is_object( $b_target ) ) {
+				return $a_target === $b_target;
+			}
+
+			return 0 === strcasecmp( ltrim( (string) $a_target, '\\' ), ltrim( (string) $b_target, '\\' ) );
+		}
+
+		return $a === $b;
+	}
+
+	/**
 	 * Check if a menu has at least one submenu.
 	 * 
 	 * @param string $parent_key

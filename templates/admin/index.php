@@ -55,13 +55,12 @@ $theme     = (string) $settings->get( UserSettings::DASHBOARD_THEME_NAME, '' );
 $collapsed = (bool) $settings->get( UserSettings::DASHBOARD_SIDEBAR_COLLAPSED_NAME, false );
 
 
-$current_slug    = $request->route_param( 'page', 'overview' );
-$current_menu    = $registry->get( $current_slug );
-$submenu_slug    = $request->route_param( 'tab' );
-$current_submenu = null;
-if ( $submenu_slug ) {
-	$current_submenu = $registry->get_submenu_by_slug( $current_slug, $submenu_slug );
-}
+$current_slug    = (string) $request->route_param( 'page', 'overview' );
+$submenu_slug    = (string) $request->route_param( 'tab', '' );
+// An unknown page or tab resolves to null: "not found", never another page.
+$resolved        = $registry->resolve_page( $current_slug, $submenu_slug );
+$current_menu    = $resolved['menu'] ?? null;
+$current_submenu = $resolved['submenu'] ?? null;
 
 // The email editor opens in full screen when the user left it so: set on <html>
 // before anything paints, so the admin bars never flash (email-editor.js toggles it).
@@ -111,15 +110,11 @@ if ( $request->isEmpty( 'noheader' ) ) {
 |--------------------------------------------------
 */
 
-if ( $current_submenu ) {
-	$callback = $current_submenu['callback'];
-} else {
-	$callback = $current_menu ? $current_menu['handler']?->index_page_handler() : null;
-}
+$callback = $resolved['callback'] ?? null;
 
 if ( ! $callback ) {
 	$callback = function() {
-		echo smliser_not_found_container( smliser__( 'No registered handler for this page.' ) );
+		echo smliser_not_found_container( smliser__( 'Page not found' ) );
 	};
 }
 

@@ -71,6 +71,10 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Fixed
 
+- Admin menus without a page of their own (Tools, Modules) listed their first page twice in the sidebar: "Tools" and "Schedules" opened the same page, as did "Modules" and "Themes". Each is now listed once.
+- An unknown admin page address, such as `/smliser-admin/tools/anything`, showed the menu's first page instead of "Page not found". It now answers 404.
+- The breadcrumb on every Tools page started with "Schedules" instead of "Tools".
+- Settings pages repeated every settings page as buttons in their header. The header now only switches between the current page's own sections (email providers and templates, cache adapters and statistics), and the breadcrumb starts with "Settings".
 - The license activity log ignored the license filter, so "View logs" from a license showed every license's entries.
 - The admin license page showed some untranslated text.
 - Every email failed on a site whose address is an IP address, `localhost` or a name without a dot (local development, `php smliser server`, intranets): the default sender `smliser@<host>` was not a valid address. Such sites now send from `smliser@[127.0.0.1]` or `smliser@localhost.localdomain` until you set a sender under **Settings → Email**.

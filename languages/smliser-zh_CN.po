@@ -3149,6 +3149,7 @@ msgstr "Callismart"
 
 #: assets/js/admin/json-editor.js:951 assets/js/admin/json-editor.js:1469 assets/js/admin/json-editor.js:1682 assets/js/admin/json-editor.js:1864
 #: assets/js/admin/modules.js:226 assets/js/admin/repository-browser.js:800 assets/js/modal.js:886 assets/js/modal.js:1111
+#: assets/js/passkeys.js:281
 msgid "Cancel"
 msgstr "取消"
 
@@ -3345,6 +3346,10 @@ msgstr ""
 #: assets/js/app-health.js:91
 msgid "Checking the app's files…"
 msgstr "正在检查应用的文件…"
+
+#: assets/js/passkeys.js:162
+msgid "Checking your passkey…"
+msgstr "正在验证你的通行密钥…"
 
 #: src/Monetization/Providers/RemoteProvider.php:94
 msgid "Checkout URL"
@@ -3802,6 +3807,10 @@ msgstr "联系邮箱"
 msgid "Contact the seller to buy this option."
 msgstr "请联系卖家购买此选项。"
 
+#: assets/js/passkeys.js:138 assets/js/passkeys.js:219
+msgid "Contacting the server…"
+msgstr "正在连接服务器…"
+
 #: templates/admin/contents/options/email/editor.php:365
 msgid "Content"
 msgstr "内容"
@@ -3880,7 +3889,7 @@ msgstr "复制密钥"
 msgid "Copy license key"
 msgstr "复制许可证密钥"
 
-#: assets/js/page-forms.js:148
+#: assets/js/page-forms.js:163
 msgid "Copy recovery codes"
 msgstr "复制恢复代码"
 
@@ -3904,7 +3913,7 @@ msgstr "请立即复制此令牌。出于安全考虑，它不会再次显示。
 msgid "Copy to Clipboard"
 msgstr "复制到剪贴板"
 
-#: assets/js/page-forms.js:183
+#: assets/js/page-forms.js:198
 msgid "Copying failed. Select the codes and copy them yourself."
 msgstr "复制失败。请选中代码并手动复制。"
 
@@ -4922,12 +4931,12 @@ msgstr "文档 URL"
 msgid "Domain value was not found"
 msgstr "未找到域名值"
 
-#: assets/js/admin/maintenance.js:127 assets/js/page-forms.js:149
+#: assets/js/admin/maintenance.js:127 assets/js/page-forms.js:164
 msgid "Done"
 msgstr "完成"
 
 #: src/ClientDashboard/ActionHandlers/AppActions.php:376 assets/js/admin/background.js:71 assets/js/admin/maintenance.js:96 assets/js/admin/maintenance.js:113
-#: assets/js/admin/modules.js:151 assets/js/admin/modules.js:335 assets/js/page-forms.js:94
+#: assets/js/admin/modules.js:151 assets/js/admin/modules.js:335 assets/js/page-forms.js:109
 msgid "Done."
 msgstr "完成。"
 
@@ -5012,7 +5021,7 @@ msgstr "下载我的数据"
 msgid "Download package"
 msgstr "下载软件包"
 
-#: assets/js/page-forms.js:147
+#: assets/js/page-forms.js:162
 msgid "Download recovery codes"
 msgstr "下载恢复代码"
 
@@ -5184,7 +5193,7 @@ msgstr "每个应用的主软件包在上传时都会签名，且签名中包含
 msgid "Each call runs as a web request, so jobs are processed for up to 25 seconds per call. If your hosting offers cron jobs, the hosting panel option is more reliable."
 msgstr "每次调用都作为一个 Web 请求运行，因此每次调用最多处理 25 秒的任务。如果您的主机提供 cron 任务，主机面板选项更可靠。"
 
-#: assets/js/page-forms.js:135
+#: assets/js/page-forms.js:150
 msgid "Each code works once. They will not be shown again."
 msgstr "每个代码只能使用一次。它们不会再次显示。"
 
@@ -9066,6 +9075,14 @@ msgstr "此处未存储软件包：下载会转到应用的自定义下载 URL�
 msgid "No parameters."
 msgstr "无参数。"
 
+#: assets/js/passkeys.js:420
+msgid "No passkey was created: the request was cancelled or timed out."
+msgstr "未创建通行密钥：请求已取消或已超时。"
+
+#: assets/js/passkeys.js:419
+msgid "No passkey was used: the request was cancelled, timed out, or this device has no passkey for this site."
+msgstr "未使用通行密钥：请求已取消或已超时，或此设备没有此网站的通行密钥。"
+
 #: themes/default/templates/pages/client/security.php:61
 msgid "No passkeys are registered yet."
 msgstr "尚未注册任何通行密钥。"
@@ -10030,7 +10047,7 @@ msgstr "通行密钥名称"
 msgid "Passkey registered successfully."
 msgstr "通行密钥注册成功。"
 
-#: assets/js/passkeys.js:43
+#: assets/js/passkeys.js:245
 msgid "Passkey registered."
 msgstr "通行密钥已注册。"
 
@@ -10042,7 +10059,7 @@ msgstr "无法开始注册通行密钥。"
 msgid "Passkey registration failed or expired. Please try again."
 msgstr "通行密钥注册失败或已过期。请重试。"
 
-#: assets/js/passkeys.js:46
+#: assets/js/passkeys.js:439
 msgid "Passkey registration failed."
 msgstr "通行密钥注册失败。"
 
@@ -10054,7 +10071,7 @@ msgstr "已移除通行密钥"
 msgid "Passkey removed."
 msgstr "通行密钥已移除。"
 
-#: assets/js/passkeys.js:38
+#: assets/js/passkeys.js:409
 msgid "Passkey setup was cancelled."
 msgstr "通行密钥设置已取消。"
 
@@ -10062,17 +10079,21 @@ msgstr "通行密钥设置已取消。"
 msgid "Passkey sign-in could not be started. Please try again."
 msgstr "无法开始通行密钥登录。请重试。"
 
-#: assets/js/passkeys.js:91
+#: assets/js/passkeys.js:439
 msgid "Passkey sign-in failed."
 msgstr "通行密钥登录失败。"
 
-#: assets/js/passkeys.js:80
+#: assets/js/passkeys.js:409
 msgid "Passkey sign-in was cancelled."
 msgstr "通行密钥登录已取消。"
 
 #: themes/default/templates/pages/client/security.php:57
 msgid "Passkeys"
 msgstr "通行密钥"
+
+#: assets/js/passkeys.js:61
+msgid "Passkeys need a secure (HTTPS) connection, so they can't be used on this page."
+msgstr "通行密钥需要安全连接 (HTTPS)，因此无法在此页面上使用。"
 
 #: src/Admin/ContentHandlers/AccessControlPage.php:314 src/Cache/CacheClientTranslations.php:93 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
 #: themes/default/templates/pages/auth/sign-in.php:29 themes/default/templates/pages/auth/sign-up.php:34 themes/default/templates/pages/client/security.php:32
@@ -10905,11 +10926,11 @@ msgstr "已记录版本 %s（架构 %s）；维护模式已关闭。"
 msgid "Recoverable Error"
 msgstr "可恢复错误"
 
-#: assets/js/page-forms.js:157
+#: assets/js/page-forms.js:172
 msgid "Recovery codes"
 msgstr "恢复代码"
 
-#: assets/js/page-forms.js:181
+#: assets/js/page-forms.js:196
 msgid "Recovery codes copied."
 msgstr "恢复代码已复制。"
 
@@ -11860,7 +11881,7 @@ msgstr "请先保存服务账户，然后才能将其 API 密钥限定到所有�
 msgid "Save the site address"
 msgstr "保存站点地址"
 
-#: assets/js/page-forms.js:132
+#: assets/js/page-forms.js:147
 msgid "Save these one-time recovery codes now."
 msgstr "请立即保存这些一次性恢复代码。"
 
@@ -11907,6 +11928,10 @@ msgstr "已保存。"
 #, php-format
 msgid "Saving the license meta \"%s\" failed: %s"
 msgstr "保存许可证元数据“%s”失败：%s"
+
+#: assets/js/passkeys.js:237
+msgid "Saving your passkey…"
+msgstr "正在保存你的通行密钥…"
 
 #: assets/js/admin/email-editor.js:877
 msgid "Saving..."
@@ -12706,6 +12731,10 @@ msgstr "请使用用户账户登录以管理您的账户。"
 msgid "Sign in with your fingerprint, face, screen lock or a security key instead of a password. A passkey already proves it is you, so signing in with one skips the second step below."
 msgstr "使用指纹、面容、屏幕锁或安全密钥代替密码登录。通行密钥本身已证明是您本人，因此用它登录会跳过下面的第二步。"
 
+#: assets/js/passkeys.js:123
+msgid "Sign in with your password instead."
+msgstr "请改用密码登录。"
+
 #: src/ClientDashboard/ClientDashboardRegistry.php:112 themes/default/templates/pages/client/security.php:49 themes/default/templates/partials/auth/signed-in.php:17 themes/default/templates/partials/header.php:22
 msgid "Sign out"
 msgstr "退出登录"
@@ -12749,7 +12778,7 @@ msgstr "已以用户 #%d 身份登录"
 msgid "Signed in on a device you no longer use, or a shared computer? Sign out everywhere else. This device stays signed in."
 msgstr "在不再使用的设备或共享电脑上登录过？退出其他所有地方的登录。此设备保持登录。"
 
-#: assets/js/passkeys.js:85
+#: assets/js/passkeys.js:170
 msgid "Signed in."
 msgstr "已登录。"
 
@@ -15513,7 +15542,7 @@ msgstr "该请求并非来自此站点。请重新加载页面后重试。"
 msgid "The request failed."
 msgstr "请求失败。"
 
-#: assets/js/page-forms.js:84 assets/js/page-forms.js:90
+#: assets/js/page-forms.js:95 assets/js/page-forms.js:105
 msgid "The request failed. Please try again."
 msgstr "请求失败，请重试。"
 
@@ -15673,6 +15702,10 @@ msgstr "服务器返回了意外的响应。"
 #: src/Exceptions/RequestException.php:164
 msgid "The server timed out waiting for the request to complete."
 msgstr "服务器在等待请求完成时超时。"
+
+#: assets/js/page-forms.js:94 assets/js/passkeys.js:415
+msgid "The server took too long to answer."
+msgstr "服务器响应时间过长。"
 
 #: src/Server/DevServer.php:390
 #, php-format
@@ -16401,13 +16434,21 @@ msgstr "此内容属于您的个人账户。请切换回您的个人账户以使
 msgid "This browser cannot show the PDF here. Use Download to open it."
 msgstr "此浏览器无法在此显示 PDF。请使用“下载”打开。"
 
-#: assets/js/passkeys.js:29
-msgid "This browser does not support passkeys."
-msgstr "此浏览器不支持通行密钥。"
+#: assets/js/passkeys.js:67
+msgid "This browser does not support passkeys. Use an up-to-date Chrome, Edge, Safari or Firefox to use one."
+msgstr "此浏览器不支持通行密钥。请使用最新版 Chrome、Edge、Safari 或 Firefox。"
+
+#: assets/js/passkeys.js:71
+msgid "This browser is too old to use passkeys here. Use an up-to-date Chrome, Edge, Safari or Firefox to use one."
+msgstr "此浏览器版本过旧，无法在此使用通行密钥。请使用最新版 Chrome、Edge、Safari 或 Firefox。"
 
 #: templates/admin/contents/system/maintenance.php:161
 msgid "This browser keeps access; you get a bypass link for others. The console works throughout."
 msgstr "此浏览器保留访问权限；您会获得一个供他人使用的绕过链接。控制台全程可用。"
+
+#: assets/js/passkeys.js:431
+msgid "This browser or device can't create or use this kind of passkey."
+msgstr "此浏览器或设备无法创建或使用这类通行密钥。"
 
 #: assets/js/admin/site-health.js:124
 msgid "This check could not run."
@@ -16416,6 +16457,14 @@ msgstr "此检查无法运行。"
 #: themes/default/templates/pages/client/security.php:78
 msgid "This device"
 msgstr "此设备"
+
+#: assets/js/passkeys.js:425
+msgid "This device already holds a passkey for your account."
+msgstr "此设备已有你账户的通行密钥。"
+
+#: assets/js/passkeys.js:130
+msgid "This device has no built-in passkey. You can still use a passkey on your phone or a security key, or sign in with your password."
+msgstr "此设备没有内置通行密钥。你仍可使用手机上的通行密钥或安全密钥，或使用密码登录。"
 
 #: src/ClientDashboard/ActionHandlers/AccountManagement.php:321
 msgid "This download link has expired. Ask for your data again from your account page."
@@ -16617,6 +16666,10 @@ msgstr "此组织不存在。"
 msgid "This page could not be loaded."
 msgstr "无法加载此页面。"
 
+#: assets/js/passkeys.js:424
+msgid "This passkey can't be used right now."
+msgstr "此通行密钥目前无法使用。"
+
 #: src/Environments/Application/Update/Updater.php:353
 #, php-format
 msgid "This process runs version %s, not the new %s. Run the finish step again in a new process."
@@ -16706,6 +16759,10 @@ msgstr "此站点尚未设置"
 #, php-format
 msgid "This site runs %s. Review and install %s from the Updates page."
 msgstr "此站点运行的是 %s。请在“更新”页面检查并安装 %s。"
+
+#: assets/js/passkeys.js:428
+msgid "This site's address can't be used with passkeys. Passkeys need the site's own domain name over HTTPS."
+msgstr "此网站的地址无法使用通行密钥。通行密钥需要网站自己的域名并使用 HTTPS。"
 
 #: src/HostedApps/Storage/DirectoryAppStorage.php:772
 #, php-format
@@ -16978,6 +17035,10 @@ msgstr "在没有有效签名的情况下信任此软件包（仅适用于您自
 #: assets/js/admin/modules.js:1015
 msgid "Try again"
 msgstr "重试"
+
+#: assets/js/passkeys.js:404
+msgid "Try again, or sign in with your password."
+msgstr "请重试，或使用密码登录。"
 
 #: src/Console/Commands/CompletionCommand.php:195
 msgid "Try it in this terminal only:"
@@ -18218,6 +18279,14 @@ msgstr "访客看到的是维护页面。您正在通过绕过链接使用站点
 msgid "Waiting for an answer"
 msgstr "等待回复"
 
+#: assets/js/passkeys.js:229
+msgid "Waiting for your device. Follow your browser's or device's prompt to create the passkey."
+msgstr "正在等待你的设备。请按照浏览器或设备的提示创建通行密钥。"
+
+#: assets/js/passkeys.js:154
+msgid "Waiting for your passkey. Follow your browser's or device's prompt."
+msgstr "正在等待你的通行密钥。请按照浏览器或设备的提示操作。"
+
 #: templates/admin/contents/system/signing-key.php:171
 msgid "Warn developers first"
 msgstr "先通知开发者"
@@ -18823,6 +18892,10 @@ msgstr "您的应用"
 #: assets/js/admin/background-setup.js:89
 msgid "Your browser blocked copying. Press Ctrl+C (Cmd+C) to copy the selected text."
 msgstr "您的浏览器阻止了复制。请按 Ctrl+C（Cmd+C）复制所选文本。"
+
+#: assets/js/passkeys.js:412
+msgid "Your browser did not answer in time, so the passkey request was stopped."
+msgstr "浏览器未及时响应，因此已停止通行密钥请求。"
 
 #: src/Email/Templates/Monetization/PaymentFailedEmail.php:205
 msgid "Your card was declined. Please check your payment details."

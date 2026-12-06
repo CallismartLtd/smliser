@@ -1181,6 +1181,30 @@ table.striped tbody tr:nth-child( even ) {
 	font-size: 14px;
 }
 
+/* In the admin the modal follows the admin theme (including the user's
+   light/dark pick), not only the OS preference modal.css reads. */
+:root .smliser-modal-backdrop,
+:root .smliser-modal-backdrop[data-smliser-theme] {
+	--smliser-overlay: var( --dashboard-scrim );
+	--smliser-modal-bg: var( --dashboard-surface );
+	--smliser-border: var( --dashboard-border );
+	--smliser-text-heading: var( --dashboard-text );
+	--smliser-text-body: var( --dashboard-text );
+	--smliser-text-muted: var( --dashboard-text-muted );
+	--smliser-close-hover-bg: var( --dashboard-hover-bg );
+	--smliser-close-active-bg: var( --dashboard-border );
+	--smliser-footer-bg: var( --dashboard-surface-subtle );
+	--smliser-scrollbar-track: var( --dashboard-hover-bg );
+	--smliser-scrollbar-thumb: var( --dashboard-border-strong );
+	--smliser-scrollbar-thumb-hover: var( --dashboard-text-subtle );
+	--smliser-input-border: var( --dashboard-border-strong );
+	--smliser-input-bg: var( --dashboard-surface );
+	--smliser-input-text: var( --dashboard-text );
+	--smliser-error-bg: var( --dashboard-danger-bg );
+	--smliser-error-text: var( --dashboard-danger-text );
+	--smliser-focus-ring: var( --dashboard-accent );
+}
+
 .smliser-modal-footer .smliser-btn {
 	height: var( --dashboard-control-height );
 	padding: 0 14px;

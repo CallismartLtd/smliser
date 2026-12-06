@@ -48,6 +48,8 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Changed
 
+- The admin accent colour is a calmer, deeper blue that sits better with the grey palette, in light and dark mode.
+- Site Favicon setting: the preview, "Upload Favicon" and "Use Default Favicon" now sit together in one compact box, with the two buttons stacked instead of wrapping awkwardly.
 - Parts of the app now come from separate Callismart libraries, installed by Composer. Settings, stored data and pages are unchanged, and nothing needs migrating:
   - the cache layer: `callismart/cache`;
   - sending email: `callismart/mail`;
@@ -75,6 +77,8 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Fixed
 
+- The "Download Key" and "Copy Key" buttons in the new API key window now match in size and style, with icons, and "Copy Key" turns green while it shows "Copied!".
+- Pop-up windows in the admin follow the light or dark theme picked in the admin, so text no longer disappears on a white window in dark mode.
 - **Admin sidebar, collapsed to icons:** pointing at or tabbing to an icon now shows the menu's pages in a flyout beside it, headed by the menu's name, or the page's name for a menu without subpages. An arrow on the flyout points at the icon that opened it. Before, the subpages could not be reached at all while collapsed, and screen readers heard the icons as unnamed links.
 - **Admin sidebar on phones:** the menu button says whether the menu is open, opening it moves focus into the menu, and Escape closes it. A closed menu (and a closed group of subpages) is no longer reachable with the Tab key or read out by screen readers. The menu no longer breaks into a narrow column of wrapped text when the sidebar was left collapsed on a computer.
 - The collapse button says whether the sidebar is expanded, and Space opens and closes a group of subpages like Enter does.

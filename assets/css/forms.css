@@ -630,27 +630,57 @@ ul.smliser-app-artifacts li.smliser-app-artifacts_item {
     border: 1px var(--dashboard-border) solid;
 }
 
-/* Site favicon field (general settings). */
+/* Site favicon field (general settings): the preview beside its actions, in one box. */
 .smliser-favicon-field_body {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px var(--dashboard-border) solid;
+    border-radius: var(--dashboard-radius-sm, 6px);
+    background: var(--dashboard-surface-subtle);
 }
 
 .smliser-favicon-field_preview {
-    width: 32px;
-    height: 32px;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
     object-fit: contain;
-    padding: 4px;
+    padding: 6px;
     border: 1px var(--dashboard-border) solid;
-    border-radius: 4px;
-    background: repeating-conic-gradient( #8882 0% 25%, transparent 0% 50% ) 50% / 8px 8px;
+    border-radius: var(--dashboard-radius-sm, 6px);
+    background: var(--dashboard-surface) repeating-conic-gradient( #8882 0% 25%, transparent 0% 50% ) 50% / 8px 8px;
+}
+
+.smliser-favicon-field_main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+/* Upload above, "use the default" under it: the same shape at every width. */
+.smliser-favicon-field_actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.smliser-favicon-field_actions .smliser-btn {
+    white-space: nowrap;
 }
 
 .smliser-favicon-field_status {
-    font-size: 0.9em;
-    opacity: 0.8;
+    font-size: var(--dashboard-font-size-sm, 12px);
+    color: var(--dashboard-text-muted);
+}
+
+.smliser-favicon-field_status:empty {
+    display: none;
 }
 
 .smliser-form-label-row textarea {
@@ -1272,43 +1302,45 @@ li.smliser-org-member .smliser-org-member_header img {
     color: var(--dashboard-text);
 }
 
-/* Footer Action Layout */
+/* Footer Action Layout: who the key is for on the left, the two buttons on the right. */
 .smliser-modal-footer-api-actions {
     width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    gap: 16px;
 }
 
-/* Primary Action: Copy
-   was a separate Bootstrap-style blue (#007bff/#0056b3), not the WP
-   accent used everywhere else — consolidated onto var(--dashboard-accent)
-   so there's one accent hue across the app instead of two. Revert if
-   this component was meant to keep its own distinct brand color. */
-.smliser-copy-btn {
-    background: var(--dashboard-accent);
-    color: var(--dashboard-accent-contrast);
-    border: none;
-    padding: 10px 20px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 13px;
-    transition: background 0.2s, transform 0.1s, opacity 0.2s;
+.smliser-modal-footer-api-actions_info {
+    min-width: 0;
+    font-size: var(--dashboard-font-size-sm, 12px);
+    color: var(--dashboard-text-muted);
+    overflow-wrap: anywhere;
 }
 
-.smliser-copy-btn:hover {
-    opacity: 0.9;
+.smliser-modal-footer-api-actions_buttons {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
 }
 
-.smliser-copy-btn:active {
-    transform: translateY(1px);
+/* Both buttons share one size so they read as a pair. */
+.smliser-modal-footer-api-actions_buttons .smliser-btn {
+    min-width: 132px;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
 }
 
-.smliser-copy-btn.copied {
+.smliser-modal-footer-api-actions_buttons .smliser-btn .ti {
+    font-size: 16px;
+}
+
+.smliser-btn.smliser-copy-btn.is-copied,
+.smliser-btn.smliser-copy-btn.is-copied:hover {
+    border-color: var(--dashboard-success);
     background: var(--dashboard-success);
-    color: var(--dashboard-accent-contrast);
+    color: #fff;
 }
 
 /* Secondary Action: Download */
@@ -1333,14 +1365,22 @@ li.smliser-org-member .smliser-org-member_header img {
 /* Mobile Responsiveness */
 @media (max-width: 520px) {
     .smliser-modal-footer-api-actions {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 10px;
     }
 
-    .smliser-modal-footer-api-actions>div {
+    .smliser-modal-footer-api-actions_buttons {
         width: 100%;
-        display: flex;
-        justify-content: space-between;
+    }
+
+    .smliser-modal-footer-api-actions_buttons .smliser-btn {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .smliser-modal-footer-api-actions_info {
+        text-align: center;
     }
 }
 

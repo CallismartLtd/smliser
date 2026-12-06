@@ -72,11 +72,16 @@
 		try {
 			await navigator.clipboard.writeText( text );
 
-			button.dataset.label ??= button.textContent;
-			button.textContent     = smliserI18n.__( 'Copied!' );
+			// A button with an icon keeps it: only its label changes.
+			const label = button.querySelector( '.smliser-btn_label' ) ?? button;
+
+			button.dataset.label ??= label.textContent;
+			label.textContent      = smliserI18n.__( 'Copied!' );
+			button.classList.add( 'is-copied' );
 
 			setTimeout( () => {
-				button.textContent = button.dataset.label;
+				label.textContent = button.dataset.label;
+				button.classList.remove( 'is-copied' );
 			}, 2000 );
 		} catch ( error ) {
 			console.error( 'Could not copy text', error );
@@ -102,15 +107,23 @@
 			el( 'div', { className: 'smliser-api-key-display', textContent: secret } ),
 		);
 
-		const downloadBtn = el( 'button', { type: 'button', className: 'button', textContent: downloadLabel } );
-		const copyBtn     = el( 'button', { type: 'button', className: 'smliser-copy-btn', textContent: smliserI18n.__( 'Copy Key' ) } );
-		const infoText    = el( 'span', { textContent: info } );
-		const btnGroup    = el( 'div', {}, downloadBtn, copyBtn );
-		const footer      = el( 'div', { className: 'smliser-modal-footer-api-actions' }, infoText, btnGroup );
+		const iconButton = ( className, icon, text ) => {
+			const glyph = el( 'i', { className: `ti ${ icon }` } );
 
-		Object.assign( infoText.style, { fontSize: '12px', color: '#666' } );
-		Object.assign( btnGroup.style, { display: 'flex', gap: '10px' } );
-		Object.assign( footer.style, { display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' } );
+			glyph.setAttribute( 'aria-hidden', 'true' );
+
+			return el( 'button', { type: 'button', className: `smliser-btn ${ className }` },
+				glyph,
+				el( 'span', { className: 'smliser-btn_label', textContent: text } ),
+			);
+		};
+
+		const downloadBtn = iconButton( 'smliser-btn-secondary', 'ti-download', downloadLabel );
+		const copyBtn     = iconButton( 'smliser-btn-primary smliser-copy-btn', 'ti-copy', smliserI18n.__( 'Copy Key' ) );
+		const footer      = el( 'div', { className: 'smliser-modal-footer-api-actions' },
+			el( 'span', { className: 'smliser-modal-footer-api-actions_info', textContent: info } ),
+			el( 'div', { className: 'smliser-modal-footer-api-actions_buttons' }, downloadBtn, copyBtn ),
+		);
 
 		copyBtn.addEventListener( 'click', () => copyWithFeedback( copyBtn, secret ) );
 

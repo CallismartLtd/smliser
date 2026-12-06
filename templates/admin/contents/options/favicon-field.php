@@ -55,16 +55,20 @@ $input_id = $field['upload_name'];
 		>
 		<input type="hidden" name="<?php echo escAttr( $field['remove_name'] ); ?>" value="" class="smliser-favicon-field_remove">
 
-		<button type="button" class="button smliser-favicon-field_upload" aria-controls="<?php echo escAttr( $input_id ); ?>">
-			<i class="ti ti-upload" aria-hidden="true"></i>
-			<span><?php smliser_esc_html_e( 'Upload Favicon' ); ?></span>
-		</button>
+		<div class="smliser-favicon-field_main">
+			<div class="smliser-favicon-field_actions">
+				<button type="button" class="smliser-btn smliser-btn-secondary smliser-btn-sm smliser-favicon-field_upload" aria-controls="<?php echo escAttr( $input_id ); ?>">
+					<i class="ti ti-upload" aria-hidden="true"></i>
+					<span><?php smliser_esc_html_e( 'Upload Favicon' ); ?></span>
+				</button>
 
-		<button type="button" class="button smliser-favicon-field_reset<?php echo $field['is_custom'] ? '' : ' smliser-hide'; ?>">
-			<i class="ti ti-restore" aria-hidden="true"></i>
-			<span><?php smliser_esc_html_e( 'Use Default Favicon' ); ?></span>
-		</button>
+				<button type="button" class="smliser-btn smliser-btn-ghost smliser-btn-sm smliser-favicon-field_reset<?php echo $field['is_custom'] ? '' : ' smliser-hide'; ?>">
+					<i class="ti ti-restore" aria-hidden="true"></i>
+					<span><?php smliser_esc_html_e( 'Use Default Favicon' ); ?></span>
+				</button>
+			</div>
 
-		<span class="smliser-favicon-field_status" aria-live="polite"></span>
+			<span class="smliser-favicon-field_status" aria-live="polite"></span>
+		</div>
 	</div>
 </div>

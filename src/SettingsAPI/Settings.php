@@ -65,6 +65,12 @@ class Settings {
 	public const SITE_FAVICON = 'site_favicon';
 
 	/**
+	 * The option name for the site logo: the file name of the uploaded logo
+	 * in SiteLogo::directory(). Empty means the site has no logo.
+	 */
+	public const SITE_LOGO = 'site_logo';
+
+	/**
 	 * The option name for the administration email.
 	 */
 	public const ADMIN_EMAIL = 'admin_email';

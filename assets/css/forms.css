@@ -630,8 +630,8 @@ ul.smliser-app-artifacts li.smliser-app-artifacts_item {
     border: 1px var(--dashboard-border) solid;
 }
 
-/* Site favicon field (general settings): the preview beside its actions, in one box. */
-.smliser-favicon-field_body {
+/* Site image fields (general settings: favicon, logo): the preview beside its actions, in one box. */
+.smliser-site-image-field_body {
     display: flex;
     align-items: center;
     width: fit-content;
@@ -644,18 +644,36 @@ ul.smliser-app-artifacts li.smliser-app-artifacts_item {
     background: var(--dashboard-surface-subtle);
 }
 
-.smliser-favicon-field_preview {
+.smliser-site-image-field_frame {
     flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-    padding: 6px;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
     border: 1px var(--dashboard-border) solid;
     border-radius: var(--dashboard-radius-sm, 6px);
     background: var(--dashboard-surface) repeating-conic-gradient( #8882 0% 25%, transparent 0% 50% ) 50% / 8px 8px;
+    overflow: hidden;
 }
 
-.smliser-favicon-field_main {
+.smliser-site-image-field_preview {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.smliser-site-image-field_preview.smliser-hide,
+.smliser-site-image-field_empty.smliser-hide {
+    display: none;
+}
+
+.smliser-site-image-field_empty {
+    display: inline-flex;
+    color: var(--dashboard-text-subtle);
+    font-size: 22px;
+}
+
+.smliser-site-image-field_main {
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -663,23 +681,23 @@ ul.smliser-app-artifacts li.smliser-app-artifacts_item {
 }
 
 /* Upload above, "use the default" under it: the same shape at every width. */
-.smliser-favicon-field_actions {
+.smliser-site-image-field_actions {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
 }
 
-.smliser-favicon-field_actions .smliser-btn {
+.smliser-site-image-field_actions .smliser-btn {
     white-space: nowrap;
 }
 
-.smliser-favicon-field_status {
+.smliser-site-image-field_status {
     font-size: var(--dashboard-font-size-sm, 12px);
     color: var(--dashboard-text-muted);
 }
 
-.smliser-favicon-field_status:empty {
+.smliser-site-image-field_status:empty {
     display: none;
 }
 

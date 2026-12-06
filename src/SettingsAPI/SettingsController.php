@@ -15,6 +15,8 @@ use SmartLicenseServer\Contracts\URLManagerInterface;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Core\SiteFavicon;
+use SmartLicenseServer\Core\SiteImage;
+use SmartLicenseServer\Core\SiteLogo;
 use SmartLicenseServer\Core\UploadedFile;
 use SmartLicenseServer\Email\Templates\EmailTemplateRegistry;
 use SmartLicenseServer\Exceptions\RequestException;
@@ -35,7 +37,8 @@ class SettingsController {
 		protected Settings $settings,
 		protected OptionsPage $options_page,
 		Guard $guard,
-		protected SiteFavicon $favicon
+		protected SiteFavicon $favicon,
+		protected SiteLogo $logo
 	) {
 		$this->guard = $guard;
 	}
@@ -51,8 +54,13 @@ class SettingsController {
 			$this->is_system_admin();
 			$fields = $this->options_page->general_settings_fields();
 
-			// Checked before anything is saved, so a refused icon changes nothing.
-			$favicon_upload = $this->favicon_upload( $request );
+			// Checked before anything is saved, so a refused image changes nothing.
+			$images  = [ $this->favicon, $this->logo ];
+			$uploads = [];
+
+			foreach ( $images as $index => $image ) {
+				$uploads[ $index ] = $this->image_upload( $request, $image );
+			}
 
 			$values = [];
 
@@ -80,10 +88,12 @@ class SettingsController {
 				$this->settings->set( $key, $value );
 			}
 
-			if ( null !== $favicon_upload ) {
-				$this->favicon->store( $favicon_upload );
-			} elseif ( $this->wants_favicon_removed( $request ) ) {
-				$this->favicon->remove();
+			foreach ( $images as $index => $image ) {
+				if ( null !== $uploads[ $index ] ) {
+					$image->store( $uploads[ $index ] );
+				} elseif ( $this->wants_image_removed( $request, $image ) ) {
+					$image->remove();
+				}
 			}
 
 			return Response::json( [
@@ -91,6 +101,7 @@ class SettingsController {
 				'data'    => [
 					'message'     => smliser__( 'Settings updated successfully.' ),
 					'favicon_url' => $this->favicon->url()->url(),
+					'logo_url'    => $this->logo->url()?->url() ?? '',
 				]
 			] );
 		} catch ( RequestException $e ) {
@@ -431,23 +442,24 @@ class SettingsController {
 	}
 
 	/**
-	 * The site favicon posted with the general settings, validated.
+	 * A site image (favicon, logo) posted with the general settings, validated.
 	 *
 	 * Null when no file was chosen.
 	 *
-	 * @param Request $request
+	 * @param Request   $request
+	 * @param SiteImage $image Which image.
 	 * @return UploadedFile|null
-	 * @throws RequestException When the file is not an acceptable icon.
+	 * @throws RequestException When the file is not acceptable for that image.
 	 */
-	private function favicon_upload( Request $request ) : ?UploadedFile {
-		$file = $request->get_file( SiteFavicon::UPLOAD_FIELD );
+	private function image_upload( Request $request, SiteImage $image ) : ?UploadedFile {
+		$file = $request->get_file( $image->upload_field() );
 
 		// An empty file input is still posted, as "no file".
 		if ( null === $file || ! $file->exists() || UPLOAD_ERR_NO_FILE === $file->get_error_code() ) {
 			return null;
 		}
 
-		$problem = $this->favicon->validate( $file );
+		$problem = $image->validate( $file );
 
 		if ( null !== $problem ) {
 			$file->reject();
@@ -458,13 +470,14 @@ class SettingsController {
 	}
 
 	/**
-	 * Whether the general settings ask to go back to the default favicon.
+	 * Whether the general settings ask to remove an uploaded site image.
 	 *
-	 * @param Request $request
+	 * @param Request   $request
+	 * @param SiteImage $image Which image.
 	 * @return bool
 	 */
-	private function wants_favicon_removed( Request $request ) : bool {
-		return '1' === (string) $request->get( SiteFavicon::REMOVE_FIELD, '' );
+	private function wants_image_removed( Request $request, SiteImage $image ) : bool {
+		return '1' === (string) $request->get( $image->remove_field(), '' );
 	}
 
 	/**

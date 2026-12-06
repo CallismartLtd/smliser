@@ -16,6 +16,7 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Added
 
+- **Site Logo** setting (Settings → General, beside the favicon): upload a PNG or JPEG (up to 1 MB, 32–2048 pixels per side, square works best). Authenticator apps that show pictures (such as FreeOTP and 2FAS) now show this logo beside the site's sign-in codes, instead of a picture they pick themselves from the site name. Without a logo, an uploaded PNG favicon is used; with neither, no picture is sent. Nothing to migrate: the logo is a new setting, empty until you upload one.
 - **Publishing from CI:** REST API routes to publish packages and artifacts, and a GitHub Actions workflow that publishes signed releases to the live server.
 - **Public pages:** a downloads page for each hosted app, and an XML sitemap at `/sitemap.xml` with pages and one sitemap per app type. Browsers see a readable version.
 - **App health report** on app pages in the admin and client dashboards. It lists problems in the app's stored files, from most to least serious, each with how to fix it, and never blocks an upload. It reports:
@@ -77,6 +78,7 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Fixed
 
+- The "open the authenticator app" link on the account security page did nothing: its address was emptied when the page was built. It now opens the authenticator app on the same device.
 - **Passkeys no longer hang.** Signing in with a passkey, or adding one on the account security page, now says what is happening ("Waiting for your passkey…") and offers a Cancel button. If the browser never answers, the attempt stops on its own with an explanation, and the button works again.
 - Browsers that can't use passkeys (too old, or a page not served over HTTPS) now say so on the sign-in page and the security page, instead of hiding the passkey option without a word. On a device with no built-in passkey, the sign-in page says a phone or security key still works.
 - Passkey errors are explained in the visitor's language, instead of the browser's technical English messages.

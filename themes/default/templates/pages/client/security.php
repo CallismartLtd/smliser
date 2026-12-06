@@ -157,7 +157,7 @@
 						<p><?php smliser_esc_html_e( 'Scan this code with your authenticator app.' ); ?></p>
 					</div>
 					<div class="security-enrollment-help">
-						<p><?php /* translators: 1: opening link tag, 2: closing link tag. */ printf( smliser_esc_html__( 'Or %1$sopen the authenticator app%2$s on this device.' ), '<a href="' . escUrl( $totp_uri ) . '">', '</a>' ); ?></p>
+						<p><?php /* translators: 1: opening link tag, 2: closing link tag. */ printf( smliser_esc_html__( 'Or %1$sopen the authenticator app%2$s on this device.' ), '<a href="' . \SmartLicenseServer\Utils\Sanitizer::esc_url( $totp_uri, [ 'otpauth' ] ) . '">', '</a>' ); ?></p>
 						<details>
 							<summary><?php smliser_esc_html_e( 'Enter the setup key manually' ); ?></summary>
 							<p class="security-help"><?php smliser_esc_html_e( 'Keep this key private. Anyone with it can generate your sign-in codes.' ); ?></p>

@@ -131,17 +131,17 @@ final class Builder {
 			throw new BuildException( 'Could not read the copied UpdateServer.php for production configuration.' );
 		}
 
-		$local_host = "public const HOST = 'https://smliser.local';";
+		$local_host = "public const HOST = '" . BuildContext::LOCAL_UPDATE_SERVER . "';";
 		if ( 1 !== substr_count( $source, $local_host ) ) {
 			throw new BuildException( 'Could not find exactly one local UpdateServer::HOST declaration to replace.' );
 		}
 
-		$production_host = "public const HOST = 'https://smliser.callismart.com.ng';";
+		$production_host = "public const HOST = '" . BuildContext::PRODUCTION_UPDATE_SERVER . "';";
 		if ( false === file_put_contents( $path, str_replace( $local_host, $production_host, $source ) ) ) {
 			throw new BuildException( 'Could not write the production UpdateServer::HOST declaration.' );
 		}
 
-		$this->console->success( 'Update server URL set to https://smliser.callismart.com.ng' );
+		$this->console->success( 'Update server URL set to ' . BuildContext::PRODUCTION_UPDATE_SERVER );
 	}
 
 	/*

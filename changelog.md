@@ -5,14 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Changes waiting for a release go under **Unreleased**. When a version is
 released, that section is renamed to the version and its date.
 
-Entries before 0.5.0 were written afterwards from the git history. Only
-0.4.9 was tagged (`v0.4.9-wordpress-final`). For the older versions, the date
+Entries before 0.6.0 were written afterwards from the git history. Before
+0.6.0, only 0.4.9 was tagged (`v0.4.9-wordpress-final`). For the older versions, the date
 is the day the version number was set in the code. Versions that never
 appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ## [Unreleased]
 
-These changes are in the 0.5.0 pre-release running on the live servers.
+## [0.6.0] - 2026-12-06
+
+The first release of the standalone edition: Smart License Server now runs on
+its own, without WordPress. Everything since 0.4.9 is listed here, including
+what was in the 0.5.0 pre-release that ran only on the project's own servers.
 
 ### Added
 
@@ -49,6 +53,7 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Changed
 
+- **The single-file installer (`setup.php`) is now a small download (about 60 KB instead of 14 MB).** Some web application firewalls blocked the old one as malware, because the whole application was packed inside a PHP file. It now carries only the release's public keys. When you open it (or run it with `php setup.php`), it downloads the application from the update server and unpacks it only if its signature matches one of those keys and the download matches its signed checksum. Every problem is reported in the browser and in the console: the server can't be reached, the version isn't published, the download is damaged, or the signature doesn't match. Hosts that block outgoing connections can upload the release's `.zip`, `.sha256` and `.sha256.sig` next to `setup.php` instead, or pass `--package=<zip>` in the console.
 - The admin accent colour is a calmer, deeper blue that sits better with the grey palette, in light and dark mode.
 - Site Favicon setting: the preview, "Upload Favicon" and "Use Default Favicon" now sit together in one compact box, with the two buttons stacked instead of wrapping awkwardly.
 - Parts of the app now come from separate Callismart libraries, installed by Composer. Settings, stored data and pages are unchanged, and nothing needs migrating:

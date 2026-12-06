@@ -291,8 +291,10 @@ It writes the application to `dist/smart-license-server/` (with `server/` config
 
 **Publishing.** The releases are hosted by a Smart License Server at smliser.callismart.com.ng, as the hosted app `software/smart-license-server`. The signing key stays on the maintainer's machine; GitHub Actions only uploads what was signed:
 
-1. Bump `SMLISER_VER` in `src/constants.php`, commit, then build with `--production` and the release key.
-2. Create the GitHub release `v<version>` with every file in `dist/release/` attached, e.g. `gh release create v<version> dist/release/smart-license-server-<version>*`.
+1. Bump `SMLISER_VER` in `src/constants.php`, commit, then build with `--production` and the release key. When `changelog.md` has no `## [<version>]` section yet, the build turns its `## [Unreleased]` entries into `## [<version>] - <today>` and adds an empty `## [Unreleased]` above. Review that change, commit it and push.
+2. Run `php tools/build/build.php --release`. It checks the newest build the way the workflow does, then creates the GitHub release `v<version>` on the pushed commit, with every file in `dist/release/` attached and the version's changelog section as the notes. It refuses while `changelog.md` has uncommitted changes or the commit isn't pushed. It needs the GitHub CLI, signed in with `gh auth login`.
+
+   Or do steps 1 and 2 in one command: `php tools/build/build.php --publish --sign-key=/secure/path/release.key`. It first checks that `gh` works, that GitHub has no release of this version yet, and that the checkout is clean and in step with its upstream. Then it builds, commits the dated changelog as `Release <version>`, pushes it, and creates the GitHub release.
 3. The [Publish release](.github/workflows/publish-release.yml) workflow downloads them and checks them with `tools/release/verify.php`: signed by a key in `ReleaseSignature::PUBLIC_KEYS`, checksums matching, the tag matching `SMLISER_VER`, and a production build. It then uploads every file as an artifact, the installer again as `setup.php` (so the [download link](#downloads) serves the new version), and `smart-license-server-<version>.zip` as the main package, last, so installations see the update only once its files are there.
 
 The workflow needs the repository secret `SMLISER_API_KEY`: the API key of a service account allowed to update the hosted app, with `hosted_apps.edit_assets`. Pre-releases are not published. To publish again, run the workflow from the Actions tab with the tag. Without GitHub, upload the same files by hand in the same order.
@@ -308,6 +310,9 @@ The workflow needs the repository secret `SMLISER_API_KEY`: the API key of a ser
 | `--no-minify` | Skip the minified `*.min.js` / `*.min.css` assets. |
 | `--link` | Development: link the output to this checkout instead of copying it, so edits are live (default `dist/dev`). |
 | `--composer=`, `--npm=`, `--node=` | Paths to those binaries. |
+| `--release` | Create the GitHub release for the newest build in `dist/release/` (no build). |
+| `--publish` | Build for production, commit and push the dated changelog as `Release <version>`, then do `--release`. Checks everything it needs before building. |
+| `--gh=<path>`, `--prerelease` | With `--release` or `--publish`: the GitHub CLI binary; mark the release as a pre-release, which the workflow does not publish. |
 | `--help` | All options. |
 
 ## Configuration

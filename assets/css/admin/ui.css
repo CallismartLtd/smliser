@@ -340,6 +340,8 @@ pre code {
 		z-index: 1000;
 		min-width: 220px;
 		max-height: none;
+		/* The base submenu clips its overflow: the arrow sits outside the box. */
+		overflow: visible;
 		margin: 0;
 		padding: 6px;
 		border: 1px solid var( --dashboard-border );
@@ -348,6 +350,45 @@ pre code {
 		box-shadow: var( --dashboard-shadow-lg );
 		visibility: inherit;
 		transition: none;
+	}
+
+	/*
+	 * An arrow on the flyout's edge, pointing at the icon that opened it:
+	 * a square with two borders, turned 45deg. The menu link is 34px high
+	 * and the flyout starts 4px above it, so the icon's centre is 21px down.
+	 */
+	.dashboard-wrapper.is-collapsed .dashboard-menu-item.has-submenu:is( :hover, :focus-within ) > .dashboard-submenu::before {
+		content: '';
+		position: absolute;
+		top: 15px;
+		inset-inline-start: -6px;
+		width: 10px;
+		height: 10px;
+		border-left: 1px solid var( --dashboard-border );
+		border-bottom: 1px solid var( --dashboard-border );
+		background: var( --dashboard-surface );
+		transform: rotate( 45deg );
+	}
+
+	/* The name label's arrow, centred on the icon. */
+	.dashboard-wrapper.is-collapsed .dashboard-menu-item:not( .has-submenu ):is( :hover, :focus-within ) .dashboard-menu-text::before {
+		content: '';
+		position: absolute;
+		top: 50%;
+		inset-inline-start: -4px;
+		width: 8px;
+		height: 8px;
+		margin-top: -4px;
+		background: var( --dashboard-text );
+		transform: rotate( 45deg );
+	}
+
+	/* Right to left: the flyout opens on the other side, so the arrow points right. */
+	[dir="rtl"] .dashboard-wrapper.is-collapsed .dashboard-menu-item.has-submenu:is( :hover, :focus-within ) > .dashboard-submenu::before {
+		border-left: 0;
+		border-bottom: 0;
+		border-right: 1px solid var( --dashboard-border );
+		border-top: 1px solid var( --dashboard-border );
 	}
 
 	.dashboard-wrapper.is-collapsed .dashboard-submenu-heading {

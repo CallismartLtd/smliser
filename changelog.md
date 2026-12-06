@@ -71,7 +71,7 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Fixed
 
-- **Admin sidebar, collapsed to icons:** pointing at or tabbing to an icon now shows the menu's pages in a flyout beside it, headed by the menu's name, or the page's name for a menu without subpages. Before, the subpages could not be reached at all while collapsed, and screen readers heard the icons as unnamed links.
+- **Admin sidebar, collapsed to icons:** pointing at or tabbing to an icon now shows the menu's pages in a flyout beside it, headed by the menu's name, or the page's name for a menu without subpages. An arrow on the flyout points at the icon that opened it. Before, the subpages could not be reached at all while collapsed, and screen readers heard the icons as unnamed links.
 - **Admin sidebar on phones:** the menu button says whether the menu is open, opening it moves focus into the menu, and Escape closes it. A closed menu (and a closed group of subpages) is no longer reachable with the Tab key or read out by screen readers. The menu no longer breaks into a narrow column of wrapped text when the sidebar was left collapsed on a computer.
 - The collapse button says whether the sidebar is expanded, and Space opens and closes a group of subpages like Enter does.
 - Admin menus without a page of their own (Tools, Modules) listed their first page twice in the sidebar: "Tools" and "Schedules" opened the same page, as did "Modules" and "Themes". Each is now listed once.

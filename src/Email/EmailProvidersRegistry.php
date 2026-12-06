@@ -623,13 +623,46 @@ class EmailProvidersRegistry  extends AbstractRegistry {
 
 	/**
 	 * Get the default sender email address settings.
-	 * 
-	 * This is the default system overriding name.
+	 *
+	 * Until an administrator saves one, smliser@<site host>.
 	 */
 	public function get_default_sender_email() : string {
-		$url     = $this->urlmanager->url();
-		$default = \sprintf( 'smliser@%s', $url->get_host() );
+		$default = static::sender_for_host( (string) $this->urlmanager->url()->get_host() );
+
 		return (string) $this->settings->get( static::DEFAULT_SENDER_EMAIL_KEY, $default );
+	}
+
+	/**
+	 * A valid sender address for a site host: smliser@<host>.
+	 *
+	 * Hosts that are not domain names still give a valid address, because
+	 * email providers refuse to start with an invalid one and every email
+	 * would fail: an IP address is written as a literal (smliser@[127.0.0.1]),
+	 * and a name without a dot (localhost, an intranet name) gets ".localdomain".
+	 *
+	 * @param string $host Host of the site address.
+	 * @return string
+	 */
+	public static function sender_for_host( string $host ) : string {
+		$host = strtolower( trim( $host, " \t\n\r\0\x0B[]." ) );
+
+		if ( false !== \filter_var( $host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
+			return 'smliser@[' . $host . ']';
+		}
+
+		if ( false !== \filter_var( $host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+			return 'smliser@[IPv6:' . $host . ']';
+		}
+
+		$email = 'smliser@' . $host;
+
+		if ( '' !== $host && false !== \filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+			return $email;
+		}
+
+		$local = 'smliser@' . ( '' === $host ? 'localhost' : $host ) . '.localdomain';
+
+		return false !== \filter_var( $local, FILTER_VALIDATE_EMAIL ) ? $local : 'smliser@localhost.localdomain';
 	}
 
 	/**

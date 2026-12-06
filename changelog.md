@@ -72,6 +72,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - The client dashboard's apps pages failed with an error.
 - On phones, the client dashboard's bottom bar spreads its buttons evenly across the screen, and page content no longer shows through it.
 - `update finish` records the code copied to the server.
+- Every email failed on a site whose address is an IP address, `localhost` or a name without a dot (local development, `php smliser server`, intranets): the default sender `smliser@<host>` was not a valid address. Such sites now send from `smliser@[127.0.0.1]` or `smliser@localhost.localdomain` until you set a sender under **Settings → Email**.
+- A scripted `installer run` stopped at the administrator step when the server could not confirm that the email domain receives mail (for example without DNS, in a container build). Without a terminal to answer, the installer now warns and keeps the address. The new `--skip-email-check` option skips the check.
 - Background runs no longer delete their lock file when they finish. Deleting it could let two runs, from cron and the cron URL for example, run at the same time.
 - On SQLite, two workers could claim the same queued job; a claim now checks the job is still waiting.
 - A job that returned a single value (a number or a text) showed an empty result in the Queue Monitor.

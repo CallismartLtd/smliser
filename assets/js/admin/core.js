@@ -467,7 +467,7 @@
 			imagePreview.addEventListener( 'dblclick', openFullscreen );
 
 			buttonsRow?.addEventListener( 'click', ( e ) => {
-				const btn = e.target.closest( '.button' );
+				const btn = e.target.closest( 'button' );
 
 				if ( btn?.classList.contains( 'clear' ) ) {
 					clearImagePreview();
@@ -1263,13 +1263,12 @@
 			}
 
 			const colCount = table.querySelector( 'thead tr' )?.cells.length || 1;
-			const label    = ( queryParam.get( 'tab' ) ?? 'items' ).replace( '-', ' ' );
 
 			table.querySelector( 'thead' )?.classList.add( 'smliser-hide' );
 			table.tBodies[ 0 ].innerHTML = `
 				<tr class="no-results">
-					<td colspan="${ colCount }" style="text-align: center; padding: 20px; background-color: #ffffff">
-						${ smliserI18n.esc( smliserI18n.__( 'No' ) ) } ${ label } found
+					<td colspan="${ colCount }" class="smliser-app-overview_empty">
+						${ smliserI18n.esc( smliserI18n.__( 'Nothing left to show here.' ) ) }
 					</td>
 				</tr>`;
 		};
@@ -1845,7 +1844,7 @@
 			label: smliserI18n.__( 'Identifier: ' ),
 			identifier: apiKey.identifier,
 			secret: apiKey.api_key,
-			info: `For: ${ apiKey.display_name }`,
+			info: smliserI18n.sprintf( smliserI18n.__( 'For: %s' ), apiKey.display_name ),
 			downloadLabel: smliserI18n.__( 'Download Key' ),
 		} );
 
@@ -1921,6 +1920,70 @@
 		}
 	}
 
+	/**
+	 * Regenerate or revoke a service account's API key
+	 * (`.smliser-sa-key-action` buttons with data-id and data-key-action).
+	 */
+	function initServiceAccountKeyActions() {
+		const buttons = document.querySelectorAll( '.smliser-sa-key-action' );
+
+		buttons.forEach( ( button ) => {
+			button.addEventListener( 'click', async () => {
+				const action = button.dataset.keyAction;
+				const name   = button.dataset.name || '';
+				const revoke = 'revoke' === action;
+
+				const confirmed = await SmliserModal.confirm( {
+					title: revoke ? smliserI18n.__( 'Revoke API key' ) : smliserI18n.__( 'Generate a new API key' ),
+					message: smliserI18n.esc( smliserI18n.sprintf(
+						revoke
+							? smliserI18n.__( 'Apps that use the key of "%s" will no longer be able to sign in. You can generate a new key later.' )
+							: smliserI18n.__( 'The current key of "%s" stops working at once. The new key is shown only once.' ),
+						name
+					) ),
+					confirmText: revoke ? smliserI18n.__( 'Revoke key' ) : smliserI18n.__( 'Generate key' ),
+					danger: true,
+				} );
+
+				if ( ! confirmed ) {
+					button.focus();
+					return;
+				}
+
+				const payload = new FormData();
+				payload.set( 'id', button.dataset.id );
+				payload.set( 'key_action', action );
+				payload.set( 'security', smliser_var.csrf_token );
+
+				button.disabled = true;
+
+				try {
+					const response = await smliserFetchJSON( smliserAjaxUrl( 'service-account-key' ).href, {
+						method: 'POST',
+						body: payload,
+						credentials: 'same-origin',
+					} );
+
+					if ( ! response.success ) {
+						throw new Error( response.data?.message ?? smliserI18n.__( 'Request failed.' ) );
+					}
+
+					if ( response.data?.api_keys?.api_key ) {
+						showApiKeyModal( response.data.api_keys, new URL( window.location.href ) );
+						return;
+					}
+
+					await SmliserModal.success( response.data?.message ?? smliserI18n.__( 'Saved' ) );
+					window.location.reload();
+				} catch ( error ) {
+					await SmliserModal.error( error.message, error.statusText );
+				} finally {
+					button.disabled = false;
+				}
+			} );
+		} );
+	}
+
 	function initAccessControlForm() {
 		/** @type {HTMLFormElement|null} */
 		const form = document.querySelector( '.smliser-access-control-form' );
@@ -1980,8 +2043,8 @@
 
 		container.addEventListener( 'click', async ( e ) => {
 			const addBtn    = e.target.closest( '.smliser-add-member-to-org-btn' );
-			const editBtn   = e.target.closest( '.button.edit-member' );
-			const deleteBtn = e.target.closest( '.button.delete-member' );
+			const editBtn   = e.target.closest( '.edit-member' );
+			const deleteBtn = e.target.closest( '.delete-member' );
 			const clicked   = addBtn ?? editBtn ?? deleteBtn;
 
 			if ( ! clicked ) {
@@ -2398,6 +2461,7 @@
 		initLicenseDomains,
 		initRoleBuilder,
 		initAccessControlForm,
+		initServiceAccountKeyActions,
 		initAvatarUploads,
 		initFaviconField,
 		initDatetimeFormatFields,

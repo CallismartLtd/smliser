@@ -343,12 +343,12 @@ function smliser_render_pagination( array $pagination, string $base_url = '', st
 
     <p class="smliser-table-count">
         <?php
-		printf(
-			escHtml( '%1$d of %2$d %3$s' ),
+		echo escHtml( sprintf(
+			/* translators: 1: number of items shown, 2: total number of items. */
+			smliser_n( '%1$d of %2$d item', '%1$d of %2$d items', $total ),
 			intval( $displayed ),
-			intval( $total ),
-			escHtml( $total > 1 ? 'items' : 'item' )
-		);
+			intval( $total )
+		) );
 	?>
     </p>
 
@@ -356,11 +356,12 @@ function smliser_render_pagination( array $pagination, string $base_url = '', st
         <div class="smliser-tablenav-pages">
             <span class="smliser-displaying-num">
                 <?php
-			printf(
-				escHtml( 'Page %1$d of %2$d' ),
+			echo escHtml( sprintf(
+				/* translators: 1: current page, 2: number of pages. */
+				smliser__( 'Page %1$d of %2$d' ),
 				intval( $page ),
 				intval( $total_pages )
-			);
+			) );
     	?>
             </span>
 

@@ -36,6 +36,7 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 - Custom hosted app types can edit their icons, cover and screenshots.
 - Paid apps download by exchanging a license for a 10-minute download token.
 - Service account API keys can be limited to some of their owner's apps, from the service account's edit page in Access control. A limited key answers "not found" for any other app and cannot create new apps. With no app ticked, a key works as before.
+- **Service account API keys can be regenerated and revoked** from the service account's edit page (Accounts → Service Accounts), from the service accounts list and from the accounts overview. A new key is shown once, with copy and download buttons, and the old key stops working at once. A revoked key stops working until a new one is issued; the account, its role and its app limits stay as they are. The key keeps its identifier, so the account's avatar and history are unchanged.
 - New two-factor recovery codes are shown in a modal with copy and download buttons.
 - **Binary File Cache:** a persistent cache kept in one file in the cache directory (`smliser-cache.bin`), with no PHP extension needed. It reads and writes in a few microseconds, far faster than the SQLite cache, and a damaged cache file never returns wrong data. Choose it on the admin cache page or with `php smliser cache use-adapter binaryfile`. Keep the cache directory on a local disk.
 - Settings are grouped in sections, with date and time format options, including custom formats.
@@ -64,6 +65,9 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 - The official marketplace extension moved to its own repository.
 - The admin license page is laid out like the admin app page: key figures (sites used, valid until, recent activity with its trend, last verification, distinct clients, log entries), the license's newest log entries with a link to its full log, activity by kind, the activated sites, checks that explain why a license can't be used (or expires soon), the key and service ID, the licensed app and the license record.
 - The license activity log (Licenses → Activity Logs) has the same look, with filters for license ID, event, search text (website, IP address, user agent, comment) and a date range, event chips with counts, a page-size choice (10, 20, 50 or 100), sortable columns (date, event, license, website, IP address, duration) and pages. Each entry links to its license, and links from a license open its log already filtered.
+- The accounts overview (Accounts → Accounts overview) is now a page you can act on, laid out like the admin app page: buttons to add a user, service account or organization; key figures that open the lists behind them; a "Needs attention" list (service accounts without a key, keys never used or unused for 90 days, suspended or disabled accounts, records that point to deleted accounts), each with a button to the accounts concerned; the newest service accounts with buttons to regenerate or revoke their keys; the newest users; key, status and data-integrity summaries.
+- The users, service accounts, resource owners and organizations lists have the same look: search, a status filter with counts, a page-size choice and pages (the old status links did not filter anything). Service accounts can also be filtered by key: no key, never used, or unused for 90 days, and show their owner, key state and last use. Buttons use the dashboard colors, and on phones each row becomes a card instead of a table that ran off the screen.
+- The account edit pages use the dashboard's buttons, and their titles ("Edit user", "Add service account", ...) are translated.
 
 ### Removed
 
@@ -80,6 +84,7 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 - Settings pages repeated every settings page as buttons in their header. The header now only switches between the current page's own sections (email providers and templates, cache adapters and statistics), and the breadcrumb starts with "Settings".
 - The license activity log ignored the license filter, so "View logs" from a license showed every license's entries.
 - The admin license page showed some untranslated text.
+- The "1 of 5 items" and "Page 1 of 2" lines under admin lists are translated.
 - Every email failed on a site whose address is an IP address, `localhost` or a name without a dot (local development, `php smliser server`, intranets): the default sender `smliser@<host>` was not a valid address. Such sites now send from `smliser@[127.0.0.1]` or `smliser@localhost.localdomain` until you set a sender under **Settings → Email**.
 - The client dashboard's apps pages failed with an error.
 - An upload larger than the server accepts (PHP's `post_max_size`) now fails with "413 Payload Too Large" and a message that names the limit, on every route: the dashboards, the REST API and forms. Before, PHP silently dropped the body and the request failed with a misleading error, such as a missing security token or a missing field. A single file over `upload_max_filesize` in a PUT, PATCH or DELETE request also gets a message that names the limit.

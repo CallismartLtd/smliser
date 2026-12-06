@@ -462,6 +462,12 @@ final class HttpDispatcher {
 						middleware: []
 					);
 
+					$this->router->post(
+						pattern: 'service-account-key',
+						handler: [AccountManagements::class, 'handle_service_account_key_request'],
+						middleware: []
+					);
+
 					$this->router->delete(
 						pattern: 'delete-account',
 						handler: [AccountManagements::class, 'handle_access_control_delete_request'],

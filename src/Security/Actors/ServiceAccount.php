@@ -36,6 +36,26 @@ class ServiceAccount extends DataStore implements ActorInterface {
 	use SanitizeAwareTrait, TokenDeliveryTrait, DatePropertyAwareTrait, BootKeyringTrait;
 
 	/**
+	 * find_all() key filter: accounts without an API key.
+	 */
+	public const KEY_FILTER_NONE = 'none';
+
+	/**
+	 * find_all() key filter: accounts whose API key was never used.
+	 */
+	public const KEY_FILTER_UNUSED = 'unused';
+
+	/**
+	 * find_all() key filter: accounts whose API key was not used for STALE_DAYS days.
+	 */
+	public const KEY_FILTER_STALE = 'stale';
+
+	/**
+	 * Days without use after which a key counts as stale.
+	 */
+	public const STALE_DAYS = 90;
+
+	/**
 	 * Service account active status.
 	 */
 	public const STATUS_ACTIVE = 'active';
@@ -539,6 +559,103 @@ class ServiceAccount extends DataStore implements ActorInterface {
 	}
 
 	/**
+	 * How many service accounts have no API key, a key never used, or a key
+	 * unused for $stale_days days.
+	 *
+	 * @param int $stale_days
+	 * @return array{no_key: int, never_used: int, stale: int}
+	 */
+	public static function count_key_health( int $stale_days = self::STALE_DAYS ) : array {
+		static::ensure_db();
+
+		$table  = TableName::SERVICE_ACCOUNTS->table();
+		$cutoff = self::stale_cutoff( $stale_days );
+
+		$no_key = static::query()->select( 'COUNT(*)' )->from( $table )->where( 'api_key_hash', '=', '' );
+		$never  = static::query()->select( 'COUNT(*)' )->from( $table )->where( 'api_key_hash', '!=', '' )->where_null( 'last_used_at' );
+		$stale  = static::query()->select( 'COUNT(*)' )->from( $table )->where( 'api_key_hash', '!=', '' )->where( 'last_used_at', '<', $cutoff );
+
+		return [
+			'no_key'     => (int) static::$DB->get_var( $no_key->build(), $no_key->get_bindings() ),
+			'never_used' => (int) static::$DB->get_var( $never->build(), $never->get_bindings() ),
+			'stale'      => (int) static::$DB->get_var( $stale->build(), $stale->get_bindings() ),
+		];
+	}
+
+	/**
+	 * The UTC time $days days ago, as stored in last_used_at.
+	 *
+	 * @param int $days
+	 * @return string
+	 */
+	private static function stale_cutoff( int $days ) : string {
+		return ( new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) ) )
+			->modify( sprintf( '-%d days', max( 1, $days ) ) )
+			->format( 'Y-m-d H:i:s' );
+	}
+
+	/**
+	 * Find service accounts, newest first.
+	 *
+	 * @param string $search Part of the name or identifier; empty for all.
+	 * @param string $status Only service accounts with this status; empty for all.
+	 * @param int    $page   Page number.
+	 * @param int    $limit  Service accounts per page.
+	 * @param string $key    `none` for accounts without an API key, `unused` for keys never used,
+	 *                       `stale` for keys not used for STALE_DAYS days; empty for all.
+	 * @return array{
+	 *  items: static[],
+	 *  pagination: array{page: int, limit: int, total: int, total_pages: int}
+	 * }
+	 */
+	public static function find_all( string $search = '', string $status = '', int $page = 1, int $limit = 20, string $key = '' ) : array {
+		static::ensure_db();
+
+		$page   = max( 1, $page );
+		$limit  = max( 1, $limit );
+		$table  = TableName::SERVICE_ACCOUNTS->table();
+		$sql    = static::query()->select( '*' )->from( $table );
+		$count  = static::query()->select( 'COUNT(*)' )->from( $table );
+		$search = trim( $search );
+
+		foreach ( [ $sql, $count ] as $query ) {
+			if ( '' !== $status ) {
+				$query->where( 'status', '=', $status );
+			}
+
+			if ( '' !== $search ) {
+				$query->where_group(
+					static function ( $group ) use ( $search ) : void {
+						$group->where_contains( 'display_name', $search )->or_where_contains( 'identifier', $search );
+					}
+				);
+			}
+
+			if ( self::KEY_FILTER_NONE === $key ) {
+				$query->where( 'api_key_hash', '=', '' );
+			} elseif ( self::KEY_FILTER_UNUSED === $key ) {
+				$query->where( 'api_key_hash', '!=', '' )->where_null( 'last_used_at' );
+			} elseif ( self::KEY_FILTER_STALE === $key ) {
+				$query->where( 'api_key_hash', '!=', '' )->where( 'last_used_at', '<', self::stale_cutoff( self::STALE_DAYS ) );
+			}
+		}
+
+		$sql->order_by( 'id', 'DESC' )->limit( $limit )->offset( static::$DB->calculate_query_offset( $page, $limit ) );
+
+		$total = (int) static::$DB->get_var( $count->build(), $count->get_bindings() );
+
+		return [
+			'items'      => array_map( [ static::class, 'from_array' ], static::$DB->get_results( $sql->build(), $sql->get_bindings() ) ),
+			'pagination' => [
+				'page'        => $page,
+				'limit'       => $limit,
+				'total'       => $total,
+				'total_pages' => (int) ceil( $total / $limit ),
+			],
+		];
+	}
+
+	/**
 	 * Count total records by status
 	 * 
 	 * @param string $status
@@ -710,6 +827,85 @@ class ServiceAccount extends DataStore implements ActorInterface {
 	}
 
 	/**
+	 * Whether the account has an API key: false once the key is revoked.
+	 *
+	 * @return bool
+	 */
+	public function has_api_key() : bool {
+		return '' !== $this->api_key_hash;
+	}
+
+	/**
+	 * Replace the account's API key with a new one.
+	 *
+	 * The old key stops working at once. The new key is returned once and
+	 * only its hash is stored.
+	 *
+	 * @return Collection The new key data: api_key, identifier, display_name, description.
+	 * @throws Exception 404 when the account is not saved; 500 when the key cannot be stored.
+	 */
+	public function regenerate_api_key() : Collection {
+		$this->assert_saved();
+
+		$plain_key = $this->generate_api_key();
+
+		$this->store_api_key_hash();
+
+		$this->new_api_key_data = Collection::make( [
+			'api_key'      => $plain_key,
+			'identifier'   => $this->get_identifier(),
+			'display_name' => $this->get_display_name(),
+			'description'  => $this->get_description(),
+		] );
+
+		return $this->new_api_key_data;
+	}
+
+	/**
+	 * Revoke the account's API key: it stops working until a new one is generated.
+	 *
+	 * @return void
+	 * @throws Exception 404 when the account is not saved; 500 when the change cannot be stored.
+	 */
+	public function revoke_api_key() : void {
+		$this->assert_saved();
+
+		$this->set_api_key_hash( '' );
+		$this->store_api_key_hash();
+	}
+
+	/**
+	 * @throws Exception 404 when the account is not saved.
+	 */
+	private function assert_saved() : void {
+		if ( ! $this->exists() ) {
+			throw new Exception( 'not_found', smliser__( 'Service account not found.' ), [ 'status' => 404 ] );
+		}
+	}
+
+	/**
+	 * Write the current key hash to the database.
+	 *
+	 * @throws Exception 500 when the update fails.
+	 */
+	private function store_api_key_hash() : void {
+		static::ensure_db();
+
+		$now    = new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) );
+		$result = static::$DB->update(
+			TableName::SERVICE_ACCOUNTS->table(),
+			[ 'api_key_hash' => $this->get_api_key_hash(), 'updated_at' => $now->format( 'Y-m-d H:i:s' ) ],
+			[ 'id' => $this->get_id() ]
+		);
+
+		if ( false === $result ) {
+			throw new Exception( 'database_error', smliser__( 'Unable to save the API key.' ), [ 'status' => 500 ] );
+		}
+
+		$this->set_updated_at( $now );
+	}
+
+	/**
 	 * Determine if service account exists in DB.
 	 *
 	 * @return bool
@@ -741,9 +937,13 @@ class ServiceAccount extends DataStore implements ActorInterface {
 	private function generate_api_key( int $length = 32 ) : string {
 		$raw_key = self::generate_secure_token( $length );
 
-		// Hash the raw key with bcrypt for storage.
-		$this->set_api_key_hash( self::hash_password( $raw_key ) )
-			->set_identifier( 'sa_' . self::generate_uuid_v4() );
+		// Hash the raw key with bcrypt for storage. A new key keeps the
+		// account's identifier, so its avatar and logs stay linked to it.
+		$this->set_api_key_hash( self::hash_password( $raw_key ) );
+
+		if ( '' === $this->get_identifier() ) {
+			$this->set_identifier( 'sa_' . self::generate_uuid_v4() );
+		}
 
 		$payload = [
 			'sa_id'     => $this->get_identifier(),
@@ -828,7 +1028,7 @@ class ServiceAccount extends DataStore implements ActorInterface {
 		}
 
 		// Verify raw key against stored bcrypt hash.
-		if ( ! self::verify_password( $raw_key, $sa->get_api_key_hash() ) ) {
+		if ( ! $sa->has_api_key() || ! self::verify_password( $raw_key, $sa->get_api_key_hash() ) ) {
 			throw new \SmartLicenseServer\Exceptions\Exception(
 				'key_mismatch',
 				smliser__( 'API cannot be verified.' ),

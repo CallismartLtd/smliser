@@ -12,52 +12,55 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ## [Unreleased]
 
+These changes are in the 0.5.0 pre-release running on the live servers.
+
 ### Added
 
-- New **Binary File Cache**: a persistent cache kept in one file in the cache directory (`smliser-cache.bin`), with no PHP extension needed. It reads and writes in a few microseconds, far faster than the SQLite cache, and a damaged cache file never returns wrong data. Choose it on the admin cache page or with `php smliser cache use-adapter binaryfile`. Keep the cache directory on a local disk.
-- REST API routes to publish packages and artifacts from CI, and a GitHub Actions workflow that publishes signed releases to the live server.
-- Public downloads page for each hosted app, and an XML sitemap at `/sitemap.xml` with pages and one sitemap per app type. Browsers see a readable version.
-- Paid apps download by exchanging a license for a 10-minute download token.
-- Marketplace: paid modules ask for a license key; previews open in a modal with tabs and a sanitized description.
-- Extensions can add routes and console commands. The sample extensions were renamed and their guide fixed.
-- Custom hosted app types can edit their icons, cover and screenshots.
-- New two-factor recovery codes are shown in a modal with copy and download buttons.
-- Console: Tab completion, shell completion scripts and help to enable them in your shell. Shell history is appended instead of replaced.
-- Settings are grouped in sections, with date and time format options, including custom formats.
-- The email template editor is available in the admin.
-- The admin app page shows the app's figures (downloads, licenses and so on).
-- The readme documents installation, release files and download URLs, building a release, and configuration (`.env` and admin settings).
-- Service account API keys can be limited to some of their owner's apps, from the service account's edit page in Access control. A limited key answers "not found" for any other app and cannot create new apps. With no app ticked, a key works as before.
-- Each app keeps an activity log of who did what to it, and through which channel (REST API, dashboard or command line). It records:
-  - app creation, new versions and edits to the app's details;
-  - status, owner and slug changes, including ownership transfers;
-  - images uploaded or deleted;
-  - artifacts uploaded, replaced, renamed or deleted.
-- The admin page of an app has a new **Activity** panel with the 50 newest entries. The log is stored as `activity.log` in the app's folder and keeps the newest 500 entries.
-- App pages in the admin and client dashboards have a **Health** report that lists problems in the app's stored files, from most to least serious, each with how to fix it. It never blocks an upload. It reports:
+- **Publishing from CI:** REST API routes to publish packages and artifacts, and a GitHub Actions workflow that publishes signed releases to the live server.
+- **Public pages:** a downloads page for each hosted app, and an XML sitemap at `/sitemap.xml` with pages and one sitemap per app type. Browsers see a readable version.
+- **App health report** on app pages in the admin and client dashboards. It lists problems in the app's stored files, from most to least serious, each with how to fix it, and never blocks an upload. It reports:
   - a missing app folder, main package (ZIP) or app.json, and a package that cannot be opened;
   - a missing required document (readme.txt for plugins, style.css for themes, readme.md for software);
   - a missing version, or a package whose readme.txt, plugin header, style.css or app.json states a different version;
   - a missing attestation, one that names another app, one whose checksum no longer matches the package, one signed with an older key, and a missing or invalid signing key;
   - artifacts that don't match their `.sha256` checksums files, and checksums or signatures without the file they cover;
   - a missing icon.
+- **App activity log:** each app records who did what to it, and through which channel (REST API, dashboard or command line):
+  - app creation, new versions and edits to the app's details;
+  - status, owner and slug changes, including ownership transfers;
+  - images uploaded or deleted;
+  - artifacts uploaded, replaced, renamed or deleted.
+
+  The admin app page shows the 50 newest entries in a new **Activity** panel. The log is stored as `activity.log` in the app's folder and keeps the newest 500 entries.
+- The admin app page shows the app's figures (downloads, licenses and so on).
+- Custom hosted app types can edit their icons, cover and screenshots.
+- Paid apps download by exchanging a license for a 10-minute download token.
+- Service account API keys can be limited to some of their owner's apps, from the service account's edit page in Access control. A limited key answers "not found" for any other app and cannot create new apps. With no app ticked, a key works as before.
+- New two-factor recovery codes are shown in a modal with copy and download buttons.
+- **Binary File Cache:** a persistent cache kept in one file in the cache directory (`smliser-cache.bin`), with no PHP extension needed. It reads and writes in a few microseconds, far faster than the SQLite cache, and a damaged cache file never returns wrong data. Choose it on the admin cache page or with `php smliser cache use-adapter binaryfile`. Keep the cache directory on a local disk.
+- Settings are grouped in sections, with date and time format options, including custom formats.
+- The email template editor is available in the admin.
+- Console: Tab completion, shell completion scripts and help to enable them in your shell. Shell history is appended instead of replaced.
+- Extensions can add routes and console commands. The sample extensions were renamed and their guide fixed.
+- Marketplace: paid modules ask for a license key; previews open in a modal with tabs and a sanitized description.
+- The readme documents installation, release files and download URLs, building a release, and configuration (`.env` and admin settings).
 
 ### Changed
 
-- The installer's cache check counts the binary file cache as persistent. It is always available, so the installer no longer warns that no persistent cache exists.
-- New installations use the binary file cache by default instead of the in-memory cache, so password-reset and two-factor tokens and brute-force counters survive between requests from the start. The installer tests the cache directory first; if it cannot hold the cache file, the in-memory cache stays in use and the installer says so. Existing sites keep the cache they use now.
-- The cache layer is now the separate `callismart/cache` library, installed by Composer. Cache settings, stored entries and the admin cache page are unchanged.
-- On the client dashboard's app page, the app.json editor is the only manifest control. The separate "Drop an app.json file here" field is gone (it remains for browsers without JavaScript); import a file with the editor's Import button or by dropping it on the editor.
-- Publishing an app asks only for its name, version, author, owner and package. Everything else is set on the edit page. WordPress plugins and themes take their version from the package, so they are not asked for one.
-- Email is sent through the `callismart/mail` library, installed from Packagist.
-- Background work (the job queue, scheduled tasks, the queue worker and the cron runner) now uses the separate `callismart/background` library, installed by Composer. Queued jobs, failed jobs, task history and heartbeats are kept as they are; nothing needs migrating.
-- Translations now use the separate `callismart/i18n` library, installed by Composer. Languages, translation files, the language picker and the `smliser i18n` commands work as before.
-- Schedule descriptions are translated, and interval schedules read "Every 15 minutes" instead of "Every 900 seconds".
+- Parts of the app now come from separate Callismart libraries, installed by Composer. Settings, stored data and pages are unchanged, and nothing needs migrating:
+  - the cache layer: `callismart/cache`;
+  - sending email: `callismart/mail`;
+  - background work (the job queue, scheduled tasks, the queue worker and the cron runner): `callismart/background`. Queued and failed jobs, task history and heartbeats are kept;
+  - translations: `callismart/i18n`. Languages, translation files, the language picker and the `smliser i18n` commands work as before.
+- New installations use the binary file cache by default instead of the in-memory cache, so password-reset and two-factor tokens and brute-force counters survive between requests from the start. The installer tests the cache directory first; if it cannot hold the cache file, the in-memory cache stays in use and the installer says so. Because the binary file cache is always available, the installer no longer warns that no persistent cache exists. Existing sites keep the cache they use now.
 - Email provider secrets are kept in `.env` instead of the database.
+- Publishing an app asks only for its name, version, author, owner and package. Everything else is set on the edit page. WordPress plugins and themes take their version from the package, so they are not asked for one.
+- Uploaded packages get one top folder named after the app slug.
+- On the client dashboard's app page, the app.json editor is the only manifest control. The separate "Drop an app.json file here" field is gone (it remains for browsers without JavaScript); import a file with the editor's Import button or by dropping it on the editor.
+- The admin has a refreshed look, rebuilt modules pages, and menus that open their submenus.
+- Schedule descriptions are translated, and interval schedules read "Every 15 minutes" instead of "Every 900 seconds".
 - The app requires the PHP extensions it really uses. The pcntl and OPcache extensions are checked only where they are needed, and the installer checks the database you chose.
 - Release file names no longer include the build target or "standalone".
-- The admin has a refreshed look, rebuilt modules pages, and menus that open their submenus.
-- Uploaded packages get one top folder named after the app slug.
 - The official marketplace extension moved to its own repository.
 
 ### Removed
@@ -66,21 +69,22 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Fixed
 
-- In an installed (built) application, `smliser i18n make-pot` looked for the sources in a `src` folder that only exists in a copy of the repository, so it left most strings out of the template. It now finds them in either place.
-- Counters stored in APCu or Memcached (such as rate limits) now start from their initial value the first time they are counted. APCu ignored the initial value and Memcached returned it without counting.
-- An upload larger than the server accepts (PHP's `post_max_size`) now fails with "413 Payload Too Large" and a message that names the limit, on every route: the dashboards, the REST API and forms. Before, PHP silently dropped the body and the request failed with a misleading error, such as a missing security token or a missing field. A single file over `upload_max_filesize` in a PUT, PATCH or DELETE request also gets a message that names the limit.
-- The app.json editor on the client dashboard follows the dashboard theme you chose in Settings, not only the system's light or dark mode, and switches with it.
-- A new software app (or another type that does not carry its version in its package) was saved without a version, and the edit page then refused to set one without a new package. Publishing now asks for the version, and an app that has none can be given one once without a new package.
-- The client dashboard's apps pages failed with an error.
-- On phones, the client dashboard's bottom bar spreads its buttons evenly across the screen, and page content no longer shows through it.
-- `update finish` records the code copied to the server.
 - Every email failed on a site whose address is an IP address, `localhost` or a name without a dot (local development, `php smliser server`, intranets): the default sender `smliser@<host>` was not a valid address. Such sites now send from `smliser@[127.0.0.1]` or `smliser@localhost.localdomain` until you set a sender under **Settings → Email**.
+- The client dashboard's apps pages failed with an error.
+- An upload larger than the server accepts (PHP's `post_max_size`) now fails with "413 Payload Too Large" and a message that names the limit, on every route: the dashboards, the REST API and forms. Before, PHP silently dropped the body and the request failed with a misleading error, such as a missing security token or a missing field. A single file over `upload_max_filesize` in a PUT, PATCH or DELETE request also gets a message that names the limit.
+- A new software app (or another type that does not carry its version in its package) was saved without a version, and the edit page then refused to set one without a new package. Publishing now asks for the version, and an app that has none can be given one once without a new package.
+- Background work:
+  - Background runs no longer delete their lock file when they finish. Deleting it could let two runs, from cron and the cron URL for example, run at the same time.
+  - On SQLite, two workers could claim the same queued job; a claim now checks the job is still waiting.
+  - A queued job whose class no longer exists, after an extension was removed for example, broke the Queue Monitor. The worker now fails that job with a clear error instead.
+  - A job that returned a single value (a number or a text) showed an empty result in the Queue Monitor.
+  - Dates of queued jobs are always stored in UTC, even when PHP's default time zone is not UTC.
+- Counters stored in APCu or Memcached (such as rate limits) now start from their initial value the first time they are counted. APCu ignored the initial value and Memcached returned it without counting.
 - A scripted `installer run` stopped at the administrator step when the server could not confirm that the email domain receives mail (for example without DNS, in a container build). Without a terminal to answer, the installer now warns and keeps the address. The new `--skip-email-check` option skips the check.
-- Background runs no longer delete their lock file when they finish. Deleting it could let two runs, from cron and the cron URL for example, run at the same time.
-- On SQLite, two workers could claim the same queued job; a claim now checks the job is still waiting.
-- A job that returned a single value (a number or a text) showed an empty result in the Queue Monitor.
-- A queued job whose class no longer exists, after an extension was removed for example, broke the Queue Monitor. The worker now fails that job with a clear error instead.
-- Dates of queued jobs are always stored in UTC, even when PHP's default time zone is not UTC.
+- `update finish` records the code copied to the server.
+- In an installed (built) application, `smliser i18n make-pot` looked for the sources in a `src` folder that only exists in a copy of the repository, so it left most strings out of the template. It now finds them in either place.
+- The app.json editor on the client dashboard follows the dashboard theme you chose in Settings, not only the system's light or dark mode, and switches with it.
+- On phones, the client dashboard's bottom bar spreads its buttons evenly across the screen, and page content no longer shows through it.
 
 ### Security
 
@@ -89,9 +93,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Upgrade notes
 
-- The version is 0.5.0.
-- Email provider secrets move from the database to `.env`. A migration moves them on update.
-- Database version 0.2.8 adds the `service_account_apps` table. The migration runs on update and can be reverted.
+- Updating from 0.4.9 runs two migrations; both can be reverted:
+  - email provider secrets move from the database to `.env`. If `.env` cannot be written, they stay in the database (the error log says so) until you make it writable and save the provider settings again;
+  - database version 0.2.8 adds the `service_account_apps` table.
 - Extensions: the translation classes are now `Callismart\I18n\*` (for example `Callismart\I18n\I18n::add_text_domain()`). The old `SmartLicenseServer\I18n\*` names still work. `TranslatorInterface::DEFAULT_DOMAIN` is gone: use `SmartLicenseServer\I18n\TextDomain::DOMAIN`, or leave the domain out. A host that binds its own translator should build it with `TextDomain::translator()`.
 
 ## [0.4.9] - 2026-11-28

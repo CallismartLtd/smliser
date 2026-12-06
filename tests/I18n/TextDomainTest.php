@@ -77,6 +77,33 @@ final class TextDomainTest extends TestCase {
 		$this->assertSame( [], $pot->entries );
 	}
 
+	public function test_source_dir_in_a_clone_and_in_a_build() : void {
+		$this->assertSame( dirname( __DIR__, 2 ) . '/src', TextDomain::source_dir( dirname( __DIR__, 2 ) . '/' ), 'a clone of the repository' );
+
+		mkdir( $this->tmp . '/smliser' );
+		$this->assertSame( $this->tmp . '/smliser', TextDomain::source_dir( $this->tmp ), 'a built application' );
+
+		rmdir( $this->tmp . '/smliser' );
+		$this->assertNull( TextDomain::source_dir( $this->tmp ) );
+	}
+
+	public function test_extractor_skips_the_helpers_file_in_a_build() : void {
+		mkdir( $this->tmp . '/smliser/Utils/functions', 0777, true );
+		file_put_contents( $this->tmp . '/smliser/Utils/functions/i18n-functions.php', '<?php function smliser__( $t ) { return smliser__( $t ); }' );
+		file_put_contents( $this->tmp . '/smliser/Page.php', "<?php smliser__( 'Built' );" );
+
+		try {
+			$extractor = TextDomain::extractor( TextDomain::DOMAIN, $this->tmp );
+			$pot       = $extractor->extract( [ (string) TextDomain::source_dir( $this->tmp ) ] );
+
+			$this->assertSame( [ 'Built' ], array_keys( $pot->entries ) );
+			$this->assertSame( [ 'smliser/Page.php:1' ], $pot->entries['Built']->references );
+			$this->assertSame( [], $extractor->warnings() );
+		} finally {
+			exec( 'rm -rf ' . escapeshellarg( $this->tmp . '/smliser' ) );
+		}
+	}
+
 	public function test_extension_domains_keep_unnamed_calls_in_smliser() : void {
 		$document = new PoDocument();
 		TextDomain::extractor( 'acme' )->extract_php( "<?php smliser__( 'Core' ); smliser__( 'Ext', 'acme' ); __( 'Ext 2', 'acme' );", 'a.php', $document );

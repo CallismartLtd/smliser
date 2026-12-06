@@ -66,6 +66,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Fixed
 
+- In an installed (built) application, `smliser i18n make-pot` looked for the sources in a `src` folder that only exists in a copy of the repository, so it left most strings out of the template. It now finds them in either place.
 - Counters stored in APCu or Memcached (such as rate limits) now start from their initial value the first time they are counted. APCu ignored the initial value and Memcached returned it without counting.
 - An upload larger than the server accepts (PHP's `post_max_size`) now fails with "413 Payload Too Large" and a message that names the limit, on every route: the dashboards, the REST API and forms. Before, PHP silently dropped the body and the request failed with a misleading error, such as a missing security token or a missing field. A single file over `upload_max_filesize` in a PUT, PATCH or DELETE request also gets a message that names the limit.
 - The app.json editor on the client dashboard follows the dashboard theme you chose in Settings, not only the system's light or dark mode, and switches with it.

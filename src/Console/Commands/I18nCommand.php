@@ -122,7 +122,8 @@ class I18nCommand extends AbstractCommand {
 		$domain  = $this->domain( $input );
 		$root    = rtrim( \SMLISER_RUNTIME_DIR, '/\\' );
 		$sources = $this->list_option( $input, 'source' ) ?: [
-			$root . '/src',
+			// `src` in a clone of the repository, `smliser` in a built application.
+			TextDomain::source_dir( $root ) ?? $root . '/src',
 			$root . '/templates',
 			$root . '/themes/default',
 			$root . '/assets/js',

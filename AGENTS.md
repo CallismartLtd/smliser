@@ -116,10 +116,14 @@ app's console is available. Put one-off helper scripts outside the repo.
 
 ## Database changes
 
-Default roles and capabilities are stored in the database. Changing
-`DefaultRoles.php` only affects fresh installs. For existing sites add a reversible
-migration under `src/Schema/Migrations/`, register it, and bump `SMLISER_DB_VER` in
-`src/constants.php`.
+Built-in (canonical) roles take their capabilities from `DefaultRoles.php` on every
+request; they are never stored, so changing a built-in role there reaches every
+installation with the update and needs no migration. Only custom roles store their
+capabilities (the `role_caps` table). When you add or change a capability check,
+update `DefaultRoles.php` and the role matrix in `tests/Security/DefaultRolesTest.php`.
+
+Other schema or data changes: add a reversible migration under
+`src/Schema/Migrations/`, register it, and bump `SMLISER_DB_VER` in `src/constants.php`.
 
 ## Changelog
 

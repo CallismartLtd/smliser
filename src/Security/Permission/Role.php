@@ -24,6 +24,14 @@ use SmartLicenseServer\Utils\SanitizeAwareTrait;
 use function is_json;
 /**
  * Classical representation of a role.
+ *
+ * Two kinds:
+ *  - Canonical roles (DefaultRoles): their capabilities are defined in code
+ *    and read from there every time, never from the database. Their row in
+ *    the roles table only gives them an ID that assignments point at. A
+ *    change to DefaultRoles therefore reaches every installation with the
+ *    update, and no stored copy can drift from it.
+ *  - Custom roles: their capabilities are stored in the role_caps table.
  */
 class Role extends DataStore {
 	use SanitizeAwareTrait;
@@ -122,16 +130,39 @@ class Role extends DataStore {
 	 * @return string[]
 	 */
 	public function get_capabilities() : array {
-		return $this->capabilities;
+		return $this->get_is_canonical() ? self::canonical_capabilities( $this->slug ) : $this->capabilities;
 	}
 
 	/**
-	 * Get the is_canonical property
-	 * 
+	 * Whether this is a canonical (built-in) role.
+	 *
+	 * Its slug decides: a DefaultRoles slug is always canonical, whatever a
+	 * stored row says, so a custom role can never stand in for a built-in
+	 * one. A row stored as canonical whose role is no longer defined in code
+	 * stays canonical, with no capabilities.
+	 *
 	 * @return bool
 	 */
 	public function get_is_canonical() : bool {
-		return $this->is_canonical;
+		return $this->is_canonical || ( '' !== $this->slug && DefaultRoles::exists( $this->slug ) );
+	}
+
+	/**
+	 * The capabilities of a canonical role, from DefaultRoles.
+	 *
+	 * Resolved once per slug: Principal::can() asks on every check.
+	 *
+	 * @param string $slug Role slug.
+	 * @return string[] Empty for a slug DefaultRoles does not define.
+	 */
+	public static function canonical_capabilities( string $slug ) : array {
+		static $resolved = [];
+
+		if ( ! array_key_exists( $slug, $resolved ) ) {
+			$resolved[ $slug ] = DefaultRoles::exists( $slug ) ? DefaultRoles::get( $slug )['capabilities'] : [];
+		}
+
+		return $resolved[ $slug ];
 	}
 
 	/*
@@ -274,7 +305,7 @@ class Role extends DataStore {
 	public function has_capability( $capability ) : bool {
 		$capability = self::sanitize_text( $capability );
 
-		return in_array( $capability, $this->capabilities, true );
+		return in_array( $capability, $this->get_capabilities(), true );
 	}
 
 	/**
@@ -310,11 +341,20 @@ class Role extends DataStore {
 	}
 
 	/**
-	 * Load the capabilities from the database
-	 * 
+	 * Load a custom role's capabilities from the database.
+	 *
+	 * Canonical roles have none stored: get_capabilities() reads DefaultRoles.
+	 * A stored capability the code no longer knows is skipped, so one stale
+	 * entry does not leave the role with none.
+	 *
 	 * @return static
 	 */
 	public function load_capabilities() : static {
+		if ( $this->get_is_canonical() ) {
+			$this->capabilities = [];
+			return $this;
+		}
+
 		$table = TableName::ROLE_CAPS->table();
 
 		$sql = static::query()
@@ -323,9 +363,15 @@ class Role extends DataStore {
 
 		$caps = static::$DB->get_row( $sql->build(), $sql->get_bindings() );
 
-		try {
-			$this->set_capabilities( $caps['capabilities'] ?? [] );
-		} catch ( Exception ) {
+		$stored = $caps['capabilities'] ?? [];
+		$stored = is_string( $stored ) ? json_decode( $stored, true ) : $stored;
+
+		$this->capabilities = [];
+
+		foreach ( is_array( $stored ) ? $stored : [] as $capability ) {
+			if ( is_string( $capability ) && Capability::exists( $capability ) && ! in_array( $capability, $this->capabilities, true ) ) {
+				$this->capabilities[] = $capability;
+			}
 		}
 
 		return $this;
@@ -363,8 +409,8 @@ class Role extends DataStore {
 			'id'           => $this->id,
 			'slug'         => $this->slug,
 			'label'        => $this->label,
-			'capabilities' => $this->capabilities,
-			'is_canonical' => $this->is_canonical,
+			'capabilities' => $this->get_capabilities(),
+			'is_canonical' => $this->get_is_canonical(),
 		];
 	}
 
@@ -405,8 +451,42 @@ class Role extends DataStore {
 				->limit( 1 )->lock_for_update();
 
 			$id           = (int) $db->get_var( $lock_sql->build(), $lock_sql->get_bindings() );
-			$capabilities = array_values( array_unique( $this->get_capabilities() ) );
+			$capabilities = array_values( array_unique( $this->capabilities ) );
 			$now          = new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) );
+
+			// A canonical role is stored for its ID only: no capabilities, and
+			// any left from older versions are removed.
+			if ( $this->get_is_canonical() ) {
+				if ( ! $id ) {
+					$inserted = $db->insert( $roles_table, [
+						'is_canonical' => true,
+						'slug'         => $this->get_slug(),
+						'label'        => $this->get_label(),
+						'updated_at'   => $now->format( 'Y-m-d H:i:s' ),
+						'created_at'   => $now->format( 'Y-m-d H:i:s' ),
+					] );
+
+					if ( ! $inserted ) {
+						throw new DatabaseException(
+							'insert_failed',
+							sprintf( 'Inserting roles failed with error: %s', $db->get_last_error() )
+						);
+					}
+
+					$id = (int) $db->get_insert_id();
+				}
+
+				$this->set_id( $id );
+
+				if ( false === $db->delete( $caps_table, [ 'role_id' => $id ] ) ) {
+					throw new DatabaseException(
+						'delete_failed',
+						sprintf( 'Removing stored capabilities of a canonical role failed with error: %s', $db->get_last_error() )
+					);
+				}
+
+				return true;
+			}
 
 			if ( ! $id ) {
 				$roles_data = [

@@ -24,6 +24,7 @@ use SmartLicenseServer\Security\Actors\ServiceAccount;
 use SmartLicenseServer\Security\Context\ContextServiceProvider;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\Security\Permission\DefaultRoles;
 use SmartLicenseServer\Security\Permission\Role;
 use SmartLicenseServer\Security\OwnerSubjects\Organization;
 use SmartLicenseServer\Security\OwnerSubjects\OwnerSubjectInterface;
@@ -851,6 +852,18 @@ class RequestController {
 		if ( ! $role->get_is_canonical() ) {
 			$role->set_label( $role_label )
 				->set_capabilities( $caps );
+
+			if ( ! $role->save() ) {
+				throw new RequestException(
+					'role_save_error',
+					smliser__( 'Unable to save role to the database.' ),
+					[ 'status' => 500 ]
+				);
+			}
+		} elseif ( ! $role->exists() ) {
+			// A built-in role this installation has no row for yet: add the row,
+			// never capabilities (they come from DefaultRoles).
+			$role->set_label( DefaultRoles::exists( $role->get_slug() ) ? DefaultRoles::get( $role->get_slug() )['label'] : $role->get_slug() );
 
 			if ( ! $role->save() ) {
 				throw new RequestException(

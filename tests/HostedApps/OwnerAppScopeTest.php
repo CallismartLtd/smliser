@@ -148,11 +148,14 @@ final class OwnerAppScopeTest extends TestCase {
 	public function test_app_manager_role_matches_its_capabilities() : void {
 		$scope = $this->scope( DefaultRoles::get( 'app_manager' )['capabilities'], self::OWNER_ID, Owner::TYPE_ORGANIZATION, 'app_manager' );
 
-		$this->assertTrue( $scope->can( 'update' ) );
-		$this->assertTrue( $scope->can( 'upload_artifacts' ) );
-		$this->assertFalse( $scope->can( 'delete' ) );
-		$this->assertFalse( $scope->can( 'trash' ) );
-		$this->assertFalse( $scope->can( 'delete_artifacts' ) );
-		$this->assertFalse( $scope->can( 'download' ) );
+		// Day-to-day app work, including replacing and removing files…
+		foreach ( [ 'view', 'create', 'update', 'change_status', 'upload_assets', 'delete_assets', 'upload_artifacts', 'edit_artifacts', 'delete_artifacts', 'download', 'view_stats' ] as $action ) {
+			$this->assertTrue( $scope->can( $action ), $action );
+		}
+
+		// …but not deleting apps or handing them to another owner.
+		foreach ( [ 'delete', 'trash', 'transfer' ] as $action ) {
+			$this->assertFalse( $scope->can( $action ), $action );
+		}
 	}
 }

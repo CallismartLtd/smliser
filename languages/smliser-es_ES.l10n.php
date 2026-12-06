@@ -2507,6 +2507,7 @@ return [
 		'Rate Limit Exceeded' => 'Límite de solicitudes superado',
 		'Reached the update server %s in %d ms via %s.' => 'Se contactó con el servidor de actualizaciones %s en %d ms mediante %s.',
 		'Reactivate' => 'Reactivar',
+		'Read the built-in roles\' capabilities from the application instead of the database' => 'Leer las capacidades de los roles integrados desde la aplicación en lugar de la base de datos',
 		'Read-only. Upload a new version of the app to change these.' => 'Solo lectura. Sube una nueva versión de la aplicación para cambiarlos.',
 		'Readable: %s, Writable: %s, Size: %s' => 'Legible: %s, escribible: %s, tamaño: %s',
 		'Ready to go' => 'Listo',

@@ -61,7 +61,6 @@ use SmartLicenseServer\Security\Context\Principal;
 use SmartLicenseServer\Security\Organizations\OrganizationInvitations;
 use SmartLicenseServer\Security\Organizations\OrganizationService;
 use SmartLicenseServer\Security\Owner;
-use SmartLicenseServer\Security\Permission\DefaultRoles;
 use SmartLicenseServer\Security\Permission\Role;
 use SmartLicenseServer\SettingsAPI\Settings;
 
@@ -94,8 +93,10 @@ final class ContextIsolationTest extends TestCase {
 	 * @param list<string> $capabilities Their role there; resource_owner's by default.
 	 */
 	private function guard( bool $organization, ?array $capabilities = null, ?ActorInterface $actor = null ) : Guard {
-		$role  = ( new Role() )->set_slug( $organization ? 'organization_admin' : 'resource_owner' )
-			->set_capabilities( $capabilities ?? DefaultRoles::get( $organization ? 'organization_admin' : 'resource_owner' )['capabilities'] );
+		// A built-in slug always means the built-in capabilities, so a test's own list needs a custom role.
+		$role  = null === $capabilities
+			? ( new Role() )->set_slug( $organization ? 'organization_admin' : 'resource_owner' )
+			: ( new Role() )->set_slug( 'test_custom_role' )->set_capabilities( $capabilities );
 		$owner = $organization
 			? ( new Owner() )->set_id( self::ORG_OWNER )->set_type( Owner::TYPE_ORGANIZATION )->set_subject_id( 3 )->set_name( 'Acme' )
 			: ( new Owner() )->set_id( self::PERSONAL_OWNER )->set_type( Owner::TYPE_INDIVIDUAL )->set_subject_id( self::USER_ID );

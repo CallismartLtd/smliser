@@ -15,7 +15,7 @@
  * @var array<string, string> $actions
  */
 
-use SmartLicenseServer\I18n\Locale;
+use Callismart\I18n\Locale;
 
 $tab_labels = [
 	'language' => smliser__( 'Language' ),

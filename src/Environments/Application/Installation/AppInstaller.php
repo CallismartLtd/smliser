@@ -32,7 +32,7 @@ use SmartLicenseServer\Environments\Application\Release\ReleaseManifest;
 use SmartLicenseServer\Exceptions\DatabaseException;
 use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\HostedApps\HostingAttestation;
-use SmartLicenseServer\I18n\I18n;
+use Callismart\I18n\I18n;
 use SmartLicenseServer\Schema\DatabaseAdapterRegistry;
 use SmartLicenseServer\Schema\MigrationRegistry;
 use SmartLicenseServer\Schema\SchemaRegistry;

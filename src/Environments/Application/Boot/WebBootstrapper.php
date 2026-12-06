@@ -33,8 +33,8 @@ use SmartLicenseServer\Environments\Application\Web\HttpExecutionHandler;
 use SmartLicenseServer\Environments\Application\Web\RestAPIProvider;
 use SmartLicenseServer\Environments\Application\Web\HttpDispatcher;
 use SmartLicenseServer\FileSystem\FileSystem;
-use SmartLicenseServer\I18n\LocaleResolver;
-use SmartLicenseServer\I18n\TranslatorInterface;
+use SmartLicenseServer\I18n\TextDomain;
+use Callismart\I18n\TranslatorInterface;
 use SmartLicenseServer\RESTAPI\RESTProviderInterface;
 use SmartLicenseServer\RESTAPI\Versions\V1;
 use SmartLicenseServer\Routing\Router;
@@ -262,7 +262,7 @@ class WebBootstrapper implements BootstrapperInterface {
 	/**
 	 * Switch the translator to the request's language.
 	 *
-	 * @see LocaleResolver for the precedence rules.
+	 * @see \Callismart\I18n\LocaleResolver for the precedence rules.
 	 *
 	 * @param Container   $container
 	 * @param string|null $user_locale The signed-in user's preference.
@@ -271,10 +271,10 @@ class WebBootstrapper implements BootstrapperInterface {
 		try {
 			$translator  = $container->get( TranslatorInterface::class );
 			$site_locale = $container->get( Settings::class )->get( Settings::SITE_LOCALE, '' );
-			$resolver    = new LocaleResolver( $translator->available_locales() );
 
 			$translator->set_locale(
-				$resolver->resolve_request(
+				TextDomain::resolve_request(
+					$translator->available_locales(),
 					$container->get( Request::class ),
 					$user_locale,
 					is_string( $site_locale ) ? $site_locale : null

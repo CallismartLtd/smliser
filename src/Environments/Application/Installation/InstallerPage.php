@@ -11,8 +11,8 @@ declare( strict_types=1 );
 
 namespace SmartLicenseServer\Environments\Application\Installation;
 
-use SmartLicenseServer\I18n\Locale;
-use SmartLicenseServer\I18n\LocaleResolver;
+use Callismart\I18n\Locale;
+use SmartLicenseServer\I18n\TextDomain;
 
 /**
  * Renders the web installer's pages.
@@ -692,7 +692,7 @@ class InstallerPage {
 		parse_str( $query, $params );
 
 		foreach ( $params as $name => $value ) {
-			if ( LocaleResolver::QUERY_PARAM === $name || ! is_string( $value ) ) {
+			if ( TextDomain::QUERY_PARAM === $name || ! is_string( $value ) ) {
 				continue;
 			}
 

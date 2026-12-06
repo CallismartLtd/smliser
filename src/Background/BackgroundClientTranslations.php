@@ -11,8 +11,8 @@ declare( strict_types = 1 );
 namespace SmartLicenseServer\Background;
 
 use Callismart\Background\Translation;
-use SmartLicenseServer\I18n\I18n;
-use SmartLicenseServer\I18n\TranslatorInterface;
+use Callismart\I18n\I18n;
+use SmartLicenseServer\I18n\TextDomain;
 
 /**
  * Connects the background library's translation hook to the app translator
@@ -33,7 +33,7 @@ final class BackgroundClientTranslations {
 	 */
 	public static function install() : void {
 		Translation::set_translator(
-			static fn ( string $text ) : string => I18n::translator()->translate( $text, TranslatorInterface::DEFAULT_DOMAIN )
+			static fn ( string $text ) : string => I18n::translator()->translate( $text, TextDomain::DOMAIN )
 		);
 	}
 

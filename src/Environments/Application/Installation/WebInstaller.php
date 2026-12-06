@@ -18,8 +18,8 @@ use SmartLicenseServer\Environments\Application\Kernel\ExecutionHandlerInterface
 use SmartLicenseServer\Environments\Application\Web\DowntimeExecutionHandler;
 use SmartLicenseServer\Exceptions\DatabaseException;
 use SmartLicenseServer\FileSystem\FileSystem;
-use SmartLicenseServer\I18n\I18n;
-use SmartLicenseServer\I18n\LocaleResolver;
+use Callismart\I18n\I18n;
+use SmartLicenseServer\I18n\TextDomain;
 
 /**
  * Execution handler for web requests while the application is in Installation mode.
@@ -189,9 +189,9 @@ final class WebInstaller implements ExecutionHandlerInterface {
 			$translator = I18n::translator();
 			$language   = new InstallerLanguage( $translator->available_locales() );
 
-			$query  = $this->request->query( LocaleResolver::QUERY_PARAM );
+			$query  = $this->request->query( TextDomain::QUERY_PARAM );
 			$query  = is_string( $query ) ? $query : null;
-			$cookie = $this->request->cookie( LocaleResolver::COOKIE );
+			$cookie = $this->request->cookie( TextDomain::COOKIE );
 			$cookie = is_string( $cookie ) ? $cookie : null;
 
 			$owner_cookie = $_COOKIE[ InstallerSession::COOKIE ] ?? null;
@@ -1226,7 +1226,7 @@ final class WebInstaller implements ExecutionHandlerInterface {
 	 */
 	private function remember_language( string $locale ) : void {
 		setcookie(
-			LocaleResolver::COOKIE,
+			TextDomain::COOKIE,
 			$locale,
 			[
 				'expires'  => time() + 365 * 86400,

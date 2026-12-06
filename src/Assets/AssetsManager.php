@@ -16,7 +16,7 @@ namespace SmartLicenseServer\Assets;
 use InvalidArgumentException;
 use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Core\URLManager;
-use SmartLicenseServer\I18n\I18n;
+use Callismart\I18n\I18n;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\CSRF\CSRF;
 use SmartLicenseServer\Security\Context\Guard;

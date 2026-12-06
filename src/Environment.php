@@ -59,9 +59,7 @@ use SmartLicenseServer\HostedApps\Transfers\AppTransferEvents;
 use SmartLicenseServer\HostedApps\Transfers\AppTransferNotifications;
 use SmartLicenseServer\HostedApps\Transfers\AppTransferRepository;
 use SmartLicenseServer\HostedApps\Transfers\DatabaseAppTransferRepository;
-use SmartLicenseServer\I18n\I18n;
-use SmartLicenseServer\I18n\Translator;
-use SmartLicenseServer\I18n\TranslatorInterface;
+use Callismart\I18n\TranslatorInterface;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Schema\DatabaseAdapterRegistry;
 use SmartLicenseServer\Schema\SchemaRegistry;
@@ -72,6 +70,7 @@ use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateDiscovery;
 use SmartLicenseServer\Templates\TemplateLocator;
 use SmartLicenseServer\Utils\MDParser;
+use SmartLicenseServer\I18n\TextDomain;
 
 /**
  * The abstract application environment and service bootstrap layer.
@@ -117,7 +116,7 @@ abstract class Environment {
 		$this->validateEnvironment();
 
 		// The global translation helpers use the environment's translator.
-		I18n::set_translator( $this->container->get( TranslatorInterface::class ) );
+		TextDomain::install( $this->container->get( TranslatorInterface::class ) );
 
 		// So does the mail client library (provider settings and errors).
 		MailClientTranslations::install();
@@ -237,11 +236,11 @@ abstract class Environment {
 		$this->container->singleton(
 			TranslatorInterface::class,
 			function () : TranslatorInterface {
-				$translator = new Translator();
-				$translator->add_directory( TranslatorInterface::DEFAULT_DOMAIN, \SMLISER_RUNTIME_DIR . 'languages' );
-				$translator->add_directory( TranslatorInterface::DEFAULT_DOMAIN, \SMLISER_STORAGE_DIR . 'languages' );
-				$translator->add_directory( TranslatorInterface::DEFAULT_DOMAIN . '-js', \SMLISER_RUNTIME_DIR . 'languages' );
-				$translator->add_directory( TranslatorInterface::DEFAULT_DOMAIN . '-js', \SMLISER_STORAGE_DIR . 'languages' );
+				$translator = TextDomain::translator();
+				$translator->add_directory( TextDomain::DOMAIN, \SMLISER_RUNTIME_DIR . 'languages' );
+				$translator->add_directory( TextDomain::DOMAIN, \SMLISER_STORAGE_DIR . 'languages' );
+				$translator->add_directory( TextDomain::DOMAIN . '-js', \SMLISER_RUNTIME_DIR . 'languages' );
+				$translator->add_directory( TextDomain::DOMAIN . '-js', \SMLISER_STORAGE_DIR . 'languages' );
 
 				return $translator;
 			}

@@ -23,7 +23,7 @@ Code is PSR-4 under `SmartLicenseServer\` → `src/`.
 | Email | Transport (`Mailer`, providers, SMTP) is the `callismart/mail` Composer package ([CallismartLtd/Mail](https://github.com/CallismartLtd/Mail)): change it there and release a new version. The app keeps `src/Email/` (`EmailProvidersRegistry`, templates, preferences) |
 | Security | `src/Security/` (`SecurityAwareTrait`, `Permission/DefaultRoles.php`, sessions) |
 | Settings | `src/SettingsAPI/` (`Settings` site-wide, `UserSettings` per user) |
-| Translations | `src/I18n/`, catalogs in `languages/`, guide in `docs/i18n.md` |
+| Translations | Translator, catalogs, plural rules and the extract/merge/compile tools are the `callismart/i18n` Composer package ([CallismartLtd/i18n](https://github.com/CallismartLtd/i18n)): change it there and release a new version. The app keeps `src/I18n/TextDomain.php` (the `smliser` domain, `smliser_lang` cookie, helper names), the helpers in `src/Utils/functions/i18n-functions.php`, catalogs in `languages/`, guide in `docs/i18n.md` |
 | DB migrations | `src/Schema/Migrations/`, registered in `src/Schema/MigrationRegistry.php` |
 
 ## Commands
@@ -91,14 +91,14 @@ bindings, **never routes or pages**: every web request goes through
 
 After adding or changing strings:
 
-1. Regenerate `languages/smliser.pot` with `SmartLicenseServer\I18n\Tools\StringExtractor`
+1. Regenerate `languages/smliser.pot` with `SmartLicenseServer\I18n\TextDomain::extractor()`
    (sources: `src`, `templates`, `themes/default`, `assets/js`; base dir = repo root;
    keep the existing headers except `POT-Creation-Date`). The extractor warns about
    non-literal calls: fix them, don't ignore them.
 2. `PoMerger::merge()` it into every `languages/smliser-<locale>.po` (not `smliser-js-*`).
 3. Translate every new string in all 8 locales: ar, de_DE, es_ES, fr_FR, it_IT, pt_BR,
    ru_RU, zh_CN, reusing each catalog's existing wording. Catalogs must stay 100%.
-4. `CatalogCompiler::compile()` each `.po` (writes `.l10n.php`, `.mo` and `smliser-js-*`).
+4. `TextDomain::compiler()->compile()` each `.po` (writes `.l10n.php`, `.mo` and `smliser-js-*`).
 
 The mail library (`callismart/mail`) translates through
 `Callismart\Mail\Translation::__()`, which the extractor does not read. When

@@ -11,8 +11,9 @@ declare( strict_types=1 );
 
 namespace SmartLicenseServer\Environments\Application\Installation;
 
-use SmartLicenseServer\I18n\Locale;
-use SmartLicenseServer\I18n\LocaleResolver;
+use Callismart\I18n\Locale;
+use Callismart\I18n\LocaleResolver;
+use SmartLicenseServer\I18n\TextDomain;
 
 /**
  * Picks the language the installers run in, and the one they save.
@@ -48,7 +49,7 @@ final class InstallerLanguage {
 	 * @param array<int, string> $available Locale codes with translations installed (TranslatorInterface::available_locales()).
 	 */
 	public function __construct( private readonly array $available ) {
-		$this->resolver = new LocaleResolver( $available );
+		$this->resolver = TextDomain::resolver( $available );
 	}
 
 	/**

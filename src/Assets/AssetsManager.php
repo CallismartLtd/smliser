@@ -1127,7 +1127,7 @@ final class AssetsManager {
 
 		if ( $this->guard->has_principal() ) {
 			$consts['default_roles'] = [
-				'roles'        => Role::all( true ),
+				'roles'        => Role::assignable_by( $this->guard->get_principal(), true ),
 				'capabilities' => Capability::get_caps()
 			];
 

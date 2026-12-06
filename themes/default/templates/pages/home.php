@@ -15,7 +15,7 @@ $actions   = [ [ 'label' => smliser__( 'API documentation' ), 'url' => $this->ur
 if ( null === $principal ) {
 	$actions[] = [ 'label' => smliser__( 'Sign in' ), 'url' => $this->urls()->login_url()->url() ];
 } else {
-	$actions[] = $principal->is( 'system_admin' )
+	$actions[] = \SmartLicenseServer\Admin\AdminAreas::may_enter( $principal )
 		? [ 'label' => smliser__( 'Admin' ), 'url' => $this->urls()->admin_url()->url() ]
 		: [ 'label' => smliser__( 'Dashboard' ), 'url' => $this->urls()->client_dashboard_url()->url() ];
 }

@@ -55,6 +55,15 @@ final class DefaultRolesTest extends TestCase {
 		'manage service accounts'          => [ 'security.service_account.update' ],
 		'manage organization members'      => [ 'security.organization.update_members' ],
 		'manage roles'                     => [ 'security.role.update' ],
+		'see accounts'                     => [ 'security.user.view' ],
+
+		// The admin dashboard (platform roles only).
+		'open the admin dashboard'         => [ 'admin.access' ],
+		'work on every owner\'s records'   => [ 'admin.all_owners' ],
+		'use the admin Repository'         => [ 'admin.repository' ],
+		'use the admin Licenses'           => [ 'admin.licenses' ],
+		'use the admin Accounts'           => [ 'admin.accounts' ],
+		'send broadcasts'                  => [ 'messaging.send_bulk' ],
 	];
 
 	/**
@@ -97,7 +106,21 @@ final class DefaultRolesTest extends TestCase {
 			'issue a license', 'change a license', 'revoke a license', 'free a licensed site',
 		],
 		'security_admin'     => [
-			'manage service accounts', 'manage organization members', 'manage roles',
+			'manage service accounts', 'manage organization members', 'manage roles', 'see accounts',
+			'open the admin dashboard', 'use the admin Accounts',
+		],
+		'repository_admin'   => [
+			'create an app', 'edit an app / publish a version', 'change an app status', 'delete an app',
+			'upload a new artifact (REST)', 'replace an artifact (REST PUT)', 'delete an artifact',
+			'upload an image', 'replace an image (REST PUT)', 'delete an image', 'download package files', 'see an app', 'see app statistics',
+			'turn monetization on', 'edit monetization', 'add a pricing tier', 'remove a pricing tier',
+			'issue a license', 'change a license', 'revoke a license', 'free a licensed site', 'delete a license',
+			'open the admin dashboard', 'work on every owner\'s records', 'use the admin Repository', 'use the admin Licenses', 'send broadcasts',
+		],
+		'support_agent'      => [
+			'download package files', 'see an app', 'see app statistics',
+			'issue a license', 'change a license', 'free a licensed site', 'see accounts',
+			'open the admin dashboard', 'work on every owner\'s records', 'use the admin Repository', 'use the admin Licenses', 'use the admin Accounts',
 		],
 		'analyst'            => [ 'see an app', 'see app statistics' ],
 		'viewer'             => [ 'see an app', 'download package files' ],
@@ -142,8 +165,22 @@ final class DefaultRolesTest extends TestCase {
 		$this->assertEqualsCanonicalizing( array_keys( Capability::all() ), DefaultRoles::get( 'system_admin' )['capabilities'] );
 	}
 
-	public function test_the_security_administrator_has_the_whole_security_domain_only() : void {
-		$this->assertEqualsCanonicalizing( array_keys( Capability::by_domain( 'security' ) ), DefaultRoles::get( 'security_admin' )['capabilities'] );
+	public function test_the_security_administrator_has_the_whole_security_domain_and_the_accounts_area_only() : void {
+		$this->assertEqualsCanonicalizing( [ ...array_keys( Capability::by_domain( 'security' ) ), 'admin.access', 'admin.accounts' ], DefaultRoles::get( 'security_admin' )['capabilities'] );
+	}
+
+	public function test_only_platform_roles_reach_the_admin_dashboard() : void {
+		$this->assertSame( [], array_intersect( DefaultRoles::PLATFORM_ROLES, DefaultRoles::ORGANIZATION_ROLES ) );
+
+		foreach ( DefaultRoles::all() as $slug => $role ) {
+			$admin = array_filter( $role['capabilities'], static fn ( string $cap ) : bool => str_starts_with( $cap, 'admin.' ) );
+
+			if ( in_array( $slug, DefaultRoles::PLATFORM_ROLES, true ) ) {
+				$this->assertContains( 'admin.access', $role['capabilities'], $slug );
+			} else {
+				$this->assertSame( [], array_values( $admin ), "{$slug} holds admin capabilities but is not a platform role" );
+			}
+		}
 	}
 
 	public function test_roles_that_share_a_job_share_its_capabilities() : void {
@@ -163,7 +200,7 @@ final class DefaultRolesTest extends TestCase {
 		foreach ( DefaultRoles::ORGANIZATION_ROLES as $slug ) {
 			foreach ( DefaultRoles::get( $slug )['capabilities'] as $capability ) {
 				$this->assertFalse(
-					str_starts_with( $capability, 'security.role.' ) || str_starts_with( $capability, 'security.capability.' ) || str_starts_with( $capability, 'security.owner.' ) || 'security.user.create' === $capability,
+					str_starts_with( $capability, 'admin.' ) || str_starts_with( $capability, 'security.role.' ) || str_starts_with( $capability, 'security.capability.' ) || str_starts_with( $capability, 'security.owner.' ) || 'security.user.create' === $capability,
 					"{$slug}: {$capability}"
 				);
 			}

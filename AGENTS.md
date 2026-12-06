@@ -66,6 +66,13 @@ so say so when you report on database- or UI-heavy work.
   (no resolvable app → system admin only). Never write `if ( $app ) check_app_ownership( $app )`.
 - Client-dashboard app access goes through `HostedApps\OwnerAppScope`; app-owner
   license access through `ClientDashboard\AppOwnerScope`.
+- The admin dashboard is for platform roles (`DefaultRoles::PLATFORM_ROLES`) only.
+  Every admin page and admin JSON action belongs to an area in `Admin\AdminAreas`;
+  anything not listed is the system administrator's (fail closed). A new admin
+  page or action that other platform roles should use goes into that map, plus
+  its own capability check where it runs. `admin.*` capabilities are never
+  honoured inside an organization. To work on another owner's records use
+  `Principal::acts_for_every_owner()`, never `is( 'system_admin' )` directly.
 
 **Licenses and sites (product decisions)**
 - In the dashboards, only the **owner of the license's app** (roles holding

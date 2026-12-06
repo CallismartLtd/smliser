@@ -368,11 +368,15 @@ class Controller {
 	 */
 	public function license_bulk_action( Request $request ) : Response {
 		try {
-			// Only system admin can run bulk action.
-			$this->is_system_admin();
-
 			$license_ids = $request->get( 'ids', [] );
-			$action      = $request->get( 'bulk_action' );
+			$action      = (string) $request->get( 'bulk_action' );
+
+			// The admin Licenses area, and the capability the action itself needs.
+			$this->require_admin_area( 'admin.licenses', match ( strtolower( $action ) ) {
+				'delete'  => 'monetization.license.delete',
+				'revoked' => 'monetization.license.revoke',
+				default   => 'monetization.license.update',
+			} );
 			$affected    = 0;
 
 			foreach( (array) $license_ids as $id ) {
@@ -501,7 +505,7 @@ class Controller {
 	 */
 	public function generate_app_download_token( Request $request ) : Response {
 		try {
-			$this->is_system_admin();
+			$this->require_admin_area( 'admin.licenses', 'monetization.license.issue', 'monetization.license.update' );
 			
 			$license_id = $request->get( 'license_id' );
 

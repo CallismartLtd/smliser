@@ -571,6 +571,55 @@ class Role extends DataStore {
 	}
 
 	/**
+	 * Whether this role gives platform administration rights: the
+	 * system_admin role, or any capability of the "admin" domain.
+	 *
+	 * @return bool
+	 */
+	public function grants_platform_admin() : bool {
+		if ( 'system_admin' === $this->slug ) {
+			return true;
+		}
+
+		foreach ( $this->get_capabilities() as $capability ) {
+			if ( str_starts_with( $capability, 'admin.' ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * The roles a principal may assign: every role for the system
+	 * administrator, and every role that gives no platform administration
+	 * rights for anyone else (see RequestController::assert_may_grant()).
+	 *
+	 * @param \SmartLicenseServer\Security\Context\Principal|null $principal
+	 * @param bool $to_array As in all().
+	 * @return array
+	 */
+	public static function assignable_by( ?\SmartLicenseServer\Security\Context\Principal $principal, bool $to_array = false ) : array {
+		$roles = static::all( false );
+
+		if ( ! $principal?->is( 'system_admin' ) ) {
+			$roles = array_values( array_filter( $roles, static fn ( self $role ) : bool => ! $role->grants_platform_admin() ) );
+		}
+
+		if ( ! $to_array ) {
+			return $roles;
+		}
+
+		$list = [];
+
+		foreach ( $roles as $role ) {
+			$list[ $role->get_slug() ] = $role->to_array();
+		}
+
+		return $list;
+	}
+
+	/**
 	 * Get role by ID.
 	 *
 	 * @param int $id
@@ -613,14 +662,23 @@ class Role extends DataStore {
 	public static function all( bool $to_array = false ) : array {
 		$table   = TableName::ROLES->table();
 		$sql     = static::query()->select( '*' )->from( $table );
-		$results = static::$DB->get_results( $sql->build(), $sql->get_bindings() );
+		$results = static::$DB->get_results( $sql->build(), $sql->get_bindings() ) ?: [];
 
-		if ( empty( $results ) ) {
+		/** @var self[] $roles */
+		$roles  = array_map( [__CLASS__, 'from_array'], $results );
+		$stored = array_map( static fn ( self $role ) : string => $role->get_slug(), $roles );
+
+		// A built-in role this installation has no row for yet: listed, not
+		// saved. Assigning it creates the row (RequestController::save_role()).
+		foreach ( DefaultRoles::all() as $slug => $definition ) {
+			if ( ! in_array( $slug, $stored, true ) ) {
+				$roles[] = ( new static() )->set_slug( $slug )->set_label( $definition['label'] )->set_is_canonical( true );
+			}
+		}
+
+		if ( [] === $roles ) {
 			return [];
 		}
-		
-		/** @var self[] $roles */
-		$roles = array_map( [__CLASS__, 'from_array'], $results );
 		if ( $to_array ) {
 			foreach ( $roles as $i => $role ) {
 				$roles[$role->get_slug()] = $role->to_array();

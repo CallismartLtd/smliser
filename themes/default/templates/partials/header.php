@@ -16,7 +16,7 @@ $links     = [
 if ( null === $principal ) {
 	$links[] = [ $this->urls()->login_url(), smliser__( 'Sign in' ) ];
 } else {
-	$links[] = $principal->is( 'system_admin' )
+	$links[] = \SmartLicenseServer\Admin\AdminAreas::may_enter( $principal )
 		? [ $this->urls()->admin_url(), smliser__( 'Admin' ) ]
 		: [ $this->urls()->client_dashboard_url(), smliser__( 'Dashboard' ) ];
 	$links[] = [ $this->urls()->logout_url(), smliser__( 'Sign out' ) ];

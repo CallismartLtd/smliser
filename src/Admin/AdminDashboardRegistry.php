@@ -19,6 +19,7 @@ use SmartLicenseServer\Admin\ContentHandlers\ToolsPage;
 use SmartLicenseServer\Contracts\AbstractDashboardRegistry;
 use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Core\URLManager;
+use SmartLicenseServer\Security\Context\Guard;
 
 final class AdminDashboardRegistry extends AbstractDashboardRegistry {
 
@@ -26,6 +27,47 @@ final class AdminDashboardRegistry extends AbstractDashboardRegistry {
 		protected URLManager $urlmanager,
 		protected Container $container
 	) {}
+
+	/**
+	 * Register an admin menu, listed only for those who may open it.
+	 *
+	 * Its visibility is combined with AdminAreas: a page only platform roles
+	 * holding its area's capability may open (AdminAreas::PAGES, or the
+	 * "capability" an extension's menu data names; otherwise the system
+	 * administrator's alone). The admin index template refuses (403) a
+	 * page whose menu is not visible, so what is listed and what opens agree.
+	 *
+	 * @param string   $key      Menu key.
+	 * @param array    $data     Menu data; may hold "capability".
+	 * @param int|null $position
+	 * @return static
+	 */
+	public function register( string $key, array $data, ?int $position = null ) : static {
+		$visibility = $data['visibility'] ?? true;
+		$capability = AdminAreas::page_capability( $key, isset( $data['capability'] ) ? (string) $data['capability'] : null );
+
+		$data['visibility'] = function () use ( $visibility, $capability ) : bool {
+			if ( ! AdminAreas::allows( $this->container->get( Guard::class )->get_principal(), $capability ) ) {
+				return false;
+			}
+
+			return is_callable( $visibility ) ? (bool) $visibility() : (bool) $visibility;
+		};
+
+		return parent::register( $key, $data, $position );
+	}
+
+	/**
+	 * Whether the current principal may open a resolved page (its menu is visible to them).
+	 *
+	 * @param array{menu: array} $resolved From resolve_page().
+	 * @return bool
+	 */
+	public function is_page_allowed( array $resolved ) : bool {
+		$visibility = $resolved['menu']['visibility'] ?? false;
+
+		return is_callable( $visibility ) ? (bool) $visibility() : (bool) $visibility;
+	}
 
 	protected function boot() : void {
 		if ( $this->booted ) {

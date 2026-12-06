@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-06 00:46+0000\n"
+"POT-Creation-Date: 2026-12-06 12:43+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -36,10 +36,6 @@ msgstr " 现在由它渲染公共页面。"
 #: src/Admin/ActionHandlers/ExtensionManagement.php:331
 msgid " It was not enabled: "
 msgstr " 未启用： "
-
-#: templates/admin/contents/license/logs.php:66
-msgid " Item"
-msgstr " 项目"
 
 #: templates/admin/contents/system/signing-key.php:28
 #, php-format
@@ -289,6 +285,17 @@ msgstr "%1$s 列出了 %2$s，但它不是此应用的构件。"
 #, php-format
 msgid "%1$s needs %2$s"
 msgstr "%1$s 需要 %2$s"
+
+#. translators: 1: sites activated, 2: sites allowed.
+#: templates/admin/contents/license/view.php:152
+#, php-format
+msgid "%1$s of %2$s"
+msgstr "%1$s / %2$s"
+
+#: templates/admin/contents/license/view.php:173
+#, php-format
+msgid "%1$s of %2$s used"
+msgstr "已用 %1$s / %2$s"
 
 #. translators: 1: app, 2: opening <strong> tag, 3: closing <strong> tag
 #: src/Environments/Application/Installation/InstallerPage.php:208
@@ -607,6 +614,13 @@ msgstr "无法添加 %s。请重试。"
 msgid "%s could not be read for verification."
 msgstr "无法读取 %s 以进行验证。"
 
+#. translators: %s: number of days.
+#: templates/admin/contents/license/view.php:97
+#, php-format
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] "%s 天前"
+
 #: src/Security/RequestController.php:178
 #, php-format
 msgid "%s deleted successfully."
@@ -642,6 +656,13 @@ msgstr "%s 电子邮件已禁用。"
 msgid "%s email has been enabled."
 msgstr "%s 电子邮件已启用。"
 
+#. translators: %s: number of log entries.
+#: templates/admin/contents/license/logs.php:112
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s 条记录"
+
 #: src/Environments/Application/Health/SystemHealth.php:991
 #, php-format
 msgid "%s exists but is not readable."
@@ -667,6 +688,13 @@ msgstr "%s 已上传到此服务器，但尚未设置。"
 #, php-format
 msgid "%s has no checksums file (accepted: --trust-unsigned). SHA-256 %s."
 msgstr "%s 没有校验和文件（接受：--trust-unsigned）。SHA-256 %s。"
+
+#. translators: %s: number of hours.
+#: templates/admin/contents/license/view.php:95
+#, php-format
+msgid "%s hour ago"
+msgid_plural "%s hours ago"
+msgstr[0] "%s 小时前"
 
 #. translators: %s: number of downloads.
 #: templates/admin/contents/repository/view.php:114
@@ -828,6 +856,19 @@ msgstr "%s 已验证。"
 msgid "%s matches its published SHA-256 %s."
 msgstr "%s 与其发布的 SHA-256 %s 相符。"
 
+#. translators: %s: number of minutes.
+#: templates/admin/contents/license/view.php:93
+#, php-format
+msgid "%s minute ago"
+msgid_plural "%s minutes ago"
+msgstr[0] "%s 分钟前"
+
+#. translators: %s: duration in milliseconds.
+#: templates/admin/contents/license/logs.php:99
+#, php-format
+msgid "%s ms"
+msgstr "%s 毫秒"
+
 #: src/Environments/Application/Update/UpdateServer.php:529
 #, php-format
 msgid "%s needs a download token, which this installation cannot send yet."
@@ -863,6 +904,12 @@ msgstr "%s 在首次引导时需要 %s。"
 msgid "%s runs background work; it last ran %s ago."
 msgstr "%s 负责运行后台工作；上次运行于 %s 前。"
 
+#. translators: %s: duration in seconds.
+#: templates/admin/contents/license/logs.php:103
+#, php-format
+msgid "%s s"
+msgstr "%s 秒"
+
 #: src/Security/RequestController.php:95
 #, php-format
 msgid "%s saved successfully."
@@ -883,6 +930,13 @@ msgstr "%s 设置已成功保存。"
 #, php-format
 msgid "%s site(s)"
 msgstr "%s 个站点"
+
+#. translators: %s: number of site slots left.
+#: templates/admin/contents/license/view.php:157
+#, php-format
+msgid "%s slot left"
+msgid_plural "%s slots left"
+msgstr[0] "剩余 %s 个名额"
 
 #: src/HostedApps/HostingController.php:936
 #, php-format
@@ -1529,7 +1583,7 @@ msgstr "需要操作："
 msgid "Action completed!"
 msgstr "操作已完成！"
 
-#: templates/admin/contents/options/email/templates.php:101
+#: templates/admin/contents/license/view.php:356 templates/admin/contents/options/email/templates.php:101
 msgid "Actions"
 msgstr "操作"
 
@@ -1549,6 +1603,10 @@ msgstr "从您的软件中激活许可证、检查更新并下载版本。"
 msgid "Activate this package after installing?"
 msgstr "安装后激活此软件包？"
 
+#: templates/admin/contents/license/view.php:355
+msgid "Activated"
+msgstr "已激活"
+
 #. translators: %s: the date the site was activated.
 #. translators: %s: date and time the license was activated on the site.
 #: themes/default/templates/pages/client/app-license.php:104 themes/default/templates/pages/client/license.php:156
@@ -1560,11 +1618,7 @@ msgstr "激活于 %s"
 msgid "Activated Domain"
 msgstr "已激活的域名"
 
-#: templates/admin/contents/license/view.php:211
-msgid "Activated on"
-msgstr "激活时间"
-
-#: themes/default/templates/pages/client/app-license.php:88 themes/default/templates/pages/client/license.php:142 themes/default/templates/pages/client/licenses.php:120
+#: templates/admin/contents/license/view.php:344 themes/default/templates/pages/client/app-license.php:88 themes/default/templates/pages/client/license.php:142 themes/default/templates/pages/client/licenses.php:120
 msgid "Activated sites"
 msgstr "已激活的站点"
 
@@ -1604,13 +1658,27 @@ msgstr "当前主题"
 msgid "Active installs"
 msgstr "活跃安装"
 
-#: templates/admin/contents/repository/view.php:339 themes/default/templates/pages/client/app-license.php:150
+#: templates/admin/contents/license/view.php:250 templates/admin/contents/repository/view.php:339 themes/default/templates/pages/client/app-license.php:150
 msgid "Activity"
 msgstr "活动"
 
-#: src/Admin/ContentHandlers/LicensePage.php:485 templates/admin/contents/license/index.php:34 templates/admin/contents/license/search.php:33
+#: src/Admin/ContentHandlers/LicensePage.php:549 templates/admin/contents/license/index.php:34 templates/admin/contents/license/search.php:33
 msgid "Activity Logs"
 msgstr "活动日志"
+
+#: templates/admin/contents/license/view.php:319
+msgid "Activity by kind"
+msgstr "按类型统计活动"
+
+#: templates/admin/contents/license/view.php:220 templates/admin/contents/license/view.php:285
+msgid "Activity log"
+msgstr "活动日志"
+
+#. translators: %d: license ID.
+#: templates/admin/contents/license/logs.php:108
+#, php-format
+msgid "Activity of license #%d"
+msgstr "许可证 #%d 的活动"
 
 #: src/Cache/CacheRequestController.php:159 src/Cache/CacheRequestController.php:322
 msgid "Adapter ID is required."
@@ -1630,7 +1698,7 @@ msgstr "添加 %s"
 msgid "Add Artifact"
 msgstr "添加构件"
 
-#: src/Admin/ContentHandlers/LicensePage.php:479 src/Admin/ContentHandlers/RepositoryPage.php:736 src/Admin/ContentHandlers/RepositoryPage.php:827 templates/admin/contents/license/index.php:27
+#: src/Admin/ContentHandlers/LicensePage.php:543 src/Admin/ContentHandlers/RepositoryPage.php:736 src/Admin/ContentHandlers/RepositoryPage.php:827 templates/admin/contents/license/index.php:27
 #: templates/admin/contents/license/search.php:26
 msgid "Add New"
 msgstr "新增"
@@ -1679,7 +1747,7 @@ msgstr "向组织添加成员"
 msgid "Add new artifact"
 msgstr "添加新构件"
 
-#: src/Admin/ContentHandlers/LicensePage.php:291
+#: src/Admin/ContentHandlers/LicensePage.php:355
 msgid "Add new license"
 msgstr "添加新许可证"
 
@@ -1757,7 +1825,7 @@ msgstr "管理员账户已创建。"
 msgid "Advanced"
 msgstr "高级"
 
-#: templates/admin/contents/license/view.php:216 assets/js/modal.js:996
+#: assets/js/modal.js:996
 msgid "Alert"
 msgstr "警报"
 
@@ -1765,8 +1833,8 @@ msgstr "警报"
 msgid "Algorithm"
 msgstr "算法"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21
-#: themes/default/templates/partials/repository/toolbar.php:26
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/license/logs.php:224 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31
+#: themes/default/templates/pages/documentation.php:21 themes/default/templates/partials/repository/toolbar.php:26
 msgid "All"
 msgstr "全部"
 
@@ -1819,11 +1887,11 @@ msgstr "所有下载"
 msgid "All entries live"
 msgstr "所有条目均有效"
 
-#: templates/admin/contents/license/logs.php:52
-msgid "All license activation tasks will appear here."
-msgstr "所有许可证激活任务都将显示在此处。"
+#: templates/admin/contents/license/logs.php:179
+msgid "All events"
+msgstr "所有事件"
 
-#: src/Admin/ContentHandlers/LicensePage.php:530
+#: src/Admin/ContentHandlers/LicensePage.php:594 templates/admin/contents/license/logs.php:141
 msgid "All licenses"
 msgstr "所有许可证"
 
@@ -1834,10 +1902,6 @@ msgstr "所有许可证都将显示在此处"
 #: src/Admin/ContentHandlers/BulkMessagePage.php:187
 msgid "All messages"
 msgstr "所有消息"
-
-#: templates/admin/contents/license/logs.php:37
-msgid "All recent license activities will appear here."
-msgstr "所有最近的许可证活动都将显示在此处。"
 
 #: src/Environments/Application/Health/SystemHealth.php:493 templates/admin/contents/system/updates.php:94
 msgid "All releases"
@@ -2105,10 +2169,6 @@ msgstr "任意数据库"
 msgid "App"
 msgstr "应用"
 
-#: templates/admin/contents/license/view.php:124
-msgid "App Attribute:"
-msgstr "应用属性："
-
 #: templates/admin/contents/repository/index.php:145 templates/admin/contents/repository/search.php:46
 msgid "App Author"
 msgstr "应用作者"
@@ -2120,10 +2180,6 @@ msgstr "应用下载令牌"
 #: templates/admin/contents/repository/view.php:436
 msgid "App ID"
 msgstr "应用 ID"
-
-#: templates/admin/contents/license/view.php:146
-msgid "App Info"
-msgstr "应用信息"
 
 #: src/Schema/Definitions/AppMetaSchema.php:27
 msgid "App Meta"
@@ -2284,7 +2340,8 @@ msgstr "应用作者名称为必填项。"
 msgid "Application name is required."
 msgstr "应用名称为必填项。"
 
-#: templates/admin/contents/broadcasts/index.php:38 templates/admin/contents/license/index.php:63 templates/admin/contents/repository/index.php:131 assets/js/admin/maintenance.js:49
+#: templates/admin/contents/broadcasts/index.php:38 templates/admin/contents/license/index.php:63 templates/admin/contents/license/logs.php:217 templates/admin/contents/repository/index.php:131
+#: assets/js/admin/maintenance.js:49
 msgid "Apply"
 msgstr "应用"
 
@@ -2598,7 +2655,7 @@ msgstr "自动（浏览器语言）"
 msgid "Automatic (site default)"
 msgstr "自动（站点默认）"
 
-#: src/Admin/ContentHandlers/LicensePage.php:407
+#: src/Admin/ContentHandlers/LicensePage.php:471
 msgid "Automatic Calculation"
 msgstr "自动计算"
 
@@ -2702,6 +2759,10 @@ msgstr "等待审核"
 #: templates/admin/contents/options/email/editor.php:78
 msgid "Back to Email Templates"
 msgstr "返回邮件模板"
+
+#: templates/admin/contents/license/view.php:46
+msgid "Back to licenses"
+msgstr "返回许可证"
 
 #: themes/default/templates/pages/auth/forgot-password.php:25 themes/default/templates/pages/auth/reset-password.php:41
 msgid "Back to sign in"
@@ -2947,7 +3008,7 @@ msgstr "缓存统计"
 msgid "Cache adapters"
 msgstr "缓存适配器"
 
-#: src/Console/Commands/Installer.php:418
+#: src/Console/Commands/Installer.php:421
 msgid "Cache set to the binary file cache: tokens and brute-force counters persist between requests."
 msgstr "缓存已设为二进制文件缓存：令牌和暴力破解计数器会在请求之间保留。"
 
@@ -3168,6 +3229,10 @@ msgstr "正在检查应用的文件…"
 msgid "Checkout URL"
 msgstr "结账 URL"
 
+#: templates/admin/contents/license/view.php:383
+msgid "Checks"
+msgstr "检查"
+
 #: templates/admin/contents/modules/extensions.php:52 templates/admin/contents/modules/themes.php:54
 msgid "Checksums (.sha256)"
 msgstr "校验和（.sha256）"
@@ -3265,7 +3330,7 @@ msgstr "选择要上传到此存储库的应用类型。继续之前，请注意
 msgid "Choose the extension package (.zip) to upload."
 msgstr "选择要上传的扩展包（.zip）。"
 
-#: src/Console/Commands/Installer.php:400
+#: src/Console/Commands/Installer.php:403
 msgid "Choose the language of the installation. It is also saved as the site language and your account's language."
 msgstr "选择安装语言。它也会保存为站点语言和您账户的语言。"
 
@@ -3321,7 +3386,7 @@ msgstr "清除未保存应用别名的应用下载链接以及空的作者主页
 msgid "Clear date"
 msgstr "清除日期"
 
-#: themes/default/templates/pages/client/licenses.php:62
+#: templates/admin/contents/license/logs.php:152 templates/admin/contents/license/logs.php:248 themes/default/templates/pages/client/licenses.php:62
 msgid "Clear filters"
 msgstr "清除筛选"
 
@@ -3385,13 +3450,13 @@ msgstr "客户仪表板"
 msgid "Client Dashboard URL Prefix"
 msgstr "客户仪表板 URL 前缀"
 
-#: templates/admin/contents/license/logs.php:43
-msgid "Client IP Address"
-msgstr "客户 IP 地址"
-
 #: templates/admin/contents/repository/view.php:107 templates/admin/contents/repository/view.php:180
 msgid "Client access"
 msgstr "客户访问"
+
+#: templates/admin/contents/license/view.php:267
+msgid "Clients"
+msgstr "客户端"
 
 #: assets/js/admin/json-editor.js:1732
 msgid "Clipboard access denied — paste manually into the box."
@@ -3453,10 +3518,6 @@ msgstr "命令行"
 #: src/Console/Commands/CompletionCommand.php:89
 msgid "Command name to complete, comma-separated for several."
 msgstr "要补全的命令名称，多个名称用逗号分隔。"
-
-#: templates/admin/contents/license/logs.php:44
-msgid "Comment"
-msgstr "评论"
 
 #: assets/js/admin/json-editor.js:315
 msgid "Compact"
@@ -3656,8 +3717,8 @@ msgstr "已复制！"
 msgid "Copied."
 msgstr "已复制。"
 
-#: templates/admin/contents/license/view.php:162 templates/admin/contents/license/view.php:168 templates/admin/contents/repository/view.php:491 templates/admin/contents/system/background.php:134
-#: templates/admin/contents/system/signing-key.php:64 themes/default/templates/partials/route.php:13 assets/js/admin/json-editor.js:285 assets/js/admin/json-editor.js:1825
+#: templates/admin/contents/license/view.php:434 templates/admin/contents/repository/view.php:491 templates/admin/contents/system/background.php:134 templates/admin/contents/system/signing-key.php:64
+#: themes/default/templates/partials/route.php:13 assets/js/admin/json-editor.js:285 assets/js/admin/json-editor.js:1825
 msgid "Copy"
 msgstr "复制"
 
@@ -3685,7 +3746,7 @@ msgstr "请在关闭此消息之前复制。"
 msgid "Copy key"
 msgstr "复制密钥"
 
-#: templates/admin/contents/license/view.php:183
+#: templates/admin/contents/license/view.php:412
 msgid "Copy license key"
 msgstr "复制许可证密钥"
 
@@ -3700,6 +3761,10 @@ msgstr "复制服务 ID"
 #: themes/default/templates/pages/signing-key.php:60
 msgid "Copy the key above into your app's code. Do not make your app download the key when it checks for updates: a key fetched from the same place as the update proves nothing."
 msgstr "将上方的密钥复制到您的应用代码中。不要让应用在检查更新时下载密钥：从与更新相同位置获取的密钥无法证明任何东西。"
+
+#: templates/admin/contents/license/view.php:425
+msgid "Copy the service ID"
+msgstr "复制服务 ID"
 
 #: assets/js/admin/core.js:899
 msgid "Copy this token now. For security, it will not be shown to you again."
@@ -4032,7 +4097,7 @@ msgstr "创建您的管理员账户"
 msgid "Create your administrator account. You will use it to sign in and manage everything else, including other users."
 msgstr "创建您的管理员账户。您将用它登录并管理其他所有内容，包括其他用户。"
 
-#: templates/admin/contents/repository/view.php:440 templates/admin/contents/system/queues.php:140
+#: templates/admin/contents/license/view.php:527 templates/admin/contents/repository/view.php:440 templates/admin/contents/system/queues.php:140
 msgid "Created"
 msgstr "已创建"
 
@@ -4212,7 +4277,7 @@ msgstr "数据库用户名"
 msgid "Database: %s"
 msgstr "数据库：%s"
 
-#: templates/admin/contents/license/logs.php:41
+#: templates/admin/contents/license/logs.php:57
 msgid "Date"
 msgstr "日期"
 
@@ -4223,10 +4288,6 @@ msgstr "尝试日期"
 #: templates/admin/contents/accounts/principals.php:53
 msgid "Date Created"
 msgstr "创建日期"
-
-#: templates/admin/contents/license/view.php:123
-msgid "Date Created:"
-msgstr "创建日期："
 
 #: src/Admin/ContentHandlers/OptionsPage.php:450
 msgid "Date and time"
@@ -4391,10 +4452,6 @@ msgstr "删除 %s？"
 msgid "Delete %s? This cannot be undone."
 msgstr "删除 %s？此操作无法撤消。"
 
-#: templates/admin/contents/license/view.php:74
-msgid "Delete License"
-msgstr "删除许可证"
-
 #: themes/default/templates/pages/client/account.php:109 themes/default/templates/pages/client/account.php:124
 msgid "Delete account"
 msgstr "删除账户"
@@ -4436,7 +4493,7 @@ msgstr "永久删除"
 msgid "Delete hosted applications"
 msgstr "删除托管应用"
 
-#: templates/admin/contents/license/view.php:75
+#: templates/admin/contents/license/view.php:538
 msgid "Delete license"
 msgstr "删除许可证"
 
@@ -4510,10 +4567,6 @@ msgstr "删除所选购买请求及其备注和凭证？由其签发的许可证
 #: assets/js/admin/json-editor.js:1085
 msgid "Delete this item?"
 msgstr "删除此项目？"
-
-#: templates/admin/contents/license/view.php:80
-msgid "Delete this license permanently."
-msgstr "永久删除此许可证。"
 
 #: src/Security/Permission/Capability.php:103
 msgid "Delete users"
@@ -4617,8 +4670,8 @@ msgstr "详情"
 msgid "Detail card"
 msgstr "详情卡片"
 
-#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/repository/uploader.php:44 themes/default/templates/pages/client/app.php:125
-#: themes/default/templates/pages/client/licenses.php:141
+#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/license/logs.php:263 templates/admin/contents/repository/uploader.php:44
+#: themes/default/templates/pages/client/app.php:125 themes/default/templates/pages/client/licenses.php:141
 msgid "Details"
 msgstr "详细信息"
 
@@ -4716,13 +4769,13 @@ msgstr "在后台异步分派事件。"
 msgid "Display name"
 msgstr "显示名称"
 
+#: templates/admin/contents/license/view.php:269
+msgid "Distinct IP addresses in the last 30 days"
+msgstr "过去 30 天内的不同 IP 地址"
+
 #: templates/admin/contents/repository/view.php:176
 msgid "Distinct clients in the last 30 days"
 msgstr "最近 30 天的不同客户端"
-
-#: templates/admin/contents/license/view.php:159
-msgid "Document Download URL(public)"
-msgstr "文档下载 URL（公开）"
 
 #: themes/default/templates/pages/client/overview.php:60 themes/default/templates/partials/header.php:13
 msgid "Documentation"
@@ -4769,10 +4822,6 @@ msgstr "下载 .json"
 msgid "Download .txt"
 msgstr "下载 .txt"
 
-#: templates/admin/contents/license/view.php:47
-msgid "Download Document"
-msgstr "下载文档"
-
 #: src/Analytics/AppStatsSummary.php:145
 msgid "Download Growth"
 msgstr "下载增长"
@@ -4784,10 +4833,6 @@ msgstr "下载密钥"
 #: themes/default/templates/pages/client/license.php:109 themes/default/templates/pages/client/licenses.php:145
 msgid "Download License"
 msgstr "下载许可证"
-
-#: templates/admin/contents/license/view.php:46
-msgid "Download License Document"
-msgstr "下载许可证文档"
 
 #: assets/js/admin/core.js:904
 msgid "Download License File"
@@ -4838,6 +4883,10 @@ msgstr "下载软件包"
 msgid "Download recovery codes"
 msgstr "下载恢复代码"
 
+#: templates/admin/contents/license/view.php:228
+msgid "Download token"
+msgstr "下载令牌"
+
 #: src/Utils/functions/functions.php:131
 msgid "Download token cannot be empty"
 msgstr "下载令牌不能为空"
@@ -4865,6 +4914,10 @@ msgstr "未找到下载令牌记录。"
 #: assets/js/admin/core.js:834
 msgid "Download tokens allow clients to download the application monetized under this license without exposing the primary license key. If expiry is not set, the token will be valid for 24 hours by default."
 msgstr "下载令牌允许客户下载此许可证下变现的应用，而无需暴露主许可证密钥。如果未设置有效期，令牌默认有效 24 小时。"
+
+#: templates/admin/contents/license/view.php:227
+msgid "Download tokens need a license issued to an app."
+msgstr "下载令牌需要已签发给应用的许可证。"
 
 #: src/Environments/Application/Update/UpdateServer.php:562
 #, php-format
@@ -4974,7 +5027,7 @@ msgstr "试运行"
 msgid "Duplicate Entry"
 msgstr "重复条目"
 
-#: templates/admin/contents/license/logs.php:45
+#: templates/admin/contents/license/logs.php:62
 msgid "Duration"
 msgstr "时长"
 
@@ -5007,7 +5060,8 @@ msgid "Each runner records its last run. This list refreshes every 30 seconds wh
 msgstr "每个运行器都会记录其上次运行。页面打开时此列表每 30 秒刷新一次。"
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:761 templates/admin/contents/accounts/access-control-form.php:210 templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54
-#: templates/admin/contents/repository/monetization.php:126 templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155 assets/js/admin/apps-uploader.js:1226
+#: templates/admin/contents/license/view.php:231 templates/admin/contents/repository/monetization.php:126 templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155
+#: assets/js/admin/apps-uploader.js:1226
 msgid "Edit"
 msgstr "编辑"
 
@@ -5033,7 +5087,7 @@ msgstr "编辑构件"
 msgid "Edit Bulk Message"
 msgstr "编辑群发消息"
 
-#: src/Admin/ContentHandlers/LicensePage.php:515 templates/admin/contents/license/view.php:39
+#: src/Admin/ContentHandlers/LicensePage.php:579
 msgid "Edit License"
 msgstr "编辑许可证"
 
@@ -5068,7 +5122,7 @@ msgstr "编辑应用资源"
 msgid "Edit artifact"
 msgstr "编辑构件"
 
-#: src/Admin/ContentHandlers/LicensePage.php:292 templates/admin/contents/license/view.php:40
+#: src/Admin/ContentHandlers/LicensePage.php:356
 msgid "Edit license"
 msgstr "编辑许可证"
 
@@ -5092,8 +5146,8 @@ msgstr "编辑器工具栏"
 msgid "Editor view"
 msgstr "编辑器视图"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:180 src/Admin/ContentHandlers/OptionsPage.php:932 templates/admin/contents/options/email/index.php:27 themes/default/templates/pages/auth/forgot-password.php:18
-#: themes/default/templates/pages/auth/sign-up.php:30 themes/default/templates/pages/purchase.php:73
+#: src/Admin/ContentHandlers/AccessControlPage.php:180 src/Admin/ContentHandlers/OptionsPage.php:932 templates/admin/contents/license/view.php:500 templates/admin/contents/options/email/index.php:27
+#: themes/default/templates/pages/auth/forgot-password.php:18 themes/default/templates/pages/auth/sign-up.php:30 themes/default/templates/pages/purchase.php:73
 msgid "Email"
 msgstr "电子邮件"
 
@@ -5285,11 +5339,15 @@ msgstr "加密会话和双重验证密钥，并校验更新和软件包的签名
 msgid "Encrypts the database file. Only works when your server&rsquo;s SQLite supports encryption; leave empty if unsure."
 msgstr "加密数据库文件。仅当服务器的 SQLite 支持加密时才有效；如不确定请留空。"
 
-#: src/Admin/ContentHandlers/LicensePage.php:436 templates/admin/contents/license/view.php:206
+#: src/Admin/ContentHandlers/LicensePage.php:500
 msgid "End Date"
 msgstr "结束日期"
 
-#: src/Admin/ContentHandlers/LicensePage.php:380
+#: templates/admin/contents/license/view.php:513
+msgid "Ends"
+msgstr "结束"
+
+#: src/Admin/ContentHandlers/LicensePage.php:444
 msgid "Enter Service ID"
 msgstr "输入服务 ID"
 
@@ -5329,11 +5387,11 @@ msgstr "进入全屏"
 msgid "Enter image URL"
 msgstr "输入图片 URL"
 
-#: src/Admin/ContentHandlers/LicensePage.php:442
+#: src/Admin/ContentHandlers/LicensePage.php:506
 msgid "Enter license end date."
 msgstr "输入许可证结束日期。"
 
-#: src/Admin/ContentHandlers/LicensePage.php:429
+#: src/Admin/ContentHandlers/LicensePage.php:493
 msgid "Enter license start date."
 msgstr "输入许可证开始日期。"
 
@@ -5389,7 +5447,7 @@ msgstr "输入%s作者主页的 URL。"
 msgid "Enter the code sent to %s."
 msgstr "输入发送到 %s 的验证码。"
 
-#: src/Admin/ContentHandlers/LicensePage.php:418
+#: src/Admin/ContentHandlers/LicensePage.php:482
 msgid "Enter the maximum number of domains allowed to install this license."
 msgstr "输入允许安装此许可证的最大域名数。"
 
@@ -5426,6 +5484,17 @@ msgstr "请输入要上传的软件包的版本。"
 msgid "Enter your name."
 msgstr "输入您的名字。"
 
+#: templates/admin/contents/license/logs.php:240
+msgid "Entries"
+msgstr "记录"
+
+#. translators: %d: number of days logs are kept.
+#: templates/admin/contents/license/logs.php:129
+#, php-format
+msgid "Entries older than %d day are deleted automatically."
+msgid_plural "Entries older than %d days are deleted automatically."
+msgstr[0] "超过 %d 天的记录会被自动删除。"
+
 #: src/Admin/ContentHandlers/OptionsPage.php:434
 msgid "Environment Mode"
 msgstr "环境模式"
@@ -5455,7 +5524,7 @@ msgstr ""
 msgid "Error: do not run this console as root."
 msgstr "错误：请勿以 root 身份运行此控制台。"
 
-#: templates/admin/contents/index.php:184
+#: templates/admin/contents/index.php:184 templates/admin/contents/license/logs.php:58 templates/admin/contents/license/logs.php:177
 msgid "Event"
 msgstr "事件"
 
@@ -5529,6 +5598,10 @@ msgstr "所有计划任务都按时运行。"
 msgid "Every session of your account has been closed, on every device."
 msgstr "您账户的所有会话已在所有设备上关闭。"
 
+#: src/Admin/ContentHandlers/LicensePage.php:238
+msgid "Every site slot is used: a new site cannot be activated."
+msgstr "所有站点名额均已占用：无法激活新站点。"
+
 #: assets/js/admin/apps-uploader.js:429
 msgid "Exceeds limit"
 msgstr "超出限制"
@@ -5569,6 +5642,13 @@ msgstr "使应用转让过期"
 msgid "Expire Licenses"
 msgstr "使许可证过期"
 
+#. translators: %s: number of days.
+#: templates/admin/contents/license/view.php:165
+#, php-format
+msgid "Expired %s day ago"
+msgid_plural "Expired %s days ago"
+msgstr[0] "已于 %s 天前过期"
+
 #: src/Email/Templates/Licenses/LicenseExpiredEmail.php:67 src/Email/Templates/Licenses/LicenseExpiredEmail.php:150
 msgid "Expired License Key"
 msgstr "已过期的许可证密钥"
@@ -5580,6 +5660,13 @@ msgstr "过期时间"
 #: themes/default/templates/pages/client/app-license.php:70 themes/default/templates/pages/client/app-licenses.php:93 themes/default/templates/pages/client/license.php:64 themes/default/templates/pages/client/licenses.php:110
 msgid "Expires"
 msgstr "到期"
+
+#. translators: %s: number of days.
+#: templates/admin/contents/license/view.php:163
+#, php-format
+msgid "Expires in %s day"
+msgid_plural "Expires in %s days"
+msgstr[0] "%s 天后过期"
 
 #: src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:72 src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:173 src/Email/Templates/Licenses/LicenseIssuedEmail.php:73 src/Email/Templates/Licenses/LicenseIssuedEmail.php:192
 #: src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:152
@@ -5733,7 +5820,7 @@ msgstr "一般"
 msgid "Fatal Error"
 msgstr "致命错误"
 
-#: src/Admin/ContentHandlers/LicensePage.php:449 themes/default/templates/pages/client/license.php:94
+#: src/Admin/ContentHandlers/LicensePage.php:513 themes/default/templates/pages/client/license.php:94
 msgid "Features"
 msgstr "功能"
 
@@ -5856,6 +5943,10 @@ msgstr "文件系统错误"
 msgid "Filter"
 msgstr "筛选"
 
+#: templates/admin/contents/license/logs.php:222
+msgid "Filter by event"
+msgstr "按事件筛选"
+
 #: templates/admin/contents/options/email/templates.php:77
 msgid "Filter by group"
 msgstr "按分组筛选"
@@ -5867,6 +5958,10 @@ msgstr "按状态筛选"
 #: themes/default/templates/pages/client/apps.php:40
 msgid "Filter by type"
 msgstr "按类型筛选"
+
+#: templates/admin/contents/license/logs.php:149
+msgid "Filters"
+msgstr "筛选"
 
 #: templates/admin/contents/system/signing-key.php:103 themes/default/templates/pages/signing-key.php:45
 msgid "Fingerprint"
@@ -5998,7 +6093,7 @@ msgstr "常见问题"
 msgid "Friday"
 msgstr "星期五"
 
-#: src/Email/Templates/Apps/AppTransferEmail.php:131 themes/default/templates/pages/client/transfers.php:50
+#: src/Email/Templates/Apps/AppTransferEmail.php:131 templates/admin/contents/license/logs.php:198 themes/default/templates/pages/client/transfers.php:50
 msgid "From"
 msgstr "转出方"
 
@@ -6084,7 +6179,7 @@ msgstr "为 %s 生成下载令牌"
 msgid "Generate Password"
 msgstr "生成密码"
 
-#: templates/admin/contents/license/view.php:54 assets/js/admin/core.js:844
+#: assets/js/admin/core.js:844
 msgid "Generate Token"
 msgstr "生成令牌"
 
@@ -6093,14 +6188,6 @@ msgstr "生成令牌"
 #, php-format
 msgid "Generate a key, then replace the value of %s in the .env file with it:"
 msgstr "生成一个密钥，然后用它替换 .env 文件中 %s 的值："
-
-#: templates/admin/contents/license/view.php:59
-msgid "Generate a one-time download token for this license."
-msgstr "为此许可证生成一次性下载令牌。"
-
-#: templates/admin/contents/license/view.php:53
-msgid "Generate license download token"
-msgstr "生成许可证下载令牌"
 
 #: templates/admin/contents/system/diagnostics.php:43 templates/admin/contents/system/health.php:253
 msgid "Generate report"
@@ -6301,7 +6388,7 @@ msgstr "主页"
 msgid "Homepage URL"
 msgstr "主页 URL"
 
-#: src/Admin/ContentHandlers/LicensePage.php:386
+#: src/Admin/ContentHandlers/LicensePage.php:450
 msgid "Hosted Application"
 msgstr "托管应用"
 
@@ -6387,7 +6474,7 @@ msgstr "ID："
 msgid "IP Address"
 msgstr "IP 地址"
 
-#: src/Email/Templates/Security/SecurityEmailTemplate.php:215
+#: src/Email/Templates/Security/SecurityEmailTemplate.php:215 templates/admin/contents/license/logs.php:61
 msgid "IP address"
 msgstr "IP 地址"
 
@@ -6830,7 +6917,7 @@ msgid "Installed extensions and themes are valid; enabled extensions resolve and
 msgstr "已安装的扩展和主题均有效；已启用的扩展可正常解析，当前主题可用。"
 
 #. translators: %s: comma-separated locale codes, e.g. "en_US, fr_FR".
-#: src/Console/Commands/Installer.php:135
+#: src/Console/Commands/Installer.php:136
 #, php-format
 msgid "Installed languages: %s."
 msgstr "已安装的语言：%s。"
@@ -6995,11 +7082,6 @@ msgstr "已安装的主题无效： "
 msgid "Invalid number"
 msgstr "无效的数字"
 
-#: templates/admin/contents/license/view.php:97
-#, php-format
-msgid "Invalid or deleted license is \"%s\". <a href=\"%s\"> <i class=\"ti ti-arrow-narrow-left\"></i> Go Back</a>"
-msgstr "许可证“%s”无效或已删除。<a href=\"%s\"> <i class=\"ti ti-arrow-narrow-left\"></i> 返回</a>"
-
 #: templates/admin/contents/broadcasts/compose.php:23
 #, php-format
 msgid "Invalid or deleted message. <a href=\"%s\">Go Back</a>"
@@ -7053,10 +7135,6 @@ msgstr "邀请用户"
 #, php-format
 msgid "Invited %s, valid until %s"
 msgstr "已邀请 %s，有效期至 %s"
-
-#: templates/admin/contents/license/view.php:135
-msgid "Is issued"
-msgstr "已签发"
 
 #: src/Security/Permission/Capability.php:58
 msgid "Issue licenses"
@@ -7169,6 +7247,13 @@ msgstr "请妥善保管在私密的地方。"
 msgid "Keep this key private. Anyone with it can generate your sign-in codes."
 msgstr "请妥善保管此密钥。任何拥有它的人都可以生成您的登录验证码。"
 
+#. translators: %d: number of days logs are kept.
+#: templates/admin/contents/license/view.php:169
+#, php-format
+msgid "Kept for %d day"
+msgid_plural "Kept for %d days"
+msgstr[0] "保留 %d 天"
+
 #: templates/admin/contents/license/purchase-request.php:133
 #, php-format
 msgid "Kept until about %s (%d days after the decision), then deleted automatically. The request stays."
@@ -7182,7 +7267,11 @@ msgstr "密钥"
 msgid "Key Prefix"
 msgstr "密钥前缀"
 
-#: templates/admin/contents/repository/view.php:160
+#: templates/admin/contents/license/view.php:403
+msgid "Key and service"
+msgstr "密钥和服务"
+
+#: templates/admin/contents/license/view.php:236 templates/admin/contents/repository/view.php:160
 msgid "Key figures"
 msgstr "关键数据"
 
@@ -7200,11 +7289,11 @@ msgstr "标签和值支持 %s 占位符。"
 msgid "Language"
 msgstr "语言"
 
-#: src/Console/Commands/Installer.php:129
+#: src/Console/Commands/Installer.php:130
 msgid "Language (run, make:admin):"
 msgstr "语言（run、make:admin）："
 
-#: src/Console/Commands/Installer.php:402
+#: src/Console/Commands/Installer.php:405
 msgid "Language number (press Enter for English)"
 msgstr "语言编号（按 Enter 使用英语）"
 
@@ -7213,12 +7302,12 @@ msgid "Language of the admin and client dashboards, emails and public pages. Use
 msgstr "管理和客户仪表板、电子邮件及公共页面的语言。用户仍可在偏好设置中选择自己的语言。安装了相应翻译时，“自动”会跟随每位访客的浏览器语言。"
 
 #. translators: 1: language name, 2: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:374
+#: src/Console/Commands/Installer.php:377
 #, php-format
 msgid "Language: %1$s (%2$s)."
 msgstr "语言：%1$s（%2$s）。"
 
-#: templates/admin/contents/repository/view.php:255
+#: templates/admin/contents/license/view.php:320 templates/admin/contents/repository/view.php:255
 msgid "Last 30 days"
 msgstr "最近 30 天"
 
@@ -7242,7 +7331,7 @@ msgstr "上次更新尝试"
 msgid "Last Updated"
 msgstr "上次更新"
 
-#: templates/admin/contents/license/view.php:122 templates/admin/contents/repository/edit-artifacts.php:96 assets/js/admin/apps-uploader.js:1806
+#: templates/admin/contents/repository/edit-artifacts.php:96 assets/js/admin/apps-uploader.js:1806
 msgid "Last Updated:"
 msgstr "上次更新："
 
@@ -7259,7 +7348,7 @@ msgstr "上次检查 %s"
 msgid "Last log lines:"
 msgstr "最后的日志行："
 
-#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/repository/view.php:444
+#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/license/view.php:531 templates/admin/contents/repository/view.php:444
 msgid "Last modified"
 msgstr "最后修改"
 
@@ -7271,6 +7360,10 @@ msgstr "上次排队 %s，%s"
 #: templates/admin/contents/system/updates.php:267
 msgid "Last update"
 msgstr "上次更新"
+
+#: templates/admin/contents/license/view.php:261
+msgid "Last verified"
+msgstr "最近验证"
 
 #: templates/admin/contents/system/updates.php:117
 msgid "Latest"
@@ -7326,8 +7419,8 @@ msgstr "允许应用所有者释放其应用许可证已激活的站点"
 msgid "Let app owners transfer their apps to another owner"
 msgstr "允许应用所有者将应用转让给其他所有者"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:394 templates/admin/contents/license/purchase-request.php:104 templates/admin/contents/options/email/templates.php:57 templates/admin/contents/repository/view.php:466
-#: themes/default/templates/pages/repository/app.php:129
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:394 templates/admin/contents/license/logs.php:59 templates/admin/contents/license/purchase-request.php:104 templates/admin/contents/options/email/templates.php:57
+#: templates/admin/contents/repository/view.php:466 themes/default/templates/pages/repository/app.php:129
 msgid "License"
 msgstr "许可证"
 
@@ -7335,10 +7428,17 @@ msgstr "许可证"
 msgid "License #"
 msgstr "许可证 #"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:257
+#. translators: %d: license ID.
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:257 templates/admin/contents/license/view.php:56 templates/admin/contents/license/view.php:171
 #, php-format
 msgid "License #%d"
 msgstr "许可证 #%d"
+
+#. translators: %d: license ID.
+#: templates/admin/contents/license/view.php:44
+#, php-format
+msgid "License #%d does not exist or was deleted."
+msgstr "许可证 #%d 不存在或已被删除。"
 
 #: src/Monetization/PurchaseRequestService.php:359
 #, php-format
@@ -7362,7 +7462,7 @@ msgstr "许可证激活成功"
 msgid "License Activations"
 msgstr "许可证激活"
 
-#: src/Admin/ContentHandlers/LicensePage.php:290
+#: src/Admin/ContentHandlers/LicensePage.php:354
 msgid "License Activity Logs"
 msgstr "许可证活动日志"
 
@@ -7374,7 +7474,7 @@ msgstr "每日许可证活动（30 天）"
 msgid "License Deactivated"
 msgstr "许可证已停用"
 
-#: src/Admin/ContentHandlers/LicensePage.php:293 templates/admin/contents/license/view.php:130
+#: src/Admin/ContentHandlers/LicensePage.php:357
 msgid "License Details"
 msgstr "许可证详情"
 
@@ -7402,17 +7502,14 @@ msgstr "许可证到期提醒 - 3 天"
 msgid "License Expiry Reminder - 7 Days"
 msgstr "许可证到期提醒 - 7 天"
 
-#: src/Admin/ContentHandlers/LicensePage.php:339 templates/admin/contents/index.php:185 templates/admin/contents/license/index.php:74 templates/admin/contents/license/search.php:54
+#: src/Admin/ContentHandlers/LicensePage.php:403 templates/admin/contents/index.php:185 templates/admin/contents/license/index.php:74 templates/admin/contents/license/logs.php:172
+#: templates/admin/contents/license/search.php:54 templates/admin/contents/license/view.php:491
 msgid "License ID"
 msgstr "许可证 ID"
 
 #: src/Monetization/Controller.php:458 src/Monetization/Controller.php:509
 msgid "License ID is required."
 msgstr "许可证 ID 为必填项。"
-
-#: templates/admin/contents/license/view.php:108
-msgid "License ID:"
-msgstr "许可证 ID："
 
 #: assets/js/admin/core.js:900
 msgid "License ID: "
@@ -7429,7 +7526,7 @@ msgstr "许可证已签发"
 #: src/Email/Templates/Licenses/LicenseActivatedEmail.php:71 src/Email/Templates/Licenses/LicenseActivatedEmail.php:178 src/Email/Templates/Licenses/LicenseDeactivatedEmail.php:69 src/Email/Templates/Licenses/LicenseDeactivatedEmail.php:159
 #: src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:71 src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:172 src/Email/Templates/Licenses/LicenseIssuedEmail.php:71 src/Email/Templates/Licenses/LicenseIssuedEmail.php:190
 #: src/Email/Templates/Licenses/LicenseRenewedEmail.php:67 src/Email/Templates/Licenses/LicenseRenewedEmail.php:168 src/Email/Templates/Licenses/LicenseSuspendedEmail.php:68 src/Email/Templates/Licenses/LicenseSuspendedEmail.php:168
-#: src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:150 templates/admin/contents/license/index.php:76 templates/admin/contents/license/search.php:56 templates/admin/contents/license/view.php:172
+#: src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:150 templates/admin/contents/license/index.php:76 templates/admin/contents/license/search.php:56
 msgid "License Key"
 msgstr "许可证密钥"
 
@@ -7457,7 +7554,11 @@ msgstr "许可证期限："
 msgid "License URI:"
 msgstr "许可证 URI："
 
-#: src/Email/EmailPreferences.php:94
+#: templates/admin/contents/license/logs.php:250
+msgid "License activations, verifications and site removals will appear here."
+msgstr "许可证的激活、验证和站点移除记录将显示在这里。"
+
+#: src/Email/EmailPreferences.php:94 templates/admin/contents/license/logs.php:109
 msgid "License activity"
 msgstr "许可证活动"
 
@@ -7465,11 +7566,15 @@ msgstr "许可证活动"
 msgid "License defaults"
 msgstr "许可证默认值"
 
+#: templates/admin/contents/license/view.php:223
+msgid "License document"
+msgstr "许可证文档"
+
 #: src/Email/EmailPreferences.php:90
 msgid "License expiry reminders"
 msgstr "许可证到期提醒"
 
-#: src/Admin/ContentHandlers/LicensePage.php:455
+#: src/Admin/ContentHandlers/LicensePage.php:519
 msgid "License features"
 msgstr "许可证功能"
 
@@ -7491,8 +7596,8 @@ msgstr "该许可证未签发给任何应用。"
 msgid "License issued to: %s"
 msgstr "许可证签发给：%s"
 
-#: themes/default/templates/pages/client/app-license.php:58 themes/default/templates/pages/client/license.php:46 themes/default/templates/pages/client/licenses.php:96 themes/default/templates/pages/repository/downloads.php:65
-#: assets/js/admin/modules.js:213
+#: templates/admin/contents/license/view.php:407 templates/admin/contents/license/view.php:411 themes/default/templates/pages/client/app-license.php:58 themes/default/templates/pages/client/license.php:46
+#: themes/default/templates/pages/client/licenses.php:96 themes/default/templates/pages/repository/downloads.php:65 assets/js/admin/modules.js:213
 msgid "License key"
 msgstr "许可证密钥"
 
@@ -7545,35 +7650,39 @@ msgstr "该许可证未签发给此应用。"
 msgid "Licensed App"
 msgstr "授权的应用"
 
+#: templates/admin/contents/license/view.php:443
+msgid "Licensed app"
+msgstr "授权应用"
+
 #: templates/admin/contents/repository/view.php:195
 msgid "Licensed sites"
 msgstr "已授权站点"
+
+#: templates/admin/contents/license/view.php:495
+msgid "Licensee"
+msgstr "被许可人"
 
 #: themes/default/templates/pages/auth/sign-up.php:46
 msgid "Licensee (download access)"
 msgstr "被许可人（下载权限）"
 
-#: src/Admin/ContentHandlers/LicensePage.php:360
+#: src/Admin/ContentHandlers/LicensePage.php:424
 msgid "Licensee Email"
 msgstr "被许可人邮箱"
 
-#: src/Admin/ContentHandlers/LicensePage.php:347 templates/admin/contents/license/index.php:75 templates/admin/contents/license/search.php:55
+#: src/Admin/ContentHandlers/LicensePage.php:411 templates/admin/contents/license/index.php:75 templates/admin/contents/license/search.php:55
 msgid "Licensee Name"
 msgstr "被许可人姓名"
 
-#: src/Admin/ContentHandlers/LicensePage.php:366
+#: src/Admin/ContentHandlers/LicensePage.php:430
 msgid "Licensee email address"
 msgstr "被许可人电子邮件地址"
 
-#: src/Admin/ContentHandlers/LicensePage.php:353
+#: src/Admin/ContentHandlers/LicensePage.php:417
 msgid "Licensee full name"
 msgstr "被许可人全名"
 
-#: templates/admin/contents/license/view.php:110
-msgid "Licensee:"
-msgstr "被许可人："
-
-#: src/Admin/ContentHandlers/LicensePage.php:297 src/Admin/ContentHandlers/LicensePage.php:303 src/Admin/ContentHandlers/LicensePage.php:529 src/Schema/Definitions/LicenseSchema.php:43
+#: src/Admin/ContentHandlers/LicensePage.php:361 src/Admin/ContentHandlers/LicensePage.php:367 src/Admin/ContentHandlers/LicensePage.php:593 src/Schema/Definitions/LicenseSchema.php:43
 #: templates/admin/contents/repository/view.php:189
 msgid "Licenses"
 msgstr "许可证"
@@ -7609,6 +7718,10 @@ msgstr "您购买的许可证签发后将显示在此处。"
 #: themes/default/templates/pages/client/licenses.php:77
 msgid "Licenses you buy appear here once they are issued. Verify your email address to see licenses bought with it before you signed up."
 msgstr "您购买的许可证签发后将显示在此处。验证您的电子邮件地址，即可看到注册前用该地址购买的许可证。"
+
+#: templates/admin/contents/license/view.php:161
+msgid "Lifetime license"
+msgstr "终身许可证"
 
 #: themes/default/templates/pages/client/settings.php:69
 msgid "Light or dark colors for the admin and client dashboards. System follows your device's setting."
@@ -7675,6 +7788,14 @@ msgstr "记录许可证活动"
 msgid "Log Retention (Days)"
 msgstr "日志保留（天）"
 
+#: templates/admin/contents/license/view.php:273
+msgid "Log entries"
+msgstr "日志记录"
+
+#: templates/admin/contents/license/view.php:256
+msgid "Log entries in the last 30 days"
+msgstr "过去 30 天的日志记录"
+
 #: templates/admin/index.php:30
 msgid "Login"
 msgstr "登录"
@@ -7682,15 +7803,6 @@ msgstr "登录"
 #: src/Admin/AdminDashboardRegistry.php:95
 msgid "Logout"
 msgstr "退出登录"
-
-#: templates/admin/contents/license/view.php:33
-msgid "Logs"
-msgstr "日志"
-
-#: templates/admin/contents/license/logs.php:28
-#, php-format
-msgid "Logs over %s days are automatically deleted."
-msgstr "超过 %s 天的日志将自动删除。"
 
 #: assets/js/admin/role-builder.js:126
 msgid "Machine readable identifier for the role"
@@ -7853,15 +7965,11 @@ msgstr "市场模块从其主软件包安装，而不是从 %s 安装。"
 msgid "Marks licenses past their end date as expired and notifies licensees."
 msgstr "将超过结束日期的许可证标记为已过期并通知被许可人。"
 
-#: templates/admin/contents/license/view.php:115
-msgid "Max Allowed Domains:"
-msgstr "最大允许域名数："
-
 #: templates/admin/contents/repository/uploader.php:51 assets/js/admin/apps-uploader.js:1497
 msgid "Max Upload Size:"
 msgstr "最大上传大小："
 
-#: src/Admin/ContentHandlers/LicensePage.php:411
+#: src/Admin/ContentHandlers/LicensePage.php:475
 msgid "Maximum Domains"
 msgstr "最大域名数"
 
@@ -7877,7 +7985,7 @@ msgstr "已达到允许的最大域名数。"
 msgid "Maximum disk space the cache database is allowed to occupy. Once reached, further writes will fail until space is cleared."
 msgstr "缓存数据库允许占用的最大磁盘空间。达到上限后，后续写入将失败，直到释放空间。"
 
-#: src/Admin/ContentHandlers/LicensePage.php:417
+#: src/Admin/ContentHandlers/LicensePage.php:481
 msgid "Maximum domains"
 msgstr "最大域名数"
 
@@ -8169,6 +8277,10 @@ msgstr "每月第 %d 天"
 msgid "Monthly on day(s) %s"
 msgstr "每月的第 %s 天"
 
+#: src/Admin/ContentHandlers/LicensePage.php:236
+msgid "More sites are activated than the license allows."
+msgstr "已激活的站点数超过了许可证允许的数量。"
+
 #. translators: %s: app name.
 #: themes/default/templates/pages/client/app.php:387
 #, php-format
@@ -8210,7 +8322,7 @@ msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "通过同一个抽象层支持 MySQL、MariaDB、PostgreSQL 和 SQLite。"
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:600 src/ClientDashboard/ContentHandlers/AppsPage.php:357 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
-#: themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
+#: templates/admin/contents/license/view.php:463 themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
 msgid "Name"
 msgstr "名称"
 
@@ -8271,9 +8383,14 @@ msgstr "需要应用 %s"
 msgid "Network Error"
 msgstr "网络错误"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/repository/view.php:75
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/license/view.php:111 templates/admin/contents/license/view.php:159
+#: templates/admin/contents/license/view.php:262 templates/admin/contents/repository/view.php:75
 msgid "Never"
 msgstr "从不"
+
+#: templates/admin/contents/license/view.php:514
+msgid "Never (lifetime)"
+msgstr "永不（终身）"
 
 #: src/Background/BackgroundSetup.php:206
 msgid "Never ran"
@@ -8435,6 +8552,10 @@ msgstr "没有账户？"
 #: src/HostedApps/Transfers/AppTransferService.php:599
 msgid "No active account or organization matches this recipient. Check the email address or organization slug; they need an account here before an app can be transferred to them."
 msgstr "没有与此接收方匹配的有效账户或组织。请检查电子邮件地址或组织 slug；对方需要先在此拥有账户才能接收应用。"
+
+#: templates/admin/contents/license/view.php:324
+msgid "No activity for this license in the last 30 days."
+msgstr "此许可证在过去 30 天内没有活动。"
 
 #: themes/default/templates/pages/client/app-license.php:153
 msgid "No activity recorded for this license yet."
@@ -8610,6 +8731,15 @@ msgstr "没有匹配的许可证"
 msgid "No licenses yet"
 msgstr "还没有许可证"
 
+#. translators: 1: sites activated, 2: sites allowed.
+#: templates/admin/contents/license/view.php:173
+msgid "No limit"
+msgstr "无限制"
+
+#: templates/admin/contents/license/view.php:154
+msgid "No limit on sites"
+msgstr "站点数量无限制"
+
 #: src/HostedApps/Storage/DirectoryAppStorage.php:799
 #, php-format
 msgid "No live %s has the slug \"%s\"."
@@ -8619,6 +8749,10 @@ msgstr "没有活跃的%s使用别名“%s”。"
 #, php-format
 msgid "No live or trashed %s has the slug \"%s\"."
 msgstr "没有活跃或在回收站中的%s使用别名“%s”。"
+
+#: templates/admin/contents/license/logs.php:247
+msgid "No log entries match these filters."
+msgstr "没有符合这些筛选条件的日志记录。"
 
 #: themes/default/templates/pages/client/licenses.php:70
 msgid "No matching licenses"
@@ -8672,7 +8806,7 @@ msgstr "您的商店不销售此 ID 的定价层级。"
 msgid "No pricing tiers has been set"
 msgstr "尚未设置定价层级"
 
-#: assets/js/app-health.js:81
+#: templates/admin/contents/license/view.php:388 assets/js/app-health.js:81
 msgid "No problems found."
 msgstr "未发现问题。"
 
@@ -8740,6 +8874,14 @@ msgstr "无设置"
 msgid "No signing key is set, so apps cannot check that their updates came from this site.%s"
 msgstr "未设置签名密钥，因此应用无法验证其更新是否来自此站点。%s"
 
+#: templates/admin/contents/license/view.php:349
+msgid "No site has activated this license."
+msgstr "还没有站点激活此许可证。"
+
+#: templates/admin/contents/license/view.php:155
+msgid "No site slots left"
+msgstr "没有剩余的站点名额"
+
 #: src/HostedApps/AbstractHostedApp.php:1014
 #, php-format
 msgid "No slug was acquired after uploading this %s."
@@ -8799,11 +8941,15 @@ msgstr "不存在用户账户。"
 msgid "No valid slug can be made from \"%s\"."
 msgstr "无法从“%s”生成有效的别名。"
 
+#: templates/admin/contents/license/view.php:263
+msgid "No verification in the log"
+msgstr "日志中没有验证记录"
+
 #: assets/js/admin/apps-uploader.js:1602
 msgid "No, Cancel"
 msgstr "不，取消"
 
-#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/repository/view.php:453
+#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/license/view.php:496 templates/admin/contents/repository/view.php:453
 msgid "None"
 msgstr "无"
 
@@ -8881,6 +9027,10 @@ msgstr "未启用"
 msgid "Not found"
 msgstr "未找到"
 
+#: templates/admin/contents/license/view.php:208
+msgid "Not issued to an app"
+msgstr "未签发给应用"
+
 #: src/Admin/ContentHandlers/ModulesPage.php:465
 msgid "Not loading"
 msgstr "未加载"
@@ -8936,6 +9086,10 @@ msgstr "备注"
 #: src/Environments/Application/Installation/DatabaseSettings.php:219
 msgid "Nothing answered at that server address and port. Check both; leave the port empty to use the standard one."
 msgstr "该服务器地址和端口没有响应。请检查两者；端口留空则使用标准端口。"
+
+#: templates/admin/contents/license/view.php:290
+msgid "Nothing has been logged for this license yet. Activations, verifications and site removals show here."
+msgstr "此许可证尚无日志。激活、验证和站点移除记录会显示在这里。"
 
 #: src/Background/BackgroundSetup.php:163
 msgid "Nothing has run background work on this site yet. Choose how it should run below and follow the steps."
@@ -9111,6 +9265,12 @@ msgstr "只有系统管理员可以暂停应用。"
 msgid "Only an app in the trash can be deleted for good. Move it to the trash first."
 msgstr "只有回收站中的应用才能被永久删除。请先将其移到回收站。"
 
+#. translators: %d: license ID.
+#: templates/admin/contents/license/logs.php:280 templates/admin/contents/license/logs.php:283
+#, php-format
+msgid "Only show license #%d"
+msgstr "仅显示许可证 #%d"
+
 #: src/RESTAPI/Handlers/HostedApps.php:138
 msgid "Only system administrators can list applications that are not active."
 msgstr "只有系统管理员可以列出未启用的应用。"
@@ -9145,7 +9305,7 @@ msgstr "只有用户账户才有偏好设置。"
 msgid "Open %1$s and copy the value after %2$s\"token\":%3$s — the 32 letters and numbers between the quotes."
 msgstr "打开 %1$s 并复制 %2$s\"token\":%3$s 后面的值——即引号之间的 32 个字母和数字。"
 
-#: assets/js/admin/repository-browser.js:349
+#: templates/admin/contents/license/view.php:446 assets/js/admin/repository-browser.js:349
 msgid "Open app"
 msgstr "打开应用"
 
@@ -9202,10 +9362,6 @@ msgstr "操作失败"
 #: assets/js/admin/core.js:1627
 msgid "Operation successful"
 msgstr "操作成功"
-
-#: templates/admin/contents/license/view.php:121
-msgid "Operations"
-msgstr "操作"
 
 #: themes/default/templates/pages/purchase.php:48
 msgid "Option"
@@ -9335,7 +9491,7 @@ msgid "Other files of an app are not signed by this site. Developers who want th
 msgstr "应用的其他文件不由此站点签名。希望验证这些文件的开发者会用自己的密钥签名。"
 
 #: src/Admin/ContentHandlers/DashboardPage.php:617 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:341 src/ClientDashboard/ContentHandlers/OverviewPage.php:69 src/ClientDashboard/Page/Dispatcher.php:334
-#: src/ClientDashboard/Page/Dispatcher.php:340 templates/admin/contents/index.php:43 templates/admin/contents/license/view.php:107
+#: src/ClientDashboard/Page/Dispatcher.php:340 templates/admin/contents/index.php:43
 msgid "Overview"
 msgstr "概览"
 
@@ -9744,6 +9900,10 @@ msgstr "待处理"
 #, php-format
 msgid "Pending (%d)"
 msgstr "待处理（%d）"
+
+#: templates/admin/contents/license/logs.php:208
+msgid "Per page"
+msgstr "每页"
 
 #: themes/default/templates/pages/client/app.php:103
 msgid "Performance Metrics (30 days)"
@@ -10155,6 +10315,10 @@ msgstr "清理许可证元数据"
 msgid "Public Download URL"
 msgstr "公开下载 URL"
 
+#: templates/admin/contents/license/view.php:431
+msgid "Public document URL"
+msgstr "公开文档 URL"
+
 #: templates/admin/contents/repository/view.php:488
 msgid "Public download URL"
 msgstr "公开下载 URL"
@@ -10191,7 +10355,7 @@ msgstr "发布公共资源"
 msgid "Published by the update server and always signed: every package is verified before it is installed."
 msgstr "由更新服务器发布且始终签名：每个软件包在安装前都会经过验证。"
 
-#: src/Admin/ContentHandlers/LicensePage.php:296 src/Admin/ContentHandlers/LicensePage.php:503
+#: src/Admin/ContentHandlers/LicensePage.php:360 src/Admin/ContentHandlers/LicensePage.php:567
 msgid "Purchase Request"
 msgstr "购买请求"
 
@@ -10215,7 +10379,7 @@ msgstr "已收到购买请求"
 msgid "Purchase Request Rejected"
 msgstr "购买请求已拒绝"
 
-#: src/Admin/ContentHandlers/LicensePage.php:295 src/Admin/ContentHandlers/LicensePage.php:497 src/Schema/Definitions/PurchaseRequestsSchema.php:30 templates/admin/contents/license/purchase-request.php:33
+#: src/Admin/ContentHandlers/LicensePage.php:359 src/Admin/ContentHandlers/LicensePage.php:561 src/Schema/Definitions/PurchaseRequestsSchema.php:30 templates/admin/contents/license/purchase-request.php:33
 msgid "Purchase Requests"
 msgstr "购买请求"
 
@@ -10376,6 +10540,10 @@ msgstr "登录时在 %s 接收一次性验证码。"
 msgid "Recent Activity"
 msgstr "近期活动"
 
+#: templates/admin/contents/license/view.php:283
+msgid "Recent activity"
+msgstr "最近活动"
+
 #: templates/admin/contents/system/health.php:39
 msgid "Recommendations"
 msgstr "建议"
@@ -10390,7 +10558,7 @@ msgstr "推荐"
 msgid "Recommended: %s"
 msgstr "推荐：%s"
 
-#: templates/admin/contents/repository/view.php:431
+#: templates/admin/contents/license/view.php:486 templates/admin/contents/repository/view.php:431
 msgid "Record"
 msgstr "记录"
 
@@ -10549,7 +10717,7 @@ msgid "Remote store"
 msgstr "远程存储"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:227 src/Admin/ContentHandlers/ModulesPage.php:263 src/Admin/ContentHandlers/ModulesPage.php:428 src/Admin/ContentHandlers/ModulesPage.php:501
-#: themes/default/templates/pages/client/organization.php:59 themes/default/templates/pages/client/organization.php:164 assets/js/smliser-uploader.js:359
+#: templates/admin/contents/license/view.php:369 themes/default/templates/pages/client/organization.php:59 themes/default/templates/pages/client/organization.php:164 assets/js/smliser-uploader.js:359
 msgid "Remove"
 msgstr "删除"
 
@@ -10562,6 +10730,12 @@ msgstr "删除 %s 及其文件？"
 #, php-format
 msgid "Remove %s from %s?"
 msgstr "从 %2$s 中移除 %1$s？"
+
+#. translators: %s: site host name.
+#: templates/admin/contents/license/view.php:368
+#, php-format
+msgid "Remove %s from the license"
+msgstr "从许可证中移除 %s"
 
 #: themes/default/templates/pages/client/organization.php:166
 msgid "Remove avatar"
@@ -11416,8 +11590,8 @@ msgstr "截图"
 msgid "Screenshots"
 msgstr "截图"
 
-#: templates/admin/contents/broadcasts/search.php:30 templates/admin/contents/license/search.php:48 templates/admin/contents/modules/marketplace.php:51 templates/admin/contents/repository/search.php:37
-#: themes/default/templates/pages/client/app-licenses.php:49 themes/default/templates/partials/repository/toolbar.php:22
+#: templates/admin/contents/broadcasts/search.php:30 templates/admin/contents/license/logs.php:167 templates/admin/contents/license/search.php:48 templates/admin/contents/modules/marketplace.php:51
+#: templates/admin/contents/repository/search.php:37 themes/default/templates/pages/client/app-licenses.php:49 themes/default/templates/partials/repository/toolbar.php:22
 msgid "Search"
 msgstr "搜索"
 
@@ -11434,7 +11608,7 @@ msgstr "搜索批量消息"
 msgid "Search JSON"
 msgstr "搜索 JSON"
 
-#: src/Admin/ContentHandlers/LicensePage.php:294 src/Admin/ContentHandlers/LicensePage.php:491 templates/admin/contents/license/index.php:65
+#: src/Admin/ContentHandlers/LicensePage.php:358 src/Admin/ContentHandlers/LicensePage.php:555 templates/admin/contents/license/index.php:65
 msgid "Search Licenses"
 msgstr "搜索许可证"
 
@@ -11590,7 +11764,7 @@ msgstr "选择日期"
 msgid "Select date & time"
 msgstr "选择日期和时间"
 
-#: src/Admin/ContentHandlers/LicensePage.php:392
+#: src/Admin/ContentHandlers/LicensePage.php:456
 msgid "Select hosted application."
 msgstr "选择托管应用。"
 
@@ -11598,7 +11772,7 @@ msgstr "选择托管应用。"
 msgid "Select image file(s)"
 msgstr "选择图片文件"
 
-#: src/Admin/ContentHandlers/LicensePage.php:405
+#: src/Admin/ContentHandlers/LicensePage.php:469
 msgid "Select license status."
 msgstr "选择许可证状态。"
 
@@ -12000,7 +12174,7 @@ msgstr "服务账户使用情况"
 msgid "Service Accounts"
 msgstr "服务账户"
 
-#: src/Admin/ContentHandlers/LicensePage.php:374 templates/admin/contents/license/index.php:77 templates/admin/contents/license/search.php:57 templates/admin/contents/license/view.php:167
+#: src/Admin/ContentHandlers/LicensePage.php:438 templates/admin/contents/license/index.php:77 templates/admin/contents/license/search.php:57 templates/admin/contents/license/view.php:422
 #: themes/default/templates/pages/client/license.php:53 themes/default/templates/pages/client/licenses.php:103 themes/default/templates/pages/repository/downloads.php:69 assets/js/admin/modules.js:214
 msgid "Service ID"
 msgstr "服务 ID"
@@ -12062,7 +12236,7 @@ msgstr "设置密钥"
 msgid "Setting up&hellip;"
 msgstr "正在设置&hellip;"
 
-#: src/Admin/ContentHandlers/LicensePage.php:313 src/Admin/ContentHandlers/LicensePage.php:314 src/Admin/ContentHandlers/OptionsPage.php:958 src/ClientDashboard/ContentHandlers/SettingsPage.php:54
+#: src/Admin/ContentHandlers/LicensePage.php:377 src/Admin/ContentHandlers/LicensePage.php:378 src/Admin/ContentHandlers/OptionsPage.php:958 src/ClientDashboard/ContentHandlers/SettingsPage.php:54
 #: src/ClientDashboard/ContentHandlers/SettingsPage.php:137 templates/admin/contents/index.php:31 templates/admin/contents/index.php:32 templates/admin/contents/options/email/editor.php:34
 #: templates/admin/contents/repository/upload.php:32 templates/admin/contents/repository/upload.php:33 themes/default/templates/pages/client/settings.php:26 themes/default/templates/pages/client/settings.php:31
 msgid "Settings"
@@ -12103,6 +12277,10 @@ msgstr "显示区块"
 #: assets/js/admin/core.js:280
 msgid "Show password"
 msgstr "显示密码"
+
+#: templates/admin/contents/license/view.php:416
+msgid "Show the license key"
+msgstr "显示许可证密钥"
 
 #: src/Console/Commands/CompletionCommand.php:85
 msgid "Show this help message."
@@ -12222,7 +12400,7 @@ msgstr "注册时间"
 msgid "Since last restart"
 msgstr "自上次重启以来"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:422 themes/default/templates/partials/header.php:28
+#: src/Admin/ContentHandlers/OptionsPage.php:422 templates/admin/contents/license/view.php:354 themes/default/templates/partials/header.php:28
 msgid "Site"
 msgstr "站点"
 
@@ -12251,7 +12429,7 @@ msgid "Site favicon preview"
 msgstr "网站图标预览"
 
 #. translators: %s: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:448
+#: src/Console/Commands/Installer.php:451
 #, php-format
 msgid "Site language set to %s."
 msgstr "站点语言已设置为 %s。"
@@ -12269,13 +12447,17 @@ msgstr "站点地图"
 msgid "Sites"
 msgstr "站点"
 
-#: templates/admin/contents/repository/view.php:423
+#: templates/admin/contents/license/view.php:238 templates/admin/contents/repository/view.php:423
 msgid "Sites activated"
 msgstr "已激活站点"
 
 #: templates/admin/contents/repository/view.php:197
 msgid "Sites activated on its licenses"
 msgstr "在其许可证上激活的站点"
+
+#: templates/admin/contents/license/view.php:517
+msgid "Sites allowed"
+msgstr "允许的站点数"
 
 #: templates/admin/contents/repository/monetization.php:116
 msgid "Sites:"
@@ -12289,8 +12471,8 @@ msgstr "大小"
 msgid "Size:"
 msgstr "大小："
 
-#: src/Email/Templates/Apps/AppPublishedEmail.php:72 src/Email/Templates/Apps/AppPublishedEmail.php:194 templates/admin/contents/repository/index.php:148 templates/admin/contents/repository/search.php:49
-#: themes/default/templates/pages/client/app.php:52
+#: src/Email/Templates/Apps/AppPublishedEmail.php:72 src/Email/Templates/Apps/AppPublishedEmail.php:194 templates/admin/contents/license/view.php:471 templates/admin/contents/repository/index.php:148
+#: templates/admin/contents/repository/search.php:49 themes/default/templates/pages/client/app.php:52
 msgid "Slug"
 msgstr "Slug"
 
@@ -12320,6 +12502,10 @@ msgstr "软件下载"
 #: templates/admin/contents/index.php:321
 msgid "Software Installations"
 msgstr "软件安装"
+
+#: templates/admin/contents/license/view.php:522
+msgid "Sold through"
+msgstr "销售渠道"
 
 #: assets/js/admin/repository-browser.js:828
 msgid "Some assets were not uploaded"
@@ -12404,8 +12590,7 @@ msgstr "已暂存 %1$s %2$s：满足要求，每个文件都与软件包清单�
 msgid "Staging"
 msgstr "预发布"
 
-#: src/Admin/ContentHandlers/LicensePage.php:423 src/Email/Templates/Licenses/LicenseIssuedEmail.php:72 src/Email/Templates/Licenses/LicenseIssuedEmail.php:191 src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:151
-#: templates/admin/contents/license/view.php:201
+#: src/Admin/ContentHandlers/LicensePage.php:487 src/Email/Templates/Licenses/LicenseIssuedEmail.php:72 src/Email/Templates/Licenses/LicenseIssuedEmail.php:191 src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:151
 msgid "Start Date"
 msgstr "开始日期"
 
@@ -12417,7 +12602,7 @@ msgstr "开始安装"
 msgid "Start the queue worker shown in Tools > Background Processing. On shared hosting, use the combined `smliser cron` command instead."
 msgstr "启动“工具 > 后台处理”中显示的队列工作进程。在共享主机上，请改用组合命令 `smliser cron`。"
 
-#: themes/default/templates/pages/client/app-license.php:66 themes/default/templates/pages/client/license.php:60
+#: templates/admin/contents/license/view.php:509 themes/default/templates/pages/client/app-license.php:66 themes/default/templates/pages/client/license.php:60
 msgid "Starts"
 msgstr "开始"
 
@@ -12425,16 +12610,12 @@ msgstr "开始"
 msgid "State"
 msgstr "状态"
 
-#: templates/admin/contents/license/view.php:114
-msgid "Statistics"
-msgstr "统计"
-
 #: src/Admin/ContentHandlers/AccessControlPage.php:242 src/Admin/ContentHandlers/AccessControlPage.php:384 src/Admin/ContentHandlers/AccessControlPage.php:519 src/Admin/ContentHandlers/AccessControlPage.php:685
-#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:399 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/owners.php:55
-#: templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59 templates/admin/contents/options/email/templates.php:100
-#: templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144 themes/default/templates/pages/client/app-license.php:129
-#: themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:347 themes/default/templates/pages/client/app.php:373 themes/default/templates/pages/client/licenses.php:41
-#: themes/default/templates/pages/client/organizations.php:75
+#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:463 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/owners.php:55
+#: templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59 templates/admin/contents/license/view.php:505
+#: templates/admin/contents/options/email/templates.php:100 templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144
+#: themes/default/templates/pages/client/app-license.php:129 themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:347 themes/default/templates/pages/client/app.php:373
+#: themes/default/templates/pages/client/licenses.php:41 themes/default/templates/pages/client/organizations.php:75
 msgid "Status"
 msgstr "状态"
 
@@ -12447,7 +12628,7 @@ msgstr "状态已经是“%s”。"
 msgid "Status refreshed."
 msgstr "状态已刷新。"
 
-#: templates/admin/contents/license/purchase-request.php:56 templates/admin/contents/license/view.php:109
+#: templates/admin/contents/license/purchase-request.php:56
 msgid "Status:"
 msgstr "状态："
 
@@ -13146,7 +13327,7 @@ msgstr "slug 为“%2$s”的%1$s不存在"
 msgid "The API key could not be verified."
 msgstr "无法验证 API 密钥。"
 
-#: src/Admin/ContentHandlers/LicensePage.php:381
+#: src/Admin/ContentHandlers/LicensePage.php:445
 msgid "The ID a client activates the license with, together with the license key. Leave empty to generate one."
 msgstr "客户端与许可证密钥一起用于激活许可证的 ID。留空则自动生成。"
 
@@ -13405,6 +13586,12 @@ msgstr "要列出的应用状态：active、deactivated、suspended 或 trash。
 msgid "The app stays yours until %s accepts."
 msgstr "在 %s 接受之前，应用仍归您所有。"
 
+#. translators: %s: app type and slug, such as wpplugin/my-plugin.
+#: templates/admin/contents/license/view.php:455
+#, php-format
+msgid "The app this license names (%s) no longer exists."
+msgstr "此许可证指定的应用（%s）已不存在。"
+
 #: src/Monetization/LicensingService.php:98
 msgid "The app this pricing tier belongs to does not exist."
 msgstr "此定价层级所属的应用不存在。"
@@ -13617,7 +13804,7 @@ msgid "The binary file cache cannot be used (%s). Make the cache directory writa
 msgstr "无法使用二进制文件缓存（%s）。请让缓存目录可写，或在安装后选择其他缓存。"
 
 #. translators: %s: the reason, e.g. "The cache directory is not writable: /path".
-#: src/Console/Commands/Installer.php:425
+#: src/Console/Commands/Installer.php:428
 #, php-format
 msgid "The binary file cache could not be used (%s). The in-memory cache stays in use: choose a persistent cache later with \"php smliser cache use-adapter\"."
 msgstr "无法使用二进制文件缓存（%s）。仍在使用内存缓存：稍后可使用“php smliser cache use-adapter”选择持久缓存。"
@@ -13723,7 +13910,7 @@ msgid "The database file could not be created or opened. Make sure the database 
 msgstr "无法创建或打开数据库文件。请确保数据库文件夹存在且 Web 服务器可写。"
 
 #. translators: 1: database driver from .env, e.g. sqlite. 2: PHP extension names.
-#: src/Environment.php:292
+#: src/Environment.php:291
 #, php-format
 msgid "The database in .env (%1$s) needs the PHP extension %2$s, which is not loaded. Enable it in your PHP configuration or hosting control panel."
 msgstr ".env 中的数据库（%1$s）需要 PHP 扩展 %2$s，但它未加载。请在 PHP 配置或主机控制面板中启用它。"
@@ -14079,7 +14266,7 @@ msgid "The invitation payload is incomplete."
 msgstr "邀请数据不完整。"
 
 #. translators: 1: the value given with --lang, 2: comma-separated locale codes, e.g. "en_US, fr_FR".
-#: src/Console/Commands/Installer.php:351
+#: src/Console/Commands/Installer.php:354
 #, php-format
 msgid "The language \"%1$s\" is not installed. Use one of: %2$s."
 msgstr "未安装语言“%1$s”。请使用以下之一：%2$s。"
@@ -14094,7 +14281,7 @@ msgstr "未安装语言“%s”。"
 msgid "The language of the dashboards, the pages of this site and the emails sent to you."
 msgstr "仪表板、本站页面以及发送给您的电子邮件所使用的语言。"
 
-#: src/Console/Commands/Installer.php:130
+#: src/Console/Commands/Installer.php:131
 msgid "The language of the installation, e.g. fr_FR. Saved as the site language (run)"
 msgstr "安装语言，例如 fr_FR。保存为站点语言（run）"
 
@@ -14126,6 +14313,13 @@ msgstr "无法保存许可证。"
 msgid "The license does not exist."
 msgstr "许可证不存在。"
 
+#. translators: %s: number of days until the license expires.
+#: src/Admin/ContentHandlers/LicensePage.php:249
+#, php-format
+msgid "The license expires in %s day."
+msgid_plural "The license expires in %s days."
+msgstr[0] "许可证将在 %s 天后过期。"
+
 #: themes/default/templates/pages/client/app-license.php:84
 msgid "The license holder deactivated this license. It works again only once you reactivate it."
 msgstr "许可证持有人已停用此许可证。只有在您重新激活后它才会再次生效。"
@@ -14147,7 +14341,7 @@ msgstr "许可证已停用。需由其所有者处理。"
 msgid "The license is deactivated. It is refused on every site until the app's owner or an administrator reactivates it."
 msgstr "许可证已停用。在应用所有者或管理员重新激活之前，它会在所有站点上被拒绝。"
 
-#: src/Admin/ContentHandlers/LicensePage.php:367
+#: src/Admin/ContentHandlers/LicensePage.php:431
 msgid "The license is delivered to this address. A registered user with this verified address is linked to the license."
 msgstr "许可证将发送到此地址。使用此已验证地址的注册用户会关联到该许可证。"
 
@@ -15150,7 +15344,7 @@ msgstr "安装期间站点处于维护状态。"
 msgid "The site is open"
 msgstr "站点已开放"
 
-#: src/Console/Commands/Installer.php:455
+#: src/Console/Commands/Installer.php:458
 msgid "The site language could not be saved. Choose it later in the admin settings (General)."
 msgstr "无法保存站点语言。请稍后在管理设置（常规）中选择。"
 
@@ -15949,6 +16143,10 @@ msgstr "此许可证已停用，并在所有站点上被拒绝。只有应用所
 msgid "This license is deactivated, so it is refused on every site. Only the app's owner or an administrator can reactivate it: contact them if it was deactivated by mistake or once the key is safe again."
 msgstr "此许可证已停用，因此在所有站点上都会被拒绝。只有应用所有者或管理员可以重新激活它：如果是误停用，或密钥重新安全后，请联系他们。"
 
+#: templates/admin/contents/license/view.php:457
+msgid "This license is not issued to an app, so it cannot be activated."
+msgstr "此许可证未签发给任何应用，因此无法激活。"
+
 #: src/Monetization/DownloadToken.php:405
 msgid "This license must be issued to a hosted application first."
 msgstr "此许可证必须先签发给一个托管应用。"
@@ -16179,7 +16377,7 @@ msgstr "等待 SMTP 服务器响应超时。"
 msgid "Timezone"
 msgstr "时区"
 
-#: src/Email/Templates/Apps/AppTransferEmail.php:132 themes/default/templates/pages/client/transfers.php:54 themes/default/templates/pages/client/transfers.php:109
+#: src/Email/Templates/Apps/AppTransferEmail.php:132 templates/admin/contents/license/logs.php:203 themes/default/templates/pages/client/transfers.php:54 themes/default/templates/pages/client/transfers.php:109
 msgid "To"
 msgstr "接收方"
 
@@ -16235,7 +16433,7 @@ msgstr "切换主题"
 msgid "Toggle toolbar"
 msgstr "显示/隐藏工具栏"
 
-#: templates/admin/contents/license/view.php:194
+#: templates/admin/contents/license/view.php:416
 msgid "Toggle visibility"
 msgstr "显示/隐藏"
 
@@ -16308,17 +16506,9 @@ msgstr "总访问量"
 msgid "Total Client Access"
 msgstr "客户端总访问量"
 
-#: templates/admin/contents/license/view.php:116
-msgid "Total Domains Activated:"
-msgstr "已激活域名总数："
-
 #: src/Analytics/AppStatsSummary.php:117 templates/admin/contents/index.php:314
 msgid "Total Downloads"
 msgstr "总下载量"
-
-#: templates/admin/contents/license/view.php:117
-msgid "Total Logs:"
-msgstr "日志总数："
 
 #: templates/admin/contents/options/cache/stats.php:156 assets/js/admin/cache-stats.js:154
 msgid "Total Requests"
@@ -16436,8 +16626,8 @@ msgstr "您账户的 %s 双重身份验证已开启。"
 
 #: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:148 src/Email/Templates/Apps/AppPublishedEmail.php:70 src/Email/Templates/Apps/AppPublishedEmail.php:192 src/Email/Templates/Apps/AppStatusChangedEmail.php:89
 #: src/Email/Templates/Apps/AppStatusChangedEmail.php:199 src/Email/Templates/Apps/AppTransferEmail.php:130 src/Email/Templates/Apps/AppUpdatedEmail.php:74 src/Email/Templates/Apps/AppUpdatedEmail.php:195
-#: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/owners.php:54 themes/default/templates/pages/client/app-new.php:21
-#: themes/default/templates/pages/repository/app.php:115 assets/js/admin/json-editor.js:926
+#: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/owners.php:54 templates/admin/contents/license/view.php:467
+#: themes/default/templates/pages/client/app-new.php:21 themes/default/templates/pages/repository/app.php:115 assets/js/admin/json-editor.js:926
 msgid "Type"
 msgstr "类型"
 
@@ -16757,6 +16947,10 @@ msgstr "未知类型"
 #: src/Environments/Application/Health/SystemHealth.php:655
 msgid "Unknown: no PHP command-line binary was found to check"
 msgstr "未知：未找到可用于检查的 PHP 命令行程序"
+
+#: templates/admin/contents/license/view.php:518
+msgid "Unlimited"
+msgstr "无限制"
 
 #: themes/default/templates/partials/repository/pricing.php:26
 msgid "Unlimited sites"
@@ -17210,10 +17404,6 @@ msgstr "在创建许可证且未指定值时使用。"
 msgid "User"
 msgstr "用户"
 
-#: templates/admin/contents/license/logs.php:42
-msgid "User Agent"
-msgstr "用户代理"
-
 #: src/Exceptions/AbstractErrorHandler.php:792
 msgid "User Deprecated"
 msgstr "用户弃用"
@@ -17293,6 +17483,10 @@ msgstr "有效"
 msgid "Valid JSON"
 msgstr "有效的 JSON"
 
+#: templates/admin/contents/license/view.php:244
+msgid "Valid until"
+msgstr "有效期至"
+
 #: src/Core/PhpRequirements.php:329
 msgid "Validates email addresses, URLs, IP addresses and numbers."
 msgstr "验证电子邮件地址、URL、IP 地址和数字。"
@@ -17362,8 +17556,9 @@ msgstr "请验证您的邮箱地址，%s。验证后，使用该邮箱购买的�
 msgid "Verify your sign-in"
 msgstr "验证您的登录"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:615 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/repository/index.php:147
-#: templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app-new.php:36 themes/default/templates/pages/client/app.php:56 themes/default/templates/pages/repository/app.php:118
+#: src/Admin/ContentHandlers/RepositoryPage.php:615 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/license/view.php:476
+#: templates/admin/contents/repository/index.php:147 templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app-new.php:36 themes/default/templates/pages/client/app.php:56
+#: themes/default/templates/pages/repository/app.php:118
 msgid "Version"
 msgstr "版本"
 
@@ -17508,13 +17703,20 @@ msgstr "查看活动日志"
 msgid "View App"
 msgstr "查看应用"
 
-#: src/Admin/ContentHandlers/LicensePage.php:509 templates/admin/contents/license/form.php:23 templates/admin/contents/license/logs.php:62
+#: src/Admin/ContentHandlers/LicensePage.php:573 templates/admin/contents/license/form.php:23
 msgid "View License"
 msgstr "查看许可证"
 
 #: src/Sitemap/SitemapPage.php:65
 msgid "View XML"
 msgstr "查看 XML"
+
+#. translators: %s: number of log entries.
+#: templates/admin/contents/license/view.php:175
+#, php-format
+msgid "View all %s entry"
+msgid_plural "View all %s entries"
+msgstr[0] "查看全部 %s 条记录"
 
 #: src/Security/Permission/Capability.php:74
 msgid "View analytics data"
@@ -17528,13 +17730,9 @@ msgstr "查看错误"
 msgid "View image"
 msgstr "查看图片"
 
-#: templates/admin/contents/license/form.php:24
+#: templates/admin/contents/license/form.php:24 templates/admin/contents/license/logs.php:138
 msgid "View license"
 msgstr "查看许可证"
-
-#: templates/admin/contents/license/view.php:32
-msgid "View logs for this license"
-msgstr "查看此许可证的日志"
 
 #: assets/js/admin/modules.js:956
 msgid "View on the marketplace"
@@ -17652,9 +17850,13 @@ msgstr "Web 请求最多只能运行 %d 秒（max_execution_time），且无法�
 msgid "Web requests may only use %d MB of memory (memory_limit) and the limit cannot be raised; updating from the web needs %d MB."
 msgstr "Web 请求最多只能使用 %d MB 内存（memory_limit），且无法提高该限制；从 Web 更新需要 %d MB。"
 
-#: templates/admin/contents/index.php:186 templates/admin/contents/license/logs.php:46
+#: templates/admin/contents/index.php:186 templates/admin/contents/license/logs.php:60
 msgid "Website"
 msgstr "网站"
+
+#: templates/admin/contents/license/logs.php:168
+msgid "Website, IP address, user agent or comment"
+msgstr "网站、IP 地址、用户代理或备注"
 
 #: src/Background/BackgroundClientTranslations.php:77
 msgid "Wednesday"
@@ -17739,6 +17941,10 @@ msgstr "买家在商店中购买此层级的地方。"
 #: src/Admin/ContentHandlers/OptionsPage.php:486
 msgid "Where notifications go, and the address customers see."
 msgstr "通知发送到哪里，以及客户看到的地址。"
+
+#: templates/admin/contents/license/view.php:384
+msgid "Whether this license can be used now"
+msgstr "此许可证当前是否可用"
 
 #: src/Environments/Application/Installation/InstallerPage.php:125
 msgid "While you install, visitors see a short “setting things up” notice."
@@ -18244,7 +18450,7 @@ msgstr "您的安装会话已过期。请输入安装令牌以继续。"
 msgid "Your language"
 msgstr "您的语言"
 
-#: src/Console/Commands/Installer.php:1324
+#: src/Console/Commands/Installer.php:1335
 msgid "Your language could not be saved to your account. Choose it later in your preferences."
 msgstr "无法将语言保存到您的账户。请稍后在偏好设置中选择。"
 
@@ -18499,7 +18705,7 @@ msgid "and %s more artifact"
 msgid_plural "and %s more artifacts"
 msgstr[0] "以及另外 %s 个构件"
 
-#: src/Console/Commands/Installer.php:131
+#: src/Console/Commands/Installer.php:132
 msgid "and as the administrator's language. Without it, run asks when translations are installed;"
 msgstr "以及管理员的语言。不指定时，如果已安装翻译，run 会进行询问；"
 
@@ -18609,7 +18815,7 @@ msgstr "不存在"
 msgid "edit"
 msgstr "编辑"
 
-#: src/Admin/ContentHandlers/LicensePage.php:456 templates/admin/contents/repository/monetization.php:189
+#: src/Admin/ContentHandlers/LicensePage.php:520 templates/admin/contents/repository/monetization.php:189
 msgid "example: feature1, feature2, feature3"
 msgstr "示例：功能1, 功能2, 功能3"
 
@@ -18637,6 +18843,20 @@ msgstr "命中 ·"
 msgid "https://api.example.com/data.json"
 msgstr "https://api.example.com/data.json"
 
+#. translators: %s: number of days.
+#: templates/admin/contents/license/view.php:86
+#, php-format
+msgid "in %s day"
+msgid_plural "in %s days"
+msgstr[0] "%s 天后"
+
+#. translators: %s: number of hours.
+#: templates/admin/contents/license/view.php:84
+#, php-format
+msgid "in %s hour"
+msgid_plural "in %s hours"
+msgstr[0] "%s 小时后"
+
 #: templates/admin/contents/repository/view.php:184
 msgid "in the last 30 days"
 msgstr "最近 30 天"
@@ -18653,31 +18873,40 @@ msgstr "是内置类型"
 msgid "is a built-in type with a default value"
 msgstr "是带有默认值的内置类型"
 
+#: templates/admin/contents/license/view.php:91
+msgid "just now"
+msgstr "刚刚"
+
 #: src/HostedApps/Storage/DirectoryAppStorage.php:904
 msgid "leads outside the app"
 msgstr "指向应用之外"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:320 src/ClientDashboard/ContentHandlers/LicensesPage.php:222
+#: src/Admin/LicenseLogQuery.php:71 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:320 src/ClientDashboard/ContentHandlers/LicensesPage.php:222
 msgctxt "license event"
 msgid "Activated"
 msgstr "已激活"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:321
+#: src/Admin/LicenseLogQuery.php:73 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:321
 msgctxt "license event"
 msgid "Deactivated"
 msgstr "已停用"
+
+#: src/Admin/LicenseLogQuery.php:76
+msgctxt "license event"
+msgid "Download token issued"
+msgstr "已签发下载令牌"
 
 #: src/ClientDashboard/ContentHandlers/LicensesPage.php:224
 msgctxt "license event"
 msgid "License deactivated"
 msgstr "许可证已停用"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:322
+#: src/Admin/LicenseLogQuery.php:74 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:322
 msgctxt "license event"
 msgid "Site removed"
 msgstr "站点已移除"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:324
+#: src/Admin/LicenseLogQuery.php:75 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:324
 msgctxt "license event"
 msgid "Status changed"
 msgstr "状态已更改"
@@ -18687,7 +18916,7 @@ msgctxt "license event"
 msgid "Uninstalled"
 msgstr "已卸载"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:323
+#: src/Admin/LicenseLogQuery.php:72 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:323
 msgctxt "license event"
 msgid "Verified"
 msgstr "已验证"
@@ -18766,7 +18995,7 @@ msgstr "pdftoppm 耗时超过 %d 秒。"
 msgid "pdftoppm wrote no pages."
 msgstr "pdftoppm 未生成任何页面。"
 
-#: src/Console/Commands/Installer.php:132
+#: src/Console/Commands/Installer.php:133
 msgid "pressing Enter keeps English and leaves the site language on automatic."
 msgstr "按 Enter 将保留英语，并将站点语言保持为自动。"
 
@@ -18867,6 +19096,10 @@ msgstr "v%s · PHP %s"
 #: templates/admin/contents/license/index.php:98 templates/admin/contents/license/search.php:77 templates/admin/contents/repository/index.php:162 templates/admin/contents/repository/search.php:80
 msgid "view"
 msgstr "查看"
+
+#: templates/admin/contents/license/view.php:82
+msgid "within the hour"
+msgstr "一小时内"
 
 #: src/ClientDashboard/ContentHandlers/TransfersPage.php:170
 msgid "yourself"

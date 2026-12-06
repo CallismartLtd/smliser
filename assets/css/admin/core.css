@@ -2954,3 +2954,246 @@ textarea[data-support-report-text] {
     color: var( --dashboard-text );
     overflow-wrap: anywhere;
 }
+
+/*
+|--------------------------------------------------------------
+| License page and license activity log
+|--------------------------------------------------------------
+*/
+.smliser-license-overview_comment {
+    margin-inline-start: 6px;
+}
+
+.smliser-license-overview_agent {
+    max-width: 320px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.smliser-license-overview_row-actions {
+    text-align: end;
+    white-space: nowrap;
+}
+
+.smliser-license-overview_ok {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 14px 16px;
+    color: var( --dashboard-success-text );
+}
+
+.smliser-license-overview_alerts {
+    list-style: none;
+    margin: 0;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.smliser-license-overview_alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var( --dashboard-radius );
+    font-size: var( --dashboard-font-size-sm );
+    background: var( --dashboard-warning-bg );
+    color: var( --dashboard-warning-text );
+}
+
+.smliser-license-overview_alert.is-error {
+    background: var( --dashboard-danger-bg );
+    color: var( --dashboard-danger-text );
+}
+
+.smliser-license-overview_alert .ti {
+    flex: none;
+    margin-top: 2px;
+}
+
+.smliser-license-overview .smliser-license-obfuscation {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.smliser-log-filters {
+    display: grid;
+    grid-template-columns: repeat( auto-fill, minmax( 150px, 1fr ) );
+    gap: 12px;
+    align-items: end;
+    padding: 14px 16px;
+}
+
+.smliser-log-filters_field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    font-size: var( --dashboard-font-size-sm );
+    color: var( --dashboard-text-muted );
+}
+
+.smliser-log-filters_field--wide {
+    grid-column: span 2;
+}
+
+.smliser-log-filters_field input,
+.smliser-log-filters_field select {
+    width: 100%;
+    min-width: 0;
+    height: var( --dashboard-control-height, 36px );
+    padding: 0 10px;
+    border: 1px solid var( --dashboard-border );
+    border-radius: var( --dashboard-radius );
+    background: var( --dashboard-surface );
+    color: var( --dashboard-text );
+    font: inherit;
+    font-size: var( --dashboard-font-size );
+    box-sizing: border-box;
+}
+
+.smliser-log-filters_field input:focus,
+.smliser-log-filters_field select:focus {
+    outline: none;
+    border-color: var( --dashboard-accent );
+    box-shadow: var( --dashboard-focus-ring );
+}
+
+.smliser-log-filters_submit .smliser-btn {
+    width: 100%;
+    justify-content: center;
+}
+
+.smliser-log-filters_events {
+    margin: 0;
+    padding: 0 16px 14px;
+}
+
+.smliser-log-filters_events a {
+    text-decoration: none;
+}
+
+.smliser-license-log_scroll {
+    overflow-x: auto;
+}
+
+.smliser-license-log_table th {
+    white-space: nowrap;
+}
+
+.smliser-license-log_table tbody tr {
+    border-top: 1px solid var( --dashboard-border );
+}
+
+.smliser-license-log_table tbody tr:hover {
+    background: var( --dashboard-hover-bg );
+}
+
+.smliser-license-log_date,
+.smliser-license-log_num {
+    white-space: nowrap;
+}
+
+.smliser-license-log_num {
+    text-align: end;
+}
+
+.smliser-license-log_details {
+    min-width: 220px;
+    max-width: 360px;
+}
+
+.smliser-license-log_details span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.smliser-license-log_narrow {
+    margin-inline-start: 4px;
+    color: var( --dashboard-text-subtle );
+}
+
+.smliser-sort-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.smliser-sort-link .ti {
+    opacity: 0.45;
+}
+
+.smliser-sort-link:hover,
+.smliser-sort-link.is-sorted {
+    color: var( --dashboard-accent );
+}
+
+.smliser-sort-link.is-sorted .ti {
+    opacity: 1;
+}
+
+.smliser-sort-link:focus-visible {
+    outline: 2px solid var( --dashboard-accent );
+    outline-offset: 2px;
+    border-radius: var( --dashboard-radius-sm );
+}
+
+@media ( max-width: 600px ) {
+    .smliser-log-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .smliser-log-filters_field--wide,
+    .smliser-log-filters_submit {
+        grid-column: 1 / -1;
+    }
+}
+
+.smliser-license-overview table.smliser-all-license-domains {
+    display: table;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.smliser-license-overview_key {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 16px 4px;
+}
+
+.smliser-license-overview_key-label {
+    color: var( --dashboard-text-muted );
+    font-size: var( --dashboard-font-size-sm );
+}
+
+.smliser-license-overview_key .smliser-license-obfuscation_data {
+    flex: 1;
+    min-width: 0;
+}
+
+.smliser-license-overview_key .smliser-license-input input[type="text"].smliser-license-text {
+    width: 100% !important;
+}
+
+.smliser-license-overview_key .smliser-license-input {
+    min-width: 0;
+}
+
+.smliser-license-log_table code {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}

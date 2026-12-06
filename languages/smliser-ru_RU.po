@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-06 00:46+0000\n"
+"POT-Creation-Date: 2026-12-06 12:43+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Русский (Россия)\n"
 "Language: ru_RU\n"
@@ -36,10 +36,6 @@ msgstr " Теперь она отображает публичные стран�
 #: src/Admin/ActionHandlers/ExtensionManagement.php:331
 msgid " It was not enabled: "
 msgstr " Оно не было включено: "
-
-#: templates/admin/contents/license/logs.php:66
-msgid " Item"
-msgstr " Элемент"
 
 #: templates/admin/contents/system/signing-key.php:28
 #, php-format
@@ -289,6 +285,17 @@ msgstr "%1$s содержит %2$s, но это не артефакт этого
 #, php-format
 msgid "%1$s needs %2$s"
 msgstr "для %1$s нужно %2$s"
+
+#. translators: 1: sites activated, 2: sites allowed.
+#: templates/admin/contents/license/view.php:152
+#, php-format
+msgid "%1$s of %2$s"
+msgstr "%1$s из %2$s"
+
+#: templates/admin/contents/license/view.php:173
+#, php-format
+msgid "%1$s of %2$s used"
+msgstr "Занято %1$s из %2$s"
 
 #. translators: 1: app, 2: opening <strong> tag, 3: closing <strong> tag
 #: src/Environments/Application/Installation/InstallerPage.php:208
@@ -615,6 +622,15 @@ msgstr "Не удалось добавить %s. Попробуйте ещё р�
 msgid "%s could not be read for verification."
 msgstr "Не удалось прочитать %s для проверки."
 
+#. translators: %s: number of days.
+#: templates/admin/contents/license/view.php:97
+#, php-format
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] "%s день назад"
+msgstr[1] "%s дня назад"
+msgstr[2] "%s дней назад"
+
 #: src/Security/RequestController.php:178
 #, php-format
 msgid "%s deleted successfully."
@@ -650,6 +666,15 @@ msgstr "Письмо «%s» отключено."
 msgid "%s email has been enabled."
 msgstr "Письмо «%s» включено."
 
+#. translators: %s: number of log entries.
+#: templates/admin/contents/license/logs.php:112
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s запись"
+msgstr[1] "%s записи"
+msgstr[2] "%s записей"
+
 #: src/Environments/Application/Health/SystemHealth.php:991
 #, php-format
 msgid "%s exists but is not readable."
@@ -675,6 +700,15 @@ msgstr "%s загружен на этот сервер, но ещё не нас�
 #, php-format
 msgid "%s has no checksums file (accepted: --trust-unsigned). SHA-256 %s."
 msgstr "У %s нет файла контрольных сумм (принято: --trust-unsigned). SHA-256 %s."
+
+#. translators: %s: number of hours.
+#: templates/admin/contents/license/view.php:95
+#, php-format
+msgid "%s hour ago"
+msgid_plural "%s hours ago"
+msgstr[0] "%s час назад"
+msgstr[1] "%s часа назад"
+msgstr[2] "%s часов назад"
 
 #. translators: %s: number of downloads.
 #: templates/admin/contents/repository/view.php:114
@@ -836,6 +870,21 @@ msgstr "%s подтверждён."
 msgid "%s matches its published SHA-256 %s."
 msgstr "%s совпадает с опубликованным SHA-256 %s."
 
+#. translators: %s: number of minutes.
+#: templates/admin/contents/license/view.php:93
+#, php-format
+msgid "%s minute ago"
+msgid_plural "%s minutes ago"
+msgstr[0] "%s минуту назад"
+msgstr[1] "%s минуты назад"
+msgstr[2] "%s минут назад"
+
+#. translators: %s: duration in milliseconds.
+#: templates/admin/contents/license/logs.php:99
+#, php-format
+msgid "%s ms"
+msgstr "%s мс"
+
 #: src/Environments/Application/Update/UpdateServer.php:529
 #, php-format
 msgid "%s needs a download token, which this installation cannot send yet."
@@ -871,6 +920,12 @@ msgstr "%s требует %s при первой загрузке."
 msgid "%s runs background work; it last ran %s ago."
 msgstr "%s выполняет фоновую работу; последний запуск %s назад."
 
+#. translators: %s: duration in seconds.
+#: templates/admin/contents/license/logs.php:103
+#, php-format
+msgid "%s s"
+msgstr "%s с"
+
 #: src/Security/RequestController.php:95
 #, php-format
 msgid "%s saved successfully."
@@ -891,6 +946,15 @@ msgstr "Настройки %s успешно сохранены."
 #, php-format
 msgid "%s site(s)"
 msgstr "Сайтов: %s"
+
+#. translators: %s: number of site slots left.
+#: templates/admin/contents/license/view.php:157
+#, php-format
+msgid "%s slot left"
+msgid_plural "%s slots left"
+msgstr[0] "Остался %s слот"
+msgstr[1] "Осталось %s слота"
+msgstr[2] "Осталось %s слотов"
 
 #: src/HostedApps/HostingController.php:936
 #, php-format
@@ -1537,7 +1601,7 @@ msgstr "Требуется действие:"
 msgid "Action completed!"
 msgstr "Действие выполнено!"
 
-#: templates/admin/contents/options/email/templates.php:101
+#: templates/admin/contents/license/view.php:356 templates/admin/contents/options/email/templates.php:101
 msgid "Actions"
 msgstr "Действия"
 
@@ -1557,6 +1621,10 @@ msgstr "Активируйте лицензии, проверяйте обнов
 msgid "Activate this package after installing?"
 msgstr "Активировать этот пакет после установки?"
 
+#: templates/admin/contents/license/view.php:355
+msgid "Activated"
+msgstr "Активирована"
+
 #. translators: %s: the date the site was activated.
 #. translators: %s: date and time the license was activated on the site.
 #: themes/default/templates/pages/client/app-license.php:104 themes/default/templates/pages/client/license.php:156
@@ -1568,11 +1636,7 @@ msgstr "Активирован %s"
 msgid "Activated Domain"
 msgstr "Активированный домен"
 
-#: templates/admin/contents/license/view.php:211
-msgid "Activated on"
-msgstr "Активирован"
-
-#: themes/default/templates/pages/client/app-license.php:88 themes/default/templates/pages/client/license.php:142 themes/default/templates/pages/client/licenses.php:120
+#: templates/admin/contents/license/view.php:344 themes/default/templates/pages/client/app-license.php:88 themes/default/templates/pages/client/license.php:142 themes/default/templates/pages/client/licenses.php:120
 msgid "Activated sites"
 msgstr "Активированные сайты"
 
@@ -1612,13 +1676,27 @@ msgstr "Активная тема"
 msgid "Active installs"
 msgstr "Активные установки"
 
-#: templates/admin/contents/repository/view.php:339 themes/default/templates/pages/client/app-license.php:150
+#: templates/admin/contents/license/view.php:250 templates/admin/contents/repository/view.php:339 themes/default/templates/pages/client/app-license.php:150
 msgid "Activity"
 msgstr "Активность"
 
-#: src/Admin/ContentHandlers/LicensePage.php:485 templates/admin/contents/license/index.php:34 templates/admin/contents/license/search.php:33
+#: src/Admin/ContentHandlers/LicensePage.php:549 templates/admin/contents/license/index.php:34 templates/admin/contents/license/search.php:33
 msgid "Activity Logs"
 msgstr "Журналы активности"
+
+#: templates/admin/contents/license/view.php:319
+msgid "Activity by kind"
+msgstr "Активность по типам"
+
+#: templates/admin/contents/license/view.php:220 templates/admin/contents/license/view.php:285
+msgid "Activity log"
+msgstr "Журнал активности"
+
+#. translators: %d: license ID.
+#: templates/admin/contents/license/logs.php:108
+#, php-format
+msgid "Activity of license #%d"
+msgstr "Активность лицензии #%d"
 
 #: src/Cache/CacheRequestController.php:159 src/Cache/CacheRequestController.php:322
 msgid "Adapter ID is required."
@@ -1638,7 +1716,7 @@ msgstr "Добавить %s"
 msgid "Add Artifact"
 msgstr "Добавить артефакт"
 
-#: src/Admin/ContentHandlers/LicensePage.php:479 src/Admin/ContentHandlers/RepositoryPage.php:736 src/Admin/ContentHandlers/RepositoryPage.php:827 templates/admin/contents/license/index.php:27
+#: src/Admin/ContentHandlers/LicensePage.php:543 src/Admin/ContentHandlers/RepositoryPage.php:736 src/Admin/ContentHandlers/RepositoryPage.php:827 templates/admin/contents/license/index.php:27
 #: templates/admin/contents/license/search.php:26
 msgid "Add New"
 msgstr "Добавить"
@@ -1687,7 +1765,7 @@ msgstr "Добавление участников в организации"
 msgid "Add new artifact"
 msgstr "Добавить новый артефакт"
 
-#: src/Admin/ContentHandlers/LicensePage.php:291
+#: src/Admin/ContentHandlers/LicensePage.php:355
 msgid "Add new license"
 msgstr "Добавить новую лицензию"
 
@@ -1765,7 +1843,7 @@ msgstr "Учётная запись администратора создана.
 msgid "Advanced"
 msgstr "Дополнительно"
 
-#: templates/admin/contents/license/view.php:216 assets/js/modal.js:996
+#: assets/js/modal.js:996
 msgid "Alert"
 msgstr "Оповещение"
 
@@ -1773,8 +1851,8 @@ msgstr "Оповещение"
 msgid "Algorithm"
 msgstr "Алгоритм"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21
-#: themes/default/templates/partials/repository/toolbar.php:26
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/license/logs.php:224 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31
+#: themes/default/templates/pages/documentation.php:21 themes/default/templates/partials/repository/toolbar.php:26
 msgid "All"
 msgstr "Все"
 
@@ -1827,11 +1905,11 @@ msgstr "Все загрузки"
 msgid "All entries live"
 msgstr "Все записи действительны"
 
-#: templates/admin/contents/license/logs.php:52
-msgid "All license activation tasks will appear here."
-msgstr "Здесь появятся все задачи активации лицензий."
+#: templates/admin/contents/license/logs.php:179
+msgid "All events"
+msgstr "Все события"
 
-#: src/Admin/ContentHandlers/LicensePage.php:530
+#: src/Admin/ContentHandlers/LicensePage.php:594 templates/admin/contents/license/logs.php:141
 msgid "All licenses"
 msgstr "Все лицензии"
 
@@ -1842,10 +1920,6 @@ msgstr "Здесь появятся все лицензии"
 #: src/Admin/ContentHandlers/BulkMessagePage.php:187
 msgid "All messages"
 msgstr "Все сообщения"
-
-#: templates/admin/contents/license/logs.php:37
-msgid "All recent license activities will appear here."
-msgstr "Здесь появится вся недавняя активность лицензий."
 
 #: src/Environments/Application/Health/SystemHealth.php:493 templates/admin/contents/system/updates.php:94
 msgid "All releases"
@@ -2113,10 +2187,6 @@ msgstr "Любая база данных"
 msgid "App"
 msgstr "Приложение"
 
-#: templates/admin/contents/license/view.php:124
-msgid "App Attribute:"
-msgstr "Атрибут приложения:"
-
 #: templates/admin/contents/repository/index.php:145 templates/admin/contents/repository/search.php:46
 msgid "App Author"
 msgstr "Автор приложения"
@@ -2128,10 +2198,6 @@ msgstr "Токены загрузки приложений"
 #: templates/admin/contents/repository/view.php:436
 msgid "App ID"
 msgstr "ID приложения"
-
-#: templates/admin/contents/license/view.php:146
-msgid "App Info"
-msgstr "Сведения о приложении"
 
 #: src/Schema/Definitions/AppMetaSchema.php:27
 msgid "App Meta"
@@ -2292,7 +2358,8 @@ msgstr "Требуется имя автора приложения."
 msgid "Application name is required."
 msgstr "Требуется название приложения."
 
-#: templates/admin/contents/broadcasts/index.php:38 templates/admin/contents/license/index.php:63 templates/admin/contents/repository/index.php:131 assets/js/admin/maintenance.js:49
+#: templates/admin/contents/broadcasts/index.php:38 templates/admin/contents/license/index.php:63 templates/admin/contents/license/logs.php:217 templates/admin/contents/repository/index.php:131
+#: assets/js/admin/maintenance.js:49
 msgid "Apply"
 msgstr "Применить"
 
@@ -2606,7 +2673,7 @@ msgstr "Автоматически (язык браузера)"
 msgid "Automatic (site default)"
 msgstr "Автоматически (язык сайта по умолчанию)"
 
-#: src/Admin/ContentHandlers/LicensePage.php:407
+#: src/Admin/ContentHandlers/LicensePage.php:471
 msgid "Automatic Calculation"
 msgstr "Автоматический подсчёт"
 
@@ -2710,6 +2777,10 @@ msgstr "Ожидает рассмотрения"
 #: templates/admin/contents/options/email/editor.php:78
 msgid "Back to Email Templates"
 msgstr "Назад к шаблонам писем"
+
+#: templates/admin/contents/license/view.php:46
+msgid "Back to licenses"
+msgstr "Назад к лицензиям"
 
 #: themes/default/templates/pages/auth/forgot-password.php:25 themes/default/templates/pages/auth/reset-password.php:41
 msgid "Back to sign in"
@@ -2955,7 +3026,7 @@ msgstr "Статистика кэша"
 msgid "Cache adapters"
 msgstr "Адаптеры кеша"
 
-#: src/Console/Commands/Installer.php:418
+#: src/Console/Commands/Installer.php:421
 msgid "Cache set to the binary file cache: tokens and brute-force counters persist between requests."
 msgstr "Выбран кеш в двоичном файле: токены и счётчики перебора сохраняются между запросами."
 
@@ -3176,6 +3247,10 @@ msgstr "Проверка файлов приложения…"
 msgid "Checkout URL"
 msgstr "URL оформления заказа"
 
+#: templates/admin/contents/license/view.php:383
+msgid "Checks"
+msgstr "Проверки"
+
 #: templates/admin/contents/modules/extensions.php:52 templates/admin/contents/modules/themes.php:54
 msgid "Checksums (.sha256)"
 msgstr "Контрольные суммы (.sha256)"
@@ -3273,7 +3348,7 @@ msgstr "Выберите тип приложения, которое хотит�
 msgid "Choose the extension package (.zip) to upload."
 msgstr "Выберите пакет расширения (.zip) для загрузки."
 
-#: src/Console/Commands/Installer.php:400
+#: src/Console/Commands/Installer.php:403
 msgid "Choose the language of the installation. It is also saved as the site language and your account's language."
 msgstr "Выберите язык установки. Он также сохраняется как язык сайта и вашего аккаунта."
 
@@ -3329,7 +3404,7 @@ msgstr "Очистить ссылки на загрузку приложений
 msgid "Clear date"
 msgstr "Очистить дату"
 
-#: themes/default/templates/pages/client/licenses.php:62
+#: templates/admin/contents/license/logs.php:152 templates/admin/contents/license/logs.php:248 themes/default/templates/pages/client/licenses.php:62
 msgid "Clear filters"
 msgstr "Сбросить фильтры"
 
@@ -3393,13 +3468,13 @@ msgstr "Панель клиента"
 msgid "Client Dashboard URL Prefix"
 msgstr "Префикс URL панели клиента"
 
-#: templates/admin/contents/license/logs.php:43
-msgid "Client IP Address"
-msgstr "IP-адрес клиента"
-
 #: templates/admin/contents/repository/view.php:107 templates/admin/contents/repository/view.php:180
 msgid "Client access"
 msgstr "Доступ клиентов"
+
+#: templates/admin/contents/license/view.php:267
+msgid "Clients"
+msgstr "Клиенты"
 
 #: assets/js/admin/json-editor.js:1732
 msgid "Clipboard access denied — paste manually into the box."
@@ -3461,10 +3536,6 @@ msgstr "Командная строка"
 #: src/Console/Commands/CompletionCommand.php:89
 msgid "Command name to complete, comma-separated for several."
 msgstr "Имя команды для автодополнения; несколько имён через запятую."
-
-#: templates/admin/contents/license/logs.php:44
-msgid "Comment"
-msgstr "Комментарий"
 
 #: assets/js/admin/json-editor.js:315
 msgid "Compact"
@@ -3664,8 +3735,8 @@ msgstr "Скопировано!"
 msgid "Copied."
 msgstr "Скопировано."
 
-#: templates/admin/contents/license/view.php:162 templates/admin/contents/license/view.php:168 templates/admin/contents/repository/view.php:491 templates/admin/contents/system/background.php:134
-#: templates/admin/contents/system/signing-key.php:64 themes/default/templates/partials/route.php:13 assets/js/admin/json-editor.js:285 assets/js/admin/json-editor.js:1825
+#: templates/admin/contents/license/view.php:434 templates/admin/contents/repository/view.php:491 templates/admin/contents/system/background.php:134 templates/admin/contents/system/signing-key.php:64
+#: themes/default/templates/partials/route.php:13 assets/js/admin/json-editor.js:285 assets/js/admin/json-editor.js:1825
 msgid "Copy"
 msgstr "Копировать"
 
@@ -3693,7 +3764,7 @@ msgstr "Скопируйте его, прежде чем закрыть это �
 msgid "Copy key"
 msgstr "Копировать ключ"
 
-#: templates/admin/contents/license/view.php:183
+#: templates/admin/contents/license/view.php:412
 msgid "Copy license key"
 msgstr "Копировать лицензионный ключ"
 
@@ -3708,6 +3779,10 @@ msgstr "Копировать ID сервиса"
 #: themes/default/templates/pages/signing-key.php:60
 msgid "Copy the key above into your app's code. Do not make your app download the key when it checks for updates: a key fetched from the same place as the update proves nothing."
 msgstr "Скопируйте ключ выше в код вашего приложения. Не заставляйте приложение загружать ключ при проверке обновлений: ключ, полученный из того же места, что и обновление, ничего не доказывает."
+
+#: templates/admin/contents/license/view.php:425
+msgid "Copy the service ID"
+msgstr "Скопировать ID сервиса"
 
 #: assets/js/admin/core.js:899
 msgid "Copy this token now. For security, it will not be shown to you again."
@@ -4040,7 +4115,7 @@ msgstr "Создайте учётную запись администратор�
 msgid "Create your administrator account. You will use it to sign in and manage everything else, including other users."
 msgstr "Создайте учётную запись администратора. Вы будете входить с ней и управлять всем остальным, включая других пользователей."
 
-#: templates/admin/contents/repository/view.php:440 templates/admin/contents/system/queues.php:140
+#: templates/admin/contents/license/view.php:527 templates/admin/contents/repository/view.php:440 templates/admin/contents/system/queues.php:140
 msgid "Created"
 msgstr "Создано"
 
@@ -4220,7 +4295,7 @@ msgstr "Имя пользователя базы данных"
 msgid "Database: %s"
 msgstr "База данных: %s"
 
-#: templates/admin/contents/license/logs.php:41
+#: templates/admin/contents/license/logs.php:57
 msgid "Date"
 msgstr "Дата"
 
@@ -4231,10 +4306,6 @@ msgstr "Дата попытки"
 #: templates/admin/contents/accounts/principals.php:53
 msgid "Date Created"
 msgstr "Дата создания"
-
-#: templates/admin/contents/license/view.php:123
-msgid "Date Created:"
-msgstr "Дата создания:"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:450
 msgid "Date and time"
@@ -4399,10 +4470,6 @@ msgstr "Удалить %s?"
 msgid "Delete %s? This cannot be undone."
 msgstr "Удалить %s? Это нельзя отменить."
 
-#: templates/admin/contents/license/view.php:74
-msgid "Delete License"
-msgstr "Удалить лицензию"
-
 #: themes/default/templates/pages/client/account.php:109 themes/default/templates/pages/client/account.php:124
 msgid "Delete account"
 msgstr "Удалить учётную запись"
@@ -4444,7 +4511,7 @@ msgstr "Удалить навсегда"
 msgid "Delete hosted applications"
 msgstr "Удаление размещённых приложений"
 
-#: templates/admin/contents/license/view.php:75
+#: templates/admin/contents/license/view.php:538
 msgid "Delete license"
 msgstr "Удалить лицензию"
 
@@ -4518,10 +4585,6 @@ msgstr "Удалить выбранные запросы на покупку в�
 #: assets/js/admin/json-editor.js:1085
 msgid "Delete this item?"
 msgstr "Удалить этот элемент?"
-
-#: templates/admin/contents/license/view.php:80
-msgid "Delete this license permanently."
-msgstr "Удалить эту лицензию навсегда."
 
 #: src/Security/Permission/Capability.php:103
 msgid "Delete users"
@@ -4625,8 +4688,8 @@ msgstr "Подробности"
 msgid "Detail card"
 msgstr "Карточка подробностей"
 
-#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/repository/uploader.php:44 themes/default/templates/pages/client/app.php:125
-#: themes/default/templates/pages/client/licenses.php:141
+#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/license/logs.php:263 templates/admin/contents/repository/uploader.php:44
+#: themes/default/templates/pages/client/app.php:125 themes/default/templates/pages/client/licenses.php:141
 msgid "Details"
 msgstr "Подробности"
 
@@ -4724,13 +4787,13 @@ msgstr "Асинхронно отправляет событие в фоново
 msgid "Display name"
 msgstr "Отображаемое имя"
 
+#: templates/admin/contents/license/view.php:269
+msgid "Distinct IP addresses in the last 30 days"
+msgstr "Разные IP-адреса за последние 30 дней"
+
 #: templates/admin/contents/repository/view.php:176
 msgid "Distinct clients in the last 30 days"
 msgstr "Уникальные клиенты за последние 30 дней"
-
-#: templates/admin/contents/license/view.php:159
-msgid "Document Download URL(public)"
-msgstr "URL загрузки документа (публичный)"
 
 #: themes/default/templates/pages/client/overview.php:60 themes/default/templates/partials/header.php:13
 msgid "Documentation"
@@ -4777,10 +4840,6 @@ msgstr "Скачать .json"
 msgid "Download .txt"
 msgstr "Скачать .txt"
 
-#: templates/admin/contents/license/view.php:47
-msgid "Download Document"
-msgstr "Скачать документ"
-
 #: src/Analytics/AppStatsSummary.php:145
 msgid "Download Growth"
 msgstr "Рост загрузок"
@@ -4792,10 +4851,6 @@ msgstr "Скачать ключ"
 #: themes/default/templates/pages/client/license.php:109 themes/default/templates/pages/client/licenses.php:145
 msgid "Download License"
 msgstr "Скачать лицензию"
-
-#: templates/admin/contents/license/view.php:46
-msgid "Download License Document"
-msgstr "Скачать документ лицензии"
 
 #: assets/js/admin/core.js:904
 msgid "Download License File"
@@ -4846,6 +4901,10 @@ msgstr "Скачать пакет"
 msgid "Download recovery codes"
 msgstr "Скачать коды восстановления"
 
+#: templates/admin/contents/license/view.php:228
+msgid "Download token"
+msgstr "Токен загрузки"
+
 #: src/Utils/functions/functions.php:131
 msgid "Download token cannot be empty"
 msgstr "Токен загрузки не может быть пустым"
@@ -4873,6 +4932,10 @@ msgstr "Запись токена загрузки не найдена."
 #: assets/js/admin/core.js:834
 msgid "Download tokens allow clients to download the application monetized under this license without exposing the primary license key. If expiry is not set, the token will be valid for 24 hours by default."
 msgstr "Токены загрузки позволяют клиентам скачивать приложение, монетизированное по этой лицензии, не раскрывая основной лицензионный ключ. Если срок действия не задан, токен действителен 24 часа по умолчанию."
+
+#: templates/admin/contents/license/view.php:227
+msgid "Download tokens need a license issued to an app."
+msgstr "Для токенов загрузки нужна лицензия, выданная для приложения."
 
 #: src/Environments/Application/Update/UpdateServer.php:562
 #, php-format
@@ -4982,7 +5045,7 @@ msgstr "Пробный запуск"
 msgid "Duplicate Entry"
 msgstr "Повторяющаяся запись"
 
-#: templates/admin/contents/license/logs.php:45
+#: templates/admin/contents/license/logs.php:62
 msgid "Duration"
 msgstr "Длительность"
 
@@ -5015,7 +5078,8 @@ msgid "Each runner records its last run. This list refreshes every 30 seconds wh
 msgstr "Каждый исполнитель записывает свой последний запуск. Список обновляется каждые 30 секунд, пока страница открыта."
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:761 templates/admin/contents/accounts/access-control-form.php:210 templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54
-#: templates/admin/contents/repository/monetization.php:126 templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155 assets/js/admin/apps-uploader.js:1226
+#: templates/admin/contents/license/view.php:231 templates/admin/contents/repository/monetization.php:126 templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155
+#: assets/js/admin/apps-uploader.js:1226
 msgid "Edit"
 msgstr "Изменить"
 
@@ -5041,7 +5105,7 @@ msgstr "Изменить артефакт"
 msgid "Edit Bulk Message"
 msgstr "Изменить массовое сообщение"
 
-#: src/Admin/ContentHandlers/LicensePage.php:515 templates/admin/contents/license/view.php:39
+#: src/Admin/ContentHandlers/LicensePage.php:579
 msgid "Edit License"
 msgstr "Изменить лицензию"
 
@@ -5076,7 +5140,7 @@ msgstr "Изменение ресурсов приложений"
 msgid "Edit artifact"
 msgstr "Изменить артефакт"
 
-#: src/Admin/ContentHandlers/LicensePage.php:292 templates/admin/contents/license/view.php:40
+#: src/Admin/ContentHandlers/LicensePage.php:356
 msgid "Edit license"
 msgstr "Изменить лицензию"
 
@@ -5100,8 +5164,8 @@ msgstr "Панель инструментов редактора"
 msgid "Editor view"
 msgstr "Режим редактора"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:180 src/Admin/ContentHandlers/OptionsPage.php:932 templates/admin/contents/options/email/index.php:27 themes/default/templates/pages/auth/forgot-password.php:18
-#: themes/default/templates/pages/auth/sign-up.php:30 themes/default/templates/pages/purchase.php:73
+#: src/Admin/ContentHandlers/AccessControlPage.php:180 src/Admin/ContentHandlers/OptionsPage.php:932 templates/admin/contents/license/view.php:500 templates/admin/contents/options/email/index.php:27
+#: themes/default/templates/pages/auth/forgot-password.php:18 themes/default/templates/pages/auth/sign-up.php:30 themes/default/templates/pages/purchase.php:73
 msgid "Email"
 msgstr "Email"
 
@@ -5293,11 +5357,15 @@ msgstr "Шифрует сеансы и секреты двухфакторной
 msgid "Encrypts the database file. Only works when your server&rsquo;s SQLite supports encryption; leave empty if unsure."
 msgstr "Шифрует файл базы данных. Работает, только если SQLite на сервере поддерживает шифрование; если не уверены, оставьте пустым."
 
-#: src/Admin/ContentHandlers/LicensePage.php:436 templates/admin/contents/license/view.php:206
+#: src/Admin/ContentHandlers/LicensePage.php:500
 msgid "End Date"
 msgstr "Дата окончания"
 
-#: src/Admin/ContentHandlers/LicensePage.php:380
+#: templates/admin/contents/license/view.php:513
+msgid "Ends"
+msgstr "Окончание"
+
+#: src/Admin/ContentHandlers/LicensePage.php:444
 msgid "Enter Service ID"
 msgstr "Введите ID сервиса"
 
@@ -5337,11 +5405,11 @@ msgstr "Полноэкранный режим"
 msgid "Enter image URL"
 msgstr "Введите URL изображения"
 
-#: src/Admin/ContentHandlers/LicensePage.php:442
+#: src/Admin/ContentHandlers/LicensePage.php:506
 msgid "Enter license end date."
 msgstr "Введите дату окончания лицензии."
 
-#: src/Admin/ContentHandlers/LicensePage.php:429
+#: src/Admin/ContentHandlers/LicensePage.php:493
 msgid "Enter license start date."
 msgstr "Введите дату начала лицензии."
 
@@ -5397,7 +5465,7 @@ msgstr "Введите URL профиля автора %s."
 msgid "Enter the code sent to %s."
 msgstr "Введите код, отправленный на %s."
 
-#: src/Admin/ContentHandlers/LicensePage.php:418
+#: src/Admin/ContentHandlers/LicensePage.php:482
 msgid "Enter the maximum number of domains allowed to install this license."
 msgstr "Введите максимальное число доменов, на которые можно установить эту лицензию."
 
@@ -5434,6 +5502,19 @@ msgstr "Укажите версию загружаемого пакета."
 msgid "Enter your name."
 msgstr "Введите ваше имя."
 
+#: templates/admin/contents/license/logs.php:240
+msgid "Entries"
+msgstr "Записи"
+
+#. translators: %d: number of days logs are kept.
+#: templates/admin/contents/license/logs.php:129
+#, php-format
+msgid "Entries older than %d day are deleted automatically."
+msgid_plural "Entries older than %d days are deleted automatically."
+msgstr[0] "Записи старше %d дня удаляются автоматически."
+msgstr[1] "Записи старше %d дней удаляются автоматически."
+msgstr[2] "Записи старше %d дней удаляются автоматически."
+
 #: src/Admin/ContentHandlers/OptionsPage.php:434
 msgid "Environment Mode"
 msgstr "Режим окружения"
@@ -5463,7 +5544,7 @@ msgstr ""
 msgid "Error: do not run this console as root."
 msgstr "Ошибка: не запускайте эту консоль от имени root."
 
-#: templates/admin/contents/index.php:184
+#: templates/admin/contents/index.php:184 templates/admin/contents/license/logs.php:58 templates/admin/contents/license/logs.php:177
 msgid "Event"
 msgstr "Событие"
 
@@ -5537,6 +5618,10 @@ msgstr "Все запланированные задачи выполнены в
 msgid "Every session of your account has been closed, on every device."
 msgstr "Все сеансы вашего аккаунта закрыты на всех устройствах."
 
+#: src/Admin/ContentHandlers/LicensePage.php:238
+msgid "Every site slot is used: a new site cannot be activated."
+msgstr "Все слоты для сайтов заняты: новый сайт активировать нельзя."
+
 #: assets/js/admin/apps-uploader.js:429
 msgid "Exceeds limit"
 msgstr "Превышен лимит"
@@ -5577,6 +5662,15 @@ msgstr "Истечение передач приложений"
 msgid "Expire Licenses"
 msgstr "Истечение лицензий"
 
+#. translators: %s: number of days.
+#: templates/admin/contents/license/view.php:165
+#, php-format
+msgid "Expired %s day ago"
+msgid_plural "Expired %s days ago"
+msgstr[0] "Истекла %s день назад"
+msgstr[1] "Истекла %s дня назад"
+msgstr[2] "Истекла %s дней назад"
+
 #: src/Email/Templates/Licenses/LicenseExpiredEmail.php:67 src/Email/Templates/Licenses/LicenseExpiredEmail.php:150
 msgid "Expired License Key"
 msgstr "Истёкший лицензионный ключ"
@@ -5588,6 +5682,15 @@ msgstr "Истекла"
 #: themes/default/templates/pages/client/app-license.php:70 themes/default/templates/pages/client/app-licenses.php:93 themes/default/templates/pages/client/license.php:64 themes/default/templates/pages/client/licenses.php:110
 msgid "Expires"
 msgstr "Истекает"
+
+#. translators: %s: number of days.
+#: templates/admin/contents/license/view.php:163
+#, php-format
+msgid "Expires in %s day"
+msgid_plural "Expires in %s days"
+msgstr[0] "Истекает через %s день"
+msgstr[1] "Истекает через %s дня"
+msgstr[2] "Истекает через %s дней"
 
 #: src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:72 src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:173 src/Email/Templates/Licenses/LicenseIssuedEmail.php:73 src/Email/Templates/Licenses/LicenseIssuedEmail.php:192
 #: src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:152
@@ -5741,7 +5844,7 @@ msgstr "Удовлетворительно"
 msgid "Fatal Error"
 msgstr "Критическая ошибка"
 
-#: src/Admin/ContentHandlers/LicensePage.php:449 themes/default/templates/pages/client/license.php:94
+#: src/Admin/ContentHandlers/LicensePage.php:513 themes/default/templates/pages/client/license.php:94
 msgid "Features"
 msgstr "Возможности"
 
@@ -5864,6 +5967,10 @@ msgstr "Ошибка файловой системы"
 msgid "Filter"
 msgstr "Фильтр"
 
+#: templates/admin/contents/license/logs.php:222
+msgid "Filter by event"
+msgstr "Фильтр по событию"
+
 #: templates/admin/contents/options/email/templates.php:77
 msgid "Filter by group"
 msgstr "Фильтр по группе"
@@ -5875,6 +5982,10 @@ msgstr "Фильтр по статусу"
 #: themes/default/templates/pages/client/apps.php:40
 msgid "Filter by type"
 msgstr "Фильтр по типу"
+
+#: templates/admin/contents/license/logs.php:149
+msgid "Filters"
+msgstr "Фильтры"
 
 #: templates/admin/contents/system/signing-key.php:103 themes/default/templates/pages/signing-key.php:45
 msgid "Fingerprint"
@@ -6008,7 +6119,7 @@ msgstr "Часто задаваемые вопросы"
 msgid "Friday"
 msgstr "пятница"
 
-#: src/Email/Templates/Apps/AppTransferEmail.php:131 themes/default/templates/pages/client/transfers.php:50
+#: src/Email/Templates/Apps/AppTransferEmail.php:131 templates/admin/contents/license/logs.php:198 themes/default/templates/pages/client/transfers.php:50
 msgid "From"
 msgstr "От"
 
@@ -6094,7 +6205,7 @@ msgstr "Создать токен загрузки для %s"
 msgid "Generate Password"
 msgstr "Сгенерировать пароль"
 
-#: templates/admin/contents/license/view.php:54 assets/js/admin/core.js:844
+#: assets/js/admin/core.js:844
 msgid "Generate Token"
 msgstr "Создать токен"
 
@@ -6103,14 +6214,6 @@ msgstr "Создать токен"
 #, php-format
 msgid "Generate a key, then replace the value of %s in the .env file with it:"
 msgstr "Сгенерируйте ключ, затем замените им значение %s в файле .env:"
-
-#: templates/admin/contents/license/view.php:59
-msgid "Generate a one-time download token for this license."
-msgstr "Создать одноразовый токен загрузки для этой лицензии."
-
-#: templates/admin/contents/license/view.php:53
-msgid "Generate license download token"
-msgstr "Создать токен загрузки лицензии"
 
 #: templates/admin/contents/system/diagnostics.php:43 templates/admin/contents/system/health.php:253
 msgid "Generate report"
@@ -6311,7 +6414,7 @@ msgstr "Домашняя страница"
 msgid "Homepage URL"
 msgstr "URL домашней страницы"
 
-#: src/Admin/ContentHandlers/LicensePage.php:386
+#: src/Admin/ContentHandlers/LicensePage.php:450
 msgid "Hosted Application"
 msgstr "Размещённое приложение"
 
@@ -6397,7 +6500,7 @@ msgstr "ID:"
 msgid "IP Address"
 msgstr "IP-адрес"
 
-#: src/Email/Templates/Security/SecurityEmailTemplate.php:215
+#: src/Email/Templates/Security/SecurityEmailTemplate.php:215 templates/admin/contents/license/logs.php:61
 msgid "IP address"
 msgstr "IP-адрес"
 
@@ -6840,7 +6943,7 @@ msgid "Installed extensions and themes are valid; enabled extensions resolve and
 msgstr "Установленные расширения и темы корректны; включённые расширения разрешаются, активная тема доступна."
 
 #. translators: %s: comma-separated locale codes, e.g. "en_US, fr_FR".
-#: src/Console/Commands/Installer.php:135
+#: src/Console/Commands/Installer.php:136
 #, php-format
 msgid "Installed languages: %s."
 msgstr "Установленные языки: %s."
@@ -7005,11 +7108,6 @@ msgstr "Недопустимая установленная тема: "
 msgid "Invalid number"
 msgstr "Недопустимое число"
 
-#: templates/admin/contents/license/view.php:97
-#, php-format
-msgid "Invalid or deleted license is \"%s\". <a href=\"%s\"> <i class=\"ti ti-arrow-narrow-left\"></i> Go Back</a>"
-msgstr "Лицензия «%s» недействительна или удалена. <a href=\"%s\"> <i class=\"ti ti-arrow-narrow-left\"></i> Назад</a>"
-
 #: templates/admin/contents/broadcasts/compose.php:23
 #, php-format
 msgid "Invalid or deleted message. <a href=\"%s\">Go Back</a>"
@@ -7063,10 +7161,6 @@ msgstr "Приглашение пользователей"
 #, php-format
 msgid "Invited %s, valid until %s"
 msgstr "Приглашён %s, действительно до %s"
-
-#: templates/admin/contents/license/view.php:135
-msgid "Is issued"
-msgstr "Выдана"
 
 #: src/Security/Permission/Capability.php:58
 msgid "Issue licenses"
@@ -7179,6 +7273,15 @@ msgstr "Храните их в надёжном месте."
 msgid "Keep this key private. Anyone with it can generate your sign-in codes."
 msgstr "Храните этот ключ в секрете. Любой, у кого он есть, может генерировать ваши коды входа."
 
+#. translators: %d: number of days logs are kept.
+#: templates/admin/contents/license/view.php:169
+#, php-format
+msgid "Kept for %d day"
+msgid_plural "Kept for %d days"
+msgstr[0] "Хранятся %d день"
+msgstr[1] "Хранятся %d дня"
+msgstr[2] "Хранятся %d дней"
+
 #: templates/admin/contents/license/purchase-request.php:133
 #, php-format
 msgid "Kept until about %s (%d days after the decision), then deleted automatically. The request stays."
@@ -7192,7 +7295,11 @@ msgstr "Ключ"
 msgid "Key Prefix"
 msgstr "Префикс ключа"
 
-#: templates/admin/contents/repository/view.php:160
+#: templates/admin/contents/license/view.php:403
+msgid "Key and service"
+msgstr "Ключ и сервис"
+
+#: templates/admin/contents/license/view.php:236 templates/admin/contents/repository/view.php:160
 msgid "Key figures"
 msgstr "Основные показатели"
 
@@ -7210,11 +7317,11 @@ msgstr "Метки и значения поддерживают заполнит
 msgid "Language"
 msgstr "Язык"
 
-#: src/Console/Commands/Installer.php:129
+#: src/Console/Commands/Installer.php:130
 msgid "Language (run, make:admin):"
 msgstr "Язык (run, make:admin):"
 
-#: src/Console/Commands/Installer.php:402
+#: src/Console/Commands/Installer.php:405
 msgid "Language number (press Enter for English)"
 msgstr "Номер языка (нажмите Enter для английского)"
 
@@ -7223,12 +7330,12 @@ msgid "Language of the admin and client dashboards, emails and public pages. Use
 msgstr "Язык панелей администратора и клиента, писем и публичных страниц. Пользователи по-прежнему могут выбрать свой язык в настройках. «Автоматически» — язык браузера каждого посетителя, если установлен перевод."
 
 #. translators: 1: language name, 2: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:374
+#: src/Console/Commands/Installer.php:377
 #, php-format
 msgid "Language: %1$s (%2$s)."
 msgstr "Язык: %1$s (%2$s)."
 
-#: templates/admin/contents/repository/view.php:255
+#: templates/admin/contents/license/view.php:320 templates/admin/contents/repository/view.php:255
 msgid "Last 30 days"
 msgstr "Последние 30 дней"
 
@@ -7252,7 +7359,7 @@ msgstr "Последняя попытка обновления"
 msgid "Last Updated"
 msgstr "Последнее обновление"
 
-#: templates/admin/contents/license/view.php:122 templates/admin/contents/repository/edit-artifacts.php:96 assets/js/admin/apps-uploader.js:1806
+#: templates/admin/contents/repository/edit-artifacts.php:96 assets/js/admin/apps-uploader.js:1806
 msgid "Last Updated:"
 msgstr "Последнее обновление:"
 
@@ -7269,7 +7376,7 @@ msgstr "Последняя проверка %s"
 msgid "Last log lines:"
 msgstr "Последние строки журнала:"
 
-#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/repository/view.php:444
+#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/license/view.php:531 templates/admin/contents/repository/view.php:444
 msgid "Last modified"
 msgstr "Последнее изменение"
 
@@ -7281,6 +7388,10 @@ msgstr "Последняя постановка в очередь %s, %s"
 #: templates/admin/contents/system/updates.php:267
 msgid "Last update"
 msgstr "Последнее обновление"
+
+#: templates/admin/contents/license/view.php:261
+msgid "Last verified"
+msgstr "Последняя проверка"
 
 #: templates/admin/contents/system/updates.php:117
 msgid "Latest"
@@ -7336,8 +7447,8 @@ msgstr "Разрешить владельцам приложений освоб�
 msgid "Let app owners transfer their apps to another owner"
 msgstr "Разрешить владельцам передавать приложения другому владельцу"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:394 templates/admin/contents/license/purchase-request.php:104 templates/admin/contents/options/email/templates.php:57 templates/admin/contents/repository/view.php:466
-#: themes/default/templates/pages/repository/app.php:129
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:394 templates/admin/contents/license/logs.php:59 templates/admin/contents/license/purchase-request.php:104 templates/admin/contents/options/email/templates.php:57
+#: templates/admin/contents/repository/view.php:466 themes/default/templates/pages/repository/app.php:129
 msgid "License"
 msgstr "Лицензия"
 
@@ -7345,10 +7456,17 @@ msgstr "Лицензия"
 msgid "License #"
 msgstr "Лицензия №"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:257
+#. translators: %d: license ID.
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:257 templates/admin/contents/license/view.php:56 templates/admin/contents/license/view.php:171
 #, php-format
 msgid "License #%d"
 msgstr "Лицензия №%d"
+
+#. translators: %d: license ID.
+#: templates/admin/contents/license/view.php:44
+#, php-format
+msgid "License #%d does not exist or was deleted."
+msgstr "Лицензия #%d не существует или была удалена."
 
 #: src/Monetization/PurchaseRequestService.php:359
 #, php-format
@@ -7372,7 +7490,7 @@ msgstr "Лицензия успешно активирована"
 msgid "License Activations"
 msgstr "Активации лицензии"
 
-#: src/Admin/ContentHandlers/LicensePage.php:290
+#: src/Admin/ContentHandlers/LicensePage.php:354
 msgid "License Activity Logs"
 msgstr "Журналы активности лицензий"
 
@@ -7384,7 +7502,7 @@ msgstr "Активность лицензий по дням (30 дней)"
 msgid "License Deactivated"
 msgstr "Лицензия деактивирована"
 
-#: src/Admin/ContentHandlers/LicensePage.php:293 templates/admin/contents/license/view.php:130
+#: src/Admin/ContentHandlers/LicensePage.php:357
 msgid "License Details"
 msgstr "Сведения о лицензии"
 
@@ -7412,17 +7530,14 @@ msgstr "Напоминание об окончании лицензии — 3 д
 msgid "License Expiry Reminder - 7 Days"
 msgstr "Напоминание об окончании лицензии — 7 дней"
 
-#: src/Admin/ContentHandlers/LicensePage.php:339 templates/admin/contents/index.php:185 templates/admin/contents/license/index.php:74 templates/admin/contents/license/search.php:54
+#: src/Admin/ContentHandlers/LicensePage.php:403 templates/admin/contents/index.php:185 templates/admin/contents/license/index.php:74 templates/admin/contents/license/logs.php:172
+#: templates/admin/contents/license/search.php:54 templates/admin/contents/license/view.php:491
 msgid "License ID"
 msgstr "ID лицензии"
 
 #: src/Monetization/Controller.php:458 src/Monetization/Controller.php:509
 msgid "License ID is required."
 msgstr "Требуется ID лицензии."
-
-#: templates/admin/contents/license/view.php:108
-msgid "License ID:"
-msgstr "ID лицензии:"
 
 #: assets/js/admin/core.js:900
 msgid "License ID: "
@@ -7439,7 +7554,7 @@ msgstr "Лицензия выдана"
 #: src/Email/Templates/Licenses/LicenseActivatedEmail.php:71 src/Email/Templates/Licenses/LicenseActivatedEmail.php:178 src/Email/Templates/Licenses/LicenseDeactivatedEmail.php:69 src/Email/Templates/Licenses/LicenseDeactivatedEmail.php:159
 #: src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:71 src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:172 src/Email/Templates/Licenses/LicenseIssuedEmail.php:71 src/Email/Templates/Licenses/LicenseIssuedEmail.php:190
 #: src/Email/Templates/Licenses/LicenseRenewedEmail.php:67 src/Email/Templates/Licenses/LicenseRenewedEmail.php:168 src/Email/Templates/Licenses/LicenseSuspendedEmail.php:68 src/Email/Templates/Licenses/LicenseSuspendedEmail.php:168
-#: src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:150 templates/admin/contents/license/index.php:76 templates/admin/contents/license/search.php:56 templates/admin/contents/license/view.php:172
+#: src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:150 templates/admin/contents/license/index.php:76 templates/admin/contents/license/search.php:56
 msgid "License Key"
 msgstr "Лицензионный ключ"
 
@@ -7467,7 +7582,11 @@ msgstr "Срок лицензии:"
 msgid "License URI:"
 msgstr "URI лицензии:"
 
-#: src/Email/EmailPreferences.php:94
+#: templates/admin/contents/license/logs.php:250
+msgid "License activations, verifications and site removals will appear here."
+msgstr "Здесь появятся активации, проверки и удаления сайтов по лицензиям."
+
+#: src/Email/EmailPreferences.php:94 templates/admin/contents/license/logs.php:109
 msgid "License activity"
 msgstr "Активность лицензий"
 
@@ -7475,11 +7594,15 @@ msgstr "Активность лицензий"
 msgid "License defaults"
 msgstr "Параметры лицензий по умолчанию"
 
+#: templates/admin/contents/license/view.php:223
+msgid "License document"
+msgstr "Документ лицензии"
+
 #: src/Email/EmailPreferences.php:90
 msgid "License expiry reminders"
 msgstr "Напоминания об истечении лицензии"
 
-#: src/Admin/ContentHandlers/LicensePage.php:455
+#: src/Admin/ContentHandlers/LicensePage.php:519
 msgid "License features"
 msgstr "Возможности лицензии"
 
@@ -7501,8 +7624,8 @@ msgstr "Лицензия не выдана ни для одного прилож
 msgid "License issued to: %s"
 msgstr "Лицензия выдана: %s"
 
-#: themes/default/templates/pages/client/app-license.php:58 themes/default/templates/pages/client/license.php:46 themes/default/templates/pages/client/licenses.php:96 themes/default/templates/pages/repository/downloads.php:65
-#: assets/js/admin/modules.js:213
+#: templates/admin/contents/license/view.php:407 templates/admin/contents/license/view.php:411 themes/default/templates/pages/client/app-license.php:58 themes/default/templates/pages/client/license.php:46
+#: themes/default/templates/pages/client/licenses.php:96 themes/default/templates/pages/repository/downloads.php:65 assets/js/admin/modules.js:213
 msgid "License key"
 msgstr "Лицензионный ключ"
 
@@ -7555,35 +7678,39 @@ msgstr "Лицензия не выдана для этого приложени�
 msgid "Licensed App"
 msgstr "Лицензированное приложение"
 
+#: templates/admin/contents/license/view.php:443
+msgid "Licensed app"
+msgstr "Лицензированное приложение"
+
 #: templates/admin/contents/repository/view.php:195
 msgid "Licensed sites"
 msgstr "Лицензированные сайты"
+
+#: templates/admin/contents/license/view.php:495
+msgid "Licensee"
+msgstr "Лицензиат"
 
 #: themes/default/templates/pages/auth/sign-up.php:46
 msgid "Licensee (download access)"
 msgstr "Лицензиат (доступ к загрузке)"
 
-#: src/Admin/ContentHandlers/LicensePage.php:360
+#: src/Admin/ContentHandlers/LicensePage.php:424
 msgid "Licensee Email"
 msgstr "Email лицензиата"
 
-#: src/Admin/ContentHandlers/LicensePage.php:347 templates/admin/contents/license/index.php:75 templates/admin/contents/license/search.php:55
+#: src/Admin/ContentHandlers/LicensePage.php:411 templates/admin/contents/license/index.php:75 templates/admin/contents/license/search.php:55
 msgid "Licensee Name"
 msgstr "Имя лицензиата"
 
-#: src/Admin/ContentHandlers/LicensePage.php:366
+#: src/Admin/ContentHandlers/LicensePage.php:430
 msgid "Licensee email address"
 msgstr "Адрес электронной почты лицензиата"
 
-#: src/Admin/ContentHandlers/LicensePage.php:353
+#: src/Admin/ContentHandlers/LicensePage.php:417
 msgid "Licensee full name"
 msgstr "Полное имя лицензиата"
 
-#: templates/admin/contents/license/view.php:110
-msgid "Licensee:"
-msgstr "Лицензиат:"
-
-#: src/Admin/ContentHandlers/LicensePage.php:297 src/Admin/ContentHandlers/LicensePage.php:303 src/Admin/ContentHandlers/LicensePage.php:529 src/Schema/Definitions/LicenseSchema.php:43
+#: src/Admin/ContentHandlers/LicensePage.php:361 src/Admin/ContentHandlers/LicensePage.php:367 src/Admin/ContentHandlers/LicensePage.php:593 src/Schema/Definitions/LicenseSchema.php:43
 #: templates/admin/contents/repository/view.php:189
 msgid "Licenses"
 msgstr "Лицензии"
@@ -7619,6 +7746,10 @@ msgstr "Купленные вами лицензии появятся здесь
 #: themes/default/templates/pages/client/licenses.php:77
 msgid "Licenses you buy appear here once they are issued. Verify your email address to see licenses bought with it before you signed up."
 msgstr "Купленные вами лицензии появятся здесь после выдачи. Подтвердите адрес электронной почты, чтобы увидеть лицензии, купленные на него до регистрации."
+
+#: templates/admin/contents/license/view.php:161
+msgid "Lifetime license"
+msgstr "Бессрочная лицензия"
 
 #: themes/default/templates/pages/client/settings.php:69
 msgid "Light or dark colors for the admin and client dashboards. System follows your device's setting."
@@ -7685,6 +7816,14 @@ msgstr "Журналирование активности лицензий"
 msgid "Log Retention (Days)"
 msgstr "Хранение журналов (дни)"
 
+#: templates/admin/contents/license/view.php:273
+msgid "Log entries"
+msgstr "Записи журнала"
+
+#: templates/admin/contents/license/view.php:256
+msgid "Log entries in the last 30 days"
+msgstr "Записи журнала за последние 30 дней"
+
 #: templates/admin/index.php:30
 msgid "Login"
 msgstr "Войти"
@@ -7692,15 +7831,6 @@ msgstr "Войти"
 #: src/Admin/AdminDashboardRegistry.php:95
 msgid "Logout"
 msgstr "Выйти"
-
-#: templates/admin/contents/license/view.php:33
-msgid "Logs"
-msgstr "Журналы"
-
-#: templates/admin/contents/license/logs.php:28
-#, php-format
-msgid "Logs over %s days are automatically deleted."
-msgstr "Журналы старше %s дн. удаляются автоматически."
 
 #: assets/js/admin/role-builder.js:126
 msgid "Machine readable identifier for the role"
@@ -7863,15 +7993,11 @@ msgstr "Модули маркетплейса устанавливаются и�
 msgid "Marks licenses past their end date as expired and notifies licensees."
 msgstr "Помечает лицензии с истёкшей датой окончания как просроченные и уведомляет лицензиатов."
 
-#: templates/admin/contents/license/view.php:115
-msgid "Max Allowed Domains:"
-msgstr "Макс. разрешённых доменов:"
-
 #: templates/admin/contents/repository/uploader.php:51 assets/js/admin/apps-uploader.js:1497
 msgid "Max Upload Size:"
 msgstr "Макс. размер загрузки:"
 
-#: src/Admin/ContentHandlers/LicensePage.php:411
+#: src/Admin/ContentHandlers/LicensePage.php:475
 msgid "Maximum Domains"
 msgstr "Максимум доменов"
 
@@ -7887,7 +8013,7 @@ msgstr "Достигнуто максимальное число разрешё�
 msgid "Maximum disk space the cache database is allowed to occupy. Once reached, further writes will fail until space is cleared."
 msgstr "Максимальный объём диска, который может занимать база данных кэша. После его достижения запись будет невозможна, пока место не освободится."
 
-#: src/Admin/ContentHandlers/LicensePage.php:417
+#: src/Admin/ContentHandlers/LicensePage.php:481
 msgid "Maximum domains"
 msgstr "Максимум доменов"
 
@@ -8179,6 +8305,10 @@ msgstr "Ежемесячно, %d-го числа"
 msgid "Monthly on day(s) %s"
 msgstr "Ежемесячно, числа: %s"
 
+#: src/Admin/ContentHandlers/LicensePage.php:236
+msgid "More sites are activated than the license allows."
+msgstr "Активировано больше сайтов, чем разрешает лицензия."
+
 #. translators: %s: app name.
 #: themes/default/templates/pages/client/app.php:387
 #, php-format
@@ -8220,7 +8350,7 @@ msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "MySQL, MariaDB, PostgreSQL и SQLite через единый уровень абстракции."
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:600 src/ClientDashboard/ContentHandlers/AppsPage.php:357 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
-#: themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
+#: templates/admin/contents/license/view.php:463 themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
 msgid "Name"
 msgstr "Имя"
 
@@ -8281,9 +8411,14 @@ msgstr "Требуется приложение %s"
 msgid "Network Error"
 msgstr "Ошибка сети"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/repository/view.php:75
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/license/view.php:111 templates/admin/contents/license/view.php:159
+#: templates/admin/contents/license/view.php:262 templates/admin/contents/repository/view.php:75
 msgid "Never"
 msgstr "Никогда"
+
+#: templates/admin/contents/license/view.php:514
+msgid "Never (lifetime)"
+msgstr "Никогда (бессрочно)"
 
 #: src/Background/BackgroundSetup.php:206
 msgid "Never ran"
@@ -8445,6 +8580,10 @@ msgstr "Нет аккаунта?"
 #: src/HostedApps/Transfers/AppTransferService.php:599
 msgid "No active account or organization matches this recipient. Check the email address or organization slug; they need an account here before an app can be transferred to them."
 msgstr "Нет активной учётной записи или организации, соответствующей получателю. Проверьте адрес эл. почты или slug организации: у получателя должна быть учётная запись здесь."
+
+#: templates/admin/contents/license/view.php:324
+msgid "No activity for this license in the last 30 days."
+msgstr "Нет активности по этой лицензии за последние 30 дней."
 
 #: themes/default/templates/pages/client/app-license.php:153
 msgid "No activity recorded for this license yet."
@@ -8620,6 +8759,15 @@ msgstr "Нет подходящих лицензий"
 msgid "No licenses yet"
 msgstr "Пока нет лицензий"
 
+#. translators: 1: sites activated, 2: sites allowed.
+#: templates/admin/contents/license/view.php:173
+msgid "No limit"
+msgstr "Без ограничений"
+
+#: templates/admin/contents/license/view.php:154
+msgid "No limit on sites"
+msgstr "Без ограничения сайтов"
+
 #: src/HostedApps/Storage/DirectoryAppStorage.php:799
 #, php-format
 msgid "No live %s has the slug \"%s\"."
@@ -8629,6 +8777,10 @@ msgstr "Ни у одного активного %s нет ярлыка «%s»."
 #, php-format
 msgid "No live or trashed %s has the slug \"%s\"."
 msgstr "Ни у одного активного или удалённого в корзину %s нет ярлыка «%s»."
+
+#: templates/admin/contents/license/logs.php:247
+msgid "No log entries match these filters."
+msgstr "Нет записей журнала, подходящих под эти фильтры."
 
 #: themes/default/templates/pages/client/licenses.php:70
 msgid "No matching licenses"
@@ -8682,7 +8834,7 @@ msgstr "Ваш магазин не продаёт ценовой уровень 
 msgid "No pricing tiers has been set"
 msgstr "Ценовые уровни не заданы"
 
-#: assets/js/app-health.js:81
+#: templates/admin/contents/license/view.php:388 assets/js/app-health.js:81
 msgid "No problems found."
 msgstr "Проблем не найдено."
 
@@ -8750,6 +8902,14 @@ msgstr "Нет настроек"
 msgid "No signing key is set, so apps cannot check that their updates came from this site.%s"
 msgstr "Ключ подписи не задан, поэтому приложения не могут проверить, что обновления пришли с этого сайта.%s"
 
+#: templates/admin/contents/license/view.php:349
+msgid "No site has activated this license."
+msgstr "Ни один сайт не активировал эту лицензию."
+
+#: templates/admin/contents/license/view.php:155
+msgid "No site slots left"
+msgstr "Свободных слотов для сайтов нет"
+
 #: src/HostedApps/AbstractHostedApp.php:1014
 #, php-format
 msgid "No slug was acquired after uploading this %s."
@@ -8809,11 +8969,15 @@ msgstr "Учётных записей пользователей нет."
 msgid "No valid slug can be made from \"%s\"."
 msgstr "Из «%s» нельзя получить допустимый ярлык."
 
+#: templates/admin/contents/license/view.php:263
+msgid "No verification in the log"
+msgstr "В журнале нет проверок"
+
 #: assets/js/admin/apps-uploader.js:1602
 msgid "No, Cancel"
 msgstr "Нет, отмена"
 
-#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/repository/view.php:453
+#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/license/view.php:496 templates/admin/contents/repository/view.php:453
 msgid "None"
 msgstr "Нет"
 
@@ -8891,6 +9055,10 @@ msgstr "Не включено"
 msgid "Not found"
 msgstr "Не найдено"
 
+#: templates/admin/contents/license/view.php:208
+msgid "Not issued to an app"
+msgstr "Не выдана для приложения"
+
 #: src/Admin/ContentHandlers/ModulesPage.php:465
 msgid "Not loading"
 msgstr "Не загружается"
@@ -8946,6 +9114,10 @@ msgstr "Заметки"
 #: src/Environments/Application/Installation/DatabaseSettings.php:219
 msgid "Nothing answered at that server address and port. Check both; leave the port empty to use the standard one."
 msgstr "По этому адресу и порту сервера ничего не ответило. Проверьте оба значения; оставьте порт пустым, чтобы использовать стандартный."
+
+#: templates/admin/contents/license/view.php:290
+msgid "Nothing has been logged for this license yet. Activations, verifications and site removals show here."
+msgstr "По этой лицензии пока ничего не записано. Здесь отображаются активации, проверки и удаления сайтов."
 
 #: src/Background/BackgroundSetup.php:163
 msgid "Nothing has run background work on this site yet. Choose how it should run below and follow the steps."
@@ -9123,6 +9295,12 @@ msgstr "Только системный администратор может п
 msgid "Only an app in the trash can be deleted for good. Move it to the trash first."
 msgstr "Окончательно удалить можно только приложение из корзины. Сначала переместите его в корзину."
 
+#. translators: %d: license ID.
+#: templates/admin/contents/license/logs.php:280 templates/admin/contents/license/logs.php:283
+#, php-format
+msgid "Only show license #%d"
+msgstr "Показать только лицензию #%d"
+
 #: src/RESTAPI/Handlers/HostedApps.php:138
 msgid "Only system administrators can list applications that are not active."
 msgstr "Только системные администраторы могут просматривать неактивные приложения."
@@ -9157,7 +9335,7 @@ msgstr "Настройки есть только у учётных записе�
 msgid "Open %1$s and copy the value after %2$s\"token\":%3$s — the 32 letters and numbers between the quotes."
 msgstr "Откройте %1$s и скопируйте значение после %2$s\"token\":%3$s — 32 буквы и цифры между кавычками."
 
-#: assets/js/admin/repository-browser.js:349
+#: templates/admin/contents/license/view.php:446 assets/js/admin/repository-browser.js:349
 msgid "Open app"
 msgstr "Открыть приложение"
 
@@ -9214,10 +9392,6 @@ msgstr "Операция не удалась"
 #: assets/js/admin/core.js:1627
 msgid "Operation successful"
 msgstr "Операция выполнена"
-
-#: templates/admin/contents/license/view.php:121
-msgid "Operations"
-msgstr "Операции"
 
 #: themes/default/templates/pages/purchase.php:48
 msgid "Option"
@@ -9347,7 +9521,7 @@ msgid "Other files of an app are not signed by this site. Developers who want th
 msgstr "Другие файлы приложения этот сайт не подписывает. Разработчики, которые хотят их проверять, подписывают их своим ключом."
 
 #: src/Admin/ContentHandlers/DashboardPage.php:617 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:341 src/ClientDashboard/ContentHandlers/OverviewPage.php:69 src/ClientDashboard/Page/Dispatcher.php:334
-#: src/ClientDashboard/Page/Dispatcher.php:340 templates/admin/contents/index.php:43 templates/admin/contents/license/view.php:107
+#: src/ClientDashboard/Page/Dispatcher.php:340 templates/admin/contents/index.php:43
 msgid "Overview"
 msgstr "Обзор"
 
@@ -9756,6 +9930,10 @@ msgstr "Ожидает"
 #, php-format
 msgid "Pending (%d)"
 msgstr "Ожидают (%d)"
+
+#: templates/admin/contents/license/logs.php:208
+msgid "Per page"
+msgstr "На странице"
 
 #: themes/default/templates/pages/client/app.php:103
 msgid "Performance Metrics (30 days)"
@@ -10167,6 +10345,10 @@ msgstr "Очистка метаданных лицензий"
 msgid "Public Download URL"
 msgstr "Публичный URL загрузки"
 
+#: templates/admin/contents/license/view.php:431
+msgid "Public document URL"
+msgstr "Публичный URL документа"
+
 #: templates/admin/contents/repository/view.php:488
 msgid "Public download URL"
 msgstr "Публичная ссылка для загрузки"
@@ -10203,7 +10385,7 @@ msgstr "Опубликовать публичные ресурсы"
 msgid "Published by the update server and always signed: every package is verified before it is installed."
 msgstr "Публикуется сервером обновлений и всегда подписан: каждый пакет проверяется перед установкой."
 
-#: src/Admin/ContentHandlers/LicensePage.php:296 src/Admin/ContentHandlers/LicensePage.php:503
+#: src/Admin/ContentHandlers/LicensePage.php:360 src/Admin/ContentHandlers/LicensePage.php:567
 msgid "Purchase Request"
 msgstr "Запрос на покупку"
 
@@ -10227,7 +10409,7 @@ msgstr "Запрос на покупку получен"
 msgid "Purchase Request Rejected"
 msgstr "Запрос на покупку отклонён"
 
-#: src/Admin/ContentHandlers/LicensePage.php:295 src/Admin/ContentHandlers/LicensePage.php:497 src/Schema/Definitions/PurchaseRequestsSchema.php:30 templates/admin/contents/license/purchase-request.php:33
+#: src/Admin/ContentHandlers/LicensePage.php:359 src/Admin/ContentHandlers/LicensePage.php:561 src/Schema/Definitions/PurchaseRequestsSchema.php:30 templates/admin/contents/license/purchase-request.php:33
 msgid "Purchase Requests"
 msgstr "Запросы на покупку"
 
@@ -10388,6 +10570,10 @@ msgstr "Получать одноразовый код на %s при входе
 msgid "Recent Activity"
 msgstr "Недавняя активность"
 
+#: templates/admin/contents/license/view.php:283
+msgid "Recent activity"
+msgstr "Недавняя активность"
+
 #: templates/admin/contents/system/health.php:39
 msgid "Recommendations"
 msgstr "Рекомендации"
@@ -10402,7 +10588,7 @@ msgstr "Рекомендуется"
 msgid "Recommended: %s"
 msgstr "Рекомендуется: %s"
 
-#: templates/admin/contents/repository/view.php:431
+#: templates/admin/contents/license/view.php:486 templates/admin/contents/repository/view.php:431
 msgid "Record"
 msgstr "Запись"
 
@@ -10561,7 +10747,7 @@ msgid "Remote store"
 msgstr "Удалённое хранилище"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:227 src/Admin/ContentHandlers/ModulesPage.php:263 src/Admin/ContentHandlers/ModulesPage.php:428 src/Admin/ContentHandlers/ModulesPage.php:501
-#: themes/default/templates/pages/client/organization.php:59 themes/default/templates/pages/client/organization.php:164 assets/js/smliser-uploader.js:359
+#: templates/admin/contents/license/view.php:369 themes/default/templates/pages/client/organization.php:59 themes/default/templates/pages/client/organization.php:164 assets/js/smliser-uploader.js:359
 msgid "Remove"
 msgstr "Удалить"
 
@@ -10574,6 +10760,12 @@ msgstr "Удалить %s и его файлы?"
 #, php-format
 msgid "Remove %s from %s?"
 msgstr "Удалить %s из %s?"
+
+#. translators: %s: site host name.
+#: templates/admin/contents/license/view.php:368
+#, php-format
+msgid "Remove %s from the license"
+msgstr "Удалить %s из лицензии"
 
 #: themes/default/templates/pages/client/organization.php:166
 msgid "Remove avatar"
@@ -11428,8 +11620,8 @@ msgstr "Снимок экрана"
 msgid "Screenshots"
 msgstr "Снимки экрана"
 
-#: templates/admin/contents/broadcasts/search.php:30 templates/admin/contents/license/search.php:48 templates/admin/contents/modules/marketplace.php:51 templates/admin/contents/repository/search.php:37
-#: themes/default/templates/pages/client/app-licenses.php:49 themes/default/templates/partials/repository/toolbar.php:22
+#: templates/admin/contents/broadcasts/search.php:30 templates/admin/contents/license/logs.php:167 templates/admin/contents/license/search.php:48 templates/admin/contents/modules/marketplace.php:51
+#: templates/admin/contents/repository/search.php:37 themes/default/templates/pages/client/app-licenses.php:49 themes/default/templates/partials/repository/toolbar.php:22
 msgid "Search"
 msgstr "Поиск"
 
@@ -11446,7 +11638,7 @@ msgstr "Поиск массовых рассылок"
 msgid "Search JSON"
 msgstr "Поиск по JSON"
 
-#: src/Admin/ContentHandlers/LicensePage.php:294 src/Admin/ContentHandlers/LicensePage.php:491 templates/admin/contents/license/index.php:65
+#: src/Admin/ContentHandlers/LicensePage.php:358 src/Admin/ContentHandlers/LicensePage.php:555 templates/admin/contents/license/index.php:65
 msgid "Search Licenses"
 msgstr "Поиск лицензий"
 
@@ -11602,7 +11794,7 @@ msgstr "Выберите дату"
 msgid "Select date & time"
 msgstr "Выберите дату и время"
 
-#: src/Admin/ContentHandlers/LicensePage.php:392
+#: src/Admin/ContentHandlers/LicensePage.php:456
 msgid "Select hosted application."
 msgstr "Выберите размещённое приложение."
 
@@ -11610,7 +11802,7 @@ msgstr "Выберите размещённое приложение."
 msgid "Select image file(s)"
 msgstr "Выберите файлы изображений"
 
-#: src/Admin/ContentHandlers/LicensePage.php:405
+#: src/Admin/ContentHandlers/LicensePage.php:469
 msgid "Select license status."
 msgstr "Выберите статус лицензии."
 
@@ -12012,7 +12204,7 @@ msgstr "Использование сервисных аккаунтов"
 msgid "Service Accounts"
 msgstr "Сервисные аккаунты"
 
-#: src/Admin/ContentHandlers/LicensePage.php:374 templates/admin/contents/license/index.php:77 templates/admin/contents/license/search.php:57 templates/admin/contents/license/view.php:167
+#: src/Admin/ContentHandlers/LicensePage.php:438 templates/admin/contents/license/index.php:77 templates/admin/contents/license/search.php:57 templates/admin/contents/license/view.php:422
 #: themes/default/templates/pages/client/license.php:53 themes/default/templates/pages/client/licenses.php:103 themes/default/templates/pages/repository/downloads.php:69 assets/js/admin/modules.js:214
 msgid "Service ID"
 msgstr "ID сервиса"
@@ -12074,7 +12266,7 @@ msgstr "Настройка ключа"
 msgid "Setting up&hellip;"
 msgstr "Настройка&hellip;"
 
-#: src/Admin/ContentHandlers/LicensePage.php:313 src/Admin/ContentHandlers/LicensePage.php:314 src/Admin/ContentHandlers/OptionsPage.php:958 src/ClientDashboard/ContentHandlers/SettingsPage.php:54
+#: src/Admin/ContentHandlers/LicensePage.php:377 src/Admin/ContentHandlers/LicensePage.php:378 src/Admin/ContentHandlers/OptionsPage.php:958 src/ClientDashboard/ContentHandlers/SettingsPage.php:54
 #: src/ClientDashboard/ContentHandlers/SettingsPage.php:137 templates/admin/contents/index.php:31 templates/admin/contents/index.php:32 templates/admin/contents/options/email/editor.php:34
 #: templates/admin/contents/repository/upload.php:32 templates/admin/contents/repository/upload.php:33 themes/default/templates/pages/client/settings.php:26 themes/default/templates/pages/client/settings.php:31
 msgid "Settings"
@@ -12115,6 +12307,10 @@ msgstr "Показать блок"
 #: assets/js/admin/core.js:280
 msgid "Show password"
 msgstr "Показать пароль"
+
+#: templates/admin/contents/license/view.php:416
+msgid "Show the license key"
+msgstr "Показать лицензионный ключ"
 
 #: src/Console/Commands/CompletionCommand.php:85
 msgid "Show this help message."
@@ -12234,7 +12430,7 @@ msgstr "Время регистрации"
 msgid "Since last restart"
 msgstr "С последнего перезапуска"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:422 themes/default/templates/partials/header.php:28
+#: src/Admin/ContentHandlers/OptionsPage.php:422 templates/admin/contents/license/view.php:354 themes/default/templates/partials/header.php:28
 msgid "Site"
 msgstr "Сайт"
 
@@ -12263,7 +12459,7 @@ msgid "Site favicon preview"
 msgstr "Предпросмотр фавикона сайта"
 
 #. translators: %s: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:448
+#: src/Console/Commands/Installer.php:451
 #, php-format
 msgid "Site language set to %s."
 msgstr "Язык сайта: %s."
@@ -12281,13 +12477,17 @@ msgstr "Карты сайта"
 msgid "Sites"
 msgstr "Сайты"
 
-#: templates/admin/contents/repository/view.php:423
+#: templates/admin/contents/license/view.php:238 templates/admin/contents/repository/view.php:423
 msgid "Sites activated"
 msgstr "Активированные сайты"
 
 #: templates/admin/contents/repository/view.php:197
 msgid "Sites activated on its licenses"
 msgstr "Сайты, активированные по его лицензиям"
+
+#: templates/admin/contents/license/view.php:517
+msgid "Sites allowed"
+msgstr "Разрешено сайтов"
 
 #: templates/admin/contents/repository/monetization.php:116
 msgid "Sites:"
@@ -12301,8 +12501,8 @@ msgstr "Размер"
 msgid "Size:"
 msgstr "Размер:"
 
-#: src/Email/Templates/Apps/AppPublishedEmail.php:72 src/Email/Templates/Apps/AppPublishedEmail.php:194 templates/admin/contents/repository/index.php:148 templates/admin/contents/repository/search.php:49
-#: themes/default/templates/pages/client/app.php:52
+#: src/Email/Templates/Apps/AppPublishedEmail.php:72 src/Email/Templates/Apps/AppPublishedEmail.php:194 templates/admin/contents/license/view.php:471 templates/admin/contents/repository/index.php:148
+#: templates/admin/contents/repository/search.php:49 themes/default/templates/pages/client/app.php:52
 msgid "Slug"
 msgstr "Slug"
 
@@ -12332,6 +12532,10 @@ msgstr "Загрузки ПО"
 #: templates/admin/contents/index.php:321
 msgid "Software Installations"
 msgstr "Установки ПО"
+
+#: templates/admin/contents/license/view.php:522
+msgid "Sold through"
+msgstr "Продана через"
 
 #: assets/js/admin/repository-browser.js:828
 msgid "Some assets were not uploaded"
@@ -12416,8 +12620,7 @@ msgstr "Подготовлено %1$s %2$s: требования выполне�
 msgid "Staging"
 msgstr "Тестовая среда"
 
-#: src/Admin/ContentHandlers/LicensePage.php:423 src/Email/Templates/Licenses/LicenseIssuedEmail.php:72 src/Email/Templates/Licenses/LicenseIssuedEmail.php:191 src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:151
-#: templates/admin/contents/license/view.php:201
+#: src/Admin/ContentHandlers/LicensePage.php:487 src/Email/Templates/Licenses/LicenseIssuedEmail.php:72 src/Email/Templates/Licenses/LicenseIssuedEmail.php:191 src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:151
 msgid "Start Date"
 msgstr "Дата начала"
 
@@ -12429,7 +12632,7 @@ msgstr "Начать установку"
 msgid "Start the queue worker shown in Tools > Background Processing. On shared hosting, use the combined `smliser cron` command instead."
 msgstr "Запустите обработчик очереди, указанный в разделе «Инструменты > Фоновая обработка». На виртуальном хостинге используйте вместо этого общую команду `smliser cron`."
 
-#: themes/default/templates/pages/client/app-license.php:66 themes/default/templates/pages/client/license.php:60
+#: templates/admin/contents/license/view.php:509 themes/default/templates/pages/client/app-license.php:66 themes/default/templates/pages/client/license.php:60
 msgid "Starts"
 msgstr "Начинается"
 
@@ -12437,16 +12640,12 @@ msgstr "Начинается"
 msgid "State"
 msgstr "Состояние"
 
-#: templates/admin/contents/license/view.php:114
-msgid "Statistics"
-msgstr "Статистика"
-
 #: src/Admin/ContentHandlers/AccessControlPage.php:242 src/Admin/ContentHandlers/AccessControlPage.php:384 src/Admin/ContentHandlers/AccessControlPage.php:519 src/Admin/ContentHandlers/AccessControlPage.php:685
-#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:399 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/owners.php:55
-#: templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59 templates/admin/contents/options/email/templates.php:100
-#: templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144 themes/default/templates/pages/client/app-license.php:129
-#: themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:347 themes/default/templates/pages/client/app.php:373 themes/default/templates/pages/client/licenses.php:41
-#: themes/default/templates/pages/client/organizations.php:75
+#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:463 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/owners.php:55
+#: templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59 templates/admin/contents/license/view.php:505
+#: templates/admin/contents/options/email/templates.php:100 templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144
+#: themes/default/templates/pages/client/app-license.php:129 themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:347 themes/default/templates/pages/client/app.php:373
+#: themes/default/templates/pages/client/licenses.php:41 themes/default/templates/pages/client/organizations.php:75
 msgid "Status"
 msgstr "Статус"
 
@@ -12459,7 +12658,7 @@ msgstr "Статус уже «%s»."
 msgid "Status refreshed."
 msgstr "Статус обновлён."
 
-#: templates/admin/contents/license/purchase-request.php:56 templates/admin/contents/license/view.php:109
+#: templates/admin/contents/license/purchase-request.php:56
 msgid "Status:"
 msgstr "Статус:"
 
@@ -13158,7 +13357,7 @@ msgstr "%s с таким slug «%s» не существует"
 msgid "The API key could not be verified."
 msgstr "Не удалось проверить API-ключ."
 
-#: src/Admin/ContentHandlers/LicensePage.php:381
+#: src/Admin/ContentHandlers/LicensePage.php:445
 msgid "The ID a client activates the license with, together with the license key. Leave empty to generate one."
 msgstr "ID, с которым клиент активирует лицензию вместе с лицензионным ключом. Оставьте пустым, чтобы сгенерировать."
 
@@ -13417,6 +13616,12 @@ msgstr "Статус приложений для вывода: active, deactivat
 msgid "The app stays yours until %s accepts."
 msgstr "Приложение остаётся вашим, пока %s не примет его."
 
+#. translators: %s: app type and slug, such as wpplugin/my-plugin.
+#: templates/admin/contents/license/view.php:455
+#, php-format
+msgid "The app this license names (%s) no longer exists."
+msgstr "Приложение, указанное в этой лицензии (%s), больше не существует."
+
 #: src/Monetization/LicensingService.php:98
 msgid "The app this pricing tier belongs to does not exist."
 msgstr "Приложение, к которому относится этот ценовой уровень, не существует."
@@ -13629,7 +13834,7 @@ msgid "The binary file cache cannot be used (%s). Make the cache directory writa
 msgstr "Нельзя использовать кеш в двоичном файле (%s). Сделайте папку кэша доступной для записи или выберите другой кеш после установки."
 
 #. translators: %s: the reason, e.g. "The cache directory is not writable: /path".
-#: src/Console/Commands/Installer.php:425
+#: src/Console/Commands/Installer.php:428
 #, php-format
 msgid "The binary file cache could not be used (%s). The in-memory cache stays in use: choose a persistent cache later with \"php smliser cache use-adapter\"."
 msgstr "Не удалось использовать кеш в двоичном файле (%s). Продолжает использоваться кеш в памяти: выберите постоянный кеш позже командой «php smliser cache use-adapter»."
@@ -13735,7 +13940,7 @@ msgid "The database file could not be created or opened. Make sure the database 
 msgstr "Не удалось создать или открыть файл базы данных. Убедитесь, что папка базы данных существует и доступна веб-серверу для записи."
 
 #. translators: 1: database driver from .env, e.g. sqlite. 2: PHP extension names.
-#: src/Environment.php:292
+#: src/Environment.php:291
 #, php-format
 msgid "The database in .env (%1$s) needs the PHP extension %2$s, which is not loaded. Enable it in your PHP configuration or hosting control panel."
 msgstr "Базе данных из .env (%1$s) нужно расширение PHP %2$s, которое не загружено. Включите его в настройках PHP или в панели управления хостинга."
@@ -14091,7 +14296,7 @@ msgid "The invitation payload is incomplete."
 msgstr "Данные приглашения неполные."
 
 #. translators: 1: the value given with --lang, 2: comma-separated locale codes, e.g. "en_US, fr_FR".
-#: src/Console/Commands/Installer.php:351
+#: src/Console/Commands/Installer.php:354
 #, php-format
 msgid "The language \"%1$s\" is not installed. Use one of: %2$s."
 msgstr "Язык «%1$s» не установлен. Используйте один из: %2$s."
@@ -14106,7 +14311,7 @@ msgstr "Язык «%s» не установлен."
 msgid "The language of the dashboards, the pages of this site and the emails sent to you."
 msgstr "Язык панелей управления, страниц этого сайта и писем, которые вам отправляются."
 
-#: src/Console/Commands/Installer.php:130
+#: src/Console/Commands/Installer.php:131
 msgid "The language of the installation, e.g. fr_FR. Saved as the site language (run)"
 msgstr "Язык установки, например fr_FR. Сохраняется как язык сайта (run)"
 
@@ -14138,6 +14343,15 @@ msgstr "Не удалось сохранить лицензию."
 msgid "The license does not exist."
 msgstr "Лицензия не существует."
 
+#. translators: %s: number of days until the license expires.
+#: src/Admin/ContentHandlers/LicensePage.php:249
+#, php-format
+msgid "The license expires in %s day."
+msgid_plural "The license expires in %s days."
+msgstr[0] "Лицензия истекает через %s день."
+msgstr[1] "Лицензия истекает через %s дня."
+msgstr[2] "Лицензия истекает через %s дней."
+
 #: themes/default/templates/pages/client/app-license.php:84
 msgid "The license holder deactivated this license. It works again only once you reactivate it."
 msgstr "Владелец лицензии деактивировал её. Она снова заработает только после того, как вы её повторно активируете."
@@ -14159,7 +14373,7 @@ msgstr "Лицензия уже деактивирована. Решить эт�
 msgid "The license is deactivated. It is refused on every site until the app's owner or an administrator reactivates it."
 msgstr "Лицензия деактивирована. Она отклоняется на всех сайтах, пока владелец приложения или администратор не активирует её снова."
 
-#: src/Admin/ContentHandlers/LicensePage.php:367
+#: src/Admin/ContentHandlers/LicensePage.php:431
 msgid "The license is delivered to this address. A registered user with this verified address is linked to the license."
 msgstr "Лицензия отправляется на этот адрес. Зарегистрированный пользователь с этим подтверждённым адресом связывается с лицензией."
 
@@ -15162,7 +15376,7 @@ msgstr "Сайт на обслуживании, пока идёт установ
 msgid "The site is open"
 msgstr "Сайт открыт"
 
-#: src/Console/Commands/Installer.php:455
+#: src/Console/Commands/Installer.php:458
 msgid "The site language could not be saved. Choose it later in the admin settings (General)."
 msgstr "Не удалось сохранить язык сайта. Выберите его позже в настройках администратора (Общие)."
 
@@ -15961,6 +16175,10 @@ msgstr "Эта лицензия деактивирована и отклоняе
 msgid "This license is deactivated, so it is refused on every site. Only the app's owner or an administrator can reactivate it: contact them if it was deactivated by mistake or once the key is safe again."
 msgstr "Эта лицензия деактивирована, поэтому отклоняется на всех сайтах. Повторно активировать её может только владелец приложения или администратор: свяжитесь с ними, если она была деактивирована по ошибке или когда ключ снова будет в безопасности."
 
+#: templates/admin/contents/license/view.php:457
+msgid "This license is not issued to an app, so it cannot be activated."
+msgstr "Эта лицензия не выдана для приложения, поэтому её нельзя активировать."
+
 #: src/Monetization/DownloadToken.php:405
 msgid "This license must be issued to a hosted application first."
 msgstr "Сначала эту лицензию нужно выдать для размещённого приложения."
@@ -16191,7 +16409,7 @@ msgstr "Истекло время ожидания ответа SMTP-серве�
 msgid "Timezone"
 msgstr "Часовой пояс"
 
-#: src/Email/Templates/Apps/AppTransferEmail.php:132 themes/default/templates/pages/client/transfers.php:54 themes/default/templates/pages/client/transfers.php:109
+#: src/Email/Templates/Apps/AppTransferEmail.php:132 templates/admin/contents/license/logs.php:203 themes/default/templates/pages/client/transfers.php:54 themes/default/templates/pages/client/transfers.php:109
 msgid "To"
 msgstr "Кому"
 
@@ -16247,7 +16465,7 @@ msgstr "Сменить тему"
 msgid "Toggle toolbar"
 msgstr "Показать/скрыть панель инструментов"
 
-#: templates/admin/contents/license/view.php:194
+#: templates/admin/contents/license/view.php:416
 msgid "Toggle visibility"
 msgstr "Показать/скрыть"
 
@@ -16320,17 +16538,9 @@ msgstr "Всего обращений"
 msgid "Total Client Access"
 msgstr "Всего обращений клиентов"
 
-#: templates/admin/contents/license/view.php:116
-msgid "Total Domains Activated:"
-msgstr "Всего активированных доменов:"
-
 #: src/Analytics/AppStatsSummary.php:117 templates/admin/contents/index.php:314
 msgid "Total Downloads"
 msgstr "Всего загрузок"
-
-#: templates/admin/contents/license/view.php:117
-msgid "Total Logs:"
-msgstr "Всего записей журнала:"
 
 #: templates/admin/contents/options/cache/stats.php:156 assets/js/admin/cache-stats.js:154
 msgid "Total Requests"
@@ -16448,8 +16658,8 @@ msgstr "Двухфакторная аутентификация через %s в
 
 #: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:148 src/Email/Templates/Apps/AppPublishedEmail.php:70 src/Email/Templates/Apps/AppPublishedEmail.php:192 src/Email/Templates/Apps/AppStatusChangedEmail.php:89
 #: src/Email/Templates/Apps/AppStatusChangedEmail.php:199 src/Email/Templates/Apps/AppTransferEmail.php:130 src/Email/Templates/Apps/AppUpdatedEmail.php:74 src/Email/Templates/Apps/AppUpdatedEmail.php:195
-#: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/owners.php:54 themes/default/templates/pages/client/app-new.php:21
-#: themes/default/templates/pages/repository/app.php:115 assets/js/admin/json-editor.js:926
+#: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/owners.php:54 templates/admin/contents/license/view.php:467
+#: themes/default/templates/pages/client/app-new.php:21 themes/default/templates/pages/repository/app.php:115 assets/js/admin/json-editor.js:926
 msgid "Type"
 msgstr "Тип"
 
@@ -16769,6 +16979,10 @@ msgstr "Неизвестный тип"
 #: src/Environments/Application/Health/SystemHealth.php:655
 msgid "Unknown: no PHP command-line binary was found to check"
 msgstr "Неизвестно: не найден исполняемый файл командной строки PHP для проверки"
+
+#: templates/admin/contents/license/view.php:518
+msgid "Unlimited"
+msgstr "Без ограничений"
 
 #: themes/default/templates/partials/repository/pricing.php:26
 msgid "Unlimited sites"
@@ -17222,10 +17436,6 @@ msgstr "Используются, когда лицензия создаётся
 msgid "User"
 msgstr "Пользователь"
 
-#: templates/admin/contents/license/logs.php:42
-msgid "User Agent"
-msgstr "User agent"
-
 #: src/Exceptions/AbstractErrorHandler.php:792
 msgid "User Deprecated"
 msgstr "Пользовательское устаревание"
@@ -17305,6 +17515,10 @@ msgstr "Действителен"
 msgid "Valid JSON"
 msgstr "Корректный JSON"
 
+#: templates/admin/contents/license/view.php:244
+msgid "Valid until"
+msgstr "Действует до"
+
 #: src/Core/PhpRequirements.php:329
 msgid "Validates email addresses, URLs, IP addresses and numbers."
 msgstr "Проверяет адреса электронной почты, URL, IP-адреса и числа."
@@ -17374,8 +17588,9 @@ msgstr "Подтвердите свой email, %s. Лицензии, купле�
 msgid "Verify your sign-in"
 msgstr "Подтвердите вход"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:615 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/repository/index.php:147
-#: templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app-new.php:36 themes/default/templates/pages/client/app.php:56 themes/default/templates/pages/repository/app.php:118
+#: src/Admin/ContentHandlers/RepositoryPage.php:615 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/license/view.php:476
+#: templates/admin/contents/repository/index.php:147 templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app-new.php:36 themes/default/templates/pages/client/app.php:56
+#: themes/default/templates/pages/repository/app.php:118
 msgid "Version"
 msgstr "Версия"
 
@@ -17520,13 +17735,22 @@ msgstr "Посмотреть журналы активности"
 msgid "View App"
 msgstr "Посмотреть приложение"
 
-#: src/Admin/ContentHandlers/LicensePage.php:509 templates/admin/contents/license/form.php:23 templates/admin/contents/license/logs.php:62
+#: src/Admin/ContentHandlers/LicensePage.php:573 templates/admin/contents/license/form.php:23
 msgid "View License"
 msgstr "Посмотреть лицензию"
 
 #: src/Sitemap/SitemapPage.php:65
 msgid "View XML"
 msgstr "Показать XML"
+
+#. translators: %s: number of log entries.
+#: templates/admin/contents/license/view.php:175
+#, php-format
+msgid "View all %s entry"
+msgid_plural "View all %s entries"
+msgstr[0] "Показать все записи (%s)"
+msgstr[1] "Показать все записи (%s)"
+msgstr[2] "Показать все записи (%s)"
 
 #: src/Security/Permission/Capability.php:74
 msgid "View analytics data"
@@ -17540,13 +17764,9 @@ msgstr "Посмотреть ошибку"
 msgid "View image"
 msgstr "Посмотреть изображение"
 
-#: templates/admin/contents/license/form.php:24
+#: templates/admin/contents/license/form.php:24 templates/admin/contents/license/logs.php:138
 msgid "View license"
 msgstr "Посмотреть лицензию"
-
-#: templates/admin/contents/license/view.php:32
-msgid "View logs for this license"
-msgstr "Посмотреть журналы этой лицензии"
 
 #: assets/js/admin/modules.js:956
 msgid "View on the marketplace"
@@ -17664,9 +17884,13 @@ msgstr "Веб-запросы могут выполняться не дольш�
 msgid "Web requests may only use %d MB of memory (memory_limit) and the limit cannot be raised; updating from the web needs %d MB."
 msgstr "Веб-запросы могут использовать не более %d МБ памяти (memory_limit), и этот лимит нельзя увеличить; для обновления через веб нужно %d МБ."
 
-#: templates/admin/contents/index.php:186 templates/admin/contents/license/logs.php:46
+#: templates/admin/contents/index.php:186 templates/admin/contents/license/logs.php:60
 msgid "Website"
 msgstr "Сайт"
+
+#: templates/admin/contents/license/logs.php:168
+msgid "Website, IP address, user agent or comment"
+msgstr "Сайт, IP-адрес, user agent или комментарий"
 
 #: src/Background/BackgroundClientTranslations.php:77
 msgid "Wednesday"
@@ -17751,6 +17975,10 @@ msgstr "Где покупатели приобретают этот уровен
 #: src/Admin/ContentHandlers/OptionsPage.php:486
 msgid "Where notifications go, and the address customers see."
 msgstr "Куда приходят уведомления и какой адрес видят клиенты."
+
+#: templates/admin/contents/license/view.php:384
+msgid "Whether this license can be used now"
+msgstr "Можно ли использовать эту лицензию сейчас"
 
 #: src/Environments/Application/Installation/InstallerPage.php:125
 msgid "While you install, visitors see a short “setting things up” notice."
@@ -18258,7 +18486,7 @@ msgstr "Сеанс установщика истёк. Введите токен 
 msgid "Your language"
 msgstr "Ваш язык"
 
-#: src/Console/Commands/Installer.php:1324
+#: src/Console/Commands/Installer.php:1335
 msgid "Your language could not be saved to your account. Choose it later in your preferences."
 msgstr "Не удалось сохранить язык в вашем аккаунте. Выберите его позже в настройках."
 
@@ -18517,7 +18745,7 @@ msgstr[0] "и ещё %s артефакт"
 msgstr[1] "и ещё %s артефакта"
 msgstr[2] "и ещё %s артефактов"
 
-#: src/Console/Commands/Installer.php:131
+#: src/Console/Commands/Installer.php:132
 msgid "and as the administrator's language. Without it, run asks when translations are installed;"
 msgstr "и как язык администратора. Без этого параметра run спрашивает, если установлены переводы;"
 
@@ -18627,7 +18855,7 @@ msgstr "не существует"
 msgid "edit"
 msgstr "изменить"
 
-#: src/Admin/ContentHandlers/LicensePage.php:456 templates/admin/contents/repository/monetization.php:189
+#: src/Admin/ContentHandlers/LicensePage.php:520 templates/admin/contents/repository/monetization.php:189
 msgid "example: feature1, feature2, feature3"
 msgstr "пример: функция1, функция2, функция3"
 
@@ -18655,6 +18883,24 @@ msgstr "попаданий ·"
 msgid "https://api.example.com/data.json"
 msgstr "https://api.example.com/data.json"
 
+#. translators: %s: number of days.
+#: templates/admin/contents/license/view.php:86
+#, php-format
+msgid "in %s day"
+msgid_plural "in %s days"
+msgstr[0] "через %s день"
+msgstr[1] "через %s дня"
+msgstr[2] "через %s дней"
+
+#. translators: %s: number of hours.
+#: templates/admin/contents/license/view.php:84
+#, php-format
+msgid "in %s hour"
+msgid_plural "in %s hours"
+msgstr[0] "через %s час"
+msgstr[1] "через %s часа"
+msgstr[2] "через %s часов"
+
 #: templates/admin/contents/repository/view.php:184
 msgid "in the last 30 days"
 msgstr "за последние 30 дней"
@@ -18671,31 +18917,40 @@ msgstr "является встроенным типом"
 msgid "is a built-in type with a default value"
 msgstr "является встроенным типом со значением по умолчанию"
 
+#: templates/admin/contents/license/view.php:91
+msgid "just now"
+msgstr "только что"
+
 #: src/HostedApps/Storage/DirectoryAppStorage.php:904
 msgid "leads outside the app"
 msgstr "ведёт за пределы приложения"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:320 src/ClientDashboard/ContentHandlers/LicensesPage.php:222
+#: src/Admin/LicenseLogQuery.php:71 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:320 src/ClientDashboard/ContentHandlers/LicensesPage.php:222
 msgctxt "license event"
 msgid "Activated"
 msgstr "Активирована"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:321
+#: src/Admin/LicenseLogQuery.php:73 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:321
 msgctxt "license event"
 msgid "Deactivated"
 msgstr "Деактивирована"
+
+#: src/Admin/LicenseLogQuery.php:76
+msgctxt "license event"
+msgid "Download token issued"
+msgstr "Выдан токен загрузки"
 
 #: src/ClientDashboard/ContentHandlers/LicensesPage.php:224
 msgctxt "license event"
 msgid "License deactivated"
 msgstr "Лицензия деактивирована"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:322
+#: src/Admin/LicenseLogQuery.php:74 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:322
 msgctxt "license event"
 msgid "Site removed"
 msgstr "Сайт удалён"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:324
+#: src/Admin/LicenseLogQuery.php:75 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:324
 msgctxt "license event"
 msgid "Status changed"
 msgstr "Статус изменён"
@@ -18705,7 +18960,7 @@ msgctxt "license event"
 msgid "Uninstalled"
 msgstr "Удалён"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:323
+#: src/Admin/LicenseLogQuery.php:72 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:323
 msgctxt "license event"
 msgid "Verified"
 msgstr "Проверена"
@@ -18784,7 +19039,7 @@ msgstr "pdftoppm работал дольше %d с."
 msgid "pdftoppm wrote no pages."
 msgstr "pdftoppm не создал ни одной страницы."
 
-#: src/Console/Commands/Installer.php:132
+#: src/Console/Commands/Installer.php:133
 msgid "pressing Enter keeps English and leaves the site language on automatic."
 msgstr "нажатие Enter оставляет английский, а язык сайта — автоматическим."
 
@@ -18885,6 +19140,10 @@ msgstr "v%s · PHP %s"
 #: templates/admin/contents/license/index.php:98 templates/admin/contents/license/search.php:77 templates/admin/contents/repository/index.php:162 templates/admin/contents/repository/search.php:80
 msgid "view"
 msgstr "просмотр"
+
+#: templates/admin/contents/license/view.php:82
+msgid "within the hour"
+msgstr "в течение часа"
 
 #: src/ClientDashboard/ContentHandlers/TransfersPage.php:170
 msgid "yourself"

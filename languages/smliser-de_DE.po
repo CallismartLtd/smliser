@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-06 00:46+0000\n"
+"POT-Creation-Date: 2026-12-06 12:43+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Deutsch (Deutschland)\n"
 "Language: de_DE\n"
@@ -36,10 +36,6 @@ msgstr " Es stellt jetzt die öffentlichen Seiten dar."
 #: src/Admin/ActionHandlers/ExtensionManagement.php:331
 msgid " It was not enabled: "
 msgstr " Sie wurde nicht aktiviert: "
-
-#: templates/admin/contents/license/logs.php:66
-msgid " Item"
-msgstr " Element"
 
 #: templates/admin/contents/system/signing-key.php:28
 #, php-format
@@ -289,6 +285,17 @@ msgstr "%1$s führt %2$s auf, das kein Artefakt dieser App ist."
 #, php-format
 msgid "%1$s needs %2$s"
 msgstr "%1$s benötigt %2$s"
+
+#. translators: 1: sites activated, 2: sites allowed.
+#: templates/admin/contents/license/view.php:152
+#, php-format
+msgid "%1$s of %2$s"
+msgstr "%1$s von %2$s"
+
+#: templates/admin/contents/license/view.php:173
+#, php-format
+msgid "%1$s of %2$s used"
+msgstr "%1$s von %2$s belegt"
 
 #. translators: 1: app, 2: opening <strong> tag, 3: closing <strong> tag
 #: src/Environments/Application/Installation/InstallerPage.php:208
@@ -611,6 +618,14 @@ msgstr "%s konnte nicht hinzugefügt werden. Bitte versuchen Sie es erneut."
 msgid "%s could not be read for verification."
 msgstr "%s konnte zur Überprüfung nicht gelesen werden."
 
+#. translators: %s: number of days.
+#: templates/admin/contents/license/view.php:97
+#, php-format
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] "vor %s Tag"
+msgstr[1] "vor %s Tagen"
+
 #: src/Security/RequestController.php:178
 #, php-format
 msgid "%s deleted successfully."
@@ -646,6 +661,14 @@ msgstr "Die E-Mail „%s“ wurde deaktiviert."
 msgid "%s email has been enabled."
 msgstr "Die E-Mail „%s“ wurde aktiviert."
 
+#. translators: %s: number of log entries.
+#: templates/admin/contents/license/logs.php:112
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] "%s Eintrag"
+msgstr[1] "%s Einträge"
+
 #: src/Environments/Application/Health/SystemHealth.php:991
 #, php-format
 msgid "%s exists but is not readable."
@@ -671,6 +694,14 @@ msgstr "%s wurde auf diesen Server hochgeladen, ist aber noch nicht eingerichtet
 #, php-format
 msgid "%s has no checksums file (accepted: --trust-unsigned). SHA-256 %s."
 msgstr "%s hat keine Prüfsummendatei (akzeptiert: --trust-unsigned). SHA-256 %s."
+
+#. translators: %s: number of hours.
+#: templates/admin/contents/license/view.php:95
+#, php-format
+msgid "%s hour ago"
+msgid_plural "%s hours ago"
+msgstr[0] "vor %s Stunde"
+msgstr[1] "vor %s Stunden"
 
 #. translators: %s: number of downloads.
 #: templates/admin/contents/repository/view.php:114
@@ -832,6 +863,20 @@ msgstr "%s ist bestätigt."
 msgid "%s matches its published SHA-256 %s."
 msgstr "%s stimmt mit seinem veröffentlichten SHA-256 %s überein."
 
+#. translators: %s: number of minutes.
+#: templates/admin/contents/license/view.php:93
+#, php-format
+msgid "%s minute ago"
+msgid_plural "%s minutes ago"
+msgstr[0] "vor %s Minute"
+msgstr[1] "vor %s Minuten"
+
+#. translators: %s: duration in milliseconds.
+#: templates/admin/contents/license/logs.php:99
+#, php-format
+msgid "%s ms"
+msgstr "%s ms"
+
 #: src/Environments/Application/Update/UpdateServer.php:529
 #, php-format
 msgid "%s needs a download token, which this installation cannot send yet."
@@ -867,6 +912,12 @@ msgstr "%s benötigt %s beim ersten Start."
 msgid "%s runs background work; it last ran %s ago."
 msgstr "%s führt Hintergrundarbeit aus; zuletzt vor %s."
 
+#. translators: %s: duration in seconds.
+#: templates/admin/contents/license/logs.php:103
+#, php-format
+msgid "%s s"
+msgstr "%s s"
+
 #: src/Security/RequestController.php:95
 #, php-format
 msgid "%s saved successfully."
@@ -887,6 +938,14 @@ msgstr "%s-Einstellungen erfolgreich gespeichert."
 #, php-format
 msgid "%s site(s)"
 msgstr "%s Website(s)"
+
+#. translators: %s: number of site slots left.
+#: templates/admin/contents/license/view.php:157
+#, php-format
+msgid "%s slot left"
+msgid_plural "%s slots left"
+msgstr[0] "%s Platz frei"
+msgstr[1] "%s Plätze frei"
 
 #: src/HostedApps/HostingController.php:936
 #, php-format
@@ -1533,7 +1592,7 @@ msgstr "Handlung erforderlich:"
 msgid "Action completed!"
 msgstr "Aktion abgeschlossen!"
 
-#: templates/admin/contents/options/email/templates.php:101
+#: templates/admin/contents/license/view.php:356 templates/admin/contents/options/email/templates.php:101
 msgid "Actions"
 msgstr "Aktionen"
 
@@ -1553,6 +1612,10 @@ msgstr "Aktivieren Sie Lizenzen, prüfen Sie auf Updates und laden Sie Releases 
 msgid "Activate this package after installing?"
 msgstr "Dieses Paket nach der Installation aktivieren?"
 
+#: templates/admin/contents/license/view.php:355
+msgid "Activated"
+msgstr "Aktiviert"
+
 #. translators: %s: the date the site was activated.
 #. translators: %s: date and time the license was activated on the site.
 #: themes/default/templates/pages/client/app-license.php:104 themes/default/templates/pages/client/license.php:156
@@ -1564,11 +1627,7 @@ msgstr "Aktiviert am %s"
 msgid "Activated Domain"
 msgstr "Aktivierte Domain"
 
-#: templates/admin/contents/license/view.php:211
-msgid "Activated on"
-msgstr "Aktiviert am"
-
-#: themes/default/templates/pages/client/app-license.php:88 themes/default/templates/pages/client/license.php:142 themes/default/templates/pages/client/licenses.php:120
+#: templates/admin/contents/license/view.php:344 themes/default/templates/pages/client/app-license.php:88 themes/default/templates/pages/client/license.php:142 themes/default/templates/pages/client/licenses.php:120
 msgid "Activated sites"
 msgstr "Aktivierte Websites"
 
@@ -1608,13 +1667,27 @@ msgstr "Aktives Theme"
 msgid "Active installs"
 msgstr "Aktive Installationen"
 
-#: templates/admin/contents/repository/view.php:339 themes/default/templates/pages/client/app-license.php:150
+#: templates/admin/contents/license/view.php:250 templates/admin/contents/repository/view.php:339 themes/default/templates/pages/client/app-license.php:150
 msgid "Activity"
 msgstr "Aktivität"
 
-#: src/Admin/ContentHandlers/LicensePage.php:485 templates/admin/contents/license/index.php:34 templates/admin/contents/license/search.php:33
+#: src/Admin/ContentHandlers/LicensePage.php:549 templates/admin/contents/license/index.php:34 templates/admin/contents/license/search.php:33
 msgid "Activity Logs"
 msgstr "Aktivitätsprotokolle"
+
+#: templates/admin/contents/license/view.php:319
+msgid "Activity by kind"
+msgstr "Aktivität nach Art"
+
+#: templates/admin/contents/license/view.php:220 templates/admin/contents/license/view.php:285
+msgid "Activity log"
+msgstr "Aktivitätsprotokoll"
+
+#. translators: %d: license ID.
+#: templates/admin/contents/license/logs.php:108
+#, php-format
+msgid "Activity of license #%d"
+msgstr "Aktivität der Lizenz #%d"
 
 #: src/Cache/CacheRequestController.php:159 src/Cache/CacheRequestController.php:322
 msgid "Adapter ID is required."
@@ -1634,7 +1707,7 @@ msgstr "%s hinzufügen"
 msgid "Add Artifact"
 msgstr "Artefakt hinzufügen"
 
-#: src/Admin/ContentHandlers/LicensePage.php:479 src/Admin/ContentHandlers/RepositoryPage.php:736 src/Admin/ContentHandlers/RepositoryPage.php:827 templates/admin/contents/license/index.php:27
+#: src/Admin/ContentHandlers/LicensePage.php:543 src/Admin/ContentHandlers/RepositoryPage.php:736 src/Admin/ContentHandlers/RepositoryPage.php:827 templates/admin/contents/license/index.php:27
 #: templates/admin/contents/license/search.php:26
 msgid "Add New"
 msgstr "Neu hinzufügen"
@@ -1683,7 +1756,7 @@ msgstr "Mitglieder zu Organisationen hinzufügen"
 msgid "Add new artifact"
 msgstr "Neues Artefakt hinzufügen"
 
-#: src/Admin/ContentHandlers/LicensePage.php:291
+#: src/Admin/ContentHandlers/LicensePage.php:355
 msgid "Add new license"
 msgstr "Neue Lizenz hinzufügen"
 
@@ -1761,7 +1834,7 @@ msgstr "Administratorkonto erstellt."
 msgid "Advanced"
 msgstr "Erweitert"
 
-#: templates/admin/contents/license/view.php:216 assets/js/modal.js:996
+#: assets/js/modal.js:996
 msgid "Alert"
 msgstr "Warnung"
 
@@ -1769,8 +1842,8 @@ msgstr "Warnung"
 msgid "Algorithm"
 msgstr "Algorithmus"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21
-#: themes/default/templates/partials/repository/toolbar.php:26
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/license/logs.php:224 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31
+#: themes/default/templates/pages/documentation.php:21 themes/default/templates/partials/repository/toolbar.php:26
 msgid "All"
 msgstr "Alle"
 
@@ -1823,11 +1896,11 @@ msgstr "Alle Downloads"
 msgid "All entries live"
 msgstr "Alle Einträge gültig"
 
-#: templates/admin/contents/license/logs.php:52
-msgid "All license activation tasks will appear here."
-msgstr "Alle Lizenzaktivierungsaufgaben werden hier angezeigt."
+#: templates/admin/contents/license/logs.php:179
+msgid "All events"
+msgstr "Alle Ereignisse"
 
-#: src/Admin/ContentHandlers/LicensePage.php:530
+#: src/Admin/ContentHandlers/LicensePage.php:594 templates/admin/contents/license/logs.php:141
 msgid "All licenses"
 msgstr "Alle Lizenzen"
 
@@ -1838,10 +1911,6 @@ msgstr "Alle Lizenzen werden hier angezeigt"
 #: src/Admin/ContentHandlers/BulkMessagePage.php:187
 msgid "All messages"
 msgstr "Alle Nachrichten"
-
-#: templates/admin/contents/license/logs.php:37
-msgid "All recent license activities will appear here."
-msgstr "Alle aktuellen Lizenzaktivitäten werden hier angezeigt."
 
 #: src/Environments/Application/Health/SystemHealth.php:493 templates/admin/contents/system/updates.php:94
 msgid "All releases"
@@ -2109,10 +2178,6 @@ msgstr "Beliebige Datenbank"
 msgid "App"
 msgstr "App"
 
-#: templates/admin/contents/license/view.php:124
-msgid "App Attribute:"
-msgstr "App-Attribut:"
-
 #: templates/admin/contents/repository/index.php:145 templates/admin/contents/repository/search.php:46
 msgid "App Author"
 msgstr "App-Autor"
@@ -2124,10 +2189,6 @@ msgstr "App-Download-Tokens"
 #: templates/admin/contents/repository/view.php:436
 msgid "App ID"
 msgstr "App-ID"
-
-#: templates/admin/contents/license/view.php:146
-msgid "App Info"
-msgstr "App-Info"
 
 #: src/Schema/Definitions/AppMetaSchema.php:27
 msgid "App Meta"
@@ -2288,7 +2349,8 @@ msgstr "Der Name des Anwendungsautors ist erforderlich."
 msgid "Application name is required."
 msgstr "Der Anwendungsname ist erforderlich."
 
-#: templates/admin/contents/broadcasts/index.php:38 templates/admin/contents/license/index.php:63 templates/admin/contents/repository/index.php:131 assets/js/admin/maintenance.js:49
+#: templates/admin/contents/broadcasts/index.php:38 templates/admin/contents/license/index.php:63 templates/admin/contents/license/logs.php:217 templates/admin/contents/repository/index.php:131
+#: assets/js/admin/maintenance.js:49
 msgid "Apply"
 msgstr "Anwenden"
 
@@ -2602,7 +2664,7 @@ msgstr "Automatisch (Browsersprache)"
 msgid "Automatic (site default)"
 msgstr "Automatisch (Standard der Website)"
 
-#: src/Admin/ContentHandlers/LicensePage.php:407
+#: src/Admin/ContentHandlers/LicensePage.php:471
 msgid "Automatic Calculation"
 msgstr "Automatische Berechnung"
 
@@ -2706,6 +2768,10 @@ msgstr "Wartet auf Prüfung"
 #: templates/admin/contents/options/email/editor.php:78
 msgid "Back to Email Templates"
 msgstr "Zurück zu den E-Mail-Vorlagen"
+
+#: templates/admin/contents/license/view.php:46
+msgid "Back to licenses"
+msgstr "Zurück zu den Lizenzen"
 
 #: themes/default/templates/pages/auth/forgot-password.php:25 themes/default/templates/pages/auth/reset-password.php:41
 msgid "Back to sign in"
@@ -2951,7 +3017,7 @@ msgstr "Cache-Statistik"
 msgid "Cache adapters"
 msgstr "Cache-Adapter"
 
-#: src/Console/Commands/Installer.php:418
+#: src/Console/Commands/Installer.php:421
 msgid "Cache set to the binary file cache: tokens and brute-force counters persist between requests."
 msgstr "Cache auf den Binärdatei-Cache gesetzt: Tokens und Brute-Force-Zähler bleiben zwischen Anfragen erhalten."
 
@@ -3172,6 +3238,10 @@ msgstr "Die Dateien der App werden geprüft…"
 msgid "Checkout URL"
 msgstr "Checkout-URL"
 
+#: templates/admin/contents/license/view.php:383
+msgid "Checks"
+msgstr "Prüfungen"
+
 #: templates/admin/contents/modules/extensions.php:52 templates/admin/contents/modules/themes.php:54
 msgid "Checksums (.sha256)"
 msgstr "Prüfsummen (.sha256)"
@@ -3269,7 +3339,7 @@ msgstr "Wählen Sie den App-Typ, den Sie in dieses Repository hochladen möchten
 msgid "Choose the extension package (.zip) to upload."
 msgstr "Wählen Sie das Erweiterungspaket (.zip) zum Hochladen."
 
-#: src/Console/Commands/Installer.php:400
+#: src/Console/Commands/Installer.php:403
 msgid "Choose the language of the installation. It is also saved as the site language and your account's language."
 msgstr "Wählen Sie die Sprache der Installation. Sie wird auch als Sprache der Website und Ihres Kontos gespeichert."
 
@@ -3325,7 +3395,7 @@ msgstr "App-Downloadlinks ohne App-Slug und leere Autorenprofil-URLs löschen"
 msgid "Clear date"
 msgstr "Datum löschen"
 
-#: themes/default/templates/pages/client/licenses.php:62
+#: templates/admin/contents/license/logs.php:152 templates/admin/contents/license/logs.php:248 themes/default/templates/pages/client/licenses.php:62
 msgid "Clear filters"
 msgstr "Filter zurücksetzen"
 
@@ -3389,13 +3459,13 @@ msgstr "Client-Dashboard"
 msgid "Client Dashboard URL Prefix"
 msgstr "URL-Präfix des Client-Dashboards"
 
-#: templates/admin/contents/license/logs.php:43
-msgid "Client IP Address"
-msgstr "Client-IP-Adresse"
-
 #: templates/admin/contents/repository/view.php:107 templates/admin/contents/repository/view.php:180
 msgid "Client access"
 msgstr "Client-Zugriff"
+
+#: templates/admin/contents/license/view.php:267
+msgid "Clients"
+msgstr "Clients"
 
 #: assets/js/admin/json-editor.js:1732
 msgid "Clipboard access denied — paste manually into the box."
@@ -3457,10 +3527,6 @@ msgstr "Kommandozeile"
 #: src/Console/Commands/CompletionCommand.php:89
 msgid "Command name to complete, comma-separated for several."
 msgstr "Befehlsname, der vervollständigt werden soll; mehrere durch Kommas getrennt."
-
-#: templates/admin/contents/license/logs.php:44
-msgid "Comment"
-msgstr "Kommentar"
 
 #: assets/js/admin/json-editor.js:315
 msgid "Compact"
@@ -3660,8 +3726,8 @@ msgstr "Kopiert!"
 msgid "Copied."
 msgstr "Kopiert."
 
-#: templates/admin/contents/license/view.php:162 templates/admin/contents/license/view.php:168 templates/admin/contents/repository/view.php:491 templates/admin/contents/system/background.php:134
-#: templates/admin/contents/system/signing-key.php:64 themes/default/templates/partials/route.php:13 assets/js/admin/json-editor.js:285 assets/js/admin/json-editor.js:1825
+#: templates/admin/contents/license/view.php:434 templates/admin/contents/repository/view.php:491 templates/admin/contents/system/background.php:134 templates/admin/contents/system/signing-key.php:64
+#: themes/default/templates/partials/route.php:13 assets/js/admin/json-editor.js:285 assets/js/admin/json-editor.js:1825
 msgid "Copy"
 msgstr "Kopieren"
 
@@ -3689,7 +3755,7 @@ msgstr "Kopieren Sie es, bevor Sie diese Meldung schließen."
 msgid "Copy key"
 msgstr "Schlüssel kopieren"
 
-#: templates/admin/contents/license/view.php:183
+#: templates/admin/contents/license/view.php:412
 msgid "Copy license key"
 msgstr "Lizenzschlüssel kopieren"
 
@@ -3704,6 +3770,10 @@ msgstr "Dienst-ID kopieren"
 #: themes/default/templates/pages/signing-key.php:60
 msgid "Copy the key above into your app's code. Do not make your app download the key when it checks for updates: a key fetched from the same place as the update proves nothing."
 msgstr "Kopieren Sie den obigen Schlüssel in den Code Ihrer App. Lassen Sie Ihre App den Schlüssel nicht bei der Update-Prüfung herunterladen: Ein Schlüssel, der vom selben Ort wie das Update stammt, beweist nichts."
+
+#: templates/admin/contents/license/view.php:425
+msgid "Copy the service ID"
+msgstr "Dienst-ID kopieren"
 
 #: assets/js/admin/core.js:899
 msgid "Copy this token now. For security, it will not be shown to you again."
@@ -4036,7 +4106,7 @@ msgstr "Erstellen Sie Ihr Administratorkonto"
 msgid "Create your administrator account. You will use it to sign in and manage everything else, including other users."
 msgstr "Erstellen Sie Ihr Administratorkonto. Damit melden Sie sich an und verwalten alles Weitere, einschließlich anderer Benutzer."
 
-#: templates/admin/contents/repository/view.php:440 templates/admin/contents/system/queues.php:140
+#: templates/admin/contents/license/view.php:527 templates/admin/contents/repository/view.php:440 templates/admin/contents/system/queues.php:140
 msgid "Created"
 msgstr "Erstellt"
 
@@ -4216,7 +4286,7 @@ msgstr "Datenbank-Benutzername"
 msgid "Database: %s"
 msgstr "Datenbank: %s"
 
-#: templates/admin/contents/license/logs.php:41
+#: templates/admin/contents/license/logs.php:57
 msgid "Date"
 msgstr "Datum"
 
@@ -4227,10 +4297,6 @@ msgstr "Datum des Versuchs"
 #: templates/admin/contents/accounts/principals.php:53
 msgid "Date Created"
 msgstr "Erstellungsdatum"
-
-#: templates/admin/contents/license/view.php:123
-msgid "Date Created:"
-msgstr "Erstellungsdatum:"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:450
 msgid "Date and time"
@@ -4395,10 +4461,6 @@ msgstr "%s löschen?"
 msgid "Delete %s? This cannot be undone."
 msgstr "%s löschen? Dies kann nicht rückgängig gemacht werden."
 
-#: templates/admin/contents/license/view.php:74
-msgid "Delete License"
-msgstr "Lizenz löschen"
-
 #: themes/default/templates/pages/client/account.php:109 themes/default/templates/pages/client/account.php:124
 msgid "Delete account"
 msgstr "Konto löschen"
@@ -4440,7 +4502,7 @@ msgstr "Endgültig löschen"
 msgid "Delete hosted applications"
 msgstr "Gehostete Anwendungen löschen"
 
-#: templates/admin/contents/license/view.php:75
+#: templates/admin/contents/license/view.php:538
 msgid "Delete license"
 msgstr "Lizenz löschen"
 
@@ -4514,10 +4576,6 @@ msgstr "Die ausgewählten Kaufanfragen mit ihren Notizen und Belegen löschen? D
 #: assets/js/admin/json-editor.js:1085
 msgid "Delete this item?"
 msgstr "Dieses Element löschen?"
-
-#: templates/admin/contents/license/view.php:80
-msgid "Delete this license permanently."
-msgstr "Diese Lizenz endgültig löschen."
 
 #: src/Security/Permission/Capability.php:103
 msgid "Delete users"
@@ -4621,8 +4679,8 @@ msgstr "Detail"
 msgid "Detail card"
 msgstr "Detailkarte"
 
-#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/repository/uploader.php:44 themes/default/templates/pages/client/app.php:125
-#: themes/default/templates/pages/client/licenses.php:141
+#: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/license/logs.php:263 templates/admin/contents/repository/uploader.php:44
+#: themes/default/templates/pages/client/app.php:125 themes/default/templates/pages/client/licenses.php:141
 msgid "Details"
 msgstr "Details"
 
@@ -4720,13 +4778,13 @@ msgstr "Löst ein Ereignis asynchron im Hintergrund aus."
 msgid "Display name"
 msgstr "Anzeigename"
 
+#: templates/admin/contents/license/view.php:269
+msgid "Distinct IP addresses in the last 30 days"
+msgstr "Verschiedene IP-Adressen in den letzten 30 Tagen"
+
 #: templates/admin/contents/repository/view.php:176
 msgid "Distinct clients in the last 30 days"
 msgstr "Verschiedene Clients in den letzten 30 Tagen"
-
-#: templates/admin/contents/license/view.php:159
-msgid "Document Download URL(public)"
-msgstr "Download-URL des Dokuments (öffentlich)"
 
 #: themes/default/templates/pages/client/overview.php:60 themes/default/templates/partials/header.php:13
 msgid "Documentation"
@@ -4773,10 +4831,6 @@ msgstr ".json herunterladen"
 msgid "Download .txt"
 msgstr ".txt herunterladen"
 
-#: templates/admin/contents/license/view.php:47
-msgid "Download Document"
-msgstr "Dokument herunterladen"
-
 #: src/Analytics/AppStatsSummary.php:145
 msgid "Download Growth"
 msgstr "Download-Wachstum"
@@ -4788,10 +4842,6 @@ msgstr "Schlüssel herunterladen"
 #: themes/default/templates/pages/client/license.php:109 themes/default/templates/pages/client/licenses.php:145
 msgid "Download License"
 msgstr "Lizenz herunterladen"
-
-#: templates/admin/contents/license/view.php:46
-msgid "Download License Document"
-msgstr "Lizenzdokument herunterladen"
 
 #: assets/js/admin/core.js:904
 msgid "Download License File"
@@ -4842,6 +4892,10 @@ msgstr "Paket herunterladen"
 msgid "Download recovery codes"
 msgstr "Wiederherstellungscodes herunterladen"
 
+#: templates/admin/contents/license/view.php:228
+msgid "Download token"
+msgstr "Download-Token"
+
 #: src/Utils/functions/functions.php:131
 msgid "Download token cannot be empty"
 msgstr "Das Download-Token darf nicht leer sein"
@@ -4869,6 +4923,10 @@ msgstr "Datensatz des Download-Tokens nicht gefunden."
 #: assets/js/admin/core.js:834
 msgid "Download tokens allow clients to download the application monetized under this license without exposing the primary license key. If expiry is not set, the token will be valid for 24 hours by default."
 msgstr "Mit Download-Tokens können Kunden die unter dieser Lizenz monetarisierte Anwendung herunterladen, ohne den Hauptlizenzschlüssel preiszugeben. Ist kein Ablauf festgelegt, ist das Token standardmäßig 24 Stunden gültig."
+
+#: templates/admin/contents/license/view.php:227
+msgid "Download tokens need a license issued to an app."
+msgstr "Download-Tokens setzen eine Lizenz voraus, die für eine App ausgestellt ist."
 
 #: src/Environments/Application/Update/UpdateServer.php:562
 #, php-format
@@ -4978,7 +5036,7 @@ msgstr "Testlauf"
 msgid "Duplicate Entry"
 msgstr "Doppelter Eintrag"
 
-#: templates/admin/contents/license/logs.php:45
+#: templates/admin/contents/license/logs.php:62
 msgid "Duration"
 msgstr "Dauer"
 
@@ -5011,7 +5069,8 @@ msgid "Each runner records its last run. This list refreshes every 30 seconds wh
 msgstr "Jeder Runner protokolliert seinen letzten Lauf. Diese Liste aktualisiert sich alle 30 Sekunden, solange die Seite geöffnet ist."
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:761 templates/admin/contents/accounts/access-control-form.php:210 templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54
-#: templates/admin/contents/repository/monetization.php:126 templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155 assets/js/admin/apps-uploader.js:1226
+#: templates/admin/contents/license/view.php:231 templates/admin/contents/repository/monetization.php:126 templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155
+#: assets/js/admin/apps-uploader.js:1226
 msgid "Edit"
 msgstr "Bearbeiten"
 
@@ -5037,7 +5096,7 @@ msgstr "Artefakt bearbeiten"
 msgid "Edit Bulk Message"
 msgstr "Massennachricht bearbeiten"
 
-#: src/Admin/ContentHandlers/LicensePage.php:515 templates/admin/contents/license/view.php:39
+#: src/Admin/ContentHandlers/LicensePage.php:579
 msgid "Edit License"
 msgstr "Lizenz bearbeiten"
 
@@ -5072,7 +5131,7 @@ msgstr "Anwendungsressourcen bearbeiten"
 msgid "Edit artifact"
 msgstr "Artefakt bearbeiten"
 
-#: src/Admin/ContentHandlers/LicensePage.php:292 templates/admin/contents/license/view.php:40
+#: src/Admin/ContentHandlers/LicensePage.php:356
 msgid "Edit license"
 msgstr "Lizenz bearbeiten"
 
@@ -5096,8 +5155,8 @@ msgstr "Editor-Werkzeugleiste"
 msgid "Editor view"
 msgstr "Editoransicht"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:180 src/Admin/ContentHandlers/OptionsPage.php:932 templates/admin/contents/options/email/index.php:27 themes/default/templates/pages/auth/forgot-password.php:18
-#: themes/default/templates/pages/auth/sign-up.php:30 themes/default/templates/pages/purchase.php:73
+#: src/Admin/ContentHandlers/AccessControlPage.php:180 src/Admin/ContentHandlers/OptionsPage.php:932 templates/admin/contents/license/view.php:500 templates/admin/contents/options/email/index.php:27
+#: themes/default/templates/pages/auth/forgot-password.php:18 themes/default/templates/pages/auth/sign-up.php:30 themes/default/templates/pages/purchase.php:73
 msgid "Email"
 msgstr "E-Mail"
 
@@ -5289,11 +5348,15 @@ msgstr "Verschlüsselt Sitzungen und Zwei-Faktor-Geheimnisse und prüft die Sign
 msgid "Encrypts the database file. Only works when your server&rsquo;s SQLite supports encryption; leave empty if unsure."
 msgstr "Verschlüsselt die Datenbankdatei. Funktioniert nur, wenn das SQLite Ihres Servers Verschlüsselung unterstützt; im Zweifel leer lassen."
 
-#: src/Admin/ContentHandlers/LicensePage.php:436 templates/admin/contents/license/view.php:206
+#: src/Admin/ContentHandlers/LicensePage.php:500
 msgid "End Date"
 msgstr "Enddatum"
 
-#: src/Admin/ContentHandlers/LicensePage.php:380
+#: templates/admin/contents/license/view.php:513
+msgid "Ends"
+msgstr "Endet"
+
+#: src/Admin/ContentHandlers/LicensePage.php:444
 msgid "Enter Service ID"
 msgstr "Dienst-ID eingeben"
 
@@ -5333,11 +5396,11 @@ msgstr "Vollbild"
 msgid "Enter image URL"
 msgstr "Bild-URL eingeben"
 
-#: src/Admin/ContentHandlers/LicensePage.php:442
+#: src/Admin/ContentHandlers/LicensePage.php:506
 msgid "Enter license end date."
 msgstr "Geben Sie das Enddatum der Lizenz ein."
 
-#: src/Admin/ContentHandlers/LicensePage.php:429
+#: src/Admin/ContentHandlers/LicensePage.php:493
 msgid "Enter license start date."
 msgstr "Geben Sie das Startdatum der Lizenz ein."
 
@@ -5393,7 +5456,7 @@ msgstr "Geben Sie die URL des Autorenprofils von %s ein."
 msgid "Enter the code sent to %s."
 msgstr "Geben Sie den an %s gesendeten Code ein."
 
-#: src/Admin/ContentHandlers/LicensePage.php:418
+#: src/Admin/ContentHandlers/LicensePage.php:482
 msgid "Enter the maximum number of domains allowed to install this license."
 msgstr "Geben Sie die maximale Anzahl an Domains ein, auf denen diese Lizenz installiert werden darf."
 
@@ -5430,6 +5493,18 @@ msgstr "Geben Sie die Version des Pakets ein, das Sie hochladen."
 msgid "Enter your name."
 msgstr "Geben Sie Ihren Namen ein."
 
+#: templates/admin/contents/license/logs.php:240
+msgid "Entries"
+msgstr "Einträge"
+
+#. translators: %d: number of days logs are kept.
+#: templates/admin/contents/license/logs.php:129
+#, php-format
+msgid "Entries older than %d day are deleted automatically."
+msgid_plural "Entries older than %d days are deleted automatically."
+msgstr[0] "Einträge, die älter als %d Tag sind, werden automatisch gelöscht."
+msgstr[1] "Einträge, die älter als %d Tage sind, werden automatisch gelöscht."
+
 #: src/Admin/ContentHandlers/OptionsPage.php:434
 msgid "Environment Mode"
 msgstr "Umgebungsmodus"
@@ -5459,7 +5534,7 @@ msgstr ""
 msgid "Error: do not run this console as root."
 msgstr "Fehler: Führen Sie diese Konsole nicht als root aus."
 
-#: templates/admin/contents/index.php:184
+#: templates/admin/contents/index.php:184 templates/admin/contents/license/logs.php:58 templates/admin/contents/license/logs.php:177
 msgid "Event"
 msgstr "Ereignis"
 
@@ -5533,6 +5608,10 @@ msgstr "Alle geplanten Aufgaben liefen pünktlich."
 msgid "Every session of your account has been closed, on every device."
 msgstr "Alle Sitzungen Ihres Kontos wurden auf allen Geräten beendet."
 
+#: src/Admin/ContentHandlers/LicensePage.php:238
+msgid "Every site slot is used: a new site cannot be activated."
+msgstr "Alle Website-Plätze sind belegt: Eine neue Website kann nicht aktiviert werden."
+
 #: assets/js/admin/apps-uploader.js:429
 msgid "Exceeds limit"
 msgstr "Überschreitet das Limit"
@@ -5573,6 +5652,14 @@ msgstr "App-Übertragungen ablaufen lassen"
 msgid "Expire Licenses"
 msgstr "Lizenzen ablaufen lassen"
 
+#. translators: %s: number of days.
+#: templates/admin/contents/license/view.php:165
+#, php-format
+msgid "Expired %s day ago"
+msgid_plural "Expired %s days ago"
+msgstr[0] "Vor %s Tag abgelaufen"
+msgstr[1] "Vor %s Tagen abgelaufen"
+
 #: src/Email/Templates/Licenses/LicenseExpiredEmail.php:67 src/Email/Templates/Licenses/LicenseExpiredEmail.php:150
 msgid "Expired License Key"
 msgstr "Abgelaufener Lizenzschlüssel"
@@ -5584,6 +5671,14 @@ msgstr "Abgelaufen am"
 #: themes/default/templates/pages/client/app-license.php:70 themes/default/templates/pages/client/app-licenses.php:93 themes/default/templates/pages/client/license.php:64 themes/default/templates/pages/client/licenses.php:110
 msgid "Expires"
 msgstr "Läuft ab"
+
+#. translators: %s: number of days.
+#: templates/admin/contents/license/view.php:163
+#, php-format
+msgid "Expires in %s day"
+msgid_plural "Expires in %s days"
+msgstr[0] "Läuft in %s Tag ab"
+msgstr[1] "Läuft in %s Tagen ab"
 
 #: src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:72 src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:173 src/Email/Templates/Licenses/LicenseIssuedEmail.php:73 src/Email/Templates/Licenses/LicenseIssuedEmail.php:192
 #: src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:152
@@ -5737,7 +5832,7 @@ msgstr "Befriedigend"
 msgid "Fatal Error"
 msgstr "Schwerwiegender Fehler"
 
-#: src/Admin/ContentHandlers/LicensePage.php:449 themes/default/templates/pages/client/license.php:94
+#: src/Admin/ContentHandlers/LicensePage.php:513 themes/default/templates/pages/client/license.php:94
 msgid "Features"
 msgstr "Funktionen"
 
@@ -5860,6 +5955,10 @@ msgstr "Dateisystemfehler"
 msgid "Filter"
 msgstr "Filtern"
 
+#: templates/admin/contents/license/logs.php:222
+msgid "Filter by event"
+msgstr "Nach Ereignis filtern"
+
 #: templates/admin/contents/options/email/templates.php:77
 msgid "Filter by group"
 msgstr "Nach Gruppe filtern"
@@ -5871,6 +5970,10 @@ msgstr "Nach Status filtern"
 #: themes/default/templates/pages/client/apps.php:40
 msgid "Filter by type"
 msgstr "Nach Typ filtern"
+
+#: templates/admin/contents/license/logs.php:149
+msgid "Filters"
+msgstr "Filter"
 
 #: templates/admin/contents/system/signing-key.php:103 themes/default/templates/pages/signing-key.php:45
 msgid "Fingerprint"
@@ -6003,7 +6106,7 @@ msgstr "Häufig gestellte Fragen"
 msgid "Friday"
 msgstr "Freitag"
 
-#: src/Email/Templates/Apps/AppTransferEmail.php:131 themes/default/templates/pages/client/transfers.php:50
+#: src/Email/Templates/Apps/AppTransferEmail.php:131 templates/admin/contents/license/logs.php:198 themes/default/templates/pages/client/transfers.php:50
 msgid "From"
 msgstr "Von"
 
@@ -6089,7 +6192,7 @@ msgstr "Download-Token für %s erstellen"
 msgid "Generate Password"
 msgstr "Passwort generieren"
 
-#: templates/admin/contents/license/view.php:54 assets/js/admin/core.js:844
+#: assets/js/admin/core.js:844
 msgid "Generate Token"
 msgstr "Token erstellen"
 
@@ -6098,14 +6201,6 @@ msgstr "Token erstellen"
 #, php-format
 msgid "Generate a key, then replace the value of %s in the .env file with it:"
 msgstr "Erzeugen Sie einen Schlüssel und ersetzen Sie dann den Wert von %s in der .env-Datei damit:"
-
-#: templates/admin/contents/license/view.php:59
-msgid "Generate a one-time download token for this license."
-msgstr "Ein einmaliges Download-Token für diese Lizenz erstellen."
-
-#: templates/admin/contents/license/view.php:53
-msgid "Generate license download token"
-msgstr "Lizenz-Download-Token erstellen"
 
 #: templates/admin/contents/system/diagnostics.php:43 templates/admin/contents/system/health.php:253
 msgid "Generate report"
@@ -6306,7 +6401,7 @@ msgstr "Homepage"
 msgid "Homepage URL"
 msgstr "Homepage-URL"
 
-#: src/Admin/ContentHandlers/LicensePage.php:386
+#: src/Admin/ContentHandlers/LicensePage.php:450
 msgid "Hosted Application"
 msgstr "Gehostete Anwendung"
 
@@ -6392,7 +6487,7 @@ msgstr "ID:"
 msgid "IP Address"
 msgstr "IP-Adresse"
 
-#: src/Email/Templates/Security/SecurityEmailTemplate.php:215
+#: src/Email/Templates/Security/SecurityEmailTemplate.php:215 templates/admin/contents/license/logs.php:61
 msgid "IP address"
 msgstr "IP-Adresse"
 
@@ -6835,7 +6930,7 @@ msgid "Installed extensions and themes are valid; enabled extensions resolve and
 msgstr "Installierte Erweiterungen und Themes sind gültig; aktivierte Erweiterungen werden aufgelöst und das aktive Theme ist verfügbar."
 
 #. translators: %s: comma-separated locale codes, e.g. "en_US, fr_FR".
-#: src/Console/Commands/Installer.php:135
+#: src/Console/Commands/Installer.php:136
 #, php-format
 msgid "Installed languages: %s."
 msgstr "Installierte Sprachen: %s."
@@ -7000,11 +7095,6 @@ msgstr "Ungültiges installiertes Theme: "
 msgid "Invalid number"
 msgstr "Ungültige Zahl"
 
-#: templates/admin/contents/license/view.php:97
-#, php-format
-msgid "Invalid or deleted license is \"%s\". <a href=\"%s\"> <i class=\"ti ti-arrow-narrow-left\"></i> Go Back</a>"
-msgstr "Ungültige oder gelöschte Lizenz: „%s“. <a href=\"%s\"> <i class=\"ti ti-arrow-narrow-left\"></i> Zurück</a>"
-
 #: templates/admin/contents/broadcasts/compose.php:23
 #, php-format
 msgid "Invalid or deleted message. <a href=\"%s\">Go Back</a>"
@@ -7058,10 +7148,6 @@ msgstr "Benutzer einladen"
 #, php-format
 msgid "Invited %s, valid until %s"
 msgstr "%s eingeladen, gültig bis %s"
-
-#: templates/admin/contents/license/view.php:135
-msgid "Is issued"
-msgstr "Ist ausgestellt"
 
 #: src/Security/Permission/Capability.php:58
 msgid "Issue licenses"
@@ -7174,6 +7260,14 @@ msgstr "Bewahren Sie sie an einem privaten Ort auf."
 msgid "Keep this key private. Anyone with it can generate your sign-in codes."
 msgstr "Halten Sie diesen Schlüssel geheim. Wer ihn hat, kann Ihre Anmeldecodes erzeugen."
 
+#. translators: %d: number of days logs are kept.
+#: templates/admin/contents/license/view.php:169
+#, php-format
+msgid "Kept for %d day"
+msgid_plural "Kept for %d days"
+msgstr[0] "Aufbewahrt für %d Tag"
+msgstr[1] "Aufbewahrt für %d Tage"
+
 #: templates/admin/contents/license/purchase-request.php:133
 #, php-format
 msgid "Kept until about %s (%d days after the decision), then deleted automatically. The request stays."
@@ -7187,7 +7281,11 @@ msgstr "Schlüssel"
 msgid "Key Prefix"
 msgstr "Schlüsselpräfix"
 
-#: templates/admin/contents/repository/view.php:160
+#: templates/admin/contents/license/view.php:403
+msgid "Key and service"
+msgstr "Schlüssel und Dienst"
+
+#: templates/admin/contents/license/view.php:236 templates/admin/contents/repository/view.php:160
 msgid "Key figures"
 msgstr "Kennzahlen"
 
@@ -7205,11 +7303,11 @@ msgstr "Beschriftungen und Werte unterstützen %s-Platzhalter."
 msgid "Language"
 msgstr "Sprache"
 
-#: src/Console/Commands/Installer.php:129
+#: src/Console/Commands/Installer.php:130
 msgid "Language (run, make:admin):"
 msgstr "Sprache (run, make:admin):"
 
-#: src/Console/Commands/Installer.php:402
+#: src/Console/Commands/Installer.php:405
 msgid "Language number (press Enter for English)"
 msgstr "Nummer der Sprache (Eingabetaste für Englisch)"
 
@@ -7218,12 +7316,12 @@ msgid "Language of the admin and client dashboards, emails and public pages. Use
 msgstr "Sprache der Admin- und Kunden-Dashboards, der E-Mails und der öffentlichen Seiten. Benutzer können in ihren Einstellungen weiterhin ihre eigene Sprache wählen. „Automatisch“ folgt der Browsersprache jedes Besuchers, sofern eine Übersetzung installiert ist."
 
 #. translators: 1: language name, 2: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:374
+#: src/Console/Commands/Installer.php:377
 #, php-format
 msgid "Language: %1$s (%2$s)."
 msgstr "Sprache: %1$s (%2$s)."
 
-#: templates/admin/contents/repository/view.php:255
+#: templates/admin/contents/license/view.php:320 templates/admin/contents/repository/view.php:255
 msgid "Last 30 days"
 msgstr "Letzte 30 Tage"
 
@@ -7247,7 +7345,7 @@ msgstr "Letzter Update-Versuch"
 msgid "Last Updated"
 msgstr "Zuletzt aktualisiert"
 
-#: templates/admin/contents/license/view.php:122 templates/admin/contents/repository/edit-artifacts.php:96 assets/js/admin/apps-uploader.js:1806
+#: templates/admin/contents/repository/edit-artifacts.php:96 assets/js/admin/apps-uploader.js:1806
 msgid "Last Updated:"
 msgstr "Zuletzt aktualisiert:"
 
@@ -7264,7 +7362,7 @@ msgstr "Zuletzt geprüft %s"
 msgid "Last log lines:"
 msgstr "Letzte Protokollzeilen:"
 
-#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/repository/view.php:444
+#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/license/view.php:531 templates/admin/contents/repository/view.php:444
 msgid "Last modified"
 msgstr "Zuletzt geändert"
 
@@ -7276,6 +7374,10 @@ msgstr "Zuletzt eingereiht %s, %s"
 #: templates/admin/contents/system/updates.php:267
 msgid "Last update"
 msgstr "Letztes Update"
+
+#: templates/admin/contents/license/view.php:261
+msgid "Last verified"
+msgstr "Zuletzt geprüft"
 
 #: templates/admin/contents/system/updates.php:117
 msgid "Latest"
@@ -7331,8 +7433,8 @@ msgstr "App-Eigentümern erlauben, die Websites freizugeben, auf denen eine Lize
 msgid "Let app owners transfer their apps to another owner"
 msgstr "App-Inhabern erlauben, ihre Apps an einen anderen Inhaber zu übertragen"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:394 templates/admin/contents/license/purchase-request.php:104 templates/admin/contents/options/email/templates.php:57 templates/admin/contents/repository/view.php:466
-#: themes/default/templates/pages/repository/app.php:129
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:394 templates/admin/contents/license/logs.php:59 templates/admin/contents/license/purchase-request.php:104 templates/admin/contents/options/email/templates.php:57
+#: templates/admin/contents/repository/view.php:466 themes/default/templates/pages/repository/app.php:129
 msgid "License"
 msgstr "Lizenz"
 
@@ -7340,10 +7442,17 @@ msgstr "Lizenz"
 msgid "License #"
 msgstr "Lizenz Nr."
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:257
+#. translators: %d: license ID.
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:257 templates/admin/contents/license/view.php:56 templates/admin/contents/license/view.php:171
 #, php-format
 msgid "License #%d"
 msgstr "Lizenz #%d"
+
+#. translators: %d: license ID.
+#: templates/admin/contents/license/view.php:44
+#, php-format
+msgid "License #%d does not exist or was deleted."
+msgstr "Lizenz #%d existiert nicht oder wurde gelöscht."
 
 #: src/Monetization/PurchaseRequestService.php:359
 #, php-format
@@ -7367,7 +7476,7 @@ msgstr "Lizenz erfolgreich aktiviert"
 msgid "License Activations"
 msgstr "Lizenzaktivierungen"
 
-#: src/Admin/ContentHandlers/LicensePage.php:290
+#: src/Admin/ContentHandlers/LicensePage.php:354
 msgid "License Activity Logs"
 msgstr "Lizenzaktivitätsprotokolle"
 
@@ -7379,7 +7488,7 @@ msgstr "Lizenzaktivität pro Tag (30 Tage)"
 msgid "License Deactivated"
 msgstr "Lizenz deaktiviert"
 
-#: src/Admin/ContentHandlers/LicensePage.php:293 templates/admin/contents/license/view.php:130
+#: src/Admin/ContentHandlers/LicensePage.php:357
 msgid "License Details"
 msgstr "Lizenzdetails"
 
@@ -7407,17 +7516,14 @@ msgstr "Erinnerung an den Lizenzablauf - 3 Tage"
 msgid "License Expiry Reminder - 7 Days"
 msgstr "Erinnerung an den Lizenzablauf - 7 Tage"
 
-#: src/Admin/ContentHandlers/LicensePage.php:339 templates/admin/contents/index.php:185 templates/admin/contents/license/index.php:74 templates/admin/contents/license/search.php:54
+#: src/Admin/ContentHandlers/LicensePage.php:403 templates/admin/contents/index.php:185 templates/admin/contents/license/index.php:74 templates/admin/contents/license/logs.php:172
+#: templates/admin/contents/license/search.php:54 templates/admin/contents/license/view.php:491
 msgid "License ID"
 msgstr "Lizenz-ID"
 
 #: src/Monetization/Controller.php:458 src/Monetization/Controller.php:509
 msgid "License ID is required."
 msgstr "Die Lizenz-ID ist erforderlich."
-
-#: templates/admin/contents/license/view.php:108
-msgid "License ID:"
-msgstr "Lizenz-ID:"
 
 #: assets/js/admin/core.js:900
 msgid "License ID: "
@@ -7434,7 +7540,7 @@ msgstr "Lizenz ausgestellt"
 #: src/Email/Templates/Licenses/LicenseActivatedEmail.php:71 src/Email/Templates/Licenses/LicenseActivatedEmail.php:178 src/Email/Templates/Licenses/LicenseDeactivatedEmail.php:69 src/Email/Templates/Licenses/LicenseDeactivatedEmail.php:159
 #: src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:71 src/Email/Templates/Licenses/LicenseExpiryReminderEmail.php:172 src/Email/Templates/Licenses/LicenseIssuedEmail.php:71 src/Email/Templates/Licenses/LicenseIssuedEmail.php:190
 #: src/Email/Templates/Licenses/LicenseRenewedEmail.php:67 src/Email/Templates/Licenses/LicenseRenewedEmail.php:168 src/Email/Templates/Licenses/LicenseSuspendedEmail.php:68 src/Email/Templates/Licenses/LicenseSuspendedEmail.php:168
-#: src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:150 templates/admin/contents/license/index.php:76 templates/admin/contents/license/search.php:56 templates/admin/contents/license/view.php:172
+#: src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:150 templates/admin/contents/license/index.php:76 templates/admin/contents/license/search.php:56
 msgid "License Key"
 msgstr "Lizenzschlüssel"
 
@@ -7462,7 +7568,11 @@ msgstr "Lizenzlaufzeit:"
 msgid "License URI:"
 msgstr "Lizenz-URI:"
 
-#: src/Email/EmailPreferences.php:94
+#: templates/admin/contents/license/logs.php:250
+msgid "License activations, verifications and site removals will appear here."
+msgstr "Lizenzaktivierungen, Prüfungen und entfernte Websites erscheinen hier."
+
+#: src/Email/EmailPreferences.php:94 templates/admin/contents/license/logs.php:109
 msgid "License activity"
 msgstr "Lizenzaktivität"
 
@@ -7470,11 +7580,15 @@ msgstr "Lizenzaktivität"
 msgid "License defaults"
 msgstr "Lizenz-Standardwerte"
 
+#: templates/admin/contents/license/view.php:223
+msgid "License document"
+msgstr "Lizenzdokument"
+
 #: src/Email/EmailPreferences.php:90
 msgid "License expiry reminders"
 msgstr "Erinnerungen an den Lizenzablauf"
 
-#: src/Admin/ContentHandlers/LicensePage.php:455
+#: src/Admin/ContentHandlers/LicensePage.php:519
 msgid "License features"
 msgstr "Lizenzfunktionen"
 
@@ -7496,8 +7610,8 @@ msgstr "Die Lizenz ist für keine Anwendung ausgestellt."
 msgid "License issued to: %s"
 msgstr "Lizenz ausgestellt an: %s"
 
-#: themes/default/templates/pages/client/app-license.php:58 themes/default/templates/pages/client/license.php:46 themes/default/templates/pages/client/licenses.php:96 themes/default/templates/pages/repository/downloads.php:65
-#: assets/js/admin/modules.js:213
+#: templates/admin/contents/license/view.php:407 templates/admin/contents/license/view.php:411 themes/default/templates/pages/client/app-license.php:58 themes/default/templates/pages/client/license.php:46
+#: themes/default/templates/pages/client/licenses.php:96 themes/default/templates/pages/repository/downloads.php:65 assets/js/admin/modules.js:213
 msgid "License key"
 msgstr "Lizenzschlüssel"
 
@@ -7550,35 +7664,39 @@ msgstr "Die Lizenz wurde nicht für diese Anwendung ausgestellt."
 msgid "Licensed App"
 msgstr "Lizenzierte App"
 
+#: templates/admin/contents/license/view.php:443
+msgid "Licensed app"
+msgstr "Lizenzierte App"
+
 #: templates/admin/contents/repository/view.php:195
 msgid "Licensed sites"
 msgstr "Lizenzierte Websites"
+
+#: templates/admin/contents/license/view.php:495
+msgid "Licensee"
+msgstr "Lizenznehmer"
 
 #: themes/default/templates/pages/auth/sign-up.php:46
 msgid "Licensee (download access)"
 msgstr "Lizenznehmer (Download-Zugriff)"
 
-#: src/Admin/ContentHandlers/LicensePage.php:360
+#: src/Admin/ContentHandlers/LicensePage.php:424
 msgid "Licensee Email"
 msgstr "E-Mail des Lizenznehmers"
 
-#: src/Admin/ContentHandlers/LicensePage.php:347 templates/admin/contents/license/index.php:75 templates/admin/contents/license/search.php:55
+#: src/Admin/ContentHandlers/LicensePage.php:411 templates/admin/contents/license/index.php:75 templates/admin/contents/license/search.php:55
 msgid "Licensee Name"
 msgstr "Name des Lizenznehmers"
 
-#: src/Admin/ContentHandlers/LicensePage.php:366
+#: src/Admin/ContentHandlers/LicensePage.php:430
 msgid "Licensee email address"
 msgstr "E-Mail-Adresse des Lizenznehmers"
 
-#: src/Admin/ContentHandlers/LicensePage.php:353
+#: src/Admin/ContentHandlers/LicensePage.php:417
 msgid "Licensee full name"
 msgstr "Vollständiger Name des Lizenznehmers"
 
-#: templates/admin/contents/license/view.php:110
-msgid "Licensee:"
-msgstr "Lizenznehmer:"
-
-#: src/Admin/ContentHandlers/LicensePage.php:297 src/Admin/ContentHandlers/LicensePage.php:303 src/Admin/ContentHandlers/LicensePage.php:529 src/Schema/Definitions/LicenseSchema.php:43
+#: src/Admin/ContentHandlers/LicensePage.php:361 src/Admin/ContentHandlers/LicensePage.php:367 src/Admin/ContentHandlers/LicensePage.php:593 src/Schema/Definitions/LicenseSchema.php:43
 #: templates/admin/contents/repository/view.php:189
 msgid "Licenses"
 msgstr "Lizenzen"
@@ -7614,6 +7732,10 @@ msgstr "Gekaufte Lizenzen erscheinen hier, sobald sie ausgestellt sind."
 #: themes/default/templates/pages/client/licenses.php:77
 msgid "Licenses you buy appear here once they are issued. Verify your email address to see licenses bought with it before you signed up."
 msgstr "Gekaufte Lizenzen erscheinen hier, sobald sie ausgestellt sind. Bestätigen Sie Ihre E-Mail-Adresse, um Lizenzen zu sehen, die vor Ihrer Registrierung damit gekauft wurden."
+
+#: templates/admin/contents/license/view.php:161
+msgid "Lifetime license"
+msgstr "Lebenslange Lizenz"
 
 #: themes/default/templates/pages/client/settings.php:69
 msgid "Light or dark colors for the admin and client dashboards. System follows your device's setting."
@@ -7680,6 +7802,14 @@ msgstr "Lizenzaktivität protokollieren"
 msgid "Log Retention (Days)"
 msgstr "Protokollaufbewahrung (Tage)"
 
+#: templates/admin/contents/license/view.php:273
+msgid "Log entries"
+msgstr "Protokolleinträge"
+
+#: templates/admin/contents/license/view.php:256
+msgid "Log entries in the last 30 days"
+msgstr "Protokolleinträge in den letzten 30 Tagen"
+
 #: templates/admin/index.php:30
 msgid "Login"
 msgstr "Anmelden"
@@ -7687,15 +7817,6 @@ msgstr "Anmelden"
 #: src/Admin/AdminDashboardRegistry.php:95
 msgid "Logout"
 msgstr "Abmelden"
-
-#: templates/admin/contents/license/view.php:33
-msgid "Logs"
-msgstr "Protokolle"
-
-#: templates/admin/contents/license/logs.php:28
-#, php-format
-msgid "Logs over %s days are automatically deleted."
-msgstr "Protokolle, die älter als %s Tage sind, werden automatisch gelöscht."
 
 #: assets/js/admin/role-builder.js:126
 msgid "Machine readable identifier for the role"
@@ -7858,15 +7979,11 @@ msgstr "Marketplace-Module werden aus ihrem Hauptpaket installiert, nicht aus %s
 msgid "Marks licenses past their end date as expired and notifies licensees."
 msgstr "Markiert Lizenzen nach ihrem Enddatum als abgelaufen und benachrichtigt die Lizenznehmer."
 
-#: templates/admin/contents/license/view.php:115
-msgid "Max Allowed Domains:"
-msgstr "Max. erlaubte Domains:"
-
 #: templates/admin/contents/repository/uploader.php:51 assets/js/admin/apps-uploader.js:1497
 msgid "Max Upload Size:"
 msgstr "Max. Upload-Größe:"
 
-#: src/Admin/ContentHandlers/LicensePage.php:411
+#: src/Admin/ContentHandlers/LicensePage.php:475
 msgid "Maximum Domains"
 msgstr "Maximale Domains"
 
@@ -7882,7 +7999,7 @@ msgstr "Die maximale Anzahl erlaubter Domains wurde erreicht."
 msgid "Maximum disk space the cache database is allowed to occupy. Once reached, further writes will fail until space is cleared."
 msgstr "Maximaler Speicherplatz, den die Cache-Datenbank belegen darf. Ist er erreicht, schlagen weitere Schreibvorgänge fehl, bis Platz freigegeben wird."
 
-#: src/Admin/ContentHandlers/LicensePage.php:417
+#: src/Admin/ContentHandlers/LicensePage.php:481
 msgid "Maximum domains"
 msgstr "Maximale Domains"
 
@@ -8174,6 +8291,10 @@ msgstr "Monatlich am Tag %d"
 msgid "Monthly on day(s) %s"
 msgstr "Monatlich an Tag(en) %s"
 
+#: src/Admin/ContentHandlers/LicensePage.php:236
+msgid "More sites are activated than the license allows."
+msgstr "Es sind mehr Websites aktiviert, als die Lizenz erlaubt."
+
 #. translators: %s: app name.
 #: themes/default/templates/pages/client/app.php:387
 #, php-format
@@ -8215,7 +8336,7 @@ msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "MySQL, MariaDB, PostgreSQL und SQLite über eine einzige Abstraktionsschicht."
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:600 src/ClientDashboard/ContentHandlers/AppsPage.php:357 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
-#: themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
+#: templates/admin/contents/license/view.php:463 themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
 msgid "Name"
 msgstr "Name"
 
@@ -8276,9 +8397,14 @@ msgstr "Benötigt die App %s"
 msgid "Network Error"
 msgstr "Netzwerkfehler"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/repository/view.php:75
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/license/view.php:111 templates/admin/contents/license/view.php:159
+#: templates/admin/contents/license/view.php:262 templates/admin/contents/repository/view.php:75
 msgid "Never"
 msgstr "Nie"
+
+#: templates/admin/contents/license/view.php:514
+msgid "Never (lifetime)"
+msgstr "Nie (lebenslang)"
 
 #: src/Background/BackgroundSetup.php:206
 msgid "Never ran"
@@ -8440,6 +8566,10 @@ msgstr "Kein Konto?"
 #: src/HostedApps/Transfers/AppTransferService.php:599
 msgid "No active account or organization matches this recipient. Check the email address or organization slug; they need an account here before an app can be transferred to them."
 msgstr "Kein aktives Konto und keine aktive Organisation passt zu diesem Empfänger. Prüfen Sie die E-Mail-Adresse oder den Organisations-Slug; der Empfänger braucht hier ein Konto, bevor eine App an ihn übertragen werden kann."
+
+#: templates/admin/contents/license/view.php:324
+msgid "No activity for this license in the last 30 days."
+msgstr "Keine Aktivität dieser Lizenz in den letzten 30 Tagen."
 
 #: themes/default/templates/pages/client/app-license.php:153
 msgid "No activity recorded for this license yet."
@@ -8615,6 +8745,15 @@ msgstr "Keine passenden Lizenzen"
 msgid "No licenses yet"
 msgstr "Noch keine Lizenzen"
 
+#. translators: 1: sites activated, 2: sites allowed.
+#: templates/admin/contents/license/view.php:173
+msgid "No limit"
+msgstr "Keine Begrenzung"
+
+#: templates/admin/contents/license/view.php:154
+msgid "No limit on sites"
+msgstr "Keine Begrenzung der Websites"
+
 #: src/HostedApps/Storage/DirectoryAppStorage.php:799
 #, php-format
 msgid "No live %s has the slug \"%s\"."
@@ -8624,6 +8763,10 @@ msgstr "Kein aktives %s hat den Slug „%s“."
 #, php-format
 msgid "No live or trashed %s has the slug \"%s\"."
 msgstr "Kein aktives oder im Papierkorb befindliches %s hat den Slug „%s“."
+
+#: templates/admin/contents/license/logs.php:247
+msgid "No log entries match these filters."
+msgstr "Keine Protokolleinträge entsprechen diesen Filtern."
 
 #: themes/default/templates/pages/client/licenses.php:70
 msgid "No matching licenses"
@@ -8677,7 +8820,7 @@ msgstr "Ihr Shop verkauft keine Preisstufe mit dieser ID."
 msgid "No pricing tiers has been set"
 msgstr "Es wurden keine Preisstufen festgelegt"
 
-#: assets/js/app-health.js:81
+#: templates/admin/contents/license/view.php:388 assets/js/app-health.js:81
 msgid "No problems found."
 msgstr "Keine Probleme gefunden."
 
@@ -8745,6 +8888,14 @@ msgstr "Keine Einstellungen"
 msgid "No signing key is set, so apps cannot check that their updates came from this site.%s"
 msgstr "Es ist kein Signaturschlüssel festgelegt, daher können Apps nicht prüfen, ob ihre Updates von dieser Website stammen.%s"
 
+#: templates/admin/contents/license/view.php:349
+msgid "No site has activated this license."
+msgstr "Keine Website hat diese Lizenz aktiviert."
+
+#: templates/admin/contents/license/view.php:155
+msgid "No site slots left"
+msgstr "Keine Website-Plätze frei"
+
 #: src/HostedApps/AbstractHostedApp.php:1014
 #, php-format
 msgid "No slug was acquired after uploading this %s."
@@ -8804,11 +8955,15 @@ msgstr "Es existiert kein Benutzerkonto."
 msgid "No valid slug can be made from \"%s\"."
 msgstr "Aus „%s“ lässt sich kein gültiger Slug bilden."
 
+#: templates/admin/contents/license/view.php:263
+msgid "No verification in the log"
+msgstr "Keine Prüfung im Protokoll"
+
 #: assets/js/admin/apps-uploader.js:1602
 msgid "No, Cancel"
 msgstr "Nein, abbrechen"
 
-#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/repository/view.php:453
+#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/license/view.php:496 templates/admin/contents/repository/view.php:453
 msgid "None"
 msgstr "Keine"
 
@@ -8886,6 +9041,10 @@ msgstr "Nicht aktiviert"
 msgid "Not found"
 msgstr "Nicht gefunden"
 
+#: templates/admin/contents/license/view.php:208
+msgid "Not issued to an app"
+msgstr "Für keine App ausgestellt"
+
 #: src/Admin/ContentHandlers/ModulesPage.php:465
 msgid "Not loading"
 msgstr "Wird nicht geladen"
@@ -8941,6 +9100,10 @@ msgstr "Notizen"
 #: src/Environments/Application/Installation/DatabaseSettings.php:219
 msgid "Nothing answered at that server address and port. Check both; leave the port empty to use the standard one."
 msgstr "Unter dieser Serveradresse und diesem Port hat nichts geantwortet. Prüfen Sie beides; lassen Sie den Port leer, um den Standardport zu verwenden."
+
+#: templates/admin/contents/license/view.php:290
+msgid "Nothing has been logged for this license yet. Activations, verifications and site removals show here."
+msgstr "Für diese Lizenz wurde noch nichts protokolliert. Aktivierungen, Prüfungen und entfernte Websites erscheinen hier."
 
 #: src/Background/BackgroundSetup.php:163
 msgid "Nothing has run background work on this site yet. Choose how it should run below and follow the steps."
@@ -9117,6 +9280,12 @@ msgstr "Nur ein Systemadministrator kann eine App sperren."
 msgid "Only an app in the trash can be deleted for good. Move it to the trash first."
 msgstr "Nur eine App im Papierkorb kann endgültig gelöscht werden. Verschieben Sie sie zuerst in den Papierkorb."
 
+#. translators: %d: license ID.
+#: templates/admin/contents/license/logs.php:280 templates/admin/contents/license/logs.php:283
+#, php-format
+msgid "Only show license #%d"
+msgstr "Nur Lizenz #%d anzeigen"
+
 #: src/RESTAPI/Handlers/HostedApps.php:138
 msgid "Only system administrators can list applications that are not active."
 msgstr "Nur Systemadministratoren können nicht aktive Anwendungen auflisten."
@@ -9151,7 +9320,7 @@ msgstr "Nur Benutzerkonten haben Einstellungen."
 msgid "Open %1$s and copy the value after %2$s\"token\":%3$s — the 32 letters and numbers between the quotes."
 msgstr "Öffnen Sie %1$s und kopieren Sie den Wert nach %2$s\"token\":%3$s — die 32 Buchstaben und Ziffern zwischen den Anführungszeichen."
 
-#: assets/js/admin/repository-browser.js:349
+#: templates/admin/contents/license/view.php:446 assets/js/admin/repository-browser.js:349
 msgid "Open app"
 msgstr "App öffnen"
 
@@ -9208,10 +9377,6 @@ msgstr "Vorgang fehlgeschlagen"
 #: assets/js/admin/core.js:1627
 msgid "Operation successful"
 msgstr "Vorgang erfolgreich"
-
-#: templates/admin/contents/license/view.php:121
-msgid "Operations"
-msgstr "Vorgänge"
 
 #: themes/default/templates/pages/purchase.php:48
 msgid "Option"
@@ -9341,7 +9506,7 @@ msgid "Other files of an app are not signed by this site. Developers who want th
 msgstr "Weitere Dateien einer App werden von dieser Website nicht signiert. Entwickler, die sie überprüfen lassen möchten, signieren sie mit ihrem eigenen Schlüssel."
 
 #: src/Admin/ContentHandlers/DashboardPage.php:617 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:341 src/ClientDashboard/ContentHandlers/OverviewPage.php:69 src/ClientDashboard/Page/Dispatcher.php:334
-#: src/ClientDashboard/Page/Dispatcher.php:340 templates/admin/contents/index.php:43 templates/admin/contents/license/view.php:107
+#: src/ClientDashboard/Page/Dispatcher.php:340 templates/admin/contents/index.php:43
 msgid "Overview"
 msgstr "Übersicht"
 
@@ -9750,6 +9915,10 @@ msgstr "Ausstehend"
 #, php-format
 msgid "Pending (%d)"
 msgstr "Ausstehend (%d)"
+
+#: templates/admin/contents/license/logs.php:208
+msgid "Per page"
+msgstr "Pro Seite"
 
 #: themes/default/templates/pages/client/app.php:103
 msgid "Performance Metrics (30 days)"
@@ -10161,6 +10330,10 @@ msgstr "Lizenzmetadaten bereinigen"
 msgid "Public Download URL"
 msgstr "Öffentliche Download-URL"
 
+#: templates/admin/contents/license/view.php:431
+msgid "Public document URL"
+msgstr "Öffentliche Dokument-URL"
+
 #: templates/admin/contents/repository/view.php:488
 msgid "Public download URL"
 msgstr "Öffentliche Download-URL"
@@ -10197,7 +10370,7 @@ msgstr "Die öffentlichen Ressourcen veröffentlichen"
 msgid "Published by the update server and always signed: every package is verified before it is installed."
 msgstr "Vom Update-Server veröffentlicht und immer signiert: Jedes Paket wird vor der Installation überprüft."
 
-#: src/Admin/ContentHandlers/LicensePage.php:296 src/Admin/ContentHandlers/LicensePage.php:503
+#: src/Admin/ContentHandlers/LicensePage.php:360 src/Admin/ContentHandlers/LicensePage.php:567
 msgid "Purchase Request"
 msgstr "Kaufanfrage"
 
@@ -10221,7 +10394,7 @@ msgstr "Kaufanfrage eingegangen"
 msgid "Purchase Request Rejected"
 msgstr "Kaufanfrage abgelehnt"
 
-#: src/Admin/ContentHandlers/LicensePage.php:295 src/Admin/ContentHandlers/LicensePage.php:497 src/Schema/Definitions/PurchaseRequestsSchema.php:30 templates/admin/contents/license/purchase-request.php:33
+#: src/Admin/ContentHandlers/LicensePage.php:359 src/Admin/ContentHandlers/LicensePage.php:561 src/Schema/Definitions/PurchaseRequestsSchema.php:30 templates/admin/contents/license/purchase-request.php:33
 msgid "Purchase Requests"
 msgstr "Kaufanfragen"
 
@@ -10382,6 +10555,10 @@ msgstr "Beim Anmelden einen Einmalcode an %s erhalten."
 msgid "Recent Activity"
 msgstr "Letzte Aktivitäten"
 
+#: templates/admin/contents/license/view.php:283
+msgid "Recent activity"
+msgstr "Letzte Aktivität"
+
 #: templates/admin/contents/system/health.php:39
 msgid "Recommendations"
 msgstr "Empfehlungen"
@@ -10396,7 +10573,7 @@ msgstr "Empfohlen"
 msgid "Recommended: %s"
 msgstr "Empfohlen: %s"
 
-#: templates/admin/contents/repository/view.php:431
+#: templates/admin/contents/license/view.php:486 templates/admin/contents/repository/view.php:431
 msgid "Record"
 msgstr "Datensatz"
 
@@ -10555,7 +10732,7 @@ msgid "Remote store"
 msgstr "Remote-Speicher"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:227 src/Admin/ContentHandlers/ModulesPage.php:263 src/Admin/ContentHandlers/ModulesPage.php:428 src/Admin/ContentHandlers/ModulesPage.php:501
-#: themes/default/templates/pages/client/organization.php:59 themes/default/templates/pages/client/organization.php:164 assets/js/smliser-uploader.js:359
+#: templates/admin/contents/license/view.php:369 themes/default/templates/pages/client/organization.php:59 themes/default/templates/pages/client/organization.php:164 assets/js/smliser-uploader.js:359
 msgid "Remove"
 msgstr "Entfernen"
 
@@ -10568,6 +10745,12 @@ msgstr "%s und seine Dateien entfernen?"
 #, php-format
 msgid "Remove %s from %s?"
 msgstr "%s aus %s entfernen?"
+
+#. translators: %s: site host name.
+#: templates/admin/contents/license/view.php:368
+#, php-format
+msgid "Remove %s from the license"
+msgstr "%s aus der Lizenz entfernen"
 
 #: themes/default/templates/pages/client/organization.php:166
 msgid "Remove avatar"
@@ -11422,8 +11605,8 @@ msgstr "Screenshot"
 msgid "Screenshots"
 msgstr "Screenshots"
 
-#: templates/admin/contents/broadcasts/search.php:30 templates/admin/contents/license/search.php:48 templates/admin/contents/modules/marketplace.php:51 templates/admin/contents/repository/search.php:37
-#: themes/default/templates/pages/client/app-licenses.php:49 themes/default/templates/partials/repository/toolbar.php:22
+#: templates/admin/contents/broadcasts/search.php:30 templates/admin/contents/license/logs.php:167 templates/admin/contents/license/search.php:48 templates/admin/contents/modules/marketplace.php:51
+#: templates/admin/contents/repository/search.php:37 themes/default/templates/pages/client/app-licenses.php:49 themes/default/templates/partials/repository/toolbar.php:22
 msgid "Search"
 msgstr "Suchen"
 
@@ -11440,7 +11623,7 @@ msgstr "Massennachrichten durchsuchen"
 msgid "Search JSON"
 msgstr "JSON durchsuchen"
 
-#: src/Admin/ContentHandlers/LicensePage.php:294 src/Admin/ContentHandlers/LicensePage.php:491 templates/admin/contents/license/index.php:65
+#: src/Admin/ContentHandlers/LicensePage.php:358 src/Admin/ContentHandlers/LicensePage.php:555 templates/admin/contents/license/index.php:65
 msgid "Search Licenses"
 msgstr "Lizenzen durchsuchen"
 
@@ -11596,7 +11779,7 @@ msgstr "Datum auswählen"
 msgid "Select date & time"
 msgstr "Datum und Uhrzeit auswählen"
 
-#: src/Admin/ContentHandlers/LicensePage.php:392
+#: src/Admin/ContentHandlers/LicensePage.php:456
 msgid "Select hosted application."
 msgstr "Gehostete Anwendung auswählen."
 
@@ -11604,7 +11787,7 @@ msgstr "Gehostete Anwendung auswählen."
 msgid "Select image file(s)"
 msgstr "Bilddatei(en) auswählen"
 
-#: src/Admin/ContentHandlers/LicensePage.php:405
+#: src/Admin/ContentHandlers/LicensePage.php:469
 msgid "Select license status."
 msgstr "Lizenzstatus auswählen."
 
@@ -12006,7 +12189,7 @@ msgstr "Nutzung der Dienstkonten"
 msgid "Service Accounts"
 msgstr "Dienstkonten"
 
-#: src/Admin/ContentHandlers/LicensePage.php:374 templates/admin/contents/license/index.php:77 templates/admin/contents/license/search.php:57 templates/admin/contents/license/view.php:167
+#: src/Admin/ContentHandlers/LicensePage.php:438 templates/admin/contents/license/index.php:77 templates/admin/contents/license/search.php:57 templates/admin/contents/license/view.php:422
 #: themes/default/templates/pages/client/license.php:53 themes/default/templates/pages/client/licenses.php:103 themes/default/templates/pages/repository/downloads.php:69 assets/js/admin/modules.js:214
 msgid "Service ID"
 msgstr "Dienst-ID"
@@ -12068,7 +12251,7 @@ msgstr "Einen Schlüssel einrichten"
 msgid "Setting up&hellip;"
 msgstr "Wird eingerichtet&hellip;"
 
-#: src/Admin/ContentHandlers/LicensePage.php:313 src/Admin/ContentHandlers/LicensePage.php:314 src/Admin/ContentHandlers/OptionsPage.php:958 src/ClientDashboard/ContentHandlers/SettingsPage.php:54
+#: src/Admin/ContentHandlers/LicensePage.php:377 src/Admin/ContentHandlers/LicensePage.php:378 src/Admin/ContentHandlers/OptionsPage.php:958 src/ClientDashboard/ContentHandlers/SettingsPage.php:54
 #: src/ClientDashboard/ContentHandlers/SettingsPage.php:137 templates/admin/contents/index.php:31 templates/admin/contents/index.php:32 templates/admin/contents/options/email/editor.php:34
 #: templates/admin/contents/repository/upload.php:32 templates/admin/contents/repository/upload.php:33 themes/default/templates/pages/client/settings.php:26 themes/default/templates/pages/client/settings.php:31
 msgid "Settings"
@@ -12109,6 +12292,10 @@ msgstr "Block anzeigen"
 #: assets/js/admin/core.js:280
 msgid "Show password"
 msgstr "Passwort anzeigen"
+
+#: templates/admin/contents/license/view.php:416
+msgid "Show the license key"
+msgstr "Lizenzschlüssel anzeigen"
 
 #: src/Console/Commands/CompletionCommand.php:85
 msgid "Show this help message."
@@ -12228,7 +12415,7 @@ msgstr "Registrierungszeitpunkt"
 msgid "Since last restart"
 msgstr "Seit dem letzten Neustart"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:422 themes/default/templates/partials/header.php:28
+#: src/Admin/ContentHandlers/OptionsPage.php:422 templates/admin/contents/license/view.php:354 themes/default/templates/partials/header.php:28
 msgid "Site"
 msgstr "Website"
 
@@ -12257,7 +12444,7 @@ msgid "Site favicon preview"
 msgstr "Vorschau des Website-Favicons"
 
 #. translators: %s: locale code, e.g. fr_FR.
-#: src/Console/Commands/Installer.php:448
+#: src/Console/Commands/Installer.php:451
 #, php-format
 msgid "Site language set to %s."
 msgstr "Website-Sprache auf %s gesetzt."
@@ -12275,13 +12462,17 @@ msgstr "Sitemaps"
 msgid "Sites"
 msgstr "Websites"
 
-#: templates/admin/contents/repository/view.php:423
+#: templates/admin/contents/license/view.php:238 templates/admin/contents/repository/view.php:423
 msgid "Sites activated"
 msgstr "Aktivierte Websites"
 
 #: templates/admin/contents/repository/view.php:197
 msgid "Sites activated on its licenses"
 msgstr "Auf seinen Lizenzen aktivierte Websites"
+
+#: templates/admin/contents/license/view.php:517
+msgid "Sites allowed"
+msgstr "Erlaubte Websites"
 
 #: templates/admin/contents/repository/monetization.php:116
 msgid "Sites:"
@@ -12295,8 +12486,8 @@ msgstr "Größe"
 msgid "Size:"
 msgstr "Größe:"
 
-#: src/Email/Templates/Apps/AppPublishedEmail.php:72 src/Email/Templates/Apps/AppPublishedEmail.php:194 templates/admin/contents/repository/index.php:148 templates/admin/contents/repository/search.php:49
-#: themes/default/templates/pages/client/app.php:52
+#: src/Email/Templates/Apps/AppPublishedEmail.php:72 src/Email/Templates/Apps/AppPublishedEmail.php:194 templates/admin/contents/license/view.php:471 templates/admin/contents/repository/index.php:148
+#: templates/admin/contents/repository/search.php:49 themes/default/templates/pages/client/app.php:52
 msgid "Slug"
 msgstr "Slug"
 
@@ -12326,6 +12517,10 @@ msgstr "Software-Downloads"
 #: templates/admin/contents/index.php:321
 msgid "Software Installations"
 msgstr "Software-Installationen"
+
+#: templates/admin/contents/license/view.php:522
+msgid "Sold through"
+msgstr "Verkauft über"
 
 #: assets/js/admin/repository-browser.js:828
 msgid "Some assets were not uploaded"
@@ -12410,8 +12605,7 @@ msgstr "%1$s %2$s bereitgestellt: Anforderungen erfüllt, jede Datei entspricht 
 msgid "Staging"
 msgstr "Staging"
 
-#: src/Admin/ContentHandlers/LicensePage.php:423 src/Email/Templates/Licenses/LicenseIssuedEmail.php:72 src/Email/Templates/Licenses/LicenseIssuedEmail.php:191 src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:151
-#: templates/admin/contents/license/view.php:201
+#: src/Admin/ContentHandlers/LicensePage.php:487 src/Email/Templates/Licenses/LicenseIssuedEmail.php:72 src/Email/Templates/Licenses/LicenseIssuedEmail.php:191 src/Email/Templates/Purchases/PurchaseRequestApprovedEmail.php:151
 msgid "Start Date"
 msgstr "Startdatum"
 
@@ -12423,7 +12617,7 @@ msgstr "Installation starten"
 msgid "Start the queue worker shown in Tools > Background Processing. On shared hosting, use the combined `smliser cron` command instead."
 msgstr "Starten Sie den unter Werkzeuge > Hintergrundverarbeitung angezeigten Warteschlangen-Worker. Verwenden Sie bei Shared Hosting stattdessen den kombinierten Befehl `smliser cron`."
 
-#: themes/default/templates/pages/client/app-license.php:66 themes/default/templates/pages/client/license.php:60
+#: templates/admin/contents/license/view.php:509 themes/default/templates/pages/client/app-license.php:66 themes/default/templates/pages/client/license.php:60
 msgid "Starts"
 msgstr "Beginnt"
 
@@ -12431,16 +12625,12 @@ msgstr "Beginnt"
 msgid "State"
 msgstr "Zustand"
 
-#: templates/admin/contents/license/view.php:114
-msgid "Statistics"
-msgstr "Statistiken"
-
 #: src/Admin/ContentHandlers/AccessControlPage.php:242 src/Admin/ContentHandlers/AccessControlPage.php:384 src/Admin/ContentHandlers/AccessControlPage.php:519 src/Admin/ContentHandlers/AccessControlPage.php:685
-#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:399 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/owners.php:55
-#: templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59 templates/admin/contents/options/email/templates.php:100
-#: templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144 themes/default/templates/pages/client/app-license.php:129
-#: themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:347 themes/default/templates/pages/client/app.php:373 themes/default/templates/pages/client/licenses.php:41
-#: themes/default/templates/pages/client/organizations.php:75
+#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:463 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/owners.php:55
+#: templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59 templates/admin/contents/license/view.php:505
+#: templates/admin/contents/options/email/templates.php:100 templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144
+#: themes/default/templates/pages/client/app-license.php:129 themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:347 themes/default/templates/pages/client/app.php:373
+#: themes/default/templates/pages/client/licenses.php:41 themes/default/templates/pages/client/organizations.php:75
 msgid "Status"
 msgstr "Status"
 
@@ -12453,7 +12643,7 @@ msgstr "Der Status ist bereits „%s“."
 msgid "Status refreshed."
 msgstr "Status aktualisiert."
 
-#: templates/admin/contents/license/purchase-request.php:56 templates/admin/contents/license/view.php:109
+#: templates/admin/contents/license/purchase-request.php:56
 msgid "Status:"
 msgstr "Status:"
 
@@ -13152,7 +13342,7 @@ msgstr "%s mit dem Slug „%s“ existiert nicht"
 msgid "The API key could not be verified."
 msgstr "Der API-Schlüssel konnte nicht überprüft werden."
 
-#: src/Admin/ContentHandlers/LicensePage.php:381
+#: src/Admin/ContentHandlers/LicensePage.php:445
 msgid "The ID a client activates the license with, together with the license key. Leave empty to generate one."
 msgstr "Die ID, mit der ein Client die Lizenz zusammen mit dem Lizenzschlüssel aktiviert. Leer lassen, um eine zu generieren."
 
@@ -13411,6 +13601,12 @@ msgstr "Der Status der aufzulistenden Apps: active, deactivated, suspended oder 
 msgid "The app stays yours until %s accepts."
 msgstr "Die App bleibt Ihre, bis %s annimmt."
 
+#. translators: %s: app type and slug, such as wpplugin/my-plugin.
+#: templates/admin/contents/license/view.php:455
+#, php-format
+msgid "The app this license names (%s) no longer exists."
+msgstr "Die in dieser Lizenz genannte App (%s) existiert nicht mehr."
+
 #: src/Monetization/LicensingService.php:98
 msgid "The app this pricing tier belongs to does not exist."
 msgstr "Die App, zu der diese Preisstufe gehört, existiert nicht."
@@ -13623,7 +13819,7 @@ msgid "The binary file cache cannot be used (%s). Make the cache directory writa
 msgstr "Der Binärdatei-Cache kann nicht verwendet werden (%s). Machen Sie das Cache-Verzeichnis beschreibbar oder wählen Sie nach der Installation einen anderen Cache."
 
 #. translators: %s: the reason, e.g. "The cache directory is not writable: /path".
-#: src/Console/Commands/Installer.php:425
+#: src/Console/Commands/Installer.php:428
 #, php-format
 msgid "The binary file cache could not be used (%s). The in-memory cache stays in use: choose a persistent cache later with \"php smliser cache use-adapter\"."
 msgstr "Der Binärdatei-Cache konnte nicht verwendet werden (%s). Der In-Memory-Cache bleibt in Verwendung: Wählen Sie später mit „php smliser cache use-adapter“ einen persistenten Cache."
@@ -13729,7 +13925,7 @@ msgid "The database file could not be created or opened. Make sure the database 
 msgstr "Die Datenbankdatei konnte nicht erstellt oder geöffnet werden. Stellen Sie sicher, dass der Datenbankordner existiert und für den Webserver beschreibbar ist."
 
 #. translators: 1: database driver from .env, e.g. sqlite. 2: PHP extension names.
-#: src/Environment.php:292
+#: src/Environment.php:291
 #, php-format
 msgid "The database in .env (%1$s) needs the PHP extension %2$s, which is not loaded. Enable it in your PHP configuration or hosting control panel."
 msgstr "Die Datenbank in .env (%1$s) benötigt die PHP-Erweiterung %2$s, die nicht geladen ist. Aktivieren Sie sie in Ihrer PHP-Konfiguration oder im Control Panel Ihres Hosters."
@@ -14085,7 +14281,7 @@ msgid "The invitation payload is incomplete."
 msgstr "Die Einladungsdaten sind unvollständig."
 
 #. translators: 1: the value given with --lang, 2: comma-separated locale codes, e.g. "en_US, fr_FR".
-#: src/Console/Commands/Installer.php:351
+#: src/Console/Commands/Installer.php:354
 #, php-format
 msgid "The language \"%1$s\" is not installed. Use one of: %2$s."
 msgstr "Die Sprache „%1$s“ ist nicht installiert. Verwenden Sie eine der folgenden: %2$s."
@@ -14100,7 +14296,7 @@ msgstr "Die Sprache „%s“ ist nicht installiert."
 msgid "The language of the dashboards, the pages of this site and the emails sent to you."
 msgstr "Die Sprache der Dashboards, der Seiten dieser Website und der E-Mails, die Sie erhalten."
 
-#: src/Console/Commands/Installer.php:130
+#: src/Console/Commands/Installer.php:131
 msgid "The language of the installation, e.g. fr_FR. Saved as the site language (run)"
 msgstr "Die Sprache der Installation, z. B. fr_FR. Wird als Website-Sprache gespeichert (run)"
 
@@ -14132,6 +14328,14 @@ msgstr "Die Lizenz konnte nicht gespeichert werden."
 msgid "The license does not exist."
 msgstr "Die Lizenz existiert nicht."
 
+#. translators: %s: number of days until the license expires.
+#: src/Admin/ContentHandlers/LicensePage.php:249
+#, php-format
+msgid "The license expires in %s day."
+msgid_plural "The license expires in %s days."
+msgstr[0] "Die Lizenz läuft in %s Tag ab."
+msgstr[1] "Die Lizenz läuft in %s Tagen ab."
+
 #: themes/default/templates/pages/client/app-license.php:84
 msgid "The license holder deactivated this license. It works again only once you reactivate it."
 msgstr "Der Lizenzinhaber hat diese Lizenz deaktiviert. Sie funktioniert erst wieder, wenn Sie sie reaktivieren."
@@ -14153,7 +14357,7 @@ msgstr "Die Lizenz ist bereits deaktiviert. Ihr Inhaber muss das klären."
 msgid "The license is deactivated. It is refused on every site until the app's owner or an administrator reactivates it."
 msgstr "Die Lizenz ist deaktiviert. Sie wird auf allen Websites abgelehnt, bis der Eigentümer der App oder ein Administrator sie wieder aktiviert."
 
-#: src/Admin/ContentHandlers/LicensePage.php:367
+#: src/Admin/ContentHandlers/LicensePage.php:431
 msgid "The license is delivered to this address. A registered user with this verified address is linked to the license."
 msgstr "Die Lizenz wird an diese Adresse geliefert. Ein registrierter Benutzer mit dieser bestätigten Adresse wird mit der Lizenz verknüpft."
 
@@ -15156,7 +15360,7 @@ msgstr "Die Website ist während der Installation im Wartungsmodus."
 msgid "The site is open"
 msgstr "Die Website ist geöffnet"
 
-#: src/Console/Commands/Installer.php:455
+#: src/Console/Commands/Installer.php:458
 msgid "The site language could not be saved. Choose it later in the admin settings (General)."
 msgstr "Die Website-Sprache konnte nicht gespeichert werden. Wählen Sie sie später in den Admin-Einstellungen (Allgemein)."
 
@@ -15955,6 +16159,10 @@ msgstr "Diese Lizenz ist deaktiviert und wird auf allen Websites abgelehnt. Nur 
 msgid "This license is deactivated, so it is refused on every site. Only the app's owner or an administrator can reactivate it: contact them if it was deactivated by mistake or once the key is safe again."
 msgstr "Diese Lizenz ist deaktiviert und wird daher auf allen Websites abgelehnt. Nur der Eigentümer der App oder ein Administrator kann sie wieder aktivieren: Wenden Sie sich an sie, wenn sie versehentlich deaktiviert wurde oder sobald der Schlüssel wieder sicher ist."
 
+#: templates/admin/contents/license/view.php:457
+msgid "This license is not issued to an app, so it cannot be activated."
+msgstr "Diese Lizenz ist für keine App ausgestellt und kann daher nicht aktiviert werden."
+
 #: src/Monetization/DownloadToken.php:405
 msgid "This license must be issued to a hosted application first."
 msgstr "Diese Lizenz muss zuerst für eine gehostete Anwendung ausgestellt werden."
@@ -16185,7 +16393,7 @@ msgstr "Zeitüberschreitung beim Warten auf die Antwort des SMTP-Servers."
 msgid "Timezone"
 msgstr "Zeitzone"
 
-#: src/Email/Templates/Apps/AppTransferEmail.php:132 themes/default/templates/pages/client/transfers.php:54 themes/default/templates/pages/client/transfers.php:109
+#: src/Email/Templates/Apps/AppTransferEmail.php:132 templates/admin/contents/license/logs.php:203 themes/default/templates/pages/client/transfers.php:54 themes/default/templates/pages/client/transfers.php:109
 msgid "To"
 msgstr "An"
 
@@ -16241,7 +16449,7 @@ msgstr "Design wechseln"
 msgid "Toggle toolbar"
 msgstr "Werkzeugleiste ein-/ausblenden"
 
-#: templates/admin/contents/license/view.php:194
+#: templates/admin/contents/license/view.php:416
 msgid "Toggle visibility"
 msgstr "Sichtbarkeit umschalten"
 
@@ -16314,17 +16522,9 @@ msgstr "Zugriffe gesamt"
 msgid "Total Client Access"
 msgstr "Client-Zugriffe gesamt"
 
-#: templates/admin/contents/license/view.php:116
-msgid "Total Domains Activated:"
-msgstr "Aktivierte Domains gesamt:"
-
 #: src/Analytics/AppStatsSummary.php:117 templates/admin/contents/index.php:314
 msgid "Total Downloads"
 msgstr "Downloads gesamt"
-
-#: templates/admin/contents/license/view.php:117
-msgid "Total Logs:"
-msgstr "Protokolle gesamt:"
 
 #: templates/admin/contents/options/cache/stats.php:156 assets/js/admin/cache-stats.js:154
 msgid "Total Requests"
@@ -16442,8 +16642,8 @@ msgstr "Die Zwei-Faktor-Authentifizierung per %s wurde für Ihr Konto aktiviert.
 
 #: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:148 src/Email/Templates/Apps/AppPublishedEmail.php:70 src/Email/Templates/Apps/AppPublishedEmail.php:192 src/Email/Templates/Apps/AppStatusChangedEmail.php:89
 #: src/Email/Templates/Apps/AppStatusChangedEmail.php:199 src/Email/Templates/Apps/AppTransferEmail.php:130 src/Email/Templates/Apps/AppUpdatedEmail.php:74 src/Email/Templates/Apps/AppUpdatedEmail.php:195
-#: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/owners.php:54 themes/default/templates/pages/client/app-new.php:21
-#: themes/default/templates/pages/repository/app.php:115 assets/js/admin/json-editor.js:926
+#: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/owners.php:54 templates/admin/contents/license/view.php:467
+#: themes/default/templates/pages/client/app-new.php:21 themes/default/templates/pages/repository/app.php:115 assets/js/admin/json-editor.js:926
 msgid "Type"
 msgstr "Typ"
 
@@ -16763,6 +16963,10 @@ msgstr "Unbekannter Typ"
 #: src/Environments/Application/Health/SystemHealth.php:655
 msgid "Unknown: no PHP command-line binary was found to check"
 msgstr "Unbekannt: Es wurde keine PHP-Befehlszeilen-Binärdatei zum Prüfen gefunden"
+
+#: templates/admin/contents/license/view.php:518
+msgid "Unlimited"
+msgstr "Unbegrenzt"
 
 #: themes/default/templates/partials/repository/pricing.php:26
 msgid "Unlimited sites"
@@ -17216,10 +17420,6 @@ msgstr "Wird verwendet, wenn eine Lizenz ohne eigene Werte erstellt wird."
 msgid "User"
 msgstr "Benutzer"
 
-#: templates/admin/contents/license/logs.php:42
-msgid "User Agent"
-msgstr "User-Agent"
-
 #: src/Exceptions/AbstractErrorHandler.php:792
 msgid "User Deprecated"
 msgstr "Benutzer-Veraltung"
@@ -17299,6 +17499,10 @@ msgstr "Gültig"
 msgid "Valid JSON"
 msgstr "Gültiges JSON"
 
+#: templates/admin/contents/license/view.php:244
+msgid "Valid until"
+msgstr "Gültig bis"
+
 #: src/Core/PhpRequirements.php:329
 msgid "Validates email addresses, URLs, IP addresses and numbers."
 msgstr "Prüft E-Mail-Adressen, URLs, IP-Adressen und Zahlen."
@@ -17368,8 +17572,9 @@ msgstr "Bestätigen Sie Ihre E-Mail-Adresse, %s. Damit gekaufte Lizenzen werden 
 msgid "Verify your sign-in"
 msgstr "Bestätigen Sie Ihre Anmeldung"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:615 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/repository/index.php:147
-#: templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app-new.php:36 themes/default/templates/pages/client/app.php:56 themes/default/templates/pages/repository/app.php:118
+#: src/Admin/ContentHandlers/RepositoryPage.php:615 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/license/view.php:476
+#: templates/admin/contents/repository/index.php:147 templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app-new.php:36 themes/default/templates/pages/client/app.php:56
+#: themes/default/templates/pages/repository/app.php:118
 msgid "Version"
 msgstr "Version"
 
@@ -17514,13 +17719,21 @@ msgstr "Aktivitätsprotokolle ansehen"
 msgid "View App"
 msgstr "App ansehen"
 
-#: src/Admin/ContentHandlers/LicensePage.php:509 templates/admin/contents/license/form.php:23 templates/admin/contents/license/logs.php:62
+#: src/Admin/ContentHandlers/LicensePage.php:573 templates/admin/contents/license/form.php:23
 msgid "View License"
 msgstr "Lizenz ansehen"
 
 #: src/Sitemap/SitemapPage.php:65
 msgid "View XML"
 msgstr "XML anzeigen"
+
+#. translators: %s: number of log entries.
+#: templates/admin/contents/license/view.php:175
+#, php-format
+msgid "View all %s entry"
+msgid_plural "View all %s entries"
+msgstr[0] "%s Eintrag anzeigen"
+msgstr[1] "Alle %s Einträge anzeigen"
 
 #: src/Security/Permission/Capability.php:74
 msgid "View analytics data"
@@ -17534,13 +17747,9 @@ msgstr "Fehler ansehen"
 msgid "View image"
 msgstr "Bild ansehen"
 
-#: templates/admin/contents/license/form.php:24
+#: templates/admin/contents/license/form.php:24 templates/admin/contents/license/logs.php:138
 msgid "View license"
 msgstr "Lizenz ansehen"
-
-#: templates/admin/contents/license/view.php:32
-msgid "View logs for this license"
-msgstr "Protokolle dieser Lizenz ansehen"
 
 #: assets/js/admin/modules.js:956
 msgid "View on the marketplace"
@@ -17658,9 +17867,13 @@ msgstr "Webanfragen dürfen nur %d Sekunden laufen (max_execution_time), und das
 msgid "Web requests may only use %d MB of memory (memory_limit) and the limit cannot be raised; updating from the web needs %d MB."
 msgstr "Webanfragen dürfen nur %d MB Arbeitsspeicher nutzen (memory_limit), und das Limit kann nicht erhöht werden; ein Update über das Web benötigt %d MB."
 
-#: templates/admin/contents/index.php:186 templates/admin/contents/license/logs.php:46
+#: templates/admin/contents/index.php:186 templates/admin/contents/license/logs.php:60
 msgid "Website"
 msgstr "Website"
+
+#: templates/admin/contents/license/logs.php:168
+msgid "Website, IP address, user agent or comment"
+msgstr "Website, IP-Adresse, User-Agent oder Kommentar"
 
 #: src/Background/BackgroundClientTranslations.php:77
 msgid "Wednesday"
@@ -17745,6 +17958,10 @@ msgstr "Wo Käufer diese Stufe im Store kaufen."
 #: src/Admin/ContentHandlers/OptionsPage.php:486
 msgid "Where notifications go, and the address customers see."
 msgstr "Wohin Benachrichtigungen gehen und welche Adresse Kunden sehen."
+
+#: templates/admin/contents/license/view.php:384
+msgid "Whether this license can be used now"
+msgstr "Ob diese Lizenz jetzt nutzbar ist"
 
 #: src/Environments/Application/Installation/InstallerPage.php:125
 msgid "While you install, visitors see a short “setting things up” notice."
@@ -18251,7 +18468,7 @@ msgstr "Ihre Installer-Sitzung ist abgelaufen. Geben Sie das Einrichtungstoken e
 msgid "Your language"
 msgstr "Ihre Sprache"
 
-#: src/Console/Commands/Installer.php:1324
+#: src/Console/Commands/Installer.php:1335
 msgid "Your language could not be saved to your account. Choose it later in your preferences."
 msgstr "Ihre Sprache konnte nicht in Ihrem Konto gespeichert werden. Wählen Sie sie später in Ihren Einstellungen."
 
@@ -18508,7 +18725,7 @@ msgid_plural "and %s more artifacts"
 msgstr[0] "und %s weiteres Artefakt"
 msgstr[1] "und %s weitere Artefakte"
 
-#: src/Console/Commands/Installer.php:131
+#: src/Console/Commands/Installer.php:132
 msgid "and as the administrator's language. Without it, run asks when translations are installed;"
 msgstr "und als Sprache des Administrators. Ohne diese Option fragt run nach, wenn Übersetzungen installiert sind;"
 
@@ -18618,7 +18835,7 @@ msgstr "existiert nicht"
 msgid "edit"
 msgstr "bearbeiten"
 
-#: src/Admin/ContentHandlers/LicensePage.php:456 templates/admin/contents/repository/monetization.php:189
+#: src/Admin/ContentHandlers/LicensePage.php:520 templates/admin/contents/repository/monetization.php:189
 msgid "example: feature1, feature2, feature3"
 msgstr "Beispiel: funktion1, funktion2, funktion3"
 
@@ -18646,6 +18863,22 @@ msgstr "Treffer ·"
 msgid "https://api.example.com/data.json"
 msgstr "https://api.example.com/data.json"
 
+#. translators: %s: number of days.
+#: templates/admin/contents/license/view.php:86
+#, php-format
+msgid "in %s day"
+msgid_plural "in %s days"
+msgstr[0] "in %s Tag"
+msgstr[1] "in %s Tagen"
+
+#. translators: %s: number of hours.
+#: templates/admin/contents/license/view.php:84
+#, php-format
+msgid "in %s hour"
+msgid_plural "in %s hours"
+msgstr[0] "in %s Stunde"
+msgstr[1] "in %s Stunden"
+
 #: templates/admin/contents/repository/view.php:184
 msgid "in the last 30 days"
 msgstr "in den letzten 30 Tagen"
@@ -18662,31 +18895,40 @@ msgstr "ist ein eingebauter Typ"
 msgid "is a built-in type with a default value"
 msgstr "ist ein eingebauter Typ mit Standardwert"
 
+#: templates/admin/contents/license/view.php:91
+msgid "just now"
+msgstr "gerade eben"
+
 #: src/HostedApps/Storage/DirectoryAppStorage.php:904
 msgid "leads outside the app"
 msgstr "führt aus der App heraus"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:320 src/ClientDashboard/ContentHandlers/LicensesPage.php:222
+#: src/Admin/LicenseLogQuery.php:71 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:320 src/ClientDashboard/ContentHandlers/LicensesPage.php:222
 msgctxt "license event"
 msgid "Activated"
 msgstr "Aktiviert"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:321
+#: src/Admin/LicenseLogQuery.php:73 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:321
 msgctxt "license event"
 msgid "Deactivated"
 msgstr "Deaktiviert"
+
+#: src/Admin/LicenseLogQuery.php:76
+msgctxt "license event"
+msgid "Download token issued"
+msgstr "Download-Token ausgestellt"
 
 #: src/ClientDashboard/ContentHandlers/LicensesPage.php:224
 msgctxt "license event"
 msgid "License deactivated"
 msgstr "Lizenz deaktiviert"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:322
+#: src/Admin/LicenseLogQuery.php:74 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:322
 msgctxt "license event"
 msgid "Site removed"
 msgstr "Website entfernt"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:324
+#: src/Admin/LicenseLogQuery.php:75 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:324
 msgctxt "license event"
 msgid "Status changed"
 msgstr "Status geändert"
@@ -18696,7 +18938,7 @@ msgctxt "license event"
 msgid "Uninstalled"
 msgstr "Deinstalliert"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:323
+#: src/Admin/LicenseLogQuery.php:72 src/ClientDashboard/ContentHandlers/AppLicensesPage.php:323
 msgctxt "license event"
 msgid "Verified"
 msgstr "Geprüft"
@@ -18775,7 +19017,7 @@ msgstr "pdftoppm hat länger als %d Sekunden gebraucht."
 msgid "pdftoppm wrote no pages."
 msgstr "pdftoppm hat keine Seiten geschrieben."
 
-#: src/Console/Commands/Installer.php:132
+#: src/Console/Commands/Installer.php:133
 msgid "pressing Enter keeps English and leaves the site language on automatic."
 msgstr "Drücken der Eingabetaste behält Englisch bei und lässt die Website-Sprache auf automatisch."
 
@@ -18876,6 +19118,10 @@ msgstr "v%s · PHP %s"
 #: templates/admin/contents/license/index.php:98 templates/admin/contents/license/search.php:77 templates/admin/contents/repository/index.php:162 templates/admin/contents/repository/search.php:80
 msgid "view"
 msgstr "ansehen"
+
+#: templates/admin/contents/license/view.php:82
+msgid "within the hour"
+msgstr "innerhalb einer Stunde"
 
 #: src/ClientDashboard/ContentHandlers/TransfersPage.php:170
 msgid "yourself"

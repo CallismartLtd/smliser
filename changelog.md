@@ -62,6 +62,8 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 - The app requires the PHP extensions it really uses. The pcntl and OPcache extensions are checked only where they are needed, and the installer checks the database you chose.
 - Release file names no longer include the build target or "standalone".
 - The official marketplace extension moved to its own repository.
+- The admin license page is laid out like the admin app page: key figures (sites used, valid until, recent activity with its trend, last verification, distinct clients, log entries), the license's newest log entries with a link to its full log, activity by kind, the activated sites, checks that explain why a license can't be used (or expires soon), the key and service ID, the licensed app and the license record.
+- The license activity log (Licenses → Activity Logs) has the same look, with filters for license ID, event, search text (website, IP address, user agent, comment) and a date range, event chips with counts, a page-size choice (10, 20, 50 or 100), sortable columns (date, event, license, website, IP address, duration) and pages. Each entry links to its license, and links from a license open its log already filtered.
 
 ### Removed
 
@@ -69,6 +71,8 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Fixed
 
+- The license activity log ignored the license filter, so "View logs" from a license showed every license's entries.
+- The admin license page showed some untranslated text.
 - Every email failed on a site whose address is an IP address, `localhost` or a name without a dot (local development, `php smliser server`, intranets): the default sender `smliser@<host>` was not a valid address. Such sites now send from `smliser@[127.0.0.1]` or `smliser@localhost.localdomain` until you set a sender under **Settings → Email**.
 - The client dashboard's apps pages failed with an error.
 - An upload larger than the server accepts (PHP's `post_max_size`) now fails with "413 Payload Too Large" and a message that names the limit, on every route: the dashboards, the REST API and forms. Before, PHP silently dropped the body and the request failed with a misleading error, such as a missing security token or a missing field. A single file over `upload_max_filesize` in a PUT, PATCH or DELETE request also gets a message that names the limit.

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-06 15:03+0000\n"
+"POT-Creation-Date: 2026-12-06 17:01+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Русский (Россия)\n"
 "Language: ru_RU\n"
@@ -3197,6 +3197,7 @@ msgstr "Callismart"
 
 #: assets/js/admin/json-editor.js:951 assets/js/admin/json-editor.js:1469 assets/js/admin/json-editor.js:1682 assets/js/admin/json-editor.js:1864
 #: assets/js/admin/modules.js:226 assets/js/admin/repository-browser.js:800 assets/js/modal.js:886 assets/js/modal.js:1111
+#: assets/js/passkeys.js:281
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -3393,6 +3394,10 @@ msgstr ""
 #: assets/js/app-health.js:91
 msgid "Checking the app's files…"
 msgstr "Проверка файлов приложения…"
+
+#: assets/js/passkeys.js:162
+msgid "Checking your passkey…"
+msgstr "Проверка ключа доступа…"
 
 #: src/Monetization/Providers/RemoteProvider.php:94
 msgid "Checkout URL"
@@ -3850,6 +3855,10 @@ msgstr "Контактные адреса"
 msgid "Contact the seller to buy this option."
 msgstr "Свяжитесь с продавцом, чтобы купить этот вариант."
 
+#: assets/js/passkeys.js:138 assets/js/passkeys.js:219
+msgid "Contacting the server…"
+msgstr "Подключение к серверу…"
+
 #: templates/admin/contents/options/email/editor.php:365
 msgid "Content"
 msgstr "Содержимое"
@@ -3928,7 +3937,7 @@ msgstr "Копировать ключ"
 msgid "Copy license key"
 msgstr "Копировать лицензионный ключ"
 
-#: assets/js/page-forms.js:148
+#: assets/js/page-forms.js:163
 msgid "Copy recovery codes"
 msgstr "Скопировать коды восстановления"
 
@@ -3952,7 +3961,7 @@ msgstr "Скопируйте этот токен сейчас. В целях б�
 msgid "Copy to Clipboard"
 msgstr "Копировать в буфер обмена"
 
-#: assets/js/page-forms.js:183
+#: assets/js/page-forms.js:198
 msgid "Copying failed. Select the codes and copy them yourself."
 msgstr "Не удалось скопировать. Выделите коды и скопируйте их вручную."
 
@@ -4970,12 +4979,12 @@ msgstr "URL документации"
 msgid "Domain value was not found"
 msgstr "Значение домена не найдено"
 
-#: assets/js/admin/maintenance.js:127 assets/js/page-forms.js:149
+#: assets/js/admin/maintenance.js:127 assets/js/page-forms.js:164
 msgid "Done"
 msgstr "Готово"
 
 #: src/ClientDashboard/ActionHandlers/AppActions.php:376 assets/js/admin/background.js:71 assets/js/admin/maintenance.js:96 assets/js/admin/maintenance.js:113
-#: assets/js/admin/modules.js:151 assets/js/admin/modules.js:335 assets/js/page-forms.js:94
+#: assets/js/admin/modules.js:151 assets/js/admin/modules.js:335 assets/js/page-forms.js:109
 msgid "Done."
 msgstr "Готово."
 
@@ -5060,7 +5069,7 @@ msgstr "Скачать мои данные"
 msgid "Download package"
 msgstr "Скачать пакет"
 
-#: assets/js/page-forms.js:147
+#: assets/js/page-forms.js:162
 msgid "Download recovery codes"
 msgstr "Скачать коды восстановления"
 
@@ -5232,7 +5241,7 @@ msgstr "Основной пакет каждого приложения подп
 msgid "Each call runs as a web request, so jobs are processed for up to 25 seconds per call. If your hosting offers cron jobs, the hosting panel option is more reliable."
 msgstr "Каждый вызов выполняется как веб-запрос, поэтому задания обрабатываются до 25 секунд за вызов. Если ваш хостинг предоставляет cron-задания, вариант через панель хостинга надёжнее."
 
-#: assets/js/page-forms.js:135
+#: assets/js/page-forms.js:150
 msgid "Each code works once. They will not be shown again."
 msgstr "Каждый код действует один раз. Они больше не будут показаны."
 
@@ -9126,6 +9135,14 @@ msgstr "Пакет здесь не хранится: загрузки идут �
 msgid "No parameters."
 msgstr "Нет параметров."
 
+#: assets/js/passkeys.js:420
+msgid "No passkey was created: the request was cancelled or timed out."
+msgstr "Ключ доступа не создан: запрос отменён или истекло время ожидания."
+
+#: assets/js/passkeys.js:419
+msgid "No passkey was used: the request was cancelled, timed out, or this device has no passkey for this site."
+msgstr "Ключ доступа не использован: запрос отменён, истекло время ожидания или на этом устройстве нет ключа доступа для этого сайта."
+
 #: themes/default/templates/pages/client/security.php:61
 msgid "No passkeys are registered yet."
 msgstr "Ключи доступа пока не зарегистрированы."
@@ -10092,7 +10109,7 @@ msgstr "Имя ключа доступа"
 msgid "Passkey registered successfully."
 msgstr "Ключ доступа успешно зарегистрирован."
 
-#: assets/js/passkeys.js:43
+#: assets/js/passkeys.js:245
 msgid "Passkey registered."
 msgstr "Ключ доступа зарегистрирован."
 
@@ -10104,7 +10121,7 @@ msgstr "Не удалось начать регистрацию ключа до�
 msgid "Passkey registration failed or expired. Please try again."
 msgstr "Регистрация ключа доступа не удалась или истекла. Попробуйте ещё раз."
 
-#: assets/js/passkeys.js:46
+#: assets/js/passkeys.js:439
 msgid "Passkey registration failed."
 msgstr "Регистрация ключа доступа не удалась."
 
@@ -10116,7 +10133,7 @@ msgstr "Ключ доступа удалён"
 msgid "Passkey removed."
 msgstr "Ключ доступа удалён."
 
-#: assets/js/passkeys.js:38
+#: assets/js/passkeys.js:409
 msgid "Passkey setup was cancelled."
 msgstr "Настройка ключа доступа отменена."
 
@@ -10124,17 +10141,21 @@ msgstr "Настройка ключа доступа отменена."
 msgid "Passkey sign-in could not be started. Please try again."
 msgstr "Не удалось начать вход по ключу доступа. Попробуйте ещё раз."
 
-#: assets/js/passkeys.js:91
+#: assets/js/passkeys.js:439
 msgid "Passkey sign-in failed."
 msgstr "Вход по ключу доступа не удался."
 
-#: assets/js/passkeys.js:80
+#: assets/js/passkeys.js:409
 msgid "Passkey sign-in was cancelled."
 msgstr "Вход по ключу доступа отменён."
 
 #: themes/default/templates/pages/client/security.php:57
 msgid "Passkeys"
 msgstr "Ключи доступа"
+
+#: assets/js/passkeys.js:61
+msgid "Passkeys need a secure (HTTPS) connection, so they can't be used on this page."
+msgstr "Для ключей доступа нужно защищённое соединение (HTTPS), поэтому на этой странице их использовать нельзя."
 
 #: src/Admin/ContentHandlers/AccessControlPage.php:314 src/Cache/CacheClientTranslations.php:93 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
 #: themes/default/templates/pages/auth/sign-in.php:29 themes/default/templates/pages/auth/sign-up.php:34 themes/default/templates/pages/client/security.php:32
@@ -10417,6 +10438,10 @@ msgstr "Выберите хотя бы одно изображение."
 #: assets/js/admin/json-editor.js:1742
 msgid "Please select or drop a JSON file."
 msgstr "Выберите или перетащите JSON-файл."
+
+#: assets/js/page-forms.js:94 assets/js/passkeys.js:404
+msgid "Please try again."
+msgstr "Повторите попытку."
 
 #: assets/js/admin/core.js:497
 msgid "Please upload an image."
@@ -10967,11 +10992,11 @@ msgstr "Записана версия %s (схема %s); режим обслу�
 msgid "Recoverable Error"
 msgstr "Устранимая ошибка"
 
-#: assets/js/page-forms.js:157
+#: assets/js/page-forms.js:172
 msgid "Recovery codes"
 msgstr "Коды восстановления"
 
-#: assets/js/page-forms.js:181
+#: assets/js/page-forms.js:196
 msgid "Recovery codes copied."
 msgstr "Коды восстановления скопированы."
 
@@ -11922,7 +11947,7 @@ msgstr "Сначала сохраните сервисный аккаунт; з�
 msgid "Save the site address"
 msgstr "Сохранить адрес сайта"
 
-#: assets/js/page-forms.js:132
+#: assets/js/page-forms.js:147
 msgid "Save these one-time recovery codes now."
 msgstr "Сохраните эти одноразовые коды восстановления сейчас."
 
@@ -11969,6 +11994,10 @@ msgstr "Сохранено."
 #, php-format
 msgid "Saving the license meta \"%s\" failed: %s"
 msgstr "Не удалось сохранить метаданные лицензии «%s»: %s"
+
+#: assets/js/passkeys.js:237
+msgid "Saving your passkey…"
+msgstr "Сохранение ключа доступа…"
 
 #: assets/js/admin/email-editor.js:877
 msgid "Saving..."
@@ -12768,6 +12797,10 @@ msgstr "Войдите с учётной записью пользователя
 msgid "Sign in with your fingerprint, face, screen lock or a security key instead of a password. A passkey already proves it is you, so signing in with one skips the second step below."
 msgstr "Входите с помощью отпечатка пальца, лица, блокировки экрана или ключа безопасности вместо пароля. Ключ доступа уже подтверждает, что это вы, поэтому при входе с ним второй шаг ниже пропускается."
 
+#: assets/js/passkeys.js:123
+msgid "Sign in with your password instead."
+msgstr "Войдите с паролем."
+
 #: src/ClientDashboard/ClientDashboardRegistry.php:112 themes/default/templates/pages/client/security.php:49 themes/default/templates/partials/auth/signed-in.php:17 themes/default/templates/partials/header.php:22
 msgid "Sign out"
 msgstr "Выйти"
@@ -12811,7 +12844,7 @@ msgstr "Вы вошли как пользователь № %d"
 msgid "Signed in on a device you no longer use, or a shared computer? Sign out everywhere else. This device stays signed in."
 msgstr "Вошли на устройстве, которым больше не пользуетесь, или на общем компьютере? Выйдите везде, кроме этого устройства. Это устройство останется в системе."
 
-#: assets/js/passkeys.js:85
+#: assets/js/passkeys.js:170
 msgid "Signed in."
 msgstr "Вход выполнен."
 
@@ -15577,7 +15610,7 @@ msgstr "Запрос пришёл не с этого сайта. Перезаг�
 msgid "The request failed."
 msgstr "Запрос не выполнен."
 
-#: assets/js/page-forms.js:84 assets/js/page-forms.js:90
+#: assets/js/page-forms.js:95 assets/js/page-forms.js:105
 msgid "The request failed. Please try again."
 msgstr "Запрос не выполнен. Повторите попытку."
 
@@ -15737,6 +15770,10 @@ msgstr "Сервер вернул неожиданный ответ."
 #: src/Exceptions/RequestException.php:164
 msgid "The server timed out waiting for the request to complete."
 msgstr "Истекло время ожидания сервером завершения запроса."
+
+#: assets/js/page-forms.js:94 assets/js/passkeys.js:415
+msgid "The server took too long to answer."
+msgstr "Сервер слишком долго не отвечал."
 
 #: src/Server/DevServer.php:390
 #, php-format
@@ -16465,13 +16502,21 @@ msgstr "Это относится к вашему личному аккаунт�
 msgid "This browser cannot show the PDF here. Use Download to open it."
 msgstr "Этот браузер не может показать PDF здесь. Откройте его через «Скачать»."
 
-#: assets/js/passkeys.js:29
-msgid "This browser does not support passkeys."
-msgstr "Этот браузер не поддерживает ключи доступа."
+#: assets/js/passkeys.js:67
+msgid "This browser does not support passkeys. Use an up-to-date Chrome, Edge, Safari or Firefox to use one."
+msgstr "Этот браузер не поддерживает ключи доступа. Чтобы использовать их, откройте актуальную версию Chrome, Edge, Safari или Firefox."
+
+#: assets/js/passkeys.js:71
+msgid "This browser is too old to use passkeys here. Use an up-to-date Chrome, Edge, Safari or Firefox to use one."
+msgstr "Этот браузер слишком старый для ключей доступа. Чтобы использовать их, откройте актуальную версию Chrome, Edge, Safari или Firefox."
 
 #: templates/admin/contents/system/maintenance.php:161
 msgid "This browser keeps access; you get a bypass link for others. The console works throughout."
 msgstr "Этот браузер сохраняет доступ; для остальных вы получите обходную ссылку. Консоль работает всё время."
+
+#: assets/js/passkeys.js:431
+msgid "This browser or device can't create or use this kind of passkey."
+msgstr "Этот браузер или устройство не может создать или использовать ключ доступа такого типа."
 
 #: assets/js/admin/site-health.js:124
 msgid "This check could not run."
@@ -16480,6 +16525,14 @@ msgstr "Не удалось выполнить эту проверку."
 #: themes/default/templates/pages/client/security.php:78
 msgid "This device"
 msgstr "Это устройство"
+
+#: assets/js/passkeys.js:425
+msgid "This device already holds a passkey for your account."
+msgstr "На этом устройстве уже есть ключ доступа для вашей учётной записи."
+
+#: assets/js/passkeys.js:130
+msgid "This device has no built-in passkey. You can still use a passkey on your phone or a security key, or sign in with your password."
+msgstr "На этом устройстве нет встроенного ключа доступа. Вы всё равно можете использовать ключ доступа на телефоне или ключ безопасности либо войти с паролем."
 
 #: src/ClientDashboard/ActionHandlers/AccountManagement.php:321
 msgid "This download link has expired. Ask for your data again from your account page."
@@ -16681,6 +16734,10 @@ msgstr "Эта организация не существует."
 msgid "This page could not be loaded."
 msgstr "Не удалось загрузить страницу."
 
+#: assets/js/passkeys.js:424
+msgid "This passkey can't be used right now."
+msgstr "Этот ключ доступа сейчас нельзя использовать."
+
 #: src/Environments/Application/Update/Updater.php:353
 #, php-format
 msgid "This process runs version %s, not the new %s. Run the finish step again in a new process."
@@ -16770,6 +16827,10 @@ msgstr "Сайт ещё не настроен"
 #, php-format
 msgid "This site runs %s. Review and install %s from the Updates page."
 msgstr "На этом сайте работает %s. Проверьте и установите %s на странице «Обновления»."
+
+#: assets/js/passkeys.js:428
+msgid "This site's address can't be used with passkeys. Passkeys need the site's own domain name over HTTPS."
+msgstr "Адрес этого сайта нельзя использовать с ключами доступа. Для ключей доступа нужно собственное доменное имя сайта и HTTPS."
 
 #: src/HostedApps/Storage/DirectoryAppStorage.php:772
 #, php-format
@@ -17042,6 +17103,10 @@ msgstr "Доверять этому пакету без действительн
 #: assets/js/admin/modules.js:1015
 msgid "Try again"
 msgstr "Повторить"
+
+#: assets/js/passkeys.js:404
+msgid "Try again, or sign in with your password."
+msgstr "Повторите попытку или войдите с паролем."
 
 #: src/Console/Commands/CompletionCommand.php:195
 msgid "Try it in this terminal only:"
@@ -18286,6 +18351,14 @@ msgstr "Посетители видят страницу обслуживани�
 msgid "Waiting for an answer"
 msgstr "Ожидание ответа"
 
+#: assets/js/passkeys.js:229
+msgid "Waiting for your device. Follow your browser's or device's prompt to create the passkey."
+msgstr "Ожидание устройства. Следуйте подсказкам браузера или устройства, чтобы создать ключ доступа."
+
+#: assets/js/passkeys.js:154
+msgid "Waiting for your passkey. Follow your browser's or device's prompt."
+msgstr "Ожидание ключа доступа. Следуйте подсказкам браузера или устройства."
+
 #: templates/admin/contents/system/signing-key.php:171
 msgid "Warn developers first"
 msgstr "Сначала предупредить разработчиков"
@@ -18893,6 +18966,10 @@ msgstr "Ваши приложения"
 #: assets/js/admin/background-setup.js:89
 msgid "Your browser blocked copying. Press Ctrl+C (Cmd+C) to copy the selected text."
 msgstr "Браузер заблокировал копирование. Нажмите Ctrl+C (Cmd+C), чтобы скопировать выделенный текст."
+
+#: assets/js/passkeys.js:412
+msgid "Your browser did not answer in time, so the passkey request was stopped."
+msgstr "Браузер не ответил вовремя, поэтому запрос ключа доступа остановлен."
 
 #: src/Email/Templates/Monetization/PaymentFailedEmail.php:205
 msgid "Your card was declined. Please check your payment details."

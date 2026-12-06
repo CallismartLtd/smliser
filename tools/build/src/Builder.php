@@ -52,6 +52,7 @@ final class Builder {
 		);
 
 		$this->validate( $layout );
+		$this->stamp_changelog();
 		$this->prepare_output();
 		$this->copy_sources( $layout );
 		$this->configure_update_server( $layout );
@@ -79,6 +80,34 @@ final class Builder {
 		$this->console->write(
 			sprintf( '%sDone in %.1fs → %s', PHP_EOL, microtime( true ) - $started, $this->context->out_dir )
 		);
+	}
+
+	/**
+	 * Production builds: date the changelog's [Unreleased] section as this version.
+	 *
+	 * Runs on the repository's changelog.md, before root files are copied,
+	 * so the package ships the dated section (see ChangelogStamper).
+	 *
+	 * @return void
+	 * @throws BuildException When the changelog cannot be written.
+	 */
+	private function stamp_changelog() : void {
+		if ( ! $this->context->production ) {
+			return;
+		}
+
+		$this->console->step( 'Changelog' );
+
+		$version = $this->context->project->version;
+		$time    = false !== getenv( 'SOURCE_DATE_EPOCH' ) ? (int) getenv( 'SOURCE_DATE_EPOCH' ) : time();
+		$date    = gmdate( 'Y-m-d', $time );
+
+		match ( ChangelogStamper::stamp( $this->context->source( 'changelog.md' ), $version, $date ) ) {
+			ChangelogStamper::STAMPED => $this->console->success( "changelog.md: [Unreleased] is now [{$version}] - {$date}. Review and commit it, and push before --release." ),
+			ChangelogStamper::PRESENT => $this->console->success( "changelog.md already has a [{$version}] section." ),
+			ChangelogStamper::EMPTY   => $this->console->warn( "changelog.md has no [{$version}] section and nothing under [Unreleased]: the release notes will be written from the commits." ),
+			default                   => $this->console->warn( 'changelog.md or its [Unreleased] section is missing: the release notes will be written from the commits.' ),
+		};
 	}
 
 	/**

@@ -31,7 +31,11 @@
  *
  * Releasing is two commands: build and sign, then create the GitHub release.
  *   php tools/build/build.php --production --sign-key=<key>
+ *   (commit and push changelog.md if the build dated it)
  *   php tools/build/build.php --release
+ * A production build dates the changelog: when changelog.md has no "## [<version>]"
+ * section, its "## [Unreleased]" entries become "## [<version>] - <today>", under a new
+ * empty "## [Unreleased]". --release refuses while changelog.md has uncommitted changes.
  * --release builds nothing. It takes the newest version in the release folder, checks it
  * with tools/release/verify.php (the check the "Publish release" workflow makes), and runs
  * `gh release create v<version>` with the five release files, the version's changelog.md

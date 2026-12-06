@@ -226,6 +226,13 @@ final class GitHubRelease {
 			throw new BuildException( "The commit {$head} is not pushed. Push it, then run --release again: the tag is created on GitHub at this commit." );
 		}
 
+		// The notes come from the changelog in this checkout, the tag from HEAD: they must agree.
+		[ , $changelog ] = $this->capture( [ $this->git, 'status', '--porcelain', '--', 'changelog.md' ] );
+
+		if ( '' !== trim( $changelog ) ) {
+			throw new BuildException( 'changelog.md has uncommitted changes (the build may have dated its [Unreleased] section). Commit and push it, then run --release again, so the tagged commit has the same release notes.' );
+		}
+
 		[ , $status ] = $this->capture( [ $this->git, 'status', '--porcelain', '--untracked-files=no' ] );
 
 		if ( '' !== trim( $status ) ) {

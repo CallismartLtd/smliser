@@ -36,6 +36,9 @@
 
 	const REDIRECT_DELAY_MS = 900;
 
+	/** How long a form post may take before the visitor is told and can try again. */
+	const REQUEST_TIMEOUT_MS = 30000;
+
 	document.addEventListener( 'DOMContentLoaded', () => {
 		document.querySelectorAll( 'form[data-smliser-form]' ).forEach( ( form ) => {
 			form.addEventListener( 'submit', ( event ) => {
@@ -73,16 +76,28 @@
 
 		let response;
 
+		const controller = new AbortController();
+		const timer      = setTimeout( () => controller.abort(), REQUEST_TIMEOUT_MS );
+
 		try {
 			response = await smliserFetchJSON( form.action, {
 				method: ( form.dataset.method || 'POST' ).toUpperCase(),
 				body,
 				credentials: 'same-origin',
+				signal: controller.signal,
 			} );
 		} catch ( error ) {
 			busy( button, false );
-			say( form, error?.message || smliserI18n.__( 'The request failed. Please try again.' ), 'error' );
+			say(
+				form,
+				controller.signal.aborted
+					? smliserI18n.__( 'The server took too long to answer.' ) + ' ' + smliserI18n.__( 'Please try again.' )
+					: error?.message || smliserI18n.__( 'The request failed. Please try again.' ),
+				'error'
+			);
 			return;
+		} finally {
+			clearTimeout( timer );
 		}
 
 		if ( ! response?.success ) {

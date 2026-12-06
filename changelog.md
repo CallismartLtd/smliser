@@ -77,6 +77,10 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Fixed
 
+- **Passkeys no longer hang.** Signing in with a passkey, or adding one on the account security page, now says what is happening ("Waiting for your passkey…") and offers a Cancel button. If the browser never answers, the attempt stops on its own with an explanation, and the button works again.
+- Browsers that can't use passkeys (too old, or a page not served over HTTPS) now say so on the sign-in page and the security page, instead of hiding the passkey option without a word. On a device with no built-in passkey, the sign-in page says a phone or security key still works.
+- Passkey errors are explained in the visitor's language, instead of the browser's technical English messages.
+- The sign-in form, and the other account forms, stop waiting after 30 seconds if the server doesn't answer, and say so, instead of leaving the button spinning.
 - **Admin on phones:** the top bar no longer pushes the page wider than the screen in languages with longer labels, such as Arabic. On narrow screens its links (Client Dashboard, Home, Logout) show only their icons, named by a tooltip and still read out by screen readers. In right-to-left languages the menu now slides in from the right, next to its button.
 - The "Download Key" and "Copy Key" buttons in the new API key window now match in size and style, with icons, and "Copy Key" turns green while it shows "Copied!".
 - Pop-up windows in the admin follow the light or dark theme picked in the admin, so text no longer disappears on a white window in dark mode.

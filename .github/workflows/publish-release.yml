@@ -7,7 +7,11 @@ name: Publish release
 # here: the signing key does not reach CI. Attach them to the GitHub release:
 #
 #   php tools/build/build.php --production --sign-key=<key>
-#   gh release create v<version> dist/release/smart-license-server-<version>*
+#   php tools/build/build.php --release
+#
+# --release checks the newest build the way this workflow does, then runs
+# `gh release create` with its five files, the changelog section as notes and
+# the tag on HEAD (see tools/build/build.php --help).
 #
 # This workflow then downloads them, checks them with tools/release/verify.php
 # (signed by a key in ReleaseSignature::PUBLIC_KEYS, checksums match, the

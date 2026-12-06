@@ -122,6 +122,127 @@ final class GitHubRelease {
 		);
 	}
 
+	/*
+	|---------------------------
+	| --publish: before and after the build
+	|---------------------------
+	*/
+
+	/**
+	 * Check, before a long build, everything --publish needs at the end.
+	 *
+	 * The GitHub CLI works and the repository is known, GitHub has no release
+	 * of this version yet, the tracked files have no uncommitted changes (the
+	 * release commit must hold only the dated changelog), and the branch is
+	 * in step with its upstream (so the push adds just that commit).
+	 *
+	 * @return void
+	 * @throws BuildException When one of them does not hold.
+	 */
+	public function preflight() : void {
+		$tag = 'v' . $this->project->version;
+
+		$this->console->step( "Checking that {$tag} can be published" );
+
+		[ $code ] = $this->capture( [ $this->gh, '--version' ] );
+
+		if ( 0 !== $code ) {
+			throw new BuildException( "The GitHub CLI ({$this->gh}) is not available. Install it and run `gh auth login`, or pass --gh=<path>." );
+		}
+
+		$repo = $this->repository();
+
+		[ $code, , $error ] = $this->capture( [ $this->gh, 'release', 'view', $tag, '--repo', $repo, '--json', 'tagName' ] );
+
+		if ( 0 === $code ) {
+			throw new BuildException( "GitHub already has the release {$tag} on {$repo}. Bump SMLISER_VER for a new release, or delete that release and its tag first." );
+		}
+
+		if ( ! str_contains( strtolower( $error ), 'not found' ) ) {
+			throw new BuildException( "Could not check for the release {$tag} on {$repo}: " . trim( $error ) );
+		}
+
+		$this->console->success( "{$repo} has no release {$tag} yet" );
+
+		[ , $status ] = $this->capture( [ $this->git, 'status', '--porcelain', '--untracked-files=no' ] );
+
+		if ( '' !== trim( $status ) ) {
+			throw new BuildException( "This checkout has uncommitted changes:\n" . rtrim( $status ) . "\nCommit or stash them first: the release commit holds only the dated changelog." );
+		}
+
+		[ $code, $upstream ] = $this->capture( [ $this->git, 'rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{upstream}' ] );
+
+		if ( 0 !== $code || '' === trim( $upstream ) ) {
+			throw new BuildException( 'The current branch has no upstream to push the release commit to. Push it once with `git push -u origin <branch>`.' );
+		}
+
+		$upstream = trim( $upstream );
+
+		[ $code, , $error ] = $this->capture( [ $this->git, 'fetch', '--quiet' ] );
+
+		if ( 0 !== $code ) {
+			throw new BuildException( 'git fetch failed: ' . trim( $error ) );
+		}
+
+		[ , $counts ] = $this->capture( [ $this->git, 'rev-list', '--left-right', '--count', $upstream . '...HEAD' ] );
+		[ $behind, $ahead ] = array_map( 'intval', preg_split( '/\s+/', trim( $counts ) ) + [ 0, 0 ] );
+
+		if ( $behind > 0 ) {
+			throw new BuildException( "This branch is {$behind} commit(s) behind {$upstream}. Pull first, so the release is built from the latest code." );
+		}
+
+		if ( $ahead > 0 ) {
+			throw new BuildException( "This branch has {$ahead} commit(s) not pushed to {$upstream}. Push them first (or check what they are): --publish pushes only its own release commit." );
+		}
+
+		$this->console->success( "Clean checkout, in step with {$upstream}" );
+	}
+
+	/**
+	 * Commit the changelog the build dated as "Release <version>", and push it.
+	 *
+	 * Nothing happens when the build left changelog.md unchanged (the
+	 * version already had its section).
+	 *
+	 * @return void
+	 * @throws BuildException When git fails.
+	 */
+	public function commit_release() : void {
+		$version = $this->project->version;
+
+		$this->console->step( "Committing release {$version}" );
+
+		[ , $changed ] = $this->capture( [ $this->git, 'status', '--porcelain', '--', 'changelog.md' ] );
+
+		if ( '' === trim( $changed ) ) {
+			$this->console->info( 'changelog.md is unchanged: nothing to commit.' );
+			return;
+		}
+
+		foreach ( [
+			[ $this->git, 'add', '--', 'changelog.md' ],
+			[ $this->git, 'commit', '--quiet', '-m', "Release {$version}", '--', 'changelog.md' ],
+		] as $command ) {
+			[ $code, , $error ] = $this->capture( $command );
+
+			if ( 0 !== $code ) {
+				throw new BuildException( sprintf( '`%s` failed: %s', implode( ' ', array_slice( $command, 0, 3 ) ), trim( $error ) ) );
+			}
+		}
+
+		[ , $head ] = $this->capture( [ $this->git, 'rev-parse', '--short', 'HEAD' ] );
+
+		$this->console->success( sprintf( 'Committed changelog.md as "Release %s" (%s)', $version, trim( $head ) ) );
+
+		$code = $this->stream( [ $this->git, 'push', '--quiet' ] );
+
+		if ( 0 !== $code ) {
+			throw new BuildException( "git push exited with code {$code}. The release commit is in this checkout: push it, then run --release." );
+		}
+
+		$this->console->success( 'Pushed' );
+	}
+
 	/**
 	 * The GitHub repository ("owner/name") of the origin remote.
 	 *
@@ -224,6 +345,13 @@ final class GitHubRelease {
 
 		if ( '' === trim( $branches ) ) {
 			throw new BuildException( "The commit {$head} is not pushed. Push it, then run --release again: the tag is created on GitHub at this commit." );
+		}
+
+		// The notes come from the changelog in this checkout, the tag from HEAD: they must agree.
+		[ , $changelog ] = $this->capture( [ $this->git, 'status', '--porcelain', '--', 'changelog.md' ] );
+
+		if ( '' !== trim( $changelog ) ) {
+			throw new BuildException( 'changelog.md has uncommitted changes (the build may have dated its [Unreleased] section). Commit and push it, then run --release again, so the tagged commit has the same release notes.' );
 		}
 
 		[ , $status ] = $this->capture( [ $this->git, 'status', '--porcelain', '--untracked-files=no' ] );

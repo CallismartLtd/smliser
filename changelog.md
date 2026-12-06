@@ -12,6 +12,11 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ## [Unreleased]
 
+### Added
+
+- **Sell through payment platforms with an extension.** An extension can now add a payment provider with a hosted checkout and webhooks. Each tier it sells gets a buy link (`/checkout/<tier>`) that sends the buyer to the provider's payment page, and the provider's webhooks (`POST /smliser/v1/monetization/webhooks/<provider>`) report purchases, renewals, refunds and cancellations. The server issues the license, extends it, revokes it after a refund or lets it run out after a cancellation, once per sale even when a notification arrives twice. Extensions can react to each change. A working example, `sample-extensions/example-pay`, shows how.
+- **Guides for extension and theme authors.** `docs/monetization.md`, `docs/extensions.md` and `docs/themes.md` explain how selling works, how to write a payment provider or an extension, and how to build a site theme. They are not part of the release download.
+
 ### Changed
 
 - **Smaller downloads.** The release archive leaves out what an installation never uses: the translation source files (`.po`, `.mo`, `.pot`; the app reads the compiled `.l10n.php` catalogs), the older icon-font formats (every supported browser loads `woff2`), and the tests, documentation and version-control folders of the bundled libraries. The archive is roughly a third smaller, which helps on slow connections and hosts with upload limits.

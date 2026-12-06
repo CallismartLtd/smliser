@@ -16,6 +16,17 @@ namespace SmartLicenseServer\Build;
 final class BuildContext {
 
 	/**
+	 * Update server of production builds.
+	 */
+	public const PRODUCTION_UPDATE_SERVER = 'https://smliser.callismart.com.ng';
+
+	/**
+	 * Update server of other builds (UpdateServer::HOST in the sources).
+	 */
+	public const LOCAL_UPDATE_SERVER = 'https://smliser.local';
+
+
+	/**
 	 * Constructor.
 	 *
 	 * @param string      $repo_root   Absolute path to the repository root.
@@ -84,5 +95,16 @@ final class BuildContext {
 		}
 
 		return implode( '/', $parts );
+	}
+
+	/**
+	 * The update server this build talks to: the production one with
+	 * --production, otherwise the local development one. Builder writes it
+	 * into UpdateServer::HOST, and the single-file installer downloads from it.
+	 *
+	 * @return string
+	 */
+	public function update_server() : string {
+		return $this->production ? self::PRODUCTION_UPDATE_SERVER : self::LOCAL_UPDATE_SERVER;
 	}
 }

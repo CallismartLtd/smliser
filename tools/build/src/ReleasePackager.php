@@ -17,8 +17,12 @@ namespace SmartLicenseServer\Build;
  *  - .zip           For File Manager / FTP uploads and Windows; also the
  *                   package installations update from.
  *  - .tar.gz        For servers with a shell; keeps file permissions.
- *  - -setup.php     Single-file installer: the .zip appended to a PHP script
- *                   that unpacks it on the server (see tools/build/stubs/setup.php).
+ *  - -setup.php     Single-file installer: a small PHP script that downloads
+ *                   the .zip from the update server, checks its signature with
+ *                   the release public keys it carries, and unpacks it (see
+ *                   tools/build/stubs/setup.php). Nothing is embedded: a PHP
+ *                   file with a large binary payload is what web application
+ *                   firewalls block as malware.
  *  - .sha256        SHA-256 checksums of the three files above, in the
  *                   format `sha256sum -c` reads.
  *  - .sha256.sig    Signature of the checksums (signed builds).
@@ -74,7 +78,7 @@ final class ReleasePackager {
 			$this->tar_gz( "{$dir}/{$base}.tar.gz", $dirs, $files, $time ),
 		];
 
-		$artifacts[] = $this->setup( "{$dir}/{$base}-setup.php", $artifacts[0] );
+		$artifacts[] = $this->setup( "{$dir}/{$base}-setup.php" );
 
 		$this->checksums( "{$dir}/{$base}.sha256", $artifacts );
 
@@ -333,18 +337,26 @@ final class ReleasePackager {
 	}
 
 	/**
-	 * Write the single-file installer: the setup script with the zip appended.
+	 * Write the single-file installer: the setup script, filled in.
+	 *
+	 * It carries the release public keys and the update server, never the
+	 * package: it downloads the .zip and checks it against these keys.
 	 *
 	 * @param string $path Installer path.
-	 * @param string $zip  Zip archive to embed.
 	 * @return string The installer path.
 	 * @throws BuildException
 	 */
-	private function setup( string $path, string $zip ) : string {
+	private function setup( string $path ) : string {
 		$stub = dirname( __DIR__ ) . '/stubs/setup.php';
 
 		if ( ! is_file( $stub ) ) {
 			throw new BuildException( 'The installer template tools/build/stubs/setup.php is missing.' );
+		}
+
+		$keys = ReleaseKeyGuard::read_keys( $this->context->source( 'src/Environments/Application/Release/ReleaseSignature.php' ) );
+
+		if ( [] === $keys ) {
+			throw new BuildException( 'ReleaseSignature::PUBLIC_KEYS is empty: the installer could not check any download.' );
 		}
 
 		$project = $this->context->project;
@@ -352,31 +364,29 @@ final class ReleasePackager {
 			'TITLE'      => $project->title(),
 			'VERSION'    => $project->version,
 			'ROOT'       => $project->name,
-			'SHA256'     => (string) hash_file( 'sha256', $zip ),
 			'PHP'        => (string) $project->php_minor(),
 			'EXTENSIONS' => $project->extensions,
+			'SERVER'     => $this->context->update_server(),
+			// UpdateServer::API_PATH and UpdateServer::APP_TYPE of the application.
+			'API'        => '/smliser/v1',
+			'APP_TYPE'   => 'software',
+			'KEYS'       => $keys,
 		];
 
-		$script = rtrim( (string) file_get_contents( $stub ) );
+		$script = rtrim( (string) file_get_contents( $stub ) ) . "\n";
 
 		foreach ( $values as $key => $value ) {
 			$script = str_replace( "'{{{$key}}}'", var_export( $value, true ), $script );
 		}
 
-		// The archive must start right after __halt_compiler(); — no newline in between.
-		if ( ! str_ends_with( $script, '__halt_compiler();' ) || str_contains( $script, '{{' ) ) {
-			throw new BuildException( 'The installer template must end with __halt_compiler(); and fill every placeholder.' );
+		if ( str_contains( $script, '{{' ) || str_contains( $script, '__halt_compiler' ) ) {
+			throw new BuildException( 'The installer template must fill every placeholder and carry no payload.' );
 		}
 
-		$out = @fopen( $path, 'wb' );
-		$in  = @fopen( $zip, 'rb' );
-
-		if ( ! $out || ! $in || false === fwrite( $out, $script ) || false === stream_copy_to_stream( $in, $out ) ) {
+		if ( false === file_put_contents( $path, $script ) ) {
 			throw new BuildException( "Could not write {$path}." );
 		}
 
-		fclose( $in );
-		fclose( $out );
 		chmod( $path, 0644 );
 
 		$this->report( $path );

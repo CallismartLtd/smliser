@@ -49,6 +49,7 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Changed
 
+- **The single-file installer (`setup.php`) is now a small download (about 60 KB instead of 14 MB).** Some web application firewalls blocked the old one as malware, because the whole application was packed inside a PHP file. It now carries only the release's public keys. When you open it (or run it with `php setup.php`), it downloads the application from the update server and unpacks it only if its signature matches one of those keys and the download matches its signed checksum. Every problem is reported in the browser and in the console: the server can't be reached, the version isn't published, the download is damaged, or the signature doesn't match. Hosts that block outgoing connections can upload the release's `.zip`, `.sha256` and `.sha256.sig` next to `setup.php` instead, or pass `--package=<zip>` in the console.
 - The admin accent colour is a calmer, deeper blue that sits better with the grey palette, in light and dark mode.
 - Site Favicon setting: the preview, "Upload Favicon" and "Use Default Favicon" now sit together in one compact box, with the two buttons stacked instead of wrapping awkwardly.
 - Parts of the app now come from separate Callismart libraries, installed by Composer. Settings, stored data and pages are unchanged, and nothing needs migrating:

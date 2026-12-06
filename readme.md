@@ -116,7 +116,7 @@ Installing takes two steps, whichever way you choose:
 | | **Single file** (`setup.php`) | **Archive** (`.zip` or `.tar.gz`) |
 |---|---|---|
 | Best for | Shared hosting, or when you only have a file manager or FTP | Servers you reach over SSH, or if you prefer to unpack it yourself |
-| You upload | One file, then open it in the browser | The archive, then extract it |
+| You upload | One small file, then open it in the browser; it downloads the rest | The archive, then extract it |
 | Then | The installer, in the browser or the command line | The same |
 
 (The WordPress plugin edition ended with `v0.4.9-wordpress-final`. Hosting WordPress plugins and themes is still fully supported.)
@@ -137,7 +137,7 @@ Installing takes two steps, whichever way you choose:
 
 1. Download [`setup.php`](https://smliser.callismart.com.ng/downloads/software/smart-license-server/artifacts/setup.php).
 2. Upload it to the folder your domain opens. Hosts usually call it `public_html`, `www` or `public`.
-3. Open `https://your-domain/setup.php`. It checks your PHP version and extensions, then asks where to put the application:
+3. Open `https://your-domain/setup.php`. It checks your PHP version and extensions, then click **Download and check**: it downloads the application from `smliser.callismart.com.ng` and checks its signature against the release keys built into `setup.php`, so only an official release is unpacked. Then it asks where to put the application:
    - **One level up** (offered when the folder is called `public`, and recommended): the application goes into the parent folder, and only its `public/` folder is reachable from the web.
    - **Into this folder**: the application goes here, with its own `public/` folder inside.
 
@@ -145,6 +145,8 @@ Installing takes two steps, whichever way you choose:
 4. Click **Open the installer** and continue with [Run the installer](#run-the-installer).
 
 If the page asks you to change the document root first, do that before opening the installer (see [Web server setup](#web-server-setup)).
+
+**Server can't download?** Some hosts block outgoing connections. Download `smart-license-server-<version>.zip`, `.sha256` and `.sha256.sig` from the [release files](#release-files), upload them next to `setup.php`, and reload the page. They are checked the same way. Any problem (no connection, a damaged download, a signature that doesn't match) is shown on the page, and in the console, with what to do next.
 
 **From the command line:**
 
@@ -154,7 +156,7 @@ curl -LO https://smliser.callismart.com.ng/downloads/software/smart-license-serv
 php setup.php
 ```
 
-It asks the same questions; `php setup.php --target=parent --replace-all --yes` answers them in advance, and `--help` lists every option. At the end it prints the command that runs the installer.
+It downloads and checks the application, then asks the same questions; `php setup.php --target=parent --replace-all --yes` answers them in advance, `--package=<zip>` installs from a copy of the release you already have (its `.sha256` and `.sha256.sig` beside it), and `--help` lists every option. At the end it prints the command that runs the installer.
 
 ### Option B: the archive
 

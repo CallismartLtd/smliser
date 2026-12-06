@@ -12,11 +12,14 @@ use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\SvgWriter;
 use SmartLicenseServer\ClientDashboard\Contracts\ClientPageInterface;
 use SmartLicenseServer\Core\Request;
+use SmartLicenseServer\Core\SiteFavicon;
+use SmartLicenseServer\Core\SiteLogo;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Environments\Application\Theming\View;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Authentication\AuthenticationFactorManager;
 use SmartLicenseServer\Security\Authentication\PasskeyStore;
+use SmartLicenseServer\Security\Authentication\TotpProvisioningUri;
 use SmartLicenseServer\Security\Context\Guard;
 
 /**
@@ -28,7 +31,9 @@ final class SecurityPage implements ClientPageInterface {
 		private Guard $guard,
 		private URLManager $urls,
 		private AuthenticationFactorManager $factors,
-		private PasskeyStore $passkeys
+		private PasskeyStore $passkeys,
+		private SiteLogo $logo,
+		private SiteFavicon $favicon
 	) {}
 
 	public function get_menu_key() : string {
@@ -73,10 +78,8 @@ final class SecurityPage implements ClientPageInterface {
 		$totp_secret			= $totp_challenge
 			? $this->factors->decrypt_totp_secret( (string) ( $totp_challenge['payload']['secret'] ?? '' ) )
 			: null;
-		$issuer	= (string) SMLISER_APP_NAME;
-		$label	= rawurlencode( $issuer . ':' . $user->get_email() );
 		$uri	= null !== $totp_secret
-			? sprintf( 'otpauth://totp/%s?secret=%s&issuer=%s&algorithm=SHA1&digits=6&period=30', $label, rawurlencode( $totp_secret ), rawurlencode( $issuer ) )
+			? TotpProvisioningUri::build( (string) SMLISER_APP_NAME, $user->get_email(), $totp_secret, $this->authenticator_image() )
 			: '';
 		$qr_code = '';
 		if ( '' !== $uri ) {
@@ -123,5 +126,26 @@ final class SecurityPage implements ClientPageInterface {
 			->add_script( View::FORMS_SCRIPT )
 			->add_script( 'passkeys' )
 			->add_script( 'security-tabs' );
+	}
+
+	/**
+	 * The image authenticator apps show beside this site's codes: the site
+	 * logo, else an uploaded PNG favicon (apps don't read ICO or the default
+	 * SVG icon), else none, and the app picks its own.
+	 *
+	 * @return string|null Absolute URL.
+	 */
+	private function authenticator_image() : ?string {
+		$logo = $this->logo->url();
+
+		if ( null !== $logo ) {
+			return $logo->url();
+		}
+
+		if ( 'image/png' === $this->favicon->uploaded_mime_type() ) {
+			return $this->favicon->uploaded_url()?->url();
+		}
+
+		return null;
 	}
 }

@@ -54,7 +54,8 @@ $menu_args['breadcrumbs'] = [ [ 'label' => $menu_args['breadcrumbs'][0]['label']
 					<?php endforeach; ?>
 
 					<?php if ( 'site' === $key ) : ?>
-						<?php $this->render( 'admin.contents.options.favicon-field', [ 'field' => $page_handler->favicon_field() ] ); ?>
+						<?php $this->render( 'admin.contents.options.site-image-field', [ 'field' => $page_handler->favicon_field() ] ); ?>
+						<?php $this->render( 'admin.contents.options.site-image-field', [ 'field' => $page_handler->logo_field() ] ); ?>
 					<?php endif; ?>
 				</div>
 			</section>

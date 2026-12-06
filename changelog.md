@@ -16,6 +16,7 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Added
 
+- **Site Logo** setting (Settings → General, beside the favicon): upload a PNG or JPEG (up to 1 MB, 32–2048 pixels per side, square works best). Authenticator apps that show pictures (such as FreeOTP and 2FAS) now show this logo beside the site's sign-in codes, instead of a picture they pick themselves from the site name. Without a logo, an uploaded PNG favicon is used; with neither, no picture is sent. Nothing to migrate: the logo is a new setting, empty until you upload one.
 - **Publishing from CI:** REST API routes to publish packages and artifacts, and a GitHub Actions workflow that publishes signed releases to the live server.
 - **Public pages:** a downloads page for each hosted app, and an XML sitemap at `/sitemap.xml` with pages and one sitemap per app type. Browsers see a readable version.
 - **App health report** on app pages in the admin and client dashboards. It lists problems in the app's stored files, from most to least serious, each with how to fix it, and never blocks an upload. It reports:
@@ -77,6 +78,7 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Fixed
 
+- The "open the authenticator app" link on the account security page did nothing: its address was emptied when the page was built. It now opens the authenticator app on the same device.
 - **Admin on phones:** the top bar no longer pushes the page wider than the screen in languages with longer labels, such as Arabic. On narrow screens its links (Client Dashboard, Home, Logout) show only their icons, named by a tooltip and still read out by screen readers. In right-to-left languages the menu now slides in from the right, next to its button.
 - The "Download Key" and "Copy Key" buttons in the new API key window now match in size and style, with icons, and "Copy Key" turns green while it shows "Copied!".
 - Pop-up windows in the admin follow the light or dark theme picked in the admin, so text no longer disappears on a white window in dark mode.

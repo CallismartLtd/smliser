@@ -619,24 +619,29 @@
 	}
 
 	/**
-	 * The site favicon field of the general settings (templates/admin/contents/options/favicon-field.php).
+	 * The site image fields of the general settings: the favicon and the logo
+	 * (templates/admin/contents/options/site-image-field.php).
 	 *
-	 * Previews the chosen icon before it is saved, and "Use Default Favicon"
-	 * asks the server to remove the uploaded one. The server validates the
-	 * file again: these checks only spare a round trip.
+	 * Previews the chosen image before it is saved; the reset button asks the
+	 * server to remove the uploaded one. Types, size and messages come from the
+	 * field's data attributes. The server validates the file again: these
+	 * checks only spare a round trip.
 	 */
-	function initFaviconField() {
-		document.querySelectorAll( '.smliser-favicon-field' ).forEach( ( field ) => {
+	function initSiteImageFields() {
+		document.querySelectorAll( '.smliser-site-image-field' ).forEach( ( field ) => {
 			/** @type {HTMLInputElement} */
 			const fileInput   = field.querySelector( 'input[type="file"]' );
 			/** @type {HTMLInputElement} */
-			const removeInput = field.querySelector( '.smliser-favicon-field_remove' );
+			const removeInput = field.querySelector( '.smliser-site-image-field_remove' );
 			/** @type {HTMLImageElement} */
-			const preview     = field.querySelector( '.smliser-favicon-field_preview' );
-			const resetBtn    = field.querySelector( '.smliser-favicon-field_reset' );
-			const status      = field.querySelector( '.smliser-favicon-field_status' );
+			const preview     = field.querySelector( '.smliser-site-image-field_preview' );
+			const empty       = field.querySelector( '.smliser-site-image-field_empty' );
+			const resetBtn    = field.querySelector( '.smliser-site-image-field_reset' );
+			const status      = field.querySelector( '.smliser-site-image-field_status' );
+			const { defaultSrc = '', responseKey = '', kind = '' } = field.dataset;
 			const maxSize     = Number( field.dataset.maxSize ) || 0;
-			const allowed     = [ 'image/png', 'image/x-icon', 'image/vnd.microsoft.icon' ];
+			const types       = ( field.dataset.types || '' ).split( ',' ).filter( Boolean );
+			const extensions  = ( field.dataset.extensions || '' ).split( ',' ).filter( Boolean );
 
 			const revokePreview = () => {
 				if ( preview.src.startsWith( 'blob:' ) ) {
@@ -644,11 +649,24 @@
 				}
 			};
 
+			const showImage = ( src ) => {
+				revokePreview();
+				preview.src = src || '';
+				preview.classList.toggle( 'smliser-hide', ! src );
+				empty?.classList.toggle( 'smliser-hide', !! src );
+			};
+
 			const setStatus = ( text ) => {
 				status.textContent = text;
 			};
 
-			field.querySelector( '.smliser-favicon-field_upload' )?.addEventListener( 'click', () => fileInput.click() );
+			const accepted = ( file ) => {
+				const name = file.name.toLowerCase();
+
+				return types.includes( file.type ) || extensions.some( ( ext ) => name.endsWith( `.${ ext }` ) || ( 'jpg' === ext && name.endsWith( '.jpeg' ) ) );
+			};
+
+			field.querySelector( '.smliser-site-image-field_upload' )?.addEventListener( 'click', () => fileInput.click() );
 
 			fileInput.addEventListener( 'change', () => {
 				const [ file ] = fileInput.files;
@@ -657,55 +675,54 @@
 					return;
 				}
 
-				const isIco = file.name.toLowerCase().endsWith( '.ico' );
-
-				if ( ! allowed.includes( file.type ) && ! isIco ) {
+				if ( ! accepted( file ) ) {
 					fileInput.value = '';
-					SmliserToast.show( smliserI18n.__( 'Please choose a PNG or ICO file.' ), 3000 );
+					SmliserToast.show( field.dataset.textType, 3000 );
 					return;
 				}
 
 				if ( maxSize && file.size > maxSize ) {
 					fileInput.value = '';
-					// translators: %d: largest file size, in kilobytes.
-					SmliserToast.show( smliserI18n.sprintf( smliserI18n.__( 'The favicon must be %d KB or smaller.' ), Math.floor( maxSize / 1024 ) ), 3000 );
+					SmliserToast.show( field.dataset.textSize, 3000 );
 					return;
 				}
 
-				revokePreview();
 				removeInput.value = '';
-				preview.src       = URL.createObjectURL( file );
+				showImage( URL.createObjectURL( file ) );
 				resetBtn?.classList.remove( 'smliser-hide' );
-				setStatus( smliserI18n.__( 'Save to use this favicon.' ) );
+				setStatus( field.dataset.textChosen );
 			} );
 
 			resetBtn?.addEventListener( 'click', () => {
-				revokePreview();
 				fileInput.value   = '';
 				removeInput.value = '1';
-				preview.src       = field.dataset.defaultSrc;
+				showImage( defaultSrc );
 				resetBtn.classList.add( 'smliser-hide' );
-				setStatus( smliserI18n.__( 'Save to use the default favicon.' ) );
+				setStatus( field.dataset.textReset );
 			} );
 
+			// After a save: show what the server now uses.
 			field.closest( 'form' )?.addEventListener( 'smliser:options-saved', ( e ) => {
-				const url = e.detail?.data?.favicon_url;
+				const data = e.detail?.data;
 
-				if ( ! url ) {
+				if ( ! data || ! ( responseKey in data ) ) {
 					return;
 				}
 
-				revokePreview();
-				preview.src       = url;
+				const url = data[ responseKey ] || '';
+
+				showImage( url || defaultSrc );
 				fileInput.value   = '';
 				removeInput.value = '';
-				resetBtn?.classList.toggle( 'smliser-hide', url === field.dataset.defaultSrc );
+				resetBtn?.classList.toggle( 'smliser-hide', ! url || url === defaultSrc );
 				setStatus( '' );
 
-				document.querySelectorAll( 'link[rel="icon"]' ).forEach( ( link ) => {
-					link.href = url;
-					link.removeAttribute( 'type' );
-				} );
+				if ( 'favicon' === kind && url ) {
+					document.querySelectorAll( 'link[rel="icon"]' ).forEach( ( link ) => {
+						link.href = url;
+						link.removeAttribute( 'type' );
+					} );
+				}
 			} );
 		} );
 	}
@@ -2476,7 +2493,7 @@
 		initAccessControlForm,
 		initServiceAccountKeyActions,
 		initAvatarUploads,
-		initFaviconField,
+		initSiteImageFields,
 		initDatetimeFormatFields,
 		initEntityDelete,
 		initLicenseForm,

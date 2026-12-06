@@ -19,6 +19,8 @@ use SmartLicenseServer\Cache\CacheProviderIcons;
 use SmartLicenseServer\Contracts\URLManagerInterface;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\SiteFavicon;
+use SmartLicenseServer\Core\SiteImage;
+use SmartLicenseServer\Core\SiteLogo;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Email\EmailProviderIcons;
 use SmartLicenseServer\Email\EmailProvidersRegistry;
@@ -48,7 +50,8 @@ class OptionsPage implements AdminPageInterface {
 		protected CacheProviderIcons $cache_provider_icons,
 		protected AssetsManager $assets_manager,
 		protected SiteFavicon $favicon,
-		protected Guard $guard
+		protected Guard $guard,
+		protected SiteLogo $logo
 	) {
 		$this->register_scripts();
 	}
@@ -409,7 +412,7 @@ class OptionsPage implements AdminPageInterface {
 
 	/**
 	 * The general settings, in sections: what each section is about and its
-	 * fields. The "site" section also shows the favicon field.
+	 * fields. The "site" section also shows the favicon and logo fields.
 	 *
 	 * @return array<string, array{title: string, description: string, icon: string, fields: array<int, array<string, mixed>>}>
 	 */
@@ -645,38 +648,88 @@ class OptionsPage implements AdminPageInterface {
 
 	/**
 	 * The site favicon field, rendered by the
-	 * admin.contents.options.favicon-field template and saved by
+	 * admin.contents.options.site-image-field template and saved by
 	 * SettingsController::save_general_settings() through SiteFavicon.
 	 *
-	 * @return array{
-	 *     label: string,
-	 *     help: string,
-	 *     upload_name: string,
-	 *     remove_name: string,
-	 *     url: string,
-	 *     default_url: string,
-	 *     is_custom: bool,
-	 *     accept: string,
-	 *     max_bytes: int
-	 * }
+	 * @return array<string, mixed> See the template for the keys.
 	 */
 	public function favicon_field() : array {
-		return [
-			'label'       => smliser__( 'Site Favicon' ),
-			'help'        => sprintf(
+		return $this->site_image_field( $this->favicon, [
+			'kind'         => 'favicon',
+			'label'        => smliser__( 'Site Favicon' ),
+			'help'         => sprintf(
 				/* translators: 1: largest file size in kilobytes, 2: smallest size, 3: largest size (in pixels). */
 				smliser__( 'Icon shown in browser tabs and bookmarks for the admin dashboard, the client dashboard and public pages. Upload a square PNG or ICO file of %1$d KB or less, between %2$d and %3$d pixels per side.' ),
 				SiteFavicon::MAX_BYTES / 1024,
 				SiteFavicon::MIN_SIDE,
 				SiteFavicon::MAX_SIDE
 			),
-			'upload_name' => SiteFavicon::UPLOAD_FIELD,
-			'remove_name' => SiteFavicon::REMOVE_FIELD,
-			'url'         => $this->favicon->url()->url(),
-			'default_url' => $this->favicon->default_url()->url(),
-			'is_custom'   => $this->favicon->is_custom(),
-			'accept'      => '.png,.ico,image/png,image/x-icon,image/vnd.microsoft.icon',
-			'max_bytes'   => SiteFavicon::MAX_BYTES,
+			'url'          => $this->favicon->url()->url(),
+			'default_url'  => $this->favicon->default_url()->url(),
+			'response_key' => 'favicon_url',
+			'upload_label' => smliser__( 'Upload Favicon' ),
+			'reset_label'  => smliser__( 'Use Default Favicon' ),
+			'reset_icon'   => 'ti-restore',
+			'empty_label'  => smliser__( 'No favicon' ),
+			'messages'     => [
+				'chosen' => smliser__( 'Save to use this favicon.' ),
+				'reset'  => smliser__( 'Save to use the default favicon.' ),
+				'type'   => smliser__( 'Please choose a PNG or ICO file.' ),
+				/* translators: %d: largest file size, in kilobytes. */
+				'size'   => sprintf( smliser__( 'The favicon must be %d KB or smaller.' ), SiteFavicon::MAX_BYTES / 1024 ),
+			],
+		] );
+	}
+
+	/**
+	 * The site logo field, rendered like the favicon field and saved through SiteLogo.
+	 *
+	 * @return array<string, mixed> See the admin.contents.options.site-image-field template.
+	 */
+	public function logo_field() : array {
+		return $this->site_image_field( $this->logo, [
+			'kind'         => 'logo',
+			'label'        => smliser__( 'Site Logo' ),
+			'help'         => sprintf(
+				/* translators: 1: largest file size in kilobytes, 2: smallest size, 3: largest size (in pixels). */
+				smliser__( 'Image that stands for this site outside its own pages, such as in authenticator apps beside its sign-in codes. Without a logo, those apps choose their own picture. Upload a PNG or JPEG file of %1$d KB or less, between %2$d and %3$d pixels per side; a square image works best.' ),
+				SiteLogo::MAX_BYTES / 1024,
+				SiteLogo::MIN_SIDE,
+				SiteLogo::MAX_SIDE
+			),
+			'url'          => $this->logo->url()?->url() ?? '',
+			'default_url'  => '',
+			'response_key' => 'logo_url',
+			'upload_label' => smliser__( 'Upload Logo' ),
+			'reset_label'  => smliser__( 'Remove Logo' ),
+			'reset_icon'   => 'ti-trash',
+			'empty_label'  => smliser__( 'No logo' ),
+			'messages'     => [
+				'chosen' => smliser__( 'Save to use this logo.' ),
+				'reset'  => smliser__( 'Save to remove the logo.' ),
+				'type'   => smliser__( 'Please choose a PNG or JPEG file.' ),
+				/* translators: %d: largest file size, in kilobytes. */
+				'size'   => sprintf( smliser__( 'The logo must be %d KB or smaller.' ), SiteLogo::MAX_BYTES / 1024 ),
+			],
+		] );
+	}
+
+	/**
+	 * The parts of a site image field that come from the image itself.
+	 *
+	 * @param SiteImage            $image The image.
+	 * @param array<string, mixed> $text  Labels, URLs and messages of this field.
+	 * @return array<string, mixed>
+	 */
+	private function site_image_field( SiteImage $image, array $text ) : array {
+		return $text + [
+			'upload_name' => $image->upload_field(),
+			'remove_name' => $image->remove_field(),
+			'is_custom'   => $image->is_custom(),
+			'accept'      => $image->accept(),
+			'types'       => array_keys( $image->types() ),
+			'extensions'  => array_values( array_unique( $image->types() ) ),
+			'max_bytes'   => $image->max_bytes(),
 		];
 	}
 

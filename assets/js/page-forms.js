@@ -21,6 +21,10 @@
  *   form[data-pass-redirect]          Also posts the page's redirect_url query
  *                                     parameter, so sign-in returns the visitor
  *                                     where they were sent from.
+ *   select[data-fieldset-switch]      Shows the fieldsets of the same form whose
+ *   fieldset[data-fieldset-for="…"]   data-fieldset-for names this select and whose
+ *     data-fieldset-value="…"         data-fieldset-value is its value; the others are
+ *                                     hidden and disabled, so they are not posted.
  *   input[data-password-meter]        A password whose strength is shown on the
  *   [data-password-strength]          element in the same form, as
  *                                     data-strength="weak|medium|strong".
@@ -50,7 +54,34 @@
 		document.querySelectorAll( 'input[data-password-meter]' ).forEach( ( input ) => {
 			input.addEventListener( 'input', () => meter( input ) );
 		} );
+
+		document.querySelectorAll( 'select[data-fieldset-switch]' ).forEach( ( select ) => {
+			select.addEventListener( 'change', () => switchFieldsets( select ) );
+			switchFieldsets( select );
+		} );
 	} );
+
+	/**
+	 * Show only the fieldsets that belong to a select's current value.
+	 *
+	 * @param {HTMLSelectElement} select
+	 */
+	function switchFieldsets( select ) {
+		const form = select.form;
+		if ( ! form ) {
+			return;
+		}
+
+		form.querySelectorAll( 'fieldset[data-fieldset-for]' ).forEach( ( fieldset ) => {
+			if ( fieldset.dataset.fieldsetFor !== select.name ) {
+				return;
+			}
+
+			const shown = fieldset.dataset.fieldsetValue === select.value;
+			fieldset.hidden   = ! shown;
+			fieldset.disabled = ! shown;
+		} );
+	}
 
 	/**
 	 * Post a form and show the answer.

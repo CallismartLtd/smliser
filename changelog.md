@@ -12,6 +12,11 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ## [Unreleased]
 
+### Added
+
+- **Sell your apps from the client dashboard.** Apps > Monetization lists your apps and whether each is for sale. For each app you can add, edit and delete pricing tiers (term, sites per license, features), choose the payment provider the site administrator set up to sell each tier, and start or stop selling. Stopping a sale never stops the licenses already sold. The app page links to it as "Manage pricing".
+- **Manage your apps' licenses from the client dashboard.** App licenses now lets you issue a license by hand (a reviewer, a partner or a replacement), edit its licensee, site limit, dates and features, revoke it for good and delete it. What you see follows your role: a License Manager issues, edits and revokes but cannot delete; organization Viewers and Analysts only look.
+
 ### Changed
 
 - **Smaller downloads.** The release archive leaves out what an installation never uses: the translation source files (`.po`, `.mo`, `.pot`; the app reads the compiled `.l10n.php` catalogs), the older icon-font formats (every supported browser loads `woff2`), and the tests, documentation and version-control folders of the bundled libraries. The archive is roughly a third smaller, which helps on slow connections and hosts with upload limits.
@@ -26,6 +31,11 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
   - **Security Administrator** now has every security permission: it could create users, owners and service accounts but not view, change or delete them, nor assign roles.
   - **Resource Owner** and **Organization Administrator** now also hold the two monetization permissions only the system administrator had (deleting monetization, deactivating licenses).
 - A custom role that still listed a permission the application no longer has lost all its permissions when loaded. It now keeps the rest.
+- App licenses in the client dashboard showed no licenses and no apps to filter by: the list did not recognise the owner's own apps.
+
+### Security
+
+- Revoking a license from the admin dashboard now needs the "Revoke licenses" permission, as it already did through the REST API.
 
 ### Upgrade notes
 

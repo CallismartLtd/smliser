@@ -72,6 +72,20 @@ final class OwnerAppScope {
 		'view_stats'       => [ 'any', [ 'analytics.view' ] ],
 		// Offering the app to another owner (AppTransferService).
 		'transfer'         => [ 'any', [ 'hosted_apps.transfer' ] ],
+
+		// Selling the app (Monetization\Controller checks each step again,
+		// e.g. monetization.create for the first tier).
+		'monetization'        => [ 'any', [
+			'monetization.create',
+			'monetization.update',
+			'monetization.change_status',
+			'monetization.pricing.create',
+			'monetization.pricing.update',
+			'monetization.pricing.delete',
+		] ],
+		'monetization_status' => [ 'any', [ 'monetization.change_status' ] ],
+		'pricing_save'        => [ 'any', [ 'monetization.pricing.create', 'monetization.pricing.update' ] ],
+		'pricing_delete'      => [ 'any', [ 'monetization.pricing.delete' ] ],
 	];
 
 	/**

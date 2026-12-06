@@ -31,6 +31,7 @@ use SmartLicenseServer\ClientDashboard\ActionHandlers\ContextSwitch;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\AppActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\AppTransferActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\LicenseActions;
+use SmartLicenseServer\ClientDashboard\ActionHandlers\MonetizationActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\AppLicenseActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\OrganizationActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\PreferenceManagement;
@@ -927,6 +928,37 @@ final class HttpDispatcher {
 					$this->router->post(
 						pattern: 'app-licenses/status',
 						handler: [AppLicenseActions::class, 'status']
+					);
+
+					$this->router->post(
+						pattern: 'app-licenses/issue',
+						handler: [AppLicenseActions::class, 'issue']
+					);
+
+					$this->router->post(
+						pattern: 'app-licenses/save',
+						handler: [AppLicenseActions::class, 'save']
+					);
+
+					$this->router->post(
+						pattern: 'app-licenses/delete',
+						handler: [AppLicenseActions::class, 'delete']
+					);
+
+					// Selling the owner's apps (ClientDashboard\ActionHandlers\MonetizationActions).
+					$this->router->post(
+						pattern: 'apps/monetization/save',
+						handler: [MonetizationActions::class, 'save']
+					);
+
+					$this->router->post(
+						pattern: 'apps/monetization/status',
+						handler: [MonetizationActions::class, 'status']
+					);
+
+					$this->router->post(
+						pattern: 'apps/monetization/tier-delete',
+						handler: [MonetizationActions::class, 'delete_tier']
 					);
 				},
 					middleware: [

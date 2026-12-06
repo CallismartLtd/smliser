@@ -28,6 +28,7 @@ use SmartLicenseServer\ClientDashboard\ClientContext;
 use SmartLicenseServer\ClientDashboard\ClientDashboardRegistry;
 use SmartLicenseServer\ClientDashboard\ContentHandlers\AccountPage;
 use SmartLicenseServer\ClientDashboard\ContentHandlers\AppLicensesPage;
+use SmartLicenseServer\ClientDashboard\ContentHandlers\AppMonetizationPage;
 use SmartLicenseServer\ClientDashboard\ContentHandlers\AppsPage;
 use SmartLicenseServer\ClientDashboard\ContentHandlers\LicensesPage;
 use SmartLicenseServer\ClientDashboard\ContentHandlers\OrganizationPage;
@@ -51,6 +52,7 @@ use SmartLicenseServer\FileSystem\DownloadsApi\FileRequestController;
 use SmartLicenseServer\HostedApps\OwnerAppScope;
 use SmartLicenseServer\HostedApps\Transfers\AppTransferService;
 use SmartLicenseServer\HostedApps\WPPlugin;
+use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Monetization\PurchaseRequestService;
 use SmartLicenseServer\Security\Accounts\AccountDeletion;
 use SmartLicenseServer\Security\Actors\ActorInterface;
@@ -138,7 +140,7 @@ final class ContextIsolationTest extends TestCase {
 			'overview'      => new OverviewPage( $guard, $urls, new OwnerAppScope( $guard ), new AppOwnerScope( $guard ) ),
 			'licenses'      => new LicensesPage( $guard, $urls, $this->createStub( RepositoryAnalytics::class ) ),
 			'purchases'     => new PurchasesPage( $guard, $urls, $this->createStub( PurchaseRequestService::class ) ),
-			'apps'          => new AppsPage( new OwnerAppScope( $guard ), $urls, $this->bare( AppStatsSummary::class ), $this->bare( AppTransferService::class ), $guard ),
+			'apps'          => new AppsPage( new OwnerAppScope( $guard ), $urls, $this->bare( AppStatsSummary::class ), $this->bare( AppTransferService::class ), $guard, new AppMonetizationPage( new OwnerAppScope( $guard ), $urls, $this->bare( MonetizationRegistry::class ) ) ),
 			'app-licenses'  => new AppLicensesPage( new AppOwnerScope( $guard ), $urls, $this->createStub( RepositoryAnalytics::class ) ),
 			'organizations' => new OrganizationsPage( $guard, $urls, $this->bare( OrganizationInvitations::class ), $this->createStub( AvatarManager::class ) ),
 			'account'       => new AccountPage( $guard, $urls, $this->bare( AuthenticationFactorManager::class ), $this->bare( AccountDeletion::class ) ),

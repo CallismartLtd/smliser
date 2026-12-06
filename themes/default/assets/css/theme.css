@@ -609,6 +609,8 @@ code {
 .field input[type="url"],
 .field input[type="email"],
 .field input[type="password"],
+.field input[type="number"],
+.field input[type="date"],
 .field select,
 .field textarea {
 	width: 100%;
@@ -667,6 +669,7 @@ code {
 }
 
 .field-hint {
+	display: block;
 	margin-top: 6px;
 	color: var(--muted);
 	font-size: 12.5px;
@@ -1485,6 +1488,33 @@ code {
 
 .dash-form-wide {
 	max-width: 560px;
+}
+
+/* Fields side by side, stacked on phones. */
+.field-row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 0 12px;
+}
+
+/* A group of fields, such as what a payment provider asks for. */
+.dash-fieldset {
+	margin: 0 0 16px;
+	padding: 14px 16px 0;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+}
+
+.dash-fieldset legend {
+	padding: 0 6px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.dash-form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
 }
 
 /* A page's lead with its main action beside it. */

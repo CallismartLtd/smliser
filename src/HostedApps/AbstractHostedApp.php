@@ -1503,6 +1503,7 @@ abstract class AbstractHostedApp extends DataStore implements HostedAppsInterfac
 		$static->set_id( $row['id'] ?? 0 );
 		$static->set_name( $row['name'] ?? '' );
 		$static->set_slug( $row['slug'] ?? '' );
+		$static->set_owner_id( $row['owner_id'] ?? 0 );
 		$static->set_author( $row['author'] ?? '' );
 		$static->set_status( $row['status'] ?? static::STATUS_ACTIVE );
 		$static->set_download_url( (string) ( $row['download_link'] ?? '' ) );

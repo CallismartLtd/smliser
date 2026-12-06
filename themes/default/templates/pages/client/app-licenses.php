@@ -10,6 +10,7 @@
  * @var array{app: string, status: string, q: string} $filters The filters applied.
  * @var string $list_url The unfiltered list.
  * @var array{page: int, total_pages: int, total: int, previous_url: string, next_url: string} $pagination
+ * @var string $issue_url The issue action; empty when the role may not issue licenses.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
 
@@ -99,4 +100,49 @@ $filtered = '' !== $filters['app'] || '' !== $filters['status'] || '' !== $filte
 	</ul>
 
 	<?php $this->partial( 'repository.pagination', [ 'pagination' => $pagination ] ); ?>
+<?php endif; ?>
+
+<?php if ( '' !== $issue_url ) : ?>
+	<section class="dash-section" aria-labelledby="issue-title">
+		<h2 id="issue-title"><?php smliser_esc_html_e( 'Issue a license' ); ?></h2>
+		<p class="muted"><?php smliser_esc_html_e( 'Give someone a license by hand, outside a sale: a reviewer, a partner or a replacement. Its key is generated.' ); ?></p>
+
+		<form class="dash-form dash-form-wide" method="post" action="<?php echo escUrl( $issue_url ); ?>" data-smliser-form>
+			<div class="notice" data-smliser-form-message hidden></div>
+
+			<label class="field">
+				<span class="field-label"><?php smliser_esc_html_e( 'App' ); ?></span>
+				<select name="app" required>
+					<?php foreach ( $apps as $value => $name ) : ?>
+						<option value="<?php echo escAttr( $value ); ?>"<?php echo $value === $filters['app'] ? ' selected' : ''; ?>><?php echo escHtml( $name ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+
+			<div class="field-row">
+				<label class="field">
+					<span class="field-label"><?php smliser_esc_html_e( 'Licensee email' ); ?></span>
+					<input type="email" name="licensee_email" required>
+				</label>
+				<label class="field">
+					<span class="field-label"><?php smliser_esc_html_e( 'Licensee name' ); ?></span>
+					<input type="text" name="licensee_fullname">
+				</label>
+			</div>
+
+			<div class="field-row">
+				<label class="field">
+					<span class="field-label"><?php smliser_esc_html_e( 'Sites' ); ?></span>
+					<input type="number" name="max_allowed_domains" min="1" placeholder="<?php smliser_esc_attr_e( 'Unlimited' ); ?>">
+				</label>
+				<label class="field">
+					<span class="field-label"><?php smliser_esc_html_e( 'Expires' ); ?></span>
+					<input type="date" name="end_date">
+					<span class="field-hint"><?php smliser_esc_html_e( 'Leave empty for a lifetime license.' ); ?></span>
+				</label>
+			</div>
+
+			<button type="submit" class="btn btn-accent"><?php smliser_esc_html_e( 'Issue license' ); ?></button>
+		</form>
+	</section>
 <?php endif; ?>

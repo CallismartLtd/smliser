@@ -857,6 +857,17 @@ html[data-theme="dark"] .dashboard-theme-icon-dark {
 		transform: translateX( 0 );
 	}
 
+	/* Right-to-left: the menu button is on the right, so the menu slides in from there. */
+	[dir="rtl"] .dashboard-left-menu {
+		left: auto;
+		right: 0;
+		transform: translateX( 100% );
+	}
+
+	[dir="rtl"] .dashboard-wrapper.mobile-menu-open .dashboard-left-menu {
+		transform: translateX( 0 );
+	}
+
 	.smliser-top-menu-link {
 		gap: 4px;
 		font-size: 10px;

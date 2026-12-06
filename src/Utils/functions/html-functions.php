@@ -899,6 +899,11 @@ function render_top_menu_item( array $item ) : string {
 		$attributes['type'] = $attributes['type'] ?? 'button';
 	}
 
+	// On narrow screens the label is hidden behind the icon; the tooltip names it.
+	if ( $item['title'] && ! isset( $attributes['title'] ) ) {
+		$attributes['title'] = $item['title'];
+	}
+
 	$attr_string = '';
 	foreach ( $attributes as $name => $value ) {
 		$attr_string .= sprintf( ' %s="%s"', \escHtml( $name ), \escHtml( $value ) );

@@ -77,6 +77,7 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Fixed
 
+- **Admin on phones:** the top bar no longer pushes the page wider than the screen in languages with longer labels, such as Arabic. On narrow screens its links (Client Dashboard, Home, Logout) show only their icons, named by a tooltip and still read out by screen readers. In right-to-left languages the menu now slides in from the right, next to its button.
 - The "Download Key" and "Copy Key" buttons in the new API key window now match in size and style, with icons, and "Copy Key" turns green while it shows "Copied!".
 - Pop-up windows in the admin follow the light or dark theme picked in the admin, so text no longer disappears on a white window in dark mode.
 - **Admin sidebar, collapsed to icons:** pointing at or tabbing to an icon now shows the menu's pages in a flyout beside it, headed by the menu's name, or the page's name for a menu without subpages. An arrow on the flyout points at the icon that opened it. Before, the subpages could not be reached at all while collapsed, and screen readers heard the icons as unnamed links.

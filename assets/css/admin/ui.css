@@ -1252,6 +1252,39 @@ table.striped tbody tr:nth-child( even ) {
 	}
 }
 
+/*
+| Phones: the top bar's links show only their icons, so longer labels
+| (Arabic, German, ...) can't push the bar past the screen. The label
+| stays for screen readers and the link's tooltip names it.
+*/
+@media ( max-width: 480px ) {
+	.dashboard-top-menu {
+		min-width: 0;
+		gap: 8px;
+	}
+
+	.dashboard-top-menu-right {
+		min-width: 0;
+	}
+
+	.smliser-top-menu-link:has( i ) {
+		width: 32px;
+		padding: 0;
+	}
+
+	.smliser-top-menu-link:has( i ) .label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect( 0, 0, 0, 0 );
+		white-space: nowrap;
+		border: 0;
+	}
+}
+
 @media ( prefers-reduced-motion: reduce ) {
 	* {
 		transition: none !important;

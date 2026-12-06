@@ -9,6 +9,7 @@
 namespace SmartLicenseServer\Admin\ContentHandlers;
 
 use SmartLicenseServer\Admin\Contracts\AdminPageInterface;
+use SmartLicenseServer\Admin\LicenseLogQuery;
 use SmartLicenseServer\Analytics\RepositoryAnalytics;
 use SmartLicenseServer\Background\Jobs\Purchases\CleanPurchaseReceiptsJob;
 use SmartLicenseServer\Core\Request;
@@ -24,6 +25,7 @@ use SmartLicenseServer\Monetization\PurchaseRequestNote;
 use SmartLicenseServer\Monetization\PurchaseRequestService;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateLocator;
+use SmartLicenseServer\Utils\Format;
 
 
 use function compact;
@@ -152,55 +154,117 @@ class LicensePage implements AdminPageInterface {
 	}
 
 	/**
-	 * License view page
+	 * License view page: what an administrator reads about one license.
+	 *
+	 * Laid out like the admin app page: key figures, the newest log
+	 * entries (linked to the license's full log), activity by kind, the
+	 * activated sites, checks, the key and the record.
+	 *
+	 * @param Request $request
 	 */
 	public function view_license_page( Request $request ) : void {
 		$license_id   = (int) $request->get( 'id', 0 );
-		$license      = License::get_by_id( $license_id );
-		$licensed_app = $license?->get_app();
+		$license      = $license_id > 0 ? License::get_by_id( $license_id ) : null;
+		$page_handler = $this;
+		$urlmanager   = $this->urlmanager;
 
-		$vars = compact( 'request', 'license', 'licensed_app', 'license_id' );
-		if ( $license ) {
-			$licensee   = $license->get_licensee_fullname();
-			$delete_url = $this->urlmanager->url( '', [
-				'action'     => 'smliser_delete_license',
-				'license_id' => $license_id,
-			] );
-
-			$vars['licensee']   = $licensee;
-			$vars['delete_url'] = $delete_url;
+		if ( null === $license ) {
+			$vars = compact( 'request', 'license', 'license_id', 'page_handler', 'urlmanager' );
+			$this->locator->render( 'admin.contents.license.view', $vars );
+			return;
 		}
 
-		$vars['page_handler'] = $this;
-		$vars['urlmanager']   = $this->urlmanager;
-		$vars['total_logs']   = count( array_filter(
-			$this->repository_analytics->get_license_activity_logs(),
-			fn ( $log ) : bool => $log['license_id'] === $license_id
-		) );
+		$licensed_app = $license->get_app();
+		$summary      = $this->log_query()->summary( $license_id );
+		$activations  = array_values( $license->get_activations() );
+		$alerts       = self::license_alerts( $license );
+		$log_days     = $this->log_retention_days();
+		$links        = [
+			'logs'            => $this->urlmanager->admin_license_page_url( 'logs', [ 'license_id' => $license_id ] )->url(),
+			'edit'            => $this->urlmanager->admin_license_page_url( 'edit', [ 'id' => $license_id ] )->url(),
+			'document'        => $this->urlmanager->admin_document_download_url( $license_id )->url(),
+			'public_document' => $this->urlmanager->document_download_url( $license_id )->url(),
+			'app'             => null === $licensed_app ? '' : $this->urlmanager->admin_repo_url( 'view', [ 'app_id' => $licensed_app->get_id(), 'type' => $licensed_app->get_type() ] )->url(),
+		];
+		$licensee     = (string) $license->get_licensee_fullname();
+
+		$vars = compact(
+			'request', 'license', 'license_id', 'licensed_app', 'licensee', 'summary', 'activations',
+			'alerts', 'links', 'log_days', 'page_handler', 'urlmanager'
+		);
 
 		$this->locator->render( 'admin.contents.license.view', $vars );
-   
 	}
 
 	/**
-	 * License activation log page.
+	 * License activity log page: every license's log, or one license's,
+	 * filtered, sorted and a page at a time.
+	 *
+	 * @param Request $request
 	 */
 	public function license_logs_page( Request $request ) : void {
-		$logs = $this->repository_analytics->get_license_activity_logs();
-
-		if ( $request->has( 'filterBy' ) ) {
-			$logs = array_filter(
-				$logs,
-				fn( $log ) => ( $log['license_id'] ?? 0 ) === $request->get( 'filterBy' )
-			);
-		}
-
+		$filters      = LicenseLogQuery::filters( (array) $request->query() );
+		$result       = $this->log_query()->query( $filters );
+		$license      = $filters['license_id'] > 0 ? License::get_by_id( $filters['license_id'] ) : null;
 		$page_handler = $this;
 		$urlmanager   = $this->urlmanager;
-		$log_duration = (int) ( $this->settings->get( Settings::LOG_RETENTION_DAYS, 30 ) ?? 30 );
-		$vars         = compact( 'log_duration', 'logs', 'request', 'urlmanager', 'page_handler' );
-		
+		$log_duration = $this->log_retention_days();
+		$base_url     = $this->urlmanager->admin_license_page_url( 'logs' );
+		$vars         = compact( 'log_duration', 'filters', 'result', 'license', 'request', 'urlmanager', 'page_handler', 'base_url' );
+
 		$this->locator->render( 'admin.contents.license.logs', $vars );
+	}
+
+	/**
+	 * Problems that stop a license from working, or soon will.
+	 *
+	 * @param License $license
+	 * @return list<array{type: string, message: string}> type is error or warning.
+	 */
+	public static function license_alerts( License $license ) : array {
+		$alerts = [];
+		$serve  = $license->can_serve_license( $license->get_app_id() );
+
+		if ( $serve instanceof \SmartLicenseServer\Exceptions\Exception ) {
+			$alerts[] = [ 'type' => 'error', 'message' => $serve->get_error_message() ];
+		}
+
+		$max    = (int) $license->get_max_allowed_domains( 'total' );
+		$active = (int) $license->get_total_active_domains();
+
+		if ( $max >= 0 && $active > $max ) {
+			$alerts[] = [ 'type' => 'error', 'message' => smliser__( 'More sites are activated than the license allows.' ) ];
+		} elseif ( $max > 0 && $active === $max ) {
+			$alerts[] = [ 'type' => 'warning', 'message' => smliser__( 'Every site slot is used: a new site cannot be activated.' ) ];
+		}
+
+		$end = $license->get_end_date();
+
+		if ( null !== $end && ! $serve instanceof \SmartLicenseServer\Exceptions\Exception ) {
+			$left = $end->getTimestamp() - time();
+
+			if ( $left > 0 && $left <= 14 * 86400 ) {
+				$days = max( 1, (int) ceil( $left / 86400 ) );
+				/* translators: %s: number of days until the license expires. */
+				$alerts[] = [ 'type' => 'warning', 'message' => sprintf( smliser_n( 'The license expires in %s day.', 'The license expires in %s days.', $days ), Format::number( $days ) ) ];
+			}
+		}
+
+		return $alerts;
+	}
+
+	/**
+	 * The license activity log, queried in the site's timezone.
+	 */
+	private function log_query() : LicenseLogQuery {
+		return new LicenseLogQuery( $this->repository_analytics->get_license_activity_logs(), smliser_display_timezone() );
+	}
+
+	/**
+	 * How many days license logs are kept.
+	 */
+	private function log_retention_days() : int {
+		return max( 1, (int) ( $this->settings->get( Settings::LOG_RETENTION_DAYS, 30 ) ?? 30 ) );
 	}
 
 	/**

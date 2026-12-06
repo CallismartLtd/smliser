@@ -362,7 +362,6 @@ return [
 		'Please select an option:' => '请选择一个选项：',
 		'Please select at least one image.' => '请至少选择一张图片。',
 		'Please select or drop a JSON file.' => '请选择或拖放一个 JSON 文件。',
-		'Please try again.' => '请重试。',
 		'Please upload an image.' => '请上传图片。',
 		'Pretty-printed (indented)' => '美化格式（缩进）',
 		'Preview' => '预览',

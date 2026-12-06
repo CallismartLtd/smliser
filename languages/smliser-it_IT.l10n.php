@@ -2396,7 +2396,6 @@ return [
 		'Please select an option:' => 'Seleziona un’opzione:',
 		'Please select at least one image.' => 'Seleziona almeno un’immagine.',
 		'Please select or drop a JSON file.' => 'Seleziona o trascina un file JSON.',
-		'Please try again.' => 'Riprova.',
 		'Please upload an image.' => 'Carica un’immagine.',
 		'Please upload app.json file using "app_json_file" key in your file parameter.' => 'Carica il file app.json usando la chiave "app_json_file" nel parametro del file.',
 		'Please upload the artifact file using "artifact_file" as file parameter key.' => 'Carica il file dell’artefatto usando "artifact_file" come chiave del parametro del file.',

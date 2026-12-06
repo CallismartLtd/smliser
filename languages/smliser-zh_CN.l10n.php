@@ -2396,7 +2396,6 @@ return [
 		'Please select an option:' => '请选择一个选项：',
 		'Please select at least one image.' => '请至少选择一张图片。',
 		'Please select or drop a JSON file.' => '请选择或拖放一个 JSON 文件。',
-		'Please try again.' => '请重试。',
 		'Please upload an image.' => '请上传图片。',
 		'Please upload app.json file using "app_json_file" key in your file parameter.' => '请在文件参数中使用“app_json_file”键上传 app.json 文件。',
 		'Please upload the artifact file using "artifact_file" as file parameter key.' => '请使用“artifact_file”作为文件参数键上传构件文件。',

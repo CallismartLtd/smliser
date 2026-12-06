@@ -362,7 +362,6 @@ return [
 		'Please select an option:' => 'Выберите вариант:',
 		'Please select at least one image.' => 'Выберите хотя бы одно изображение.',
 		'Please select or drop a JSON file.' => 'Выберите или перетащите JSON-файл.',
-		'Please try again.' => 'Повторите попытку.',
 		'Please upload an image.' => 'Загрузите изображение.',
 		'Pretty-printed (indented)' => 'Отформатированный (с отступами)',
 		'Preview' => 'Предпросмотр',

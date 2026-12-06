@@ -2396,7 +2396,6 @@ return [
 		'Please select an option:' => 'Выберите вариант:',
 		'Please select at least one image.' => 'Выберите хотя бы одно изображение.',
 		'Please select or drop a JSON file.' => 'Выберите или перетащите JSON-файл.',
-		'Please try again.' => 'Повторите попытку.',
 		'Please upload an image.' => 'Загрузите изображение.',
 		'Please upload app.json file using "app_json_file" key in your file parameter.' => 'Загрузите файл app.json с ключом «app_json_file» в параметре файла.',
 		'Please upload the artifact file using "artifact_file" as file parameter key.' => 'Загрузите файл артефакта с ключом параметра файла «artifact_file».',

@@ -90,6 +90,37 @@ final class Layout {
 	}
 
 	/**
+	 * Files of a copied directory that releases leave out, as fnmatch()
+	 * patterns relative to that directory.
+	 *
+	 *  - languages: the app reads the compiled `.l10n.php` catalogs first and
+	 *    never opens `.mo` or `.po` while one exists; `.po`, `.mo` and the
+	 *    `.pot` template are translator sources, used by the `smliser i18n`
+	 *    tools on a source checkout.
+	 *  - assets: the icon font is loaded as woff2, which every browser the
+	 *    dashboards support reads; the woff and ttf copies are never fetched.
+	 *
+	 * @return array<string, list<string>> Repository directory => patterns.
+	 */
+	public function excluded_files() : array {
+		return [
+			'languages' => [ '*.po', '*.mo', '*.pot' ],
+			'assets'    => [ 'icons/fonts/tabler-icons.woff', 'icons/fonts/tabler-icons.ttf' ],
+		];
+	}
+
+	/**
+	 * Folders removed from every installed Composer package: version control
+	 * metadata, and the package's own tests, documentation and examples,
+	 * which nothing runs. A folder the generated autoloader refers to is kept.
+	 *
+	 * @return list<string>
+	 */
+	public function pruned_package_dirs() : array {
+		return [ '.git', '.github', 'tests', 'Tests', 'test', 'docs', 'doc', 'examples' ];
+	}
+
+	/**
 	 * Build-relative core directory.
 	 *
 	 * @return string

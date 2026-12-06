@@ -41,10 +41,10 @@ use SmartLicenseServer\Assets\AssetsManager;
     <div class="dashboard-wrapper" id="dashboard-wrapper">
 		<header class="dashboard-top-menu">
 			<div class="dashboard-top-menu-left">
-				<button type="button" class="dashboard-menu-toggle" id="dashboard-menu-toggle" aria-label="<?php smliser_esc_attr_e( 'Collapse menu' ); ?>" aria-controls="dashboard-wrapper">
+				<button type="button" class="dashboard-menu-toggle" id="dashboard-menu-toggle" aria-label="<?php smliser_esc_attr_e( 'Collapse menu' ); ?>" aria-controls="dashboard-left-menu" aria-expanded="true">
 					<span></span><span></span><span></span>
 				</button>
-				<button type="button" class="dashboard-mobile-menu-toggle" id="dashboard-mobile-menu-toggle" aria-label="<?php smliser_esc_attr_e( 'Open menu' ); ?>" aria-controls="dashboard-wrapper">
+				<button type="button" class="dashboard-mobile-menu-toggle" id="dashboard-mobile-menu-toggle" aria-label="<?php smliser_esc_attr_e( 'Open menu' ); ?>" aria-controls="dashboard-left-menu" aria-expanded="false">
 					<span></span><span></span><span></span>
 				</button>
 			</div>

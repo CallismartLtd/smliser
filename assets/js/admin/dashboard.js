@@ -27,22 +27,61 @@
 		restoreScrollPos();
 
 		if ( menuToggle ) {
+			syncCollapseToggle( wrapper, menuToggle );
+
 			menuToggle.addEventListener( 'click', function () {
 				toggleCollapsed( wrapper );
+				syncCollapseToggle( wrapper, menuToggle );
 			} );
+		}
+
+		/**
+		 * Open or close the phone menu, keeping its button's state and
+		 * label in step. Opening moves focus into the menu; closing with
+		 * the keyboard brings it back to the button.
+		 *
+		 * @param {boolean} open
+		 * @param {boolean} [returnFocus]
+		 */
+		function setMobileMenu( open, returnFocus ) {
+			wrapper.classList.toggle( 'mobile-menu-open', open );
+
+			if ( ! mobileMenuToggle ) {
+				return;
+			}
+
+			mobileMenuToggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			mobileMenuToggle.setAttribute( 'aria-label', open ? smliserI18n.__( 'Close menu' ) : smliserI18n.__( 'Open menu' ) );
+
+			if ( open && leftMenu ) {
+				var target = leftMenu.querySelector( '[aria-current="page"]' ) || leftMenu.querySelector( 'a' );
+
+				// After the menu becomes visible: hidden elements cannot take focus.
+				window.requestAnimationFrame( function () {
+					target && target.focus();
+				} );
+			} else if ( returnFocus ) {
+				mobileMenuToggle.focus();
+			}
 		}
 
 		if ( mobileMenuToggle ) {
 			mobileMenuToggle.addEventListener( 'click', function () {
-				wrapper.classList.toggle( 'mobile-menu-open' );
+				setMobileMenu( ! wrapper.classList.contains( 'mobile-menu-open' ) );
 			} );
 		}
 
 		if ( overlay ) {
 			overlay.addEventListener( 'click', function () {
-				wrapper.classList.remove( 'mobile-menu-open' );
+				setMobileMenu( false );
 			} );
 		}
+
+		document.addEventListener( 'keydown', function ( event ) {
+			if ( 'Escape' === event.key && wrapper.classList.contains( 'mobile-menu-open' ) ) {
+				setMobileMenu( false, true );
+			}
+		} );
 
 		if ( themeToggle ) {
 			themeToggle.addEventListener( 'click', toggleTheme );
@@ -70,6 +109,16 @@
 				var open = item.classList.toggle( 'is-open' );
 
 				toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			} );
+
+			// The submenu toggles are links: Space opens and closes them too, like a button.
+			leftMenu.addEventListener( 'keydown', function ( event ) {
+				var toggle = event.target.closest( '[data-toggle="submenu"]' );
+
+				if ( toggle && ' ' === event.key ) {
+					event.preventDefault();
+					toggle.click();
+				}
 			} );
 		}
 
@@ -100,11 +149,24 @@
 		}
 
 		window.addEventListener( 'resize', function () {
-			if ( window.innerWidth > MOBILE_BREAKPOINT ) {
-				wrapper.classList.remove( 'mobile-menu-open' );
+			if ( window.innerWidth > MOBILE_BREAKPOINT && wrapper.classList.contains( 'mobile-menu-open' ) ) {
+				setMobileMenu( false );
 			}
 		} );
 	} );
+
+	/**
+	 * Show on the collapse button whether the sidebar is expanded.
+	 *
+	 * @param {HTMLElement} wrapper The dashboard wrapper element.
+	 * @param {HTMLElement} button  The collapse button.
+	 */
+	function syncCollapseToggle( wrapper, button ) {
+		var collapsed = wrapper.classList.contains( 'is-collapsed' );
+
+		button.setAttribute( 'aria-expanded', collapsed ? 'false' : 'true' );
+		button.setAttribute( 'aria-label', collapsed ? smliserI18n.__( 'Expand menu' ) : smliserI18n.__( 'Collapse menu' ) );
+	}
 
 	/**
 	 * Toggle the desktop collapsed (icon-only) sidebar state and persist it.

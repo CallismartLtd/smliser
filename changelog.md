@@ -71,6 +71,13 @@ These changes are in the 0.5.0 pre-release running on the live servers.
 
 ### Fixed
 
+- **Admin sidebar, collapsed to icons:** pointing at or tabbing to an icon now shows the menu's pages in a flyout beside it, headed by the menu's name, or the page's name for a menu without subpages. An arrow on the flyout points at the icon that opened it. Before, the subpages could not be reached at all while collapsed, and screen readers heard the icons as unnamed links.
+- **Admin sidebar on phones:** the menu button says whether the menu is open, opening it moves focus into the menu, and Escape closes it. A closed menu (and a closed group of subpages) is no longer reachable with the Tab key or read out by screen readers. The menu no longer breaks into a narrow column of wrapped text when the sidebar was left collapsed on a computer.
+- The collapse button says whether the sidebar is expanded, and Space opens and closes a group of subpages like Enter does.
+- Admin menus without a page of their own (Tools, Modules) listed their first page twice in the sidebar: "Tools" and "Schedules" opened the same page, as did "Modules" and "Themes". Each is now listed once.
+- An unknown admin page address, such as `/smliser-admin/tools/anything`, showed the menu's first page instead of "Page not found". It now answers 404.
+- The breadcrumb on every Tools page started with "Schedules" instead of "Tools".
+- Settings pages repeated every settings page as buttons in their header. The header now only switches between the current page's own sections (email providers and templates, cache adapters and statistics), and the breadcrumb starts with "Settings".
 - The license activity log ignored the license filter, so "View logs" from a license showed every license's entries.
 - The admin license page showed some untranslated text.
 - Every email failed on a site whose address is an IP address, `localhost` or a name without a dot (local development, `php smliser server`, intranets): the default sender `smliser@<host>` was not a valid address. Such sites now send from `smliser@[127.0.0.1]` or `smliser@localhost.localdomain` until you set a sender under **Settings → Email**.

@@ -17,7 +17,8 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 $menu_args = $page_handler->get_menu_args( $request );
-unset( $menu_args['breadcrumbs'][0] );
+// The menu's own page: like the other menus' pages, its name alone.
+$menu_args['breadcrumbs'] = [ [ 'label' => $menu_args['breadcrumbs'][0]['label'], 'icon' => 'ti ti-home' ] ];
 
 ?>
 <div class="smliser-admin-page smliser-settings">

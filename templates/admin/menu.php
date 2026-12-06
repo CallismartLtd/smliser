@@ -32,6 +32,8 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
         	$has_submenu        = $registry->has_submenu( $key );
         	$is_current_section = $menu['slug'] === ( $current_menu['slug'] ?? '' );
         	$is_index_page      = $is_current_section && null === $current_submenu;
+        	// A menu whose page is one of its submenus lists that submenu once, not twice.
+        	$index_submenu      = $has_submenu ? $registry->get_index_submenu( $key ) : null;
         	$submenu_id         = 'dashboard-submenu-' . $key;
 
         	$extra_li_class  = $is_current_section ? ' is-open is-current' : '';
@@ -64,15 +66,19 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
 
                 <?php if ( $has_submenu ) : ?>
                     <ul class="dashboard-submenu" id="<?php echo escAttr( $submenu_id ); ?>">
-                        <li class="dashboard-submenu-item<?php echo $is_index_page ? ' is-current' : ''; ?>">
-                            <a
-                                href="<?php echo escUrl( $url->url() ); ?>"
-                                class="dashboard-submenu-link"
-                                <?php echo $is_index_page ? ' aria-current="page"' : ''; ?>
-                            >
-                                <?php echo escHtml( $menu['index_title'] ); ?>
-                            </a>
-                        </li>
+                        <?php // The menu's name atop the flyout of the collapsed sidebar; the link already names it for screen readers. ?>
+                        <li class="dashboard-submenu-heading" aria-hidden="true"><?php echo escHtml( $menu['title'] ); ?></li>
+                        <?php if ( null === $index_submenu ) : ?>
+                            <li class="dashboard-submenu-item<?php echo $is_index_page ? ' is-current' : ''; ?>">
+                                <a
+                                    href="<?php echo escUrl( $url->url() ); ?>"
+                                    class="dashboard-submenu-link"
+                                    <?php echo $is_index_page ? ' aria-current="page"' : ''; ?>
+                                >
+                                    <?php echo escHtml( $menu['index_title'] ); ?>
+                                </a>
+                            </li>
+                        <?php endif; ?>
 
                         <?php foreach ( $registry->get_submenu( $key ) as $submenu ) : ?>
                             <?php if ( ( is_callable( $submenu['visibility'] ) && ! $submenu['visibility']() ) || ! $submenu['visibility'] ) : continue; ?>

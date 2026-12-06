@@ -849,10 +849,48 @@ class OptionsPage implements AdminPageInterface {
 			default                                      => smliser__( 'General Settings' ),
 		};
 
+		// The sidebar lists the settings pages; the header only switches
+		// between the sections of the current one.
+		$actions = match ( $tab ) {
+			'email' => [
+				[
+					'title'  => smliser__( 'Email Providers' ),
+					'label'  => smliser__( 'Email Providers' ),
+					'url'    => $this->urlmanager->admin_options_url( 'email' ),
+					'icon'   => 'ti ti-mail',
+					'active' => 'templates' !== $section,
+				],
+				[
+					'title'  => smliser__( 'Email Templates' ),
+					'label'  => smliser__( 'Email Templates' ),
+					'url'    => $this->urlmanager->admin_options_url( 'email' )->add_query_param( 'section', 'templates' ),
+					'icon'   => 'ti ti-template',
+					'active' => 'templates' === $section,
+				],
+			],
+			'cache' => [
+				[
+					'title'  => smliser__( 'Cache Adapters' ),
+					'label'  => smliser__( 'Cache Adapters' ),
+					'url'    => $this->urlmanager->admin_options_url( 'cache' ),
+					'icon'   => 'ti ti-database-search',
+					'active' => 'stats' !== $section,
+				],
+				[
+					'title'  => smliser__( 'Cache Statistics' ),
+					'label'  => smliser__( 'Cache Statistics' ),
+					'url'    => $this->urlmanager->admin_options_url( 'cache' )->add_query_param( 'section', 'stats' ),
+					'icon'   => 'ti ti-chart-bar',
+					'active' => 'stats' === $section,
+				],
+			],
+			default => [],
+		};
+
 		return [
 			'breadcrumbs' => [
 				[
-					'label' => smliser__( 'General Settings' ),
+					'label' => smliser__( 'Settings' ),
 					'url'   => $this->urlmanager->admin_options_url(),
 					'icon'  => 'ti ti-home',
 				],
@@ -860,50 +898,7 @@ class OptionsPage implements AdminPageInterface {
 					'label' => $title,
 				],
 			],
-			'actions' => [
-				[
-					'title'  => smliser__( 'Monetization Provider Settings' ),
-					'label'  => smliser__( 'Monetizations' ),
-					'url'    => $this->urlmanager->admin_options_url( 'monetization' ),
-					'icon'   => 'ti ti-basket-dollar',
-					'active' => 'monetization' === $tab,
-				],
-				[
-					'title'  => smliser__( 'Email Provider Settings' ),
-					'label'  => smliser__( 'Email Providers' ),
-					'url'    => $this->urlmanager->admin_options_url( 'email' ),
-					'icon'   => 'ti ti-mail',
-					'active' => 'email' === $tab && 'templates' !== $section,
-				],
-				[
-					'title'  => smliser__( 'Email Templates' ),
-					'label'  => smliser__( 'Email Templates' ),
-					'url'    => $this->urlmanager->admin_options_url( 'email' )->add_query_param( 'section', 'templates' ),
-					'icon'   => 'ti ti-template',
-					'active' => 'email' === $tab && 'templates' === $section,
-				],
-				[
-					'title'  => smliser__( 'Cache Adapters' ),
-					'label'  => smliser__( 'Cache' ),
-					'url'    => $this->urlmanager->admin_options_url( 'cache' ),
-					'icon'   => 'ti ti-database-search',
-					'active' => 'cache' === $tab && 'stats' !== $section,
-				],
-				[
-					'title'  => smliser__( 'Cache Statistics' ),
-					'label'  => smliser__( 'Cache Stats' ),
-					'url'    => $this->urlmanager->admin_options_url( 'cache' )->add_query_param( 'section', 'stats' ),
-					'icon'   => 'ti ti-chart-bar',
-					'active' => 'cache' === $tab && 'stats' === $section,
-				],
-				[
-					'title'  => smliser__( 'Routes Settings' ),
-					'label'  => smliser__( 'Routes' ),
-					'url'    => $this->urlmanager->admin_options_url( 'routes' ),
-					'icon'   => 'ti ti-globe',
-					'active' => 'routes' === $tab,
-				],
-			],
+			'actions' => $actions,
 		];
 	}
 

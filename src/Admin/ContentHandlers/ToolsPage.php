@@ -339,6 +339,10 @@ class ToolsPage implements AdminPageInterface {
 		];
 	}
 
+	/**
+	 * Tools has no page of its own: it opens on Schedules, which the menu
+	 * then lists once (see AbstractDashboardRegistry::get_index_submenu()).
+	 */
 	public function index_page_handler() : callable {
 		return [$this, 'schedules_page'];
 	}
@@ -358,13 +362,13 @@ class ToolsPage implements AdminPageInterface {
 			'updates'     => smliser__( 'Updates' ),
 			'maintenance' => smliser__( 'Maintenance' ),
 			'signing-key' => smliser__( 'Signing Key' ),
-			default       => ''
+			default       => smliser__( 'Schedules' ),
 		};
 
 		return [
 			'breadcrumbs' => [
 				[
-					'label' => smliser__( 'Schedules' ),
+					'label' => smliser__( 'Tools' ),
 					'url'   => $this->urlmanager->admin_tools_page_url(),
 					'icon'  => 'ti ti-home',
 				],

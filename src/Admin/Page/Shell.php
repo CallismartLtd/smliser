@@ -23,11 +23,10 @@ use SmartLicenseServer\Templates\TemplateLocator;
  * the matching handler, and assembles the left menu, top menu, and content
  * area into a single rendered string.
  *
- * NOTE: Submenu `visibility` (see AdminPageInterface::get_submenu()) is not
- * enforced here. AdminDashboardRegistry::add_submenu() currently discards
- * that field when a submenu is registered, so there is nothing for the Shell
- * to read at render time. Every registered submenu is treated as visible and
- * reachable until the registry itself is updated to retain it.
+ * The page is resolved by AdminDashboardRegistry::resolve_page(): an unknown
+ * page or tab is "not found" (404), never the menu's own page, and a menu
+ * whose page is one of its submenus lists that submenu once. A submenu's
+ * `visibility` decides whether the menu lists it, not whether it opens.
  */
 class Shell {
 

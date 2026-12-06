@@ -14,7 +14,7 @@ namespace SmartLicenseServer\Background\Jobs\Analytics;
 use SmartLicenseServer\Schema\TableName;
 use Callismart\DBPrism\Database;
 use SmartLicenseServer\Analytics\AppsAnalytics;
-use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
+use Callismart\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\HostedApps\HostedApplicationService;
 
 /**

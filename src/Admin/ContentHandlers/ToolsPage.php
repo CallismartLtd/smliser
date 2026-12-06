@@ -9,9 +9,9 @@
 namespace SmartLicenseServer\Admin\ContentHandlers;
 
 use SmartLicenseServer\Admin\Contracts\AdminPageInterface;
-use SmartLicenseServer\Background\Queue\JobDTO;
-use SmartLicenseServer\Background\Queue\JobQueue;
-use SmartLicenseServer\Background\Schedule\Scheduler;
+use Callismart\Background\Queue\JobDTO;
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Schedule\Scheduler;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Core\URLManager;

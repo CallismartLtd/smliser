@@ -25,8 +25,8 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Events\Jobs;
 
-use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
-use SmartLicenseServer\Background\Queue\JobDTO;
+use Callismart\Background\Jobs\JobHandlerInterface;
+use Callismart\Background\Queue\JobDTO;
 use SmartLicenseServer\Events\AbstractEvent;
 use SmartLicenseServer\Events\EventDispatcher;
 use RuntimeException;

@@ -3,7 +3,7 @@
  * The admin system schedules page template.
  *
  * @author Callistus Nwachukwu
- * @var array<string, array{task: \SmartLicenseServer\Background\Schedule\ScheduledTask, state: array{last_ran_at: \DateTimeImmutable|null, next_run_at: \DateTimeImmutable|null, last_error: string|null}}> $tasks
+ * @var array<string, array{task: \Callismart\Background\Schedule\ScheduledTask, state: array{last_ran_at: \DateTimeImmutable|null, next_run_at: \DateTimeImmutable|null, last_error: string|null}}> $tasks
  * @var SmartLicenseServer\Admin\ContentHandlers\ToolsPage $page_handler
  * @var SmartLicenseServer\Core\Request $request
  */

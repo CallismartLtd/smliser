@@ -12,8 +12,8 @@ namespace SmartLicenseServer\ClientDashboard\ActionHandlers;
 
 use SmartLicenseServer\Background\Jobs\Accounts\EmailOtpJob;
 use SmartLicenseServer\Background\Jobs\Accounts\SecurityNoticeEmailJob;
-use SmartLicenseServer\Background\Queue\JobQueue;
-use SmartLicenseServer\Background\Queue\QueueAwareTrait;
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Queue\QueueAwareTrait;
 use Callismart\Cache\Cache;
 use SmartLicenseServer\Core\AvatarManager;
 use SmartLicenseServer\Core\Request;

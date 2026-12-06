@@ -14,12 +14,12 @@ namespace SmartLicenseServer\Environments\Application;
 use Callismart\DBPrism\Database;
 use Callismart\DBPrism\DBConfigDTO;
 use Callismart\Http\HttpClient;
-use SmartLicenseServer\Background\BackgroundRunner;
+use Callismart\Background\BackgroundRunner;
 use SmartLicenseServer\Background\BackgroundSetup;
-use SmartLicenseServer\Background\BackgroundStatus;
-use SmartLicenseServer\Background\Queue\JobQueue;
-use SmartLicenseServer\Background\Schedule\Scheduler;
-use SmartLicenseServer\Background\Workers\QueueWorker;
+use Callismart\Background\BackgroundStatus;
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Schedule\Scheduler;
+use Callismart\Background\Workers\QueueWorker;
 use SmartLicenseServer\Background\Workers\CodeChangeDetector;
 use Callismart\Cache\Cache;
 use SmartLicenseServer\Contracts\URLManagerInterface;
@@ -251,9 +251,7 @@ class ApplicationEnvironment extends Environment {
 
 		$this->container->singleton(
 			BackgroundStatus::class,
-			fn ( Container $c ) : BackgroundStatus => BackgroundStatus::from_runtime(
-				$c->get( FileSystem::class )
-			)
+			fn () : BackgroundStatus => new BackgroundStatus( \SMLISER_STORAGE_DIR . 'background.json' )
 		);
 
 		$this->container->singleton(
@@ -261,9 +259,9 @@ class ApplicationEnvironment extends Environment {
 			fn ( Container $c ) : BackgroundRunner => new BackgroundRunner(
 				$c->get( Scheduler::class ),
 				$c->get( QueueWorker::class ),
-				$c->get( CodeChangeDetector::class ),
 				$c->get( BackgroundStatus::class ),
-				\SMLISER_STORAGE_DIR . 'background.lock'
+				\SMLISER_STORAGE_DIR . 'background.lock',
+				$c->get( CodeChangeDetector::class )
 			)
 		);
 

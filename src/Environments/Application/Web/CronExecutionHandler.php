@@ -10,8 +10,8 @@ declare( strict_types=1 );
 
 namespace SmartLicenseServer\Environments\Application\Web;
 
-use SmartLicenseServer\Background\BackgroundRunner;
-use SmartLicenseServer\Background\BackgroundStatus;
+use Callismart\Background\BackgroundRunner;
+use SmartLicenseServer\Background\BackgroundSources;
 use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Core\RequestFinisher;
 use SmartLicenseServer\Core\URL;
@@ -44,6 +44,13 @@ final class CronExecutionHandler implements ExecutionHandlerInterface {
 	 * URL path, relative to the application URL.
 	 */
 	public const PATH = 'cron';
+
+	/**
+	 * Minimum seconds between two runs of the scheduled tasks started by this URL.
+	 *
+	 * @var int
+	 */
+	public const MIN_INTERVAL = 55;
 
 	/**
 	 * Constructor.
@@ -94,7 +101,11 @@ final class CronExecutionHandler implements ExecutionHandlerInterface {
 		}
 
 		try {
-			$this->container->get( BackgroundRunner::class )->run( BackgroundStatus::SOURCE_CRON_URL, [ 'release' => $released ] );
+			$this->container->get( BackgroundRunner::class )->run(
+				BackgroundSources::SOURCE_CRON_URL,
+				[ 'release' => $released ],
+				min_interval: self::MIN_INTERVAL
+			);
 		} catch ( Throwable $e ) {
 			\smliser_log_error( sprintf( '[CronExecutionHandler] %s in %s:%d', $e->getMessage(), $e->getFile(), $e->getLine() ) );
 		}

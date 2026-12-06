@@ -18,11 +18,12 @@ use SmartLicenseServer\Console\Contracts\OutputInterface;
 use SmartLicenseServer\Console\ScriptName;
 use SmartLicenseServer\Console\SignalManager;
 use SmartLicenseServer\Console\SignalInfo;
-use SmartLicenseServer\Background\Queue\JobQueue;
-use SmartLicenseServer\Background\Queue\JobDTO;
-use SmartLicenseServer\Background\BackgroundStatus;
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Queue\JobDTO;
+use Callismart\Background\BackgroundStatus;
+use SmartLicenseServer\Background\BackgroundSources;
 use SmartLicenseServer\Background\Workers\CodeChangeDetector;
-use SmartLicenseServer\Background\Workers\QueueWorker;
+use Callismart\Background\Workers\QueueWorker;
 
 /**
  * Manage and process background job queues from the CLI interface.
@@ -250,7 +251,7 @@ class QueueCommand extends AbstractCommand {
 			function () use ( &$reason, &$last_beat, $time_budget ) : bool {
 				if ( null === $time_budget && time() - $last_beat >= self::HEARTBEAT_SECONDS ) {
 					$last_beat = time();
-					$this->status->record( BackgroundStatus::SOURCE_WORKER, [ 'pid' => getmypid() ] );
+					$this->status->record( BackgroundSources::SOURCE_WORKER, [ 'pid' => getmypid() ] );
 				}
 
 				$reason = $this->code_changes->reason();

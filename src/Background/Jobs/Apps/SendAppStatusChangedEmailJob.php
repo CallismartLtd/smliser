@@ -23,7 +23,7 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Background\Jobs\Apps;
 
-use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
+use Callismart\Background\Jobs\JobHandlerInterface;
 use Callismart\Mail\Mailer;
 use SmartLicenseServer\Email\Templates\Apps\AppStatusChangedEmail;
 use SmartLicenseServer\HostedApps\HostedApplicationService;

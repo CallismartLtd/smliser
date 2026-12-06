@@ -10,9 +10,9 @@ declare( strict_types=1 );
 
 namespace SmartLicenseServer\Background\Jobs\Updates;
 
-use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
-use SmartLicenseServer\Background\Queue\JobQueue;
-use SmartLicenseServer\Background\Queue\QueueAwareTrait;
+use Callismart\Background\Jobs\JobHandlerInterface;
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Queue\QueueAwareTrait;
 use SmartLicenseServer\Environments\Application\Update\UpdateException;
 use SmartLicenseServer\Environments\Application\Update\UpdateRunner;
 use SmartLicenseServer\Environments\Application\Update\UpdateService;

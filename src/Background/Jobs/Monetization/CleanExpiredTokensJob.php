@@ -20,7 +20,7 @@ namespace SmartLicenseServer\Background\Jobs\Monetization;
 
 use SmartLicenseServer\Schema\TableName;
 use Callismart\DBPrism\Database;
-use SmartLicenseServer\Background\Jobs\JobHandlerInterface;
+use Callismart\Background\Jobs\JobHandlerInterface;
 
 /**
  * Deletes all expired download tokens from the database.

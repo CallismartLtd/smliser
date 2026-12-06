@@ -12,9 +12,9 @@ use Callismart\DBPrism\Database;
 use Callismart\DBPrism\DatabaseInfoDTO;
 use Callismart\DBPrism\Inspection\Inspector;
 use SmartLicenseServer\Background\BackgroundSetup;
-use SmartLicenseServer\Background\Queue\JobDTO;
-use SmartLicenseServer\Background\Queue\JobQueue;
-use SmartLicenseServer\Background\Schedule\Scheduler;
+use Callismart\Background\Queue\JobDTO;
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Schedule\Scheduler;
 use SmartLicenseServer\Background\Workers\CodeChangeDetector;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Environments\Application\Boot\InstallationState;
@@ -1374,7 +1374,7 @@ class SystemHealth {
 	/**
 	 * A readable name for a heartbeat source.
 	 *
-	 * @param string $source One of BackgroundStatus::SOURCE_*.
+	 * @param string $source One of BackgroundSources::SOURCE_*.
 	 * @return string
 	 */
 	private function runner_label( string $source ) : string {

@@ -61,9 +61,16 @@ final class TextDomain {
 	public const SKIP_DIRS = [ 'vendor', 'node_modules', '.git', 'dist', 'tinymce', 'jQuery', 'Select2', 'Chartjs', 'tests' ];
 
 	/**
-	 * Files that define the helpers; they pass variables through by design.
+	 * Names of the directory that holds the PHP sources: `src` in a clone of
+	 * the repository, `smliser` in a built application (`system/smliser`).
 	 */
-	public const SKIP_PATHS = [ 'src/Utils/functions/i18n-functions.php' ];
+	public const SOURCE_DIRS = [ 'src', 'smliser' ];
+
+	/**
+	 * The helpers' file inside the sources directory. It passes variables
+	 * through by design, so the extractor skips it.
+	 */
+	public const HELPERS_FILE = 'Utils/functions/i18n-functions.php';
 
 	/**
 	 * Static class.
@@ -140,8 +147,27 @@ final class TextDomain {
 			default_domain: self::DOMAIN,
 			php_functions: StringExtractor::prefixed_functions( self::HELPER_PREFIX ) + StringExtractor::PHP_FUNCTIONS,
 			skip_dirs: self::SKIP_DIRS,
-			skip_paths: self::SKIP_PATHS,
+			skip_paths: array_map( static fn ( string $dir ) : string => $dir . '/' . self::HELPERS_FILE, self::SOURCE_DIRS ),
 		);
+	}
+
+	/**
+	 * The PHP sources directory under an application root: `src` in a clone
+	 * of the repository, `smliser` in a built application. Null when
+	 * neither exists.
+	 *
+	 * @param string $root The application's runtime directory.
+	 */
+	public static function source_dir( string $root ) : ?string {
+		$root = rtrim( $root, '/\\' );
+
+		foreach ( self::SOURCE_DIRS as $name ) {
+			if ( is_dir( $root . '/' . $name ) ) {
+				return $root . '/' . $name;
+			}
+		}
+
+		return null;
 	}
 
 	/**

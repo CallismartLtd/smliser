@@ -238,12 +238,21 @@ final class Builder {
 	private function copy_sources( Layout $layout ) : void {
 		$this->console->step( 'Copying sources' );
 
+		$excluded = $layout->excluded_files();
+
 		foreach ( $layout->source_dirs() as $source => $destination ) {
-			$before = $this->copied;
+			$before   = $this->copied;
+			$patterns = $excluded[ $source ] ?? [];
 
-			$this->copy_tree( $this->context->source( $source ), $this->context->target( $destination ) );
+			$this->copy_tree( $this->context->source( $source ), $this->context->target( $destination ), $patterns );
 
-			$this->console->success( sprintf( '%s/ → %s/ (%d files)', $source, $destination, $this->copied - $before ) );
+			$this->console->success( sprintf(
+				'%s/ → %s/ (%d files%s)',
+				$source,
+				$destination,
+				$this->copied - $before,
+				[] === $patterns ? '' : ', without ' . implode( ', ', $patterns )
+			) );
 		}
 	}
 
@@ -296,6 +305,7 @@ final class Builder {
 			$this->context->composer,
 			'install',
 			'--no-dev',
+			'--prefer-dist',
 			'--optimize-autoloader',
 			'--no-interaction',
 			'--no-progress',
@@ -313,6 +323,69 @@ final class Builder {
 		}
 
 		$this->console->success( BuildContext::join( $layout->composer_path(), 'vendor' ) . '/ installed' );
+
+		$this->prune_vendor( $composer_dir . '/vendor', $layout->pruned_package_dirs() );
+	}
+
+	/**
+	 * Remove what no installation runs from every package: see Layout::pruned_package_dirs().
+	 *
+	 * Only folders directly inside a package (vendor/<vendor>/<package>/<name>)
+	 * are removed, and never one the generated autoloader refers to.
+	 *
+	 * @param string       $vendor Vendor directory.
+	 * @param list<string> $names  Folder names to remove.
+	 * @return void
+	 */
+	private function prune_vendor( string $vendor, array $names ) : void {
+		$autoload = '';
+
+		foreach ( glob( $vendor . '/composer/autoload_*.php' ) ?: [] as $file ) {
+			$autoload .= (string) file_get_contents( $file );
+		}
+
+		$removed = 0;
+		$bytes   = 0;
+
+		foreach ( glob( $vendor . '/*/*', GLOB_ONLYDIR ) ?: [] as $package ) {
+			$relative = substr( $package, strlen( $vendor ) );
+
+			foreach ( $names as $name ) {
+				$dir = $package . '/' . $name;
+
+				// Autoload paths read like '/vendor/package/tests' or '/vendor/package/tests/Foo.php'.
+				$referenced = 1 === preg_match( '#' . preg_quote( $relative . '/' . $name, '#' ) . '[/\'"]#', $autoload );
+
+				if ( ! is_dir( $dir ) || is_link( $dir ) || $referenced ) {
+					continue;
+				}
+
+				$bytes += $this->tree_size( $dir );
+				$this->remove_tree( $dir );
+				++$removed;
+			}
+		}
+
+		$this->console->success( sprintf( 'vendor/ pruned: %d folders (tests, docs, VCS metadata), %.1f MB', $removed, $bytes / 1048576 ) );
+	}
+
+	/**
+	 * Total size of the files under a directory.
+	 *
+	 * @param string $dir Directory.
+	 * @return int Bytes.
+	 */
+	private function tree_size( string $dir ) : int {
+		$bytes = 0;
+
+		foreach ( new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $dir, \FilesystemIterator::SKIP_DOTS ) ) as $file ) {
+			/** @var \SplFileInfo $file */
+			if ( $file->isFile() ) {
+				$bytes += $file->getSize();
+			}
+		}
+
+		return $bytes;
 	}
 
 	/**
@@ -395,7 +468,14 @@ final class Builder {
 				new \RecursiveDirectoryIterator( $source, \FilesystemIterator::SKIP_DOTS ),
 				static function ( \SplFileInfo $item ) use ( $source, $exclude ) : bool {
 					$relative = str_replace( '\\', '/', substr( $item->getPathname(), strlen( $source ) + 1 ) );
-					return ! in_array( $relative, $exclude, true );
+
+					foreach ( $exclude as $pattern ) {
+						if ( fnmatch( $pattern, $relative ) ) {
+							return false;
+						}
+					}
+
+					return true;
 				}
 			),
 			\RecursiveIteratorIterator::SELF_FIRST

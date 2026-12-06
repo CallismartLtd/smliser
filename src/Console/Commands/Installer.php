@@ -16,6 +16,7 @@ use SmartLicenseServer\Console\CommandInput;
 use SmartLicenseServer\Console\Contracts\InputInterface;
 use SmartLicenseServer\Console\Contracts\OutputInterface;
 use SmartLicenseServer\Console\ScriptName;
+use SmartLicenseServer\Console\Terminal;
 use SmartLicenseServer\Environments\Application\Auth\FolderOwnership;
 use SmartLicenseServer\Environments\Application\Installation\AppInstaller;
 use SmartLicenseServer\Environments\Application\Installation\DatabaseSettings;
@@ -145,6 +146,8 @@ class Installer extends AbstractCommand {
 			'--admin-name       The administrator\'s name.',
 			'--admin-email      The administrator\'s email address.',
 			'--admin-password   The administrator\'s password (at least ' . AppInstaller::MIN_ADMIN_PASSWORD_LENGTH . ' characters).',
+			'--skip-email-check Do not check that the email domain can receive mail (for servers without DNS).',
+			'                   Without a terminal to answer, a failed check only warns.',
 			'Note: While no account exists, only the user that owns the application folder can create the',
 			'      first administrator. After that, make:admin requires a signed-in system administrator.',
 			'',
@@ -1260,6 +1263,10 @@ class Installer extends AbstractCommand {
 			// and always report the result. Checked once per address per run.
 			$domain = strtolower( (string) substr( strrchr( $email, '@' ), 1 ) );
 
+			if ( ! isset( $mail_checked[ $domain ] ) && $this->is_flag_set( $input, 'skip-email-check' ) ) {
+				$mail_checked[ $domain ] = true;
+			}
+
 			if ( ! isset( $mail_checked[ $domain ] ) ) {
 				$this->output->writeln( sprintf( 'Checking that %s can receive email...', $domain ) );
 				$mail_checked[ $domain ] = is_email( $email, true );
@@ -1277,7 +1284,11 @@ class Installer extends AbstractCommand {
 					)
 				);
 
-				if ( ! $this->io->confirm( 'Use this email address anyway?', false ) ) {
+				// Nobody can answer (a script, a container build): keep the
+				// address. The check only warns; it cannot prove an address wrong.
+				if ( ! $this->can_ask() ) {
+					$this->output->info( 'Using it anyway, because this run cannot ask. Pass --skip-email-check to skip this check.' );
+				} elseif ( ! $this->io->confirm( 'Use this email address anyway?', false ) ) {
 					$email = '';
 					continue;
 				}
@@ -1581,6 +1592,18 @@ class Installer extends AbstractCommand {
 	 */
 	private function is_forced( ?CommandInput $input ) : bool {
 		return $this->is_flag_set( $input, 'force', 'f' );
+	}
+
+	/**
+	 * Whether someone can answer a question: the input is a terminal.
+	 *
+	 * Scripts, CI and container builds pipe or close the input, so a
+	 * question would read an empty answer and take its default.
+	 *
+	 * @return bool
+	 */
+	protected function can_ask() : bool {
+		return ( new Terminal() )->is_tty( \STDIN );
 	}
 
 	/**

@@ -206,6 +206,8 @@ php smliser installer run \
   --lang=en_US
 ```
 
+The installer checks that the administrator's email domain can receive mail. When the check fails and nobody can answer (a script, a container build), it warns and keeps the address. Add `--skip-email-check` to skip the check on servers that cannot look up DNS.
+
 While no account exists, only the owner of the application folder can create the first administrator from the command line.
 
 | Command | What it does |

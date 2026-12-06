@@ -7,6 +7,7 @@
  *   php tools/build/build.php --link [options]
  *   php tools/build/build.php --generate-key=<path>
  *   php tools/build/build.php --release [--out=<dir>] [--gh=<path>] [--prerelease]
+ *   php tools/build/build.php --publish [--sign-key=<path>] [build options] [--gh=<path>] [--prerelease]
  *
  * Every build writes the application folder and the release artifacts:
  *   <out>/                                   The built application, with server/ (nginx,
@@ -44,6 +45,11 @@
  * workflow, which sends it to the live server; pre-releases (1.2.0-rc.1, or --prerelease)
  * are not sent.
  *
+ * --publish does both in one go: it checks that the release can be published
+ * (gh signed in, no such release yet, a clean checkout in step with its upstream),
+ * builds for production and signs, commits the dated changelog as
+ * "Release <version>" and pushes it, then runs --release.
+ *
  * Options:
  *   --link              Link the application to this checkout instead of copying it, for
  *                       development. Cannot be combined with --production, --sign-key,
@@ -69,8 +75,10 @@
  *                       and put the printed public key in ReleaseSignature::PUBLIC_KEYS.
  *   --release           Create the GitHub release for the newest build (see above). Needs the
  *                       GitHub CLI, signed in with `gh auth login`.
- *   --gh=<path>         GitHub CLI binary, for --release. Default: gh
- *   --prerelease        With --release: mark the release as a pre-release, so it is not
+ *   --publish           Build for production, commit and push the dated changelog, and
+ *                       create the GitHub release (see above). Implies --production.
+ *   --gh=<path>         GitHub CLI binary, for --release and --publish. Default: gh
+ *   --prerelease        With --release or --publish: mark the release as a pre-release, so it is not
  *                       published to the live server.
  *   --help              Show this help.
  *
@@ -122,7 +130,7 @@ spl_autoload_register(
 $console = new BuildConsole();
 
 try {
-	$allowed = [ 'out' => true, 'composer' => true, 'npm' => true, 'node' => true, 'no-minify' => false, 'production' => false, 'help' => false, 'sign-key' => true, 'generate-key' => true, 'allow-unsigned' => false, 'link' => false, 'legacy-package' => false, 'release' => false, 'gh' => true, 'prerelease' => false ];
+	$allowed = [ 'out' => true, 'composer' => true, 'npm' => true, 'node' => true, 'no-minify' => false, 'production' => false, 'help' => false, 'sign-key' => true, 'generate-key' => true, 'allow-unsigned' => false, 'link' => false, 'legacy-package' => false, 'release' => false, 'gh' => true, 'prerelease' => false, 'publish' => false ];
 	$options = [];
 
 	foreach ( array_slice( $argv, 1 ) as $arg ) {
@@ -170,13 +178,21 @@ try {
 	$out_dir   = (string) ( $options['out'] ?? $repo_root . '/dist/' . ( $linked ? 'dev' : $project->name ) );
 
 	if ( isset( $options['release'] ) ) {
-		foreach ( [ 'link', 'production', 'sign-key', 'allow-unsigned', 'no-minify', 'npm', 'node', 'composer', 'legacy-package' ] as $build_only ) {
+		foreach ( [ 'link', 'production', 'sign-key', 'allow-unsigned', 'no-minify', 'npm', 'node', 'composer', 'legacy-package', 'publish' ] as $build_only ) {
 			if ( isset( $options[ $build_only ] ) ) {
 				throw new BuildException( "--release builds nothing, so --{$build_only} does not apply. Build first, then run --release on its own." );
 			}
 		}
+	} elseif ( isset( $options['publish'] ) ) {
+		foreach ( [ 'link', 'allow-unsigned', 'legacy-package' ] as $not_for_publishing ) {
+			if ( isset( $options[ $not_for_publishing ] ) ) {
+				throw new BuildException( "--{$not_for_publishing} cannot be combined with --publish: a published release is a signed production build." );
+			}
+		}
+
+		$options['production'] = true;
 	} elseif ( isset( $options['gh'] ) || isset( $options['prerelease'] ) ) {
-		throw new BuildException( '--gh and --prerelease only go with --release.' );
+		throw new BuildException( '--gh and --prerelease only go with --release or --publish.' );
 	}
 
 	if ( $linked ) {
@@ -200,16 +216,18 @@ try {
 		$out_dir = $parent . '/' . basename( $out_dir );
 	}
 
+	$github = new GitHubRelease(
+		$repo_root,
+		dirname( $out_dir ) . '/release',
+		$project,
+		$console,
+		(string) ( $options['gh'] ?? 'gh' ),
+		'git',
+		isset( $options['prerelease'] )
+	);
+
 	if ( isset( $options['release'] ) ) {
-		( new GitHubRelease(
-			$repo_root,
-			dirname( $out_dir ) . '/release',
-			$project,
-			$console,
-			(string) ( $options['gh'] ?? 'gh' ),
-			'git',
-			isset( $options['prerelease'] )
-		) )->run();
+		$github->run();
 		exit( 0 );
 	}
 
@@ -232,6 +250,14 @@ try {
 
 	if ( $linked ) {
 		( new LinkedBuilder( $context, $console ) )->run( $layout );
+		exit( 0 );
+	}
+
+	if ( isset( $options['publish'] ) ) {
+		$github->preflight();
+		( new Builder( $context, $console ) )->run( $layout );
+		$github->commit_release();
+		$github->run();
 		exit( 0 );
 	}
 

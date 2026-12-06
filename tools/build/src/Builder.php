@@ -103,7 +103,7 @@ final class Builder {
 		$date    = gmdate( 'Y-m-d', $time );
 
 		match ( ChangelogStamper::stamp( $this->context->source( 'changelog.md' ), $version, $date ) ) {
-			ChangelogStamper::STAMPED => $this->console->success( "changelog.md: [Unreleased] is now [{$version}] - {$date}. Review and commit it, and push before --release." ),
+			ChangelogStamper::STAMPED => $this->console->success( "changelog.md: [Unreleased] is now [{$version}] - {$date}. Review it; it must be committed and pushed before --release (--publish does that next)." ),
 			ChangelogStamper::PRESENT => $this->console->success( "changelog.md already has a [{$version}] section." ),
 			ChangelogStamper::EMPTY   => $this->console->warn( "changelog.md has no [{$version}] section and nothing under [Unreleased]: the release notes will be written from the commits." ),
 			default                   => $this->console->warn( 'changelog.md or its [Unreleased] section is missing: the release notes will be written from the commits.' ),

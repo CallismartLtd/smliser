@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-06 18:56+0000\n"
+"POT-Creation-Date: 2026-12-06 22:35+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Español (España)\n"
 "Language: es_ES\n"
@@ -1278,7 +1278,7 @@ msgid "A download token could not be issued; try again later."
 msgstr "No se pudo emitir un token de descarga; inténtalo de nuevo más tarde."
 
 #. translators: %s: size limit, e.g. 2 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1182
+#: src/Environments/Application/Web/HttpDispatcher.php:1195
 #, php-format
 msgid "A file is too large: this server accepts files up to %s. Upload a smaller file, or ask the site's administrators to raise the limit (upload_max_filesize)."
 msgstr "Un archivo es demasiado grande: este servidor acepta archivos de hasta %s. Sube un archivo más pequeño o pide a los administradores del sitio que aumenten el límite (upload_max_filesize)."
@@ -2127,19 +2127,19 @@ msgstr "Una aplicación cambia de propietario solo cuando el destinatario acepta
 msgid "An app directory could not be read."
 msgstr "No se pudo leer un directorio de aplicación."
 
-#: src/RESTAPI/Versions/V1.php:853
+#: src/RESTAPI/Versions/V1.php:873
 msgid "An array of app slugs to filter by (eg., ['smart-woo-service-invoicing', 'woocommerce', 'astra']."
 msgstr "Un array de slugs de aplicación por los que filtrar (p. ej., ['smart-woo-service-invoicing', 'woocommerce', 'astra']."
 
-#: src/RESTAPI/Versions/V1.php:1081
+#: src/RESTAPI/Versions/V1.php:1101
 msgid "An array of app slugs to filter by."
 msgstr "Un array de slugs de aplicación por los que filtrar."
 
-#: src/RESTAPI/Versions/V1.php:858
+#: src/RESTAPI/Versions/V1.php:878
 msgid "An array of app types to filter by (e.g., ['plugin', 'theme']); every registered app type when omitted. An unregistered type gets 400."
 msgstr "Un array de tipos de aplicación por los que filtrar (p. ej., ['plugin', 'theme']); todos los tipos registrados si se omite. Un tipo no registrado devuelve 400."
 
-#: src/RESTAPI/Versions/V1.php:1086
+#: src/RESTAPI/Versions/V1.php:1106
 msgid "An array of app types to filter by (e.g., plugin, theme)."
 msgstr "Un array de tipos de aplicación por los que filtrar (p. ej., plugin, theme)."
 
@@ -4312,7 +4312,7 @@ msgstr "Imagen de avatar actual"
 msgid "Current maintenance"
 msgstr "Mantenimiento actual"
 
-#: src/RESTAPI/Versions/V1.php:842
+#: src/RESTAPI/Versions/V1.php:862
 msgid "Current pagination number."
 msgstr "Número de página actual."
 
@@ -6093,7 +6093,7 @@ msgstr "El bloqueo de archivos no funciona en el directorio de caché: %s"
 msgid "File name"
 msgstr "Nombre de archivo"
 
-#: src/RESTAPI/Versions/V1.php:1024
+#: src/RESTAPI/Versions/V1.php:1044
 msgid "File name of an artifact to download instead of the main package."
 msgstr "Nombre de archivo de un artefacto que se descargará en lugar del paquete principal."
 
@@ -6260,7 +6260,7 @@ msgstr "¿Has olvidado tu contraseña?"
 msgid "Form fields"
 msgstr "Campos del formulario"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:301
+#: src/Environments/Application/Web/HttpDispatcher.php:303
 msgid "Form slug or action path is required."
 msgstr "El slug del formulario o la ruta de la acción es obligatorio."
 
@@ -8254,7 +8254,7 @@ msgstr "Máximo de dominios"
 msgid "Maximum number of API requests allowed per client within a one-minute window."
 msgstr "Número máximo de solicitudes a la API permitidas por cliente en una ventana de un minuto."
 
-#: src/RESTAPI/Versions/V1.php:848
+#: src/RESTAPI/Versions/V1.php:868
 msgid "Maximum number of apps per page."
 msgstr "Número máximo de aplicaciones por página."
 
@@ -8589,7 +8589,7 @@ msgstr "Nombre"
 msgid "Name each file %s, with its image extension."
 msgstr "Nombra cada archivo %s, con su extensión de imagen."
 
-#: src/RESTAPI/Versions/V1.php:893
+#: src/RESTAPI/Versions/V1.php:913
 msgid "Name of a ZIP artifact to download instead of the main package, e.g. \"acme-1.2.0.zip\". Its integrity is the developer's <name>.sha256 and <name>.sha256.sig artifacts; version and security are then null."
 msgstr "Nombre de un artefacto ZIP para descargar en lugar del paquete principal, p. ej. «acme-1.2.0.zip». Su integridad la dan los artefactos <name>.sha256 y <name>.sha256.sig del desarrollador; la versión y la seguridad son entonces null."
 
@@ -8635,7 +8635,7 @@ msgstr "Nombre para el que se emitió el certificado del servidor, si es distint
 msgid "Name the theme (its slug)."
 msgstr "Indica el tema (su slug)."
 
-#: src/RESTAPI/Versions/V1.php:1000
+#: src/RESTAPI/Versions/V1.php:1020
 msgid "Name to store the artifact under, e.g. \"acme-1.2.0.zip\". Defaults to the uploaded file name (POST) or the name in the route (PUT)."
 msgstr "Nombre con el que se guarda el artefacto, p. ej. «acme-1.2.0.zip». Por defecto, el nombre del archivo subido (POST) o el de la ruta (PUT)."
 
@@ -9022,6 +9022,12 @@ msgstr "No había trabajos listos para ejecutarse."
 msgid "No license matches these filters."
 msgstr "Ninguna licencia coincide con estos filtros."
 
+#. translators: 1: the provider's reference for the sale, 2: the provider ID.
+#: src/Monetization/Sales/SaleFulfillment.php:87
+#, php-format
+msgid "No license was issued for the sale \"%1$s\" of the provider \"%2$s\"."
+msgstr "No se emitió ninguna licencia para la venta «%1$s» del proveedor «%2$s»."
+
 #: templates/admin/contents/license/search.php:65
 msgid "No licenses found."
 msgstr "No se encontraron licencias."
@@ -9076,6 +9082,10 @@ msgstr "No había ninguna migración pendiente: la base de datos ya tiene todas 
 #: templates/admin/contents/repository/monetization.php:151
 msgid "No monetization provider found"
 msgstr "No se encontró ningún proveedor de monetización"
+
+#: src/RESTAPI/Handlers/MonetizationWebhooks.php:67
+msgid "No monetization provider receives webhooks here."
+msgstr "Aquí no recibe webhooks ningún proveedor de monetización."
 
 #: assets/js/globals.js:655
 msgid "No name"
@@ -9316,7 +9326,7 @@ msgstr "Ninguno todavía."
 msgid "None. Every app type can be uploaded without a key."
 msgstr "Ninguno. Todos los tipos de aplicación pueden subirse sin clave."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1291
+#: src/Environments/Application/Web/HttpDispatcher.php:1304
 msgid "Not Allowed"
 msgstr "No permitido"
 
@@ -9336,7 +9346,7 @@ msgstr "No compatible"
 msgid "Not an app file"
 msgstr "No es un archivo de aplicación"
 
-#: src/Environments/Application/Health/SystemHealth.php:792 src/Monetization/ContentHandlers/PurchasePages.php:73 themes/default/templates/pages/purchase.php:30
+#: src/Environments/Application/Health/SystemHealth.php:792 src/Monetization/ActionHandlers/CheckoutActions.php:88 src/Monetization/ContentHandlers/PurchasePages.php:73 themes/default/templates/pages/purchase.php:30
 msgid "Not available"
 msgstr "No disponible"
 
@@ -9358,7 +9368,7 @@ msgstr "No se comprueba desde la línea de comandos; abre «Salud del sitio» en
 msgid "Not enabled"
 msgstr "No activado"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1292 themes/default/templates/pages/client/not-found.php:14
+#: src/Environments/Application/Web/HttpDispatcher.php:1305 themes/default/templates/pages/client/not-found.php:14
 msgid "Not found"
 msgstr "No encontrado"
 
@@ -9506,7 +9516,7 @@ msgstr "Número de días que se conservan los registros del sistema antes de la 
 msgid "Number of days, months or years"
 msgstr "Número de días, meses o años"
 
-#: src/RESTAPI/Versions/V1.php:1076
+#: src/RESTAPI/Versions/V1.php:1096
 msgid "Number of messages per page."
 msgstr "Número de mensajes por página."
 
@@ -9743,31 +9753,31 @@ msgstr "Opcional – enlace a la página de inicio del software"
 msgid "Optional – link to support page"
 msgstr "Opcional – enlace a la página de soporte"
 
-#: src/RESTAPI/Versions/V1.php:930
+#: src/RESTAPI/Versions/V1.php:950
 msgid "Optional, leave empty to serve app zip file from this server or specify alternative download URL."
 msgstr "Opcional; déjalo vacío para servir el archivo zip de la aplicación desde este servidor o indica una URL de descarga alternativa."
 
-#: src/RESTAPI/Versions/V1.php:940
+#: src/RESTAPI/Versions/V1.php:960
 msgid "Optional, provide alternative homepage URL for the application."
 msgstr "Opcional; indica una URL alternativa de la página de inicio de la aplicación."
 
-#: src/RESTAPI/Versions/V1.php:955
+#: src/RESTAPI/Versions/V1.php:975
 msgid "Optional, provide external repository URL for WordPress themes."
 msgstr "Opcional; indica la URL del repositorio externo para temas de WordPress."
 
-#: src/RESTAPI/Versions/V1.php:945
+#: src/RESTAPI/Versions/V1.php:965
 msgid "Optional, provide preview URL for WordPress themes."
 msgstr "Opcional; indica la URL de vista previa para temas de WordPress."
 
-#: src/RESTAPI/Versions/V1.php:935
+#: src/RESTAPI/Versions/V1.php:955
 msgid "Optional, provide support URL for the application if applicable."
 msgstr "Opcional; indica la URL de soporte de la aplicación si corresponde."
 
-#: src/RESTAPI/Versions/V1.php:950
+#: src/RESTAPI/Versions/V1.php:970
 msgid "Optional, provide the application documentation URL."
 msgstr "Opcional; indica la URL de la documentación de la aplicación."
 
-#: src/RESTAPI/Versions/V1.php:863
+#: src/RESTAPI/Versions/V1.php:883
 msgid "Optional: the fields of each app to return (e.g. ['slug', 'name', 'version']), as a list or comma-separated. Unknown fields are ignored; every field when omitted."
 msgstr "Opcional: los campos de cada aplicación que se devuelven (p. ej., ['slug', 'name', 'version']), como lista o separados por comas. Los campos desconocidos se ignoran; todos los campos si se omite."
 
@@ -10021,7 +10031,7 @@ msgstr "Enrutamiento de páginas"
 msgid "Page not found"
 msgstr "Página no encontrada"
 
-#: src/RESTAPI/Versions/V1.php:1070
+#: src/RESTAPI/Versions/V1.php:1090
 msgid "Page number for pagination."
 msgstr "Número de página para la paginación."
 
@@ -12648,7 +12658,7 @@ msgstr "Establecer este adaptador de caché como proveedor predeterminado para t
 msgid "Set this email provider as the default provider for all mailing operations."
 msgstr "Establecer este proveedor de correo como predeterminado para todos los envíos."
 
-#: src/RESTAPI/Versions/V1.php:967
+#: src/RESTAPI/Versions/V1.php:987
 msgid "Set to \"true\" to upload a package whose app_version is older than the current version. Without it, such an upload is refused."
 msgstr "Establécelo en «true» para subir un paquete cuya app_version es anterior a la versión actual. Sin él, esa subida se rechaza."
 
@@ -13227,11 +13237,11 @@ msgstr "Estilos"
 msgid "Subject"
 msgstr "Asunto"
 
-#: src/RESTAPI/Versions/V1.php:961
+#: src/RESTAPI/Versions/V1.php:981
 msgid "Submit a zip file for the app, keyed in with this argument in a multipart/form-data request. This is required for new applications."
 msgstr "Envía un archivo zip de la aplicación, con este nombre de campo, en una solicitud multipart/form-data. Es obligatorio para aplicaciones nuevas."
 
-#: src/RESTAPI/Versions/V1.php:972
+#: src/RESTAPI/Versions/V1.php:992
 msgid "Submit an app.json file, keyed in with this argument in a multipart/form-data request. The content of this file will be served in the \"manifest\" property of REST response for the application."
 msgstr "Envía un archivo app.json, con este nombre de campo, en una solicitud multipart/form-data. Su contenido se servirá en la propiedad «manifest» de la respuesta REST de la aplicación."
 
@@ -13781,11 +13791,11 @@ msgstr "La clave API fue revocada. Las aplicaciones que la usan ya no pueden ini
 msgid "The ID a client activates the license with, together with the license key. Leave empty to generate one."
 msgstr "El ID con el que un cliente activa la licencia, junto con la clave de licencia. Déjalo vacío para generar uno."
 
-#: src/RESTAPI/Versions/V1.php:715
+#: src/RESTAPI/Versions/V1.php:735
 msgid "The ID of the pricing tier sold; one of your tiers (GET licensing/tiers)."
 msgstr "El ID del nivel de precios vendido; uno de tus niveles (GET licensing/tiers)."
 
-#: src/RESTAPI/Versions/V1.php:735
+#: src/RESTAPI/Versions/V1.php:755
 msgid "The ID the buyer's sites activate the license with, together with the license key. Generated when empty."
 msgstr "El ID con el que los sitios del comprador activan la licencia, junto con la clave de licencia. Se genera si está vacío."
 
@@ -13905,7 +13915,7 @@ msgstr "La URL debe devolver una respuesta JSON válida. CORS debe estar habilit
 msgid "The URL needs no secret: every caller gets the same empty answer, and it only ever runs work that is already due."
 msgstr "La URL no necesita secreto: todos los que la llaman reciben la misma respuesta vacía y solo ejecuta trabajo que ya está pendiente."
 
-#: src/RESTAPI/Versions/V1.php:675 src/RESTAPI/Versions/V1.php:700 src/RESTAPI/Versions/V1.php:795
+#: src/RESTAPI/Versions/V1.php:695 src/RESTAPI/Versions/V1.php:720 src/RESTAPI/Versions/V1.php:815
 msgid "The URL of the website where the license is currently activated."
 msgstr "La URL del sitio web donde la licencia está activada actualmente."
 
@@ -14026,7 +14036,7 @@ msgstr "La app está en la papelera, así que no se comprobaron sus archivos. Re
 msgid "The app is now yours."
 msgstr "La aplicación ahora es tuya."
 
-#: src/RESTAPI/Versions/V1.php:869
+#: src/RESTAPI/Versions/V1.php:889
 msgid "The app status to list: active, deactivated, suspended or trash. Statuses other than active are for system admins only (403 for anyone else)."
 msgstr "El estado de las aplicaciones que se listan: active, deactivated, suspended o trash. Los estados distintos de active son solo para administradores del sistema (403 para el resto)."
 
@@ -14084,7 +14094,7 @@ msgstr "La aplicación se está actualizando. Vuelve a intentarlo cuando termine
 msgid "The application is running, but some checks need attention."
 msgstr "La aplicación está en funcionamiento, pero algunas comprobaciones requieren atención."
 
-#: src/RESTAPI/Versions/V1.php:909
+#: src/RESTAPI/Versions/V1.php:929
 msgid "The application name. Required when uploading new app."
 msgstr "El nombre de la aplicación. Obligatorio al subir una aplicación nueva."
 
@@ -14100,7 +14110,7 @@ msgstr "El registro de la aplicación está bloqueado o ya se eliminó."
 msgid "The application type specified in the request is not supported."
 msgstr "El tipo de aplicación indicado en la solicitud no es compatible."
 
-#: src/RESTAPI/Versions/V1.php:924
+#: src/RESTAPI/Versions/V1.php:944
 msgid "The application version. For Wordpress plugins and themes, the version will be extracted from the readme.txt and style.css respectively, custom apps should define the app version in the app.json file."
 msgstr "La versión de la aplicación. Para plugins y temas de WordPress, la versión se extrae de readme.txt y style.css respectivamente; las aplicaciones personalizadas deben definirla en el archivo app.json."
 
@@ -14129,7 +14139,7 @@ msgstr "El archivo de artefacto «%s» no existe."
 msgid "The artifact file with name \"%s\" cannot be renamed to \"%s\" because it does not exist."
 msgstr "El archivo de artefacto «%s» no se puede renombrar a «%s» porque no existe."
 
-#: src/RESTAPI/Versions/V1.php:995
+#: src/RESTAPI/Versions/V1.php:1015
 msgid "The artifact file, keyed in with this argument in a multipart/form-data request. Required to upload; without it, PUT only renames the artifact to canonical_filename."
 msgstr "El archivo del artefacto, enviado con este argumento en una solicitud multipart/form-data. Obligatorio para subir; sin él, PUT solo renombra el artefacto a canonical_filename."
 
@@ -14201,7 +14211,7 @@ msgstr "El usuario autenticado no tiene permiso para realizar esta acción."
 msgid "The authenticator code is incorrect."
 msgstr "El código del autenticador es incorrecto."
 
-#: src/RESTAPI/Versions/V1.php:919
+#: src/RESTAPI/Versions/V1.php:939
 msgid "The author URL."
 msgstr "La URL del autor."
 
@@ -14243,7 +14253,7 @@ msgstr "El avatar debe medir entre %1$d y %2$d píxeles por lado; esta imagen mi
 msgid "The backup was deleted."
 msgstr "Se eliminó la copia de seguridad."
 
-#: src/RESTAPI/Versions/V1.php:1049
+#: src/RESTAPI/Versions/V1.php:1069
 msgid "The base64 encoded download token issued during license activation or the last reauthentication token."
 msgstr "El token de descarga codificado en base64 emitido al activar la licencia o el último token de reautenticación."
 
@@ -14263,11 +14273,11 @@ msgstr "No se pudo usar la caché en archivo binario (%s). Se sigue usando la ca
 msgid "The binary file cache will be used: tokens and brute-force counters persist between requests."
 msgstr "Se usará la caché en archivo binario: los tokens y los contadores de fuerza bruta se conservan entre solicitudes."
 
-#: src/RESTAPI/Versions/V1.php:725
+#: src/RESTAPI/Versions/V1.php:745
 msgid "The buyer's email address; the license is delivered to it."
 msgstr "La dirección de correo del comprador; la licencia se envía a ella."
 
-#: src/RESTAPI/Versions/V1.php:730
+#: src/RESTAPI/Versions/V1.php:750
 msgid "The buyer's name."
 msgstr "El nombre del comprador."
 
@@ -14317,6 +14327,10 @@ msgstr "El nombre de archivo canónico de este artefacto es obligatorio."
 #: src/Monetization/Providers/RemoteProvider.php:115
 msgid "The checkout URL must be an http or https URL."
 msgstr "La URL de pago debe ser una URL http o https."
+
+#: src/Monetization/ActionHandlers/CheckoutActions.php:138
+msgid "The checkout could not be started. Try again in a moment."
+msgstr "No se pudo iniciar el pago. Inténtalo de nuevo en un momento."
 
 #: src/Environments/Application/Update/PackageVerifier.php:102
 msgid "The checksums are not signed by a release key (accepted: --trust-unsigned)."
@@ -14437,11 +14451,11 @@ msgstr "Se desinstaló el dominio «%s»"
 msgid "The domain provided does not exist in this license."
 msgstr "El dominio indicado no existe en esta licencia."
 
-#: src/RESTAPI/Versions/V1.php:650
+#: src/RESTAPI/Versions/V1.php:670
 msgid "The domain to associate associate the license activation record with."
 msgstr "El dominio con el que asociar el registro de activación de la licencia."
 
-#: src/RESTAPI/Versions/V1.php:1039
+#: src/RESTAPI/Versions/V1.php:1059
 msgid "The domain where the plugin is installed."
 msgstr "El dominio donde está instalado el plugin."
 
@@ -14625,7 +14639,7 @@ msgstr "El favicon debe ser un archivo %s."
 msgid "The favicon must be between %1$d and %2$d pixels per side; this image is %3$d × %4$d pixels."
 msgstr "El favicon debe medir entre %1$d y %2$d píxeles por lado; esta imagen mide %3$d × %4$d píxeles."
 
-#: src/RESTAPI/Versions/V1.php:760
+#: src/RESTAPI/Versions/V1.php:780
 msgid "The features the license includes; a list or a comma-separated string."
 msgstr "Las funciones que incluye la licencia; una lista o una cadena separada por comas."
 
@@ -14675,7 +14689,7 @@ msgstr "Los siguientes campos son obligatorios: %s."
 msgid "The form expired. Please try again."
 msgstr "El formulario caducó. Inténtalo de nuevo."
 
-#: src/RESTAPI/Versions/V1.php:914
+#: src/RESTAPI/Versions/V1.php:934
 msgid "The full name of the application author."
 msgstr "El nombre completo del autor de la aplicación."
 
@@ -14759,7 +14773,7 @@ msgstr "El último %s en cola, del %s, falló."
 msgid "The license could not be found. The license key or service ID may be incorrect."
 msgstr "No se encontró la licencia. La clave de licencia o el ID de servicio pueden ser incorrectos."
 
-#: src/Monetization/LicensingService.php:135 src/Monetization/LicensingService.php:320
+#: src/Monetization/LicensingService.php:135 src/Monetization/LicensingService.php:320 src/Monetization/Sales/SaleFulfillment.php:276
 msgid "The license could not be saved."
 msgstr "No se pudo guardar la licencia."
 
@@ -14775,6 +14789,10 @@ msgid "The license expires in %s day."
 msgid_plural "The license expires in %s days."
 msgstr[0] "La licencia caduca en %s día."
 msgstr[1] "La licencia caduca en %s días."
+
+#: src/Monetization/Sales/SaleFulfillment.php:183
+msgid "The license has no pricing tier to renew it by; report the new end date instead."
+msgstr "La licencia no tiene un nivel de precio con el que renovarla; indica la nueva fecha de fin."
 
 #: themes/default/templates/pages/client/app-license.php:84
 msgid "The license holder deactivated this license. It works again only once you reactivate it."
@@ -14836,27 +14854,27 @@ msgstr "La licencia está suspendida. No se puede validar ni usar para descargar
 msgid "The license is unsuspended."
 msgstr "La licencia se ha reanudado."
 
-#: src/RESTAPI/Versions/V1.php:1014
+#: src/RESTAPI/Versions/V1.php:1034
 msgid "The license key issued for the app. Send it in the request body, never in the URL."
 msgstr "La clave de licencia emitida para la aplicación. Envíala en el cuerpo de la solicitud, nunca en la URL."
 
-#: src/RESTAPI/Versions/V1.php:645
+#: src/RESTAPI/Versions/V1.php:665
 msgid "The license key to activate"
 msgstr "La clave de licencia que se va a activar"
 
-#: src/RESTAPI/Versions/V1.php:665
+#: src/RESTAPI/Versions/V1.php:685
 msgid "The license key to deactivate."
 msgstr "La clave de licencia que se va a desactivar."
 
-#: src/RESTAPI/Versions/V1.php:1044
+#: src/RESTAPI/Versions/V1.php:1064
 msgid "The license key to reauthenticate."
 msgstr "La clave de licencia que se va a reautenticar."
 
-#: src/RESTAPI/Versions/V1.php:690
+#: src/RESTAPI/Versions/V1.php:710
 msgid "The license key to uninstall."
 msgstr "La clave de licencia que se va a desinstalar."
 
-#: src/RESTAPI/Versions/V1.php:785
+#: src/RESTAPI/Versions/V1.php:805
 msgid "The license key to validate."
 msgstr "La clave de licencia que se va a validar."
 
@@ -14864,7 +14882,7 @@ msgstr "La clave de licencia que se va a validar."
 msgid "The license or subscription for this request has been suspended."
 msgstr "La licencia o suscripción de esta solicitud se ha suspendido."
 
-#: src/RESTAPI/Versions/V1.php:770
+#: src/RESTAPI/Versions/V1.php:790
 msgid "The license status; empty to calculate it from its dates. \"revoked\" needs the monetization.license.revoke capability."
 msgstr "El estado de la licencia; vacío para calcularlo a partir de sus fechas. «revoked» requiere la capacidad monetization.license.revoke."
 
@@ -15105,7 +15123,7 @@ msgstr "La nueva versión necesita estas extensiones de PHP: %s."
 msgid "The note could not be saved. Please try again."
 msgstr "No se pudo guardar la nota. Inténtalo de nuevo."
 
-#: src/RESTAPI/Versions/V1.php:755
+#: src/RESTAPI/Versions/V1.php:775
 msgid "The number of domains the license can be activated on; -1 for unlimited."
 msgstr "El número de dominios en los que se puede activar la licencia; -1 para ilimitados."
 
@@ -15369,7 +15387,7 @@ msgstr "El nivel de precios «%s» está archivado y no emite licencias nuevas."
 msgid "The pricing tier \"%s\" is not sold by the provider \"%s\"."
 msgstr "El proveedor «%2$s» no vende el nivel de precios «%1$s»."
 
-#: src/Monetization/LicensingService.php:84
+#: src/Monetization/LicensingService.php:84 src/Monetization/Sales/SaleFulfillment.php:147
 msgid "The pricing tier does not exist."
 msgstr "El nivel de precios no existe."
 
@@ -15430,6 +15448,10 @@ msgstr "El slug proporcionado no está disponible."
 #, php-format
 msgid "The provider \"%s\" is not supported."
 msgstr "El proveedor «%s» no es compatible."
+
+#: src/RESTAPI/Handlers/MonetizationWebhooks.php:82
+msgid "The provider reported a sale of another provider."
+msgstr "El proveedor informó de una venta de otro proveedor."
 
 #: src/Environments/Application/Installation/AppInstaller.php:1467
 #, php-format
@@ -15590,7 +15612,7 @@ msgstr "La solicitud falló. Inténtalo de nuevo."
 msgid "The request format or parameters provided are improperly structured."
 msgstr "El formato o los parámetros de la solicitud no están bien estructurados."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1286
+#: src/Environments/Application/Web/HttpDispatcher.php:1299
 msgid "The request method is not allowed on this server."
 msgstr "El método de la solicitud no está permitido en este servidor."
 
@@ -15642,7 +15664,7 @@ msgstr "La aplicación solicitada no tiene nada para descargar."
 msgid "The requested range cannot be satisfied."
 msgstr "No se puede satisfacer el rango solicitado."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1287 themes/default/templates/pages/errors/404.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1300 themes/default/templates/pages/errors/404.php:15
 msgid "The requested resource could not be found."
 msgstr "No se encontró el recurso solicitado."
 
@@ -15680,7 +15702,7 @@ msgstr "El programador ejecuta las tareas programadas, pero ningún worker de la
 msgid "The script lists the commands installed now. Generate it again after adding commands or extensions."
 msgstr "El script incluye los comandos instalados ahora. Vuelva a generarlo después de añadir comandos o extensiones."
 
-#: src/RESTAPI/Versions/V1.php:836
+#: src/RESTAPI/Versions/V1.php:856
 msgid "The search term"
 msgstr "El término de búsqueda"
 
@@ -15752,8 +15774,8 @@ msgstr "El servidor tardó demasiado en responder."
 msgid "The server was started but could not be recorded in %s, so it was stopped again."
 msgstr "El servidor se inició, pero no se pudo registrar en %s, así que se volvió a detener."
 
-#: src/RESTAPI/Versions/V1.php:670 src/RESTAPI/Versions/V1.php:695 src/RESTAPI/Versions/V1.php:790 src/RESTAPI/Versions/V1.php:1019
-#: src/RESTAPI/Versions/V1.php:1054
+#: src/RESTAPI/Versions/V1.php:690 src/RESTAPI/Versions/V1.php:715 src/RESTAPI/Versions/V1.php:810 src/RESTAPI/Versions/V1.php:1039
+#: src/RESTAPI/Versions/V1.php:1074
 msgid "The service ID associated with the license."
 msgstr "El ID de servicio asociado a la licencia."
 
@@ -15761,7 +15783,7 @@ msgstr "El ID de servicio asociado a la licencia."
 msgid "The service account the store uses. Only it can issue licenses from this tier."
 msgstr "La cuenta de servicio que usa la tienda. Solo ella puede emitir licencias de este nivel."
 
-#: src/RESTAPI/Versions/V1.php:640
+#: src/RESTAPI/Versions/V1.php:660
 msgid "The service id associated with the license key"
 msgstr "El ID de servicio asociado a la clave de licencia"
 
@@ -16149,7 +16171,7 @@ msgid "The upload is incomplete or damaged. Upload the release again (FTP client
 msgstr "La subida está incompleta o dañada. Vuelve a subir la versión (los clientes FTP deben usar el modo binario)."
 
 #. translators: %s: size limit, e.g. 8 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1177
+#: src/Environments/Application/Web/HttpDispatcher.php:1190
 #, php-format
 msgid "The upload is too large: this server accepts up to %s per request. Upload a smaller file, or ask the site's administrators to raise the limit (post_max_size)."
 msgstr "La subida es demasiado grande: este servidor acepta hasta %s por solicitud. Sube un archivo más pequeño o pide a los administradores del sitio que aumenten el límite (post_max_size)."
@@ -16694,7 +16716,7 @@ msgstr "Esta monetización aún no existe; añade primero un nivel de precios."
 msgid "This operation is restricted under current system settings."
 msgstr "Esta operación está restringida por la configuración actual del sistema."
 
-#: src/Monetization/PurchaseRequestService.php:164
+#: src/Monetization/ActionHandlers/CheckoutActions.php:112 src/Monetization/PurchaseRequestService.php:164
 msgid "This option is no longer sold."
 msgstr "Esta opción ya no está a la venta."
 
@@ -16715,11 +16737,11 @@ msgstr "Esta clave de acceso no se puede usar ahora."
 msgid "This process runs version %s, not the new %s. Run the finish step again in a new process."
 msgstr "Este proceso ejecuta la versión %s, no la nueva %s. Vuelve a ejecutar el paso final en un proceso nuevo."
 
-#: src/Monetization/PurchaseRequestService.php:171
+#: src/Monetization/ActionHandlers/CheckoutActions.php:119 src/Monetization/PurchaseRequestService.php:171
 msgid "This product is not for sale at the moment."
 msgstr "Este producto no está a la venta en este momento."
 
-#: src/Monetization/PurchaseRequestService.php:160
+#: src/Monetization/ActionHandlers/CheckoutActions.php:85 src/Monetization/ActionHandlers/CheckoutActions.php:102 src/Monetization/ActionHandlers/CheckoutActions.php:108 src/Monetization/PurchaseRequestService.php:160
 msgid "This product is not sold here."
 msgstr "Este producto no se vende aquí."
 
@@ -18465,11 +18487,11 @@ msgstr "Qué se firma"
 msgid "What the key is for"
 msgstr "Para qué sirve la clave"
 
-#: src/RESTAPI/Versions/V1.php:765
+#: src/RESTAPI/Versions/V1.php:785
 msgid "When the license ends (a date); empty or null for no end."
 msgstr "Cuándo termina la licencia (una fecha); vacío o null para sin fin."
 
-#: src/RESTAPI/Versions/V1.php:740
+#: src/RESTAPI/Versions/V1.php:760
 msgid "When the license starts (a date, read as UTC without a time zone). Now when empty."
 msgstr "Cuándo empieza la licencia (una fecha, leída como UTC sin zona horaria). Ahora si está vacío."
 
@@ -19147,11 +19169,11 @@ msgstr "No se pudo guardar tu solicitud de compra. Inténtalo de nuevo."
 msgid "Your receipt could not be saved. Please try again."
 msgstr "No se pudo guardar tu recibo. Inténtalo de nuevo."
 
-#: src/RESTAPI/Versions/V1.php:720
+#: src/RESTAPI/Versions/V1.php:740
 msgid "Your reference for the sale (order or subscription ID). Issuing again with the same reference returns the license already issued."
 msgstr "Tu referencia de la venta (ID de pedido o de suscripción). Emitir de nuevo con la misma referencia devuelve la licencia ya emitida."
 
-#: src/RESTAPI/Versions/V1.php:574
+#: src/RESTAPI/Versions/V1.php:583
 msgid "Your reference for the sale the license was issued for."
 msgstr "Tu referencia de la venta para la que se emitió la licencia."
 

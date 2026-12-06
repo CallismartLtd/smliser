@@ -55,6 +55,8 @@ final class MigrationRegistry {
 		Migrations\MoveEmailSecretsToEnv::class,
 		// Schema 0.2.8.
 		Migrations\CreateServiceAccountAppsTable::class,
+		// Schema 0.2.9.
+		Migrations\CanonicalRolesFromCode::class,
 	];
 
 	/**

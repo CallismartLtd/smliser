@@ -2507,6 +2507,7 @@ return [
 		'Rate Limit Exceeded' => 'Limite de débit dépassée',
 		'Reached the update server %s in %d ms via %s.' => 'Serveur de mises à jour %s joint en %d ms via %s.',
 		'Reactivate' => 'Réactiver',
+		'Read the built-in roles\' capabilities from the application instead of the database' => 'Lire les capacités des rôles intégrés depuis l’application plutôt que depuis la base de données',
 		'Read-only. Upload a new version of the app to change these.' => 'Lecture seule. Téléversez une nouvelle version de l’application pour les modifier.',
 		'Readable: %s, Writable: %s, Size: %s' => 'Lisible : %s, inscriptible : %s, taille : %s',
 		'Ready to go' => 'Prêt',

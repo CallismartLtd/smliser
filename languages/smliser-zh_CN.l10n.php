@@ -2507,6 +2507,7 @@ return [
 		'Rate Limit Exceeded' => '超出速率限制',
 		'Reached the update server %s in %d ms via %s.' => '已通过 %3$s 在 %2$d 毫秒内连接到更新服务器 %1$s。',
 		'Reactivate' => '重新激活',
+		'Read the built-in roles\' capabilities from the application instead of the database' => '从应用程序而不是数据库读取内置角色的权限',
 		'Read-only. Upload a new version of the app to change these.' => '只读。上传应用的新版本即可更改这些内容。',
 		'Readable: %s, Writable: %s, Size: %s' => '可读：%s，可写：%s，大小：%s',
 		'Ready to go' => '准备就绪',

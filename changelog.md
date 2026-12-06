@@ -12,6 +12,25 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ## [Unreleased]
 
+### Changed
+
+- **Built-in roles now take their permissions from the application, not the database.** Their permissions are defined in the code and read from there on every request, so every installation gets the corrected roles with the update, and no stored copy can fall out of step. Only custom roles keep their permissions in the database. The built-in roles stay locked in the role editor, as before.
+
+### Fixed
+
+- **Built-in roles can do the work they are named for.** A review of every built-in role against what each page and API call actually checks:
+  - **Application Manager** can now replace and delete app images and files (artifacts), download app packages, and see the apps' downloads and statistics. Before, it could upload a file but not replace one, so publishing a release from CI failed with "403: The provided credentials do not grant access to this resource" on the second release.
+  - **Resource Administrator** can now replace and delete app images and files, and delete or deactivate monetization and licenses like the resource owner.
+  - **License Manager** can now remove pricing tiers and see the apps whose licenses it manages.
+  - **Security Administrator** now has every security permission: it could create users, owners and service accounts but not view, change or delete them, nor assign roles.
+  - **Resource Owner** and **Organization Administrator** now also hold the two monetization permissions only the system administrator had (deleting monetization, deactivating licenses).
+- A custom role that still listed a permission the application no longer has lost all its permissions when loaded. It now keeps the rest.
+
+### Upgrade notes
+
+- Database version 0.2.9 removes the stored permissions of the built-in roles (they now come from the application), marks them as built-in, and adds any built-in role an installation is missing. Custom roles and every role assignment are kept. The migration can be reverted: it puts the stored permissions back exactly as they were.
+- No action is needed: service accounts and members holding a built-in role get the corrected permissions as soon as the update finishes.
+
 ## [0.6.0] - 2026-12-06
 
 The first release of the standalone edition: Smart License Server now runs on

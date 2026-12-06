@@ -18,6 +18,11 @@ use SmartLicenseServer\Schema\TableName;
  * Gives existing installations' default roles a capability DefaultRoles now
  * grants them (DefaultRoles only applies to fresh installations).
  *
+ * Legacy: since schema 0.2.9 (CanonicalRolesFromCode) built-in roles read
+ * their capabilities from DefaultRoles and store none, so a new capability
+ * for a built-in role needs no migration. Kept for the migrations that
+ * already use it.
+ *
  * A role that already has the capability is left alone. down() takes it
  * away only from the roles the migration gave it to (recorded per
  * migration class in MigrationSnapshotStore).

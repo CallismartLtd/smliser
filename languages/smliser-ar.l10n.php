@@ -2507,6 +2507,7 @@ return [
 		'Rate Limit Exceeded' => 'تم تجاوز حد المعدل',
 		'Reached the update server %s in %d ms via %s.' => 'تم الوصول إلى خادم التحديثات %s خلال %d ملّي ثانية عبر %s.',
 		'Reactivate' => 'إعادة التفعيل',
+		'Read the built-in roles\' capabilities from the application instead of the database' => 'قراءة صلاحيات الأدوار المدمجة من التطبيق بدلًا من قاعدة البيانات',
 		'Read-only. Upload a new version of the app to change these.' => 'للقراءة فقط. ارفع إصدارًا جديدًا من التطبيق لتغيير هذه القيم.',
 		'Readable: %s, Writable: %s, Size: %s' => 'قابل للقراءة: %s، قابل للكتابة: %s، الحجم: %s',
 		'Ready to go' => 'جاهز للانطلاق',

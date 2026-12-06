@@ -2507,6 +2507,7 @@ return [
 		'Rate Limit Exceeded' => 'Превышен лимит запросов',
 		'Reached the update server %s in %d ms via %s.' => 'Сервер обновлений %s доступен: %d мс через %s.',
 		'Reactivate' => 'Активировать снова',
+		'Read the built-in roles\' capabilities from the application instead of the database' => 'Читать права встроенных ролей из приложения, а не из базы данных',
 		'Read-only. Upload a new version of the app to change these.' => 'Только чтение. Загрузите новую версию приложения, чтобы изменить это.',
 		'Readable: %s, Writable: %s, Size: %s' => 'Чтение: %s, запись: %s, размер: %s',
 		'Ready to go' => 'Всё готово',

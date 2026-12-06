@@ -74,11 +74,20 @@ final class GitHubRelease {
 			throw new BuildException( "The GitHub CLI ({$this->gh}) is not available. Install it and run `gh auth login`, or pass --gh=<path>." );
 		}
 
-		[ $code ] = $this->capture( [ $this->gh, 'release', 'view', $tag, '--json', 'tagName' ] );
+		$repo = $this->repository();
+
+		$this->console->info( "GitHub repository: {$repo} (from the origin remote)" );
+
+		[ $code, , $error ] = $this->capture( [ $this->gh, 'release', 'view', $tag, '--repo', $repo, '--json', 'tagName' ] );
 
 		if ( 0 === $code ) {
 			$this->console->info( "GitHub already has the release {$tag}: nothing to do." );
 			return;
+		}
+
+		// Anything but "not found" (not signed in, no access, network) must stop here.
+		if ( ! str_contains( strtolower( $error ), 'not found' ) ) {
+			throw new BuildException( "Could not check for the release {$tag} on {$repo}: " . trim( $error ) );
 		}
 
 		$this->verify( $version );
@@ -86,7 +95,7 @@ final class GitHubRelease {
 		$notes  = $this->notes_file( $version );
 		$pre    = $this->prerelease || str_contains( $version, '-' );
 
-		$command = [ $this->gh, 'release', 'create', $tag, ...$this->files( $version ), '--title', $tag, '--target', $target ];
+		$command = [ $this->gh, 'release', 'create', $tag, ...$this->files( $version ), '--repo', $repo, '--title', $tag, '--target', $target ];
 		$command = [ ...$command, ...( null === $notes ? [ '--generate-notes' ] : [ '--notes-file', $notes ] ) ];
 
 		if ( $pre ) {
@@ -111,6 +120,29 @@ final class GitHubRelease {
 				? 'It is a pre-release: the "Publish release" workflow does not send it to the live server.'
 				: 'The "Publish release" workflow now checks it and publishes it to the live server; follow it in the Actions tab.'
 		);
+	}
+
+	/**
+	 * The GitHub repository ("owner/name") of the origin remote.
+	 *
+	 * Passed to every gh call, so gh never has to guess it (gh asks for
+	 * `gh repo set-default` when a checkout has no default repository).
+	 *
+	 * @return string
+	 * @throws BuildException When there is no origin remote or it is not on GitHub.
+	 */
+	private function repository() : string {
+		[ $code, $url ] = $this->capture( [ $this->git, 'remote', 'get-url', 'origin' ] );
+		$url            = trim( $url );
+
+		// https://github.com/owner/name(.git), git@github.com:owner/name(.git), ssh://git@github.com/owner/name(.git)
+		if ( 0 !== $code || 1 !== preg_match( '#github\.com[:/]+([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?/?$#', $url, $m ) ) {
+			throw new BuildException( '' === $url
+				? 'This checkout has no "origin" remote, so the GitHub repository is unknown.'
+				: "The origin remote ({$url}) is not a GitHub repository." );
+		}
+
+		return $m[1] . '/' . $m[2];
 	}
 
 	/**
@@ -228,25 +260,25 @@ final class GitHubRelease {
 	}
 
 	/**
-	 * Run a command and return its exit code and output.
+	 * Run a command and return its exit code, output and error output.
 	 *
 	 * @param string[] $command Command and arguments.
-	 * @return array{0: int, 1: string}
+	 * @return array{0: int, 1: string, 2: string}
 	 */
 	private function capture( array $command ) : array {
 		$process = @proc_open( $command, [ 0 => [ 'pipe', 'r' ], 1 => [ 'pipe', 'w' ], 2 => [ 'pipe', 'w' ] ], $pipes, $this->repo_root );
 
 		if ( ! is_resource( $process ) ) {
-			return [ 127, '' ];
+			return [ 127, '', "Could not start {$command[0]}." ];
 		}
 
 		fclose( $pipes[0] );
 		$output = (string) stream_get_contents( $pipes[1] );
-		stream_get_contents( $pipes[2] );
+		$error  = (string) stream_get_contents( $pipes[2] );
 		fclose( $pipes[1] );
 		fclose( $pipes[2] );
 
-		return [ proc_close( $process ), $output ];
+		return [ proc_close( $process ), $output, $error ];
 	}
 
 	/**

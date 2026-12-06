@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-06 13:12+0000\n"
+"POT-Creation-Date: 2026-12-06 14:04+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Русский (Россия)\n"
 "Language: ru_RU\n"
@@ -193,6 +193,15 @@ msgstr "#ffffff"
 msgid "%1$d of %2$d"
 msgstr "%1$d из %2$d"
 
+#. translators: 1: number of items shown, 2: total number of items.
+#: src/Utils/functions/html-functions.php:348
+#, php-format
+msgid "%1$d of %2$d item"
+msgid_plural "%1$d of %2$d items"
+msgstr[0] "%1$d из %2$d элемента"
+msgstr[1] "%1$d из %2$d элементов"
+msgstr[2] "%1$d из %2$d элементов"
+
 #. translators: 1: opening <a> tag, 2: closing <a> tag
 #: src/Email/Templates/Accounts/OrganizationInviteEmail.php:79
 #, php-format
@@ -296,6 +305,15 @@ msgstr "%1$s из %2$s"
 #, php-format
 msgid "%1$s of %2$s used"
 msgstr "Занято %1$s из %2$s"
+
+#. translators: 1: number of service accounts, 2: number of days.
+#: src/Admin/ContentHandlers/AccessControlPage.php:154
+#, php-format
+msgid "%1$s service account key was not used for %2$d days. Revoke it if it is no longer needed."
+msgid_plural "%1$s service account keys were not used for %2$d days. Revoke them if they are no longer needed."
+msgstr[0] "%1$s ключ сервисного аккаунта не использовался %2$d дн. Отзовите его, если он больше не нужен."
+msgstr[1] "%1$s ключа сервисных аккаунтов не использовались %2$d дн. Отзовите их, если они больше не нужны."
+msgstr[2] "%1$s ключей сервисных аккаунтов не использовались %2$d дн. Отзовите их, если они больше не нужны."
 
 #. translators: 1: app, 2: opening <strong> tag, 3: closing <strong> tag
 #: src/Environments/Application/Installation/InstallerPage.php:208
@@ -561,25 +579,19 @@ msgstr "Ресурсы %s"
 msgid "%s Distributable Artifacts"
 msgstr "Распространяемые артефакты %s"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:433
-#, php-format
-msgid "%s Member in %s "
-msgstr "%s — участник в %s "
-
 #: templates/admin/contents/repository/index.php:34
 #, php-format
 msgid "%s Repository"
 msgstr "Репозиторий %s"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:589
+#. translators: %s: number of accounts.
+#: templates/admin/contents/accounts/principals.php:111
 #, php-format
-msgid "%s Resource Owner"
-msgstr "Владелец ресурсов %s"
-
-#: src/Admin/ContentHandlers/AccessControlPage.php:743
-#, php-format
-msgid "%s Service Account"
-msgstr "Сервисный аккаунт %s"
+msgid "%s account"
+msgid_plural "%s accounts"
+msgstr[0] "%s аккаунт"
+msgstr[1] "%s аккаунта"
+msgstr[2] "%s аккаунтов"
 
 #. translators: %s: number of active licenses.
 #: templates/admin/contents/repository/view.php:116
@@ -596,11 +608,6 @@ msgstr "%s и ещё %d"
 #, php-format
 msgid "%s answered %d %s in %s%s."
 msgstr "%s ответил %d %s за %s%s."
-
-#: templates/admin/contents/accounts/principals.php:95
-#, php-format
-msgid "%s avatar"
-msgstr "Аватар %s"
 
 #: src/Cache/CacheRequestController.php:246
 #, php-format
@@ -685,7 +692,7 @@ msgstr "%s существует, но недоступен для чтения."
 msgid "%s exists but is not writable."
 msgstr "%s существует, но недоступен для записи."
 
-#: src/Security/RequestController.php:923
+#: src/Security/RequestController.php:975
 #, php-format
 msgid "%s has been successfully removed from %s."
 msgstr "%s успешно удалён из %s."
@@ -820,7 +827,7 @@ msgstr "%s доступен для чтения и записи."
 msgid "%s is removed."
 msgstr "%s удалён."
 
-#: assets/js/admin/core.js:2188
+#: assets/js/admin/core.js:2251
 #, javascript-format
 msgid "%s is required."
 msgstr "%s — обязательное поле."
@@ -865,10 +872,28 @@ msgstr "На %s проводится плановое обслуживание. 
 msgid "%s is verified."
 msgstr "%s подтверждён."
 
+#. translators: %s: number of items.
+#: templates/admin/contents/accounts/index.php:99
+#, php-format
+msgid "%s item needs attention"
+msgid_plural "%s items need attention"
+msgstr[0] "%s пункт требует внимания"
+msgstr[1] "%s пункта требуют внимания"
+msgstr[2] "%s пунктов требуют внимания"
+
 #: src/Environments/Application/Update/PackageVerifier.php:118
 #, php-format
 msgid "%s matches its published SHA-256 %s."
 msgstr "%s совпадает с опубликованным SHA-256 %s."
+
+#. translators: %s: number of organization members.
+#: templates/admin/contents/accounts/index.php:76
+#, php-format
+msgid "%s member"
+msgid_plural "%s members"
+msgstr[0] "%s участник"
+msgstr[1] "%s участника"
+msgstr[2] "%s участников"
 
 #. translators: %s: number of minutes.
 #: templates/admin/contents/license/view.php:93
@@ -900,6 +925,24 @@ msgstr "Теперь %s отображает публичные страницы
 msgid "%s on %s by %s"
 msgstr "%s, %s, автор: %s"
 
+#. translators: %s: number of organizations.
+#: src/Admin/ContentHandlers/AccessControlPage.php:177
+#, php-format
+msgid "%s organization is suspended or disabled."
+msgid_plural "%s organizations are suspended or disabled."
+msgstr[0] "%s организация приостановлена или отключена."
+msgstr[1] "%s организации приостановлены или отключены."
+msgstr[2] "%s организаций приостановлены или отключены."
+
+#. translators: %s: number of memberships.
+#: src/Admin/ContentHandlers/AccessControlPage.php:214
+#, php-format
+msgid "%s organization membership points to a deleted user."
+msgid_plural "%s organization memberships point to deleted users."
+msgstr[0] "%s членство в организации ссылается на удалённого пользователя."
+msgstr[1] "%s членства в организациях ссылаются на удалённых пользователей."
+msgstr[2] "%s членств в организациях ссылаются на удалённых пользователей."
+
 #: src/Security/Organizations/OrganizationService.php:157
 #, php-format
 msgid "%s owns %d app(s), including any in the trash. Delete them, or move them to another owner, before deleting the organization."
@@ -914,6 +957,15 @@ msgstr "%s переименован из «%s» в «%s»."
 #, php-format
 msgid "%s requires %s on first bootstrap."
 msgstr "%s требует %s при первой загрузке."
+
+#. translators: %s: number of resource owners.
+#: src/Admin/ContentHandlers/AccessControlPage.php:209
+#, php-format
+msgid "%s resource owner points to a deleted user or organization."
+msgid_plural "%s resource owners point to deleted users or organizations."
+msgstr[0] "%s владелец ресурсов ссылается на удалённого пользователя или организацию."
+msgstr[1] "%s владельца ресурсов ссылаются на удалённых пользователей или организации."
+msgstr[2] "%s владельцев ресурсов ссылаются на удалённых пользователей или организации."
 
 #: src/Environments/Application/Health/SystemHealth.php:1355
 #, php-format
@@ -930,6 +982,42 @@ msgstr "%s с"
 #, php-format
 msgid "%s saved successfully."
 msgstr "%s успешно сохранён."
+
+#. translators: %s: number of service accounts.
+#: src/Admin/ContentHandlers/AccessControlPage.php:204
+#, php-format
+msgid "%s service account belongs to an owner that no longer exists."
+msgid_plural "%s service accounts belong to owners that no longer exist."
+msgstr[0] "%s сервисный аккаунт принадлежит владельцу, которого больше нет."
+msgstr[1] "%s сервисных аккаунта принадлежат владельцам, которых больше нет."
+msgstr[2] "%s сервисных аккаунтов принадлежат владельцам, которых больше нет."
+
+#. translators: %s: number of service accounts.
+#: src/Admin/ContentHandlers/AccessControlPage.php:143
+#, php-format
+msgid "%s service account has no API key and cannot sign in."
+msgid_plural "%s service accounts have no API key and cannot sign in."
+msgstr[0] "%s сервисный аккаунт не имеет API-ключа и не может войти."
+msgstr[1] "%s сервисных аккаунта не имеют API-ключа и не могут войти."
+msgstr[2] "%s сервисных аккаунтов не имеют API-ключа и не могут войти."
+
+#. translators: %s: number of service accounts.
+#: src/Admin/ContentHandlers/AccessControlPage.php:175
+#, php-format
+msgid "%s service account is suspended or disabled."
+msgid_plural "%s service accounts are suspended or disabled."
+msgstr[0] "%s сервисный аккаунт приостановлен или отключён."
+msgstr[1] "%s сервисных аккаунта приостановлены или отключены."
+msgstr[2] "%s сервисных аккаунтов приостановлены или отключены."
+
+#. translators: %s: number of service accounts.
+#: src/Admin/ContentHandlers/AccessControlPage.php:165
+#, php-format
+msgid "%s service account key has never been used."
+msgid_plural "%s service account keys have never been used."
+msgstr[0] "%s ключ сервисного аккаунта ни разу не использовался."
+msgstr[1] "%s ключа сервисных аккаунтов ни разу не использовались."
+msgstr[2] "%s ключей сервисных аккаунтов ни разу не использовались."
 
 #: src/Cache/CacheRequestController.php:167
 #, php-format
@@ -967,6 +1055,15 @@ msgstr "Статус %s изменён с %s на %s"
 msgid "%s stays yours."
 msgstr "%s остаётся вашим."
 
+#. translators: %s: number of accounts.
+#: templates/admin/contents/accounts/index.php:62
+#, php-format
+msgid "%s suspended or disabled"
+msgid_plural "%s suspended or disabled"
+msgstr[0] "%s приостановлен или отключён"
+msgstr[1] "%s приостановлены или отключены"
+msgstr[2] "%s приостановлены или отключены"
+
 #. translators: %s: email template name.
 #: src/SettingsAPI/SettingsController.php:422
 #, php-format
@@ -994,10 +1091,28 @@ msgstr "%s в %s: %s (начато %s%s)."
 msgid "%s to %s: %s (started %s)"
 msgstr "%s в %s: %s (начато %s)"
 
+#. translators: %s: number of users.
+#: src/Admin/ContentHandlers/AccessControlPage.php:173
+#, php-format
+msgid "%s user is suspended or disabled and cannot sign in."
+msgid_plural "%s users are suspended or disabled and cannot sign in."
+msgstr[0] "%s пользователь приостановлен или отключён и не может войти."
+msgstr[1] "%s пользователя приостановлены или отключены и не могут войти."
+msgstr[2] "%s пользователей приостановлены или отключены и не могут войти."
+
 #: src/Email/Templates/System/UpdateInstalledEmail.php:34
 #, php-format
 msgid "%s was updated to %s"
 msgstr "%s обновлён до %s"
+
+#. translators: %s: number of service accounts.
+#: templates/admin/contents/accounts/index.php:69
+#, php-format
+msgid "%s without an API key"
+msgid_plural "%s without an API key"
+msgstr[0] "%s без API-ключа"
+msgstr[1] "%s без API-ключа"
+msgstr[2] "%s без API-ключа"
 
 #: themes/default/templates/pages/client/apps.php:59
 #, php-format
@@ -1181,7 +1296,7 @@ msgid "A download token could not be issued; try again later."
 msgstr "Не удалось выдать токен загрузки; повторите попытку позже."
 
 #. translators: %s: size limit, e.g. 2 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1176
+#: src/Environments/Application/Web/HttpDispatcher.php:1182
 #, php-format
 msgid "A file is too large: this server accepts files up to %s. Upload a smaller file, or ask the site's administrators to raise the limit (upload_max_filesize)."
 msgstr "Файл слишком большой: этот сервер принимает файлы до %s. Загрузите файл поменьше или попросите администраторов сайта увеличить лимит (upload_max_filesize)."
@@ -1211,6 +1326,10 @@ msgstr "У активного или удалённого в корзину %s �
 #: src/Email/Templates/Purchases/PurchaseRequestMessageEmail.php:47
 msgid "A message about your purchase request."
 msgstr "Сообщение о вашем запросе на покупку."
+
+#: src/Security/RequestController.php:230
+msgid "A new API key was generated. The old key no longer works."
+msgstr "Создан новый API-ключ. Старый ключ больше не работает."
 
 #: src/RESTAPI/Handlers/Licenses.php:653
 msgid "A new download token could not be issued. Your current token is still valid; try again later."
@@ -1316,11 +1435,11 @@ msgstr "Ресурс с таким же уникальным идентифик�
 msgid "A server is already running at %s (process %d)."
 msgstr "Сервер уже запущен по адресу %s (процесс %d)."
 
-#: src/Security/RequestController.php:446
+#: src/Security/RequestController.php:498
 msgid "A service account can only be limited to apps of its owner."
 msgstr "Сервисный аккаунт можно ограничить только приложениями его владельца."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:724
+#: templates/admin/contents/accounts/principals.php:62
 msgid "A service account is a non-human account used by software, an application, server, or automated process to authenticate and access resources."
 msgstr "Сервисный аккаунт — это нечеловеческая учётная запись, которую ПО, приложение, сервер или автоматизированный процесс используют для аутентификации и доступа к ресурсам."
 
@@ -1413,7 +1532,7 @@ msgstr "Документация API: %s"
 msgid "API Key"
 msgstr "API-ключ"
 
-#: assets/js/admin/core.js:1871
+#: assets/js/admin/core.js:1870
 msgid "API Key Generated"
 msgstr "API-ключ создан"
 
@@ -1429,13 +1548,18 @@ msgstr "Регион API"
 msgid "API and retention"
 msgstr "API и хранение"
 
-#: src/Security/Actors/ServiceAccount.php:834
+#: src/Security/Actors/ServiceAccount.php:1034
 msgid "API cannot be verified."
 msgstr "Не удаётся проверить API."
 
 #: themes/default/templates/pages/home.php:13
 msgid "API documentation"
 msgstr "Документация API"
+
+#: templates/admin/contents/accounts/access-control-form.php:252 templates/admin/contents/accounts/index.php:172 templates/admin/contents/accounts/index.php:190 templates/admin/contents/accounts/principals.php:228
+#: templates/admin/contents/accounts/principals.php:280
+msgid "API key"
+msgstr "API-ключ"
 
 #: src/Security/Authentication/ServiceAccountAuthenticator.php:40
 msgid "API key was not provided."
@@ -1545,13 +1669,9 @@ msgstr "Обращения"
 msgid "Account"
 msgstr "Аккаунт"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:792
+#: src/Admin/ContentHandlers/AccessControlPage.php:886
 msgid "Account Name"
 msgstr "Название аккаунта"
-
-#: templates/admin/contents/accounts/index.php:84
-msgid "Account Overview"
-msgstr "Обзор аккаунта"
 
 #: src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:61 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:193
 msgid "Account Type"
@@ -1573,15 +1693,19 @@ msgstr "Способы защиты аккаунта"
 msgid "Account type"
 msgstr "Тип аккаунта"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:1038
+#: src/Admin/ContentHandlers/AccessControlPage.php:1201 templates/admin/contents/accounts/index.php:93
 msgid "Accounts"
 msgstr "Аккаунты"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:922 src/Admin/ContentHandlers/AccessControlPage.php:969
+#: src/Admin/ContentHandlers/AccessControlPage.php:1085 src/Admin/ContentHandlers/AccessControlPage.php:1132
 msgid "Accounts Overview"
 msgstr "Обзор аккаунтов"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:1039
+#: templates/admin/contents/accounts/index.php:307
+msgid "Accounts by status"
+msgstr "Аккаунты по статусу"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:1202
 msgid "Accounts overview"
 msgstr "Обзор аккаунтов"
 
@@ -1593,17 +1717,20 @@ msgstr "Действует как"
 msgid "Action"
 msgstr "Действие"
 
-#: templates/admin/contents/accounts/index.php:148
-msgid "Action Required:"
-msgstr "Требуется действие:"
-
 #: assets/js/globals.js:900
 msgid "Action completed!"
 msgstr "Действие выполнено!"
 
-#: templates/admin/contents/license/view.php:356 templates/admin/contents/options/email/templates.php:101
+#: templates/admin/contents/accounts/index.php:174 templates/admin/contents/accounts/index.php:238 templates/admin/contents/accounts/principals.php:237 templates/admin/contents/license/view.php:356
+#: templates/admin/contents/options/email/templates.php:101
 msgid "Actions"
 msgstr "Действия"
+
+#. translators: %s: member name.
+#: templates/admin/contents/accounts/access-control-form.php:205
+#, php-format
+msgid "Actions for %s"
+msgstr "Действия для %s"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:420
 msgid "Activate"
@@ -1652,7 +1779,7 @@ msgstr "История активаций"
 msgid "Activation not allowed for unissued licenses."
 msgstr "Активация не разрешена для невыданных лицензий."
 
-#: src/Admin/ContentHandlers/ModulesPage.php:402 templates/admin/contents/options/cache/stats.php:72
+#: src/Admin/ContentHandlers/ModulesPage.php:402 templates/admin/contents/accounts/index.php:34 templates/admin/contents/accounts/principals.php:69 templates/admin/contents/options/cache/stats.php:72
 msgid "Active"
 msgstr "Активен"
 
@@ -1707,7 +1834,7 @@ msgid "Adapters"
 msgstr "Адаптеры"
 
 #. translators: %s: kind of image, e.g. icons.
-#: templates/admin/contents/accounts/principals.php:23 themes/default/templates/pages/client/app.php:208
+#: themes/default/templates/pages/client/app.php:208
 #, php-format
 msgid "Add %s"
 msgstr "Добавить %s"
@@ -1729,11 +1856,7 @@ msgstr "Добавить новый артефакт"
 msgid "Add New License"
 msgstr "Добавить новую лицензию"
 
-#: templates/admin/contents/accounts/owners.php:22
-msgid "Add Owner"
-msgstr "Добавить владельца"
-
-#: assets/js/admin/core.js:1437 assets/js/admin/core.js:1443
+#: assets/js/admin/core.js:1436 assets/js/admin/core.js:1442
 msgid "Add Pricing Tier"
 msgstr "Добавить ценовой уровень"
 
@@ -1753,9 +1876,15 @@ msgstr "Добавить артефакт"
 msgid "Add item"
 msgstr "Добавить элемент"
 
-#: templates/admin/contents/accounts/access-control-form.php:234
+#: templates/admin/contents/accounts/access-control-form.php:236
 msgid "Add member"
 msgstr "Добавить участника"
+
+#. translators: %s: organization name.
+#: src/Admin/ContentHandlers/AccessControlPage.php:545
+#, php-format
+msgid "Add member to %s"
+msgstr "Добавить участника в %s"
 
 #: src/Security/Permission/Capability.php:97
 msgid "Add members to organizations"
@@ -1769,13 +1898,25 @@ msgstr "Добавить новый артефакт"
 msgid "Add new license"
 msgstr "Добавить новую лицензию"
 
-#: templates/admin/contents/accounts/access-control-form.php:231
+#: templates/admin/contents/accounts/access-control-form.php:233
 msgid "Add new member to organization"
 msgstr "Добавить нового участника в организацию"
 
 #: templates/admin/contents/license/purchase-request.php:198
 msgid "Add note"
 msgstr "Добавить заметку"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:431 templates/admin/contents/accounts/index.php:113 templates/admin/contents/accounts/principals.php:45
+msgid "Add organization"
+msgstr "Добавить организацию"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:695 templates/admin/contents/accounts/principals.php:53
+msgid "Add owner"
+msgstr "Добавить владельца"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:837 templates/admin/contents/accounts/index.php:110 templates/admin/contents/accounts/index.php:164 templates/admin/contents/accounts/principals.php:61
+msgid "Add service account"
+msgstr "Добавить сервисный аккаунт"
 
 #: src/Environments/Application/Health/SystemHealth.php:1332
 #, php-format
@@ -1785,6 +1926,10 @@ msgstr "Добавьте cron-задание планировщика, пока�
 #: src/Environments/Application/Health/SystemHealth.php:1311
 msgid "Add the scheduler cron job shown in Tools > Background Processing, or use the combined `smliser cron` command."
 msgstr "Добавьте cron-задание планировщика, показанное в «Инструменты > Фоновая обработка», или используйте объединённую команду `smliser cron`."
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:257 templates/admin/contents/accounts/index.php:107 templates/admin/contents/accounts/principals.php:37
+msgid "Add user"
+msgstr "Добавить пользователя"
 
 #: src/Environments/Application/Installation/InstallerPage.php:279
 msgid "Added to the start of every table name, so the database can be shared with other applications. Leave empty for <code>smliser_</code>."
@@ -1851,8 +1996,8 @@ msgstr "Оповещение"
 msgid "Algorithm"
 msgstr "Алгоритм"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/license/logs.php:224 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31
-#: themes/default/templates/pages/documentation.php:21 themes/default/templates/partials/repository/toolbar.php:26
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/accounts/principals.php:183 templates/admin/contents/license/logs.php:224 templates/admin/contents/options/email/templates.php:79
+#: templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21 themes/default/templates/partials/repository/toolbar.php:26
 msgid "All"
 msgstr "Все"
 
@@ -1871,15 +2016,14 @@ msgstr "Присутствуют все (%d)"
 msgid "All %s"
 msgstr "Все %s"
 
-#: templates/admin/contents/accounts/principals.php:62
-#, php-format
-msgid "All %s all will be listed here"
-msgstr "Здесь будут перечислены все %s"
-
 #: templates/admin/contents/license/purchase-requests.php:24
 #, php-format
 msgid "All (%d)"
 msgstr "Все (%d)"
+
+#: templates/admin/contents/accounts/index.php:62
+msgid "All active"
+msgstr "Все активны"
 
 #: src/Email/Templates/Accounts/MfaResetEmail.php:64
 msgid "All active login sessions have been terminated across all your devices."
@@ -1925,10 +2069,6 @@ msgstr "Все сообщения"
 msgid "All releases"
 msgstr "Все релизы"
 
-#: templates/admin/contents/accounts/owners.php:61
-msgid "All resource owners will be listed here"
-msgstr "Здесь будут перечислены все владельцы ресурсов"
-
 #: src/Environments/Application/Health/SystemHealth.php:1051
 msgid "All scheduled tasks last ran without error."
 msgstr "Все запланированные задачи при последнем запуске выполнились без ошибок."
@@ -1937,7 +2077,7 @@ msgstr "Все запланированные задачи при последн
 msgid "All sitemaps"
 msgstr "Все карты сайта"
 
-#: themes/default/templates/pages/client/app-licenses.php:42 themes/default/templates/pages/client/licenses.php:43
+#: templates/admin/contents/accounts/principals.php:159 themes/default/templates/pages/client/app-licenses.php:42 themes/default/templates/pages/client/licenses.php:43
 msgid "All statuses"
 msgstr "Все статусы"
 
@@ -2082,7 +2222,7 @@ msgstr "Приглашение отправляется на %s. Оно дейс
 msgid "An organization administrator answers this offer."
 msgstr "На это предложение отвечает администратор организации."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:304
+#: templates/admin/contents/accounts/principals.php:46
 msgid "An organization is an account that represents a group, business, or other entity under which users, service accounts, resources, and access policies can be managed collectively."
 msgstr "Организация — это аккаунт, представляющий группу, компанию или иную структуру, в рамках которой можно совместно управлять пользователями, сервисными аккаунтами, ресурсами и политиками доступа."
 
@@ -2090,7 +2230,7 @@ msgstr "Организация — это аккаунт, представляю
 msgid "An organization, by its slug"
 msgstr "Организация — по её slug"
 
-#: assets/js/admin/core.js:1094 assets/js/admin/core.js:1572 assets/js/admin/core.js:1644 assets/js/globals.js:334
+#: assets/js/admin/core.js:1094 assets/js/admin/core.js:1571 assets/js/admin/core.js:1643 assets/js/globals.js:334
 msgid "An unexpected error occurred"
 msgstr "Произошла непредвиденная ошибка"
 
@@ -2114,7 +2254,7 @@ msgstr "При обработке произошла непредвиденна�
 msgid "An unexpected server error occurred while processing the request."
 msgstr "При обработке запроса произошла непредвиденная ошибка сервера."
 
-#: assets/js/admin/core.js:1632 assets/js/admin/core.js:1788
+#: assets/js/admin/core.js:1631 assets/js/admin/core.js:1787
 msgid "An unknown error occurred."
 msgstr "Произошла неизвестная ошибка."
 
@@ -2358,8 +2498,8 @@ msgstr "Требуется имя автора приложения."
 msgid "Application name is required."
 msgstr "Требуется название приложения."
 
-#: templates/admin/contents/broadcasts/index.php:38 templates/admin/contents/license/index.php:63 templates/admin/contents/license/logs.php:217 templates/admin/contents/repository/index.php:131
-#: assets/js/admin/maintenance.js:49
+#: templates/admin/contents/accounts/principals.php:176 templates/admin/contents/broadcasts/index.php:38 templates/admin/contents/license/index.php:63 templates/admin/contents/license/logs.php:217
+#: templates/admin/contents/repository/index.php:131 assets/js/admin/maintenance.js:49
 msgid "Apply"
 msgstr "Применить"
 
@@ -2414,11 +2554,16 @@ msgstr "Приложения, знающие только старый ключ,
 msgid "Apps that trust only the current key refuse every package signed with a new one. Publish the new public key first, give developers time to ship app updates that trust both keys, and only then switch."
 msgstr "Приложения, доверяющие только текущему ключу, отклоняют любой пакет, подписанный новым. Сначала опубликуйте новый открытый ключ, дайте разработчикам время выпустить обновления, доверяющие обоим ключам, и только потом переключайтесь."
 
+#: assets/js/admin/core.js:1940
+#, javascript-format
+msgid "Apps that use the key of \"%s\" will no longer be able to sign in. You can generate a new key later."
+msgstr "Приложения, использующие ключ «%s», больше не смогут войти. Новый ключ можно создать позже."
+
 #: themes/default/templates/pages/client/apps.php:50
 msgid "Apps uploaded for this account appear here."
 msgstr "Здесь появятся приложения, загруженные для этого аккаунта."
 
-#: assets/js/admin/core.js:1291
+#: assets/js/admin/core.js:1290
 msgid "Are you sure to delete"
 msgstr "Вы уверены, что хотите удалить"
 
@@ -2432,7 +2577,7 @@ msgstr "Вы уверены, что хотите удалить  %s?"
 msgid "Are you sure you want to delete %s? This action cannot be reversed."
 msgstr "Вы уверены, что хотите удалить %s? Это действие нельзя отменить."
 
-#: assets/js/admin/core.js:1505
+#: assets/js/admin/core.js:1504
 #, javascript-format
 msgid "Are you sure you want to delete tier \"%s\"?"
 msgstr "Вы уверены, что хотите удалить уровень «%s»?"
@@ -2441,7 +2586,7 @@ msgstr "Вы уверены, что хотите удалить уровень �
 msgid "Are you sure you want to logout?"
 msgstr "Вы уверены, что хотите выйти?"
 
-#: assets/js/admin/core.js:2000
+#: assets/js/admin/core.js:2063
 msgid "Are you sure you want to remove the selected member from this organization?"
 msgstr "Вы уверены, что хотите удалить выбранного участника из этой организации?"
 
@@ -2449,7 +2594,7 @@ msgstr "Вы уверены, что хотите удалить выбранно
 msgid "Are you sure you want to remove this domain?"
 msgstr "Вы уверены, что хотите удалить этот домен?"
 
-#: assets/js/admin/core.js:2210
+#: assets/js/admin/core.js:2273
 msgid "Are you sure you want to reset the cache adapter to default settings?"
 msgstr "Вы уверены, что хотите сбросить адаптер кэша к настройкам по умолчанию?"
 
@@ -2745,7 +2890,7 @@ msgstr "Доступные маршруты REST API, сгруппированн
 msgid "Avatar"
 msgstr "Аватар"
 
-#: templates/admin/contents/accounts/access-control-form.php:84
+#: templates/admin/contents/accounts/access-control-form.php:85
 msgid "Avatar actions"
 msgstr "Действия с аватаром"
 
@@ -2785,6 +2930,10 @@ msgstr "Назад к лицензиям"
 #: themes/default/templates/pages/auth/forgot-password.php:25 themes/default/templates/pages/auth/reset-password.php:41
 msgid "Back to sign in"
 msgstr "Назад ко входу"
+
+#: templates/admin/contents/accounts/access-control-form.php:47
+msgid "Back to the list"
+msgstr "Назад к списку"
 
 #: templates/admin/contents/options/email/editor.php:202 templates/admin/contents/options/email/editor.php:236 templates/admin/contents/options/email/editor.php:304
 msgid "Background"
@@ -3063,7 +3212,7 @@ msgstr "Отменить передачу"
 msgid "Cancelled On"
 msgstr "Отменено"
 
-#: src/Security/RequestController.php:263
+#: src/Security/RequestController.php:315
 msgid "Cannot reuse old password, please use new ones."
 msgstr "Нельзя повторно использовать старый пароль, используйте новый."
 
@@ -3364,6 +3513,10 @@ msgstr "Выберите пакет темы (.zip) для загрузки."
 msgid "Choose what to do with the license."
 msgstr "Выберите, что сделать с лицензией."
 
+#: src/Security/RequestController.php:206
+msgid "Choose whether to regenerate or revoke the API key."
+msgstr "Выберите, создать ли API-ключ заново или отозвать его."
+
 #: src/HostedApps/Transfers/AppTransferService.php:495
 msgid "Choose whether to transfer the app to a person or an organization."
 msgstr "Выберите, кому передать приложение: человеку или организации."
@@ -3388,7 +3541,7 @@ msgstr "Очистка приложений в корзине"
 msgid "Cleans the HTML of rich text, such as app descriptions and emails."
 msgstr "Очищает HTML форматированного текста, например описаний приложений и писем."
 
-#: templates/admin/contents/accounts/access-control-form.php:101 templates/admin/contents/repository/uploader.php:58 themes/default/templates/pages/client/app-licenses.php:55 assets/js/admin/apps-uploader.js:1495
+#: templates/admin/contents/accounts/access-control-form.php:102 templates/admin/contents/repository/uploader.php:58 themes/default/templates/pages/client/app-licenses.php:55 assets/js/admin/apps-uploader.js:1495
 msgid "Clear"
 msgstr "Очистить"
 
@@ -3400,11 +3553,12 @@ msgstr "Очистить ссылки на загрузку приложений
 msgid "Clear date"
 msgstr "Очистить дату"
 
-#: templates/admin/contents/license/logs.php:152 templates/admin/contents/license/logs.php:248 themes/default/templates/pages/client/licenses.php:62
+#: templates/admin/contents/accounts/principals.php:143 templates/admin/contents/accounts/principals.php:214 templates/admin/contents/license/logs.php:152 templates/admin/contents/license/logs.php:248
+#: themes/default/templates/pages/client/licenses.php:62
 msgid "Clear filters"
 msgstr "Сбросить фильтры"
 
-#: templates/admin/contents/accounts/access-control-form.php:98
+#: templates/admin/contents/accounts/access-control-form.php:99
 msgid "Clear selected avatar image"
 msgstr "Убрать выбранное изображение аватара"
 
@@ -3613,11 +3767,11 @@ msgstr "Подтвердить"
 msgid "Confirm Action"
 msgstr "Подтвердите действие"
 
-#: assets/js/admin/core.js:2001
+#: assets/js/admin/core.js:2064
 msgid "Confirm Member Removal"
 msgstr "Подтвердите удаление участника"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:211
+#: src/Admin/ContentHandlers/AccessControlPage.php:330
 msgid "Confirm Password"
 msgstr "Подтверждение пароля"
 
@@ -3625,7 +3779,7 @@ msgstr "Подтверждение пароля"
 msgid "Confirm new email address"
 msgstr "Подтвердить новый адрес электронной почты"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:220
+#: src/Admin/ContentHandlers/AccessControlPage.php:339
 msgid "Confirm passowrd"
 msgstr "Подтверждение пароля"
 
@@ -4115,6 +4269,7 @@ msgstr "Создайте учётную запись администратор�
 msgid "Create your administrator account. You will use it to sign in and manage everything else, including other users."
 msgstr "Создайте учётную запись администратора. Вы будете входить с ней и управлять всем остальным, включая других пользователей."
 
+#: templates/admin/contents/accounts/index.php:237 templates/admin/contents/accounts/index.php:257 templates/admin/contents/accounts/principals.php:235 templates/admin/contents/accounts/principals.php:299
 #: templates/admin/contents/license/view.php:527 templates/admin/contents/repository/view.php:440 templates/admin/contents/system/queues.php:140
 msgid "Created"
 msgstr "Создано"
@@ -4154,11 +4309,11 @@ msgstr "URL cron (внешний сервис)"
 msgid "Current app.json"
 msgstr "Текущий app.json"
 
-#: templates/admin/contents/accounts/access-control-form.php:124
+#: templates/admin/contents/accounts/access-control-form.php:125
 msgid "Current avatar"
 msgstr "Текущий аватар"
 
-#: templates/admin/contents/accounts/access-control-form.php:130
+#: templates/admin/contents/accounts/access-control-form.php:131
 msgid "Current avatar image"
 msgstr "Текущее изображение аватара"
 
@@ -4201,8 +4356,8 @@ msgstr "Панель управления"
 msgid "Dashboard theme"
 msgstr "Тема панели управления"
 
-#: templates/admin/contents/accounts/index.php:118
-msgid "Data Integrity"
+#: templates/admin/contents/accounts/index.php:331
+msgid "Data integrity"
 msgstr "Целостность данных"
 
 #: src/Environments/Application/Installation/InstallerPage.php:68
@@ -4302,10 +4457,6 @@ msgstr "Дата"
 #: src/Email/Templates/Monetization/PaymentFailedEmail.php:104 src/Email/Templates/Monetization/PaymentFailedEmail.php:232
 msgid "Date Attempted"
 msgstr "Дата попытки"
-
-#: templates/admin/contents/accounts/principals.php:53
-msgid "Date Created"
-msgstr "Дата создания"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:450
 msgid "Date and time"
@@ -4446,12 +4597,18 @@ msgstr "По умолчанию: %1$s и %2$s."
 msgid "Defines whether this repository operates in production, staging, or development mode."
 msgstr "Определяет, работает ли этот репозиторий в режиме production, staging или разработки."
 
-#: templates/admin/contents/accounts/access-control-form.php:218 templates/admin/contents/accounts/owners.php:70 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:61
-#: templates/admin/contents/license/purchase-request.php:201 templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:187
-#: themes/default/templates/pages/client/app.php:190 themes/default/templates/pages/client/app.php:244 themes/default/templates/pages/client/app.php:247 themes/default/templates/pages/client/organization.php:179
-#: assets/js/admin/apps-uploader.js:1232 assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
+#: templates/admin/contents/accounts/access-control-form.php:220 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:61 templates/admin/contents/license/purchase-request.php:201
+#: templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:187 themes/default/templates/pages/client/app.php:190
+#: themes/default/templates/pages/client/app.php:244 themes/default/templates/pages/client/app.php:247 themes/default/templates/pages/client/organization.php:179 assets/js/admin/apps-uploader.js:1232
+#: assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
 msgid "Delete"
 msgstr "Удалить"
+
+#. translators: %s: account name.
+#: templates/admin/contents/accounts/principals.php:315 templates/admin/contents/accounts/principals.php:318
+#, php-format
+msgid "Delete %s"
+msgstr "Удалить %s"
 
 #. translators: %s: app name.
 #: themes/default/templates/pages/client/app.php:360
@@ -4494,7 +4651,7 @@ msgstr "Удалить резервную копию"
 msgid "Delete completed jobs older than 7 days?"
 msgstr "Удалить завершённые задания старше 7 дней?"
 
-#: assets/js/admin/core.js:1521 assets/js/admin/core.js:1541
+#: assets/js/admin/core.js:1520 assets/js/admin/core.js:1540
 msgid "Delete failed"
 msgstr "Не удалось удалить"
 
@@ -4594,7 +4751,7 @@ msgstr "Удаление пользователей"
 msgid "Delete your account for good? This cannot be undone."
 msgstr "Удалить учётную запись навсегда? Это действие нельзя отменить."
 
-#: assets/js/admin/core.js:1308
+#: assets/js/admin/core.js:1307
 msgid "Deleted"
 msgstr "Удалено"
 
@@ -4667,7 +4824,7 @@ msgstr "Демо-плагин — на год"
 msgid "Deprecated"
 msgstr "Устарело"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:853 src/Email/Templates/Monetization/PaymentFailedEmail.php:105 src/Email/Templates/Monetization/PaymentFailedEmail.php:233 src/Email/Templates/Monetization/PaymentReceivedEmail.php:83
+#: src/Admin/ContentHandlers/AccessControlPage.php:947 src/Email/Templates/Monetization/PaymentFailedEmail.php:105 src/Email/Templates/Monetization/PaymentFailedEmail.php:233 src/Email/Templates/Monetization/PaymentReceivedEmail.php:83
 #: src/Email/Templates/Monetization/PaymentReceivedEmail.php:214 templates/admin/contents/options/email/templates.php:99 assets/js/admin/modules.js:996
 msgid "Description"
 msgstr "Описание"
@@ -4680,7 +4837,7 @@ msgstr "Описание:"
 msgid "Designated contact email for server, infrastructure, or application hosting-related issues and notifications."
 msgstr "Контактный адрес для вопросов и уведомлений, связанных с сервером, инфраструктурой или хостингом приложения."
 
-#: assets/js/admin/core.js:2244
+#: assets/js/admin/core.js:2307
 msgid "Detail"
 msgstr "Подробности"
 
@@ -4724,7 +4881,7 @@ msgid "Directory traversal sequences are not allowed."
 msgstr "Последовательности обхода каталогов не допускаются."
 
 #: src/Admin/ContentHandlers/ModulesPage.php:262 src/Admin/ContentHandlers/ModulesPage.php:489 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139
-#: assets/js/admin/core.js:2112 assets/js/admin/email-editor.js:985
+#: assets/js/admin/core.js:2175 assets/js/admin/email-editor.js:985
 msgid "Disable"
 msgstr "Отключить"
 
@@ -4754,12 +4911,12 @@ msgstr "Отключите или переустановите это расши
 msgid "Disable the broken extension \"%s\"?"
 msgstr "Отключить неисправное расширение «%s»?"
 
-#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2113
+#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2176
 msgid "Disable this template"
 msgstr "Отключить этот шаблон"
 
-#: src/Admin/ContentHandlers/ModulesPage.php:467 templates/admin/contents/options/email/editor.php:93 templates/admin/contents/options/email/templates.php:125 assets/js/admin/core.js:2116
-#: assets/js/admin/email-editor.js:993
+#: src/Admin/ContentHandlers/ModulesPage.php:467 templates/admin/contents/accounts/index.php:36 templates/admin/contents/accounts/principals.php:71 templates/admin/contents/options/email/editor.php:93
+#: templates/admin/contents/options/email/templates.php:125 assets/js/admin/core.js:2179 assets/js/admin/email-editor.js:993
 msgid "Disabled"
 msgstr "Отключено"
 
@@ -4844,7 +5001,7 @@ msgstr "Скачать .txt"
 msgid "Download Growth"
 msgstr "Рост загрузок"
 
-#: assets/js/admin/core.js:1849
+#: assets/js/admin/core.js:1848
 msgid "Download Key"
 msgstr "Скачать ключ"
 
@@ -5077,9 +5234,9 @@ msgstr "Каждый код действует один раз. Они боль�
 msgid "Each runner records its last run. This list refreshes every 30 seconds while the page is open."
 msgstr "Каждый исполнитель записывает свой последний запуск. Список обновляется каждые 30 секунд, пока страница открыта."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:761 templates/admin/contents/accounts/access-control-form.php:210 templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54
-#: templates/admin/contents/license/view.php:231 templates/admin/contents/repository/monetization.php:126 templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155
-#: assets/js/admin/apps-uploader.js:1226
+#: src/Admin/ContentHandlers/RepositoryPage.php:761 templates/admin/contents/accounts/access-control-form.php:212 templates/admin/contents/accounts/index.php:262 templates/admin/contents/accounts/principals.php:305
+#: templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54 templates/admin/contents/license/view.php:231 templates/admin/contents/repository/monetization.php:126
+#: templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155 assets/js/admin/apps-uploader.js:1226
 msgid "Edit"
 msgstr "Изменить"
 
@@ -5113,7 +5270,7 @@ msgstr "Изменить лицензию"
 msgid "Edit Message"
 msgstr "Изменить сообщение"
 
-#: assets/js/admin/core.js:1443
+#: assets/js/admin/core.js:1442
 msgid "Edit Pricing Tier"
 msgstr "Изменить ценовой уровень"
 
@@ -5144,9 +5301,31 @@ msgstr "Изменить артефакт"
 msgid "Edit license"
 msgstr "Изменить лицензию"
 
+#. translators: %s: organization name.
+#: src/Admin/ContentHandlers/AccessControlPage.php:543
+#, php-format
+msgid "Edit member of %s"
+msgstr "Изменить участника %s"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:431
+msgid "Edit organization"
+msgstr "Изменить организацию"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:695
+msgid "Edit owner"
+msgstr "Изменить владельца"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:837
+msgid "Edit service account"
+msgstr "Изменить сервисный аккаунт"
+
 #: themes/default/templates/pages/client/app.php:151
 msgid "Edit the app's manifest. Its name, slug and version come from the app: change the name above and the version with a new package."
 msgstr "Измените манифест приложения. Название, slug и версия берутся из приложения: название меняется выше, а версия — новым пакетом."
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:257
+msgid "Edit user"
+msgstr "Изменить пользователя"
 
 #: assets/js/admin/json-editor.js:699
 msgid "Edit value"
@@ -5164,7 +5343,7 @@ msgstr "Панель инструментов редактора"
 msgid "Editor view"
 msgstr "Режим редактора"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:180 src/Admin/ContentHandlers/OptionsPage.php:927 templates/admin/contents/license/view.php:500 templates/admin/contents/options/email/index.php:27
+#: src/Admin/ContentHandlers/AccessControlPage.php:299 src/Admin/ContentHandlers/OptionsPage.php:927 templates/admin/contents/license/view.php:500 templates/admin/contents/options/email/index.php:27
 #: themes/default/templates/pages/auth/forgot-password.php:18 themes/default/templates/pages/auth/sign-up.php:30 themes/default/templates/pages/purchase.php:73
 msgid "Email"
 msgstr "Email"
@@ -5289,7 +5468,7 @@ msgstr "Отправляет письма обеим сторонам перед
 msgid "Emails the site administration address when an update is available, installed automatically, or failed."
 msgstr "Отправляет письмо на административный адрес сайта, когда обновление доступно, установлено автоматически или завершилось ошибкой."
 
-#: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139 assets/js/admin/core.js:2112
+#: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139 assets/js/admin/core.js:2175
 #: assets/js/admin/email-editor.js:985
 msgid "Enable"
 msgstr "Включить"
@@ -5320,12 +5499,12 @@ msgstr "Сначала включите расширение «%s»: оно ну
 msgid "Enable this extension after installing? It loads from the next request on."
 msgstr "Включить это расширение после установки? Оно загружается со следующего запроса."
 
-#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2113
+#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2176
 msgid "Enable this template"
 msgstr "Включить этот шаблон"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:465 templates/admin/contents/options/email/editor.php:93 templates/admin/contents/options/email/templates.php:125 themes/default/templates/pages/client/security.php:97
-#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:2116 assets/js/admin/email-editor.js:993
+#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:2179 assets/js/admin/email-editor.js:993
 msgid "Enabled"
 msgstr "Включено"
 
@@ -5381,15 +5560,15 @@ msgstr "Введите действительный адрес электрон�
 msgid "Enter both the license key and the service ID."
 msgstr "Введите и ключ лицензии, и ID сервиса."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:861
+#: src/Admin/ContentHandlers/AccessControlPage.php:955
 msgid "Enter description"
 msgstr "Введите описание"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:189
+#: src/Admin/ContentHandlers/AccessControlPage.php:308
 msgid "Enter email address"
 msgstr "Введите адрес электронной почты"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:173 src/Admin/ContentHandlers/AccessControlPage.php:358
+#: src/Admin/ContentHandlers/AccessControlPage.php:292 src/Admin/ContentHandlers/AccessControlPage.php:466
 msgid "Enter full name"
 msgstr "Введите полное имя"
 
@@ -5417,15 +5596,15 @@ msgstr "Введите новое имя свойства:"
 msgid "Enter or paste JSON here…"
 msgstr "Введите или вставьте JSON сюда…"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:376
+#: src/Admin/ContentHandlers/AccessControlPage.php:484
 msgid "Enter organization slug"
 msgstr "Введите ярлык организации"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:651
+#: src/Admin/ContentHandlers/AccessControlPage.php:757
 msgid "Enter owner name"
 msgstr "Введите имя владельца"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:204
+#: src/Admin/ContentHandlers/AccessControlPage.php:323
 msgid "Enter password"
 msgstr "Введите пароль"
 
@@ -5433,7 +5612,7 @@ msgstr "Введите пароль"
 msgid "Enter property name:"
 msgstr "Введите имя свойства:"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:801
+#: src/Admin/ContentHandlers/AccessControlPage.php:895
 msgid "Enter rest api credential name"
 msgstr "Введите имя учётных данных REST API"
 
@@ -5519,7 +5698,7 @@ msgstr "Режим окружения"
 msgid "Error"
 msgstr "Ошибка"
 
-#: assets/js/admin/core.js:2121
+#: assets/js/admin/core.js:2184
 msgid "Error Occurred"
 msgstr "Произошла ошибка"
 
@@ -5571,6 +5750,14 @@ msgstr "Каждые %d ч"
 #, php-format
 msgid "Every %d minutes"
 msgstr "Каждые %d мин"
+
+#: templates/admin/contents/accounts/index.php:138
+msgid "Every account can sign in, every service account has a key in use, and no record points to a deleted account."
+msgstr "Все аккаунты могут войти, у каждого сервисного аккаунта есть используемый ключ, и ни одна запись не ссылается на удалённый аккаунт."
+
+#: templates/admin/contents/accounts/index.php:69
+msgid "Every account has a key"
+msgstr "У каждого аккаунта есть ключ"
 
 #: themes/default/templates/pages/signing-key.php:54
 msgid "Every app package this site serves is signed with the private half of this key, which only this site has. An app that knows the public key can check, before it installs an update, that the package came from this site and was not changed on the way."
@@ -5975,7 +6162,7 @@ msgstr "Фильтр по событию"
 msgid "Filter by group"
 msgstr "Фильтр по группе"
 
-#: themes/default/templates/pages/client/apps.php:33
+#: templates/admin/contents/accounts/principals.php:180 themes/default/templates/pages/client/apps.php:33
 msgid "Filter by status"
 msgstr "Фильтр по статусу"
 
@@ -5983,7 +6170,7 @@ msgstr "Фильтр по статусу"
 msgid "Filter by type"
 msgstr "Фильтр по типу"
 
-#: templates/admin/contents/license/logs.php:149
+#: templates/admin/contents/accounts/principals.php:140 templates/admin/contents/license/logs.php:149
 msgid "Filters"
 msgstr "Фильтры"
 
@@ -6015,6 +6202,10 @@ msgstr "Fish загружает его автоматически из ~/.config
 #: assets/js/admin/purchase-review.js:188
 msgid "Fit width"
 msgstr "По ширине"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:226
+msgid "Fix"
+msgstr "Исправить"
 
 #: src/Environments/Application/Health/SystemHealth.php:1410
 msgid "Fix the problems listed; security releases cannot be installed until then. The Updates page shows the same list."
@@ -6065,6 +6256,11 @@ msgstr "Для хостинга без cron. Бесплатный сервис, 
 msgid "For shared hosting with a \"Cron Jobs\" page (cPanel, Plesk, DirectAdmin). One cron job runs the due tasks and then the queued jobs, every minute or every 5 minutes."
 msgstr "Для виртуального хостинга со страницей «Cron-задания» (cPanel, Plesk, DirectAdmin). Одно cron-задание выполняет назревшие задачи, а затем задания из очереди — каждую минуту или каждые 5 минут."
 
+#: assets/js/admin/core.js:1847
+#, javascript-format
+msgid "For: %s"
+msgstr "Для: %s"
+
 #: src/Exceptions/FileRequestException.php:117 src/Exceptions/RequestException.php:102
 msgid "Forbidden"
 msgstr "Доступ запрещён"
@@ -6073,7 +6269,7 @@ msgstr "Доступ запрещён"
 msgid "Forgot your password?"
 msgstr "Забыли пароль?"
 
-#: templates/admin/contents/accounts/access-control-form.php:51
+#: templates/admin/contents/accounts/access-control-form.php:52
 msgid "Form fields"
 msgstr "Поля формы"
 
@@ -6143,7 +6339,7 @@ msgstr "По URL"
 msgid "From the application folder, run the command below. It adds the missing key to the .env file and leaves every value already set untouched:"
 msgstr "В папке приложения выполните команду ниже. Она добавит недостающий ключ в файл .env и не изменит уже заданные значения:"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:164 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:59 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:191 src/Email/Templates/Accounts/WelcomeEmail.php:65
+#: src/Admin/ContentHandlers/AccessControlPage.php:283 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:59 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:191 src/Email/Templates/Accounts/WelcomeEmail.php:65
 #: src/Email/Templates/Accounts/WelcomeEmail.php:154
 msgid "Full Name"
 msgstr "Полное имя"
@@ -6201,7 +6397,7 @@ msgstr "Создать токен загрузки"
 msgid "Generate Download Token for %s"
 msgstr "Создать токен загрузки для %s"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:227
+#: src/Admin/ContentHandlers/AccessControlPage.php:346
 msgid "Generate Password"
 msgstr "Сгенерировать пароль"
 
@@ -6214,6 +6410,14 @@ msgstr "Создать токен"
 #, php-format
 msgid "Generate a key, then replace the value of %s in the .env file with it:"
 msgstr "Сгенерируйте ключ, затем замените им значение %s в файле .env:"
+
+#: assets/js/admin/core.js:1937
+msgid "Generate a new API key"
+msgstr "Создать новый API-ключ"
+
+#: assets/js/admin/core.js:1944
+msgid "Generate key"
+msgstr "Создать ключ"
 
 #: templates/admin/contents/system/diagnostics.php:43 templates/admin/contents/system/health.php:253
 msgid "Generate report"
@@ -6488,7 +6692,7 @@ msgstr "Я принимаю %1$s и %2$s."
 msgid "I understand that the license stops working on every site until the app's owner or an administrator reactivates it."
 msgstr "Я понимаю, что лицензия перестанет работать на всех сайтах, пока владелец приложения или администратор не активирует её снова."
 
-#: templates/admin/contents/accounts/owners.php:52 templates/admin/contents/accounts/principals.php:50 templates/admin/contents/system/queues.php:134
+#: templates/admin/contents/system/queues.php:134
 msgid "ID"
 msgstr "ID"
 
@@ -6519,7 +6723,11 @@ msgstr "Значок, который показывается на вкладк�
 msgid "Icons"
 msgstr "Значки"
 
-#: assets/js/admin/core.js:1845
+#: templates/admin/contents/accounts/access-control-form.php:271
+msgid "Identifier"
+msgstr "Идентификатор"
+
+#: assets/js/admin/core.js:1844
 msgid "Identifier: "
 msgstr "Идентификатор: "
 
@@ -6858,6 +7066,10 @@ msgstr "Включает"
 msgid "Incorrect Password"
 msgstr "Неверный пароль"
 
+#: templates/admin/contents/accounts/principals.php:292
+msgid "Individual"
+msgstr "Частное лицо"
+
 #: templates/admin/contents/options/email/editor.php:393
 msgid "Info"
 msgstr "Информация"
@@ -6983,11 +7195,11 @@ msgstr "Внутренний метод сохранения для «%s» не 
 msgid "Internal server error: The file exists but cannot be opened or read by the server."
 msgstr "Внутренняя ошибка сервера: файл существует, но сервер не может открыть или прочитать его."
 
-#: src/Security/Actors/ServiceAccount.php:805
+#: src/Security/Actors/ServiceAccount.php:1005
 msgid "Invalid API key payload"
 msgstr "Недопустимые данные API-ключа"
 
-#: src/Security/Actors/ServiceAccount.php:794
+#: src/Security/Actors/ServiceAccount.php:994
 msgid "Invalid API key signature"
 msgstr "Недопустимая подпись API-ключа"
 
@@ -7043,7 +7255,7 @@ msgstr "Недопустимый синтаксис"
 msgid "Invalid URL provided."
 msgstr "Указан недопустимый URL."
 
-#: src/Security/Actors/ServiceAccount.php:817
+#: src/Security/Actors/ServiceAccount.php:1017
 msgid "Invalid api key credentials."
 msgstr "Недопустимые учётные данные API-ключа."
 
@@ -7162,11 +7374,19 @@ msgstr "Приглашение пользователей"
 msgid "Invited %s, valid until %s"
 msgstr "Приглашён %s, действительно до %s"
 
+#: templates/admin/contents/accounts/access-control-form.php:283 templates/admin/contents/accounts/index.php:202 templates/admin/contents/accounts/principals.php:308
+msgid "Issue key"
+msgstr "Выдать ключ"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:144
+msgid "Issue keys"
+msgstr "Выдать ключи"
+
 #: src/Security/Permission/Capability.php:58
 msgid "Issue licenses"
 msgstr "Выдача лицензий"
 
-#: themes/default/templates/pages/client/license.php:87
+#: templates/admin/contents/accounts/access-control-form.php:255 templates/admin/contents/accounts/index.php:192 templates/admin/contents/accounts/principals.php:282 themes/default/templates/pages/client/license.php:87
 msgid "Issued"
 msgstr "Выдана"
 
@@ -7299,9 +7519,26 @@ msgstr "Префикс ключа"
 msgid "Key and service"
 msgstr "Ключ и сервис"
 
-#: templates/admin/contents/license/view.php:236 templates/admin/contents/repository/view.php:160
+#: templates/admin/contents/accounts/index.php:118 templates/admin/contents/license/view.php:236 templates/admin/contents/repository/view.php:160
 msgid "Key figures"
 msgstr "Основные показатели"
+
+#: templates/admin/contents/accounts/principals.php:82
+msgid "Key never used"
+msgstr "Ключ не использовался"
+
+#. translators: %d: number of days.
+#: templates/admin/contents/accounts/principals.php:84
+#, php-format
+msgid "Key unused for %d day"
+msgid_plural "Key unused for %d days"
+msgstr[0] "Ключ не используется %d день"
+msgstr[1] "Ключ не используется %d дня"
+msgstr[2] "Ключ не используется %d дней"
+
+#: templates/admin/contents/accounts/index.php:282
+msgid "Keys issued"
+msgstr "Выдано ключей"
 
 #: templates/admin/contents/system/index.php:52 assets/js/admin/email-editor.js:724
 msgid "Label"
@@ -7347,6 +7584,10 @@ msgstr "Последние 30 дней против 30 предыдущих"
 msgid "Last 30 days, by day (UTC)"
 msgstr "Последние 30 дней, по дням (UTC)"
 
+#: templates/admin/contents/accounts/index.php:299
+msgid "Last API sign-in"
+msgstr "Последний вход в API"
+
 #: templates/admin/contents/system/index.php:53
 msgid "Last Ran"
 msgstr "Последний запуск"
@@ -7355,7 +7596,7 @@ msgstr "Последний запуск"
 msgid "Last Update Attempt"
 msgstr "Последняя попытка обновления"
 
-#: templates/admin/contents/accounts/principals.php:54 templates/admin/contents/repository/index.php:150 templates/admin/contents/repository/search.php:51
+#: templates/admin/contents/repository/index.php:150 templates/admin/contents/repository/search.php:51
 msgid "Last Updated"
 msgstr "Последнее обновление"
 
@@ -7388,6 +7629,11 @@ msgstr "Последняя постановка в очередь %s, %s"
 #: templates/admin/contents/system/updates.php:267
 msgid "Last update"
 msgstr "Последнее обновление"
+
+#: templates/admin/contents/accounts/access-control-form.php:275 templates/admin/contents/accounts/index.php:173 templates/admin/contents/accounts/index.php:197 templates/admin/contents/accounts/principals.php:229
+#: templates/admin/contents/accounts/principals.php:287
+msgid "Last used"
+msgstr "Последнее использование"
 
 #: templates/admin/contents/license/view.php:261
 msgid "Last verified"
@@ -7755,7 +8001,7 @@ msgstr "Бессрочная лицензия"
 msgid "Light or dark colors for the admin and client dashboards. System follows your device's setting."
 msgstr "Светлые или тёмные цвета для панелей администратора и клиента. «Системная» следует настройке вашего устройства."
 
-#: templates/admin/contents/accounts/access-control-form.php:249
+#: templates/admin/contents/accounts/access-control-form.php:299
 msgid "Limit the API key to apps"
 msgstr "Ограничить API-ключ приложениями"
 
@@ -7906,7 +8152,7 @@ msgstr "Создать новую обходную ссылку? Прежние 
 msgid "Make sure the scheduler runs (see \"Scheduler\"), or use \"Check now\" on the Updates page."
 msgstr "Убедитесь, что планировщик работает (см. «Планировщик»), или нажмите «Проверить сейчас» на странице «Обновления»."
 
-#: src/Security/Actors/ServiceAccount.php:781
+#: src/Security/Actors/ServiceAccount.php:981
 msgid "Malformed API key"
 msgstr "Некорректный API-ключ"
 
@@ -7926,7 +8172,7 @@ msgstr "Некорректный токен загрузки."
 msgid "Manage"
 msgstr "Управлять"
 
-#: templates/admin/contents/accounts/access-control-form.php:294
+#: templates/admin/contents/accounts/access-control-form.php:344
 msgid "Manage Roles & Permissions"
 msgstr "Управление ролями и правами"
 
@@ -7947,10 +8193,6 @@ msgstr "Управление артефактами"
 #, php-format
 msgid "Manage other distributable artifacts for this %s <a href=\"%s\">here</a>"
 msgstr "Управлять другими распространяемыми артефактами этого %s <a href=\"%s\">можно здесь</a>"
-
-#: src/Admin/ContentHandlers/AccessControlPage.php:119
-msgid "Manage users"
-msgstr "Управление пользователями"
 
 #: templates/admin/contents/repository/view.php:501
 msgid "Manifest"
@@ -8033,41 +8275,45 @@ msgstr "Максимальный размер файла кэша. При его
 msgid "Measure"
 msgstr "Показатель"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:503
+#: src/Admin/ContentHandlers/AccessControlPage.php:615
 msgid "Member"
 msgstr "Участник"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:512
+#: src/Admin/ContentHandlers/AccessControlPage.php:624
 msgid "Member Name"
 msgstr "Имя участника"
 
-#: templates/admin/contents/accounts/access-control-form.php:193
+#: templates/admin/contents/accounts/access-control-form.php:194
 msgid "Member Since:"
 msgstr "Участник с:"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:530
+#: src/Admin/ContentHandlers/AccessControlPage.php:642
 msgid "Member Status"
 msgstr "Статус участника"
 
-#: templates/admin/contents/accounts/access-control-form.php:168
+#: templates/admin/contents/accounts/access-control-form.php:169
 msgid "Member avatar"
 msgstr "Аватар участника"
 
-#: templates/admin/contents/accounts/access-control-form.php:183
+#: templates/admin/contents/accounts/access-control-form.php:184
 msgid "Member details"
 msgstr "Сведения об участнике"
 
-#: src/Security/RequestController.php:569
+#: src/Security/RequestController.php:621
 msgid "Member must have a valid role."
 msgstr "У участника должна быть действительная роль."
 
-#: src/Security/RequestController.php:625
+#: src/Security/RequestController.php:677
 msgid "Member saved successfully."
 msgstr "Участник успешно сохранён."
 
 #: themes/default/templates/pages/client/organization.php:25
 msgid "Members"
 msgstr "Участники"
+
+#: templates/admin/contents/accounts/index.php:349
+msgid "Members who were deleted"
+msgstr "Удалённые участники"
 
 #: src/Cache/CacheClientTranslations.php:87
 msgid "Memcached server hostname or IP address."
@@ -8093,7 +8339,7 @@ msgstr "ID сообщения"
 msgid "Message Stream"
 msgstr "Поток сообщений"
 
-#: assets/js/admin/core.js:1758
+#: assets/js/admin/core.js:1757
 msgid "Message body cannot be empty."
 msgstr "Текст сообщения не может быть пустым."
 
@@ -8113,7 +8359,7 @@ msgstr "Сообщение опубликовано."
 msgid "Message has been updated."
 msgstr "Сообщение обновлено."
 
-#: assets/js/admin/core.js:1791
+#: assets/js/admin/core.js:1790
 msgid "Message saved successfully"
 msgstr "Сообщение успешно сохранено"
 
@@ -8121,7 +8367,7 @@ msgstr "Сообщение успешно сохранено"
 msgid "Message sent with the license"
 msgstr "Сообщение, отправленное вместе с лицензией"
 
-#: assets/js/admin/core.js:1753
+#: assets/js/admin/core.js:1752
 msgid "Message subject is required."
 msgstr "Требуется тема сообщения."
 
@@ -8202,7 +8448,7 @@ msgstr "Отсутствует каталог: %s (%s)"
 msgid "Missing or invalid cache probe token."
 msgstr "Тестовый токен кэша отсутствует или недействителен."
 
-#: src/Security/RequestController.php:829 src/Security/RequestController.php:872
+#: src/Security/RequestController.php:881 src/Security/RequestController.php:924
 msgid "Missing parameter \"search\"."
 msgstr "Отсутствует параметр «search»."
 
@@ -8269,7 +8515,7 @@ msgstr "Монетизация не найдена."
 msgid "Monetization providers"
 msgstr "Провайдеры монетизации"
 
-#: assets/js/admin/core.js:1570
+#: assets/js/admin/core.js:1569
 msgid "Monetization updated"
 msgstr "Монетизация обновлена"
 
@@ -8341,8 +8587,9 @@ msgstr "Мои покупки"
 msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "MySQL, MariaDB, PostgreSQL и SQLite через единый уровень абстракции."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:600 src/ClientDashboard/ContentHandlers/AppsPage.php:357 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
-#: templates/admin/contents/license/view.php:463 themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
+#: src/Admin/ContentHandlers/RepositoryPage.php:600 src/ClientDashboard/ContentHandlers/AppsPage.php:357 templates/admin/contents/accounts/index.php:171 templates/admin/contents/accounts/index.php:235
+#: templates/admin/contents/accounts/principals.php:225 templates/admin/contents/license/view.php:463 themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129
+#: themes/default/templates/pages/client/organizations.php:107
 msgid "Name"
 msgstr "Имя"
 
@@ -8364,6 +8611,22 @@ msgstr "Имя файла кэша (по умолчанию: %s). Буквы, ц
 #: themes/default/templates/pages/purchase.php:68
 msgid "Name on the license"
 msgstr "Имя в лицензии"
+
+#: templates/admin/contents/accounts/principals.php:40
+msgid "Name or email address"
+msgstr "Имя или адрес электронной почты"
+
+#: templates/admin/contents/accounts/principals.php:64
+msgid "Name or identifier"
+msgstr "Имя или идентификатор"
+
+#: templates/admin/contents/accounts/principals.php:48
+msgid "Name or slug"
+msgstr "Название или slug"
+
+#: templates/admin/contents/accounts/principals.php:56
+msgid "Name or type"
+msgstr "Имя или тип"
 
 #: assets/js/admin/repository-browser.js:871
 msgid "Name the artifact as it will be downloaded."
@@ -8399,11 +8662,20 @@ msgstr "Требуется включённое %s"
 msgid "Needs app %s"
 msgstr "Требуется приложение %s"
 
+#: templates/admin/contents/accounts/index.php:132
+msgid "Needs attention"
+msgstr "Требует внимания"
+
+#: templates/admin/contents/accounts/index.php:335
+msgid "Needs fixing"
+msgstr "Нужно исправить"
+
 #: assets/js/globals.js:357
 msgid "Network Error"
 msgstr "Ошибка сети"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/license/view.php:111 templates/admin/contents/license/view.php:159
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/accounts/access-control-form.php:276 templates/admin/contents/accounts/index.php:198
+#: templates/admin/contents/accounts/index.php:300 templates/admin/contents/accounts/principals.php:288 templates/admin/contents/license/view.php:111 templates/admin/contents/license/view.php:159
 #: templates/admin/contents/license/view.php:262 templates/admin/contents/repository/view.php:75
 msgid "Never"
 msgstr "Никогда"
@@ -8415,6 +8687,10 @@ msgstr "Никогда (бессрочно)"
 #: src/Background/BackgroundSetup.php:206
 msgid "Never ran"
 msgstr "Ни разу не запускалось"
+
+#: templates/admin/contents/accounts/index.php:290
+msgid "Never used"
+msgstr "Не использовались"
 
 #: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:153
 msgid "New Application Version Available"
@@ -8499,6 +8775,14 @@ msgstr "Новый запрос на покупку №%d ожидает рас�
 msgid "New version"
 msgstr "Новая версия"
 
+#: templates/admin/contents/accounts/index.php:155
+msgid "Newest service accounts"
+msgstr "Новые сервисные аккаунты"
+
+#: templates/admin/contents/accounts/index.php:222
+msgid "Newest users"
+msgstr "Новые пользователи"
+
 #: src/Email/EmailPreferences.php:107
 msgid "News and messages the site sends to its customers."
 msgstr "Новости и сообщения, которые сайт отправляет своим клиентам."
@@ -8519,7 +8803,7 @@ msgstr "Следующий месяц"
 msgid "Next page"
 msgstr "Следующая страница"
 
-#: src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:1272 assets/js/admin/core.js:1999
+#: src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:2062
 msgid "No"
 msgstr "Нет"
 
@@ -8547,9 +8831,9 @@ msgstr "%s не был загружен."
 msgid "No (PHP command line)"
 msgstr "Нет (командная строка PHP)"
 
-#: templates/admin/contents/accounts/index.php:194
-msgid "No Account Summary Data Available"
-msgstr "Нет данных сводки по аккаунтам"
+#: templates/admin/contents/accounts/principals.php:81
+msgid "No API key"
+msgstr "Без API-ключа"
 
 #: src/Core/Pdf/PdfRasterizer.php:91
 msgid "No PDF renderer is available: install the Imagick extension, Ghostscript or Poppler (pdftoppm)."
@@ -8568,6 +8852,10 @@ msgstr "Не удалось запустить исполняемый файл P
 #: themes/default/templates/pages/auth/sign-in.php:48
 msgid "No account?"
 msgstr "Нет аккаунта?"
+
+#: templates/admin/contents/accounts/principals.php:213
+msgid "No accounts match these filters."
+msgstr "Нет аккаунтов, соответствующих этим фильтрам."
 
 #: src/HostedApps/Transfers/AppTransferService.php:599
 msgid "No active account or organization matches this recipient. Check the email address or organization slug; they need an account here before an app can be transferred to them."
@@ -8794,7 +9082,7 @@ msgstr "Провайдер монетизации не найден"
 msgid "No name"
 msgstr "Без имени"
 
-#: src/Security/Actors/ServiceAccount.php:288
+#: src/Security/Actors/ServiceAccount.php:308
 msgid "No new API key data available."
 msgstr "Нет новых данных API-ключа."
 
@@ -8805,6 +9093,10 @@ msgstr "Пока нет заметок."
 #: themes/default/templates/pages/client/organizations.php:52
 msgid "No organizations yet"
 msgstr "Пока нет организаций"
+
+#: templates/admin/contents/accounts/principals.php:47
+msgid "No organizations yet."
+msgstr "Организаций пока нет."
 
 #: src/HostedApps/AppHealth.php:123
 msgid "No package is stored here: downloads go to the app's custom download URL, which is not checked."
@@ -8822,9 +9114,13 @@ msgstr "Ключи доступа пока не зарегистрированы
 msgid "No pricing tier with this ID is sold by your store."
 msgstr "Ваш магазин не продаёт ценовой уровень с этим ID."
 
-#: templates/admin/contents/repository/monetization.php:84 assets/js/admin/core.js:1537
+#: templates/admin/contents/repository/monetization.php:84 assets/js/admin/core.js:1536
 msgid "No pricing tiers has been set"
 msgstr "Ценовые уровни не заданы"
+
+#: templates/admin/contents/accounts/index.php:333
+msgid "No problems"
+msgstr "Проблем нет"
 
 #: templates/admin/contents/license/view.php:388 assets/js/app-health.js:81
 msgid "No problems found."
@@ -8850,6 +9146,10 @@ msgstr "Для типа приложения «%s» не зарегистрир�
 #: templates/admin/contents/repository/view.php:259
 msgid "No requests for this app in the last 30 days."
 msgstr "Нет запросов к этому приложению за последние 30 дней."
+
+#: templates/admin/contents/accounts/principals.php:55
+msgid "No resource owners yet."
+msgstr "Владельцев ресурсов пока нет."
 
 #: assets/js/admin/core.js:1185
 msgid "No results found"
@@ -8880,6 +9180,14 @@ msgstr "Запланированные задачи не зарегистрир�
 #: src/Server/DevServer.php:445
 msgid "No server is running, so there is no address to restart it at."
 msgstr "Сервер не запущен, поэтому нет адреса для его перезапуска."
+
+#: templates/admin/contents/accounts/principals.php:63
+msgid "No service accounts yet."
+msgstr "Сервисных аккаунтов пока нет."
+
+#: templates/admin/contents/accounts/index.php:163
+msgid "No service accounts yet. Add one to let an app or a server use the REST API."
+msgstr "Сервисных аккаунтов пока нет. Добавьте аккаунт, чтобы приложение или сервер могли использовать REST API."
 
 #: templates/admin/contents/options/monetization/monetization-providers.php:40
 msgid "No settings"
@@ -8952,6 +9260,10 @@ msgstr "На этой установке ещё не выполнялось ни
 msgid "No user account exists."
 msgstr "Учётных записей пользователей нет."
 
+#: templates/admin/contents/accounts/index.php:229 templates/admin/contents/accounts/principals.php:39
+msgid "No users yet."
+msgstr "Пользователей пока нет."
+
 #: src/FileSystem/Repository.php:271
 #, php-format
 msgid "No valid slug can be made from \"%s\"."
@@ -8997,7 +9309,7 @@ msgstr "Пока нет."
 msgid "None. Every app type can be uploaded without a key."
 msgstr "Нет. Любой тип приложения можно загружать без ключа."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1285
+#: src/Environments/Application/Web/HttpDispatcher.php:1291
 msgid "Not Allowed"
 msgstr "Не разрешено"
 
@@ -9039,7 +9351,7 @@ msgstr "Не проверяется из командной строки; отк
 msgid "Not enabled"
 msgstr "Не включено"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1286 themes/default/templates/pages/client/not-found.php:14
+#: src/Environments/Application/Web/HttpDispatcher.php:1292 themes/default/templates/pages/client/not-found.php:14
 msgid "Not found"
 msgstr "Не найдено"
 
@@ -9127,9 +9439,17 @@ msgstr "Ничего не сохраняется, пока подключени�
 msgid "Nothing is stored for this app yet."
 msgstr "Для этого приложения пока ничего не сохранено."
 
+#: assets/js/admin/core.js:1271
+msgid "Nothing left to show here."
+msgstr "Здесь больше нечего показывать."
+
 #: themes/default/templates/pages/repository/index.php:24 themes/default/templates/pages/repository/type.php:17
 msgid "Nothing matches your search."
 msgstr "Ничего не найдено."
+
+#: templates/admin/contents/accounts/index.php:96
+msgid "Nothing needs attention"
+msgstr "Ничто не требует внимания"
 
 #: templates/admin/contents/system/updates.php:202
 msgid "Nothing on this server blocks an update. A dry run also checks the release itself."
@@ -9271,6 +9591,10 @@ msgstr "Свободно только %d МБ на диске; для обнов
 msgid "Only a deactivated license can be reactivated."
 msgstr "Повторно активировать можно только деактивированную лицензию."
 
+#: templates/admin/contents/accounts/access-control-form.php:263
+msgid "Only a hash of the key is stored, so it cannot be shown again. If it was lost or leaked, generate a new one: the old key stops working at once."
+msgstr "Хранится только хеш ключа, поэтому показать его снова нельзя. Если ключ утерян или раскрыт, создайте новый: старый ключ сразу перестанет работать."
+
 #: src/ClientDashboard/ActionHandlers/AppLicenseActions.php:105
 msgid "Only a suspended license can be unsuspended."
 msgstr "Возобновить можно только приостановленную лицензию."
@@ -9377,7 +9701,7 @@ msgstr "Открывает загруженные пакеты, темы, рас
 msgid "Operation failed"
 msgstr "Операция не удалась"
 
-#: assets/js/admin/core.js:1627
+#: assets/js/admin/core.js:1626
 msgid "Operation successful"
 msgstr "Операция выполнена"
 
@@ -9459,7 +9783,7 @@ msgstr "Или установить для всех пользователей �
 msgid "Or supervisord: /etc/supervisor/conf.d/smliser-worker.conf"
 msgstr "Или supervisord: /etc/supervisor/conf.d/smliser-worker.conf"
 
-#: src/ClientDashboard/ContentHandlers/OrganizationPage.php:61 src/ClientDashboard/ContentHandlers/OrganizationPage.php:174 templates/admin/contents/options/email/templates.php:59
+#: src/ClientDashboard/ContentHandlers/OrganizationPage.php:61 src/ClientDashboard/ContentHandlers/OrganizationPage.php:174 templates/admin/contents/accounts/principals.php:292 templates/admin/contents/options/email/templates.php:59
 msgid "Organization"
 msgstr "Организация"
 
@@ -9471,15 +9795,15 @@ msgstr "Приглашение в организацию"
 msgid "Organization Member Removed"
 msgstr "Участник удалён из организации"
 
-#: src/Schema/Definitions/OrganizationMembersSchema.php:30 templates/admin/contents/accounts/access-control-form.php:154
+#: src/Schema/Definitions/OrganizationMembersSchema.php:30 templates/admin/contents/accounts/access-control-form.php:155
 msgid "Organization Members"
 msgstr "Участники организации"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:349 src/Admin/ContentHandlers/AccessControlPage.php:362 src/Admin/ContentHandlers/AccessControlPage.php:473 src/Admin/ContentHandlers/AccessControlPage.php:482
+#: src/Admin/ContentHandlers/AccessControlPage.php:457 src/Admin/ContentHandlers/AccessControlPage.php:470 src/Admin/ContentHandlers/AccessControlPage.php:585 src/Admin/ContentHandlers/AccessControlPage.php:594
 msgid "Organization Name"
 msgstr "Название организации"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:368 src/Admin/ContentHandlers/AccessControlPage.php:378 src/Admin/ContentHandlers/AccessControlPage.php:488 src/Admin/ContentHandlers/AccessControlPage.php:497
+#: src/Admin/ContentHandlers/AccessControlPage.php:476 src/Admin/ContentHandlers/AccessControlPage.php:486 src/Admin/ContentHandlers/AccessControlPage.php:600 src/Admin/ContentHandlers/AccessControlPage.php:609
 msgid "Organization Slug"
 msgstr "Ярлык организации"
 
@@ -9487,18 +9811,15 @@ msgstr "Ярлык организации"
 msgid "Organization name"
 msgstr "Название организации"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:919 src/Admin/ContentHandlers/AccessControlPage.php:958 src/Admin/ContentHandlers/AccessControlPage.php:959 src/Admin/ContentHandlers/AccessControlPage.php:1023
-#: src/ClientDashboard/ContentHandlers/OrganizationsPage.php:59 src/Schema/Definitions/OrganizationsSchema.php:18
+#: src/Admin/ContentHandlers/AccessControlPage.php:1082 src/Admin/ContentHandlers/AccessControlPage.php:1121 src/Admin/ContentHandlers/AccessControlPage.php:1122 src/Admin/ContentHandlers/AccessControlPage.php:1186
+#: src/ClientDashboard/ContentHandlers/OrganizationsPage.php:59 src/Schema/Definitions/OrganizationsSchema.php:18 templates/admin/contents/accounts/index.php:52 templates/admin/contents/accounts/index.php:72
+#: templates/admin/contents/accounts/principals.php:43
 msgid "Organizations"
 msgstr "Организации"
 
 #: themes/default/templates/pages/client/organizations.php:48
 msgid "Organizations you belong to. Switch to one to work for it; what you can do there depends on your role."
 msgstr "Организации, в которых вы состоите. Переключитесь на одну из них, чтобы работать от её имени; ваши возможности зависят от роли."
-
-#: templates/admin/contents/accounts/index.php:149
-msgid "Orphaned records detected. Please review and clean up data integrity issues."
-msgstr "Обнаружены потерянные записи. Проверьте и исправьте проблемы целостности данных."
 
 #: assets/js/admin/repository-browser.js:43
 msgid "Other files"
@@ -9523,25 +9844,34 @@ msgstr "Перезаписать"
 msgid "Owned by %s."
 msgstr "Владелец: %s."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:808 src/Admin/ContentHandlers/RepositoryPage.php:658 templates/admin/contents/repository/view.php:452
+#: src/Admin/ContentHandlers/AccessControlPage.php:902 src/Admin/ContentHandlers/RepositoryPage.php:658 templates/admin/contents/accounts/principals.php:227 templates/admin/contents/accounts/principals.php:273
+#: templates/admin/contents/repository/view.php:452
 msgid "Owner"
 msgstr "Владелец"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:642
+#: src/Admin/ContentHandlers/AccessControlPage.php:748
 msgid "Owner Name"
 msgstr "Имя владельца"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:656
+#: src/Admin/ContentHandlers/AccessControlPage.php:762
 msgid "Owner Subject"
 msgstr "Субъект-владелец"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:670 src/Admin/ContentHandlers/AccessControlPage.php:823
+#: src/Admin/ContentHandlers/AccessControlPage.php:776 src/Admin/ContentHandlers/AccessControlPage.php:917
 msgid "Owner Type"
 msgstr "Тип владельца"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:951 src/Schema/Definitions/OwnersSchema.php:18
+#: templates/admin/contents/accounts/index.php:186 templates/admin/contents/accounts/principals.php:277
+msgid "Owner missing"
+msgstr "Владелец отсутствует"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:1114 src/Schema/Definitions/OwnersSchema.php:18
 msgid "Owners"
 msgstr "Владельцы"
+
+#: templates/admin/contents/accounts/index.php:345
+msgid "Owners of deleted accounts"
+msgstr "Владельцы удалённых аккаунтов"
 
 #: themes/default/templates/pages/client/app.php:300
 msgid "Ownership"
@@ -9650,6 +9980,12 @@ msgstr "Пакеты подписаны"
 #: themes/default/templates/pages/signing-key.php:36
 msgid "Packages downloaded from this site carry no signature, so an app cannot check that a download came from this site unchanged."
 msgstr "Пакеты, загружаемые с этого сайта, не подписаны, поэтому приложение не может проверить, что загрузка пришла с этого сайта без изменений."
+
+#. translators: 1: current page, 2: number of pages.
+#: src/Utils/functions/html-functions.php:361
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr "Страница %1$d из %2$d"
 
 #: assets/js/admin/modules.js:652 assets/js/admin/purchase-review.js:212 assets/js/admin/purchase-review.js:240
 #, javascript-format
@@ -9780,7 +10116,7 @@ msgstr "Вход по ключу доступа отменён."
 msgid "Passkeys"
 msgstr "Ключи доступа"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:195 src/Cache/CacheClientTranslations.php:93 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
+#: src/Admin/ContentHandlers/AccessControlPage.php:314 src/Cache/CacheClientTranslations.php:93 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
 #: themes/default/templates/pages/auth/sign-in.php:29 themes/default/templates/pages/auth/sign-up.php:34 themes/default/templates/pages/client/security.php:32
 msgid "Password"
 msgstr "Пароль"
@@ -9797,11 +10133,11 @@ msgstr "Сброс пароля"
 msgid "Password accepted. Complete the additional verification to sign in."
 msgstr "Пароль принят. Пройдите дополнительную проверку, чтобы войти."
 
-#: src/Security/RequestController.php:250
+#: src/Security/RequestController.php:302
 msgid "Password exceeds maximum length."
 msgstr "Пароль превышает максимальную длину."
 
-#: src/Security/RequestController.php:246
+#: src/Security/RequestController.php:298
 msgid "Password mismatch, please check and try again."
 msgstr "Пароли не совпадают, проверьте и попробуйте ещё раз."
 
@@ -9919,7 +10255,15 @@ msgstr "Ожидает"
 msgid "Pending (%d)"
 msgstr "Ожидают (%d)"
 
-#: templates/admin/contents/license/logs.php:208
+#: templates/admin/contents/accounts/principals.php:38
+msgid "People who can sign in to the dashboards."
+msgstr "Люди, которые могут входить в панели управления."
+
+#: templates/admin/contents/accounts/index.php:101
+msgid "People, organizations and the service accounts that use the REST API."
+msgstr "Люди, организации и сервисные аккаунты, использующие REST API."
+
+#: templates/admin/contents/accounts/principals.php:168 templates/admin/contents/license/logs.php:208
 msgid "Per page"
 msgstr "На странице"
 
@@ -9990,31 +10334,31 @@ msgid "Please paste or type some JSON."
 msgstr "Вставьте или введите JSON."
 
 #: src/Auth/ActionHandlers/AuthManagement.php:646 src/ClientDashboard/ActionHandlers/AccountManagement.php:132 src/Environments/Application/Auth/WebIdentityProvider.php:243 src/Security/Authentication/UserAuthenticator.php:54
-#: src/Security/RequestController.php:201
+#: src/Security/RequestController.php:253
 msgid "Please provide a valid email address."
 msgstr "Укажите действительный адрес электронной почты."
 
-#: src/Security/RequestController.php:470
+#: src/Security/RequestController.php:522
 msgid "Please provide a valid organization name."
 msgstr "Укажите корректное название организации."
 
-#: src/Security/RequestController.php:708
+#: src/Security/RequestController.php:760
 msgid "Please provide a valid resource owner name."
 msgstr "Укажите корректное имя владельца ресурсов."
 
-#: src/Security/RequestController.php:689
+#: src/Security/RequestController.php:741
 msgid "Please provide a valid resource owner type."
 msgstr "Укажите корректный тип владельца ресурсов."
 
-#: src/Security/RequestController.php:330
+#: src/Security/RequestController.php:382
 msgid "Please provide a valid service account display name."
 msgstr "Укажите корректное отображаемое имя сервисного аккаунта."
 
-#: src/Security/RequestController.php:677
+#: src/Security/RequestController.php:729
 msgid "Please provide a valid subject_id."
 msgstr "Укажите корректный subject_id."
 
-#: src/Security/RequestController.php:255
+#: src/Security/RequestController.php:307
 msgid "Please provide new user passwords."
 msgstr "Укажите новые пароли пользователя."
 
@@ -10034,7 +10378,7 @@ msgstr "Укажите субъект безопасности."
 msgid "Please select a file to upload."
 msgstr "Выберите файл для загрузки."
 
-#: src/Security/RequestController.php:349
+#: src/Security/RequestController.php:401
 msgid "Please select a role for this service account"
 msgstr "Выберите роль для этого сервисного аккаунта"
 
@@ -10265,7 +10609,7 @@ msgstr "Обработать задания из очереди сейчас, д
 msgid "Processed %d job(s); %d still pending."
 msgstr "Обработано заданий: %d; ещё ожидают: %d."
 
-#: templates/admin/contents/accounts/access-control-form.php:143
+#: templates/admin/contents/accounts/access-control-form.php:144
 msgid "Processing"
 msgstr "Обработка"
 
@@ -10469,7 +10813,7 @@ msgstr "Квота превышена"
 msgid "REST API"
 msgstr "REST API"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:942
+#: src/Admin/ContentHandlers/AccessControlPage.php:1105
 msgid "REST API Service Accounts"
 msgstr "Сервисные аккаунты REST API"
 
@@ -10656,6 +11000,10 @@ msgstr "Обновить"
 #: templates/admin/contents/options/cache/stats.php:93
 msgid "Refresh stats"
 msgstr "Обновить статистику"
+
+#: templates/admin/contents/accounts/access-control-form.php:283 templates/admin/contents/accounts/index.php:202 templates/admin/contents/accounts/principals.php:308
+msgid "Regenerate key"
+msgstr "Создать ключ заново"
 
 #: templates/admin/contents/system/updates.php:177
 msgid "Reinstall"
@@ -10958,7 +11306,7 @@ msgstr "Тайм-аут запроса"
 msgid "Request failed"
 msgstr "Запрос не выполнен"
 
-#: assets/js/admin/core.js:1959
+#: assets/js/admin/core.js:1968 assets/js/admin/core.js:2022
 msgid "Request failed."
 msgstr "Запрос не выполнен."
 
@@ -10977,7 +11325,7 @@ msgstr "Запрос с IP: %1$s Устройство: %2$s"
 msgid "Request to the update server %s timed out after %d seconds (%s). Automatic updates will fail until the server can reach it."
 msgstr "Запрос к серверу обновлений %s превысил тайм-аут через %d с (%s). Автоматические обновления не будут работать, пока сервер не сможет к нему подключиться."
 
-#: assets/js/admin/core.js:1962
+#: assets/js/admin/core.js:2025
 msgid "Request was successful, but no response message."
 msgstr "Запрос выполнен, но сообщение ответа отсутствует."
 
@@ -11052,7 +11400,7 @@ msgstr "Сбросьте пароль"
 msgid "Reset failed"
 msgstr "Не удалось сбросить"
 
-#: assets/js/admin/core.js:2223
+#: assets/js/admin/core.js:2286
 msgid "Reset successful"
 msgstr "Сброс выполнен"
 
@@ -11068,7 +11416,8 @@ msgstr "Ресурс не найден"
 msgid "Resource Owner Not Found"
 msgstr "Владелец ресурсов не найден"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:920 src/Admin/ContentHandlers/AccessControlPage.php:950 src/Admin/ContentHandlers/AccessControlPage.php:1017
+#: src/Admin/ContentHandlers/AccessControlPage.php:1083 src/Admin/ContentHandlers/AccessControlPage.php:1113 src/Admin/ContentHandlers/AccessControlPage.php:1180 templates/admin/contents/accounts/index.php:53
+#: templates/admin/contents/accounts/index.php:79 templates/admin/contents/accounts/principals.php:51
 msgid "Resource Owners"
 msgstr "Владельцы ресурсов"
 
@@ -11076,7 +11425,7 @@ msgstr "Владельцы ресурсов"
 msgid "Resource owner"
 msgstr "Владелец ресурсов"
 
-#: templates/admin/contents/accounts/owners.php:31
+#: templates/admin/contents/accounts/principals.php:54
 msgid "Resource owners are individual users or organizations that own or host resources in this repository."
 msgstr "Владельцы ресурсов — это отдельные пользователи или организации, которые владеют ресурсами или размещают их в этом репозитории."
 
@@ -11141,9 +11490,17 @@ msgstr "Вернуться ко входу"
 msgid "Reusing %s, verified by the dry run of %s (downloaded from %s)."
 msgstr "Повторно используется %s, проверенный пробным запуском %s (загружен с %s)."
 
+#: src/Admin/ContentHandlers/AccessControlPage.php:192
+msgid "Review"
+msgstr "Проверить"
+
 #: src/Email/Templates/System/UpdateAvailableEmail.php:114
 msgid "Review and Install"
 msgstr "Проверить и установить"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:155 src/Admin/ContentHandlers/AccessControlPage.php:166
+msgid "Review keys"
+msgstr "Проверить ключи"
 
 #: src/Environments/Application/Health/SystemHealth.php:1023
 msgid "Review the Queue Monitor → Failed tab to diagnose recurring failures."
@@ -11171,6 +11528,14 @@ msgstr "Рассмотрено"
 msgid "Revoke"
 msgstr "Отозвать"
 
+#: assets/js/admin/core.js:1937
+msgid "Revoke API key"
+msgstr "Отозвать API-ключ"
+
+#: templates/admin/contents/accounts/access-control-form.php:287 assets/js/admin/core.js:1944
+msgid "Revoke key"
+msgstr "Отозвать ключ"
+
 #: src/Security/Permission/Capability.php:55
 msgid "Revoke licenses"
 msgstr "Отзыв лицензий"
@@ -11179,6 +11544,20 @@ msgstr "Отзыв лицензий"
 #, php-format
 msgid "Revoke the invitation to %s?"
 msgstr "Отозвать приглашение для %s?"
+
+#. translators: %s: service account name.
+#: templates/admin/contents/accounts/index.php:208
+#, php-format
+msgid "Revoke the key of %s"
+msgstr "Отозвать ключ %s"
+
+#: templates/admin/contents/accounts/access-control-form.php:257 templates/admin/contents/accounts/index.php:194 templates/admin/contents/accounts/principals.php:284
+msgid "Revoked"
+msgstr "Отозван"
+
+#: templates/admin/contents/accounts/index.php:286
+msgid "Revoked or missing"
+msgstr "Отозваны или отсутствуют"
 
 #: src/RESTAPI/Handlers/Licensing.php:268
 msgid "Revoking a license needs the monetization.license.revoke capability."
@@ -11225,7 +11604,7 @@ msgstr "Шаблон роли"
 msgid "Role slug must be set"
 msgstr "Необходимо указать slug роли"
 
-#: templates/admin/contents/accounts/access-control-form.php:186
+#: templates/admin/contents/accounts/access-control-form.php:187
 msgid "Role:"
 msgstr "Роль:"
 
@@ -11460,8 +11839,8 @@ msgstr "SSL: шифрование с самого начала, обычно п�
 msgid "Saturday"
 msgstr "суббота"
 
-#: templates/admin/contents/accounts/access-control-form.php:314 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:49
-#: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/core.js:1430
+#: templates/admin/contents/accounts/access-control-form.php:364 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:49
+#: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/core.js:1429
 #: assets/js/admin/json-editor.js:956
 msgid "Save"
 msgstr "Сохранить"
@@ -11483,7 +11862,7 @@ msgstr "Сохранить лицензию"
 msgid "Save Template"
 msgstr "Сохранить шаблон"
 
-#: templates/admin/contents/accounts/access-control-form.php:312 templates/admin/contents/options/index.php:69 templates/admin/contents/options/routing.php:59 themes/default/templates/pages/client/app.php:162
+#: templates/admin/contents/accounts/access-control-form.php:362 templates/admin/contents/options/index.php:69 templates/admin/contents/options/routing.php:59 themes/default/templates/pages/client/app.php:162
 msgid "Save changes"
 msgstr "Сохранить изменения"
 
@@ -11507,7 +11886,7 @@ msgstr "Сохранить профиль"
 msgid "Save the script to this file instead of printing it."
 msgstr "Сохранить скрипт в этот файл вместо вывода."
 
-#: templates/admin/contents/accounts/access-control-form.php:254
+#: templates/admin/contents/accounts/access-control-form.php:304
 msgid "Save the service account first; then you can limit its API key to some of its owner's apps."
 msgstr "Сначала сохраните сервисный аккаунт; затем можно ограничить его API-ключ некоторыми приложениями владельца."
 
@@ -11519,7 +11898,7 @@ msgstr "Сохранить адрес сайта"
 msgid "Save these one-time recovery codes now."
 msgstr "Сохраните эти одноразовые коды восстановления сейчас."
 
-#: assets/js/admin/core.js:1844
+#: assets/js/admin/core.js:1843
 msgid "Save this key now. For security, it will not be shown to you again."
 msgstr "Сохраните этот ключ сейчас. В целях безопасности он больше не будет показан."
 
@@ -11532,7 +11911,7 @@ msgid "Save to use this favicon."
 msgstr "Сохраните, чтобы использовать этот фавикон."
 
 #: src/Monetization/Controller.php:146 src/Monetization/Controller.php:342 src/Monetization/Controller.php:434 assets/js/admin/apps-uploader.js:541
-#: assets/js/admin/core.js:349 assets/js/admin/email-editor.js:901
+#: assets/js/admin/core.js:349 assets/js/admin/core.js:1976 assets/js/admin/email-editor.js:901
 msgid "Saved"
 msgstr "Сохранено"
 
@@ -11604,8 +11983,8 @@ msgstr "Снимок экрана"
 msgid "Screenshots"
 msgstr "Снимки экрана"
 
-#: templates/admin/contents/broadcasts/search.php:30 templates/admin/contents/license/logs.php:167 templates/admin/contents/license/search.php:48 templates/admin/contents/modules/marketplace.php:51
-#: templates/admin/contents/repository/search.php:37 themes/default/templates/pages/client/app-licenses.php:49 themes/default/templates/partials/repository/toolbar.php:22
+#: templates/admin/contents/accounts/principals.php:153 templates/admin/contents/broadcasts/search.php:30 templates/admin/contents/license/logs.php:167 templates/admin/contents/license/search.php:48
+#: templates/admin/contents/modules/marketplace.php:51 templates/admin/contents/repository/search.php:37 themes/default/templates/pages/client/app-licenses.php:49 themes/default/templates/partials/repository/toolbar.php:22
 msgid "Search"
 msgstr "Поиск"
 
@@ -11742,7 +12121,7 @@ msgstr "Посмотреть цены"
 msgid "See your license"
 msgstr "Посмотреть лицензию"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:395
+#: src/Admin/ContentHandlers/AccessControlPage.php:503
 msgid "Select Organization Status"
 msgstr "Выберите статус организации"
 
@@ -12172,19 +12551,12 @@ msgstr "Сервер недоступен (DNS или отказ в соедин
 msgid "Server workers are not available on Windows."
 msgstr "Серверные обработчики недоступны в Windows."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:723
-msgid "Service Account"
-msgstr "Сервисный аккаунт"
-
 #: src/Schema/Definitions/ServiceAccountAppsSchema.php:29
 msgid "Service Account Apps"
 msgstr "Приложения сервисных аккаунтов"
 
-#: templates/admin/contents/accounts/index.php:162
-msgid "Service Account Usage"
-msgstr "Использование сервисных аккаунтов"
-
-#: src/Admin/ContentHandlers/AccessControlPage.php:921 src/Admin/ContentHandlers/AccessControlPage.php:943 src/Admin/ContentHandlers/AccessControlPage.php:1011 src/Schema/Definitions/ServiceAccountsSchema.php:27
+#: src/Admin/ContentHandlers/AccessControlPage.php:1084 src/Admin/ContentHandlers/AccessControlPage.php:1106 src/Admin/ContentHandlers/AccessControlPage.php:1174 src/Schema/Definitions/ServiceAccountsSchema.php:27
+#: templates/admin/contents/accounts/index.php:51 templates/admin/contents/accounts/index.php:65 templates/admin/contents/accounts/principals.php:59
 msgid "Service Accounts"
 msgstr "Сервисные аккаунты"
 
@@ -12201,9 +12573,21 @@ msgstr "Сервис недоступен"
 msgid "Service account"
 msgstr "Сервисный аккаунт"
 
-#: src/Security/Actors/ServiceAccount.php:825
+#: templates/admin/contents/accounts/index.php:277
+msgid "Service account keys"
+msgstr "Ключи сервисных аккаунтов"
+
+#: src/Security/Actors/ServiceAccount.php:1025
 msgid "Service account not active"
 msgstr "Сервисный аккаунт не активен"
+
+#: src/Security/Actors/ServiceAccount.php:882 src/Security/RequestController.php:212
+msgid "Service account not found."
+msgstr "Сервисный аккаунт не найден."
+
+#: templates/admin/contents/accounts/index.php:341
+msgid "Service accounts without an owner"
+msgstr "Сервисные аккаунты без владельца"
 
 #: src/Exceptions/RequestException.php:75
 msgid "Session Expired"
@@ -12538,7 +12922,7 @@ msgstr "Что-то пошло не так"
 msgid "Something went wrong during data persistence."
 msgstr "Что-то пошло не так при сохранении данных."
 
-#: assets/js/admin/core.js:2199 assets/js/admin/core.js:2221
+#: assets/js/admin/core.js:2262 assets/js/admin/core.js:2284
 msgid "Something went wrong!"
 msgstr "Что-то пошло не так!"
 
@@ -12625,8 +13009,9 @@ msgstr "Начинается"
 msgid "State"
 msgstr "Состояние"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:242 src/Admin/ContentHandlers/AccessControlPage.php:384 src/Admin/ContentHandlers/AccessControlPage.php:519 src/Admin/ContentHandlers/AccessControlPage.php:685
-#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:463 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/owners.php:55
+#: src/Admin/ContentHandlers/AccessControlPage.php:361 src/Admin/ContentHandlers/AccessControlPage.php:492 src/Admin/ContentHandlers/AccessControlPage.php:631 src/Admin/ContentHandlers/AccessControlPage.php:791
+#: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:463 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/index.php:236
+#: templates/admin/contents/accounts/index.php:254 templates/admin/contents/accounts/principals.php:157 templates/admin/contents/accounts/principals.php:233 templates/admin/contents/accounts/principals.php:295
 #: templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59 templates/admin/contents/license/view.php:505
 #: templates/admin/contents/options/email/templates.php:100 templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144
 #: themes/default/templates/pages/client/app-license.php:129 themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:347 themes/default/templates/pages/client/app.php:373
@@ -12824,7 +13209,7 @@ msgstr "Отправлено:"
 msgid "Subscription Cancelled"
 msgstr "Подписка отменена"
 
-#: templates/admin/contents/options/email/editor.php:381 assets/js/admin/core.js:349 assets/js/admin/core.js:1011 assets/js/admin/core.js:2103
+#: templates/admin/contents/options/email/editor.php:381 assets/js/admin/core.js:349 assets/js/admin/core.js:1011 assets/js/admin/core.js:2166
 #: assets/js/globals.js:900
 msgid "Success"
 msgstr "Успешно"
@@ -12868,6 +13253,10 @@ msgstr "Приостановить"
 #: themes/default/templates/pages/client/app-license.php:142
 msgid "Suspend this license? It stops working on every site until you unsuspend it."
 msgstr "Приостановить эту лицензию? Она перестанет работать на всех сайтах, пока вы её не возобновите."
+
+#: templates/admin/contents/accounts/index.php:35 templates/admin/contents/accounts/principals.php:70
+msgid "Suspended"
+msgstr "Приостановлен"
 
 #: src/Email/Templates/Licenses/LicenseSuspendedEmail.php:144
 msgid "Suspicious activity detected."
@@ -13028,7 +13417,7 @@ msgstr "Проверить подключение и продолжить"
 msgid "Test email sent successfully to %s via %s."
 msgstr "Тестовое письмо успешно отправлено на %s через %s."
 
-#: assets/js/admin/core.js:2201
+#: assets/js/admin/core.js:2264
 msgid "Test passed"
 msgstr "Проверка пройдена"
 
@@ -13341,6 +13730,10 @@ msgstr "%s с таким slug «%s» не существует"
 #: src/Environments/Application/Web/RestAPIProvider.php:446
 msgid "The API key could not be verified."
 msgstr "Не удалось проверить API-ключ."
+
+#: src/Security/RequestController.php:221
+msgid "The API key was revoked. Apps that use it can no longer sign in."
+msgstr "API-ключ отозван. Приложения, которые его используют, больше не смогут войти."
 
 #: src/Admin/ContentHandlers/LicensePage.php:445
 msgid "The ID a client activates the license with, together with the license key. Leave empty to generate one."
@@ -13915,6 +14308,11 @@ msgstr "Соединение работает; сервер обновлений
 #: src/Exceptions/FileRequestException.php:145 src/Exceptions/FileRequestException.php:150
 msgid "The corresponding file could not be located on the server."
 msgstr "Соответствующий файл не найден на сервере."
+
+#: assets/js/admin/core.js:1941
+#, javascript-format
+msgid "The current key of \"%s\" stops working at once. The new key is shown only once."
+msgstr "Текущий ключ «%s» сразу перестанет работать. Новый ключ будет показан только один раз."
 
 #: src/Environments/Application/Installation/AppInstaller.php:335
 msgid "The database adapter was added by an extension; check its documentation for what it needs."
@@ -14551,16 +14949,16 @@ msgstr "Данные магазина получены."
 msgid "The member could not be removed. Please try again."
 msgstr "Не удалось удалить участника. Повторите попытку."
 
-#: src/Security/RequestController.php:586
+#: src/Security/RequestController.php:638
 msgid "The member must belong to an existing organization."
 msgstr "Участник должен принадлежать существующей организации."
 
-#: src/Security/RequestController.php:577
+#: src/Security/RequestController.php:629
 #, php-format
 msgid "The member status must be one of %s"
 msgstr "Статус участника должен быть одним из: %s"
 
-#: src/Security/RequestController.php:594
+#: src/Security/RequestController.php:646
 msgid "The member subject must be an existing user."
 msgstr "Субъект участника должен быть существующим пользователем."
 
@@ -14676,7 +15074,7 @@ msgstr "Не удалось переименовать организацию. �
 msgid "The organization no longer exists."
 msgstr "Организация больше не существует."
 
-#: templates/admin/contents/accounts/access-control-form.php:264
+#: templates/admin/contents/accounts/access-control-form.php:314
 msgid "The owner has no apps yet."
 msgstr "У владельца пока нет приложений."
 
@@ -14937,11 +15335,11 @@ msgstr "Указанный токен загрузки недействител�
 msgid "The provided email is not available."
 msgstr "Указанный email недоступен."
 
-#: src/Security/RequestController.php:914
+#: src/Security/RequestController.php:966
 msgid "The provided member does not belong to this organization, try refreshing the current page."
 msgstr "Указанный участник не входит в эту организацию; попробуйте обновить страницу."
 
-#: src/Security/RequestController.php:910
+#: src/Security/RequestController.php:962
 msgid "The provided organization does not exist."
 msgstr "Указанная организация не существует."
 
@@ -15121,7 +15519,7 @@ msgstr "Запрос не выполнен. Повторите попытку."
 msgid "The request format or parameters provided are improperly structured."
 msgstr "Формат или параметры запроса имеют неверную структуру."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1280
+#: src/Environments/Application/Web/HttpDispatcher.php:1286
 msgid "The request method is not allowed on this server."
 msgstr "Метод запроса не разрешён на этом сервере."
 
@@ -15173,7 +15571,7 @@ msgstr "У запрошенного приложения нечего загру
 msgid "The requested range cannot be satisfied."
 msgstr "Запрошенный диапазон недостижим."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1281 themes/default/templates/pages/errors/404.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1287 themes/default/templates/pages/errors/404.php:15
 msgid "The requested resource could not be found."
 msgstr "Запрошенный ресурс не найден."
 
@@ -15191,7 +15589,7 @@ msgstr "Обязательный файл %s отсутствует, поэто�
 msgid "The resource owner does not exist."
 msgstr "Владелец ресурсов не существует."
 
-#: src/Security/RequestController.php:343
+#: src/Security/RequestController.php:395
 msgid "The resource owner for this service account was not found."
 msgstr "Владелец ресурсов этого сервисного аккаунта не найден."
 
@@ -15441,7 +15839,7 @@ msgstr "Не удалось загрузить статус."
 msgid "The status of {{app_name}} has been changed from {{old_status}} to {{new_status}}."
 msgstr "Статус {{app_name}} изменён с {{old_status}} на {{new_status}}."
 
-#: src/Security/RequestController.php:228 src/Security/RequestController.php:336 src/Security/RequestController.php:476 src/Security/RequestController.php:718
+#: src/Security/RequestController.php:280 src/Security/RequestController.php:388 src/Security/RequestController.php:528 src/Security/RequestController.php:770
 msgid "The status provided is not allowed."
 msgstr "Указанный статус не разрешён."
 
@@ -15676,7 +16074,7 @@ msgid "The upload is incomplete or damaged. Upload the release again (FTP client
 msgstr "Загрузка неполная или повреждена. Загрузите выпуск снова (FTP-клиенты должны использовать двоичный режим)."
 
 #. translators: %s: size limit, e.g. 8 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1171
+#: src/Environments/Application/Web/HttpDispatcher.php:1177
 #, php-format
 msgid "The upload is too large: this server accepts up to %s per request. Upload a smaller file, or ask the site's administrators to raise the limit (post_max_size)."
 msgstr "Загрузка слишком большая: этот сервер принимает до %s за запрос. Загрузите файл поменьше или попросите администраторов сайта увеличить лимит (post_max_size)."
@@ -15820,10 +16218,6 @@ msgstr "Затем добавьте %1$s перед compinit в ~/.zshrc."
 msgid "Then open the .env file in your host's File Manager and set:"
 msgstr "Затем откройте файл .env в файловом менеджере хостинга и задайте:"
 
-#: templates/admin/contents/accounts/index.php:195
-msgid "There are currently no account summaries to display. Check back later or contact support if you believe this is an error."
-msgstr "Сейчас нет сводок по аккаунту. Загляните позже или обратитесь в поддержку, если считаете это ошибкой."
-
 #: src/Environments/Application/Web/RestAPIProvider.php:222
 #, php-format
 msgid "There is no \"%s\" category in %s."
@@ -15918,6 +16312,10 @@ msgstr "Этот API-ключ ограничен определёнными пр
 #: src/Auth/ActionHandlers/AuthManagement.php:276 src/Auth/ActionHandlers/AuthManagement.php:366
 msgid "This account cannot sign in."
 msgstr "Этот аккаунт не может войти."
+
+#: templates/admin/contents/accounts/access-control-form.php:265
+msgid "This account has no API key, so it cannot sign in. Generate a key to let it use the REST API again."
+msgstr "У этого аккаунта нет API-ключа, поэтому он не может войти. Создайте ключ, чтобы он снова мог использовать REST API."
 
 #: src/Environments/Application/Auth/WebIdentityProvider.php:216 src/Security/Authentication/UserAuthenticator.php:94
 msgid "This account is not active. Contact the site administrator."
@@ -16021,7 +16419,7 @@ msgstr "Это устройство"
 msgid "This download link has expired. Ask for your data again from your account page."
 msgstr "Срок действия этой ссылки для скачивания истёк. Запросите данные снова на странице учётной записи."
 
-#: assets/js/admin/core.js:1393
+#: assets/js/admin/core.js:1392
 msgid "This field"
 msgstr "Это поле"
 
@@ -16366,7 +16764,7 @@ msgstr "Требуется ID уровня."
 msgid "Tier Name:"
 msgstr "Название уровня:"
 
-#: assets/js/admin/core.js:1525
+#: assets/js/admin/core.js:1524
 msgid "Tier deleted"
 msgstr "Уровень удалён"
 
@@ -16643,8 +17041,8 @@ msgstr "Двухфакторная аутентификация через %s в
 
 #: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:148 src/Email/Templates/Apps/AppPublishedEmail.php:70 src/Email/Templates/Apps/AppPublishedEmail.php:192 src/Email/Templates/Apps/AppStatusChangedEmail.php:89
 #: src/Email/Templates/Apps/AppStatusChangedEmail.php:199 src/Email/Templates/Apps/AppTransferEmail.php:130 src/Email/Templates/Apps/AppUpdatedEmail.php:74 src/Email/Templates/Apps/AppUpdatedEmail.php:195
-#: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/owners.php:54 templates/admin/contents/license/view.php:467
-#: themes/default/templates/pages/client/app-new.php:21 themes/default/templates/pages/repository/app.php:115 assets/js/admin/json-editor.js:926
+#: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/principals.php:231 templates/admin/contents/accounts/principals.php:291
+#: templates/admin/contents/license/view.php:467 themes/default/templates/pages/client/app-new.php:21 themes/default/templates/pages/repository/app.php:115 assets/js/admin/json-editor.js:926
 msgid "Type"
 msgstr "Тип"
 
@@ -16698,7 +17096,7 @@ msgstr "Не удалось сформировать сводный отчёт �
 msgid "Unable to created destination directory."
 msgstr "Не удалось создать папку назначения."
 
-#: assets/js/admin/core.js:1305
+#: assets/js/admin/core.js:1304
 msgid "Unable to delete"
 msgstr "Не удалось удалить"
 
@@ -16739,7 +17137,7 @@ msgstr "Сейчас не удаётся обработать этот запр�
 msgid "Unable to read uploaded app.json file."
 msgstr "Не удалось прочитать загруженный файл app.json."
 
-#: assets/js/admin/core.js:2021
+#: assets/js/admin/core.js:2084
 msgid "Unable to remove member"
 msgstr "Не удалось удалить участника"
 
@@ -16752,23 +17150,27 @@ msgstr "Не удалось определить класс репозитори
 msgid "Unable to save license"
 msgstr "Не удалось сохранить лицензию"
 
-#: src/Security/RequestController.php:498
+#: src/Security/RequestController.php:550
 msgid "Unable to save organization"
 msgstr "Не удалось сохранить организацию"
 
-#: src/Security/RequestController.php:740
+#: src/Security/RequestController.php:792
 msgid "Unable to save resource owner."
 msgstr "Не удалось сохранить владельца ресурсов."
 
-#: src/Security/RequestController.php:806
+#: src/Security/RequestController.php:858
 msgid "Unable to save role to the database."
 msgstr "Не удалось сохранить роль в базе данных."
 
-#: src/Security/RequestController.php:373
+#: src/Security/RequestController.php:425
 msgid "Unable to save service account"
 msgstr "Не удалось сохранить сервисный аккаунт"
 
-#: src/Security/RequestController.php:377
+#: src/Security/Actors/ServiceAccount.php:902
+msgid "Unable to save the API key."
+msgstr "Не удалось сохранить API-ключ."
+
+#: src/Security/RequestController.php:429
 msgid "Unable to save the apps of the service account."
 msgstr "Не удалось сохранить приложения сервисного аккаунта."
 
@@ -16780,7 +17182,7 @@ msgstr "Не удалось сохранить лицензию"
 msgid "Unable to save token in the database"
 msgstr "Не удалось сохранить токен в базе данных"
 
-#: src/Security/RequestController.php:279
+#: src/Security/RequestController.php:331
 msgid "Unable to save user"
 msgstr "Не удалось сохранить пользователя"
 
@@ -16864,7 +17266,7 @@ msgstr "Незавершённое обновление"
 msgid "Uninstall domain from license"
 msgstr "Удалить домен из лицензии"
 
-#: src/Admin/ContentHandlers/DashboardPage.php:525 src/Core/UserAgent.php:517 templates/admin/contents/index.php:157
+#: src/Admin/ContentHandlers/DashboardPage.php:525 src/Core/UserAgent.php:517 templates/admin/contents/accounts/access-control-form.php:189 templates/admin/contents/index.php:157
 msgid "Unknown"
 msgstr "Неизвестно"
 
@@ -17009,6 +17411,15 @@ msgstr "Неподдерживаемый тип"
 msgid "Unsuspend"
 msgstr "Возобновить"
 
+#. translators: %d: number of days.
+#: templates/admin/contents/accounts/index.php:295
+#, php-format
+msgid "Unused for %d day"
+msgid_plural "Unused for %d days"
+msgstr[0] "Не используются %d день"
+msgstr[1] "Не используются %d дня"
+msgstr[2] "Не используются %d дней"
+
 #: templates/admin/contents/system/updates.php:86
 msgid "Up to date"
 msgstr "Актуально"
@@ -17060,7 +17471,7 @@ msgstr "Подключение к серверу обновлений"
 msgid "Update app monetization"
 msgstr "Изменение монетизации приложений"
 
-#: assets/js/admin/core.js:1567
+#: assets/js/admin/core.js:1566
 msgid "Update failed"
 msgstr "Обновление не удалось"
 
@@ -17188,7 +17599,7 @@ msgstr "Загрузка не удалась"
 msgid "Upload Favicon"
 msgstr "Загрузить фавикон"
 
-#: templates/admin/contents/accounts/access-control-form.php:92
+#: templates/admin/contents/accounts/access-control-form.php:93
 msgid "Upload Image"
 msgstr "Загрузить изображение"
 
@@ -17229,7 +17640,7 @@ msgstr "Загрузить приложение"
 msgid "Upload an extension"
 msgstr "Загрузить расширение"
 
-#: templates/admin/contents/accounts/access-control-form.php:107
+#: templates/admin/contents/accounts/access-control-form.php:108
 msgid "Upload an image (170 x 170 pixels recommended)."
 msgstr "Загрузите изображение (рекомендуется 170 × 170 пикселей)."
 
@@ -17449,7 +17860,7 @@ msgstr "Факторы безопасности пользователей"
 msgid "User Warning"
 msgstr "Пользовательское предупреждение"
 
-#: templates/admin/contents/accounts/access-control-form.php:69
+#: templates/admin/contents/accounts/access-control-form.php:70
 msgid "User avatar preview"
 msgstr "Предпросмотр аватара"
 
@@ -17469,10 +17880,14 @@ msgstr "Имя пользователя"
 msgid "Username or email"
 msgstr "Имя пользователя или email"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:918 src/Admin/ContentHandlers/AccessControlPage.php:934 src/Admin/ContentHandlers/AccessControlPage.php:935 src/Admin/ContentHandlers/AccessControlPage.php:1005
-#: src/Schema/Definitions/UsersSchema.php:30
+#: src/Admin/ContentHandlers/AccessControlPage.php:1081 src/Admin/ContentHandlers/AccessControlPage.php:1097 src/Admin/ContentHandlers/AccessControlPage.php:1098 src/Admin/ContentHandlers/AccessControlPage.php:1168
+#: src/Schema/Definitions/UsersSchema.php:30 templates/admin/contents/accounts/index.php:50 templates/admin/contents/accounts/index.php:58 templates/admin/contents/accounts/principals.php:35
 msgid "Users"
 msgstr "Пользователи"
+
+#: templates/admin/contents/accounts/index.php:82
+msgid "Users and organizations that own apps"
+msgstr "Пользователи и организации, владеющие приложениями"
 
 #: themes/default/templates/pages/signing-key.php:58
 msgid "Using it in your app"
@@ -17728,6 +18143,10 @@ msgstr "Посмотреть лицензию"
 msgid "View XML"
 msgstr "Показать XML"
 
+#: templates/admin/contents/accounts/index.php:157 templates/admin/contents/accounts/index.php:224
+msgid "View all"
+msgstr "Показать все"
+
 #. translators: %s: number of log entries.
 #: templates/admin/contents/license/view.php:175
 #, php-format
@@ -17745,7 +18164,7 @@ msgstr "Просмотр данных аналитики"
 msgid "View error"
 msgstr "Посмотреть ошибку"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:264 src/Admin/ContentHandlers/AccessControlPage.php:408 src/Admin/ContentHandlers/AccessControlPage.php:543 src/Admin/ContentHandlers/AccessControlPage.php:874
+#: src/Admin/ContentHandlers/AccessControlPage.php:383 src/Admin/ContentHandlers/AccessControlPage.php:516 src/Admin/ContentHandlers/AccessControlPage.php:655 src/Admin/ContentHandlers/AccessControlPage.php:968
 msgid "View image"
 msgstr "Посмотреть изображение"
 
@@ -17977,7 +18396,7 @@ msgstr "Кто изменял это приложение, сначала нов
 msgid "With a terminal"
 msgstr "С терминалом"
 
-#: templates/admin/contents/accounts/access-control-form.php:260
+#: templates/admin/contents/accounts/access-control-form.php:310
 msgid "With no app ticked, the key works on every app of its owner, as its role allows. With apps ticked, it works only on those and cannot create new apps."
 msgstr "Если ни одно приложение не отмечено, ключ работает со всеми приложениями владельца в рамках своей роли. Если приложения отмечены, он работает только с ними и не может создавать новые приложения."
 
@@ -18073,7 +18492,7 @@ msgstr "XML-карта сайта"
 msgid "Year"
 msgstr "Год"
 
-#: src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:1998
+#: src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:2061
 msgid "Yes"
 msgstr "Да"
 
@@ -18700,11 +19119,11 @@ msgstr "Увеличить"
 msgid "Zoom out"
 msgstr "Уменьшить"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:765
+#: src/Admin/ContentHandlers/AccessControlPage.php:859
 msgid "[Deleted Owner]"
 msgstr "[Удалённый владелец]"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:606
+#: src/Admin/ContentHandlers/AccessControlPage.php:712
 msgid "[Deleted entity]"
 msgstr "[Удалённая сущность]"
 
@@ -18827,7 +19246,7 @@ msgstr "не удалось записать"
 msgid "default:"
 msgstr "по умолчанию:"
 
-#: templates/admin/contents/accounts/principals.php:86 templates/admin/contents/license/purchase-requests.php:90
+#: templates/admin/contents/license/purchase-requests.php:90
 msgid "delete"
 msgstr "удалить"
 
@@ -18835,8 +19254,7 @@ msgstr "удалить"
 msgid "does not exist"
 msgstr "не существует"
 
-#: templates/admin/contents/accounts/owners.php:69 templates/admin/contents/accounts/principals.php:79 templates/admin/contents/license/index.php:94 templates/admin/contents/license/search.php:75
-#: templates/admin/contents/repository/index.php:160 templates/admin/contents/repository/search.php:78
+#: templates/admin/contents/license/index.php:94 templates/admin/contents/license/search.php:75 templates/admin/contents/repository/index.php:160 templates/admin/contents/repository/search.php:78
 msgid "edit"
 msgstr "изменить"
 

@@ -34,6 +34,16 @@ class AccountManagements implements AccessControlHandlerInterface, OrganizationH
 		return $this->request_controller->delete_entity( $request );
 	}
 
+	/**
+	 * Regenerate or revoke a service account's API key.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function handle_service_account_key_request( Request $request ) : Response {
+		return $this->request_controller->service_account_api_key( $request );
+	}
+
 	public function handle_admin_security_entity_search_request( Request $request ) : Response {
 		$entity = $request->get( 'entity_type', 'user' );
 

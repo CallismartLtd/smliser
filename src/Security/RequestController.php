@@ -187,6 +187,58 @@ class RequestController {
 	}
 
 	/**
+	 * Regenerate or revoke a service account's API key.
+	 *
+	 * Request: `id` (service account ID) and `key_action` (`regenerate` or `revoke`).
+	 * A regenerated key is returned once, in `data.api_keys`.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function service_account_api_key( Request $request ) : Response {
+		try {
+			$this->is_system_admin();
+			$this->check_permissions( 'security.service_account.update' );
+
+			$action = (string) $request->get( 'key_action', '' );
+
+			if ( ! in_array( $action, [ 'regenerate', 'revoke' ], true ) ) {
+				throw new RequestException( 'invalid_param', smliser__( 'Choose whether to regenerate or revoke the API key.' ), [ 'status' => 400 ] );
+			}
+
+			$sa_acc = ServiceAccount::get_by_id( $this->sanitize_int( $request->get( 'id', 0 ) ) );
+
+			if ( null === $sa_acc ) {
+				throw new RequestException( 'not_found', smliser__( 'Service account not found.' ), [ 'status' => 404 ] );
+			}
+
+			if ( 'revoke' === $action ) {
+				$sa_acc->revoke_api_key();
+
+				return Response::json( [
+					'success' => true,
+					'data'    => [
+						'message'   => smliser__( 'The API key was revoked. Apps that use it can no longer sign in.' ),
+						'entity_id' => $sa_acc->get_id(),
+					],
+				] );
+			}
+
+			return Response::json( [
+				'success' => true,
+				'data'    => [
+					'message'   => smliser__( 'A new API key was generated. The old key no longer works.' ),
+					'entity_id' => $sa_acc->get_id(),
+					'api_keys'  => $sa_acc->regenerate_api_key(),
+				],
+			] );
+		} catch ( Exception $e ) {
+			return Response::error( $e )
+				->set_header( 'Content-Type', 'application/json; charset=UTF-8' );
+		}
+	}
+
+	/**
 	 * Save the user object.
 	 * 
 	 * @param User $user The user object.

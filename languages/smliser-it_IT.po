@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-06 13:12+0000\n"
+"POT-Creation-Date: 2026-12-06 14:04+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Italiano (Italia)\n"
 "Language: it_IT\n"
@@ -193,6 +193,14 @@ msgstr "#ffffff"
 msgid "%1$d of %2$d"
 msgstr "%1$d di %2$d"
 
+#. translators: 1: number of items shown, 2: total number of items.
+#: src/Utils/functions/html-functions.php:348
+#, php-format
+msgid "%1$d of %2$d item"
+msgid_plural "%1$d of %2$d items"
+msgstr[0] "%1$d di %2$d elemento"
+msgstr[1] "%1$d di %2$d elementi"
+
 #. translators: 1: opening <a> tag, 2: closing <a> tag
 #: src/Email/Templates/Accounts/OrganizationInviteEmail.php:79
 #, php-format
@@ -296,6 +304,14 @@ msgstr "%1$s di %2$s"
 #, php-format
 msgid "%1$s of %2$s used"
 msgstr "%1$s di %2$s in uso"
+
+#. translators: 1: number of service accounts, 2: number of days.
+#: src/Admin/ContentHandlers/AccessControlPage.php:154
+#, php-format
+msgid "%1$s service account key was not used for %2$d days. Revoke it if it is no longer needed."
+msgid_plural "%1$s service account keys were not used for %2$d days. Revoke them if they are no longer needed."
+msgstr[0] "%1$s chiave di account di servizio non è stata usata da %2$d giorni. Revocala se non serve più."
+msgstr[1] "%1$s chiavi di account di servizio non sono state usate da %2$d giorni. Revocale se non servono più."
 
 #. translators: 1: app, 2: opening <strong> tag, 3: closing <strong> tag
 #: src/Environments/Application/Installation/InstallerPage.php:208
@@ -557,25 +573,18 @@ msgstr "Risorse di %s"
 msgid "%s Distributable Artifacts"
 msgstr "Artefatti distribuibili di %s"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:433
-#, php-format
-msgid "%s Member in %s "
-msgstr "%s membro in %s "
-
 #: templates/admin/contents/repository/index.php:34
 #, php-format
 msgid "%s Repository"
 msgstr "Repository %s"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:589
+#. translators: %s: number of accounts.
+#: templates/admin/contents/accounts/principals.php:111
 #, php-format
-msgid "%s Resource Owner"
-msgstr "Proprietario di risorse %s"
-
-#: src/Admin/ContentHandlers/AccessControlPage.php:743
-#, php-format
-msgid "%s Service Account"
-msgstr "Account di servizio %s"
+msgid "%s account"
+msgid_plural "%s accounts"
+msgstr[0] "%s account"
+msgstr[1] "%s account"
 
 #. translators: %s: number of active licenses.
 #: templates/admin/contents/repository/view.php:116
@@ -592,11 +601,6 @@ msgstr "%s e altri %d"
 #, php-format
 msgid "%s answered %d %s in %s%s."
 msgstr "%s ha risposto %d %s in %s%s."
-
-#: templates/admin/contents/accounts/principals.php:95
-#, php-format
-msgid "%s avatar"
-msgstr "Avatar di %s"
 
 #: src/Cache/CacheRequestController.php:246
 #, php-format
@@ -679,7 +683,7 @@ msgstr "%s esiste ma non è leggibile."
 msgid "%s exists but is not writable."
 msgstr "%s esiste ma non è scrivibile."
 
-#: src/Security/RequestController.php:923
+#: src/Security/RequestController.php:975
 #, php-format
 msgid "%s has been successfully removed from %s."
 msgstr "%s è stato rimosso da %s correttamente."
@@ -813,7 +817,7 @@ msgstr "%s è leggibile e scrivibile."
 msgid "%s is removed."
 msgstr "%s è stato rimosso."
 
-#: assets/js/admin/core.js:2188
+#: assets/js/admin/core.js:2251
 #, javascript-format
 msgid "%s is required."
 msgstr "%s è obbligatorio."
@@ -858,10 +862,26 @@ msgstr "%s è in manutenzione programmata. Riprova a breve."
 msgid "%s is verified."
 msgstr "%s è verificato."
 
+#. translators: %s: number of items.
+#: templates/admin/contents/accounts/index.php:99
+#, php-format
+msgid "%s item needs attention"
+msgid_plural "%s items need attention"
+msgstr[0] "%s elemento richiede attenzione"
+msgstr[1] "%s elementi richiedono attenzione"
+
 #: src/Environments/Application/Update/PackageVerifier.php:118
 #, php-format
 msgid "%s matches its published SHA-256 %s."
 msgstr "%s corrisponde al suo SHA-256 pubblicato %s."
+
+#. translators: %s: number of organization members.
+#: templates/admin/contents/accounts/index.php:76
+#, php-format
+msgid "%s member"
+msgid_plural "%s members"
+msgstr[0] "%s membro"
+msgstr[1] "%s membri"
 
 #. translators: %s: number of minutes.
 #: templates/admin/contents/license/view.php:93
@@ -892,6 +912,22 @@ msgstr "%s ora visualizza le pagine pubbliche."
 msgid "%s on %s by %s"
 msgstr "%s il %s da %s"
 
+#. translators: %s: number of organizations.
+#: src/Admin/ContentHandlers/AccessControlPage.php:177
+#, php-format
+msgid "%s organization is suspended or disabled."
+msgid_plural "%s organizations are suspended or disabled."
+msgstr[0] "%s organizzazione è sospesa o disattivata."
+msgstr[1] "%s organizzazioni sono sospese o disattivate."
+
+#. translators: %s: number of memberships.
+#: src/Admin/ContentHandlers/AccessControlPage.php:214
+#, php-format
+msgid "%s organization membership points to a deleted user."
+msgid_plural "%s organization memberships point to deleted users."
+msgstr[0] "%s iscrizione a un’organizzazione rimanda a un utente eliminato."
+msgstr[1] "%s iscrizioni a organizzazioni rimandano a utenti eliminati."
+
 #: src/Security/Organizations/OrganizationService.php:157
 #, php-format
 msgid "%s owns %d app(s), including any in the trash. Delete them, or move them to another owner, before deleting the organization."
@@ -906,6 +942,14 @@ msgstr "%s rinominato da \"%s\" a \"%s\"."
 #, php-format
 msgid "%s requires %s on first bootstrap."
 msgstr "%s richiede %s al primo avvio."
+
+#. translators: %s: number of resource owners.
+#: src/Admin/ContentHandlers/AccessControlPage.php:209
+#, php-format
+msgid "%s resource owner points to a deleted user or organization."
+msgid_plural "%s resource owners point to deleted users or organizations."
+msgstr[0] "%s proprietario di risorse rimanda a un utente o a un’organizzazione eliminati."
+msgstr[1] "%s proprietari di risorse rimandano a utenti o organizzazioni eliminati."
 
 #: src/Environments/Application/Health/SystemHealth.php:1355
 #, php-format
@@ -922,6 +966,38 @@ msgstr "%s s"
 #, php-format
 msgid "%s saved successfully."
 msgstr "%s salvato correttamente."
+
+#. translators: %s: number of service accounts.
+#: src/Admin/ContentHandlers/AccessControlPage.php:204
+#, php-format
+msgid "%s service account belongs to an owner that no longer exists."
+msgid_plural "%s service accounts belong to owners that no longer exist."
+msgstr[0] "%s account di servizio appartiene a un proprietario che non esiste più."
+msgstr[1] "%s account di servizio appartengono a proprietari che non esistono più."
+
+#. translators: %s: number of service accounts.
+#: src/Admin/ContentHandlers/AccessControlPage.php:143
+#, php-format
+msgid "%s service account has no API key and cannot sign in."
+msgid_plural "%s service accounts have no API key and cannot sign in."
+msgstr[0] "%s account di servizio non ha una chiave API e non può accedere."
+msgstr[1] "%s account di servizio non hanno una chiave API e non possono accedere."
+
+#. translators: %s: number of service accounts.
+#: src/Admin/ContentHandlers/AccessControlPage.php:175
+#, php-format
+msgid "%s service account is suspended or disabled."
+msgid_plural "%s service accounts are suspended or disabled."
+msgstr[0] "%s account di servizio è sospeso o disattivato."
+msgstr[1] "%s account di servizio sono sospesi o disattivati."
+
+#. translators: %s: number of service accounts.
+#: src/Admin/ContentHandlers/AccessControlPage.php:165
+#, php-format
+msgid "%s service account key has never been used."
+msgid_plural "%s service account keys have never been used."
+msgstr[0] "%s chiave di account di servizio non è mai stata usata."
+msgstr[1] "%s chiavi di account di servizio non sono mai state usate."
 
 #: src/Cache/CacheRequestController.php:167
 #, php-format
@@ -958,6 +1034,14 @@ msgstr "Stato di %s cambiato da %s a %s"
 msgid "%s stays yours."
 msgstr "%s resta tuo."
 
+#. translators: %s: number of accounts.
+#: templates/admin/contents/accounts/index.php:62
+#, php-format
+msgid "%s suspended or disabled"
+msgid_plural "%s suspended or disabled"
+msgstr[0] "%s sospeso o disattivato"
+msgstr[1] "%s sospesi o disattivati"
+
 #. translators: %s: email template name.
 #: src/SettingsAPI/SettingsController.php:422
 #, php-format
@@ -985,10 +1069,26 @@ msgstr "%s a %s: %s (avviato %s%s)."
 msgid "%s to %s: %s (started %s)"
 msgstr "%s a %s: %s (avviato %s)"
 
+#. translators: %s: number of users.
+#: src/Admin/ContentHandlers/AccessControlPage.php:173
+#, php-format
+msgid "%s user is suspended or disabled and cannot sign in."
+msgid_plural "%s users are suspended or disabled and cannot sign in."
+msgstr[0] "%s utente è sospeso o disattivato e non può accedere."
+msgstr[1] "%s utenti sono sospesi o disattivati e non possono accedere."
+
 #: src/Email/Templates/System/UpdateInstalledEmail.php:34
 #, php-format
 msgid "%s was updated to %s"
 msgstr "%s è stato aggiornato a %s"
+
+#. translators: %s: number of service accounts.
+#: templates/admin/contents/accounts/index.php:69
+#, php-format
+msgid "%s without an API key"
+msgid_plural "%s without an API key"
+msgstr[0] "%s senza chiave API"
+msgstr[1] "%s senza chiave API"
 
 #: themes/default/templates/pages/client/apps.php:59
 #, php-format
@@ -1172,7 +1272,7 @@ msgid "A download token could not be issued; try again later."
 msgstr "Impossibile emettere un token di download; riprova più tardi."
 
 #. translators: %s: size limit, e.g. 2 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1176
+#: src/Environments/Application/Web/HttpDispatcher.php:1182
 #, php-format
 msgid "A file is too large: this server accepts files up to %s. Upload a smaller file, or ask the site's administrators to raise the limit (upload_max_filesize)."
 msgstr "Un file è troppo grande: questo server accetta file fino a %s. Carica un file più piccolo o chiedi agli amministratori del sito di aumentare il limite (upload_max_filesize)."
@@ -1202,6 +1302,10 @@ msgstr "Un %s attivo o nel cestino ha già lo slug \"%s\"."
 #: src/Email/Templates/Purchases/PurchaseRequestMessageEmail.php:47
 msgid "A message about your purchase request."
 msgstr "Un messaggio sulla tua richiesta di acquisto."
+
+#: src/Security/RequestController.php:230
+msgid "A new API key was generated. The old key no longer works."
+msgstr "È stata generata una nuova chiave API. La vecchia chiave non funziona più."
 
 #: src/RESTAPI/Handlers/Licenses.php:653
 msgid "A new download token could not be issued. Your current token is still valid; try again later."
@@ -1307,11 +1411,11 @@ msgstr "Esiste già una risorsa con lo stesso identificatore univoco."
 msgid "A server is already running at %s (process %d)."
 msgstr "Un server è già in esecuzione su %s (processo %d)."
 
-#: src/Security/RequestController.php:446
+#: src/Security/RequestController.php:498
 msgid "A service account can only be limited to apps of its owner."
 msgstr "Un account di servizio può essere limitato solo alle app del suo proprietario."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:724
+#: templates/admin/contents/accounts/principals.php:62
 msgid "A service account is a non-human account used by software, an application, server, or automated process to authenticate and access resources."
 msgstr "Un account di servizio è un account non umano usato da software, applicazioni, server o processi automatizzati per autenticarsi e accedere alle risorse."
 
@@ -1404,7 +1508,7 @@ msgstr "Documentazione API: %s"
 msgid "API Key"
 msgstr "Chiave API"
 
-#: assets/js/admin/core.js:1871
+#: assets/js/admin/core.js:1870
 msgid "API Key Generated"
 msgstr "Chiave API generata"
 
@@ -1420,13 +1524,18 @@ msgstr "Regione API"
 msgid "API and retention"
 msgstr "API e conservazione"
 
-#: src/Security/Actors/ServiceAccount.php:834
+#: src/Security/Actors/ServiceAccount.php:1034
 msgid "API cannot be verified."
 msgstr "Impossibile verificare l’API."
 
 #: themes/default/templates/pages/home.php:13
 msgid "API documentation"
 msgstr "Documentazione API"
+
+#: templates/admin/contents/accounts/access-control-form.php:252 templates/admin/contents/accounts/index.php:172 templates/admin/contents/accounts/index.php:190 templates/admin/contents/accounts/principals.php:228
+#: templates/admin/contents/accounts/principals.php:280
+msgid "API key"
+msgstr "Chiave API"
 
 #: src/Security/Authentication/ServiceAccountAuthenticator.php:40
 msgid "API key was not provided."
@@ -1536,13 +1645,9 @@ msgstr "Accessi"
 msgid "Account"
 msgstr "Account"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:792
+#: src/Admin/ContentHandlers/AccessControlPage.php:886
 msgid "Account Name"
 msgstr "Nome account"
-
-#: templates/admin/contents/accounts/index.php:84
-msgid "Account Overview"
-msgstr "Panoramica dell’account"
 
 #: src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:61 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:193
 msgid "Account Type"
@@ -1564,15 +1669,19 @@ msgstr "Metodi di sicurezza dell’account"
 msgid "Account type"
 msgstr "Tipo di account"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:1038
+#: src/Admin/ContentHandlers/AccessControlPage.php:1201 templates/admin/contents/accounts/index.php:93
 msgid "Accounts"
 msgstr "Account"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:922 src/Admin/ContentHandlers/AccessControlPage.php:969
+#: src/Admin/ContentHandlers/AccessControlPage.php:1085 src/Admin/ContentHandlers/AccessControlPage.php:1132
 msgid "Accounts Overview"
 msgstr "Panoramica degli account"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:1039
+#: templates/admin/contents/accounts/index.php:307
+msgid "Accounts by status"
+msgstr "Account per stato"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:1202
 msgid "Accounts overview"
 msgstr "Panoramica degli account"
 
@@ -1584,17 +1693,20 @@ msgstr "Agisci come"
 msgid "Action"
 msgstr "Azione"
 
-#: templates/admin/contents/accounts/index.php:148
-msgid "Action Required:"
-msgstr "Azione richiesta:"
-
 #: assets/js/globals.js:900
 msgid "Action completed!"
 msgstr "Azione completata!"
 
-#: templates/admin/contents/license/view.php:356 templates/admin/contents/options/email/templates.php:101
+#: templates/admin/contents/accounts/index.php:174 templates/admin/contents/accounts/index.php:238 templates/admin/contents/accounts/principals.php:237 templates/admin/contents/license/view.php:356
+#: templates/admin/contents/options/email/templates.php:101
 msgid "Actions"
 msgstr "Azioni"
+
+#. translators: %s: member name.
+#: templates/admin/contents/accounts/access-control-form.php:205
+#, php-format
+msgid "Actions for %s"
+msgstr "Azioni per %s"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:420
 msgid "Activate"
@@ -1643,7 +1755,7 @@ msgstr "Cronologia delle attivazioni"
 msgid "Activation not allowed for unissued licenses."
 msgstr "Attivazione non consentita per licenze non emesse."
 
-#: src/Admin/ContentHandlers/ModulesPage.php:402 templates/admin/contents/options/cache/stats.php:72
+#: src/Admin/ContentHandlers/ModulesPage.php:402 templates/admin/contents/accounts/index.php:34 templates/admin/contents/accounts/principals.php:69 templates/admin/contents/options/cache/stats.php:72
 msgid "Active"
 msgstr "Attivo"
 
@@ -1698,7 +1810,7 @@ msgid "Adapters"
 msgstr "Adattatori"
 
 #. translators: %s: kind of image, e.g. icons.
-#: templates/admin/contents/accounts/principals.php:23 themes/default/templates/pages/client/app.php:208
+#: themes/default/templates/pages/client/app.php:208
 #, php-format
 msgid "Add %s"
 msgstr "Aggiungi %s"
@@ -1720,11 +1832,7 @@ msgstr "Aggiungi nuovo artefatto"
 msgid "Add New License"
 msgstr "Aggiungi nuova licenza"
 
-#: templates/admin/contents/accounts/owners.php:22
-msgid "Add Owner"
-msgstr "Aggiungi proprietario"
-
-#: assets/js/admin/core.js:1437 assets/js/admin/core.js:1443
+#: assets/js/admin/core.js:1436 assets/js/admin/core.js:1442
 msgid "Add Pricing Tier"
 msgstr "Aggiungi livello di prezzo"
 
@@ -1744,9 +1852,15 @@ msgstr "Aggiungi un artefatto"
 msgid "Add item"
 msgstr "Aggiungi elemento"
 
-#: templates/admin/contents/accounts/access-control-form.php:234
+#: templates/admin/contents/accounts/access-control-form.php:236
 msgid "Add member"
 msgstr "Aggiungi membro"
+
+#. translators: %s: organization name.
+#: src/Admin/ContentHandlers/AccessControlPage.php:545
+#, php-format
+msgid "Add member to %s"
+msgstr "Aggiungi membro a %s"
 
 #: src/Security/Permission/Capability.php:97
 msgid "Add members to organizations"
@@ -1760,13 +1874,25 @@ msgstr "Aggiungi nuovo artefatto"
 msgid "Add new license"
 msgstr "Aggiungi nuova licenza"
 
-#: templates/admin/contents/accounts/access-control-form.php:231
+#: templates/admin/contents/accounts/access-control-form.php:233
 msgid "Add new member to organization"
 msgstr "Aggiungi un nuovo membro all’organizzazione"
 
 #: templates/admin/contents/license/purchase-request.php:198
 msgid "Add note"
 msgstr "Aggiungi nota"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:431 templates/admin/contents/accounts/index.php:113 templates/admin/contents/accounts/principals.php:45
+msgid "Add organization"
+msgstr "Aggiungi organizzazione"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:695 templates/admin/contents/accounts/principals.php:53
+msgid "Add owner"
+msgstr "Aggiungi proprietario"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:837 templates/admin/contents/accounts/index.php:110 templates/admin/contents/accounts/index.php:164 templates/admin/contents/accounts/principals.php:61
+msgid "Add service account"
+msgstr "Aggiungi account di servizio"
 
 #: src/Environments/Application/Health/SystemHealth.php:1332
 #, php-format
@@ -1776,6 +1902,10 @@ msgstr "Aggiungi il cron job dello scheduler indicato in %s alla voce \"Cron del
 #: src/Environments/Application/Health/SystemHealth.php:1311
 msgid "Add the scheduler cron job shown in Tools > Background Processing, or use the combined `smliser cron` command."
 msgstr "Aggiungi il cron job dello scheduler indicato in Strumenti > Elaborazione in background, oppure usa il comando combinato `smliser cron`."
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:257 templates/admin/contents/accounts/index.php:107 templates/admin/contents/accounts/principals.php:37
+msgid "Add user"
+msgstr "Aggiungi utente"
 
 #: src/Environments/Application/Installation/InstallerPage.php:279
 msgid "Added to the start of every table name, so the database can be shared with other applications. Leave empty for <code>smliser_</code>."
@@ -1842,8 +1972,8 @@ msgstr "Avviso"
 msgid "Algorithm"
 msgstr "Algoritmo"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/license/logs.php:224 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31
-#: themes/default/templates/pages/documentation.php:21 themes/default/templates/partials/repository/toolbar.php:26
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/accounts/principals.php:183 templates/admin/contents/license/logs.php:224 templates/admin/contents/options/email/templates.php:79
+#: templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21 themes/default/templates/partials/repository/toolbar.php:26
 msgid "All"
 msgstr "Tutti"
 
@@ -1862,15 +1992,14 @@ msgstr "Tutti i %d presenti"
 msgid "All %s"
 msgstr "Tutti i %s"
 
-#: templates/admin/contents/accounts/principals.php:62
-#, php-format
-msgid "All %s all will be listed here"
-msgstr "Tutti i %s saranno elencati qui"
-
 #: templates/admin/contents/license/purchase-requests.php:24
 #, php-format
 msgid "All (%d)"
 msgstr "Tutti (%d)"
+
+#: templates/admin/contents/accounts/index.php:62
+msgid "All active"
+msgstr "Tutti attivi"
 
 #: src/Email/Templates/Accounts/MfaResetEmail.php:64
 msgid "All active login sessions have been terminated across all your devices."
@@ -1916,10 +2045,6 @@ msgstr "Tutti i messaggi"
 msgid "All releases"
 msgstr "Tutte le versioni"
 
-#: templates/admin/contents/accounts/owners.php:61
-msgid "All resource owners will be listed here"
-msgstr "Tutti i proprietari di risorse saranno elencati qui"
-
 #: src/Environments/Application/Health/SystemHealth.php:1051
 msgid "All scheduled tasks last ran without error."
 msgstr "Tutte le attività pianificate sono state eseguite senza errori l’ultima volta."
@@ -1928,7 +2053,7 @@ msgstr "Tutte le attività pianificate sono state eseguite senza errori l’ulti
 msgid "All sitemaps"
 msgstr "Tutte le sitemap"
 
-#: themes/default/templates/pages/client/app-licenses.php:42 themes/default/templates/pages/client/licenses.php:43
+#: templates/admin/contents/accounts/principals.php:159 themes/default/templates/pages/client/app-licenses.php:42 themes/default/templates/pages/client/licenses.php:43
 msgid "All statuses"
 msgstr "Tutti gli stati"
 
@@ -2073,7 +2198,7 @@ msgstr "Un invito è in arrivo a %s. È valido per %d ore."
 msgid "An organization administrator answers this offer."
 msgstr "Un amministratore dell'organizzazione risponde a questa offerta."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:304
+#: templates/admin/contents/accounts/principals.php:46
 msgid "An organization is an account that represents a group, business, or other entity under which users, service accounts, resources, and access policies can be managed collectively."
 msgstr "Un’organizzazione è un account che rappresenta un gruppo, un’azienda o un’altra entità, sotto cui utenti, account di servizio, risorse e criteri di accesso possono essere gestiti collettivamente."
 
@@ -2081,7 +2206,7 @@ msgstr "Un’organizzazione è un account che rappresenta un gruppo, un’aziend
 msgid "An organization, by its slug"
 msgstr "Un'organizzazione, tramite il suo slug"
 
-#: assets/js/admin/core.js:1094 assets/js/admin/core.js:1572 assets/js/admin/core.js:1644 assets/js/globals.js:334
+#: assets/js/admin/core.js:1094 assets/js/admin/core.js:1571 assets/js/admin/core.js:1643 assets/js/globals.js:334
 msgid "An unexpected error occurred"
 msgstr "Si è verificato un errore imprevisto"
 
@@ -2105,7 +2230,7 @@ msgstr "Si è verificato un errore di file imprevisto o non definito durante l�
 msgid "An unexpected server error occurred while processing the request."
 msgstr "Si è verificato un errore del server imprevisto durante l’elaborazione della richiesta."
 
-#: assets/js/admin/core.js:1632 assets/js/admin/core.js:1788
+#: assets/js/admin/core.js:1631 assets/js/admin/core.js:1787
 msgid "An unknown error occurred."
 msgstr "Si è verificato un errore sconosciuto."
 
@@ -2349,8 +2474,8 @@ msgstr "Il nome dell’autore dell’applicazione è obbligatorio."
 msgid "Application name is required."
 msgstr "Il nome dell’applicazione è obbligatorio."
 
-#: templates/admin/contents/broadcasts/index.php:38 templates/admin/contents/license/index.php:63 templates/admin/contents/license/logs.php:217 templates/admin/contents/repository/index.php:131
-#: assets/js/admin/maintenance.js:49
+#: templates/admin/contents/accounts/principals.php:176 templates/admin/contents/broadcasts/index.php:38 templates/admin/contents/license/index.php:63 templates/admin/contents/license/logs.php:217
+#: templates/admin/contents/repository/index.php:131 assets/js/admin/maintenance.js:49
 msgid "Apply"
 msgstr "Applica"
 
@@ -2405,11 +2530,16 @@ msgstr "Le app che conoscono solo la vecchia chiave rifiutano i pacchetti firmat
 msgid "Apps that trust only the current key refuse every package signed with a new one. Publish the new public key first, give developers time to ship app updates that trust both keys, and only then switch."
 msgstr "Le app che si fidano solo della chiave attuale rifiutano ogni pacchetto firmato con una nuova. Pubblica prima la nuova chiave pubblica, dai agli sviluppatori il tempo di rilasciare aggiornamenti che si fidino di entrambe le chiavi e solo dopo effettua il cambio."
 
+#: assets/js/admin/core.js:1940
+#, javascript-format
+msgid "Apps that use the key of \"%s\" will no longer be able to sign in. You can generate a new key later."
+msgstr "Le app che usano la chiave di «%s» non potranno più accedere. Potrai generare una nuova chiave in seguito."
+
 #: themes/default/templates/pages/client/apps.php:50
 msgid "Apps uploaded for this account appear here."
 msgstr "Le app caricate per questo account appaiono qui."
 
-#: assets/js/admin/core.js:1291
+#: assets/js/admin/core.js:1290
 msgid "Are you sure to delete"
 msgstr "Sei sicuro di voler eliminare"
 
@@ -2423,7 +2553,7 @@ msgstr "Sei sicuro di voler eliminare  %s?"
 msgid "Are you sure you want to delete %s? This action cannot be reversed."
 msgstr "Sei sicuro di voler eliminare %s? Questa azione non può essere annullata."
 
-#: assets/js/admin/core.js:1505
+#: assets/js/admin/core.js:1504
 #, javascript-format
 msgid "Are you sure you want to delete tier \"%s\"?"
 msgstr "Sei sicuro di voler eliminare il livello \"%s\"?"
@@ -2432,7 +2562,7 @@ msgstr "Sei sicuro di voler eliminare il livello \"%s\"?"
 msgid "Are you sure you want to logout?"
 msgstr "Sei sicuro di voler uscire?"
 
-#: assets/js/admin/core.js:2000
+#: assets/js/admin/core.js:2063
 msgid "Are you sure you want to remove the selected member from this organization?"
 msgstr "Sei sicuro di voler rimuovere il membro selezionato da questa organizzazione?"
 
@@ -2440,7 +2570,7 @@ msgstr "Sei sicuro di voler rimuovere il membro selezionato da questa organizzaz
 msgid "Are you sure you want to remove this domain?"
 msgstr "Sei sicuro di voler rimuovere questo dominio?"
 
-#: assets/js/admin/core.js:2210
+#: assets/js/admin/core.js:2273
 msgid "Are you sure you want to reset the cache adapter to default settings?"
 msgstr "Sei sicuro di voler reimpostare l’adattatore di cache alle impostazioni predefinite?"
 
@@ -2736,7 +2866,7 @@ msgstr "Route dell’API REST disponibili, raggruppate per versione e categoria.
 msgid "Avatar"
 msgstr "Avatar"
 
-#: templates/admin/contents/accounts/access-control-form.php:84
+#: templates/admin/contents/accounts/access-control-form.php:85
 msgid "Avatar actions"
 msgstr "Azioni sull’avatar"
 
@@ -2776,6 +2906,10 @@ msgstr "Torna alle licenze"
 #: themes/default/templates/pages/auth/forgot-password.php:25 themes/default/templates/pages/auth/reset-password.php:41
 msgid "Back to sign in"
 msgstr "Torna all’accesso"
+
+#: templates/admin/contents/accounts/access-control-form.php:47
+msgid "Back to the list"
+msgstr "Torna all’elenco"
 
 #: templates/admin/contents/options/email/editor.php:202 templates/admin/contents/options/email/editor.php:236 templates/admin/contents/options/email/editor.php:304
 msgid "Background"
@@ -3054,7 +3188,7 @@ msgstr "Annulla trasferimento"
 msgid "Cancelled On"
 msgstr "Annullato il"
 
-#: src/Security/RequestController.php:263
+#: src/Security/RequestController.php:315
 msgid "Cannot reuse old password, please use new ones."
 msgstr "Non puoi riutilizzare una vecchia password, usane una nuova."
 
@@ -3355,6 +3489,10 @@ msgstr "Scegli il pacchetto del tema (.zip) da caricare."
 msgid "Choose what to do with the license."
 msgstr "Scegli cosa fare con la licenza."
 
+#: src/Security/RequestController.php:206
+msgid "Choose whether to regenerate or revoke the API key."
+msgstr "Scegli se rigenerare o revocare la chiave API."
+
 #: src/HostedApps/Transfers/AppTransferService.php:495
 msgid "Choose whether to transfer the app to a person or an organization."
 msgstr "Scegli se trasferire l'app a una persona o a un'organizzazione."
@@ -3379,7 +3517,7 @@ msgstr "Pulisci app nel cestino"
 msgid "Cleans the HTML of rich text, such as app descriptions and emails."
 msgstr "Ripulisce l’HTML del testo formattato, come le descrizioni delle app e le email."
 
-#: templates/admin/contents/accounts/access-control-form.php:101 templates/admin/contents/repository/uploader.php:58 themes/default/templates/pages/client/app-licenses.php:55 assets/js/admin/apps-uploader.js:1495
+#: templates/admin/contents/accounts/access-control-form.php:102 templates/admin/contents/repository/uploader.php:58 themes/default/templates/pages/client/app-licenses.php:55 assets/js/admin/apps-uploader.js:1495
 msgid "Clear"
 msgstr "Cancella"
 
@@ -3391,11 +3529,12 @@ msgstr "Cancella i link di download delle app salvati senza slug e gli URL vuoti
 msgid "Clear date"
 msgstr "Cancella data"
 
-#: templates/admin/contents/license/logs.php:152 templates/admin/contents/license/logs.php:248 themes/default/templates/pages/client/licenses.php:62
+#: templates/admin/contents/accounts/principals.php:143 templates/admin/contents/accounts/principals.php:214 templates/admin/contents/license/logs.php:152 templates/admin/contents/license/logs.php:248
+#: themes/default/templates/pages/client/licenses.php:62
 msgid "Clear filters"
 msgstr "Cancella filtri"
 
-#: templates/admin/contents/accounts/access-control-form.php:98
+#: templates/admin/contents/accounts/access-control-form.php:99
 msgid "Clear selected avatar image"
 msgstr "Rimuovi l’immagine avatar selezionata"
 
@@ -3604,11 +3743,11 @@ msgstr "Conferma"
 msgid "Confirm Action"
 msgstr "Conferma azione"
 
-#: assets/js/admin/core.js:2001
+#: assets/js/admin/core.js:2064
 msgid "Confirm Member Removal"
 msgstr "Conferma rimozione del membro"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:211
+#: src/Admin/ContentHandlers/AccessControlPage.php:330
 msgid "Confirm Password"
 msgstr "Conferma password"
 
@@ -3616,7 +3755,7 @@ msgstr "Conferma password"
 msgid "Confirm new email address"
 msgstr "Conferma il nuovo indirizzo email"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:220
+#: src/Admin/ContentHandlers/AccessControlPage.php:339
 msgid "Confirm passowrd"
 msgstr "Conferma password"
 
@@ -4106,6 +4245,7 @@ msgstr "Crea il tuo account amministratore"
 msgid "Create your administrator account. You will use it to sign in and manage everything else, including other users."
 msgstr "Crea il tuo account amministratore. Lo userai per accedere e gestire tutto il resto, compresi gli altri utenti."
 
+#: templates/admin/contents/accounts/index.php:237 templates/admin/contents/accounts/index.php:257 templates/admin/contents/accounts/principals.php:235 templates/admin/contents/accounts/principals.php:299
 #: templates/admin/contents/license/view.php:527 templates/admin/contents/repository/view.php:440 templates/admin/contents/system/queues.php:140
 msgid "Created"
 msgstr "Creato"
@@ -4145,11 +4285,11 @@ msgstr "URL del cron (servizio esterno)"
 msgid "Current app.json"
 msgstr "app.json attuale"
 
-#: templates/admin/contents/accounts/access-control-form.php:124
+#: templates/admin/contents/accounts/access-control-form.php:125
 msgid "Current avatar"
 msgstr "Avatar attuale"
 
-#: templates/admin/contents/accounts/access-control-form.php:130
+#: templates/admin/contents/accounts/access-control-form.php:131
 msgid "Current avatar image"
 msgstr "Immagine avatar attuale"
 
@@ -4192,8 +4332,8 @@ msgstr "Dashboard"
 msgid "Dashboard theme"
 msgstr "Tema della dashboard"
 
-#: templates/admin/contents/accounts/index.php:118
-msgid "Data Integrity"
+#: templates/admin/contents/accounts/index.php:331
+msgid "Data integrity"
 msgstr "Integrità dei dati"
 
 #: src/Environments/Application/Installation/InstallerPage.php:68
@@ -4293,10 +4433,6 @@ msgstr "Data"
 #: src/Email/Templates/Monetization/PaymentFailedEmail.php:104 src/Email/Templates/Monetization/PaymentFailedEmail.php:232
 msgid "Date Attempted"
 msgstr "Data del tentativo"
-
-#: templates/admin/contents/accounts/principals.php:53
-msgid "Date Created"
-msgstr "Data di creazione"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:450
 msgid "Date and time"
@@ -4437,12 +4573,18 @@ msgstr "Predefinito: %1$s e %2$s."
 msgid "Defines whether this repository operates in production, staging, or development mode."
 msgstr "Definisce se questo repository opera in modalità produzione, staging o sviluppo."
 
-#: templates/admin/contents/accounts/access-control-form.php:218 templates/admin/contents/accounts/owners.php:70 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:61
-#: templates/admin/contents/license/purchase-request.php:201 templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:187
-#: themes/default/templates/pages/client/app.php:190 themes/default/templates/pages/client/app.php:244 themes/default/templates/pages/client/app.php:247 themes/default/templates/pages/client/organization.php:179
-#: assets/js/admin/apps-uploader.js:1232 assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
+#: templates/admin/contents/accounts/access-control-form.php:220 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:61 templates/admin/contents/license/purchase-request.php:201
+#: templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:187 themes/default/templates/pages/client/app.php:190
+#: themes/default/templates/pages/client/app.php:244 themes/default/templates/pages/client/app.php:247 themes/default/templates/pages/client/organization.php:179 assets/js/admin/apps-uploader.js:1232
+#: assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
 msgid "Delete"
 msgstr "Elimina"
+
+#. translators: %s: account name.
+#: templates/admin/contents/accounts/principals.php:315 templates/admin/contents/accounts/principals.php:318
+#, php-format
+msgid "Delete %s"
+msgstr "Elimina %s"
 
 #. translators: %s: app name.
 #: themes/default/templates/pages/client/app.php:360
@@ -4485,7 +4627,7 @@ msgstr "Elimina backup"
 msgid "Delete completed jobs older than 7 days?"
 msgstr "Eliminare i job completati da più di 7 giorni?"
 
-#: assets/js/admin/core.js:1521 assets/js/admin/core.js:1541
+#: assets/js/admin/core.js:1520 assets/js/admin/core.js:1540
 msgid "Delete failed"
 msgstr "Eliminazione non riuscita"
 
@@ -4585,7 +4727,7 @@ msgstr "Eliminare utenti"
 msgid "Delete your account for good? This cannot be undone."
 msgstr "Eliminare definitivamente il tuo account? L’operazione non può essere annullata."
 
-#: assets/js/admin/core.js:1308
+#: assets/js/admin/core.js:1307
 msgid "Deleted"
 msgstr "Eliminato"
 
@@ -4658,7 +4800,7 @@ msgstr "Plugin demo — Annuale"
 msgid "Deprecated"
 msgstr "Deprecato"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:853 src/Email/Templates/Monetization/PaymentFailedEmail.php:105 src/Email/Templates/Monetization/PaymentFailedEmail.php:233 src/Email/Templates/Monetization/PaymentReceivedEmail.php:83
+#: src/Admin/ContentHandlers/AccessControlPage.php:947 src/Email/Templates/Monetization/PaymentFailedEmail.php:105 src/Email/Templates/Monetization/PaymentFailedEmail.php:233 src/Email/Templates/Monetization/PaymentReceivedEmail.php:83
 #: src/Email/Templates/Monetization/PaymentReceivedEmail.php:214 templates/admin/contents/options/email/templates.php:99 assets/js/admin/modules.js:996
 msgid "Description"
 msgstr "Descrizione"
@@ -4671,7 +4813,7 @@ msgstr "Descrizione:"
 msgid "Designated contact email for server, infrastructure, or application hosting-related issues and notifications."
 msgstr "Email di contatto designata per problemi e notifiche relativi a server, infrastruttura o hosting dell’applicazione."
 
-#: assets/js/admin/core.js:2244
+#: assets/js/admin/core.js:2307
 msgid "Detail"
 msgstr "Dettaglio"
 
@@ -4715,7 +4857,7 @@ msgid "Directory traversal sequences are not allowed."
 msgstr "Le sequenze di attraversamento delle directory non sono consentite."
 
 #: src/Admin/ContentHandlers/ModulesPage.php:262 src/Admin/ContentHandlers/ModulesPage.php:489 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139
-#: assets/js/admin/core.js:2112 assets/js/admin/email-editor.js:985
+#: assets/js/admin/core.js:2175 assets/js/admin/email-editor.js:985
 msgid "Disable"
 msgstr "Disattiva"
 
@@ -4745,12 +4887,12 @@ msgstr "Disattiva o reinstalla questa estensione prima di fare affidamento sulle
 msgid "Disable the broken extension \"%s\"?"
 msgstr "Disattivare l’estensione non funzionante \"%s\"?"
 
-#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2113
+#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2176
 msgid "Disable this template"
 msgstr "Disattiva questo modello"
 
-#: src/Admin/ContentHandlers/ModulesPage.php:467 templates/admin/contents/options/email/editor.php:93 templates/admin/contents/options/email/templates.php:125 assets/js/admin/core.js:2116
-#: assets/js/admin/email-editor.js:993
+#: src/Admin/ContentHandlers/ModulesPage.php:467 templates/admin/contents/accounts/index.php:36 templates/admin/contents/accounts/principals.php:71 templates/admin/contents/options/email/editor.php:93
+#: templates/admin/contents/options/email/templates.php:125 assets/js/admin/core.js:2179 assets/js/admin/email-editor.js:993
 msgid "Disabled"
 msgstr "Disattivato"
 
@@ -4835,7 +4977,7 @@ msgstr "Scarica .txt"
 msgid "Download Growth"
 msgstr "Crescita dei download"
 
-#: assets/js/admin/core.js:1849
+#: assets/js/admin/core.js:1848
 msgid "Download Key"
 msgstr "Scarica chiave"
 
@@ -5068,9 +5210,9 @@ msgstr "Ogni codice funziona una sola volta. Non verranno mostrati di nuovo."
 msgid "Each runner records its last run. This list refreshes every 30 seconds while the page is open."
 msgstr "Ogni esecutore registra la sua ultima esecuzione. Questo elenco si aggiorna ogni 30 secondi mentre la pagina è aperta."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:761 templates/admin/contents/accounts/access-control-form.php:210 templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54
-#: templates/admin/contents/license/view.php:231 templates/admin/contents/repository/monetization.php:126 templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155
-#: assets/js/admin/apps-uploader.js:1226
+#: src/Admin/ContentHandlers/RepositoryPage.php:761 templates/admin/contents/accounts/access-control-form.php:212 templates/admin/contents/accounts/index.php:262 templates/admin/contents/accounts/principals.php:305
+#: templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54 templates/admin/contents/license/view.php:231 templates/admin/contents/repository/monetization.php:126
+#: templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155 assets/js/admin/apps-uploader.js:1226
 msgid "Edit"
 msgstr "Modifica"
 
@@ -5104,7 +5246,7 @@ msgstr "Modifica licenza"
 msgid "Edit Message"
 msgstr "Modifica messaggio"
 
-#: assets/js/admin/core.js:1443
+#: assets/js/admin/core.js:1442
 msgid "Edit Pricing Tier"
 msgstr "Modifica livello di prezzo"
 
@@ -5135,9 +5277,31 @@ msgstr "Modifica artefatto"
 msgid "Edit license"
 msgstr "Modifica licenza"
 
+#. translators: %s: organization name.
+#: src/Admin/ContentHandlers/AccessControlPage.php:543
+#, php-format
+msgid "Edit member of %s"
+msgstr "Modifica membro di %s"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:431
+msgid "Edit organization"
+msgstr "Modifica organizzazione"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:695
+msgid "Edit owner"
+msgstr "Modifica proprietario"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:837
+msgid "Edit service account"
+msgstr "Modifica account di servizio"
+
 #: themes/default/templates/pages/client/app.php:151
 msgid "Edit the app's manifest. Its name, slug and version come from the app: change the name above and the version with a new package."
 msgstr "Modifica il manifesto dell’app. Nome, slug e versione vengono dall’app: cambia il nome qui sopra e la versione con un nuovo pacchetto."
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:257
+msgid "Edit user"
+msgstr "Modifica utente"
 
 #: assets/js/admin/json-editor.js:699
 msgid "Edit value"
@@ -5155,7 +5319,7 @@ msgstr "Barra degli strumenti dell’editor"
 msgid "Editor view"
 msgstr "Vista editor"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:180 src/Admin/ContentHandlers/OptionsPage.php:927 templates/admin/contents/license/view.php:500 templates/admin/contents/options/email/index.php:27
+#: src/Admin/ContentHandlers/AccessControlPage.php:299 src/Admin/ContentHandlers/OptionsPage.php:927 templates/admin/contents/license/view.php:500 templates/admin/contents/options/email/index.php:27
 #: themes/default/templates/pages/auth/forgot-password.php:18 themes/default/templates/pages/auth/sign-up.php:30 themes/default/templates/pages/purchase.php:73
 msgid "Email"
 msgstr "Email"
@@ -5280,7 +5444,7 @@ msgstr "Invia un'email a entrambe le parti di un trasferimento app quando viene 
 msgid "Emails the site administration address when an update is available, installed automatically, or failed."
 msgstr "Invia un’email all’indirizzo di amministrazione del sito quando un aggiornamento è disponibile, installato automaticamente o non riuscito."
 
-#: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139 assets/js/admin/core.js:2112
+#: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139 assets/js/admin/core.js:2175
 #: assets/js/admin/email-editor.js:985
 msgid "Enable"
 msgstr "Attiva"
@@ -5311,12 +5475,12 @@ msgstr "Attiva prima l’estensione \"%s\": \"%s\" la richiede."
 msgid "Enable this extension after installing? It loads from the next request on."
 msgstr "Attivare questa estensione dopo l’installazione? Viene caricata dalla prossima richiesta."
 
-#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2113
+#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2176
 msgid "Enable this template"
 msgstr "Attiva questo modello"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:465 templates/admin/contents/options/email/editor.php:93 templates/admin/contents/options/email/templates.php:125 themes/default/templates/pages/client/security.php:97
-#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:2116 assets/js/admin/email-editor.js:993
+#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:2179 assets/js/admin/email-editor.js:993
 msgid "Enabled"
 msgstr "Attivato"
 
@@ -5372,15 +5536,15 @@ msgstr "Inserisci un indirizzo email valido; la licenza verrà inviata lì."
 msgid "Enter both the license key and the service ID."
 msgstr "Inserisci sia la chiave di licenza sia l'ID servizio."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:861
+#: src/Admin/ContentHandlers/AccessControlPage.php:955
 msgid "Enter description"
 msgstr "Inserisci una descrizione"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:189
+#: src/Admin/ContentHandlers/AccessControlPage.php:308
 msgid "Enter email address"
 msgstr "Inserisci l’indirizzo email"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:173 src/Admin/ContentHandlers/AccessControlPage.php:358
+#: src/Admin/ContentHandlers/AccessControlPage.php:292 src/Admin/ContentHandlers/AccessControlPage.php:466
 msgid "Enter full name"
 msgstr "Inserisci il nome completo"
 
@@ -5408,15 +5572,15 @@ msgstr "Inserisci il nuovo nome della proprietà:"
 msgid "Enter or paste JSON here…"
 msgstr "Inserisci o incolla qui il JSON…"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:376
+#: src/Admin/ContentHandlers/AccessControlPage.php:484
 msgid "Enter organization slug"
 msgstr "Inserisci lo slug dell’organizzazione"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:651
+#: src/Admin/ContentHandlers/AccessControlPage.php:757
 msgid "Enter owner name"
 msgstr "Inserisci il nome del proprietario"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:204
+#: src/Admin/ContentHandlers/AccessControlPage.php:323
 msgid "Enter password"
 msgstr "Inserisci la password"
 
@@ -5424,7 +5588,7 @@ msgstr "Inserisci la password"
 msgid "Enter property name:"
 msgstr "Inserisci il nome della proprietà:"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:801
+#: src/Admin/ContentHandlers/AccessControlPage.php:895
 msgid "Enter rest api credential name"
 msgstr "Inserisci il nome della credenziale dell’API REST"
 
@@ -5509,7 +5673,7 @@ msgstr "Modalità ambiente"
 msgid "Error"
 msgstr "Errore"
 
-#: assets/js/admin/core.js:2121
+#: assets/js/admin/core.js:2184
 msgid "Error Occurred"
 msgstr "Si è verificato un errore"
 
@@ -5561,6 +5725,14 @@ msgstr "Ogni %d ore"
 #, php-format
 msgid "Every %d minutes"
 msgstr "Ogni %d minuti"
+
+#: templates/admin/contents/accounts/index.php:138
+msgid "Every account can sign in, every service account has a key in use, and no record points to a deleted account."
+msgstr "Tutti gli account possono accedere, ogni account di servizio ha una chiave in uso e nessun record rimanda a un account eliminato."
+
+#: templates/admin/contents/accounts/index.php:69
+msgid "Every account has a key"
+msgstr "Ogni account ha una chiave"
 
 #: themes/default/templates/pages/signing-key.php:54
 msgid "Every app package this site serves is signed with the private half of this key, which only this site has. An app that knows the public key can check, before it installs an update, that the package came from this site and was not changed on the way."
@@ -5963,7 +6135,7 @@ msgstr "Filtra per evento"
 msgid "Filter by group"
 msgstr "Filtra per gruppo"
 
-#: themes/default/templates/pages/client/apps.php:33
+#: templates/admin/contents/accounts/principals.php:180 themes/default/templates/pages/client/apps.php:33
 msgid "Filter by status"
 msgstr "Filtra per stato"
 
@@ -5971,7 +6143,7 @@ msgstr "Filtra per stato"
 msgid "Filter by type"
 msgstr "Filtra per tipo"
 
-#: templates/admin/contents/license/logs.php:149
+#: templates/admin/contents/accounts/principals.php:140 templates/admin/contents/license/logs.php:149
 msgid "Filters"
 msgstr "Filtri"
 
@@ -6003,6 +6175,10 @@ msgstr "Fish lo carica automaticamente da ~/.config/fish/completions; apri una n
 #: assets/js/admin/purchase-review.js:188
 msgid "Fit width"
 msgstr "Adatta alla larghezza"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:226
+msgid "Fix"
+msgstr "Correggi"
 
 #: src/Environments/Application/Health/SystemHealth.php:1410
 msgid "Fix the problems listed; security releases cannot be installed until then. The Updates page shows the same list."
@@ -6052,6 +6228,11 @@ msgstr "Per hosting senza cron. Un servizio gratuito come cron-job.org richiede 
 msgid "For shared hosting with a \"Cron Jobs\" page (cPanel, Plesk, DirectAdmin). One cron job runs the due tasks and then the queued jobs, every minute or every 5 minutes."
 msgstr "Per hosting condiviso con una pagina \"Cron Jobs\" (cPanel, Plesk, DirectAdmin). Un cron job esegue le attività in scadenza e poi i job in coda, ogni minuto o ogni 5 minuti."
 
+#: assets/js/admin/core.js:1847
+#, javascript-format
+msgid "For: %s"
+msgstr "Per: %s"
+
 #: src/Exceptions/FileRequestException.php:117 src/Exceptions/RequestException.php:102
 msgid "Forbidden"
 msgstr "Vietato"
@@ -6060,7 +6241,7 @@ msgstr "Vietato"
 msgid "Forgot your password?"
 msgstr "Password dimenticata?"
 
-#: templates/admin/contents/accounts/access-control-form.php:51
+#: templates/admin/contents/accounts/access-control-form.php:52
 msgid "Form fields"
 msgstr "Campi del modulo"
 
@@ -6130,7 +6311,7 @@ msgstr "Da URL"
 msgid "From the application folder, run the command below. It adds the missing key to the .env file and leaves every value already set untouched:"
 msgstr "Dalla cartella dell’applicazione, esegui il comando qui sotto. Aggiunge la chiave mancante al file .env e lascia invariati tutti i valori già impostati:"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:164 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:59 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:191 src/Email/Templates/Accounts/WelcomeEmail.php:65
+#: src/Admin/ContentHandlers/AccessControlPage.php:283 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:59 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:191 src/Email/Templates/Accounts/WelcomeEmail.php:65
 #: src/Email/Templates/Accounts/WelcomeEmail.php:154
 msgid "Full Name"
 msgstr "Nome completo"
@@ -6188,7 +6369,7 @@ msgstr "Genera token di download"
 msgid "Generate Download Token for %s"
 msgstr "Genera token di download per %s"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:227
+#: src/Admin/ContentHandlers/AccessControlPage.php:346
 msgid "Generate Password"
 msgstr "Genera password"
 
@@ -6201,6 +6382,14 @@ msgstr "Genera token"
 #, php-format
 msgid "Generate a key, then replace the value of %s in the .env file with it:"
 msgstr "Genera una chiave, poi sostituisci con essa il valore di %s nel file .env:"
+
+#: assets/js/admin/core.js:1937
+msgid "Generate a new API key"
+msgstr "Genera una nuova chiave API"
+
+#: assets/js/admin/core.js:1944
+msgid "Generate key"
+msgstr "Genera chiave"
 
 #: templates/admin/contents/system/diagnostics.php:43 templates/admin/contents/system/health.php:253
 msgid "Generate report"
@@ -6475,7 +6664,7 @@ msgstr "Accetto i %1$s e l’%2$s."
 msgid "I understand that the license stops working on every site until the app's owner or an administrator reactivates it."
 msgstr "Ho capito che la licenza smette di funzionare su tutti i siti finché il proprietario dell'app o un amministratore non la riattiva."
 
-#: templates/admin/contents/accounts/owners.php:52 templates/admin/contents/accounts/principals.php:50 templates/admin/contents/system/queues.php:134
+#: templates/admin/contents/system/queues.php:134
 msgid "ID"
 msgstr "ID"
 
@@ -6506,7 +6695,11 @@ msgstr "Icona mostrata nelle schede e nei segnalibri del browser per la dashboar
 msgid "Icons"
 msgstr "Icone"
 
-#: assets/js/admin/core.js:1845
+#: templates/admin/contents/accounts/access-control-form.php:271
+msgid "Identifier"
+msgstr "Identificatore"
+
+#: assets/js/admin/core.js:1844
 msgid "Identifier: "
 msgstr "Identificatore: "
 
@@ -6845,6 +7038,10 @@ msgstr "Include"
 msgid "Incorrect Password"
 msgstr "Password errata"
 
+#: templates/admin/contents/accounts/principals.php:292
+msgid "Individual"
+msgstr "Individuale"
+
 #: templates/admin/contents/options/email/editor.php:393
 msgid "Info"
 msgstr "Info"
@@ -6970,11 +7167,11 @@ msgstr "Il metodo di salvataggio interno per \"%s\" non esiste."
 msgid "Internal server error: The file exists but cannot be opened or read by the server."
 msgstr "Errore interno del server: il file esiste ma il server non può aprirlo o leggerlo."
 
-#: src/Security/Actors/ServiceAccount.php:805
+#: src/Security/Actors/ServiceAccount.php:1005
 msgid "Invalid API key payload"
 msgstr "Payload della chiave API non valido"
 
-#: src/Security/Actors/ServiceAccount.php:794
+#: src/Security/Actors/ServiceAccount.php:994
 msgid "Invalid API key signature"
 msgstr "Firma della chiave API non valida"
 
@@ -7030,7 +7227,7 @@ msgstr "Sintassi non valida"
 msgid "Invalid URL provided."
 msgstr "URL fornito non valido."
 
-#: src/Security/Actors/ServiceAccount.php:817
+#: src/Security/Actors/ServiceAccount.php:1017
 msgid "Invalid api key credentials."
 msgstr "Credenziali della chiave API non valide."
 
@@ -7149,11 +7346,19 @@ msgstr "Invitare utenti"
 msgid "Invited %s, valid until %s"
 msgstr "Invitato %s, valido fino al %s"
 
+#: templates/admin/contents/accounts/access-control-form.php:283 templates/admin/contents/accounts/index.php:202 templates/admin/contents/accounts/principals.php:308
+msgid "Issue key"
+msgstr "Emetti chiave"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:144
+msgid "Issue keys"
+msgstr "Emetti chiavi"
+
 #: src/Security/Permission/Capability.php:58
 msgid "Issue licenses"
 msgstr "Emettere licenze"
 
-#: themes/default/templates/pages/client/license.php:87
+#: templates/admin/contents/accounts/access-control-form.php:255 templates/admin/contents/accounts/index.php:192 templates/admin/contents/accounts/principals.php:282 themes/default/templates/pages/client/license.php:87
 msgid "Issued"
 msgstr "Emessa"
 
@@ -7285,9 +7490,25 @@ msgstr "Prefisso della chiave"
 msgid "Key and service"
 msgstr "Chiave e servizio"
 
-#: templates/admin/contents/license/view.php:236 templates/admin/contents/repository/view.php:160
+#: templates/admin/contents/accounts/index.php:118 templates/admin/contents/license/view.php:236 templates/admin/contents/repository/view.php:160
 msgid "Key figures"
 msgstr "Dati principali"
+
+#: templates/admin/contents/accounts/principals.php:82
+msgid "Key never used"
+msgstr "Chiave mai usata"
+
+#. translators: %d: number of days.
+#: templates/admin/contents/accounts/principals.php:84
+#, php-format
+msgid "Key unused for %d day"
+msgid_plural "Key unused for %d days"
+msgstr[0] "Chiave non usata da %d giorno"
+msgstr[1] "Chiave non usata da %d giorni"
+
+#: templates/admin/contents/accounts/index.php:282
+msgid "Keys issued"
+msgstr "Chiavi emesse"
 
 #: templates/admin/contents/system/index.php:52 assets/js/admin/email-editor.js:724
 msgid "Label"
@@ -7333,6 +7554,10 @@ msgstr "Ultimi 30 giorni rispetto ai 30 precedenti"
 msgid "Last 30 days, by day (UTC)"
 msgstr "Ultimi 30 giorni, per giorno (UTC)"
 
+#: templates/admin/contents/accounts/index.php:299
+msgid "Last API sign-in"
+msgstr "Ultimo accesso all’API"
+
 #: templates/admin/contents/system/index.php:53
 msgid "Last Ran"
 msgstr "Ultima esecuzione"
@@ -7341,7 +7566,7 @@ msgstr "Ultima esecuzione"
 msgid "Last Update Attempt"
 msgstr "Ultimo tentativo di aggiornamento"
 
-#: templates/admin/contents/accounts/principals.php:54 templates/admin/contents/repository/index.php:150 templates/admin/contents/repository/search.php:51
+#: templates/admin/contents/repository/index.php:150 templates/admin/contents/repository/search.php:51
 msgid "Last Updated"
 msgstr "Ultimo aggiornamento"
 
@@ -7374,6 +7599,11 @@ msgstr "Ultima messa in coda %s, %s"
 #: templates/admin/contents/system/updates.php:267
 msgid "Last update"
 msgstr "Ultimo aggiornamento"
+
+#: templates/admin/contents/accounts/access-control-form.php:275 templates/admin/contents/accounts/index.php:173 templates/admin/contents/accounts/index.php:197 templates/admin/contents/accounts/principals.php:229
+#: templates/admin/contents/accounts/principals.php:287
+msgid "Last used"
+msgstr "Ultimo utilizzo"
 
 #: templates/admin/contents/license/view.php:261
 msgid "Last verified"
@@ -7741,7 +7971,7 @@ msgstr "Licenza a vita"
 msgid "Light or dark colors for the admin and client dashboards. System follows your device's setting."
 msgstr "Colori chiari o scuri per le dashboard di amministrazione e client. \"Sistema\" segue l’impostazione del tuo dispositivo."
 
-#: templates/admin/contents/accounts/access-control-form.php:249
+#: templates/admin/contents/accounts/access-control-form.php:299
 msgid "Limit the API key to apps"
 msgstr "Limita la chiave API ad alcune app"
 
@@ -7892,7 +8122,7 @@ msgstr "Creare un nuovo link di bypass? I link precedenti smettono di funzionare
 msgid "Make sure the scheduler runs (see \"Scheduler\"), or use \"Check now\" on the Updates page."
 msgstr "Assicurati che lo scheduler sia in esecuzione (vedi \"Scheduler\"), oppure usa \"Controlla ora\" nella pagina Aggiornamenti."
 
-#: src/Security/Actors/ServiceAccount.php:781
+#: src/Security/Actors/ServiceAccount.php:981
 msgid "Malformed API key"
 msgstr "Chiave API malformata"
 
@@ -7912,7 +8142,7 @@ msgstr "Token di download malformato."
 msgid "Manage"
 msgstr "Gestisci"
 
-#: templates/admin/contents/accounts/access-control-form.php:294
+#: templates/admin/contents/accounts/access-control-form.php:344
 msgid "Manage Roles & Permissions"
 msgstr "Gestisci ruoli e permessi"
 
@@ -7933,10 +8163,6 @@ msgstr "Gestisci artefatti"
 #, php-format
 msgid "Manage other distributable artifacts for this %s <a href=\"%s\">here</a>"
 msgstr "Gestisci gli altri artefatti distribuibili di questo %s <a href=\"%s\">qui</a>"
-
-#: src/Admin/ContentHandlers/AccessControlPage.php:119
-msgid "Manage users"
-msgstr "Gestire utenti"
 
 #: templates/admin/contents/repository/view.php:501
 msgid "Manifest"
@@ -8019,41 +8245,45 @@ msgstr "Dimensione massima del file di cache. Una volta raggiunta, vengono rimos
 msgid "Measure"
 msgstr "Misura"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:503
+#: src/Admin/ContentHandlers/AccessControlPage.php:615
 msgid "Member"
 msgstr "Membro"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:512
+#: src/Admin/ContentHandlers/AccessControlPage.php:624
 msgid "Member Name"
 msgstr "Nome del membro"
 
-#: templates/admin/contents/accounts/access-control-form.php:193
+#: templates/admin/contents/accounts/access-control-form.php:194
 msgid "Member Since:"
 msgstr "Membro dal:"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:530
+#: src/Admin/ContentHandlers/AccessControlPage.php:642
 msgid "Member Status"
 msgstr "Stato del membro"
 
-#: templates/admin/contents/accounts/access-control-form.php:168
+#: templates/admin/contents/accounts/access-control-form.php:169
 msgid "Member avatar"
 msgstr "Avatar del membro"
 
-#: templates/admin/contents/accounts/access-control-form.php:183
+#: templates/admin/contents/accounts/access-control-form.php:184
 msgid "Member details"
 msgstr "Dettagli del membro"
 
-#: src/Security/RequestController.php:569
+#: src/Security/RequestController.php:621
 msgid "Member must have a valid role."
 msgstr "Il membro deve avere un ruolo valido."
 
-#: src/Security/RequestController.php:625
+#: src/Security/RequestController.php:677
 msgid "Member saved successfully."
 msgstr "Membro salvato correttamente."
 
 #: themes/default/templates/pages/client/organization.php:25
 msgid "Members"
 msgstr "Membri"
+
+#: templates/admin/contents/accounts/index.php:349
+msgid "Members who were deleted"
+msgstr "Membri eliminati"
 
 #: src/Cache/CacheClientTranslations.php:87
 msgid "Memcached server hostname or IP address."
@@ -8079,7 +8309,7 @@ msgstr "ID messaggio"
 msgid "Message Stream"
 msgstr "Flusso dei messaggi"
 
-#: assets/js/admin/core.js:1758
+#: assets/js/admin/core.js:1757
 msgid "Message body cannot be empty."
 msgstr "Il corpo del messaggio non può essere vuoto."
 
@@ -8099,7 +8329,7 @@ msgstr "Il messaggio è stato pubblicato."
 msgid "Message has been updated."
 msgstr "Il messaggio è stato aggiornato."
 
-#: assets/js/admin/core.js:1791
+#: assets/js/admin/core.js:1790
 msgid "Message saved successfully"
 msgstr "Messaggio salvato correttamente"
 
@@ -8107,7 +8337,7 @@ msgstr "Messaggio salvato correttamente"
 msgid "Message sent with the license"
 msgstr "Messaggio inviato con la licenza"
 
-#: assets/js/admin/core.js:1753
+#: assets/js/admin/core.js:1752
 msgid "Message subject is required."
 msgstr "L’oggetto del messaggio è obbligatorio."
 
@@ -8188,7 +8418,7 @@ msgstr "Directory mancante: %s (%s)"
 msgid "Missing or invalid cache probe token."
 msgstr "Token di prova della cache mancante o non valido."
 
-#: src/Security/RequestController.php:829 src/Security/RequestController.php:872
+#: src/Security/RequestController.php:881 src/Security/RequestController.php:924
 msgid "Missing parameter \"search\"."
 msgstr "Parametro \"search\" mancante."
 
@@ -8255,7 +8485,7 @@ msgstr "Monetizzazione non trovata."
 msgid "Monetization providers"
 msgstr "Provider di monetizzazione"
 
-#: assets/js/admin/core.js:1570
+#: assets/js/admin/core.js:1569
 msgid "Monetization updated"
 msgstr "Monetizzazione aggiornata"
 
@@ -8327,8 +8557,9 @@ msgstr "I miei acquisti"
 msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "MySQL, MariaDB, PostgreSQL e SQLite tramite un unico livello di astrazione."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:600 src/ClientDashboard/ContentHandlers/AppsPage.php:357 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
-#: templates/admin/contents/license/view.php:463 themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
+#: src/Admin/ContentHandlers/RepositoryPage.php:600 src/ClientDashboard/ContentHandlers/AppsPage.php:357 templates/admin/contents/accounts/index.php:171 templates/admin/contents/accounts/index.php:235
+#: templates/admin/contents/accounts/principals.php:225 templates/admin/contents/license/view.php:463 themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129
+#: themes/default/templates/pages/client/organizations.php:107
 msgid "Name"
 msgstr "Nome"
 
@@ -8350,6 +8581,22 @@ msgstr "Nome del file di cache (predefinito: %s). Lettere, cifre, punti, trattin
 #: themes/default/templates/pages/purchase.php:68
 msgid "Name on the license"
 msgstr "Nome sulla licenza"
+
+#: templates/admin/contents/accounts/principals.php:40
+msgid "Name or email address"
+msgstr "Nome o indirizzo email"
+
+#: templates/admin/contents/accounts/principals.php:64
+msgid "Name or identifier"
+msgstr "Nome o identificatore"
+
+#: templates/admin/contents/accounts/principals.php:48
+msgid "Name or slug"
+msgstr "Nome o slug"
+
+#: templates/admin/contents/accounts/principals.php:56
+msgid "Name or type"
+msgstr "Nome o tipo"
 
 #: assets/js/admin/repository-browser.js:871
 msgid "Name the artifact as it will be downloaded."
@@ -8385,11 +8632,20 @@ msgstr "Richiede %s attivo"
 msgid "Needs app %s"
 msgstr "Richiede l’app %s"
 
+#: templates/admin/contents/accounts/index.php:132
+msgid "Needs attention"
+msgstr "Richiede attenzione"
+
+#: templates/admin/contents/accounts/index.php:335
+msgid "Needs fixing"
+msgstr "Da correggere"
+
 #: assets/js/globals.js:357
 msgid "Network Error"
 msgstr "Errore di rete"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/license/view.php:111 templates/admin/contents/license/view.php:159
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/accounts/access-control-form.php:276 templates/admin/contents/accounts/index.php:198
+#: templates/admin/contents/accounts/index.php:300 templates/admin/contents/accounts/principals.php:288 templates/admin/contents/license/view.php:111 templates/admin/contents/license/view.php:159
 #: templates/admin/contents/license/view.php:262 templates/admin/contents/repository/view.php:75
 msgid "Never"
 msgstr "Mai"
@@ -8401,6 +8657,10 @@ msgstr "Mai (a vita)"
 #: src/Background/BackgroundSetup.php:206
 msgid "Never ran"
 msgstr "Mai eseguito"
+
+#: templates/admin/contents/accounts/index.php:290
+msgid "Never used"
+msgstr "Mai usate"
 
 #: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:153
 msgid "New Application Version Available"
@@ -8485,6 +8745,14 @@ msgstr "Nuova richiesta di acquisto n. %d da esaminare"
 msgid "New version"
 msgstr "Nuova versione"
 
+#: templates/admin/contents/accounts/index.php:155
+msgid "Newest service accounts"
+msgstr "Account di servizio più recenti"
+
+#: templates/admin/contents/accounts/index.php:222
+msgid "Newest users"
+msgstr "Utenti più recenti"
+
 #: src/Email/EmailPreferences.php:107
 msgid "News and messages the site sends to its customers."
 msgstr "Notizie e messaggi che il sito invia ai suoi clienti."
@@ -8505,7 +8773,7 @@ msgstr "Mese successivo"
 msgid "Next page"
 msgstr "Pagina successiva"
 
-#: src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:1272 assets/js/admin/core.js:1999
+#: src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:2062
 msgid "No"
 msgstr "No"
 
@@ -8533,9 +8801,9 @@ msgstr "Nessun %s è stato caricato."
 msgid "No (PHP command line)"
 msgstr "No (riga di comando PHP)"
 
-#: templates/admin/contents/accounts/index.php:194
-msgid "No Account Summary Data Available"
-msgstr "Nessun dato di riepilogo dell’account disponibile"
+#: templates/admin/contents/accounts/principals.php:81
+msgid "No API key"
+msgstr "Senza chiave API"
 
 #: src/Core/Pdf/PdfRasterizer.php:91
 msgid "No PDF renderer is available: install the Imagick extension, Ghostscript or Poppler (pdftoppm)."
@@ -8554,6 +8822,10 @@ msgstr "Impossibile avviare un binario PHP da riga di comando (proc_open potrebb
 #: themes/default/templates/pages/auth/sign-in.php:48
 msgid "No account?"
 msgstr "Non hai un account?"
+
+#: templates/admin/contents/accounts/principals.php:213
+msgid "No accounts match these filters."
+msgstr "Nessun account corrisponde a questi filtri."
 
 #: src/HostedApps/Transfers/AppTransferService.php:599
 msgid "No active account or organization matches this recipient. Check the email address or organization slug; they need an account here before an app can be transferred to them."
@@ -8780,7 +9052,7 @@ msgstr "Nessun provider di monetizzazione trovato"
 msgid "No name"
 msgstr "Senza nome"
 
-#: src/Security/Actors/ServiceAccount.php:288
+#: src/Security/Actors/ServiceAccount.php:308
 msgid "No new API key data available."
 msgstr "Nessun nuovo dato della chiave API disponibile."
 
@@ -8791,6 +9063,10 @@ msgstr "Ancora nessuna nota."
 #: themes/default/templates/pages/client/organizations.php:52
 msgid "No organizations yet"
 msgstr "Ancora nessuna organizzazione"
+
+#: templates/admin/contents/accounts/principals.php:47
+msgid "No organizations yet."
+msgstr "Ancora nessuna organizzazione."
 
 #: src/HostedApps/AppHealth.php:123
 msgid "No package is stored here: downloads go to the app's custom download URL, which is not checked."
@@ -8808,9 +9084,13 @@ msgstr "Non è ancora registrata alcuna passkey."
 msgid "No pricing tier with this ID is sold by your store."
 msgstr "Il tuo negozio non vende alcun livello di prezzo con questo ID."
 
-#: templates/admin/contents/repository/monetization.php:84 assets/js/admin/core.js:1537
+#: templates/admin/contents/repository/monetization.php:84 assets/js/admin/core.js:1536
 msgid "No pricing tiers has been set"
 msgstr "Non è stato impostato alcun livello di prezzo"
+
+#: templates/admin/contents/accounts/index.php:333
+msgid "No problems"
+msgstr "Nessun problema"
 
 #: templates/admin/contents/license/view.php:388 assets/js/app-health.js:81
 msgid "No problems found."
@@ -8836,6 +9116,10 @@ msgstr "Nessun repository è registrato per il tipo di app \"%s\"."
 #: templates/admin/contents/repository/view.php:259
 msgid "No requests for this app in the last 30 days."
 msgstr "Nessuna richiesta per questa app negli ultimi 30 giorni."
+
+#: templates/admin/contents/accounts/principals.php:55
+msgid "No resource owners yet."
+msgstr "Ancora nessun proprietario di risorse."
 
 #: assets/js/admin/core.js:1185
 msgid "No results found"
@@ -8866,6 +9150,14 @@ msgstr "Nessuna attività pianificata registrata."
 #: src/Server/DevServer.php:445
 msgid "No server is running, so there is no address to restart it at."
 msgstr "Nessun server è in esecuzione, quindi non c’è un indirizzo a cui riavviarlo."
+
+#: templates/admin/contents/accounts/principals.php:63
+msgid "No service accounts yet."
+msgstr "Ancora nessun account di servizio."
+
+#: templates/admin/contents/accounts/index.php:163
+msgid "No service accounts yet. Add one to let an app or a server use the REST API."
+msgstr "Ancora nessun account di servizio. Aggiungine uno per permettere a un’app o a un server di usare l’API REST."
 
 #: templates/admin/contents/options/monetization/monetization-providers.php:40
 msgid "No settings"
@@ -8938,6 +9230,10 @@ msgstr "Su questa installazione non è stato eseguito alcun aggiornamento."
 msgid "No user account exists."
 msgstr "Non esiste alcun account utente."
 
+#: templates/admin/contents/accounts/index.php:229 templates/admin/contents/accounts/principals.php:39
+msgid "No users yet."
+msgstr "Ancora nessun utente."
+
 #: src/FileSystem/Repository.php:271
 #, php-format
 msgid "No valid slug can be made from \"%s\"."
@@ -8983,7 +9279,7 @@ msgstr "Ancora nessuno."
 msgid "None. Every app type can be uploaded without a key."
 msgstr "Nessuno. Ogni tipo di app può essere caricato senza chiave."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1285
+#: src/Environments/Application/Web/HttpDispatcher.php:1291
 msgid "Not Allowed"
 msgstr "Non consentito"
 
@@ -9025,7 +9321,7 @@ msgstr "Non verificato dalla riga di comando; apri \"Salute del sito\" nel brows
 msgid "Not enabled"
 msgstr "Non attivo"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1286 themes/default/templates/pages/client/not-found.php:14
+#: src/Environments/Application/Web/HttpDispatcher.php:1292 themes/default/templates/pages/client/not-found.php:14
 msgid "Not found"
 msgstr "Non trovato"
 
@@ -9113,9 +9409,17 @@ msgstr "Non viene salvato nulla finché la connessione non funziona."
 msgid "Nothing is stored for this app yet."
 msgstr "Non è ancora memorizzato nulla per questa app."
 
+#: assets/js/admin/core.js:1271
+msgid "Nothing left to show here."
+msgstr "Qui non c’è più niente da mostrare."
+
 #: themes/default/templates/pages/repository/index.php:24 themes/default/templates/pages/repository/type.php:17
 msgid "Nothing matches your search."
 msgstr "Nessun risultato corrisponde alla tua ricerca."
+
+#: templates/admin/contents/accounts/index.php:96
+msgid "Nothing needs attention"
+msgstr "Niente richiede attenzione"
 
 #: templates/admin/contents/system/updates.php:202
 msgid "Nothing on this server blocks an update. A dry run also checks the release itself."
@@ -9256,6 +9560,10 @@ msgstr "Solo %d MB di spazio su disco sono liberi; un aggiornamento richiede alm
 msgid "Only a deactivated license can be reactivated."
 msgstr "Solo una licenza disattivata può essere riattivata."
 
+#: templates/admin/contents/accounts/access-control-form.php:263
+msgid "Only a hash of the key is stored, so it cannot be shown again. If it was lost or leaked, generate a new one: the old key stops working at once."
+msgstr "Della chiave viene salvato solo un hash, quindi non può essere mostrata di nuovo. Se è andata persa o è stata divulgata, generane una nuova: la vecchia chiave smette subito di funzionare."
+
 #: src/ClientDashboard/ActionHandlers/AppLicenseActions.php:105
 msgid "Only a suspended license can be unsuspended."
 msgstr "Solo una licenza sospesa può essere ripristinata."
@@ -9362,7 +9670,7 @@ msgstr "Apre i pacchetti, i temi, le estensioni e gli aggiornamenti caricati."
 msgid "Operation failed"
 msgstr "Operazione non riuscita"
 
-#: assets/js/admin/core.js:1627
+#: assets/js/admin/core.js:1626
 msgid "Operation successful"
 msgstr "Operazione riuscita"
 
@@ -9444,7 +9752,7 @@ msgstr "Oppure installalo per tutti gli utenti di questa macchina (chiede la tua
 msgid "Or supervisord: /etc/supervisor/conf.d/smliser-worker.conf"
 msgstr "Oppure supervisord: /etc/supervisor/conf.d/smliser-worker.conf"
 
-#: src/ClientDashboard/ContentHandlers/OrganizationPage.php:61 src/ClientDashboard/ContentHandlers/OrganizationPage.php:174 templates/admin/contents/options/email/templates.php:59
+#: src/ClientDashboard/ContentHandlers/OrganizationPage.php:61 src/ClientDashboard/ContentHandlers/OrganizationPage.php:174 templates/admin/contents/accounts/principals.php:292 templates/admin/contents/options/email/templates.php:59
 msgid "Organization"
 msgstr "Organizzazione"
 
@@ -9456,15 +9764,15 @@ msgstr "Invito all’organizzazione"
 msgid "Organization Member Removed"
 msgstr "Membro rimosso dall’organizzazione"
 
-#: src/Schema/Definitions/OrganizationMembersSchema.php:30 templates/admin/contents/accounts/access-control-form.php:154
+#: src/Schema/Definitions/OrganizationMembersSchema.php:30 templates/admin/contents/accounts/access-control-form.php:155
 msgid "Organization Members"
 msgstr "Membri dell’organizzazione"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:349 src/Admin/ContentHandlers/AccessControlPage.php:362 src/Admin/ContentHandlers/AccessControlPage.php:473 src/Admin/ContentHandlers/AccessControlPage.php:482
+#: src/Admin/ContentHandlers/AccessControlPage.php:457 src/Admin/ContentHandlers/AccessControlPage.php:470 src/Admin/ContentHandlers/AccessControlPage.php:585 src/Admin/ContentHandlers/AccessControlPage.php:594
 msgid "Organization Name"
 msgstr "Nome dell’organizzazione"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:368 src/Admin/ContentHandlers/AccessControlPage.php:378 src/Admin/ContentHandlers/AccessControlPage.php:488 src/Admin/ContentHandlers/AccessControlPage.php:497
+#: src/Admin/ContentHandlers/AccessControlPage.php:476 src/Admin/ContentHandlers/AccessControlPage.php:486 src/Admin/ContentHandlers/AccessControlPage.php:600 src/Admin/ContentHandlers/AccessControlPage.php:609
 msgid "Organization Slug"
 msgstr "Slug dell’organizzazione"
 
@@ -9472,18 +9780,15 @@ msgstr "Slug dell’organizzazione"
 msgid "Organization name"
 msgstr "Nome dell’organizzazione"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:919 src/Admin/ContentHandlers/AccessControlPage.php:958 src/Admin/ContentHandlers/AccessControlPage.php:959 src/Admin/ContentHandlers/AccessControlPage.php:1023
-#: src/ClientDashboard/ContentHandlers/OrganizationsPage.php:59 src/Schema/Definitions/OrganizationsSchema.php:18
+#: src/Admin/ContentHandlers/AccessControlPage.php:1082 src/Admin/ContentHandlers/AccessControlPage.php:1121 src/Admin/ContentHandlers/AccessControlPage.php:1122 src/Admin/ContentHandlers/AccessControlPage.php:1186
+#: src/ClientDashboard/ContentHandlers/OrganizationsPage.php:59 src/Schema/Definitions/OrganizationsSchema.php:18 templates/admin/contents/accounts/index.php:52 templates/admin/contents/accounts/index.php:72
+#: templates/admin/contents/accounts/principals.php:43
 msgid "Organizations"
 msgstr "Organizzazioni"
 
 #: themes/default/templates/pages/client/organizations.php:48
 msgid "Organizations you belong to. Switch to one to work for it; what you can do there depends on your role."
 msgstr "Organizzazioni di cui fai parte. Passa a una per lavorare per suo conto; ciò che puoi fare dipende dal tuo ruolo."
-
-#: templates/admin/contents/accounts/index.php:149
-msgid "Orphaned records detected. Please review and clean up data integrity issues."
-msgstr "Rilevati record orfani. Esamina e risolvi i problemi di integrità dei dati."
 
 #: assets/js/admin/repository-browser.js:43
 msgid "Other files"
@@ -9508,25 +9813,34 @@ msgstr "Sovrascrivi"
 msgid "Owned by %s."
 msgstr "Di proprietà di %s."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:808 src/Admin/ContentHandlers/RepositoryPage.php:658 templates/admin/contents/repository/view.php:452
+#: src/Admin/ContentHandlers/AccessControlPage.php:902 src/Admin/ContentHandlers/RepositoryPage.php:658 templates/admin/contents/accounts/principals.php:227 templates/admin/contents/accounts/principals.php:273
+#: templates/admin/contents/repository/view.php:452
 msgid "Owner"
 msgstr "Proprietario"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:642
+#: src/Admin/ContentHandlers/AccessControlPage.php:748
 msgid "Owner Name"
 msgstr "Nome del proprietario"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:656
+#: src/Admin/ContentHandlers/AccessControlPage.php:762
 msgid "Owner Subject"
 msgstr "Soggetto proprietario"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:670 src/Admin/ContentHandlers/AccessControlPage.php:823
+#: src/Admin/ContentHandlers/AccessControlPage.php:776 src/Admin/ContentHandlers/AccessControlPage.php:917
 msgid "Owner Type"
 msgstr "Tipo di proprietario"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:951 src/Schema/Definitions/OwnersSchema.php:18
+#: templates/admin/contents/accounts/index.php:186 templates/admin/contents/accounts/principals.php:277
+msgid "Owner missing"
+msgstr "Proprietario mancante"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:1114 src/Schema/Definitions/OwnersSchema.php:18
 msgid "Owners"
 msgstr "Proprietari"
+
+#: templates/admin/contents/accounts/index.php:345
+msgid "Owners of deleted accounts"
+msgstr "Proprietari di account eliminati"
 
 #: themes/default/templates/pages/client/app.php:300
 msgid "Ownership"
@@ -9635,6 +9949,12 @@ msgstr "I pacchetti sono firmati"
 #: themes/default/templates/pages/signing-key.php:36
 msgid "Packages downloaded from this site carry no signature, so an app cannot check that a download came from this site unchanged."
 msgstr "I pacchetti scaricati da questo sito non hanno firma, quindi un’app non può verificare che un download provenga da questo sito senza modifiche."
+
+#. translators: 1: current page, 2: number of pages.
+#: src/Utils/functions/html-functions.php:361
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr "Pagina %1$d di %2$d"
 
 #: assets/js/admin/modules.js:652 assets/js/admin/purchase-review.js:212 assets/js/admin/purchase-review.js:240
 #, javascript-format
@@ -9765,7 +10085,7 @@ msgstr "L’accesso con passkey è stato annullato."
 msgid "Passkeys"
 msgstr "Passkey"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:195 src/Cache/CacheClientTranslations.php:93 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
+#: src/Admin/ContentHandlers/AccessControlPage.php:314 src/Cache/CacheClientTranslations.php:93 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
 #: themes/default/templates/pages/auth/sign-in.php:29 themes/default/templates/pages/auth/sign-up.php:34 themes/default/templates/pages/client/security.php:32
 msgid "Password"
 msgstr "Password"
@@ -9782,11 +10102,11 @@ msgstr "Reimpostazione della password"
 msgid "Password accepted. Complete the additional verification to sign in."
 msgstr "Password accettata. Completa la verifica aggiuntiva per accedere."
 
-#: src/Security/RequestController.php:250
+#: src/Security/RequestController.php:302
 msgid "Password exceeds maximum length."
 msgstr "La password supera la lunghezza massima."
 
-#: src/Security/RequestController.php:246
+#: src/Security/RequestController.php:298
 msgid "Password mismatch, please check and try again."
 msgstr "Le password non corrispondono, controlla e riprova."
 
@@ -9904,7 +10224,15 @@ msgstr "In attesa"
 msgid "Pending (%d)"
 msgstr "In attesa (%d)"
 
-#: templates/admin/contents/license/logs.php:208
+#: templates/admin/contents/accounts/principals.php:38
+msgid "People who can sign in to the dashboards."
+msgstr "Le persone che possono accedere alle dashboard."
+
+#: templates/admin/contents/accounts/index.php:101
+msgid "People, organizations and the service accounts that use the REST API."
+msgstr "Persone, organizzazioni e gli account di servizio che usano l’API REST."
+
+#: templates/admin/contents/accounts/principals.php:168 templates/admin/contents/license/logs.php:208
 msgid "Per page"
 msgstr "Per pagina"
 
@@ -9975,31 +10303,31 @@ msgid "Please paste or type some JSON."
 msgstr "Incolla o digita del JSON."
 
 #: src/Auth/ActionHandlers/AuthManagement.php:646 src/ClientDashboard/ActionHandlers/AccountManagement.php:132 src/Environments/Application/Auth/WebIdentityProvider.php:243 src/Security/Authentication/UserAuthenticator.php:54
-#: src/Security/RequestController.php:201
+#: src/Security/RequestController.php:253
 msgid "Please provide a valid email address."
 msgstr "Fornisci un indirizzo email valido."
 
-#: src/Security/RequestController.php:470
+#: src/Security/RequestController.php:522
 msgid "Please provide a valid organization name."
 msgstr "Fornisci un nome di organizzazione valido."
 
-#: src/Security/RequestController.php:708
+#: src/Security/RequestController.php:760
 msgid "Please provide a valid resource owner name."
 msgstr "Fornisci un nome di proprietario di risorse valido."
 
-#: src/Security/RequestController.php:689
+#: src/Security/RequestController.php:741
 msgid "Please provide a valid resource owner type."
 msgstr "Fornisci un tipo di proprietario di risorse valido."
 
-#: src/Security/RequestController.php:330
+#: src/Security/RequestController.php:382
 msgid "Please provide a valid service account display name."
 msgstr "Fornisci un nome visualizzato valido per l’account di servizio."
 
-#: src/Security/RequestController.php:677
+#: src/Security/RequestController.php:729
 msgid "Please provide a valid subject_id."
 msgstr "Fornisci un subject_id valido."
 
-#: src/Security/RequestController.php:255
+#: src/Security/RequestController.php:307
 msgid "Please provide new user passwords."
 msgstr "Fornisci le nuove password dell’utente."
 
@@ -10019,7 +10347,7 @@ msgstr "Indica l’entità di sicurezza."
 msgid "Please select a file to upload."
 msgstr "Seleziona un file da caricare."
 
-#: src/Security/RequestController.php:349
+#: src/Security/RequestController.php:401
 msgid "Please select a role for this service account"
 msgstr "Seleziona un ruolo per questo account di servizio"
 
@@ -10250,7 +10578,7 @@ msgstr "Elaborare ora i job in coda, per un massimo di 20 secondi, in questa ric
 msgid "Processed %d job(s); %d still pending."
 msgstr "Elaborati %d job; %d ancora in attesa."
 
-#: templates/admin/contents/accounts/access-control-form.php:143
+#: templates/admin/contents/accounts/access-control-form.php:144
 msgid "Processing"
 msgstr "In elaborazione"
 
@@ -10454,7 +10782,7 @@ msgstr "Quota superata"
 msgid "REST API"
 msgstr "API REST"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:942
+#: src/Admin/ContentHandlers/AccessControlPage.php:1105
 msgid "REST API Service Accounts"
 msgstr "Account di servizio dell’API REST"
 
@@ -10641,6 +10969,10 @@ msgstr "Aggiorna"
 #: templates/admin/contents/options/cache/stats.php:93
 msgid "Refresh stats"
 msgstr "Aggiorna statistiche"
+
+#: templates/admin/contents/accounts/access-control-form.php:283 templates/admin/contents/accounts/index.php:202 templates/admin/contents/accounts/principals.php:308
+msgid "Regenerate key"
+msgstr "Rigenera chiave"
 
 #: templates/admin/contents/system/updates.php:177
 msgid "Reinstall"
@@ -10943,7 +11275,7 @@ msgstr "Timeout della richiesta"
 msgid "Request failed"
 msgstr "Richiesta non riuscita"
 
-#: assets/js/admin/core.js:1959
+#: assets/js/admin/core.js:1968 assets/js/admin/core.js:2022
 msgid "Request failed."
 msgstr "Richiesta non riuscita."
 
@@ -10962,7 +11294,7 @@ msgstr "Richiesta effettuata dall’IP: %1$s Dispositivo: %2$s"
 msgid "Request to the update server %s timed out after %d seconds (%s). Automatic updates will fail until the server can reach it."
 msgstr "La richiesta al server degli aggiornamenti %s è scaduta dopo %d secondi (%s). Gli aggiornamenti automatici non riusciranno finché il server non potrà raggiungerlo."
 
-#: assets/js/admin/core.js:1962
+#: assets/js/admin/core.js:2025
 msgid "Request was successful, but no response message."
 msgstr "Richiesta riuscita, ma senza messaggio di risposta."
 
@@ -11037,7 +11369,7 @@ msgstr "Reimposta la tua password"
 msgid "Reset failed"
 msgstr "Ripristino non riuscito"
 
-#: assets/js/admin/core.js:2223
+#: assets/js/admin/core.js:2286
 msgid "Reset successful"
 msgstr "Reimpostazione riuscita"
 
@@ -11053,7 +11385,8 @@ msgstr "Risorsa non trovata"
 msgid "Resource Owner Not Found"
 msgstr "Proprietario di risorse non trovato"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:920 src/Admin/ContentHandlers/AccessControlPage.php:950 src/Admin/ContentHandlers/AccessControlPage.php:1017
+#: src/Admin/ContentHandlers/AccessControlPage.php:1083 src/Admin/ContentHandlers/AccessControlPage.php:1113 src/Admin/ContentHandlers/AccessControlPage.php:1180 templates/admin/contents/accounts/index.php:53
+#: templates/admin/contents/accounts/index.php:79 templates/admin/contents/accounts/principals.php:51
 msgid "Resource Owners"
 msgstr "Proprietari di risorse"
 
@@ -11061,7 +11394,7 @@ msgstr "Proprietari di risorse"
 msgid "Resource owner"
 msgstr "Proprietario di risorse"
 
-#: templates/admin/contents/accounts/owners.php:31
+#: templates/admin/contents/accounts/principals.php:54
 msgid "Resource owners are individual users or organizations that own or host resources in this repository."
 msgstr "I proprietari di risorse sono singoli utenti o organizzazioni che possiedono o ospitano risorse in questo repository."
 
@@ -11126,9 +11459,17 @@ msgstr "Torna all’accesso"
 msgid "Reusing %s, verified by the dry run of %s (downloaded from %s)."
 msgstr "Riutilizzo di %s, verificato dalla prova a vuoto di %s (scaricato da %s)."
 
+#: src/Admin/ContentHandlers/AccessControlPage.php:192
+msgid "Review"
+msgstr "Rivedi"
+
 #: src/Email/Templates/System/UpdateAvailableEmail.php:114
 msgid "Review and Install"
 msgstr "Rivedi e installa"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:155 src/Admin/ContentHandlers/AccessControlPage.php:166
+msgid "Review keys"
+msgstr "Rivedi chiavi"
 
 #: src/Environments/Application/Health/SystemHealth.php:1023
 msgid "Review the Queue Monitor → Failed tab to diagnose recurring failures."
@@ -11156,6 +11497,14 @@ msgstr "Esaminata"
 msgid "Revoke"
 msgstr "Revoca"
 
+#: assets/js/admin/core.js:1937
+msgid "Revoke API key"
+msgstr "Revoca chiave API"
+
+#: templates/admin/contents/accounts/access-control-form.php:287 assets/js/admin/core.js:1944
+msgid "Revoke key"
+msgstr "Revoca chiave"
+
 #: src/Security/Permission/Capability.php:55
 msgid "Revoke licenses"
 msgstr "Revocare licenze"
@@ -11164,6 +11513,20 @@ msgstr "Revocare licenze"
 #, php-format
 msgid "Revoke the invitation to %s?"
 msgstr "Revocare l’invito a %s?"
+
+#. translators: %s: service account name.
+#: templates/admin/contents/accounts/index.php:208
+#, php-format
+msgid "Revoke the key of %s"
+msgstr "Revoca la chiave di %s"
+
+#: templates/admin/contents/accounts/access-control-form.php:257 templates/admin/contents/accounts/index.php:194 templates/admin/contents/accounts/principals.php:284
+msgid "Revoked"
+msgstr "Revocata"
+
+#: templates/admin/contents/accounts/index.php:286
+msgid "Revoked or missing"
+msgstr "Revocate o mancanti"
 
 #: src/RESTAPI/Handlers/Licensing.php:268
 msgid "Revoking a license needs the monetization.license.revoke capability."
@@ -11210,7 +11573,7 @@ msgstr "Preimpostazione del ruolo"
 msgid "Role slug must be set"
 msgstr "Lo slug del ruolo deve essere impostato"
 
-#: templates/admin/contents/accounts/access-control-form.php:186
+#: templates/admin/contents/accounts/access-control-form.php:187
 msgid "Role:"
 msgstr "Ruolo:"
 
@@ -11445,8 +11808,8 @@ msgstr "SSL: cifrata fin dall’inizio, di solito porta 465. STARTTLS: cifra una
 msgid "Saturday"
 msgstr "sabato"
 
-#: templates/admin/contents/accounts/access-control-form.php:314 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:49
-#: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/core.js:1430
+#: templates/admin/contents/accounts/access-control-form.php:364 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:49
+#: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/core.js:1429
 #: assets/js/admin/json-editor.js:956
 msgid "Save"
 msgstr "Salva"
@@ -11468,7 +11831,7 @@ msgstr "Salva licenza"
 msgid "Save Template"
 msgstr "Salva modello"
 
-#: templates/admin/contents/accounts/access-control-form.php:312 templates/admin/contents/options/index.php:69 templates/admin/contents/options/routing.php:59 themes/default/templates/pages/client/app.php:162
+#: templates/admin/contents/accounts/access-control-form.php:362 templates/admin/contents/options/index.php:69 templates/admin/contents/options/routing.php:59 themes/default/templates/pages/client/app.php:162
 msgid "Save changes"
 msgstr "Salva modifiche"
 
@@ -11492,7 +11855,7 @@ msgstr "Salva profilo"
 msgid "Save the script to this file instead of printing it."
 msgstr "Salva lo script in questo file invece di stamparlo."
 
-#: templates/admin/contents/accounts/access-control-form.php:254
+#: templates/admin/contents/accounts/access-control-form.php:304
 msgid "Save the service account first; then you can limit its API key to some of its owner's apps."
 msgstr "Salva prima l’account di servizio; poi potrai limitare la sua chiave API ad alcune app del suo proprietario."
 
@@ -11504,7 +11867,7 @@ msgstr "Salva l’indirizzo del sito"
 msgid "Save these one-time recovery codes now."
 msgstr "Salva ora questi codici di recupero monouso."
 
-#: assets/js/admin/core.js:1844
+#: assets/js/admin/core.js:1843
 msgid "Save this key now. For security, it will not be shown to you again."
 msgstr "Salva subito questa chiave. Per sicurezza, non ti verrà mostrata di nuovo."
 
@@ -11517,7 +11880,7 @@ msgid "Save to use this favicon."
 msgstr "Salva per usare questa favicon."
 
 #: src/Monetization/Controller.php:146 src/Monetization/Controller.php:342 src/Monetization/Controller.php:434 assets/js/admin/apps-uploader.js:541
-#: assets/js/admin/core.js:349 assets/js/admin/email-editor.js:901
+#: assets/js/admin/core.js:349 assets/js/admin/core.js:1976 assets/js/admin/email-editor.js:901
 msgid "Saved"
 msgstr "Salvato"
 
@@ -11589,8 +11952,8 @@ msgstr "Screenshot"
 msgid "Screenshots"
 msgstr "Screenshot"
 
-#: templates/admin/contents/broadcasts/search.php:30 templates/admin/contents/license/logs.php:167 templates/admin/contents/license/search.php:48 templates/admin/contents/modules/marketplace.php:51
-#: templates/admin/contents/repository/search.php:37 themes/default/templates/pages/client/app-licenses.php:49 themes/default/templates/partials/repository/toolbar.php:22
+#: templates/admin/contents/accounts/principals.php:153 templates/admin/contents/broadcasts/search.php:30 templates/admin/contents/license/logs.php:167 templates/admin/contents/license/search.php:48
+#: templates/admin/contents/modules/marketplace.php:51 templates/admin/contents/repository/search.php:37 themes/default/templates/pages/client/app-licenses.php:49 themes/default/templates/partials/repository/toolbar.php:22
 msgid "Search"
 msgstr "Cerca"
 
@@ -11727,7 +12090,7 @@ msgstr "Vedi i prezzi"
 msgid "See your license"
 msgstr "Visualizza la tua licenza"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:395
+#: src/Admin/ContentHandlers/AccessControlPage.php:503
 msgid "Select Organization Status"
 msgstr "Seleziona lo stato dell’organizzazione"
 
@@ -12157,19 +12520,12 @@ msgstr "Server non raggiungibile (DNS o connessione rifiutata)."
 msgid "Server workers are not available on Windows."
 msgstr "I worker del server non sono disponibili su Windows."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:723
-msgid "Service Account"
-msgstr "Account di servizio"
-
 #: src/Schema/Definitions/ServiceAccountAppsSchema.php:29
 msgid "Service Account Apps"
 msgstr "App degli account di servizio"
 
-#: templates/admin/contents/accounts/index.php:162
-msgid "Service Account Usage"
-msgstr "Utilizzo degli account di servizio"
-
-#: src/Admin/ContentHandlers/AccessControlPage.php:921 src/Admin/ContentHandlers/AccessControlPage.php:943 src/Admin/ContentHandlers/AccessControlPage.php:1011 src/Schema/Definitions/ServiceAccountsSchema.php:27
+#: src/Admin/ContentHandlers/AccessControlPage.php:1084 src/Admin/ContentHandlers/AccessControlPage.php:1106 src/Admin/ContentHandlers/AccessControlPage.php:1174 src/Schema/Definitions/ServiceAccountsSchema.php:27
+#: templates/admin/contents/accounts/index.php:51 templates/admin/contents/accounts/index.php:65 templates/admin/contents/accounts/principals.php:59
 msgid "Service Accounts"
 msgstr "Account di servizio"
 
@@ -12186,9 +12542,21 @@ msgstr "Servizio non disponibile"
 msgid "Service account"
 msgstr "Account di servizio"
 
-#: src/Security/Actors/ServiceAccount.php:825
+#: templates/admin/contents/accounts/index.php:277
+msgid "Service account keys"
+msgstr "Chiavi degli account di servizio"
+
+#: src/Security/Actors/ServiceAccount.php:1025
 msgid "Service account not active"
 msgstr "Account di servizio non attivo"
+
+#: src/Security/Actors/ServiceAccount.php:882 src/Security/RequestController.php:212
+msgid "Service account not found."
+msgstr "Account di servizio non trovato."
+
+#: templates/admin/contents/accounts/index.php:341
+msgid "Service accounts without an owner"
+msgstr "Account di servizio senza proprietario"
 
 #: src/Exceptions/RequestException.php:75
 msgid "Session Expired"
@@ -12523,7 +12891,7 @@ msgstr "Qualcosa è andato storto"
 msgid "Something went wrong during data persistence."
 msgstr "Qualcosa è andato storto durante il salvataggio dei dati."
 
-#: assets/js/admin/core.js:2199 assets/js/admin/core.js:2221
+#: assets/js/admin/core.js:2262 assets/js/admin/core.js:2284
 msgid "Something went wrong!"
 msgstr "Qualcosa è andato storto!"
 
@@ -12610,8 +12978,9 @@ msgstr "Inizia"
 msgid "State"
 msgstr "Stato"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:242 src/Admin/ContentHandlers/AccessControlPage.php:384 src/Admin/ContentHandlers/AccessControlPage.php:519 src/Admin/ContentHandlers/AccessControlPage.php:685
-#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:463 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/owners.php:55
+#: src/Admin/ContentHandlers/AccessControlPage.php:361 src/Admin/ContentHandlers/AccessControlPage.php:492 src/Admin/ContentHandlers/AccessControlPage.php:631 src/Admin/ContentHandlers/AccessControlPage.php:791
+#: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:463 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/index.php:236
+#: templates/admin/contents/accounts/index.php:254 templates/admin/contents/accounts/principals.php:157 templates/admin/contents/accounts/principals.php:233 templates/admin/contents/accounts/principals.php:295
 #: templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59 templates/admin/contents/license/view.php:505
 #: templates/admin/contents/options/email/templates.php:100 templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144
 #: themes/default/templates/pages/client/app-license.php:129 themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:347 themes/default/templates/pages/client/app.php:373
@@ -12809,7 +13178,7 @@ msgstr "Inviata:"
 msgid "Subscription Cancelled"
 msgstr "Abbonamento annullato"
 
-#: templates/admin/contents/options/email/editor.php:381 assets/js/admin/core.js:349 assets/js/admin/core.js:1011 assets/js/admin/core.js:2103
+#: templates/admin/contents/options/email/editor.php:381 assets/js/admin/core.js:349 assets/js/admin/core.js:1011 assets/js/admin/core.js:2166
 #: assets/js/globals.js:900
 msgid "Success"
 msgstr "Successo"
@@ -12853,6 +13222,10 @@ msgstr "Sospendi"
 #: themes/default/templates/pages/client/app-license.php:142
 msgid "Suspend this license? It stops working on every site until you unsuspend it."
 msgstr "Sospendere questa licenza? Smetterà di funzionare su tutti i siti finché non la ripristini."
+
+#: templates/admin/contents/accounts/index.php:35 templates/admin/contents/accounts/principals.php:70
+msgid "Suspended"
+msgstr "Sospeso"
 
 #: src/Email/Templates/Licenses/LicenseSuspendedEmail.php:144
 msgid "Suspicious activity detected."
@@ -13013,7 +13386,7 @@ msgstr "Testa la connessione e continua"
 msgid "Test email sent successfully to %s via %s."
 msgstr "Email di prova inviata correttamente a %s tramite %s."
 
-#: assets/js/admin/core.js:2201
+#: assets/js/admin/core.js:2264
 msgid "Test passed"
 msgstr "Test superato"
 
@@ -13326,6 +13699,10 @@ msgstr "%s con questo slug \"%s\" non esiste"
 #: src/Environments/Application/Web/RestAPIProvider.php:446
 msgid "The API key could not be verified."
 msgstr "Impossibile verificare la chiave API."
+
+#: src/Security/RequestController.php:221
+msgid "The API key was revoked. Apps that use it can no longer sign in."
+msgstr "La chiave API è stata revocata. Le app che la usano non possono più accedere."
 
 #: src/Admin/ContentHandlers/LicensePage.php:445
 msgid "The ID a client activates the license with, together with the license key. Leave empty to generate one."
@@ -13900,6 +14277,11 @@ msgstr "La connessione funziona; il server degli aggiornamenti potrebbe essere i
 #: src/Exceptions/FileRequestException.php:145 src/Exceptions/FileRequestException.php:150
 msgid "The corresponding file could not be located on the server."
 msgstr "Impossibile trovare il file corrispondente sul server."
+
+#: assets/js/admin/core.js:1941
+#, javascript-format
+msgid "The current key of \"%s\" stops working at once. The new key is shown only once."
+msgstr "La chiave attuale di «%s» smette subito di funzionare. La nuova chiave viene mostrata una sola volta."
 
 #: src/Environments/Application/Installation/AppInstaller.php:335
 msgid "The database adapter was added by an extension; check its documentation for what it needs."
@@ -14535,16 +14917,16 @@ msgstr "Il marketplace è stato letto."
 msgid "The member could not be removed. Please try again."
 msgstr "Impossibile rimuovere il membro. Riprova."
 
-#: src/Security/RequestController.php:586
+#: src/Security/RequestController.php:638
 msgid "The member must belong to an existing organization."
 msgstr "Il membro deve appartenere a un’organizzazione esistente."
 
-#: src/Security/RequestController.php:577
+#: src/Security/RequestController.php:629
 #, php-format
 msgid "The member status must be one of %s"
 msgstr "Lo stato del membro deve essere uno tra: %s"
 
-#: src/Security/RequestController.php:594
+#: src/Security/RequestController.php:646
 msgid "The member subject must be an existing user."
 msgstr "Il soggetto del membro deve essere un utente esistente."
 
@@ -14660,7 +15042,7 @@ msgstr "Impossibile rinominare l’organizzazione. Riprova."
 msgid "The organization no longer exists."
 msgstr "L’organizzazione non esiste più."
 
-#: templates/admin/contents/accounts/access-control-form.php:264
+#: templates/admin/contents/accounts/access-control-form.php:314
 msgid "The owner has no apps yet."
 msgstr "Il proprietario non ha ancora app."
 
@@ -14921,11 +15303,11 @@ msgstr "Il token di download fornito non è valido, è scaduto o non corrisponde
 msgid "The provided email is not available."
 msgstr "L’email fornita non è disponibile."
 
-#: src/Security/RequestController.php:914
+#: src/Security/RequestController.php:966
 msgid "The provided member does not belong to this organization, try refreshing the current page."
 msgstr "Il membro indicato non appartiene a questa organizzazione; prova ad aggiornare la pagina."
 
-#: src/Security/RequestController.php:910
+#: src/Security/RequestController.php:962
 msgid "The provided organization does not exist."
 msgstr "L’organizzazione indicata non esiste."
 
@@ -15105,7 +15487,7 @@ msgstr "La richiesta non è riuscita. Riprova."
 msgid "The request format or parameters provided are improperly structured."
 msgstr "Il formato o i parametri della richiesta non sono strutturati correttamente."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1280
+#: src/Environments/Application/Web/HttpDispatcher.php:1286
 msgid "The request method is not allowed on this server."
 msgstr "Il metodo della richiesta non è consentito su questo server."
 
@@ -15157,7 +15539,7 @@ msgstr "L’applicazione richiesta non ha nulla da scaricare."
 msgid "The requested range cannot be satisfied."
 msgstr "L’intervallo richiesto non può essere soddisfatto."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1281 themes/default/templates/pages/errors/404.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1287 themes/default/templates/pages/errors/404.php:15
 msgid "The requested resource could not be found."
 msgstr "Impossibile trovare la risorsa richiesta."
 
@@ -15175,7 +15557,7 @@ msgstr "Il file richiesto %s manca, quindi i dettagli dell’app non possono ess
 msgid "The resource owner does not exist."
 msgstr "Il proprietario di risorse non esiste."
 
-#: src/Security/RequestController.php:343
+#: src/Security/RequestController.php:395
 msgid "The resource owner for this service account was not found."
 msgstr "Il proprietario di risorse di questo account di servizio non è stato trovato."
 
@@ -15425,7 +15807,7 @@ msgstr "Impossibile caricare lo stato."
 msgid "The status of {{app_name}} has been changed from {{old_status}} to {{new_status}}."
 msgstr "Lo stato di {{app_name}} è passato da {{old_status}} a {{new_status}}."
 
-#: src/Security/RequestController.php:228 src/Security/RequestController.php:336 src/Security/RequestController.php:476 src/Security/RequestController.php:718
+#: src/Security/RequestController.php:280 src/Security/RequestController.php:388 src/Security/RequestController.php:528 src/Security/RequestController.php:770
 msgid "The status provided is not allowed."
 msgstr "Lo stato fornito non è consentito."
 
@@ -15660,7 +16042,7 @@ msgid "The upload is incomplete or damaged. Upload the release again (FTP client
 msgstr "Il caricamento è incompleto o danneggiato. Carica di nuovo la release (i client FTP devono usare la modalità binaria)."
 
 #. translators: %s: size limit, e.g. 8 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1171
+#: src/Environments/Application/Web/HttpDispatcher.php:1177
 #, php-format
 msgid "The upload is too large: this server accepts up to %s per request. Upload a smaller file, or ask the site's administrators to raise the limit (post_max_size)."
 msgstr "Il caricamento è troppo grande: questo server accetta fino a %s per richiesta. Carica un file più piccolo o chiedi agli amministratori del sito di aumentare il limite (post_max_size)."
@@ -15804,10 +16186,6 @@ msgstr "Poi aggiungi %1$s prima di compinit in ~/.zshrc."
 msgid "Then open the .env file in your host's File Manager and set:"
 msgstr "Poi apri il file .env nel File Manager del tuo hosting e imposta:"
 
-#: templates/admin/contents/accounts/index.php:195
-msgid "There are currently no account summaries to display. Check back later or contact support if you believe this is an error."
-msgstr "Al momento non ci sono riepiloghi dell’account da mostrare. Ricontrolla più tardi o contatta l’assistenza se ritieni che sia un errore."
-
 #: src/Environments/Application/Web/RestAPIProvider.php:222
 #, php-format
 msgid "There is no \"%s\" category in %s."
@@ -15902,6 +16280,10 @@ msgstr "Questa chiave API è limitata ad alcune app e non può crearne di nuove.
 #: src/Auth/ActionHandlers/AuthManagement.php:276 src/Auth/ActionHandlers/AuthManagement.php:366
 msgid "This account cannot sign in."
 msgstr "Questo account non può accedere."
+
+#: templates/admin/contents/accounts/access-control-form.php:265
+msgid "This account has no API key, so it cannot sign in. Generate a key to let it use the REST API again."
+msgstr "Questo account non ha una chiave API, quindi non può accedere. Genera una chiave per permettergli di usare di nuovo l’API REST."
 
 #: src/Environments/Application/Auth/WebIdentityProvider.php:216 src/Security/Authentication/UserAuthenticator.php:94
 msgid "This account is not active. Contact the site administrator."
@@ -16005,7 +16387,7 @@ msgstr "Questo dispositivo"
 msgid "This download link has expired. Ask for your data again from your account page."
 msgstr "Questo link di download è scaduto. Richiedi di nuovo i tuoi dati dalla pagina del tuo account."
 
-#: assets/js/admin/core.js:1393
+#: assets/js/admin/core.js:1392
 msgid "This field"
 msgstr "Questo campo"
 
@@ -16350,7 +16732,7 @@ msgstr "L’ID del livello è obbligatorio."
 msgid "Tier Name:"
 msgstr "Nome del livello:"
 
-#: assets/js/admin/core.js:1525
+#: assets/js/admin/core.js:1524
 msgid "Tier deleted"
 msgstr "Livello eliminato"
 
@@ -16627,8 +17009,8 @@ msgstr "L’autenticazione a due fattori con %s è stata attivata per il tuo acc
 
 #: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:148 src/Email/Templates/Apps/AppPublishedEmail.php:70 src/Email/Templates/Apps/AppPublishedEmail.php:192 src/Email/Templates/Apps/AppStatusChangedEmail.php:89
 #: src/Email/Templates/Apps/AppStatusChangedEmail.php:199 src/Email/Templates/Apps/AppTransferEmail.php:130 src/Email/Templates/Apps/AppUpdatedEmail.php:74 src/Email/Templates/Apps/AppUpdatedEmail.php:195
-#: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/owners.php:54 templates/admin/contents/license/view.php:467
-#: themes/default/templates/pages/client/app-new.php:21 themes/default/templates/pages/repository/app.php:115 assets/js/admin/json-editor.js:926
+#: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/principals.php:231 templates/admin/contents/accounts/principals.php:291
+#: templates/admin/contents/license/view.php:467 themes/default/templates/pages/client/app-new.php:21 themes/default/templates/pages/repository/app.php:115 assets/js/admin/json-editor.js:926
 msgid "Type"
 msgstr "Tipo"
 
@@ -16682,7 +17064,7 @@ msgstr "Impossibile generare il report di riepilogo degli account."
 msgid "Unable to created destination directory."
 msgstr "Impossibile creare la cartella di destinazione."
 
-#: assets/js/admin/core.js:1305
+#: assets/js/admin/core.js:1304
 msgid "Unable to delete"
 msgstr "Impossibile eliminare"
 
@@ -16723,7 +17105,7 @@ msgstr "Impossibile elaborare questa richiesta al momento."
 msgid "Unable to read uploaded app.json file."
 msgstr "Impossibile leggere il file app.json caricato."
 
-#: assets/js/admin/core.js:2021
+#: assets/js/admin/core.js:2084
 msgid "Unable to remove member"
 msgstr "Impossibile rimuovere il membro"
 
@@ -16736,23 +17118,27 @@ msgstr "Impossibile risolvere la classe del repository."
 msgid "Unable to save license"
 msgstr "Impossibile salvare la licenza"
 
-#: src/Security/RequestController.php:498
+#: src/Security/RequestController.php:550
 msgid "Unable to save organization"
 msgstr "Impossibile salvare l’organizzazione"
 
-#: src/Security/RequestController.php:740
+#: src/Security/RequestController.php:792
 msgid "Unable to save resource owner."
 msgstr "Impossibile salvare il proprietario di risorse."
 
-#: src/Security/RequestController.php:806
+#: src/Security/RequestController.php:858
 msgid "Unable to save role to the database."
 msgstr "Impossibile salvare il ruolo nel database."
 
-#: src/Security/RequestController.php:373
+#: src/Security/RequestController.php:425
 msgid "Unable to save service account"
 msgstr "Impossibile salvare l’account di servizio"
 
-#: src/Security/RequestController.php:377
+#: src/Security/Actors/ServiceAccount.php:902
+msgid "Unable to save the API key."
+msgstr "Impossibile salvare la chiave API."
+
+#: src/Security/RequestController.php:429
 msgid "Unable to save the apps of the service account."
 msgstr "Impossibile salvare le app dell’account di servizio."
 
@@ -16764,7 +17150,7 @@ msgstr "Impossibile salvare la licenza"
 msgid "Unable to save token in the database"
 msgstr "Impossibile salvare il token nel database"
 
-#: src/Security/RequestController.php:279
+#: src/Security/RequestController.php:331
 msgid "Unable to save user"
 msgstr "Impossibile salvare l’utente"
 
@@ -16848,7 +17234,7 @@ msgstr "Aggiornamento non completato"
 msgid "Uninstall domain from license"
 msgstr "Disinstalla il dominio dalla licenza"
 
-#: src/Admin/ContentHandlers/DashboardPage.php:525 src/Core/UserAgent.php:517 templates/admin/contents/index.php:157
+#: src/Admin/ContentHandlers/DashboardPage.php:525 src/Core/UserAgent.php:517 templates/admin/contents/accounts/access-control-form.php:189 templates/admin/contents/index.php:157
 msgid "Unknown"
 msgstr "Sconosciuto"
 
@@ -16993,6 +17379,14 @@ msgstr "Tipo non supportato"
 msgid "Unsuspend"
 msgstr "Ripristina"
 
+#. translators: %d: number of days.
+#: templates/admin/contents/accounts/index.php:295
+#, php-format
+msgid "Unused for %d day"
+msgid_plural "Unused for %d days"
+msgstr[0] "Non usate da %d giorno"
+msgstr[1] "Non usate da %d giorni"
+
 #: templates/admin/contents/system/updates.php:86
 msgid "Up to date"
 msgstr "Aggiornato"
@@ -17044,7 +17438,7 @@ msgstr "Connessione al server degli aggiornamenti"
 msgid "Update app monetization"
 msgstr "Modificare la monetizzazione delle app"
 
-#: assets/js/admin/core.js:1567
+#: assets/js/admin/core.js:1566
 msgid "Update failed"
 msgstr "Aggiornamento non riuscito"
 
@@ -17172,7 +17566,7 @@ msgstr "Caricamento non riuscito"
 msgid "Upload Favicon"
 msgstr "Carica favicon"
 
-#: templates/admin/contents/accounts/access-control-form.php:92
+#: templates/admin/contents/accounts/access-control-form.php:93
 msgid "Upload Image"
 msgstr "Carica immagine"
 
@@ -17213,7 +17607,7 @@ msgstr "Carica un’app"
 msgid "Upload an extension"
 msgstr "Carica un'estensione"
 
-#: templates/admin/contents/accounts/access-control-form.php:107
+#: templates/admin/contents/accounts/access-control-form.php:108
 msgid "Upload an image (170 x 170 pixels recommended)."
 msgstr "Carica un’immagine (consigliati 170 × 170 pixel)."
 
@@ -17433,7 +17827,7 @@ msgstr "Fattori di sicurezza degli utenti"
 msgid "User Warning"
 msgstr "Warning utente"
 
-#: templates/admin/contents/accounts/access-control-form.php:69
+#: templates/admin/contents/accounts/access-control-form.php:70
 msgid "User avatar preview"
 msgstr "Anteprima dell’avatar"
 
@@ -17453,10 +17847,14 @@ msgstr "Nome utente"
 msgid "Username or email"
 msgstr "Nome utente o email"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:918 src/Admin/ContentHandlers/AccessControlPage.php:934 src/Admin/ContentHandlers/AccessControlPage.php:935 src/Admin/ContentHandlers/AccessControlPage.php:1005
-#: src/Schema/Definitions/UsersSchema.php:30
+#: src/Admin/ContentHandlers/AccessControlPage.php:1081 src/Admin/ContentHandlers/AccessControlPage.php:1097 src/Admin/ContentHandlers/AccessControlPage.php:1098 src/Admin/ContentHandlers/AccessControlPage.php:1168
+#: src/Schema/Definitions/UsersSchema.php:30 templates/admin/contents/accounts/index.php:50 templates/admin/contents/accounts/index.php:58 templates/admin/contents/accounts/principals.php:35
 msgid "Users"
 msgstr "Utenti"
+
+#: templates/admin/contents/accounts/index.php:82
+msgid "Users and organizations that own apps"
+msgstr "Utenti e organizzazioni che possiedono app"
 
 #: themes/default/templates/pages/signing-key.php:58
 msgid "Using it in your app"
@@ -17712,6 +18110,10 @@ msgstr "Visualizza licenza"
 msgid "View XML"
 msgstr "Visualizza XML"
 
+#: templates/admin/contents/accounts/index.php:157 templates/admin/contents/accounts/index.php:224
+msgid "View all"
+msgstr "Vedi tutto"
+
 #. translators: %s: number of log entries.
 #: templates/admin/contents/license/view.php:175
 #, php-format
@@ -17728,7 +18130,7 @@ msgstr "Visualizzare i dati delle analisi"
 msgid "View error"
 msgstr "Visualizza errore"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:264 src/Admin/ContentHandlers/AccessControlPage.php:408 src/Admin/ContentHandlers/AccessControlPage.php:543 src/Admin/ContentHandlers/AccessControlPage.php:874
+#: src/Admin/ContentHandlers/AccessControlPage.php:383 src/Admin/ContentHandlers/AccessControlPage.php:516 src/Admin/ContentHandlers/AccessControlPage.php:655 src/Admin/ContentHandlers/AccessControlPage.php:968
 msgid "View image"
 msgstr "Visualizza immagine"
 
@@ -17960,7 +18362,7 @@ msgstr "Chi ha modificato questa app, dal più recente"
 msgid "With a terminal"
 msgstr "Con un terminale"
 
-#: templates/admin/contents/accounts/access-control-form.php:260
+#: templates/admin/contents/accounts/access-control-form.php:310
 msgid "With no app ticked, the key works on every app of its owner, as its role allows. With apps ticked, it works only on those and cannot create new apps."
 msgstr "Se nessuna app è selezionata, la chiave funziona su tutte le app del suo proprietario, come consente il suo ruolo. Con app selezionate, funziona solo su quelle e non può creare nuove app."
 
@@ -18056,7 +18458,7 @@ msgstr "Sitemap XML"
 msgid "Year"
 msgstr "Anno"
 
-#: src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:1998
+#: src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:2061
 msgid "Yes"
 msgstr "Sì"
 
@@ -18682,11 +19084,11 @@ msgstr "Ingrandisci"
 msgid "Zoom out"
 msgstr "Riduci"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:765
+#: src/Admin/ContentHandlers/AccessControlPage.php:859
 msgid "[Deleted Owner]"
 msgstr "[Proprietario eliminato]"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:606
+#: src/Admin/ContentHandlers/AccessControlPage.php:712
 msgid "[Deleted entity]"
 msgstr "[Entità eliminata]"
 
@@ -18807,7 +19209,7 @@ msgstr "non è stato possibile scriverlo"
 msgid "default:"
 msgstr "predefinito:"
 
-#: templates/admin/contents/accounts/principals.php:86 templates/admin/contents/license/purchase-requests.php:90
+#: templates/admin/contents/license/purchase-requests.php:90
 msgid "delete"
 msgstr "elimina"
 
@@ -18815,8 +19217,7 @@ msgstr "elimina"
 msgid "does not exist"
 msgstr "non esiste"
 
-#: templates/admin/contents/accounts/owners.php:69 templates/admin/contents/accounts/principals.php:79 templates/admin/contents/license/index.php:94 templates/admin/contents/license/search.php:75
-#: templates/admin/contents/repository/index.php:160 templates/admin/contents/repository/search.php:78
+#: templates/admin/contents/license/index.php:94 templates/admin/contents/license/search.php:75 templates/admin/contents/repository/index.php:160 templates/admin/contents/repository/search.php:78
 msgid "edit"
 msgstr "modifica"
 

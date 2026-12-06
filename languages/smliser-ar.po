@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-06 13:12+0000\n"
+"POT-Creation-Date: 2026-12-06 14:04+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: العربية\n"
 "Language: ar\n"
@@ -193,6 +193,18 @@ msgstr "#ffffff"
 msgid "%1$d of %2$d"
 msgstr "%1$d من %2$d"
 
+#. translators: 1: number of items shown, 2: total number of items.
+#: src/Utils/functions/html-functions.php:348
+#, php-format
+msgid "%1$d of %2$d item"
+msgid_plural "%1$d of %2$d items"
+msgstr[0] "%1$d من %2$d عنصر"
+msgstr[1] "%1$d من عنصر واحد"
+msgstr[2] "%1$d من عنصرين"
+msgstr[3] "%1$d من %2$d عناصر"
+msgstr[4] "%1$d من %2$d عنصرًا"
+msgstr[5] "%1$d من %2$d عنصر"
+
 #. translators: 1: opening <a> tag, 2: closing <a> tag
 #: src/Email/Templates/Accounts/OrganizationInviteEmail.php:79
 #, php-format
@@ -296,6 +308,18 @@ msgstr "%1$s من %2$s"
 #, php-format
 msgid "%1$s of %2$s used"
 msgstr "مستخدم %1$s من %2$s"
+
+#. translators: 1: number of service accounts, 2: number of days.
+#: src/Admin/ContentHandlers/AccessControlPage.php:154
+#, php-format
+msgid "%1$s service account key was not used for %2$d days. Revoke it if it is no longer needed."
+msgid_plural "%1$s service account keys were not used for %2$d days. Revoke them if they are no longer needed."
+msgstr[0] "لا توجد مفاتيح حسابات خدمة غير مستخدمة منذ %2$d يومًا (%1$s)."
+msgstr[1] "مفتاح حساب خدمة واحد لم يُستخدم منذ %2$d يومًا. ألغِه إن لم تعد بحاجة إليه."
+msgstr[2] "مفتاحا حسابَي خدمة لم يُستخدما منذ %2$d يومًا. ألغِهما إن لم تعد بحاجة إليهما."
+msgstr[3] "%1$s مفاتيح حسابات خدمة لم تُستخدم منذ %2$d يومًا. ألغِها إن لم تعد بحاجة إليها."
+msgstr[4] "%1$s مفتاحًا لحسابات خدمة لم يُستخدم منذ %2$d يومًا. ألغِها إن لم تعد بحاجة إليها."
+msgstr[5] "%1$s مفتاح حسابات خدمة لم يُستخدم منذ %2$d يومًا. ألغِها إن لم تعد بحاجة إليها."
 
 #. translators: 1: app, 2: opening <strong> tag, 3: closing <strong> tag
 #: src/Environments/Application/Installation/InstallerPage.php:208
@@ -573,25 +597,22 @@ msgstr "أصول %s"
 msgid "%s Distributable Artifacts"
 msgstr "الحزم القابلة للتوزيع لـ %s"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:433
-#, php-format
-msgid "%s Member in %s "
-msgstr "%s عضو في %s "
-
 #: templates/admin/contents/repository/index.php:34
 #, php-format
 msgid "%s Repository"
 msgstr "مستودع %s"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:589
+#. translators: %s: number of accounts.
+#: templates/admin/contents/accounts/principals.php:111
 #, php-format
-msgid "%s Resource Owner"
-msgstr "مالك الموارد %s"
-
-#: src/Admin/ContentHandlers/AccessControlPage.php:743
-#, php-format
-msgid "%s Service Account"
-msgstr "حساب الخدمة %s"
+msgid "%s account"
+msgid_plural "%s accounts"
+msgstr[0] "%s حساب"
+msgstr[1] "حساب واحد"
+msgstr[2] "حسابان"
+msgstr[3] "%s حسابات"
+msgstr[4] "%s حسابًا"
+msgstr[5] "%s حساب"
 
 #. translators: %s: number of active licenses.
 #: templates/admin/contents/repository/view.php:116
@@ -608,11 +629,6 @@ msgstr "%s و%d آخرين"
 #, php-format
 msgid "%s answered %d %s in %s%s."
 msgstr "أجاب %s بـ %d %s خلال %s%s."
-
-#: templates/admin/contents/accounts/principals.php:95
-#, php-format
-msgid "%s avatar"
-msgstr "الصورة الرمزية لـ %s"
 
 #: src/Cache/CacheRequestController.php:246
 #, php-format
@@ -703,7 +719,7 @@ msgstr "%s موجود لكنه غير قابل للقراءة."
 msgid "%s exists but is not writable."
 msgstr "%s موجود لكنه غير قابل للكتابة."
 
-#: src/Security/RequestController.php:923
+#: src/Security/RequestController.php:975
 #, php-format
 msgid "%s has been successfully removed from %s."
 msgstr "تمت إزالة %s من %s بنجاح."
@@ -841,7 +857,7 @@ msgstr "%s قابل للقراءة والكتابة."
 msgid "%s is removed."
 msgstr "تمت إزالة %s."
 
-#: assets/js/admin/core.js:2188
+#: assets/js/admin/core.js:2251
 #, javascript-format
 msgid "%s is required."
 msgstr "%s مطلوب."
@@ -886,10 +902,34 @@ msgstr "%s قيد الصيانة المجدولة. يرجى المحاولة م�
 msgid "%s is verified."
 msgstr "تم التحقق من %s."
 
+#. translators: %s: number of items.
+#: templates/admin/contents/accounts/index.php:99
+#, php-format
+msgid "%s item needs attention"
+msgid_plural "%s items need attention"
+msgstr[0] "لا يوجد ما يحتاج إلى انتباه (%s)"
+msgstr[1] "عنصر واحد يحتاج إلى انتباه"
+msgstr[2] "عنصران يحتاجان إلى انتباه"
+msgstr[3] "%s عناصر تحتاج إلى انتباه"
+msgstr[4] "%s عنصرًا يحتاج إلى انتباه"
+msgstr[5] "%s عنصر يحتاج إلى انتباه"
+
 #: src/Environments/Application/Update/PackageVerifier.php:118
 #, php-format
 msgid "%s matches its published SHA-256 %s."
 msgstr "يطابق %s قيمة SHA-256 المنشورة %s."
+
+#. translators: %s: number of organization members.
+#: templates/admin/contents/accounts/index.php:76
+#, php-format
+msgid "%s member"
+msgid_plural "%s members"
+msgstr[0] "%s عضو"
+msgstr[1] "عضو واحد"
+msgstr[2] "عضوان"
+msgstr[3] "%s أعضاء"
+msgstr[4] "%s عضوًا"
+msgstr[5] "%s عضو"
 
 #. translators: %s: number of minutes.
 #: templates/admin/contents/license/view.php:93
@@ -924,6 +964,30 @@ msgstr "يعرض %s الآن الصفحات العامة."
 msgid "%s on %s by %s"
 msgstr "%s في %s بواسطة %s"
 
+#. translators: %s: number of organizations.
+#: src/Admin/ContentHandlers/AccessControlPage.php:177
+#, php-format
+msgid "%s organization is suspended or disabled."
+msgid_plural "%s organizations are suspended or disabled."
+msgstr[0] "لا توجد مؤسسات موقوفة أو معطّلة (%s)."
+msgstr[1] "مؤسسة واحدة موقوفة أو معطّلة."
+msgstr[2] "مؤسستان موقوفتان أو معطّلتان."
+msgstr[3] "%s مؤسسات موقوفة أو معطّلة."
+msgstr[4] "%s مؤسسة موقوفة أو معطّلة."
+msgstr[5] "%s مؤسسة موقوفة أو معطّلة."
+
+#. translators: %s: number of memberships.
+#: src/Admin/ContentHandlers/AccessControlPage.php:214
+#, php-format
+msgid "%s organization membership points to a deleted user."
+msgid_plural "%s organization memberships point to deleted users."
+msgstr[0] "لا توجد عضويات تشير إلى مستخدمين محذوفين (%s)."
+msgstr[1] "عضوية مؤسسة واحدة تشير إلى مستخدم محذوف."
+msgstr[2] "عضويتا مؤسسة تشيران إلى مستخدمين محذوفين."
+msgstr[3] "%s عضويات مؤسسات تشير إلى مستخدمين محذوفين."
+msgstr[4] "%s عضوية مؤسسات تشير إلى مستخدمين محذوفين."
+msgstr[5] "%s عضوية مؤسسات تشير إلى مستخدمين محذوفين."
+
 #: src/Security/Organizations/OrganizationService.php:157
 #, php-format
 msgid "%s owns %d app(s), including any in the trash. Delete them, or move them to another owner, before deleting the organization."
@@ -938,6 +1002,18 @@ msgstr "تمت إعادة تسمية %s من «%s» إلى «%s»."
 #, php-format
 msgid "%s requires %s on first bootstrap."
 msgstr "يتطلب %s وجود %s عند التشغيل الأول."
+
+#. translators: %s: number of resource owners.
+#: src/Admin/ContentHandlers/AccessControlPage.php:209
+#, php-format
+msgid "%s resource owner points to a deleted user or organization."
+msgid_plural "%s resource owners point to deleted users or organizations."
+msgstr[0] "لا يوجد مالكو موارد يشيرون إلى حسابات محذوفة (%s)."
+msgstr[1] "مالك موارد واحد يشير إلى مستخدم أو مؤسسة محذوفة."
+msgstr[2] "مالكا موارد يشيران إلى مستخدمين أو مؤسسات محذوفة."
+msgstr[3] "%s مالكي موارد يشيرون إلى مستخدمين أو مؤسسات محذوفة."
+msgstr[4] "%s مالكًا للموارد يشيرون إلى مستخدمين أو مؤسسات محذوفة."
+msgstr[5] "%s مالك موارد يشيرون إلى مستخدمين أو مؤسسات محذوفة."
 
 #: src/Environments/Application/Health/SystemHealth.php:1355
 #, php-format
@@ -954,6 +1030,54 @@ msgstr "%s ث"
 #, php-format
 msgid "%s saved successfully."
 msgstr "تم حفظ %s بنجاح."
+
+#. translators: %s: number of service accounts.
+#: src/Admin/ContentHandlers/AccessControlPage.php:204
+#, php-format
+msgid "%s service account belongs to an owner that no longer exists."
+msgid_plural "%s service accounts belong to owners that no longer exist."
+msgstr[0] "لا توجد حسابات خدمة لمالكين غير موجودين (%s)."
+msgstr[1] "حساب خدمة واحد يتبع مالكًا لم يعد موجودًا."
+msgstr[2] "حسابا خدمة يتبعان مالكين لم يعودا موجودين."
+msgstr[3] "%s حسابات خدمة تتبع مالكين لم يعودوا موجودين."
+msgstr[4] "%s حسابًا للخدمة يتبع مالكين لم يعودوا موجودين."
+msgstr[5] "%s حساب خدمة يتبع مالكين لم يعودوا موجودين."
+
+#. translators: %s: number of service accounts.
+#: src/Admin/ContentHandlers/AccessControlPage.php:143
+#, php-format
+msgid "%s service account has no API key and cannot sign in."
+msgid_plural "%s service accounts have no API key and cannot sign in."
+msgstr[0] "لا توجد حسابات خدمة بلا مفتاح API (%s)."
+msgstr[1] "حساب خدمة واحد ليس له مفتاح API ولا يمكنه تسجيل الدخول."
+msgstr[2] "حسابا خدمة ليس لهما مفتاح API ولا يمكنهما تسجيل الدخول."
+msgstr[3] "%s حسابات خدمة ليس لها مفتاح API ولا يمكنها تسجيل الدخول."
+msgstr[4] "%s حسابًا للخدمة ليس لها مفتاح API ولا يمكنها تسجيل الدخول."
+msgstr[5] "%s حساب خدمة ليس لها مفتاح API ولا يمكنها تسجيل الدخول."
+
+#. translators: %s: number of service accounts.
+#: src/Admin/ContentHandlers/AccessControlPage.php:175
+#, php-format
+msgid "%s service account is suspended or disabled."
+msgid_plural "%s service accounts are suspended or disabled."
+msgstr[0] "لا توجد حسابات خدمة موقوفة أو معطّلة (%s)."
+msgstr[1] "حساب خدمة واحد موقوف أو معطّل."
+msgstr[2] "حسابا خدمة موقوفان أو معطّلان."
+msgstr[3] "%s حسابات خدمة موقوفة أو معطّلة."
+msgstr[4] "%s حسابًا للخدمة موقوفًا أو معطّلًا."
+msgstr[5] "%s حساب خدمة موقوف أو معطّل."
+
+#. translators: %s: number of service accounts.
+#: src/Admin/ContentHandlers/AccessControlPage.php:165
+#, php-format
+msgid "%s service account key has never been used."
+msgid_plural "%s service account keys have never been used."
+msgstr[0] "لا توجد مفاتيح حسابات خدمة غير مستخدمة (%s)."
+msgstr[1] "مفتاح حساب خدمة واحد لم يُستخدم قط."
+msgstr[2] "مفتاحا حسابَي خدمة لم يُستخدما قط."
+msgstr[3] "%s مفاتيح حسابات خدمة لم تُستخدم قط."
+msgstr[4] "%s مفتاحًا لحسابات خدمة لم يُستخدم قط."
+msgstr[5] "%s مفتاح حسابات خدمة لم يُستخدم قط."
 
 #: src/Cache/CacheRequestController.php:167
 #, php-format
@@ -994,6 +1118,18 @@ msgstr "تغيّرت حالة %s من %s إلى %s"
 msgid "%s stays yours."
 msgstr "يبقى %s ملكك."
 
+#. translators: %s: number of accounts.
+#: templates/admin/contents/accounts/index.php:62
+#, php-format
+msgid "%s suspended or disabled"
+msgid_plural "%s suspended or disabled"
+msgstr[0] "%s موقوف أو معطّل"
+msgstr[1] "واحد موقوف أو معطّل"
+msgstr[2] "اثنان موقوفان أو معطّلان"
+msgstr[3] "%s موقوفين أو معطّلين"
+msgstr[4] "%s موقوفًا أو معطّلًا"
+msgstr[5] "%s موقوف أو معطّل"
+
 #. translators: %s: email template name.
 #: src/SettingsAPI/SettingsController.php:422
 #, php-format
@@ -1021,10 +1157,34 @@ msgstr "%s إلى %s: %s (بدأ %s%s)."
 msgid "%s to %s: %s (started %s)"
 msgstr "%s إلى %s: %s (بدأ %s)"
 
+#. translators: %s: number of users.
+#: src/Admin/ContentHandlers/AccessControlPage.php:173
+#, php-format
+msgid "%s user is suspended or disabled and cannot sign in."
+msgid_plural "%s users are suspended or disabled and cannot sign in."
+msgstr[0] "لا يوجد مستخدمون موقوفون أو معطّلون (%s)."
+msgstr[1] "مستخدم واحد موقوف أو معطّل ولا يمكنه تسجيل الدخول."
+msgstr[2] "مستخدمان موقوفان أو معطّلان ولا يمكنهما تسجيل الدخول."
+msgstr[3] "%s مستخدمين موقوفين أو معطّلين ولا يمكنهم تسجيل الدخول."
+msgstr[4] "%s مستخدمًا موقوفًا أو معطّلًا ولا يمكنهم تسجيل الدخول."
+msgstr[5] "%s مستخدم موقوف أو معطّل ولا يمكنهم تسجيل الدخول."
+
 #: src/Email/Templates/System/UpdateInstalledEmail.php:34
 #, php-format
 msgid "%s was updated to %s"
 msgstr "تم تحديث %s إلى %s"
+
+#. translators: %s: number of service accounts.
+#: templates/admin/contents/accounts/index.php:69
+#, php-format
+msgid "%s without an API key"
+msgid_plural "%s without an API key"
+msgstr[0] "%s بلا مفتاح API"
+msgstr[1] "واحد بلا مفتاح API"
+msgstr[2] "اثنان بلا مفتاح API"
+msgstr[3] "%s بلا مفتاح API"
+msgstr[4] "%s بلا مفتاح API"
+msgstr[5] "%s بلا مفتاح API"
 
 #: themes/default/templates/pages/client/apps.php:59
 #, php-format
@@ -1208,7 +1368,7 @@ msgid "A download token could not be issued; try again later."
 msgstr "تعذّر إصدار رمز التنزيل؛ حاول مرة أخرى لاحقًا."
 
 #. translators: %s: size limit, e.g. 2 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1176
+#: src/Environments/Application/Web/HttpDispatcher.php:1182
 #, php-format
 msgid "A file is too large: this server accepts files up to %s. Upload a smaller file, or ask the site's administrators to raise the limit (upload_max_filesize)."
 msgstr "أحد الملفات كبير جدًا: يقبل هذا الخادم ملفات حتى %s. ارفع ملفًا أصغر، أو اطلب من مسؤولي الموقع رفع الحد (upload_max_filesize)."
@@ -1238,6 +1398,10 @@ msgstr "يوجد %s نشط أو في سلة المهملات يستخدم بال
 #: src/Email/Templates/Purchases/PurchaseRequestMessageEmail.php:47
 msgid "A message about your purchase request."
 msgstr "رسالة بخصوص طلب الشراء الخاص بك."
+
+#: src/Security/RequestController.php:230
+msgid "A new API key was generated. The old key no longer works."
+msgstr "تم إنشاء مفتاح API جديد. لم يعد المفتاح القديم يعمل."
 
 #: src/RESTAPI/Handlers/Licenses.php:653
 msgid "A new download token could not be issued. Your current token is still valid; try again later."
@@ -1343,11 +1507,11 @@ msgstr "يوجد بالفعل مورد بالمعرّف الفريد نفسه."
 msgid "A server is already running at %s (process %d)."
 msgstr "يوجد خادم قيد التشغيل بالفعل على %s (العملية %d)."
 
-#: src/Security/RequestController.php:446
+#: src/Security/RequestController.php:498
 msgid "A service account can only be limited to apps of its owner."
 msgstr "لا يمكن قصر حساب الخدمة إلا على تطبيقات مالكه."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:724
+#: templates/admin/contents/accounts/principals.php:62
 msgid "A service account is a non-human account used by software, an application, server, or automated process to authenticate and access resources."
 msgstr "حساب الخدمة هو حساب غير بشري يستخدمه برنامج أو تطبيق أو خادم أو عملية آلية للمصادقة والوصول إلى الموارد."
 
@@ -1440,7 +1604,7 @@ msgstr "توثيق API: %s"
 msgid "API Key"
 msgstr "مفتاح API"
 
-#: assets/js/admin/core.js:1871
+#: assets/js/admin/core.js:1870
 msgid "API Key Generated"
 msgstr "تم إنشاء مفتاح API"
 
@@ -1456,13 +1620,18 @@ msgstr "منطقة API"
 msgid "API and retention"
 msgstr "واجهة API والاحتفاظ"
 
-#: src/Security/Actors/ServiceAccount.php:834
+#: src/Security/Actors/ServiceAccount.php:1034
 msgid "API cannot be verified."
 msgstr "لا يمكن التحقق من API."
 
 #: themes/default/templates/pages/home.php:13
 msgid "API documentation"
 msgstr "توثيق API"
+
+#: templates/admin/contents/accounts/access-control-form.php:252 templates/admin/contents/accounts/index.php:172 templates/admin/contents/accounts/index.php:190 templates/admin/contents/accounts/principals.php:228
+#: templates/admin/contents/accounts/principals.php:280
+msgid "API key"
+msgstr "مفتاح API"
 
 #: src/Security/Authentication/ServiceAccountAuthenticator.php:40
 msgid "API key was not provided."
@@ -1572,13 +1741,9 @@ msgstr "مرات الوصول"
 msgid "Account"
 msgstr "الحساب"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:792
+#: src/Admin/ContentHandlers/AccessControlPage.php:886
 msgid "Account Name"
 msgstr "اسم الحساب"
-
-#: templates/admin/contents/accounts/index.php:84
-msgid "Account Overview"
-msgstr "نظرة عامة على الحساب"
 
 #: src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:61 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:193
 msgid "Account Type"
@@ -1600,15 +1765,19 @@ msgstr "طرق أمان الحساب"
 msgid "Account type"
 msgstr "نوع الحساب"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:1038
+#: src/Admin/ContentHandlers/AccessControlPage.php:1201 templates/admin/contents/accounts/index.php:93
 msgid "Accounts"
 msgstr "الحسابات"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:922 src/Admin/ContentHandlers/AccessControlPage.php:969
+#: src/Admin/ContentHandlers/AccessControlPage.php:1085 src/Admin/ContentHandlers/AccessControlPage.php:1132
 msgid "Accounts Overview"
 msgstr "نظرة عامة على الحسابات"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:1039
+#: templates/admin/contents/accounts/index.php:307
+msgid "Accounts by status"
+msgstr "الحسابات حسب الحالة"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:1202
 msgid "Accounts overview"
 msgstr "نظرة عامة على الحسابات"
 
@@ -1620,17 +1789,20 @@ msgstr "تعمل بصفة"
 msgid "Action"
 msgstr "الإجراء"
 
-#: templates/admin/contents/accounts/index.php:148
-msgid "Action Required:"
-msgstr "إجراء مطلوب:"
-
 #: assets/js/globals.js:900
 msgid "Action completed!"
 msgstr "تم الإجراء!"
 
-#: templates/admin/contents/license/view.php:356 templates/admin/contents/options/email/templates.php:101
+#: templates/admin/contents/accounts/index.php:174 templates/admin/contents/accounts/index.php:238 templates/admin/contents/accounts/principals.php:237 templates/admin/contents/license/view.php:356
+#: templates/admin/contents/options/email/templates.php:101
 msgid "Actions"
 msgstr "الإجراءات"
+
+#. translators: %s: member name.
+#: templates/admin/contents/accounts/access-control-form.php:205
+#, php-format
+msgid "Actions for %s"
+msgstr "إجراءات %s"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:420
 msgid "Activate"
@@ -1679,7 +1851,7 @@ msgstr "سجل التفعيل"
 msgid "Activation not allowed for unissued licenses."
 msgstr "لا يُسمح بالتفعيل للتراخيص غير الصادرة."
 
-#: src/Admin/ContentHandlers/ModulesPage.php:402 templates/admin/contents/options/cache/stats.php:72
+#: src/Admin/ContentHandlers/ModulesPage.php:402 templates/admin/contents/accounts/index.php:34 templates/admin/contents/accounts/principals.php:69 templates/admin/contents/options/cache/stats.php:72
 msgid "Active"
 msgstr "نشط"
 
@@ -1734,7 +1906,7 @@ msgid "Adapters"
 msgstr "المحوّلات"
 
 #. translators: %s: kind of image, e.g. icons.
-#: templates/admin/contents/accounts/principals.php:23 themes/default/templates/pages/client/app.php:208
+#: themes/default/templates/pages/client/app.php:208
 #, php-format
 msgid "Add %s"
 msgstr "إضافة %s"
@@ -1756,11 +1928,7 @@ msgstr "إضافة حزمة جديدة"
 msgid "Add New License"
 msgstr "إضافة ترخيص جديد"
 
-#: templates/admin/contents/accounts/owners.php:22
-msgid "Add Owner"
-msgstr "إضافة مالك"
-
-#: assets/js/admin/core.js:1437 assets/js/admin/core.js:1443
+#: assets/js/admin/core.js:1436 assets/js/admin/core.js:1442
 msgid "Add Pricing Tier"
 msgstr "إضافة فئة تسعير"
 
@@ -1780,9 +1948,15 @@ msgstr "إضافة حزمة"
 msgid "Add item"
 msgstr "إضافة عنصر"
 
-#: templates/admin/contents/accounts/access-control-form.php:234
+#: templates/admin/contents/accounts/access-control-form.php:236
 msgid "Add member"
 msgstr "إضافة عضو"
+
+#. translators: %s: organization name.
+#: src/Admin/ContentHandlers/AccessControlPage.php:545
+#, php-format
+msgid "Add member to %s"
+msgstr "إضافة عضو إلى %s"
 
 #: src/Security/Permission/Capability.php:97
 msgid "Add members to organizations"
@@ -1796,13 +1970,25 @@ msgstr "إضافة حزمة جديدة"
 msgid "Add new license"
 msgstr "إضافة ترخيص جديد"
 
-#: templates/admin/contents/accounts/access-control-form.php:231
+#: templates/admin/contents/accounts/access-control-form.php:233
 msgid "Add new member to organization"
 msgstr "إضافة عضو جديد إلى المؤسسة"
 
 #: templates/admin/contents/license/purchase-request.php:198
 msgid "Add note"
 msgstr "إضافة ملاحظة"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:431 templates/admin/contents/accounts/index.php:113 templates/admin/contents/accounts/principals.php:45
+msgid "Add organization"
+msgstr "إضافة مؤسسة"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:695 templates/admin/contents/accounts/principals.php:53
+msgid "Add owner"
+msgstr "إضافة مالك"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:837 templates/admin/contents/accounts/index.php:110 templates/admin/contents/accounts/index.php:164 templates/admin/contents/accounts/principals.php:61
+msgid "Add service account"
+msgstr "إضافة حساب خدمة"
 
 #: src/Environments/Application/Health/SystemHealth.php:1332
 #, php-format
@@ -1812,6 +1998,10 @@ msgstr "أضف مهمة cron الخاصة بالمجدول المعروضة في
 #: src/Environments/Application/Health/SystemHealth.php:1311
 msgid "Add the scheduler cron job shown in Tools > Background Processing, or use the combined `smliser cron` command."
 msgstr "أضف مهمة cron الخاصة بالمجدول المعروضة في الأدوات > المعالجة في الخلفية، أو استخدم الأمر المجمّع `smliser cron`."
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:257 templates/admin/contents/accounts/index.php:107 templates/admin/contents/accounts/principals.php:37
+msgid "Add user"
+msgstr "إضافة مستخدم"
 
 #: src/Environments/Application/Installation/InstallerPage.php:279
 msgid "Added to the start of every table name, so the database can be shared with other applications. Leave empty for <code>smliser_</code>."
@@ -1878,8 +2068,8 @@ msgstr "تنبيه"
 msgid "Algorithm"
 msgstr "الخوارزمية"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/license/logs.php:224 templates/admin/contents/options/email/templates.php:79 templates/admin/contents/repository/search.php:31
-#: themes/default/templates/pages/documentation.php:21 themes/default/templates/partials/repository/toolbar.php:26
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:181 templates/admin/contents/accounts/principals.php:183 templates/admin/contents/license/logs.php:224 templates/admin/contents/options/email/templates.php:79
+#: templates/admin/contents/repository/search.php:31 themes/default/templates/pages/documentation.php:21 themes/default/templates/partials/repository/toolbar.php:26
 msgid "All"
 msgstr "الكل"
 
@@ -1898,15 +2088,14 @@ msgstr "جميعها موجودة (%d)"
 msgid "All %s"
 msgstr "جميع %s"
 
-#: templates/admin/contents/accounts/principals.php:62
-#, php-format
-msgid "All %s all will be listed here"
-msgstr "ستظهر جميع %s هنا"
-
 #: templates/admin/contents/license/purchase-requests.php:24
 #, php-format
 msgid "All (%d)"
 msgstr "الكل (%d)"
+
+#: templates/admin/contents/accounts/index.php:62
+msgid "All active"
+msgstr "الكل نشط"
 
 #: src/Email/Templates/Accounts/MfaResetEmail.php:64
 msgid "All active login sessions have been terminated across all your devices."
@@ -1952,10 +2141,6 @@ msgstr "جميع الرسائل"
 msgid "All releases"
 msgstr "جميع الإصدارات"
 
-#: templates/admin/contents/accounts/owners.php:61
-msgid "All resource owners will be listed here"
-msgstr "سيتم سرد جميع مالكي الموارد هنا"
-
 #: src/Environments/Application/Health/SystemHealth.php:1051
 msgid "All scheduled tasks last ran without error."
 msgstr "عملت جميع المهام المجدولة دون أخطاء في آخر تشغيل."
@@ -1964,7 +2149,7 @@ msgstr "عملت جميع المهام المجدولة دون أخطاء في �
 msgid "All sitemaps"
 msgstr "كل خرائط الموقع"
 
-#: themes/default/templates/pages/client/app-licenses.php:42 themes/default/templates/pages/client/licenses.php:43
+#: templates/admin/contents/accounts/principals.php:159 themes/default/templates/pages/client/app-licenses.php:42 themes/default/templates/pages/client/licenses.php:43
 msgid "All statuses"
 msgstr "كل الحالات"
 
@@ -2109,7 +2294,7 @@ msgstr "دعوة في طريقها إلى %s. وهي صالحة لمدة %d سا
 msgid "An organization administrator answers this offer."
 msgstr "يرد مسؤول المؤسسة على هذا العرض."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:304
+#: templates/admin/contents/accounts/principals.php:46
 msgid "An organization is an account that represents a group, business, or other entity under which users, service accounts, resources, and access policies can be managed collectively."
 msgstr "المؤسسة حساب يمثل مجموعة أو شركة أو كيانًا آخر، يمكن تحته إدارة المستخدمين وحسابات الخدمة والموارد وسياسات الوصول بشكل جماعي."
 
@@ -2117,7 +2302,7 @@ msgstr "المؤسسة حساب يمثل مجموعة أو شركة أو كيا�
 msgid "An organization, by its slug"
 msgstr "مؤسسة، عبر المعرّف المختصر"
 
-#: assets/js/admin/core.js:1094 assets/js/admin/core.js:1572 assets/js/admin/core.js:1644 assets/js/globals.js:334
+#: assets/js/admin/core.js:1094 assets/js/admin/core.js:1571 assets/js/admin/core.js:1643 assets/js/globals.js:334
 msgid "An unexpected error occurred"
 msgstr "حدث خطأ غير متوقع"
 
@@ -2141,7 +2326,7 @@ msgstr "حدث خطأ ملف غير متوقع أو غير معرّف أثناء
 msgid "An unexpected server error occurred while processing the request."
 msgstr "حدث خطأ غير متوقع في الخادم أثناء معالجة الطلب."
 
-#: assets/js/admin/core.js:1632 assets/js/admin/core.js:1788
+#: assets/js/admin/core.js:1631 assets/js/admin/core.js:1787
 msgid "An unknown error occurred."
 msgstr "حدث خطأ غير معروف."
 
@@ -2385,8 +2570,8 @@ msgstr "اسم مؤلف التطبيق مطلوب."
 msgid "Application name is required."
 msgstr "اسم التطبيق مطلوب."
 
-#: templates/admin/contents/broadcasts/index.php:38 templates/admin/contents/license/index.php:63 templates/admin/contents/license/logs.php:217 templates/admin/contents/repository/index.php:131
-#: assets/js/admin/maintenance.js:49
+#: templates/admin/contents/accounts/principals.php:176 templates/admin/contents/broadcasts/index.php:38 templates/admin/contents/license/index.php:63 templates/admin/contents/license/logs.php:217
+#: templates/admin/contents/repository/index.php:131 assets/js/admin/maintenance.js:49
 msgid "Apply"
 msgstr "تطبيق"
 
@@ -2441,11 +2626,16 @@ msgstr "التطبيقات التي لا تعرف إلا المفتاح القد
 msgid "Apps that trust only the current key refuse every package signed with a new one. Publish the new public key first, give developers time to ship app updates that trust both keys, and only then switch."
 msgstr "التطبيقات التي لا تثق إلا بالمفتاح الحالي ترفض كل حزمة موقّعة بمفتاح جديد. انشر المفتاح العام الجديد أولًا، وامنح المطورين وقتًا لنشر تحديثات تثق بالمفتاحين، ثم بدّل بعد ذلك فقط."
 
+#: assets/js/admin/core.js:1940
+#, javascript-format
+msgid "Apps that use the key of \"%s\" will no longer be able to sign in. You can generate a new key later."
+msgstr "لن تتمكن التطبيقات التي تستخدم مفتاح «%s» من تسجيل الدخول بعد الآن. يمكنك إنشاء مفتاح جديد لاحقًا."
+
 #: themes/default/templates/pages/client/apps.php:50
 msgid "Apps uploaded for this account appear here."
 msgstr "تظهر هنا التطبيقات المرفوعة لهذا الحساب."
 
-#: assets/js/admin/core.js:1291
+#: assets/js/admin/core.js:1290
 msgid "Are you sure to delete"
 msgstr "هل أنت متأكد من الحذف"
 
@@ -2459,7 +2649,7 @@ msgstr "هل أنت متأكد من حذف  %s؟"
 msgid "Are you sure you want to delete %s? This action cannot be reversed."
 msgstr "هل أنت متأكد من حذف %s؟ لا يمكن التراجع عن هذا الإجراء."
 
-#: assets/js/admin/core.js:1505
+#: assets/js/admin/core.js:1504
 #, javascript-format
 msgid "Are you sure you want to delete tier \"%s\"?"
 msgstr "هل أنت متأكد من حذف الفئة «%s»؟"
@@ -2468,7 +2658,7 @@ msgstr "هل أنت متأكد من حذف الفئة «%s»؟"
 msgid "Are you sure you want to logout?"
 msgstr "هل أنت متأكد من تسجيل الخروج؟"
 
-#: assets/js/admin/core.js:2000
+#: assets/js/admin/core.js:2063
 msgid "Are you sure you want to remove the selected member from this organization?"
 msgstr "هل أنت متأكد من إزالة العضو المحدد من هذه المؤسسة؟"
 
@@ -2476,7 +2666,7 @@ msgstr "هل أنت متأكد من إزالة العضو المحدد من هذ
 msgid "Are you sure you want to remove this domain?"
 msgstr "هل أنت متأكد من إزالة هذا النطاق؟"
 
-#: assets/js/admin/core.js:2210
+#: assets/js/admin/core.js:2273
 msgid "Are you sure you want to reset the cache adapter to default settings?"
 msgstr "هل أنت متأكد من إعادة تعيين محوّل التخزين المؤقت إلى الإعدادات الافتراضية؟"
 
@@ -2772,7 +2962,7 @@ msgstr "مسارات REST API المتاحة، مجمّعة حسب الإصدا�
 msgid "Avatar"
 msgstr "الصورة الرمزية"
 
-#: templates/admin/contents/accounts/access-control-form.php:84
+#: templates/admin/contents/accounts/access-control-form.php:85
 msgid "Avatar actions"
 msgstr "إجراءات الصورة الرمزية"
 
@@ -2812,6 +3002,10 @@ msgstr "العودة إلى التراخيص"
 #: themes/default/templates/pages/auth/forgot-password.php:25 themes/default/templates/pages/auth/reset-password.php:41
 msgid "Back to sign in"
 msgstr "العودة إلى تسجيل الدخول"
+
+#: templates/admin/contents/accounts/access-control-form.php:47
+msgid "Back to the list"
+msgstr "العودة إلى القائمة"
 
 #: templates/admin/contents/options/email/editor.php:202 templates/admin/contents/options/email/editor.php:236 templates/admin/contents/options/email/editor.php:304
 msgid "Background"
@@ -3090,7 +3284,7 @@ msgstr "إلغاء النقل"
 msgid "Cancelled On"
 msgstr "تاريخ الإلغاء"
 
-#: src/Security/RequestController.php:263
+#: src/Security/RequestController.php:315
 msgid "Cannot reuse old password, please use new ones."
 msgstr "لا يمكن إعادة استخدام كلمة مرور قديمة، يرجى استخدام كلمة جديدة."
 
@@ -3391,6 +3585,10 @@ msgstr "اختر حزمة القالب (.zip) لرفعها."
 msgid "Choose what to do with the license."
 msgstr "اختر ما تريد فعله بالترخيص."
 
+#: src/Security/RequestController.php:206
+msgid "Choose whether to regenerate or revoke the API key."
+msgstr "اختر إعادة إنشاء مفتاح API أو إلغاءه."
+
 #: src/HostedApps/Transfers/AppTransferService.php:495
 msgid "Choose whether to transfer the app to a person or an organization."
 msgstr "اختر ما إذا كنت ستنقل التطبيق إلى شخص أو مؤسسة."
@@ -3415,7 +3613,7 @@ msgstr "تنظيف التطبيقات في سلة المهملات"
 msgid "Cleans the HTML of rich text, such as app descriptions and emails."
 msgstr "ينظّف HTML في النصوص المنسّقة، مثل أوصاف التطبيقات ورسائل البريد الإلكتروني."
 
-#: templates/admin/contents/accounts/access-control-form.php:101 templates/admin/contents/repository/uploader.php:58 themes/default/templates/pages/client/app-licenses.php:55 assets/js/admin/apps-uploader.js:1495
+#: templates/admin/contents/accounts/access-control-form.php:102 templates/admin/contents/repository/uploader.php:58 themes/default/templates/pages/client/app-licenses.php:55 assets/js/admin/apps-uploader.js:1495
 msgid "Clear"
 msgstr "مسح"
 
@@ -3427,11 +3625,12 @@ msgstr "مسح روابط تنزيل التطبيقات المحفوظة دون 
 msgid "Clear date"
 msgstr "مسح التاريخ"
 
-#: templates/admin/contents/license/logs.php:152 templates/admin/contents/license/logs.php:248 themes/default/templates/pages/client/licenses.php:62
+#: templates/admin/contents/accounts/principals.php:143 templates/admin/contents/accounts/principals.php:214 templates/admin/contents/license/logs.php:152 templates/admin/contents/license/logs.php:248
+#: themes/default/templates/pages/client/licenses.php:62
 msgid "Clear filters"
 msgstr "مسح عوامل التصفية"
 
-#: templates/admin/contents/accounts/access-control-form.php:98
+#: templates/admin/contents/accounts/access-control-form.php:99
 msgid "Clear selected avatar image"
 msgstr "مسح صورة الملف الشخصي المحددة"
 
@@ -3640,11 +3839,11 @@ msgstr "تأكيد"
 msgid "Confirm Action"
 msgstr "تأكيد الإجراء"
 
-#: assets/js/admin/core.js:2001
+#: assets/js/admin/core.js:2064
 msgid "Confirm Member Removal"
 msgstr "تأكيد إزالة العضو"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:211
+#: src/Admin/ContentHandlers/AccessControlPage.php:330
 msgid "Confirm Password"
 msgstr "تأكيد كلمة المرور"
 
@@ -3652,7 +3851,7 @@ msgstr "تأكيد كلمة المرور"
 msgid "Confirm new email address"
 msgstr "تأكيد عنوان البريد الإلكتروني الجديد"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:220
+#: src/Admin/ContentHandlers/AccessControlPage.php:339
 msgid "Confirm passowrd"
 msgstr "تأكيد كلمة المرور"
 
@@ -4142,6 +4341,7 @@ msgstr "أنشئ حساب المسؤول"
 msgid "Create your administrator account. You will use it to sign in and manage everything else, including other users."
 msgstr "أنشئ حساب المسؤول. ستستخدمه لتسجيل الدخول وإدارة كل شيء آخر، بما في ذلك المستخدمون الآخرون."
 
+#: templates/admin/contents/accounts/index.php:237 templates/admin/contents/accounts/index.php:257 templates/admin/contents/accounts/principals.php:235 templates/admin/contents/accounts/principals.php:299
 #: templates/admin/contents/license/view.php:527 templates/admin/contents/repository/view.php:440 templates/admin/contents/system/queues.php:140
 msgid "Created"
 msgstr "تم الإنشاء"
@@ -4181,11 +4381,11 @@ msgstr "رابط Cron (خدمة خارجية)"
 msgid "Current app.json"
 msgstr "ملف app.json الحالي"
 
-#: templates/admin/contents/accounts/access-control-form.php:124
+#: templates/admin/contents/accounts/access-control-form.php:125
 msgid "Current avatar"
 msgstr "الصورة الرمزية الحالية"
 
-#: templates/admin/contents/accounts/access-control-form.php:130
+#: templates/admin/contents/accounts/access-control-form.php:131
 msgid "Current avatar image"
 msgstr "صورة الملف الشخصي الحالية"
 
@@ -4228,8 +4428,8 @@ msgstr "لوحة التحكم"
 msgid "Dashboard theme"
 msgstr "سمة لوحة التحكم"
 
-#: templates/admin/contents/accounts/index.php:118
-msgid "Data Integrity"
+#: templates/admin/contents/accounts/index.php:331
+msgid "Data integrity"
 msgstr "سلامة البيانات"
 
 #: src/Environments/Application/Installation/InstallerPage.php:68
@@ -4329,10 +4529,6 @@ msgstr "التاريخ"
 #: src/Email/Templates/Monetization/PaymentFailedEmail.php:104 src/Email/Templates/Monetization/PaymentFailedEmail.php:232
 msgid "Date Attempted"
 msgstr "تاريخ المحاولة"
-
-#: templates/admin/contents/accounts/principals.php:53
-msgid "Date Created"
-msgstr "تاريخ الإنشاء"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:450
 msgid "Date and time"
@@ -4473,12 +4669,18 @@ msgstr "الافتراضي: %1$s و%2$s."
 msgid "Defines whether this repository operates in production, staging, or development mode."
 msgstr "يحدد ما إذا كان هذا المستودع يعمل في وضع الإنتاج أو التجهيز أو التطوير."
 
-#: templates/admin/contents/accounts/access-control-form.php:218 templates/admin/contents/accounts/owners.php:70 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:61
-#: templates/admin/contents/license/purchase-request.php:201 templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:187
-#: themes/default/templates/pages/client/app.php:190 themes/default/templates/pages/client/app.php:244 themes/default/templates/pages/client/app.php:247 themes/default/templates/pages/client/organization.php:179
-#: assets/js/admin/apps-uploader.js:1232 assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
+#: templates/admin/contents/accounts/access-control-form.php:220 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:61 templates/admin/contents/license/purchase-request.php:201
+#: templates/admin/contents/repository/monetization.php:130 templates/admin/contents/repository/uploader.php:101 themes/default/templates/pages/client/app.php:187 themes/default/templates/pages/client/app.php:190
+#: themes/default/templates/pages/client/app.php:244 themes/default/templates/pages/client/app.php:247 themes/default/templates/pages/client/organization.php:179 assets/js/admin/apps-uploader.js:1232
+#: assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
 msgid "Delete"
 msgstr "حذف"
+
+#. translators: %s: account name.
+#: templates/admin/contents/accounts/principals.php:315 templates/admin/contents/accounts/principals.php:318
+#, php-format
+msgid "Delete %s"
+msgstr "حذف %s"
 
 #. translators: %s: app name.
 #: themes/default/templates/pages/client/app.php:360
@@ -4521,7 +4723,7 @@ msgstr "حذف النسخة الاحتياطية"
 msgid "Delete completed jobs older than 7 days?"
 msgstr "حذف المهام المكتملة التي مضى عليها أكثر من 7 أيام؟"
 
-#: assets/js/admin/core.js:1521 assets/js/admin/core.js:1541
+#: assets/js/admin/core.js:1520 assets/js/admin/core.js:1540
 msgid "Delete failed"
 msgstr "فشل الحذف"
 
@@ -4621,7 +4823,7 @@ msgstr "حذف المستخدمين"
 msgid "Delete your account for good? This cannot be undone."
 msgstr "هل تريد حذف حسابك نهائيًا؟ لا يمكن التراجع عن ذلك."
 
-#: assets/js/admin/core.js:1308
+#: assets/js/admin/core.js:1307
 msgid "Deleted"
 msgstr "تم الحذف"
 
@@ -4694,7 +4896,7 @@ msgstr "إضافة تجريبية — سنوي"
 msgid "Deprecated"
 msgstr "متقادم"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:853 src/Email/Templates/Monetization/PaymentFailedEmail.php:105 src/Email/Templates/Monetization/PaymentFailedEmail.php:233 src/Email/Templates/Monetization/PaymentReceivedEmail.php:83
+#: src/Admin/ContentHandlers/AccessControlPage.php:947 src/Email/Templates/Monetization/PaymentFailedEmail.php:105 src/Email/Templates/Monetization/PaymentFailedEmail.php:233 src/Email/Templates/Monetization/PaymentReceivedEmail.php:83
 #: src/Email/Templates/Monetization/PaymentReceivedEmail.php:214 templates/admin/contents/options/email/templates.php:99 assets/js/admin/modules.js:996
 msgid "Description"
 msgstr "الوصف"
@@ -4707,7 +4909,7 @@ msgstr "الوصف:"
 msgid "Designated contact email for server, infrastructure, or application hosting-related issues and notifications."
 msgstr "بريد التواصل المخصص للمشكلات والإشعارات المتعلقة بالخادم أو البنية التحتية أو استضافة التطبيق."
 
-#: assets/js/admin/core.js:2244
+#: assets/js/admin/core.js:2307
 msgid "Detail"
 msgstr "تفصيل"
 
@@ -4751,7 +4953,7 @@ msgid "Directory traversal sequences are not allowed."
 msgstr "لا يُسمح بتسلسلات اجتياز المجلدات."
 
 #: src/Admin/ContentHandlers/ModulesPage.php:262 src/Admin/ContentHandlers/ModulesPage.php:489 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139
-#: assets/js/admin/core.js:2112 assets/js/admin/email-editor.js:985
+#: assets/js/admin/core.js:2175 assets/js/admin/email-editor.js:985
 msgid "Disable"
 msgstr "تعطيل"
 
@@ -4781,12 +4983,12 @@ msgstr "عطّل هذه الإضافة أو أعد تثبيتها قبل الا�
 msgid "Disable the broken extension \"%s\"?"
 msgstr "تعطيل الإضافة المعطوبة «%s»؟"
 
-#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2113
+#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2176
 msgid "Disable this template"
 msgstr "تعطيل هذا القالب"
 
-#: src/Admin/ContentHandlers/ModulesPage.php:467 templates/admin/contents/options/email/editor.php:93 templates/admin/contents/options/email/templates.php:125 assets/js/admin/core.js:2116
-#: assets/js/admin/email-editor.js:993
+#: src/Admin/ContentHandlers/ModulesPage.php:467 templates/admin/contents/accounts/index.php:36 templates/admin/contents/accounts/principals.php:71 templates/admin/contents/options/email/editor.php:93
+#: templates/admin/contents/options/email/templates.php:125 assets/js/admin/core.js:2179 assets/js/admin/email-editor.js:993
 msgid "Disabled"
 msgstr "معطّل"
 
@@ -4871,7 +5073,7 @@ msgstr "تنزيل ‎.txt"
 msgid "Download Growth"
 msgstr "نمو التنزيلات"
 
-#: assets/js/admin/core.js:1849
+#: assets/js/admin/core.js:1848
 msgid "Download Key"
 msgstr "تنزيل المفتاح"
 
@@ -5104,9 +5306,9 @@ msgstr "كل رمز يعمل مرة واحدة فقط. لن تُعرض مرة أ
 msgid "Each runner records its last run. This list refreshes every 30 seconds while the page is open."
 msgstr "يسجّل كل مشغّل آخر تشغيل له. تُحدَّث هذه القائمة كل 30 ثانية ما دامت الصفحة مفتوحة."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:761 templates/admin/contents/accounts/access-control-form.php:210 templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54
-#: templates/admin/contents/license/view.php:231 templates/admin/contents/repository/monetization.php:126 templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155
-#: assets/js/admin/apps-uploader.js:1226
+#: src/Admin/ContentHandlers/RepositoryPage.php:761 templates/admin/contents/accounts/access-control-form.php:212 templates/admin/contents/accounts/index.php:262 templates/admin/contents/accounts/principals.php:305
+#: templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54 templates/admin/contents/license/view.php:231 templates/admin/contents/repository/monetization.php:126
+#: templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155 assets/js/admin/apps-uploader.js:1226
 msgid "Edit"
 msgstr "تعديل"
 
@@ -5140,7 +5342,7 @@ msgstr "تعديل الترخيص"
 msgid "Edit Message"
 msgstr "تعديل الرسالة"
 
-#: assets/js/admin/core.js:1443
+#: assets/js/admin/core.js:1442
 msgid "Edit Pricing Tier"
 msgstr "تعديل فئة التسعير"
 
@@ -5171,9 +5373,31 @@ msgstr "تعديل الحزمة"
 msgid "Edit license"
 msgstr "تعديل الترخيص"
 
+#. translators: %s: organization name.
+#: src/Admin/ContentHandlers/AccessControlPage.php:543
+#, php-format
+msgid "Edit member of %s"
+msgstr "تعديل عضو في %s"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:431
+msgid "Edit organization"
+msgstr "تعديل المؤسسة"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:695
+msgid "Edit owner"
+msgstr "تعديل المالك"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:837
+msgid "Edit service account"
+msgstr "تعديل حساب الخدمة"
+
 #: themes/default/templates/pages/client/app.php:151
 msgid "Edit the app's manifest. Its name, slug and version come from the app: change the name above and the version with a new package."
 msgstr "عدّل بيان التطبيق. اسمه ومعرّفه وإصداره تأتي من التطبيق: غيّر الاسم أعلاه والإصدار بحزمة جديدة."
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:257
+msgid "Edit user"
+msgstr "تعديل المستخدم"
 
 #: assets/js/admin/json-editor.js:699
 msgid "Edit value"
@@ -5191,7 +5415,7 @@ msgstr "شريط أدوات المحرر"
 msgid "Editor view"
 msgstr "عرض المحرر"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:180 src/Admin/ContentHandlers/OptionsPage.php:927 templates/admin/contents/license/view.php:500 templates/admin/contents/options/email/index.php:27
+#: src/Admin/ContentHandlers/AccessControlPage.php:299 src/Admin/ContentHandlers/OptionsPage.php:927 templates/admin/contents/license/view.php:500 templates/admin/contents/options/email/index.php:27
 #: themes/default/templates/pages/auth/forgot-password.php:18 themes/default/templates/pages/auth/sign-up.php:30 themes/default/templates/pages/purchase.php:73
 msgid "Email"
 msgstr "البريد الإلكتروني"
@@ -5316,7 +5540,7 @@ msgstr "يرسل بريدًا إلى طرفي نقل ملكية التطبيق �
 msgid "Emails the site administration address when an update is available, installed automatically, or failed."
 msgstr "يرسل بريدًا إلى عنوان إدارة الموقع عندما يتوفر تحديث أو يُثبَّت تلقائيًا أو يفشل."
 
-#: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139 assets/js/admin/core.js:2112
+#: src/Admin/ContentHandlers/ModulesPage.php:493 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139 assets/js/admin/core.js:2175
 #: assets/js/admin/email-editor.js:985
 msgid "Enable"
 msgstr "تفعيل"
@@ -5347,12 +5571,12 @@ msgstr "فعّل الإضافة «%s» أولًا: «%s» تحتاجها."
 msgid "Enable this extension after installing? It loads from the next request on."
 msgstr "تفعيل هذه الإضافة بعد التثبيت؟ سيتم تحميلها بدءًا من الطلب التالي."
 
-#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2113
+#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2176
 msgid "Enable this template"
 msgstr "تفعيل هذا القالب"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:465 templates/admin/contents/options/email/editor.php:93 templates/admin/contents/options/email/templates.php:125 themes/default/templates/pages/client/security.php:97
-#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:2116 assets/js/admin/email-editor.js:993
+#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:2179 assets/js/admin/email-editor.js:993
 msgid "Enabled"
 msgstr "مفعّل"
 
@@ -5408,15 +5632,15 @@ msgstr "أدخل عنوان بريد إلكتروني صالحًا؛ سيُرس�
 msgid "Enter both the license key and the service ID."
 msgstr "أدخل مفتاح الترخيص ومعرّف الخدمة معًا."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:861
+#: src/Admin/ContentHandlers/AccessControlPage.php:955
 msgid "Enter description"
 msgstr "أدخل الوصف"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:189
+#: src/Admin/ContentHandlers/AccessControlPage.php:308
 msgid "Enter email address"
 msgstr "أدخل عنوان البريد الإلكتروني"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:173 src/Admin/ContentHandlers/AccessControlPage.php:358
+#: src/Admin/ContentHandlers/AccessControlPage.php:292 src/Admin/ContentHandlers/AccessControlPage.php:466
 msgid "Enter full name"
 msgstr "أدخل الاسم الكامل"
 
@@ -5444,15 +5668,15 @@ msgstr "أدخل اسم الخاصية الجديد:"
 msgid "Enter or paste JSON here…"
 msgstr "أدخل JSON أو الصقه هنا…"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:376
+#: src/Admin/ContentHandlers/AccessControlPage.php:484
 msgid "Enter organization slug"
 msgstr "أدخل معرّف المؤسسة"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:651
+#: src/Admin/ContentHandlers/AccessControlPage.php:757
 msgid "Enter owner name"
 msgstr "أدخل اسم المالك"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:204
+#: src/Admin/ContentHandlers/AccessControlPage.php:323
 msgid "Enter password"
 msgstr "أدخل كلمة المرور"
 
@@ -5460,7 +5684,7 @@ msgstr "أدخل كلمة المرور"
 msgid "Enter property name:"
 msgstr "أدخل اسم الخاصية:"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:801
+#: src/Admin/ContentHandlers/AccessControlPage.php:895
 msgid "Enter rest api credential name"
 msgstr "أدخل اسم بيانات اعتماد REST API"
 
@@ -5549,7 +5773,7 @@ msgstr "وضع البيئة"
 msgid "Error"
 msgstr "خطأ"
 
-#: assets/js/admin/core.js:2121
+#: assets/js/admin/core.js:2184
 msgid "Error Occurred"
 msgstr "حدث خطأ"
 
@@ -5601,6 +5825,14 @@ msgstr "كل %d ساعات"
 #, php-format
 msgid "Every %d minutes"
 msgstr "كل %d دقائق"
+
+#: templates/admin/contents/accounts/index.php:138
+msgid "Every account can sign in, every service account has a key in use, and no record points to a deleted account."
+msgstr "يمكن لكل الحسابات تسجيل الدخول، ولكل حساب خدمة مفتاح مستخدم، ولا يشير أي سجل إلى حساب محذوف."
+
+#: templates/admin/contents/accounts/index.php:69
+msgid "Every account has a key"
+msgstr "لكل حساب مفتاح"
 
 #: themes/default/templates/pages/signing-key.php:54
 msgid "Every app package this site serves is signed with the private half of this key, which only this site has. An app that knows the public key can check, before it installs an update, that the package came from this site and was not changed on the way."
@@ -6011,7 +6243,7 @@ msgstr "التصفية حسب الحدث"
 msgid "Filter by group"
 msgstr "تصفية حسب المجموعة"
 
-#: themes/default/templates/pages/client/apps.php:33
+#: templates/admin/contents/accounts/principals.php:180 themes/default/templates/pages/client/apps.php:33
 msgid "Filter by status"
 msgstr "التصفية حسب الحالة"
 
@@ -6019,7 +6251,7 @@ msgstr "التصفية حسب الحالة"
 msgid "Filter by type"
 msgstr "التصفية حسب النوع"
 
-#: templates/admin/contents/license/logs.php:149
+#: templates/admin/contents/accounts/principals.php:140 templates/admin/contents/license/logs.php:149
 msgid "Filters"
 msgstr "عوامل التصفية"
 
@@ -6051,6 +6283,10 @@ msgstr "يحمّله fish تلقائيًا من ~/.config/fish/completions؛ ا�
 #: assets/js/admin/purchase-review.js:188
 msgid "Fit width"
 msgstr "ملاءمة العرض"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:226
+msgid "Fix"
+msgstr "إصلاح"
 
 #: src/Environments/Application/Health/SystemHealth.php:1410
 msgid "Fix the problems listed; security releases cannot be installed until then. The Updates page shows the same list."
@@ -6104,6 +6340,11 @@ msgstr "للاستضافة التي لا توفر cron. تطلب خدمة مجا
 msgid "For shared hosting with a \"Cron Jobs\" page (cPanel, Plesk, DirectAdmin). One cron job runs the due tasks and then the queued jobs, every minute or every 5 minutes."
 msgstr "للاستضافة المشتركة التي تحتوي على صفحة «مهام Cron» (cPanel وPlesk وDirectAdmin). تشغّل مهمة cron واحدة المهام المستحقة ثم المهام في قائمة الانتظار، كل دقيقة أو كل 5 دقائق."
 
+#: assets/js/admin/core.js:1847
+#, javascript-format
+msgid "For: %s"
+msgstr "لـ: %s"
+
 #: src/Exceptions/FileRequestException.php:117 src/Exceptions/RequestException.php:102
 msgid "Forbidden"
 msgstr "محظور"
@@ -6112,7 +6353,7 @@ msgstr "محظور"
 msgid "Forgot your password?"
 msgstr "نسيت كلمة المرور؟"
 
-#: templates/admin/contents/accounts/access-control-form.php:51
+#: templates/admin/contents/accounts/access-control-form.php:52
 msgid "Form fields"
 msgstr "حقول النموذج"
 
@@ -6182,7 +6423,7 @@ msgstr "من رابط"
 msgid "From the application folder, run the command below. It adds the missing key to the .env file and leaves every value already set untouched:"
 msgstr "من مجلد التطبيق، شغّل الأمر أدناه. يضيف المفتاح المفقود إلى ملف ‎.env ويترك كل قيمة معيّنة كما هي:"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:164 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:59 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:191 src/Email/Templates/Accounts/WelcomeEmail.php:65
+#: src/Admin/ContentHandlers/AccessControlPage.php:283 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:59 src/Email/Templates/Accounts/AdminNewUserNotificationEmail.php:191 src/Email/Templates/Accounts/WelcomeEmail.php:65
 #: src/Email/Templates/Accounts/WelcomeEmail.php:154
 msgid "Full Name"
 msgstr "الاسم الكامل"
@@ -6240,7 +6481,7 @@ msgstr "إنشاء رمز تنزيل"
 msgid "Generate Download Token for %s"
 msgstr "إنشاء رمز تنزيل لـ %s"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:227
+#: src/Admin/ContentHandlers/AccessControlPage.php:346
 msgid "Generate Password"
 msgstr "توليد كلمة مرور"
 
@@ -6253,6 +6494,14 @@ msgstr "إنشاء رمز"
 #, php-format
 msgid "Generate a key, then replace the value of %s in the .env file with it:"
 msgstr "أنشئ مفتاحًا، ثم استبدل به قيمة %s في ملف ‎.env:"
+
+#: assets/js/admin/core.js:1937
+msgid "Generate a new API key"
+msgstr "إنشاء مفتاح API جديد"
+
+#: assets/js/admin/core.js:1944
+msgid "Generate key"
+msgstr "إنشاء مفتاح"
 
 #: templates/admin/contents/system/diagnostics.php:43 templates/admin/contents/system/health.php:253
 msgid "Generate report"
@@ -6527,7 +6776,7 @@ msgstr "أوافق على %1$s و%2$s."
 msgid "I understand that the license stops working on every site until the app's owner or an administrator reactivates it."
 msgstr "أفهم أن الترخيص يتوقف عن العمل على كل المواقع إلى أن يعيد مالك التطبيق أو مسؤول تفعيله."
 
-#: templates/admin/contents/accounts/owners.php:52 templates/admin/contents/accounts/principals.php:50 templates/admin/contents/system/queues.php:134
+#: templates/admin/contents/system/queues.php:134
 msgid "ID"
 msgstr "المعرّف"
 
@@ -6558,7 +6807,11 @@ msgstr "الأيقونة التي تظهر في علامات تبويب المت
 msgid "Icons"
 msgstr "الأيقونات"
 
-#: assets/js/admin/core.js:1845
+#: templates/admin/contents/accounts/access-control-form.php:271
+msgid "Identifier"
+msgstr "المعرّف"
+
+#: assets/js/admin/core.js:1844
 msgid "Identifier: "
 msgstr "المعرّف: "
 
@@ -6897,6 +7150,10 @@ msgstr "يتضمن"
 msgid "Incorrect Password"
 msgstr "كلمة مرور غير صحيحة"
 
+#: templates/admin/contents/accounts/principals.php:292
+msgid "Individual"
+msgstr "فرد"
+
 #: templates/admin/contents/options/email/editor.php:393
 msgid "Info"
 msgstr "معلومات"
@@ -7022,11 +7279,11 @@ msgstr "طريقة الحفظ الداخلية لـ «%s» غير موجودة."
 msgid "Internal server error: The file exists but cannot be opened or read by the server."
 msgstr "خطأ داخلي في الخادم: الملف موجود لكن الخادم لا يستطيع فتحه أو قراءته."
 
-#: src/Security/Actors/ServiceAccount.php:805
+#: src/Security/Actors/ServiceAccount.php:1005
 msgid "Invalid API key payload"
 msgstr "حمولة مفتاح API غير صالحة"
 
-#: src/Security/Actors/ServiceAccount.php:794
+#: src/Security/Actors/ServiceAccount.php:994
 msgid "Invalid API key signature"
 msgstr "توقيع مفتاح API غير صالح"
 
@@ -7082,7 +7339,7 @@ msgstr "صياغة غير صالحة"
 msgid "Invalid URL provided."
 msgstr "الرابط المقدم غير صالح."
 
-#: src/Security/Actors/ServiceAccount.php:817
+#: src/Security/Actors/ServiceAccount.php:1017
 msgid "Invalid api key credentials."
 msgstr "بيانات اعتماد مفتاح API غير صالحة."
 
@@ -7201,11 +7458,19 @@ msgstr "دعوة المستخدمين"
 msgid "Invited %s, valid until %s"
 msgstr "تمت دعوة %s، صالحة حتى %s"
 
+#: templates/admin/contents/accounts/access-control-form.php:283 templates/admin/contents/accounts/index.php:202 templates/admin/contents/accounts/principals.php:308
+msgid "Issue key"
+msgstr "إصدار مفتاح"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:144
+msgid "Issue keys"
+msgstr "إصدار مفاتيح"
+
 #: src/Security/Permission/Capability.php:58
 msgid "Issue licenses"
 msgstr "إصدار التراخيص"
 
-#: themes/default/templates/pages/client/license.php:87
+#: templates/admin/contents/accounts/access-control-form.php:255 templates/admin/contents/accounts/index.php:192 templates/admin/contents/accounts/principals.php:282 themes/default/templates/pages/client/license.php:87
 msgid "Issued"
 msgstr "صدر في"
 
@@ -7341,9 +7606,29 @@ msgstr "بادئة المفتاح"
 msgid "Key and service"
 msgstr "المفتاح والخدمة"
 
-#: templates/admin/contents/license/view.php:236 templates/admin/contents/repository/view.php:160
+#: templates/admin/contents/accounts/index.php:118 templates/admin/contents/license/view.php:236 templates/admin/contents/repository/view.php:160
 msgid "Key figures"
 msgstr "الأرقام الرئيسية"
+
+#: templates/admin/contents/accounts/principals.php:82
+msgid "Key never used"
+msgstr "مفتاح لم يُستخدم قط"
+
+#. translators: %d: number of days.
+#: templates/admin/contents/accounts/principals.php:84
+#, php-format
+msgid "Key unused for %d day"
+msgid_plural "Key unused for %d days"
+msgstr[0] "مفتاح غير مستخدم منذ %d يوم"
+msgstr[1] "مفتاح غير مستخدم منذ يوم واحد"
+msgstr[2] "مفتاح غير مستخدم منذ يومين"
+msgstr[3] "مفتاح غير مستخدم منذ %d أيام"
+msgstr[4] "مفتاح غير مستخدم منذ %d يومًا"
+msgstr[5] "مفتاح غير مستخدم منذ %d يوم"
+
+#: templates/admin/contents/accounts/index.php:282
+msgid "Keys issued"
+msgstr "المفاتيح الصادرة"
 
 #: templates/admin/contents/system/index.php:52 assets/js/admin/email-editor.js:724
 msgid "Label"
@@ -7389,6 +7674,10 @@ msgstr "آخر 30 يومًا مقارنة بالـ 30 التي قبلها"
 msgid "Last 30 days, by day (UTC)"
 msgstr "آخر 30 يومًا، حسب اليوم (UTC)"
 
+#: templates/admin/contents/accounts/index.php:299
+msgid "Last API sign-in"
+msgstr "آخر تسجيل دخول إلى API"
+
 #: templates/admin/contents/system/index.php:53
 msgid "Last Ran"
 msgstr "آخر تشغيل"
@@ -7397,7 +7686,7 @@ msgstr "آخر تشغيل"
 msgid "Last Update Attempt"
 msgstr "آخر محاولة تحديث"
 
-#: templates/admin/contents/accounts/principals.php:54 templates/admin/contents/repository/index.php:150 templates/admin/contents/repository/search.php:51
+#: templates/admin/contents/repository/index.php:150 templates/admin/contents/repository/search.php:51
 msgid "Last Updated"
 msgstr "آخر تحديث"
 
@@ -7430,6 +7719,11 @@ msgstr "آخر إضافة إلى قائمة الانتظار %s، %s"
 #: templates/admin/contents/system/updates.php:267
 msgid "Last update"
 msgstr "آخر تحديث"
+
+#: templates/admin/contents/accounts/access-control-form.php:275 templates/admin/contents/accounts/index.php:173 templates/admin/contents/accounts/index.php:197 templates/admin/contents/accounts/principals.php:229
+#: templates/admin/contents/accounts/principals.php:287
+msgid "Last used"
+msgstr "آخر استخدام"
 
 #: templates/admin/contents/license/view.php:261
 msgid "Last verified"
@@ -7797,7 +8091,7 @@ msgstr "ترخيص مدى الحياة"
 msgid "Light or dark colors for the admin and client dashboards. System follows your device's setting."
 msgstr "ألوان فاتحة أو داكنة للوحتي تحكم المسؤول والعميل. «النظام» يتبع إعداد جهازك."
 
-#: templates/admin/contents/accounts/access-control-form.php:249
+#: templates/admin/contents/accounts/access-control-form.php:299
 msgid "Limit the API key to apps"
 msgstr "قصر مفتاح API على تطبيقات"
 
@@ -7948,7 +8242,7 @@ msgstr "إنشاء رابط تجاوز جديد؟ تتوقف الروابط ال
 msgid "Make sure the scheduler runs (see \"Scheduler\"), or use \"Check now\" on the Updates page."
 msgstr "تأكد من تشغيل المجدول (راجع «المجدول»)، أو استخدم «تحقق الآن» في صفحة التحديثات."
 
-#: src/Security/Actors/ServiceAccount.php:781
+#: src/Security/Actors/ServiceAccount.php:981
 msgid "Malformed API key"
 msgstr "مفتاح API مشوّه"
 
@@ -7968,7 +8262,7 @@ msgstr "رمز تنزيل مشوّه."
 msgid "Manage"
 msgstr "إدارة"
 
-#: templates/admin/contents/accounts/access-control-form.php:294
+#: templates/admin/contents/accounts/access-control-form.php:344
 msgid "Manage Roles & Permissions"
 msgstr "إدارة الأدوار والصلاحيات"
 
@@ -7989,10 +8283,6 @@ msgstr "إدارة الحزم"
 #, php-format
 msgid "Manage other distributable artifacts for this %s <a href=\"%s\">here</a>"
 msgstr "أدر الحزم الأخرى القابلة للتوزيع لهذا %s <a href=\"%s\">هنا</a>"
-
-#: src/Admin/ContentHandlers/AccessControlPage.php:119
-msgid "Manage users"
-msgstr "إدارة المستخدمين"
 
 #: templates/admin/contents/repository/view.php:501
 msgid "Manifest"
@@ -8075,41 +8365,45 @@ msgstr "الحد الأقصى لحجم ملف ذاكرة التخزين المؤ
 msgid "Measure"
 msgstr "المقياس"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:503
+#: src/Admin/ContentHandlers/AccessControlPage.php:615
 msgid "Member"
 msgstr "العضو"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:512
+#: src/Admin/ContentHandlers/AccessControlPage.php:624
 msgid "Member Name"
 msgstr "اسم العضو"
 
-#: templates/admin/contents/accounts/access-control-form.php:193
+#: templates/admin/contents/accounts/access-control-form.php:194
 msgid "Member Since:"
 msgstr "عضو منذ:"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:530
+#: src/Admin/ContentHandlers/AccessControlPage.php:642
 msgid "Member Status"
 msgstr "حالة العضو"
 
-#: templates/admin/contents/accounts/access-control-form.php:168
+#: templates/admin/contents/accounts/access-control-form.php:169
 msgid "Member avatar"
 msgstr "صورة العضو الرمزية"
 
-#: templates/admin/contents/accounts/access-control-form.php:183
+#: templates/admin/contents/accounts/access-control-form.php:184
 msgid "Member details"
 msgstr "تفاصيل العضو"
 
-#: src/Security/RequestController.php:569
+#: src/Security/RequestController.php:621
 msgid "Member must have a valid role."
 msgstr "يجب أن يكون للعضو دور صالح."
 
-#: src/Security/RequestController.php:625
+#: src/Security/RequestController.php:677
 msgid "Member saved successfully."
 msgstr "تم حفظ العضو بنجاح."
 
 #: themes/default/templates/pages/client/organization.php:25
 msgid "Members"
 msgstr "الأعضاء"
+
+#: templates/admin/contents/accounts/index.php:349
+msgid "Members who were deleted"
+msgstr "الأعضاء المحذوفون"
 
 #: src/Cache/CacheClientTranslations.php:87
 msgid "Memcached server hostname or IP address."
@@ -8135,7 +8429,7 @@ msgstr "معرّف الرسالة"
 msgid "Message Stream"
 msgstr "تدفق الرسائل"
 
-#: assets/js/admin/core.js:1758
+#: assets/js/admin/core.js:1757
 msgid "Message body cannot be empty."
 msgstr "لا يمكن أن يكون متن الرسالة فارغًا."
 
@@ -8155,7 +8449,7 @@ msgstr "تم نشر الرسالة."
 msgid "Message has been updated."
 msgstr "تم تحديث الرسالة."
 
-#: assets/js/admin/core.js:1791
+#: assets/js/admin/core.js:1790
 msgid "Message saved successfully"
 msgstr "تم حفظ الرسالة بنجاح"
 
@@ -8163,7 +8457,7 @@ msgstr "تم حفظ الرسالة بنجاح"
 msgid "Message sent with the license"
 msgstr "رسالة مرسلة مع الترخيص"
 
-#: assets/js/admin/core.js:1753
+#: assets/js/admin/core.js:1752
 msgid "Message subject is required."
 msgstr "موضوع الرسالة مطلوب."
 
@@ -8244,7 +8538,7 @@ msgstr "مجلد مفقود: %s (%s)"
 msgid "Missing or invalid cache probe token."
 msgstr "رمز اختبار التخزين المؤقت مفقود أو غير صالح."
 
-#: src/Security/RequestController.php:829 src/Security/RequestController.php:872
+#: src/Security/RequestController.php:881 src/Security/RequestController.php:924
 msgid "Missing parameter \"search\"."
 msgstr "المعامل «search» مفقود."
 
@@ -8311,7 +8605,7 @@ msgstr "لم يتم العثور على تحقيق الدخل."
 msgid "Monetization providers"
 msgstr "مزودو تحقيق الدخل"
 
-#: assets/js/admin/core.js:1570
+#: assets/js/admin/core.js:1569
 msgid "Monetization updated"
 msgstr "تم تحديث تحقيق الدخل"
 
@@ -8383,8 +8677,9 @@ msgstr "مشترياتي"
 msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "MySQL وMariaDB وPostgreSQL وSQLite عبر طبقة تجريد واحدة."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:600 src/ClientDashboard/ContentHandlers/AppsPage.php:357 templates/admin/contents/accounts/owners.php:53 templates/admin/contents/accounts/principals.php:52
-#: templates/admin/contents/license/view.php:463 themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
+#: src/Admin/ContentHandlers/RepositoryPage.php:600 src/ClientDashboard/ContentHandlers/AppsPage.php:357 templates/admin/contents/accounts/index.php:171 templates/admin/contents/accounts/index.php:235
+#: templates/admin/contents/accounts/principals.php:225 templates/admin/contents/license/view.php:463 themes/default/templates/pages/client/app-new.php:30 themes/default/templates/pages/client/organization.php:129
+#: themes/default/templates/pages/client/organizations.php:107
 msgid "Name"
 msgstr "الاسم"
 
@@ -8406,6 +8701,22 @@ msgstr "اسم ملف ذاكرة التخزين المؤقت (الافتراضي
 #: themes/default/templates/pages/purchase.php:68
 msgid "Name on the license"
 msgstr "الاسم على الترخيص"
+
+#: templates/admin/contents/accounts/principals.php:40
+msgid "Name or email address"
+msgstr "الاسم أو عنوان البريد الإلكتروني"
+
+#: templates/admin/contents/accounts/principals.php:64
+msgid "Name or identifier"
+msgstr "الاسم أو المعرّف"
+
+#: templates/admin/contents/accounts/principals.php:48
+msgid "Name or slug"
+msgstr "الاسم أو المعرّف النصي"
+
+#: templates/admin/contents/accounts/principals.php:56
+msgid "Name or type"
+msgstr "الاسم أو النوع"
 
 #: assets/js/admin/repository-browser.js:871
 msgid "Name the artifact as it will be downloaded."
@@ -8441,11 +8752,20 @@ msgstr "يتطلب تفعيل %s"
 msgid "Needs app %s"
 msgstr "يتطلب التطبيق %s"
 
+#: templates/admin/contents/accounts/index.php:132
+msgid "Needs attention"
+msgstr "يحتاج إلى انتباه"
+
+#: templates/admin/contents/accounts/index.php:335
+msgid "Needs fixing"
+msgstr "يحتاج إلى إصلاح"
+
 #: assets/js/globals.js:357
 msgid "Network Error"
 msgstr "خطأ في الشبكة"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/license/view.php:111 templates/admin/contents/license/view.php:159
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:290 src/ClientDashboard/ContentHandlers/LicensesPage.php:307 templates/admin/contents/accounts/access-control-form.php:276 templates/admin/contents/accounts/index.php:198
+#: templates/admin/contents/accounts/index.php:300 templates/admin/contents/accounts/principals.php:288 templates/admin/contents/license/view.php:111 templates/admin/contents/license/view.php:159
 #: templates/admin/contents/license/view.php:262 templates/admin/contents/repository/view.php:75
 msgid "Never"
 msgstr "أبدًا"
@@ -8457,6 +8777,10 @@ msgstr "أبدًا (مدى الحياة)"
 #: src/Background/BackgroundSetup.php:206
 msgid "Never ran"
 msgstr "لم يعمل قط"
+
+#: templates/admin/contents/accounts/index.php:290
+msgid "Never used"
+msgstr "لم تُستخدم قط"
 
 #: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:153
 msgid "New Application Version Available"
@@ -8541,6 +8865,14 @@ msgstr "طلب شراء جديد رقم %d للمراجعة"
 msgid "New version"
 msgstr "إصدار جديد"
 
+#: templates/admin/contents/accounts/index.php:155
+msgid "Newest service accounts"
+msgstr "أحدث حسابات الخدمة"
+
+#: templates/admin/contents/accounts/index.php:222
+msgid "Newest users"
+msgstr "أحدث المستخدمين"
+
 #: src/Email/EmailPreferences.php:107
 msgid "News and messages the site sends to its customers."
 msgstr "الأخبار والرسائل التي يرسلها الموقع إلى عملائه."
@@ -8561,7 +8893,7 @@ msgstr "الشهر التالي"
 msgid "Next page"
 msgstr "الصفحة التالية"
 
-#: src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:1272 assets/js/admin/core.js:1999
+#: src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:2062
 msgid "No"
 msgstr "لا"
 
@@ -8589,9 +8921,9 @@ msgstr "لم يتم رفع أي %s."
 msgid "No (PHP command line)"
 msgstr "لا (سطر أوامر PHP)"
 
-#: templates/admin/contents/accounts/index.php:194
-msgid "No Account Summary Data Available"
-msgstr "لا تتوفر بيانات ملخص للحسابات"
+#: templates/admin/contents/accounts/principals.php:81
+msgid "No API key"
+msgstr "بلا مفتاح API"
 
 #: src/Core/Pdf/PdfRasterizer.php:91
 msgid "No PDF renderer is available: install the Imagick extension, Ghostscript or Poppler (pdftoppm)."
@@ -8610,6 +8942,10 @@ msgstr "تعذّر تشغيل أي برنامج PHP لسطر الأوامر (ق�
 #: themes/default/templates/pages/auth/sign-in.php:48
 msgid "No account?"
 msgstr "ليس لديك حساب؟"
+
+#: templates/admin/contents/accounts/principals.php:213
+msgid "No accounts match these filters."
+msgstr "لا توجد حسابات تطابق عوامل التصفية هذه."
 
 #: src/HostedApps/Transfers/AppTransferService.php:599
 msgid "No active account or organization matches this recipient. Check the email address or organization slug; they need an account here before an app can be transferred to them."
@@ -8836,7 +9172,7 @@ msgstr "لم يتم العثور على مزوّد لتحقيق الدخل"
 msgid "No name"
 msgstr "بلا اسم"
 
-#: src/Security/Actors/ServiceAccount.php:288
+#: src/Security/Actors/ServiceAccount.php:308
 msgid "No new API key data available."
 msgstr "لا تتوفر بيانات جديدة لمفتاح API."
 
@@ -8847,6 +9183,10 @@ msgstr "لا توجد ملاحظات بعد."
 #: themes/default/templates/pages/client/organizations.php:52
 msgid "No organizations yet"
 msgstr "لا توجد مؤسسات بعد"
+
+#: templates/admin/contents/accounts/principals.php:47
+msgid "No organizations yet."
+msgstr "لا توجد مؤسسات بعد."
 
 #: src/HostedApps/AppHealth.php:123
 msgid "No package is stored here: downloads go to the app's custom download URL, which is not checked."
@@ -8864,9 +9204,13 @@ msgstr "لم يتم تسجيل أي مفاتيح مرور بعد."
 msgid "No pricing tier with this ID is sold by your store."
 msgstr "لا يبيع متجرك أي فئة تسعير بهذا المعرّف."
 
-#: templates/admin/contents/repository/monetization.php:84 assets/js/admin/core.js:1537
+#: templates/admin/contents/repository/monetization.php:84 assets/js/admin/core.js:1536
 msgid "No pricing tiers has been set"
 msgstr "لم يتم تعيين أي فئات تسعير"
+
+#: templates/admin/contents/accounts/index.php:333
+msgid "No problems"
+msgstr "لا توجد مشكلات"
 
 #: templates/admin/contents/license/view.php:388 assets/js/app-health.js:81
 msgid "No problems found."
@@ -8892,6 +9236,10 @@ msgstr "لا يوجد مستودع مسجل لنوع التطبيق «%s»."
 #: templates/admin/contents/repository/view.php:259
 msgid "No requests for this app in the last 30 days."
 msgstr "لا توجد طلبات لهذا التطبيق في آخر 30 يومًا."
+
+#: templates/admin/contents/accounts/principals.php:55
+msgid "No resource owners yet."
+msgstr "لا يوجد مالكو موارد بعد."
 
 #: assets/js/admin/core.js:1185
 msgid "No results found"
@@ -8922,6 +9270,14 @@ msgstr "لا توجد مهام مجدولة مسجلة."
 #: src/Server/DevServer.php:445
 msgid "No server is running, so there is no address to restart it at."
 msgstr "لا يوجد خادم قيد التشغيل، لذا لا يوجد عنوان لإعادة تشغيله عليه."
+
+#: templates/admin/contents/accounts/principals.php:63
+msgid "No service accounts yet."
+msgstr "لا توجد حسابات خدمة بعد."
+
+#: templates/admin/contents/accounts/index.php:163
+msgid "No service accounts yet. Add one to let an app or a server use the REST API."
+msgstr "لا توجد حسابات خدمة بعد. أضف حسابًا ليتمكن تطبيق أو خادم من استخدام REST API."
 
 #: templates/admin/contents/options/monetization/monetization-providers.php:40
 msgid "No settings"
@@ -8994,6 +9350,10 @@ msgstr "لم يتم تشغيل أي تحديث على هذا التثبيت."
 msgid "No user account exists."
 msgstr "لا يوجد حساب مستخدم."
 
+#: templates/admin/contents/accounts/index.php:229 templates/admin/contents/accounts/principals.php:39
+msgid "No users yet."
+msgstr "لا يوجد مستخدمون بعد."
+
 #: src/FileSystem/Repository.php:271
 #, php-format
 msgid "No valid slug can be made from \"%s\"."
@@ -9039,7 +9399,7 @@ msgstr "لا شيء بعد."
 msgid "None. Every app type can be uploaded without a key."
 msgstr "لا شيء. يمكن رفع كل أنواع التطبيقات دون مفتاح."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1285
+#: src/Environments/Application/Web/HttpDispatcher.php:1291
 msgid "Not Allowed"
 msgstr "غير مسموح"
 
@@ -9081,7 +9441,7 @@ msgstr "لا يُفحص من سطر الأوامر؛ افتح «صحة المو�
 msgid "Not enabled"
 msgstr "غير مفعّل"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1286 themes/default/templates/pages/client/not-found.php:14
+#: src/Environments/Application/Web/HttpDispatcher.php:1292 themes/default/templates/pages/client/not-found.php:14
 msgid "Not found"
 msgstr "غير موجود"
 
@@ -9169,9 +9529,17 @@ msgstr "لا يُحفظ أي شيء حتى ينجح الاتصال."
 msgid "Nothing is stored for this app yet."
 msgstr "لا يوجد شيء مخزن لهذا التطبيق بعد."
 
+#: assets/js/admin/core.js:1271
+msgid "Nothing left to show here."
+msgstr "لم يتبق شيء لعرضه هنا."
+
 #: themes/default/templates/pages/repository/index.php:24 themes/default/templates/pages/repository/type.php:17
 msgid "Nothing matches your search."
 msgstr "لا يوجد ما يطابق بحثك."
+
+#: templates/admin/contents/accounts/index.php:96
+msgid "Nothing needs attention"
+msgstr "لا شيء يحتاج إلى انتباه"
 
 #: templates/admin/contents/system/updates.php:202
 msgid "Nothing on this server blocks an update. A dry run also checks the release itself."
@@ -9316,6 +9684,10 @@ msgstr "المساحة الحرة على القرص %d ميغابايت فقط؛
 msgid "Only a deactivated license can be reactivated."
 msgstr "لا يمكن إعادة تفعيل إلا ترخيص معطّل."
 
+#: templates/admin/contents/accounts/access-control-form.php:263
+msgid "Only a hash of the key is stored, so it cannot be shown again. If it was lost or leaked, generate a new one: the old key stops working at once."
+msgstr "لا يُحفظ سوى تجزئة للمفتاح، لذا لا يمكن عرضه مرة أخرى. إذا فُقد أو تسرّب، فأنشئ مفتاحًا جديدًا: سيتوقف المفتاح القديم عن العمل فورًا."
+
 #: src/ClientDashboard/ActionHandlers/AppLicenseActions.php:105
 msgid "Only a suspended license can be unsuspended."
 msgstr "لا يمكن رفع التعليق إلا عن ترخيص معلّق."
@@ -9422,7 +9794,7 @@ msgstr "يفتح الحزم والقوالب والإضافات والتحديث
 msgid "Operation failed"
 msgstr "فشلت العملية"
 
-#: assets/js/admin/core.js:1627
+#: assets/js/admin/core.js:1626
 msgid "Operation successful"
 msgstr "نجحت العملية"
 
@@ -9504,7 +9876,7 @@ msgstr "أو ثبّته لكل مستخدمي هذا الجهاز (سيطلب ك
 msgid "Or supervisord: /etc/supervisor/conf.d/smliser-worker.conf"
 msgstr "أو supervisord: /etc/supervisor/conf.d/smliser-worker.conf"
 
-#: src/ClientDashboard/ContentHandlers/OrganizationPage.php:61 src/ClientDashboard/ContentHandlers/OrganizationPage.php:174 templates/admin/contents/options/email/templates.php:59
+#: src/ClientDashboard/ContentHandlers/OrganizationPage.php:61 src/ClientDashboard/ContentHandlers/OrganizationPage.php:174 templates/admin/contents/accounts/principals.php:292 templates/admin/contents/options/email/templates.php:59
 msgid "Organization"
 msgstr "المؤسسة"
 
@@ -9516,15 +9888,15 @@ msgstr "دعوة إلى مؤسسة"
 msgid "Organization Member Removed"
 msgstr "تمت إزالة عضو من المؤسسة"
 
-#: src/Schema/Definitions/OrganizationMembersSchema.php:30 templates/admin/contents/accounts/access-control-form.php:154
+#: src/Schema/Definitions/OrganizationMembersSchema.php:30 templates/admin/contents/accounts/access-control-form.php:155
 msgid "Organization Members"
 msgstr "أعضاء المؤسسة"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:349 src/Admin/ContentHandlers/AccessControlPage.php:362 src/Admin/ContentHandlers/AccessControlPage.php:473 src/Admin/ContentHandlers/AccessControlPage.php:482
+#: src/Admin/ContentHandlers/AccessControlPage.php:457 src/Admin/ContentHandlers/AccessControlPage.php:470 src/Admin/ContentHandlers/AccessControlPage.php:585 src/Admin/ContentHandlers/AccessControlPage.php:594
 msgid "Organization Name"
 msgstr "اسم المؤسسة"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:368 src/Admin/ContentHandlers/AccessControlPage.php:378 src/Admin/ContentHandlers/AccessControlPage.php:488 src/Admin/ContentHandlers/AccessControlPage.php:497
+#: src/Admin/ContentHandlers/AccessControlPage.php:476 src/Admin/ContentHandlers/AccessControlPage.php:486 src/Admin/ContentHandlers/AccessControlPage.php:600 src/Admin/ContentHandlers/AccessControlPage.php:609
 msgid "Organization Slug"
 msgstr "معرّف المؤسسة"
 
@@ -9532,18 +9904,15 @@ msgstr "معرّف المؤسسة"
 msgid "Organization name"
 msgstr "اسم المؤسسة"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:919 src/Admin/ContentHandlers/AccessControlPage.php:958 src/Admin/ContentHandlers/AccessControlPage.php:959 src/Admin/ContentHandlers/AccessControlPage.php:1023
-#: src/ClientDashboard/ContentHandlers/OrganizationsPage.php:59 src/Schema/Definitions/OrganizationsSchema.php:18
+#: src/Admin/ContentHandlers/AccessControlPage.php:1082 src/Admin/ContentHandlers/AccessControlPage.php:1121 src/Admin/ContentHandlers/AccessControlPage.php:1122 src/Admin/ContentHandlers/AccessControlPage.php:1186
+#: src/ClientDashboard/ContentHandlers/OrganizationsPage.php:59 src/Schema/Definitions/OrganizationsSchema.php:18 templates/admin/contents/accounts/index.php:52 templates/admin/contents/accounts/index.php:72
+#: templates/admin/contents/accounts/principals.php:43
 msgid "Organizations"
 msgstr "المؤسسات"
 
 #: themes/default/templates/pages/client/organizations.php:48
 msgid "Organizations you belong to. Switch to one to work for it; what you can do there depends on your role."
 msgstr "المؤسسات التي تنتمي إليها. انتقل إلى إحداها للعمل باسمها؛ ما يمكنك فعله هناك يعتمد على دورك."
-
-#: templates/admin/contents/accounts/index.php:149
-msgid "Orphaned records detected. Please review and clean up data integrity issues."
-msgstr "تم اكتشاف سجلات يتيمة. يرجى مراجعة مشكلات سلامة البيانات وتنظيفها."
 
 #: assets/js/admin/repository-browser.js:43
 msgid "Other files"
@@ -9568,25 +9937,34 @@ msgstr "استبدال"
 msgid "Owned by %s."
 msgstr "مملوك لـ %s."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:808 src/Admin/ContentHandlers/RepositoryPage.php:658 templates/admin/contents/repository/view.php:452
+#: src/Admin/ContentHandlers/AccessControlPage.php:902 src/Admin/ContentHandlers/RepositoryPage.php:658 templates/admin/contents/accounts/principals.php:227 templates/admin/contents/accounts/principals.php:273
+#: templates/admin/contents/repository/view.php:452
 msgid "Owner"
 msgstr "المالك"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:642
+#: src/Admin/ContentHandlers/AccessControlPage.php:748
 msgid "Owner Name"
 msgstr "اسم المالك"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:656
+#: src/Admin/ContentHandlers/AccessControlPage.php:762
 msgid "Owner Subject"
 msgstr "الجهة المالكة"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:670 src/Admin/ContentHandlers/AccessControlPage.php:823
+#: src/Admin/ContentHandlers/AccessControlPage.php:776 src/Admin/ContentHandlers/AccessControlPage.php:917
 msgid "Owner Type"
 msgstr "نوع المالك"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:951 src/Schema/Definitions/OwnersSchema.php:18
+#: templates/admin/contents/accounts/index.php:186 templates/admin/contents/accounts/principals.php:277
+msgid "Owner missing"
+msgstr "المالك مفقود"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:1114 src/Schema/Definitions/OwnersSchema.php:18
 msgid "Owners"
 msgstr "المالكون"
+
+#: templates/admin/contents/accounts/index.php:345
+msgid "Owners of deleted accounts"
+msgstr "مالكو حسابات محذوفة"
 
 #: themes/default/templates/pages/client/app.php:300
 msgid "Ownership"
@@ -9695,6 +10073,12 @@ msgstr "الحزم موقّعة"
 #: themes/default/templates/pages/signing-key.php:36
 msgid "Packages downloaded from this site carry no signature, so an app cannot check that a download came from this site unchanged."
 msgstr "الحزم المنزّلة من هذا الموقع لا تحمل توقيعًا، لذا لا يمكن للتطبيق التحقق من أن التنزيل جاء من هذا الموقع دون تغيير."
+
+#. translators: 1: current page, 2: number of pages.
+#: src/Utils/functions/html-functions.php:361
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr "الصفحة %1$d من %2$d"
 
 #: assets/js/admin/modules.js:652 assets/js/admin/purchase-review.js:212 assets/js/admin/purchase-review.js:240
 #, javascript-format
@@ -9825,7 +10209,7 @@ msgstr "تم إلغاء تسجيل الدخول بمفتاح المرور."
 msgid "Passkeys"
 msgstr "مفاتيح المرور"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:195 src/Cache/CacheClientTranslations.php:93 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
+#: src/Admin/ContentHandlers/AccessControlPage.php:314 src/Cache/CacheClientTranslations.php:93 src/Email/MailClientTranslations.php:91 src/Environments/Application/Installation/InstallerPage.php:375
 #: themes/default/templates/pages/auth/sign-in.php:29 themes/default/templates/pages/auth/sign-up.php:34 themes/default/templates/pages/client/security.php:32
 msgid "Password"
 msgstr "كلمة المرور"
@@ -9842,11 +10226,11 @@ msgstr "إعادة تعيين كلمة المرور"
 msgid "Password accepted. Complete the additional verification to sign in."
 msgstr "تم قبول كلمة المرور. أكمل التحقق الإضافي لتسجيل الدخول."
 
-#: src/Security/RequestController.php:250
+#: src/Security/RequestController.php:302
 msgid "Password exceeds maximum length."
 msgstr "تتجاوز كلمة المرور الحد الأقصى للطول."
 
-#: src/Security/RequestController.php:246
+#: src/Security/RequestController.php:298
 msgid "Password mismatch, please check and try again."
 msgstr "كلمتا المرور غير متطابقتين، يرجى التحقق والمحاولة مرة أخرى."
 
@@ -9964,7 +10348,15 @@ msgstr "قيد الانتظار"
 msgid "Pending (%d)"
 msgstr "قيد الانتظار (%d)"
 
-#: templates/admin/contents/license/logs.php:208
+#: templates/admin/contents/accounts/principals.php:38
+msgid "People who can sign in to the dashboards."
+msgstr "الأشخاص الذين يمكنهم تسجيل الدخول إلى لوحات التحكم."
+
+#: templates/admin/contents/accounts/index.php:101
+msgid "People, organizations and the service accounts that use the REST API."
+msgstr "الأشخاص والمؤسسات وحسابات الخدمة التي تستخدم REST API."
+
+#: templates/admin/contents/accounts/principals.php:168 templates/admin/contents/license/logs.php:208
 msgid "Per page"
 msgstr "لكل صفحة"
 
@@ -10035,31 +10427,31 @@ msgid "Please paste or type some JSON."
 msgstr "يرجى لصق أو كتابة بعض JSON."
 
 #: src/Auth/ActionHandlers/AuthManagement.php:646 src/ClientDashboard/ActionHandlers/AccountManagement.php:132 src/Environments/Application/Auth/WebIdentityProvider.php:243 src/Security/Authentication/UserAuthenticator.php:54
-#: src/Security/RequestController.php:201
+#: src/Security/RequestController.php:253
 msgid "Please provide a valid email address."
 msgstr "يرجى تقديم عنوان بريد إلكتروني صالح."
 
-#: src/Security/RequestController.php:470
+#: src/Security/RequestController.php:522
 msgid "Please provide a valid organization name."
 msgstr "يرجى تقديم اسم مؤسسة صالح."
 
-#: src/Security/RequestController.php:708
+#: src/Security/RequestController.php:760
 msgid "Please provide a valid resource owner name."
 msgstr "يرجى تقديم اسم مالك موارد صالح."
 
-#: src/Security/RequestController.php:689
+#: src/Security/RequestController.php:741
 msgid "Please provide a valid resource owner type."
 msgstr "يرجى تقديم نوع مالك موارد صالح."
 
-#: src/Security/RequestController.php:330
+#: src/Security/RequestController.php:382
 msgid "Please provide a valid service account display name."
 msgstr "يرجى تقديم اسم عرض صالح لحساب الخدمة."
 
-#: src/Security/RequestController.php:677
+#: src/Security/RequestController.php:729
 msgid "Please provide a valid subject_id."
 msgstr "يرجى تقديم subject_id صالح."
 
-#: src/Security/RequestController.php:255
+#: src/Security/RequestController.php:307
 msgid "Please provide new user passwords."
 msgstr "يرجى تقديم كلمات المرور الجديدة للمستخدم."
 
@@ -10079,7 +10471,7 @@ msgstr "يرجى تحديد الكيان الأمني."
 msgid "Please select a file to upload."
 msgstr "يرجى اختيار ملف لرفعه."
 
-#: src/Security/RequestController.php:349
+#: src/Security/RequestController.php:401
 msgid "Please select a role for this service account"
 msgstr "يرجى اختيار دور لحساب الخدمة هذا"
 
@@ -10310,7 +10702,7 @@ msgstr "معالجة المهام في قائمة الانتظار الآن، ل
 msgid "Processed %d job(s); %d still pending."
 msgstr "تمت معالجة %d مهمة؛ ولا تزال %d قيد الانتظار."
 
-#: templates/admin/contents/accounts/access-control-form.php:143
+#: templates/admin/contents/accounts/access-control-form.php:144
 msgid "Processing"
 msgstr "قيد المعالجة"
 
@@ -10514,7 +10906,7 @@ msgstr "تم تجاوز الحصة"
 msgid "REST API"
 msgstr "REST API"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:942
+#: src/Admin/ContentHandlers/AccessControlPage.php:1105
 msgid "REST API Service Accounts"
 msgstr "حسابات خدمة REST API"
 
@@ -10701,6 +11093,10 @@ msgstr "تحديث"
 #: templates/admin/contents/options/cache/stats.php:93
 msgid "Refresh stats"
 msgstr "تحديث الإحصاءات"
+
+#: templates/admin/contents/accounts/access-control-form.php:283 templates/admin/contents/accounts/index.php:202 templates/admin/contents/accounts/principals.php:308
+msgid "Regenerate key"
+msgstr "إعادة إنشاء المفتاح"
 
 #: templates/admin/contents/system/updates.php:177
 msgid "Reinstall"
@@ -11003,7 +11399,7 @@ msgstr "انتهت مهلة الطلب"
 msgid "Request failed"
 msgstr "فشل الطلب"
 
-#: assets/js/admin/core.js:1959
+#: assets/js/admin/core.js:1968 assets/js/admin/core.js:2022
 msgid "Request failed."
 msgstr "فشل الطلب."
 
@@ -11022,7 +11418,7 @@ msgstr "تم الطلب من IP: %1$s الجهاز: %2$s"
 msgid "Request to the update server %s timed out after %d seconds (%s). Automatic updates will fail until the server can reach it."
 msgstr "انتهت مهلة الطلب إلى خادم التحديثات %s بعد %d ثانية (%s). ستفشل التحديثات التلقائية حتى يتمكن الخادم من الوصول إليه."
 
-#: assets/js/admin/core.js:1962
+#: assets/js/admin/core.js:2025
 msgid "Request was successful, but no response message."
 msgstr "نجح الطلب، لكن دون رسالة استجابة."
 
@@ -11097,7 +11493,7 @@ msgstr "أعد تعيين كلمة المرور"
 msgid "Reset failed"
 msgstr "تعذّرت إعادة التعيين"
 
-#: assets/js/admin/core.js:2223
+#: assets/js/admin/core.js:2286
 msgid "Reset successful"
 msgstr "تمت إعادة التعيين بنجاح"
 
@@ -11113,7 +11509,8 @@ msgstr "المورد غير موجود"
 msgid "Resource Owner Not Found"
 msgstr "مالك الموارد غير موجود"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:920 src/Admin/ContentHandlers/AccessControlPage.php:950 src/Admin/ContentHandlers/AccessControlPage.php:1017
+#: src/Admin/ContentHandlers/AccessControlPage.php:1083 src/Admin/ContentHandlers/AccessControlPage.php:1113 src/Admin/ContentHandlers/AccessControlPage.php:1180 templates/admin/contents/accounts/index.php:53
+#: templates/admin/contents/accounts/index.php:79 templates/admin/contents/accounts/principals.php:51
 msgid "Resource Owners"
 msgstr "مالكو الموارد"
 
@@ -11121,7 +11518,7 @@ msgstr "مالكو الموارد"
 msgid "Resource owner"
 msgstr "مالك الموارد"
 
-#: templates/admin/contents/accounts/owners.php:31
+#: templates/admin/contents/accounts/principals.php:54
 msgid "Resource owners are individual users or organizations that own or host resources in this repository."
 msgstr "مالكو الموارد هم مستخدمون أفراد أو مؤسسات يملكون موارد أو يستضيفونها في هذا المستودع."
 
@@ -11186,9 +11583,17 @@ msgstr "العودة إلى تسجيل الدخول"
 msgid "Reusing %s, verified by the dry run of %s (downloaded from %s)."
 msgstr "إعادة استخدام %s، الذي تحقق منه التشغيل التجريبي لـ %s (تم تنزيله من %s)."
 
+#: src/Admin/ContentHandlers/AccessControlPage.php:192
+msgid "Review"
+msgstr "مراجعة"
+
 #: src/Email/Templates/System/UpdateAvailableEmail.php:114
 msgid "Review and Install"
 msgstr "المراجعة والتثبيت"
+
+#: src/Admin/ContentHandlers/AccessControlPage.php:155 src/Admin/ContentHandlers/AccessControlPage.php:166
+msgid "Review keys"
+msgstr "مراجعة المفاتيح"
 
 #: src/Environments/Application/Health/SystemHealth.php:1023
 msgid "Review the Queue Monitor → Failed tab to diagnose recurring failures."
@@ -11216,6 +11621,14 @@ msgstr "تمت المراجعة"
 msgid "Revoke"
 msgstr "إلغاء"
 
+#: assets/js/admin/core.js:1937
+msgid "Revoke API key"
+msgstr "إلغاء مفتاح API"
+
+#: templates/admin/contents/accounts/access-control-form.php:287 assets/js/admin/core.js:1944
+msgid "Revoke key"
+msgstr "إلغاء المفتاح"
+
 #: src/Security/Permission/Capability.php:55
 msgid "Revoke licenses"
 msgstr "إلغاء التراخيص"
@@ -11224,6 +11637,20 @@ msgstr "إلغاء التراخيص"
 #, php-format
 msgid "Revoke the invitation to %s?"
 msgstr "إلغاء الدعوة المرسلة إلى %s؟"
+
+#. translators: %s: service account name.
+#: templates/admin/contents/accounts/index.php:208
+#, php-format
+msgid "Revoke the key of %s"
+msgstr "إلغاء مفتاح %s"
+
+#: templates/admin/contents/accounts/access-control-form.php:257 templates/admin/contents/accounts/index.php:194 templates/admin/contents/accounts/principals.php:284
+msgid "Revoked"
+msgstr "ملغى"
+
+#: templates/admin/contents/accounts/index.php:286
+msgid "Revoked or missing"
+msgstr "ملغاة أو مفقودة"
 
 #: src/RESTAPI/Handlers/Licensing.php:268
 msgid "Revoking a license needs the monetization.license.revoke capability."
@@ -11270,7 +11697,7 @@ msgstr "دور جاهز"
 msgid "Role slug must be set"
 msgstr "يجب تعيين معرّف الدور"
 
-#: templates/admin/contents/accounts/access-control-form.php:186
+#: templates/admin/contents/accounts/access-control-form.php:187
 msgid "Role:"
 msgstr "الدور:"
 
@@ -11505,8 +11932,8 @@ msgstr "SSL: مشفّر من البداية، عادةً المنفذ 465. START
 msgid "Saturday"
 msgstr "السبت"
 
-#: templates/admin/contents/accounts/access-control-form.php:314 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:49
-#: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/core.js:1430
+#: templates/admin/contents/accounts/access-control-form.php:364 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:49
+#: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/core.js:1429
 #: assets/js/admin/json-editor.js:956
 msgid "Save"
 msgstr "حفظ"
@@ -11528,7 +11955,7 @@ msgstr "حفظ الترخيص"
 msgid "Save Template"
 msgstr "حفظ القالب"
 
-#: templates/admin/contents/accounts/access-control-form.php:312 templates/admin/contents/options/index.php:69 templates/admin/contents/options/routing.php:59 themes/default/templates/pages/client/app.php:162
+#: templates/admin/contents/accounts/access-control-form.php:362 templates/admin/contents/options/index.php:69 templates/admin/contents/options/routing.php:59 themes/default/templates/pages/client/app.php:162
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
@@ -11552,7 +11979,7 @@ msgstr "حفظ الملف الشخصي"
 msgid "Save the script to this file instead of printing it."
 msgstr "احفظ النص في هذا الملف بدلًا من طباعته."
 
-#: templates/admin/contents/accounts/access-control-form.php:254
+#: templates/admin/contents/accounts/access-control-form.php:304
 msgid "Save the service account first; then you can limit its API key to some of its owner's apps."
 msgstr "احفظ حساب الخدمة أولًا؛ بعد ذلك يمكنك قصر مفتاح API الخاص به على بعض تطبيقات مالكه."
 
@@ -11564,7 +11991,7 @@ msgstr "حفظ عنوان الموقع"
 msgid "Save these one-time recovery codes now."
 msgstr "احفظ رموز الاسترداد هذه لمرة واحدة الآن."
 
-#: assets/js/admin/core.js:1844
+#: assets/js/admin/core.js:1843
 msgid "Save this key now. For security, it will not be shown to you again."
 msgstr "احفظ هذا المفتاح الآن. لأسباب أمنية، لن يُعرض عليك مجددًا."
 
@@ -11577,7 +12004,7 @@ msgid "Save to use this favicon."
 msgstr "احفظ لاستخدام هذه الأيقونة."
 
 #: src/Monetization/Controller.php:146 src/Monetization/Controller.php:342 src/Monetization/Controller.php:434 assets/js/admin/apps-uploader.js:541
-#: assets/js/admin/core.js:349 assets/js/admin/email-editor.js:901
+#: assets/js/admin/core.js:349 assets/js/admin/core.js:1976 assets/js/admin/email-editor.js:901
 msgid "Saved"
 msgstr "تم الحفظ"
 
@@ -11649,8 +12076,8 @@ msgstr "لقطة شاشة"
 msgid "Screenshots"
 msgstr "لقطات الشاشة"
 
-#: templates/admin/contents/broadcasts/search.php:30 templates/admin/contents/license/logs.php:167 templates/admin/contents/license/search.php:48 templates/admin/contents/modules/marketplace.php:51
-#: templates/admin/contents/repository/search.php:37 themes/default/templates/pages/client/app-licenses.php:49 themes/default/templates/partials/repository/toolbar.php:22
+#: templates/admin/contents/accounts/principals.php:153 templates/admin/contents/broadcasts/search.php:30 templates/admin/contents/license/logs.php:167 templates/admin/contents/license/search.php:48
+#: templates/admin/contents/modules/marketplace.php:51 templates/admin/contents/repository/search.php:37 themes/default/templates/pages/client/app-licenses.php:49 themes/default/templates/partials/repository/toolbar.php:22
 msgid "Search"
 msgstr "بحث"
 
@@ -11787,7 +12214,7 @@ msgstr "عرض الأسعار"
 msgid "See your license"
 msgstr "عرض ترخيصك"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:395
+#: src/Admin/ContentHandlers/AccessControlPage.php:503
 msgid "Select Organization Status"
 msgstr "اختر حالة المؤسسة"
 
@@ -12217,19 +12644,12 @@ msgstr "تعذر الوصول إلى الخادم (DNS أو رفض الاتصا�
 msgid "Server workers are not available on Windows."
 msgstr "عمال الخادم غير متاحين على Windows."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:723
-msgid "Service Account"
-msgstr "حساب خدمة"
-
 #: src/Schema/Definitions/ServiceAccountAppsSchema.php:29
 msgid "Service Account Apps"
 msgstr "تطبيقات حسابات الخدمة"
 
-#: templates/admin/contents/accounts/index.php:162
-msgid "Service Account Usage"
-msgstr "استخدام حسابات الخدمة"
-
-#: src/Admin/ContentHandlers/AccessControlPage.php:921 src/Admin/ContentHandlers/AccessControlPage.php:943 src/Admin/ContentHandlers/AccessControlPage.php:1011 src/Schema/Definitions/ServiceAccountsSchema.php:27
+#: src/Admin/ContentHandlers/AccessControlPage.php:1084 src/Admin/ContentHandlers/AccessControlPage.php:1106 src/Admin/ContentHandlers/AccessControlPage.php:1174 src/Schema/Definitions/ServiceAccountsSchema.php:27
+#: templates/admin/contents/accounts/index.php:51 templates/admin/contents/accounts/index.php:65 templates/admin/contents/accounts/principals.php:59
 msgid "Service Accounts"
 msgstr "حسابات الخدمة"
 
@@ -12246,9 +12666,21 @@ msgstr "الخدمة غير متاحة"
 msgid "Service account"
 msgstr "حساب خدمة"
 
-#: src/Security/Actors/ServiceAccount.php:825
+#: templates/admin/contents/accounts/index.php:277
+msgid "Service account keys"
+msgstr "مفاتيح حسابات الخدمة"
+
+#: src/Security/Actors/ServiceAccount.php:1025
 msgid "Service account not active"
 msgstr "حساب الخدمة غير نشط"
+
+#: src/Security/Actors/ServiceAccount.php:882 src/Security/RequestController.php:212
+msgid "Service account not found."
+msgstr "لم يُعثر على حساب الخدمة."
+
+#: templates/admin/contents/accounts/index.php:341
+msgid "Service accounts without an owner"
+msgstr "حسابات خدمة بلا مالك"
 
 #: src/Exceptions/RequestException.php:75
 msgid "Session Expired"
@@ -12583,7 +13015,7 @@ msgstr "حدث خطأ ما"
 msgid "Something went wrong during data persistence."
 msgstr "حدث خطأ ما أثناء حفظ البيانات."
 
-#: assets/js/admin/core.js:2199 assets/js/admin/core.js:2221
+#: assets/js/admin/core.js:2262 assets/js/admin/core.js:2284
 msgid "Something went wrong!"
 msgstr "حدث خطأ ما!"
 
@@ -12670,8 +13102,9 @@ msgstr "يبدأ"
 msgid "State"
 msgstr "الحالة"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:242 src/Admin/ContentHandlers/AccessControlPage.php:384 src/Admin/ContentHandlers/AccessControlPage.php:519 src/Admin/ContentHandlers/AccessControlPage.php:685
-#: src/Admin/ContentHandlers/AccessControlPage.php:838 src/Admin/ContentHandlers/LicensePage.php:463 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/owners.php:55
+#: src/Admin/ContentHandlers/AccessControlPage.php:361 src/Admin/ContentHandlers/AccessControlPage.php:492 src/Admin/ContentHandlers/AccessControlPage.php:631 src/Admin/ContentHandlers/AccessControlPage.php:791
+#: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:463 src/Admin/ContentHandlers/RepositoryPage.php:673 templates/admin/contents/accounts/index.php:236
+#: templates/admin/contents/accounts/index.php:254 templates/admin/contents/accounts/principals.php:157 templates/admin/contents/accounts/principals.php:233 templates/admin/contents/accounts/principals.php:295
 #: templates/admin/contents/license/index.php:79 templates/admin/contents/license/purchase-requests.php:69 templates/admin/contents/license/search.php:59 templates/admin/contents/license/view.php:505
 #: templates/admin/contents/options/email/templates.php:100 templates/admin/contents/repository/index.php:149 templates/admin/contents/repository/search.php:50 templates/admin/contents/system/queues.php:144
 #: themes/default/templates/pages/client/app-license.php:129 themes/default/templates/pages/client/app-licenses.php:40 themes/default/templates/pages/client/app.php:347 themes/default/templates/pages/client/app.php:373
@@ -12869,7 +13302,7 @@ msgstr "أُرسل:"
 msgid "Subscription Cancelled"
 msgstr "تم إلغاء الاشتراك"
 
-#: templates/admin/contents/options/email/editor.php:381 assets/js/admin/core.js:349 assets/js/admin/core.js:1011 assets/js/admin/core.js:2103
+#: templates/admin/contents/options/email/editor.php:381 assets/js/admin/core.js:349 assets/js/admin/core.js:1011 assets/js/admin/core.js:2166
 #: assets/js/globals.js:900
 msgid "Success"
 msgstr "نجاح"
@@ -12913,6 +13346,10 @@ msgstr "تعليق"
 #: themes/default/templates/pages/client/app-license.php:142
 msgid "Suspend this license? It stops working on every site until you unsuspend it."
 msgstr "تعليق هذا الترخيص؟ سيتوقف عن العمل على كل المواقع حتى ترفع التعليق."
+
+#: templates/admin/contents/accounts/index.php:35 templates/admin/contents/accounts/principals.php:70
+msgid "Suspended"
+msgstr "موقوف"
 
 #: src/Email/Templates/Licenses/LicenseSuspendedEmail.php:144
 msgid "Suspicious activity detected."
@@ -13073,7 +13510,7 @@ msgstr "اختبار الاتصال والمتابعة"
 msgid "Test email sent successfully to %s via %s."
 msgstr "تم إرسال البريد الاختباري بنجاح إلى %s عبر %s."
 
-#: assets/js/admin/core.js:2201
+#: assets/js/admin/core.js:2264
 msgid "Test passed"
 msgstr "نجح الاختبار"
 
@@ -13386,6 +13823,10 @@ msgstr "%s بالمعرّف «%s» غير موجود"
 #: src/Environments/Application/Web/RestAPIProvider.php:446
 msgid "The API key could not be verified."
 msgstr "تعذر التحقق من مفتاح API."
+
+#: src/Security/RequestController.php:221
+msgid "The API key was revoked. Apps that use it can no longer sign in."
+msgstr "تم إلغاء مفتاح API. لم يعد بإمكان التطبيقات التي تستخدمه تسجيل الدخول."
 
 #: src/Admin/ContentHandlers/LicensePage.php:445
 msgid "The ID a client activates the license with, together with the license key. Leave empty to generate one."
@@ -13960,6 +14401,11 @@ msgstr "الاتصال يعمل؛ قد يكون خادم التحديثات مت
 #: src/Exceptions/FileRequestException.php:145 src/Exceptions/FileRequestException.php:150
 msgid "The corresponding file could not be located on the server."
 msgstr "تعذر العثور على الملف المقابل على الخادم."
+
+#: assets/js/admin/core.js:1941
+#, javascript-format
+msgid "The current key of \"%s\" stops working at once. The new key is shown only once."
+msgstr "سيتوقف المفتاح الحالي لـ «%s» عن العمل فورًا. يُعرض المفتاح الجديد مرة واحدة فقط."
 
 #: src/Environments/Application/Installation/AppInstaller.php:335
 msgid "The database adapter was added by an extension; check its documentation for what it needs."
@@ -14599,16 +15045,16 @@ msgstr "تمت قراءة المتجر."
 msgid "The member could not be removed. Please try again."
 msgstr "تعذرت إزالة العضو. يرجى المحاولة مجددًا."
 
-#: src/Security/RequestController.php:586
+#: src/Security/RequestController.php:638
 msgid "The member must belong to an existing organization."
 msgstr "يجب أن ينتمي العضو إلى مؤسسة موجودة."
 
-#: src/Security/RequestController.php:577
+#: src/Security/RequestController.php:629
 #, php-format
 msgid "The member status must be one of %s"
 msgstr "يجب أن تكون حالة العضو إحدى القيم التالية: %s"
 
-#: src/Security/RequestController.php:594
+#: src/Security/RequestController.php:646
 msgid "The member subject must be an existing user."
 msgstr "يجب أن يكون صاحب العضوية مستخدمًا موجودًا."
 
@@ -14724,7 +15170,7 @@ msgstr "تعذرت إعادة تسمية المؤسسة. يرجى المحاول
 msgid "The organization no longer exists."
 msgstr "المؤسسة لم تعد موجودة."
 
-#: templates/admin/contents/accounts/access-control-form.php:264
+#: templates/admin/contents/accounts/access-control-form.php:314
 msgid "The owner has no apps yet."
 msgstr "ليس لدى المالك أي تطبيقات بعد."
 
@@ -14985,11 +15431,11 @@ msgstr "رمز التنزيل المقدم غير صالح أو منتهي ال�
 msgid "The provided email is not available."
 msgstr "البريد الإلكتروني المقدم غير متاح."
 
-#: src/Security/RequestController.php:914
+#: src/Security/RequestController.php:966
 msgid "The provided member does not belong to this organization, try refreshing the current page."
 msgstr "العضو المحدد لا ينتمي إلى هذه المؤسسة، حاول تحديث الصفحة الحالية."
 
-#: src/Security/RequestController.php:910
+#: src/Security/RequestController.php:962
 msgid "The provided organization does not exist."
 msgstr "المؤسسة المحددة غير موجودة."
 
@@ -15169,7 +15615,7 @@ msgstr "فشل الطلب. يرجى المحاولة مجددًا."
 msgid "The request format or parameters provided are improperly structured."
 msgstr "تنسيق الطلب أو معاملاته غير منظمة بشكل صحيح."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1280
+#: src/Environments/Application/Web/HttpDispatcher.php:1286
 msgid "The request method is not allowed on this server."
 msgstr "طريقة الطلب غير مسموحة على هذا الخادم."
 
@@ -15221,7 +15667,7 @@ msgstr "التطبيق المطلوب لا يحتوي على شيء للتنزي
 msgid "The requested range cannot be satisfied."
 msgstr "لا يمكن تلبية النطاق المطلوب."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1281 themes/default/templates/pages/errors/404.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1287 themes/default/templates/pages/errors/404.php:15
 msgid "The requested resource could not be found."
 msgstr "تعذر العثور على المورد المطلوب."
 
@@ -15239,7 +15685,7 @@ msgstr "الملف المطلوب %s مفقود، لذا لا يمكن قراء�
 msgid "The resource owner does not exist."
 msgstr "مالك الموارد غير موجود."
 
-#: src/Security/RequestController.php:343
+#: src/Security/RequestController.php:395
 msgid "The resource owner for this service account was not found."
 msgstr "لم يتم العثور على مالك الموارد لحساب الخدمة هذا."
 
@@ -15489,7 +15935,7 @@ msgstr "تعذر تحميل الحالة."
 msgid "The status of {{app_name}} has been changed from {{old_status}} to {{new_status}}."
 msgstr "تم تغيير حالة {{app_name}} من {{old_status}} إلى {{new_status}}."
 
-#: src/Security/RequestController.php:228 src/Security/RequestController.php:336 src/Security/RequestController.php:476 src/Security/RequestController.php:718
+#: src/Security/RequestController.php:280 src/Security/RequestController.php:388 src/Security/RequestController.php:528 src/Security/RequestController.php:770
 msgid "The status provided is not allowed."
 msgstr "الحالة المقدمة غير مسموحة."
 
@@ -15724,7 +16170,7 @@ msgid "The upload is incomplete or damaged. Upload the release again (FTP client
 msgstr "الرفع غير مكتمل أو تالف. ارفع الإصدار مجددًا (يجب أن تستخدم برامج FTP الوضع الثنائي)."
 
 #. translators: %s: size limit, e.g. 8 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1171
+#: src/Environments/Application/Web/HttpDispatcher.php:1177
 #, php-format
 msgid "The upload is too large: this server accepts up to %s per request. Upload a smaller file, or ask the site's administrators to raise the limit (post_max_size)."
 msgstr "الرفع كبير جدًا: يقبل هذا الخادم حتى %s لكل طلب. ارفع ملفًا أصغر، أو اطلب من مسؤولي الموقع رفع الحد (post_max_size)."
@@ -15868,10 +16314,6 @@ msgstr "ثم أضف %1$s قبل compinit في ~/.zshrc."
 msgid "Then open the .env file in your host's File Manager and set:"
 msgstr "ثم افتح ملف .env في مدير الملفات لدى الاستضافة واضبط:"
 
-#: templates/admin/contents/accounts/index.php:195
-msgid "There are currently no account summaries to display. Check back later or contact support if you believe this is an error."
-msgstr "لا توجد حاليًا ملخصات حساب لعرضها. عد لاحقًا أو تواصل مع الدعم إذا كنت تعتقد أن هذا خطأ."
-
 #: src/Environments/Application/Web/RestAPIProvider.php:222
 #, php-format
 msgid "There is no \"%s\" category in %s."
@@ -15966,6 +16408,10 @@ msgstr "مفتاح API هذا مقصور على تطبيقات معيّنة ول
 #: src/Auth/ActionHandlers/AuthManagement.php:276 src/Auth/ActionHandlers/AuthManagement.php:366
 msgid "This account cannot sign in."
 msgstr "لا يمكن لهذا الحساب تسجيل الدخول."
+
+#: templates/admin/contents/accounts/access-control-form.php:265
+msgid "This account has no API key, so it cannot sign in. Generate a key to let it use the REST API again."
+msgstr "ليس لهذا الحساب مفتاح API، لذا لا يمكنه تسجيل الدخول. أنشئ مفتاحًا ليتمكن من استخدام REST API مجددًا."
 
 #: src/Environments/Application/Auth/WebIdentityProvider.php:216 src/Security/Authentication/UserAuthenticator.php:94
 msgid "This account is not active. Contact the site administrator."
@@ -16069,7 +16515,7 @@ msgstr "هذا الجهاز"
 msgid "This download link has expired. Ask for your data again from your account page."
 msgstr "انتهت صلاحية رابط التنزيل هذا. اطلب بياناتك مرة أخرى من صفحة حسابك."
 
-#: assets/js/admin/core.js:1393
+#: assets/js/admin/core.js:1392
 msgid "This field"
 msgstr "هذا الحقل"
 
@@ -16414,7 +16860,7 @@ msgstr "معرّف الفئة مطلوب."
 msgid "Tier Name:"
 msgstr "اسم الفئة:"
 
-#: assets/js/admin/core.js:1525
+#: assets/js/admin/core.js:1524
 msgid "Tier deleted"
 msgstr "تم حذف الفئة"
 
@@ -16691,8 +17137,8 @@ msgstr "تم تشغيل المصادقة الثنائية عبر %s لحسابك
 
 #: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:148 src/Email/Templates/Apps/AppPublishedEmail.php:70 src/Email/Templates/Apps/AppPublishedEmail.php:192 src/Email/Templates/Apps/AppStatusChangedEmail.php:89
 #: src/Email/Templates/Apps/AppStatusChangedEmail.php:199 src/Email/Templates/Apps/AppTransferEmail.php:130 src/Email/Templates/Apps/AppUpdatedEmail.php:74 src/Email/Templates/Apps/AppUpdatedEmail.php:195
-#: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/owners.php:54 templates/admin/contents/license/view.php:467
-#: themes/default/templates/pages/client/app-new.php:21 themes/default/templates/pages/repository/app.php:115 assets/js/admin/json-editor.js:926
+#: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:194 templates/admin/contents/accounts/principals.php:231 templates/admin/contents/accounts/principals.php:291
+#: templates/admin/contents/license/view.php:467 themes/default/templates/pages/client/app-new.php:21 themes/default/templates/pages/repository/app.php:115 assets/js/admin/json-editor.js:926
 msgid "Type"
 msgstr "النوع"
 
@@ -16746,7 +17192,7 @@ msgstr "تعذر إنشاء تقرير ملخص الحسابات."
 msgid "Unable to created destination directory."
 msgstr "تعذر إنشاء مجلد الوجهة."
 
-#: assets/js/admin/core.js:1305
+#: assets/js/admin/core.js:1304
 msgid "Unable to delete"
 msgstr "تعذر الحذف"
 
@@ -16787,7 +17233,7 @@ msgstr "تعذرت معالجة هذا الطلب حاليًا."
 msgid "Unable to read uploaded app.json file."
 msgstr "تعذرت قراءة ملف app.json المرفوع."
 
-#: assets/js/admin/core.js:2021
+#: assets/js/admin/core.js:2084
 msgid "Unable to remove member"
 msgstr "تعذرت إزالة العضو"
 
@@ -16800,23 +17246,27 @@ msgstr "تعذر تحديد فئة المستودع."
 msgid "Unable to save license"
 msgstr "تعذر حفظ الترخيص"
 
-#: src/Security/RequestController.php:498
+#: src/Security/RequestController.php:550
 msgid "Unable to save organization"
 msgstr "تعذر حفظ المؤسسة"
 
-#: src/Security/RequestController.php:740
+#: src/Security/RequestController.php:792
 msgid "Unable to save resource owner."
 msgstr "تعذر حفظ مالك الموارد."
 
-#: src/Security/RequestController.php:806
+#: src/Security/RequestController.php:858
 msgid "Unable to save role to the database."
 msgstr "تعذر حفظ الدور في قاعدة البيانات."
 
-#: src/Security/RequestController.php:373
+#: src/Security/RequestController.php:425
 msgid "Unable to save service account"
 msgstr "تعذر حفظ حساب الخدمة"
 
-#: src/Security/RequestController.php:377
+#: src/Security/Actors/ServiceAccount.php:902
+msgid "Unable to save the API key."
+msgstr "تعذّر حفظ مفتاح API."
+
+#: src/Security/RequestController.php:429
 msgid "Unable to save the apps of the service account."
 msgstr "تعذّر حفظ تطبيقات حساب الخدمة."
 
@@ -16828,7 +17278,7 @@ msgstr "تعذر حفظ الترخيص"
 msgid "Unable to save token in the database"
 msgstr "تعذر حفظ الرمز في قاعدة البيانات"
 
-#: src/Security/RequestController.php:279
+#: src/Security/RequestController.php:331
 msgid "Unable to save user"
 msgstr "تعذر حفظ المستخدم"
 
@@ -16912,7 +17362,7 @@ msgstr "تحديث غير مكتمل"
 msgid "Uninstall domain from license"
 msgstr "إلغاء تثبيت النطاق من الترخيص"
 
-#: src/Admin/ContentHandlers/DashboardPage.php:525 src/Core/UserAgent.php:517 templates/admin/contents/index.php:157
+#: src/Admin/ContentHandlers/DashboardPage.php:525 src/Core/UserAgent.php:517 templates/admin/contents/accounts/access-control-form.php:189 templates/admin/contents/index.php:157
 msgid "Unknown"
 msgstr "غير معروف"
 
@@ -17057,6 +17507,18 @@ msgstr "نوع غير مدعوم"
 msgid "Unsuspend"
 msgstr "رفع التعليق"
 
+#. translators: %d: number of days.
+#: templates/admin/contents/accounts/index.php:295
+#, php-format
+msgid "Unused for %d day"
+msgid_plural "Unused for %d days"
+msgstr[0] "غير مستخدمة منذ %d يوم"
+msgstr[1] "غير مستخدمة منذ يوم واحد"
+msgstr[2] "غير مستخدمة منذ يومين"
+msgstr[3] "غير مستخدمة منذ %d أيام"
+msgstr[4] "غير مستخدمة منذ %d يومًا"
+msgstr[5] "غير مستخدمة منذ %d يوم"
+
 #: templates/admin/contents/system/updates.php:86
 msgid "Up to date"
 msgstr "محدّث"
@@ -17108,7 +17570,7 @@ msgstr "الاتصال بخادم التحديثات"
 msgid "Update app monetization"
 msgstr "تعديل تحقيق الدخل للتطبيقات"
 
-#: assets/js/admin/core.js:1567
+#: assets/js/admin/core.js:1566
 msgid "Update failed"
 msgstr "فشل التحديث"
 
@@ -17236,7 +17698,7 @@ msgstr "فشل الرفع"
 msgid "Upload Favicon"
 msgstr "رفع أيقونة الموقع"
 
-#: templates/admin/contents/accounts/access-control-form.php:92
+#: templates/admin/contents/accounts/access-control-form.php:93
 msgid "Upload Image"
 msgstr "رفع صورة"
 
@@ -17277,7 +17739,7 @@ msgstr "رفع تطبيق"
 msgid "Upload an extension"
 msgstr "رفع امتداد"
 
-#: templates/admin/contents/accounts/access-control-form.php:107
+#: templates/admin/contents/accounts/access-control-form.php:108
 msgid "Upload an image (170 x 170 pixels recommended)."
 msgstr "ارفع صورة (يُوصى بـ 170 × 170 بكسل)."
 
@@ -17497,7 +17959,7 @@ msgstr "عوامل أمان المستخدمين"
 msgid "User Warning"
 msgstr "تحذير مستخدم"
 
-#: templates/admin/contents/accounts/access-control-form.php:69
+#: templates/admin/contents/accounts/access-control-form.php:70
 msgid "User avatar preview"
 msgstr "معاينة الصورة الرمزية"
 
@@ -17517,10 +17979,14 @@ msgstr "اسم المستخدم"
 msgid "Username or email"
 msgstr "اسم المستخدم أو البريد"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:918 src/Admin/ContentHandlers/AccessControlPage.php:934 src/Admin/ContentHandlers/AccessControlPage.php:935 src/Admin/ContentHandlers/AccessControlPage.php:1005
-#: src/Schema/Definitions/UsersSchema.php:30
+#: src/Admin/ContentHandlers/AccessControlPage.php:1081 src/Admin/ContentHandlers/AccessControlPage.php:1097 src/Admin/ContentHandlers/AccessControlPage.php:1098 src/Admin/ContentHandlers/AccessControlPage.php:1168
+#: src/Schema/Definitions/UsersSchema.php:30 templates/admin/contents/accounts/index.php:50 templates/admin/contents/accounts/index.php:58 templates/admin/contents/accounts/principals.php:35
 msgid "Users"
 msgstr "المستخدمون"
+
+#: templates/admin/contents/accounts/index.php:82
+msgid "Users and organizations that own apps"
+msgstr "المستخدمون والمؤسسات المالكة للتطبيقات"
 
 #: themes/default/templates/pages/signing-key.php:58
 msgid "Using it in your app"
@@ -17776,6 +18242,10 @@ msgstr "عرض الترخيص"
 msgid "View XML"
 msgstr "عرض XML"
 
+#: templates/admin/contents/accounts/index.php:157 templates/admin/contents/accounts/index.php:224
+msgid "View all"
+msgstr "عرض الكل"
+
 #. translators: %s: number of log entries.
 #: templates/admin/contents/license/view.php:175
 #, php-format
@@ -17796,7 +18266,7 @@ msgstr "عرض بيانات التحليلات"
 msgid "View error"
 msgstr "عرض الخطأ"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:264 src/Admin/ContentHandlers/AccessControlPage.php:408 src/Admin/ContentHandlers/AccessControlPage.php:543 src/Admin/ContentHandlers/AccessControlPage.php:874
+#: src/Admin/ContentHandlers/AccessControlPage.php:383 src/Admin/ContentHandlers/AccessControlPage.php:516 src/Admin/ContentHandlers/AccessControlPage.php:655 src/Admin/ContentHandlers/AccessControlPage.php:968
 msgid "View image"
 msgstr "عرض الصورة"
 
@@ -18028,7 +18498,7 @@ msgstr "من غيّر هذا التطبيق، الأحدث أولًا"
 msgid "With a terminal"
 msgstr "باستخدام الطرفية"
 
-#: templates/admin/contents/accounts/access-control-form.php:260
+#: templates/admin/contents/accounts/access-control-form.php:310
 msgid "With no app ticked, the key works on every app of its owner, as its role allows. With apps ticked, it works only on those and cannot create new apps."
 msgstr "إذا لم يُحدَّد أي تطبيق، يعمل المفتاح على كل تطبيقات مالكه بحسب ما يسمح به دوره. وإذا حُدّدت تطبيقات، فلا يعمل إلا عليها ولا يمكنه إنشاء تطبيقات جديدة."
 
@@ -18124,7 +18594,7 @@ msgstr "خريطة موقع XML"
 msgid "Year"
 msgstr "السنة"
 
-#: src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:1998
+#: src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:2061
 msgid "Yes"
 msgstr "نعم"
 
@@ -18754,11 +19224,11 @@ msgstr "تكبير"
 msgid "Zoom out"
 msgstr "تصغير"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:765
+#: src/Admin/ContentHandlers/AccessControlPage.php:859
 msgid "[Deleted Owner]"
 msgstr "[مالك محذوف]"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:606
+#: src/Admin/ContentHandlers/AccessControlPage.php:712
 msgid "[Deleted entity]"
 msgstr "[كيان محذوف]"
 
@@ -18887,7 +19357,7 @@ msgstr "تعذرت كتابته"
 msgid "default:"
 msgstr "الافتراضي:"
 
-#: templates/admin/contents/accounts/principals.php:86 templates/admin/contents/license/purchase-requests.php:90
+#: templates/admin/contents/license/purchase-requests.php:90
 msgid "delete"
 msgstr "حذف"
 
@@ -18895,8 +19365,7 @@ msgstr "حذف"
 msgid "does not exist"
 msgstr "غير موجود"
 
-#: templates/admin/contents/accounts/owners.php:69 templates/admin/contents/accounts/principals.php:79 templates/admin/contents/license/index.php:94 templates/admin/contents/license/search.php:75
-#: templates/admin/contents/repository/index.php:160 templates/admin/contents/repository/search.php:78
+#: templates/admin/contents/license/index.php:94 templates/admin/contents/license/search.php:75 templates/admin/contents/repository/index.php:160 templates/admin/contents/repository/search.php:78
 msgid "edit"
 msgstr "تعديل"
 

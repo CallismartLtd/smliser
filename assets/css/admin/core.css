@@ -3197,3 +3197,325 @@ textarea[data-support-report-text] {
     white-space: nowrap;
     overflow-wrap: normal;
 }
+
+/*
+|------------------------------------------
+| Accounts: overview, lists and key panel
+|------------------------------------------
+*/
+
+.smliser-accounts-overview_kpi {
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.smliser-accounts-overview_kpi:hover,
+.smliser-accounts-overview_kpi:focus-visible {
+    background: var( --dashboard-hover-bg );
+}
+
+.smliser-accounts-overview_kpi:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var( --dashboard-focus-ring );
+}
+
+.smliser-accounts-overview_kpi .smliser-app-overview_kpi-value {
+    color: var( --dashboard-accent );
+}
+
+.smliser-accounts-overview .smliser-app-overview_facts dt a {
+    color: inherit;
+}
+
+.smliser-accounts-overview .smliser-app-overview_facts dt a:hover {
+    color: var( --dashboard-accent );
+}
+
+.smliser-accounts-overview_statuses {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.smliser-accounts-overview_statuses .smliser-pill {
+    text-decoration: none;
+}
+
+.smliser-accounts-overview .smliser-app-overview_empty .ti {
+    color: var( --dashboard-success-text );
+}
+
+.smliser-accounts-attention {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.smliser-accounts-attention_item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-top: 1px solid var( --dashboard-border );
+}
+
+.smliser-accounts-attention_item > .ti {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 17px;
+    background: var( --dashboard-hover-bg );
+    color: var( --dashboard-accent );
+}
+
+.smliser-accounts-attention_item.is-warning > .ti {
+    background: var( --dashboard-warning-bg );
+    color: var( --dashboard-warning-text );
+}
+
+.smliser-accounts-attention_item.is-danger > .ti {
+    background: var( --dashboard-danger-bg );
+    color: var( --dashboard-danger-text );
+}
+
+.smliser-accounts-attention_text {
+    flex: 1;
+    min-width: 0;
+}
+
+.smliser-accounts-attention_item .smliser-btn {
+    flex: none;
+}
+
+/* Account tables: a name cell with an avatar, actions on the right. */
+.smliser-accounts-table thead th {
+    color: var( --dashboard-text-muted );
+    font-size: var( --dashboard-font-size-sm );
+    font-weight: 500;
+}
+
+.smliser-accounts-table tbody tr {
+    border-top: 1px solid var( --dashboard-border );
+}
+
+.smliser-accounts-table tbody tr:hover {
+    background: var( --dashboard-hover-bg );
+}
+
+.smliser-app-overview_table.smliser-accounts-table .smliser-pill {
+    margin: 0;
+}
+
+.smliser-accounts-table_scroll {
+    overflow-x: auto;
+}
+
+.smliser-accounts-table td[data-label] {
+    white-space: nowrap;
+}
+
+.smliser-accounts-table_name {
+    min-width: 200px;
+}
+
+.smliser-accounts-table_who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.smliser-accounts-table_name img,
+.smliser-accounts-table_avatar {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.smliser-accounts-table_avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var( --dashboard-hover-bg );
+    color: var( --dashboard-accent );
+    font-size: 18px;
+}
+
+.smliser-accounts-table_who > span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.smliser-accounts-table_name a {
+    color: var( --dashboard-text );
+    text-decoration: none;
+}
+
+.smliser-accounts-table_name a:hover {
+    color: var( --dashboard-accent );
+}
+
+.smliser-accounts-table_name small {
+    color: var( --dashboard-text-muted );
+    font-size: var( --dashboard-font-size-sm );
+    overflow-wrap: anywhere;
+}
+
+.smliser-accounts-table_actions {
+    white-space: nowrap;
+    text-align: right !important;
+}
+
+.smliser-accounts-table_actions .smliser-btn + .smliser-btn {
+    margin-inline-start: 6px;
+}
+
+.smliser-accounts-list .smliser-table-count,
+.smliser-accounts-list .smliser-tablenav-pages {
+    margin: 0;
+    padding: 10px 16px;
+}
+
+/* Phones: each row becomes a card, labels taken from data-label. */
+@media ( max-width: 782px ) {
+    .smliser-accounts-table,
+    .smliser-accounts-table tbody {
+        display: block;
+    }
+
+    .smliser-accounts-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect( 0 0 0 0 );
+    }
+
+    .smliser-accounts-table tbody tr {
+        display: block;
+        padding: 12px 16px;
+    }
+
+    .smliser-app-overview_table.smliser-accounts-table td,
+    .smliser-app-overview_table.smliser-accounts-table td:nth-child( 3 ) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 4px 0;
+        text-align: right;
+    }
+
+    .smliser-accounts-table td[data-label]::before {
+        content: attr( data-label );
+        color: var( --dashboard-text-muted );
+        font-size: var( --dashboard-font-size-sm );
+        text-align: left;
+    }
+
+    .smliser-app-overview_table.smliser-accounts-table td.smliser-accounts-table_name {
+        display: block;
+        min-width: 0;
+        padding-bottom: 8px;
+        text-align: left;
+    }
+
+    .smliser-accounts-table td[data-label] {
+        white-space: normal;
+    }
+
+    .smliser-app-overview_table.smliser-accounts-table td.smliser-accounts-table_actions {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 6px;
+        padding-top: 10px;
+        white-space: normal;
+    }
+
+    .smliser-accounts-table_actions .smliser-btn + .smliser-btn {
+        margin-inline-start: 0;
+    }
+
+    .smliser-accounts-attention_item {
+        flex-wrap: wrap;
+    }
+
+    .smliser-accounts-attention_text {
+        flex-basis: calc( 100% - 44px );
+    }
+
+    .smliser-accounts-attention_item .smliser-btn {
+        margin-inline-start: 44px;
+    }
+}
+
+/* Service account form: the API key panel. */
+.smliser-access-control-form_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.smliser-access-control-form .smliser-save-button {
+    margin-top: 16px;
+}
+
+.smliser-sa-api-key {
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid var( --dashboard-border );
+    border-radius: var( --dashboard-radius );
+}
+
+.smliser-sa-api-key_head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.smliser-sa-api-key_head h2 {
+    margin: 0;
+}
+
+.smliser-sa-api-key_facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin: 12px 0;
+}
+
+.smliser-sa-api-key_facts dt {
+    color: var( --dashboard-text-muted );
+    font-size: var( --dashboard-font-size-sm );
+}
+
+.smliser-sa-api-key_facts dd {
+    margin: 2px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.smliser-sa-api-key_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.smliser-org-member_actions {
+    display: flex;
+    gap: 6px;
+}
+
+.smliser-accounts-overview_statuses a.smliser-pill--success { color: var( --dashboard-success-text ); }
+.smliser-accounts-overview_statuses a.smliser-pill--warning { color: var( --dashboard-warning-text ); }
+.smliser-accounts-overview_statuses a.smliser-pill--danger { color: var( --dashboard-danger-text ); }

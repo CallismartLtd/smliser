@@ -18,6 +18,8 @@ use SmartLicenseServer\Environments\Application\Middlewares\LicenseMonitorMiddle
 use SmartLicenseServer\Environments\Application\Middlewares\LicenseReauthMonitorMiddleware;
 use SmartLicenseServer\Environments\Application\Middlewares\LicenseUninstallMonitorMiddleware;
 use SmartLicenseServer\RESTAPI\Handlers\Licensing;
+use SmartLicenseServer\RESTAPI\Handlers\MonetizationWebhooks;
+use SmartLicenseServer\Monetization\Sales\SalesUrls;
 use SmartLicenseServer\RESTAPI\Handlers\WPPlugins;
 use SmartLicenseServer\RESTAPI\Handlers\WPThemes;
 use SmartLicenseServer\RESTAPI\RESTVersionInterface;
@@ -236,6 +238,13 @@ class V1 implements RESTVersionInterface {
 	 *  /licensing/licenses/42
 	 */
 	private const LICENSING_LICENSE = 'licensing/licenses/{license_id:int}';
+
+	/**
+	 * Where a monetization provider's payment platform posts its webhooks.
+	 *
+	 * @var string
+	 */
+	private const MONETIZATION_WEBHOOK = SalesUrls::WEBHOOK_ROUTE . '/{provider:slug}';
 
 	/**
 	 * REST endpoint for bulk messages fetching.
@@ -596,6 +605,17 @@ class V1 implements RESTVersionInterface {
 					'args'     => self::get_licensing_update_args(),
 					'category' => 'licensing',
 					'name'     => 'Change a License',
+				],
+
+				// Monetization provider webhooks.
+				[
+					'route'    => self::MONETIZATION_WEBHOOK,
+					'methods'  => ['POST'],
+					'handler'  => [ MonetizationWebhooks::class, 'receive' ],
+					'guard'    => [ MonetizationWebhooks::class, 'guard' ],
+					'args'     => [],
+					'category' => 'licensing',
+					'name'     => 'Monetization Provider Webhook',
 				],
 
 				// Mock Inbox Route (for testing)

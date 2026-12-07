@@ -62,7 +62,9 @@ use SmartLicenseServer\Environments\Application\Theming\View;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\FileSystem\DownloadsApi\FileRequestController;
 use SmartLicenseServer\HostedApps\ContentHandlers\RepositoryPages;
+use SmartLicenseServer\Monetization\ActionHandlers\CheckoutActions;
 use SmartLicenseServer\Monetization\ActionHandlers\PurchaseActions;
+use SmartLicenseServer\Monetization\Sales\SalesUrls;
 use SmartLicenseServer\Monetization\ContentHandlers\PurchasePages;
 use SmartLicenseServer\Monetization\Providers\LocalProvider;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
@@ -998,6 +1000,17 @@ final class HttpDispatcher {
 			middleware: [
 				CSRFMiddleware::class
 			]
+		);
+
+		/*
+		|------------------------------------------------------------------------
+		| Checkout of tiers sold by a hosted-checkout provider (CheckoutProviderInterface).
+		|------------------------------------------------------------------------
+		*/
+		$this->pages->get(
+			SalesUrls::CHECKOUT_PATH . '/{tier_id:int}',
+			[CheckoutActions::class, 'unavailable_page'],
+			[ [CheckoutActions::class, 'redirect'] ]
 		);
 
 		/*

@@ -31,7 +31,8 @@ It ships with a UI and tooling to monitor app usage and licensing, monetize your
 - **License management** — issue, validate, and revoke licenses for your software, plugins, and themes.
 - **Update & distribution control** — privately host and serve updates for your own apps, WP plugins, and themes.
 - **Usage monitoring** — a built-in UI to track app usage and licensing activity.
-- **Monetization-ready** — sell licenses with manual payment (local provider) or through any external store, such as WooCommerce, that issues licenses via the REST Licensing API (remote provider); other platforms plug in through a provider interface.
+- **Monetization-ready** — sell licenses with manual payment (local provider) or through any external store, such as WooCommerce, that issues licenses via the REST Licensing API (remote provider). Payment platforms plug in as extension providers with a hosted checkout and webhooks; the server issues, renews and revokes the licenses. See [docs/monetization.md](docs/monetization.md).
+- **Extensions and themes** — add features with extensions and restyle the public pages with site themes, installed from a marketplace or a signed package. See [docs/extensions.md](docs/extensions.md) and [docs/themes.md](docs/themes.md).
 - **Client dashboard** — a dedicated portal for your customers and app owners, with its own signup, login, password reset, two-factor authentication and passkeys:
   - **License holders** see their licenses, keys, service IDs, activated sites and activation history, and can deactivate a compromised license.
   - **App owners** manage their hosted apps (versions, manifest, assets, artifacts, stats), manage the licenses sold for them (free sites, suspend, reactivate), and transfer app ownership to another user or organization.

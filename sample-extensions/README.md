@@ -1,13 +1,15 @@
 # Example extensions
 
-Two small extensions that show how a Smart License Server extension is built,
+Small extensions that show how a Smart License Server extension is built,
 and let you try installing, enabling, depending on, disabling and removing
-one. They change no data.
+one. The greeters change no data; Example Pay issues licenses from the
+webhooks you send it.
 
 | Extension | What it adds |
 |---|---|
 | [`example-greeter`](example-greeter) | A public text page at `/example-greeter/hello`. |
 | [`example-greeter-addon`](example-greeter-addon) | A page at `/example-greeter/addon` that uses a class from `example-greeter`, which it declares in `depends`. |
+| [`example-pay`](example-pay) | A monetization provider with a hosted checkout and signed webhooks: how an extension sells license tiers. |
 
 ## How an extension is laid out
 

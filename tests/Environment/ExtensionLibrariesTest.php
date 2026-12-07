@@ -425,6 +425,25 @@ final class ExtensionLibrariesTest extends TestCase {
 		$this->assertNull( $core->overlapping_namespace( 'Acme\\Invoices\\' ) );
 	}
 
+	public function test_what_extensions_added_in_this_process_is_not_the_apps() : void {
+		Autoloader::composer() ?? $this->markTestSkipped( 'Composer\'s class loader is not available.' );
+
+		// An enabled extension already loaded, as when an admin updates or enables one.
+		$id = 'Loaded' . bin2hex( random_bytes( 3 ) );
+		$this->write( $this->dir . '/loaded/src/Thing.php', "<?php\nnamespace {$id};\nclass Thing {}\n" );
+		$this->write( $this->dir . '/loaded/vendor/lib/Client.php', "<?php\nnamespace {$id}Lib;\nclass Client {}\n" );
+		Autoloader::add_namespace( $id . '\\', $this->dir . '/loaded/src' );
+		Autoloader::add_class_map( [ $id . 'Lib\\Client' => $this->dir . '/loaded/vendor/lib/Client.php' ] );
+
+		$core = new ComposerCoreLibraries( $this->fs );
+
+		$this->assertNull( $core->overlapping_namespace( $id . '\\' ) );
+		$this->assertNull( $core->overlapping_namespace( $id . 'Lib\\' ) );
+		$this->assertFalse( $core->has_class( $id . '\\Thing' ) );
+		$this->assertFalse( $core->has_class( $id . 'Lib\\Client' ) );
+		$this->assertTrue( $core->has_class( \Psr\Log\LoggerInterface::class ), 'The app\'s own classes still count.' );
+	}
+
 	/*
 	|---------
 	| HELPERS

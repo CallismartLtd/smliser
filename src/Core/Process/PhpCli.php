@@ -41,7 +41,7 @@ namespace SmartLicenseServer\Core\Process;
  *
  * failure_reason() says why nothing was found.
  */
-final class PhpCli {
+class PhpCli extends PHPBinaryLookup {
 
 	/**
 	 * Environment variable that names the PHP CLI binary to use.
@@ -49,42 +49,18 @@ final class PhpCli {
 	public const ENV_KEY = 'SMLISER_PHP_BINARY';
 
 	/**
-	 * Seconds allowed for a candidate to report its version.
-	 *
-	 * @var int
-	 */
-	private const PROBE_TIMEOUT = 5;
-
-	/**
-	 * Marker the probe prints before its answer.
-	 */
-	private const PROBE_MARKER = 'SMLISER-PHP-PROBE:';
-
-	/**
-	 * Result for this process: a path, false when none was found, null before looking.
-	 *
-	 * @var string|false|null
-	 */
-	private static string|false|null $found = null;
-
-	/**
-	 * Why the last search found nothing: 'no_spawn', 'configured' or 'not_found'.
-	 *
-	 * @var string|null
-	 */
-	private static ?string $failure = null;
-
-	/**
 	 * A usable PHP CLI binary, or null when there is none (or programs cannot be started).
 	 *
 	 * @return string|null
 	 */
 	public static function find() : ?string {
-		if ( null === self::$found ) {
-			self::$found = self::search() ?? false;
+		$cached = self::cached_result();
+
+		if ( null !== $cached ) {
+			return false === $cached['found'] ? null : $cached['found'];
 		}
 
-		return false === self::$found ? null : self::$found;
+		return self::search();
 	}
 
 	/**
@@ -102,8 +78,7 @@ final class PhpCli {
 	 * @return void
 	 */
 	public static function reset() : void {
-		self::$found   = null;
-		self::$failure = null;
+		parent::reset();
 	}
 
 	/**
@@ -113,18 +88,18 @@ final class PhpCli {
 	 */
 	public static function failure_reason() : ?string {
 		self::find();
+		$cached = self::cached_result();
 
-		return match ( self::$failure ) {
-			'no_spawn'   => sprintf(
-				/* translators: %s: comma-separated PHP function names */
-				smliser__( 'PHP cannot start programs on this server: enable %s in php.ini (disable_functions).' ),
-				implode( ', ', Process::missing_functions() )
-			),
+		if ( null === $cached ) {
+			return null;
+		}
+
+		return match ( $cached['failure'] ) {
 			'configured' => sprintf(
 				/* translators: 1: environment variable name, 2: configured path, 3: PHP version such as 8.4 */
 				smliser__( '%1$s is set to "%2$s", but that is not a PHP %3$s command-line binary.' ),
 				self::ENV_KEY,
-				self::configured(),
+				self::configured( self::ENV_KEY ),
 				PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION
 			),
 			'not_found'  => sprintf(
@@ -132,6 +107,11 @@ final class PhpCli {
 				smliser__( 'No PHP %1$s command-line binary was found. Set %2$s in .env to its full path, e.g. the path "which php" prints over SSH.' ),
 				PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION,
 				self::ENV_KEY
+			),
+			'no_spawn'   => sprintf(
+				/* translators: %s: comma-separated PHP function names */
+				smliser__( 'PHP cannot start programs on this server: enable %s in php.ini (disable_functions).' ),
+				implode( ', ', Process::missing_functions() )
 			),
 			default      => null,
 		};
@@ -143,178 +123,76 @@ final class PhpCli {
 	 * @return string|null
 	 */
 	private static function search() : ?string {
-		if ( ! Process::can_run() ) {
-			self::$failure = 'no_spawn';
-			return null;
-		}
-
-		$configured = self::configured();
+		$configured = self::configured( self::ENV_KEY );
 
 		if ( '' !== $configured ) {
-			$found = self::probe( $configured );
-
-			if ( null === $found ) {
-				self::$failure = 'configured';
+			if ( ! self::is_executable_candidate( $configured ) ) {
+				self::cache_result( false, self::STATUS_NOT_FOUND, 'configured' );
+				return null;
 			}
 
-			return $found;
+			if ( Process::can_run() ) {
+				$found = self::probe( $configured );
+
+				if ( null !== $found ) {
+					self::cache_result( $found, self::STATUS_VERIFIED );
+					return $found;
+				}
+
+				self::cache_result( false, self::STATUS_NOT_FOUND, 'configured' );
+				return null;
+			}
+
+			$name = basename( str_replace( '\\', '/', $configured ) );
+			if ( 1 !== preg_match( '/^php(?:[0-9.]*|\.exe)?$/i', $name ) ) {
+				self::cache_result( false, self::STATUS_NOT_FOUND, 'configured' );
+				return null;
+			}
+
+			self::cache_result( $configured, self::STATUS_UNVERIFIED );
+			return $configured;
 		}
 
 		// The CLI SAPI's own binary. (Not phpdbg or a CGI run from cron.)
 		if ( 'cli' === PHP_SAPI && '' !== PHP_BINARY ) {
+			if ( ! self::is_executable_candidate( PHP_BINARY ) ) {
+				$failure = Process::can_run() ? 'not_found' : 'no_spawn';
+				self::cache_result( false, self::STATUS_NOT_FOUND, $failure );
+				return null;
+			}
+
+			if ( Process::can_run() ) {
+				$found = self::probe( PHP_BINARY );
+
+				if ( null !== $found ) {
+					self::cache_result( $found, self::STATUS_VERIFIED );
+					return $found;
+				}
+			}
+
+			self::cache_result( PHP_BINARY, self::STATUS_UNVERIFIED );
 			return PHP_BINARY;
 		}
 
-		// open_basedir makes file checks outside the site fail for files that
-		// exist; starting a program is not restricted, so probe regardless.
-		$check_files = '' === (string) ini_get( 'open_basedir' );
-
 		foreach ( self::candidates( PHP_BINARY, PHP_BINDIR, PHP_MAJOR_VERSION, PHP_MINOR_VERSION, DIRECTORY_SEPARATOR ) as $candidate ) {
-			$is_path = str_contains( $candidate, '/' ) || str_contains( $candidate, '\\' );
-
-			if ( $is_path && $check_files && ( ! @is_file( $candidate ) || ! @is_executable( $candidate ) ) ) {
+			if ( ! self::is_executable_candidate( $candidate ) ) {
 				continue;
 			}
 
-			$found = self::probe( $candidate );
+			if ( Process::can_run() ) {
+				$found = self::probe( $candidate );
 
-			if ( null !== $found ) {
-				return $found;
+				if ( null !== $found ) {
+					self::cache_result( $found, self::STATUS_VERIFIED );
+					return $found;
+				}
+			} else {
+				self::cache_result( $candidate, self::STATUS_UNVERIFIED );
+				return $candidate;
 			}
 		}
 
-		self::$failure = 'not_found';
-
+		self::cache_result( false, self::STATUS_NOT_FOUND, 'not_found' );
 		return null;
-	}
-
-	/**
-	 * The binary named by SMLISER_PHP_BINARY, or ''.
-	 *
-	 * @return string
-	 */
-	private static function configured() : string {
-		$value = $_ENV[ self::ENV_KEY ] ?? getenv( self::ENV_KEY );
-
-		return is_string( $value ) ? trim( $value ) : '';
-	}
-
-	/**
-	 * Paths (and, last, bare names looked up through PATH) to try, most likely first.
-	 *
-	 * @param string $php_binary This process's PHP_BINARY (php-fpm, lsphp, php-cgi, httpd or '').
-	 * @param string $bindir     PHP_BINDIR.
-	 * @param int    $major      PHP major version.
-	 * @param int    $minor      PHP minor version.
-	 * @param string $separator  DIRECTORY_SEPARATOR.
-	 * @return list<string>
-	 */
-	public static function candidates( string $php_binary, string $bindir, int $major, int $minor, string $separator = '/' ) : array {
-		$dotted  = "{$major}.{$minor}";
-		$compact = "{$major}{$minor}";
-		$names   = [ "php{$dotted}", "php{$compact}", 'php' ];
-
-		if ( '\\' === $separator ) {
-			$names = [ 'php.exe' ];
-		}
-
-		$dirs = [];
-
-		// Next to this PHP's own binary: /usr/local/php84/sbin/php-fpm84 has
-		// its CLI in /usr/local/php84/bin; lsphp and php-cgi sit beside it.
-		if ( '' !== $php_binary ) {
-			// Split on either separator, so a Windows path is read the same on any system.
-			$parent = static fn ( string $path ) : string => (string) preg_replace( '#[/\\\\][^/\\\\]*$#', '', $path );
-			$dir    = $parent( $php_binary );
-			$dirs[] = $dir;
-			$dirs[] = $parent( $dir ) . $separator . 'bin';
-		}
-
-		$dirs[] = $bindir;
-
-		$paths = [];
-
-		foreach ( $dirs as $dir ) {
-			foreach ( $names as $name ) {
-				$paths[] = rtrim( $dir, '/\\' ) . $separator . $name;
-			}
-		}
-
-		if ( '\\' !== $separator ) {
-			$paths = array_merge( $paths, [
-				"/usr/local/php{$compact}/bin/php",                  // DirectAdmin CustomBuild.
-				"/usr/local/php{$compact}/bin/php{$compact}",        // DirectAdmin CustomBuild.
-				"/usr/local/bin/php{$compact}",                      // DirectAdmin.
-				"/opt/cpanel/ea-php{$compact}/root/usr/bin/php",     // cPanel EasyApache.
-				"/usr/local/bin/ea-php{$compact}",                   // cPanel EasyApache.
-				"/opt/plesk/php/{$dotted}/bin/php",                  // Plesk.
-				"/opt/alt/php{$compact}/usr/bin/php",                // CloudLinux alt-php.
-				"/usr/local/lsws/lsphp{$compact}/bin/php",           // CyberPanel, OpenLiteSpeed.
-				"/www/server/php/{$compact}/bin/php",                // aaPanel.
-				"/usr/local/apps/php{$compact}/bin/php",             // Webuzo.
-				"/opt/remi/php{$compact}/root/usr/bin/php",          // Remi (RHEL, Virtualmin).
-				"/usr/bin/php{$dotted}",                             // Debian, Ubuntu, HestiaCP.
-				"/usr/bin/php{$compact}",                            // Remi, Alpine.
-				"/usr/local/bin/php{$dotted}",
-				"/opt/homebrew/opt/php@{$dotted}/bin/php",           // Homebrew (Apple silicon).
-				"/usr/local/opt/php@{$dotted}/bin/php",              // Homebrew (Intel).
-				'/usr/local/bin/php',
-				'/usr/bin/php',
-				'/opt/homebrew/bin/php',
-			] );
-		}
-
-		// Bare names last: proc_open() finds them through PATH.
-		$paths = array_merge( $paths, $names );
-
-		return array_values( array_unique( $paths ) );
-	}
-
-	/**
-	 * Run a candidate and return its real path when it is this PHP's CLI.
-	 *
-	 * @param string $binary Path, or a name found through PATH.
-	 * @return string|null
-	 */
-	private static function probe( string $binary ) : ?string {
-		$code = sprintf(
-			'echo "%s", PHP_SAPI, "|", PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION, "|", PHP_BINARY, "\n";',
-			self::PROBE_MARKER
-		);
-
-		$result = Process::run(
-			[ $binary, '-d', 'display_errors=stderr', '-d', 'display_startup_errors=0', '-r', $code ],
-			self::PROBE_TIMEOUT
-		);
-
-		$path = self::parse_probe( $result['output'], PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION );
-
-		if ( null === $path ) {
-			return null;
-		}
-
-		// A binary found through PATH may not report a path; keep what worked.
-		return '' !== $path ? $path : $binary;
-	}
-
-	/**
-	 * Read a probe's answer.
-	 *
-	 * @param string $output   The probe's standard output (other lines are ignored).
-	 * @param string $expected Expected major.minor version.
-	 * @return string|null The binary's own path ('' when it did not say), or null when it is not a matching CLI.
-	 */
-	public static function parse_probe( string $output, string $expected ) : ?string {
-		$pattern = '/^' . preg_quote( self::PROBE_MARKER, '/' ) . '([^|\r\n]*)\|([^|\r\n]*)\|([^\r\n]*)$/m';
-
-		if ( 1 !== preg_match( $pattern, $output, $match ) ) {
-			return null;
-		}
-
-		if ( 'cli' !== $match[1] || $expected !== $match[2] ) {
-			return null;
-		}
-
-		return trim( $match[3] );
 	}
 }

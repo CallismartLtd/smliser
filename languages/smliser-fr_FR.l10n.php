@@ -138,6 +138,7 @@ return [
 		'%s hour ago' => "il y a %s heure\x00il y a %s heures",
 		'%s in the last 30 days' => '%s au cours des 30 derniers jours',
 		'%s invited %s to join %s as %s. The invitation is valid until %s.' => '%s a invité %s à rejoindre %s en tant que %s. L’invitation est valable jusqu’au %s.',
+		'%s is a located PHP %s command-line candidate, but it could not be runtime-verified from this web process. Confirm that it starts with the CLI SAPI and PHP %s before using it.' => '%s est un candidat PHP %s trouvé pour la ligne de commande, mais il n’a pas pu être vérifié à l’exécution depuis ce processus web. Vérifiez qu’il utilise la SAPI CLI avec PHP %s avant de l’utiliser.',
 		'%s is a paid module. Enter the license key and service ID you received with your purchase.' => '%s est un module payant. Saisissez la clé de licence et l’ID de service reçus lors de votre achat.',
 		'%s is already a member of %s.' => '%s est déjà membre de %s.',
 		'%s is being restored. Please try again in a few minutes.' => '%s est en cours de restauration. Veuillez réessayer dans quelques minutes.',

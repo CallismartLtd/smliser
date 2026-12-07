@@ -138,6 +138,7 @@ return [
 		'%s hour ago' => "منذ %s ساعة\x00منذ ساعة\x00منذ ساعتين\x00منذ %s ساعات\x00منذ %s ساعة\x00منذ %s ساعة",
 		'%s in the last 30 days' => '%s في آخر 30 يومًا',
 		'%s invited %s to join %s as %s. The invitation is valid until %s.' => 'دعا %s المستخدم %s للانضمام إلى %s بصفة %s. الدعوة صالحة حتى %s.',
+		'%s is a located PHP %s command-line candidate, but it could not be runtime-verified from this web process. Confirm that it starts with the CLI SAPI and PHP %s before using it.' => '%s هو مرشح PHP موجود لسطر الأوامر بالإصدار %s، لكن تعذر التحقق منه برمجيا من عملية الويب هذه. تأكد أنه يبدأ بوضع CLI SAPI وبإصدار PHP %s قبل استخدامه.',
 		'%s is a paid module. Enter the license key and service ID you received with your purchase.' => '%s وحدة مدفوعة. أدخل مفتاح الترخيص ومعرّف الخدمة اللذين حصلت عليهما مع الشراء.',
 		'%s is already a member of %s.' => '%s عضو بالفعل في %s.',
 		'%s is being restored. Please try again in a few minutes.' => 'تجري استعادة %s. يرجى المحاولة مرة أخرى بعد بضع دقائق.',

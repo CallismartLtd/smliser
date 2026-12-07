@@ -21,7 +21,7 @@ use SmartLicenseServer\Console\ScriptName;
 use SmartLicenseServer\FileSystem\FileSystem;
 
 /**
- * Print or save a Tab-completion script for bash, zsh or fish.
+ * Print, save or install a Tab-completion script for bash, zsh or fish.
  *
  * Its help (`completion`, `completion help`, `completion --help` and
  * `help completion`) reads $SHELL and starts with the commands that
@@ -29,6 +29,7 @@ use SmartLicenseServer\FileSystem\FileSystem;
  * user, and for every user of the machine.
  *
  * Usage:
+ *   smliser completion install
  *   smliser completion bash
  *   smliser completion zsh --output=~/.zsh/completions/_smliser
  *   smliser completion fish --name=smliser
@@ -65,7 +66,7 @@ class CompletionCommand extends AbstractCommand {
 	 * {@inheritdoc}
 	 */
 	public function description() : string {
-		return smliser__( 'Print or save a Tab-completion script for bash, zsh or fish.' );
+		return smliser__( 'Print, save or install a Tab-completion script for bash, zsh or fish.' );
 	}
 
 	/**
@@ -79,6 +80,7 @@ class CompletionCommand extends AbstractCommand {
 			...$this->shell_section(),
 			'',
 			'Subcommands:',
+			'  install                 ' . smliser__( 'Install completion for the shell in $SHELL.' ),
 			'  bash                    ' . smliser__( 'Print the bash completion script.' ),
 			'  zsh                     ' . smliser__( 'Print the zsh completion script.' ),
 			'  fish                    ' . smliser__( 'Print the fish completion script.' ),
@@ -110,6 +112,7 @@ class CompletionCommand extends AbstractCommand {
 	 */
 	public function get_subcommands() : array {
 		return [
+			'install' => [ $this, 'handle_install' ],
 			'bash' => [ $this, 'handle_bash' ],
 			'zsh'  => [ $this, 'handle_zsh' ],
 			'fish' => [ $this, 'handle_fish' ],
@@ -266,6 +269,66 @@ class CompletionCommand extends AbstractCommand {
 		return $this->emit( 'fish', $input );
 	}
 
+	/**
+	 * Install completion for the current user in the shell named by $SHELL.
+	 *
+	 * @param CommandInput $input
+	 * @return int
+	 */
+	public function handle_install( CommandInput $input ) : int {
+		$shell = self::shell_from_path( $this->login_shell() );
+
+		if ( null === $shell ) {
+			$this->output->error( smliser__( 'Set $SHELL to bash, zsh or fish to install completion automatically.' ) );
+			return 1;
+		}
+
+		$home = $this->home_directory();
+
+		if ( '' === $home ) {
+			$this->output->error( smliser__( 'Set $HOME to install completion for the current user.' ) );
+			return 1;
+		}
+
+		$program = (string) $this->script_name;
+
+		try {
+			$path = self::install_path(
+				$shell,
+				$program,
+				$home,
+				$this->absolute_environment_path( 'XDG_DATA_HOME', $home . '/.local/share' ),
+				$this->absolute_environment_path( 'XDG_CONFIG_HOME', $home . '/.config' )
+			);
+		} catch ( \InvalidArgumentException ) {
+			$this->output->error( smliser__( 'The shell or command name cannot be used for completion installation.' ) );
+			return 1;
+		}
+
+		try {
+			$script = ( new ShellScriptGenerator(
+				new CommandCatalog( $this->registry->get_commands() ),
+				[ $program, './' . $program ]
+			) )->generate( $shell );
+		} catch ( \InvalidArgumentException ) {
+			$this->output->error( smliser__( 'Use letters, digits, ".", "_", "-" and "/" in the command name.' ) );
+			return 1;
+		}
+
+		if ( ! $this->file_system->put_contents( $path, $script ) ) {
+			$this->output->error( sprintf( smliser__( 'Could not write %s.' ), $path ) );
+			return 1;
+		}
+
+		if ( 'zsh' === $shell && ! $this->configure_zsh( $path, $home ) ) {
+			return 1;
+		}
+
+		$this->output->success( sprintf( smliser__( 'Installed the %1$s completion script for the current user at %2$s.' ), $shell, $path ) );
+
+		return 0;
+	}
+
 	/*
 	|-----------
 	| HELPERS
@@ -357,6 +420,113 @@ class CompletionCommand extends AbstractCommand {
 		$home = getenv( 'HOME' ) ?: ( $_SERVER['HOME'] ?? '' );
 
 		return '' === $home ? $path : rtrim( (string) $home, '/' ) . substr( $path, 1 );
+	}
+
+	/**
+	 * Return the completion file path for a user's shell.
+	 *
+	 * @param string $shell
+	 * @param string $program
+	 * @param string $home
+	 * @param string $data_home
+	 * @param string $config_home
+	 * @return string
+	 */
+	public static function install_path( string $shell, string $program, string $home, string $data_home, string $config_home ) : string {
+		if ( ! in_array( $shell, self::SHELLS, true ) || '' === $home || basename( $program ) !== $program || 1 !== preg_match( '/^[A-Za-z0-9._-]+$/', $program ) ) {
+			throw new \InvalidArgumentException( 'Invalid shell completion installation target.' );
+		}
+
+		return match ( $shell ) {
+			'bash' => rtrim( $data_home, '/\\' ) . '/bash-completion/completions/' . $program,
+			'zsh'  => rtrim( $home, '/\\' ) . '/.zsh/completions/_' . $program,
+			'fish' => rtrim( $config_home, '/\\' ) . '/fish/completions/' . $program . '.fish',
+		};
+	}
+
+	/**
+	 * Add the installed completion directory to zsh's fpath before compinit.
+	 *
+	 * @param string $completion_path
+	 * @param string $home
+	 * @return bool
+	 */
+	private function configure_zsh( string $completion_path, string $home ) : bool {
+		$zdotdir = getenv( 'ZDOTDIR' );
+		$zdotdir = is_string( $zdotdir ) && str_starts_with( trim( $zdotdir ), '/' ) ? trim( $zdotdir ) : $home;
+		$rc_path = rtrim( $zdotdir, '/\\' ) . '/.zshrc';
+		$current = $this->file_system->is_file( $rc_path ) ? $this->file_system->get_contents( $rc_path ) : '';
+
+		if ( false === $current ) {
+			$this->output->error( sprintf( smliser__( 'Could not read %s.' ), $rc_path ) );
+			return false;
+		}
+
+		$fpath_line = 'fpath=(' . escapeshellarg( dirname( $completion_path ) ) . ' $fpath)';
+		$has_fpath  = str_contains( $current, $fpath_line );
+		$compinit_pattern = '/^[ \t]*(?!#)(?:autoload\b[^\r\n]*\bcompinit\b|(?:if[ \t]+)?(?:command[ \t]+)?compinit\b)/m';
+		$has_compinit = (bool) preg_match( $compinit_pattern, $current );
+
+		if ( $has_fpath && $has_compinit ) {
+			return true;
+		}
+
+		if ( ! $has_fpath && $has_compinit ) {
+			$insert_at = 0;
+
+			if ( preg_match( $compinit_pattern, $current, $match, PREG_OFFSET_CAPTURE ) ) {
+				$insert_at = $match[0][1];
+			}
+
+			$updated = substr( $current, 0, $insert_at )
+				. $fpath_line . PHP_EOL
+				. substr( $current, $insert_at );
+		} else {
+			$setup = ( $has_fpath ? '' : $fpath_line . PHP_EOL );
+
+			if ( ! $has_compinit ) {
+				$setup .= "autoload -Uz compinit\ncompinit\n";
+			}
+
+			$updated = rtrim( $current ) . ( '' === $current ? '' : PHP_EOL ) . $setup;
+		}
+
+		if ( ! $this->file_system->put_contents( $rc_path, $updated ) ) {
+			$this->output->error( sprintf( smliser__( 'Could not write %s.' ), $rc_path ) );
+			return false;
+		}
+
+		return true;
+	}
+
+	/**
+	 * Resolve a valid absolute XDG directory or its default.
+	 *
+	 * @param string $name
+	 * @param string $default
+	 * @return string
+	 */
+	private function absolute_environment_path( string $name, string $default ) : string {
+		$value = getenv( $name );
+
+		return is_string( $value ) && str_starts_with( $value, '/' ) ? rtrim( $value, '/' ) : $default;
+	}
+
+	/**
+	 * The home directory for the current user.
+	 *
+	 * @return string
+	 */
+	private function home_directory() : string {
+		$home = getenv( 'HOME' ) ?: ( $_SERVER['HOME'] ?? '' );
+
+		if ( ! is_string( $home ) ) {
+			return '';
+		}
+
+		$home = trim( $home );
+
+		return '/' === $home ? '/' : rtrim( $home, '/\\' );
 	}
 
 	/**

@@ -146,6 +146,7 @@ class InteractiveShell extends AbstractCommandRouter implements RunnerInterface 
 
 		$this->register_signal_handlers();
 		$this->attach_completer();
+		$this->terminal->set_window_title( SMLISER_APP_NAME );
 		$this->print_banner();
 
 		while ( true ) {
@@ -171,6 +172,8 @@ class InteractiveShell extends AbstractCommandRouter implements RunnerInterface 
 
 			$this->dispatch( $raw );
 		}
+
+		$this->terminal->set_window_title( '' );
 
 		return 0;
 	}
@@ -236,6 +239,7 @@ class InteractiveShell extends AbstractCommandRouter implements RunnerInterface 
 		};
 
 		$this->terminal->restore_cooked_mode();
+		$this->terminal->set_window_title( '' );
 		$this->output->newline();
 		$this->print_goodbye( $reason );
 
@@ -315,6 +319,8 @@ class InteractiveShell extends AbstractCommandRouter implements RunnerInterface 
 		}
 
 		[ $command, $subcommand, $args ] = $this->split_invocation( $tokens );
+		$invocation = array_filter( [ $command, $subcommand ], static fn( ?string $token ) : bool => null !== $token );
+		$this->terminal->set_window_title( SMLISER_APP_NAME . ': ' . implode( ' ', $invocation ) );
 
 		$this->output->set_verbosity(
 			$this->resolve_verbosity( $args )
@@ -344,6 +350,8 @@ class InteractiveShell extends AbstractCommandRouter implements RunnerInterface 
 				$e->getLine()
 			) );
 		} finally {
+			$this->terminal->set_window_title( SMLISER_APP_NAME );
+
 			if ( 0 !== $exit_code && ( $command || $subcommand ) ) {
 				$this->print_error(
 					sprintf(

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-07 11:43+0000\n"
+"POT-Creation-Date: 2026-12-07 12:11+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Português (Brasil)\n"
 "Language: pt_BR\n"
@@ -3732,7 +3732,7 @@ msgstr "Comando"
 msgid "Command line"
 msgstr "Linha de comando"
 
-#: src/Console/Commands/CompletionCommand.php:89
+#: src/Console/Commands/CompletionCommand.php:91
 msgid "Command name to complete, comma-separated for several."
 msgstr "Nome do comando a completar; vários separados por vírgulas."
 
@@ -3760,7 +3760,7 @@ msgstr "Erro de compilação"
 msgid "Compile Warning"
 msgstr "Aviso de compilação"
 
-#: src/Console/Commands/CompletionCommand.php:98
+#: src/Console/Commands/CompletionCommand.php:100
 msgid "Completion works when the program is run by its name, not through \"php\": make it executable or add an alias."
 msgstr "O preenchimento automático funciona quando o programa é executado pelo nome, não por meio do \"php\": torne-o executável ou adicione um alias."
 
@@ -4135,6 +4135,11 @@ msgstr "Não foi possível acessar o servidor de atualizações %s (%s), então 
 msgid "Could not reach the update server: %s"
 msgstr "Não foi possível acessar o servidor de atualizações: %s"
 
+#: src/Console/Commands/CompletionCommand.php:461
+#, php-format
+msgid "Could not read %s."
+msgstr "Não foi possível ler %s."
+
 #. translators: 1: host name, 2: port, 3: Memcached result message
 #: src/Cache/CacheClientTranslations.php:70
 #, php-format
@@ -4162,7 +4167,7 @@ msgstr "Não foi possível remover %s; verifique as permissões da pasta de arma
 msgid "Could not select Redis database %d on %s:%d. The database index may be out of range."
 msgstr "Não foi possível selecionar o banco de dados Redis %d em %s:%d. O índice do banco de dados pode estar fora do intervalo."
 
-#: src/Console/Commands/CompletionCommand.php:138
+#: src/Console/Commands/CompletionCommand.php:141
 msgid "Could not tell which shell you use ($SHELL is not bash, zsh or fish). The examples below cover all three."
 msgstr "Não foi possível identificar o shell que você usa ($SHELL não é bash, zsh nem fish). Os exemplos abaixo cobrem os três."
 
@@ -4171,7 +4176,7 @@ msgid "Could not verify an existing installation: "
 msgstr "Não foi possível verificar uma instalação existente: "
 
 #. translators: %s: file path.
-#: src/Console/Commands/CompletionCommand.php:312
+#: src/Console/Commands/CompletionCommand.php:319 src/Console/Commands/CompletionCommand.php:375 src/Console/Commands/CompletionCommand.php:495
 #, php-format
 msgid "Could not write %s."
 msgstr "Não foi possível gravar %s."
@@ -4641,7 +4646,7 @@ msgid "Default sender name."
 msgstr "Nome padrão do remetente."
 
 #. translators: 1: script name, e.g. smliser. 2: the same name run from the current directory, e.g. ./smliser.
-#: src/Console/Commands/CompletionCommand.php:92
+#: src/Console/Commands/CompletionCommand.php:94
 #, php-format
 msgid "Default: %1$s and %2$s."
 msgstr "Padrão: %1$s e %2$s."
@@ -6278,7 +6283,7 @@ msgstr "Concluindo com a nova versão (%s %ssmliser update finish)."
 msgid "Finishing&hellip;"
 msgstr "Concluindo&hellip;"
 
-#: src/Console/Commands/CompletionCommand.php:375
+#: src/Console/Commands/CompletionCommand.php:545
 msgid "Fish loads it from ~/.config/fish/completions automatically; open a new shell."
 msgstr "O fish o carrega automaticamente de ~/.config/fish/completions; abra um novo shell."
 
@@ -6531,7 +6536,7 @@ msgstr "O Ghostscript levou mais de %d segundos."
 msgid "Ghostscript wrote no pages."
 msgstr "O Ghostscript não gravou nenhuma página."
 
-#: src/Console/Commands/CompletionCommand.php:304
+#: src/Console/Commands/CompletionCommand.php:367
 msgid "Give a file path with --output=<file>."
 msgstr "Informe um caminho de arquivo com --output=<file>."
 
@@ -7207,6 +7212,10 @@ msgstr "Instale uma extensão a partir de um arquivo de pacote. Pacotes assinado
 msgid "Install anyway"
 msgstr "Instalar mesmo assim"
 
+#: src/Console/Commands/CompletionCommand.php:83
+msgid "Install completion for the shell in $SHELL."
+msgstr "Instale o preenchimento automático para o shell indicado em $SHELL."
+
 #: templates/admin/contents/system/updates.php:69
 msgid "Install it as soon as possible."
 msgstr "Instale-a o quanto antes."
@@ -7268,6 +7277,11 @@ msgstr "Instalado manualmente; o marketplace publica esta versão."
 #, javascript-format
 msgid "Installed manually; the marketplace publishes version %s."
 msgstr "Instalado manualmente; o marketplace publica a versão %s."
+
+#: src/Console/Commands/CompletionCommand.php:327
+#, php-format
+msgid "Installed the %1$s completion script for the current user at %2$s."
+msgstr "O script de preenchimento automático do %1$s foi instalado para o usuário atual em %2$s."
 
 #: src/Environments/Application/Modules/ModuleInstaller.php:824
 #, php-format
@@ -7581,7 +7595,7 @@ msgstr "Participar de %s"
 msgid "Keep background work running"
 msgstr "Manter o trabalho em segundo plano em execução"
 
-#: src/Console/Commands/CompletionCommand.php:196
+#: src/Console/Commands/CompletionCommand.php:199
 msgid "Keep it for your user (open a new terminal afterwards):"
 msgstr "Mantenha para o seu usuário (abra um novo terminal depois):"
 
@@ -8144,7 +8158,7 @@ msgid "Live status"
 msgstr "Status ao vivo"
 
 #. translators: %s: shell command that loads the script, e.g. source /path/file.
-#: src/Console/Commands/CompletionCommand.php:372
+#: src/Console/Commands/CompletionCommand.php:542
 #, php-format
 msgid "Load it from ~/.bashrc with: %s"
 msgstr "Carregue-o a partir do ~/.bashrc com: %s"
@@ -9972,7 +9986,7 @@ msgstr "Opções"
 msgid "Or %1$sopen the authenticator app%2$s on this device."
 msgstr "Ou %1$sabra o aplicativo autenticador%2$s neste dispositivo."
 
-#: src/Console/Commands/CompletionCommand.php:203
+#: src/Console/Commands/CompletionCommand.php:206
 msgid "Or install it for every user of this machine (asks for your password):"
 msgstr "Ou instale para todos os usuários desta máquina (pede sua senha):"
 
@@ -10765,21 +10779,21 @@ msgstr "Endereço de e-mail principal para receber notificações do sistema, re
 msgid "Principal must either be a valid resource owner or be acting for a resource owner."
 msgstr "O principal deve ser um proprietário de recursos válido ou atuar em nome de um proprietário de recursos."
 
-#: src/Console/Commands/CompletionCommand.php:68
-msgid "Print or save a Tab-completion script for bash, zsh or fish."
-msgstr "Exibe ou salva um script de preenchimento com Tab para bash, zsh ou fish."
-
-#: src/Console/Commands/CompletionCommand.php:82
+#: src/Console/Commands/CompletionCommand.php:84
 msgid "Print the bash completion script."
 msgstr "Exibe o script de preenchimento para bash."
 
-#: src/Console/Commands/CompletionCommand.php:84
+#: src/Console/Commands/CompletionCommand.php:86
 msgid "Print the fish completion script."
 msgstr "Exibe o script de preenchimento para fish."
 
-#: src/Console/Commands/CompletionCommand.php:83
+#: src/Console/Commands/CompletionCommand.php:85
 msgid "Print the zsh completion script."
 msgstr "Exibe o script de preenchimento para zsh."
+
+#: src/Console/Commands/CompletionCommand.php:69
+msgid "Print, save or install a Tab-completion script for bash, zsh or fish."
+msgstr "Imprima, salve ou instale um script de preenchimento automático com Tab para bash, zsh ou fish."
 
 #: templates/admin/contents/system/queues.php:138
 msgid "Priority"
@@ -10989,7 +11003,7 @@ msgid "Purged %d failed job record(s) older than %d day(s)."
 msgstr "%d registro(s) de jobs com falha com mais de %d dia(s) removido(s)."
 
 #. translators: %s: shell command that loads the script, e.g. source /path/file.
-#: src/Console/Commands/CompletionCommand.php:374
+#: src/Console/Commands/CompletionCommand.php:544
 #, php-format
 msgid "Put its folder in $fpath before compinit in ~/.zshrc, or load it after compinit with: %s"
 msgstr "Adicione a pasta dele ao $fpath antes do compinit no ~/.zshrc, ou carregue-o depois do compinit com: %s"
@@ -12107,7 +12121,7 @@ msgstr "Salvar licença"
 msgid "Save profile"
 msgstr "Salvar perfil"
 
-#: src/Console/Commands/CompletionCommand.php:88
+#: src/Console/Commands/CompletionCommand.php:90
 msgid "Save the script to this file instead of printing it."
 msgstr "Salva o script neste arquivo em vez de exibi-lo."
 
@@ -12157,7 +12171,7 @@ msgid "Saved successfully."
 msgstr "Salvo com sucesso."
 
 #. translators: 1: shell name, e.g. bash. 2: file path.
-#: src/Console/Commands/CompletionCommand.php:317
+#: src/Console/Commands/CompletionCommand.php:380
 #, php-format
 msgid "Saved the %1$s completion script to %2$s."
 msgstr "O script de preenchimento do %1$s foi salvo em %2$s."
@@ -12852,6 +12866,14 @@ msgstr "Sessão expirada"
 msgid "Sessions"
 msgstr "Sessões"
 
+#: src/Console/Commands/CompletionCommand.php:289
+msgid "Set $HOME to install completion for the current user."
+msgstr "Defina $HOME para instalar o preenchimento automático para o usuário atual."
+
+#: src/Console/Commands/CompletionCommand.php:282
+msgid "Set $SHELL to bash, zsh or fish to install completion automatically."
+msgstr "Defina $SHELL como bash, zsh ou fish para instalar o preenchimento automático."
+
 #: src/Environments/Application/Health/SystemHealth.php:1321
 #, php-format
 msgid "Set it up in %s. On hosting without cron jobs, an external cron service calling the cron URL every 5 minutes is enough."
@@ -12936,7 +12958,7 @@ msgstr "Mostrar senha"
 msgid "Show the license key"
 msgstr "Mostrar a chave de licença"
 
-#: src/Console/Commands/CompletionCommand.php:85
+#: src/Console/Commands/CompletionCommand.php:87
 msgid "Show this help message."
 msgstr "Exibe esta mensagem de ajuda."
 
@@ -16073,7 +16095,7 @@ msgstr "A reversão não foi concluída. Verifique a página Atualizações."
 msgid "The scheduler runs scheduled tasks, but no queue worker processes dispatched jobs: start the queue worker below."
 msgstr "O agendador executa as tarefas agendadas, mas nenhum worker da fila processa os jobs despachados: inicie o worker da fila abaixo."
 
-#: src/Console/Commands/CompletionCommand.php:97
+#: src/Console/Commands/CompletionCommand.php:99
 msgid "The script lists the commands installed now. Generate it again after adding commands or extensions."
 msgstr "O script lista os comandos instalados agora. Gere-o novamente depois de adicionar comandos ou extensões."
 
@@ -16169,6 +16191,10 @@ msgstr "O serviço está temporariamente indisponível ou em manutenção."
 #: assets/js/admin/updates.js:103
 msgid "The setting could not be saved."
 msgstr "Não foi possível salvar a configuração."
+
+#: src/Console/Commands/CompletionCommand.php:304
+msgid "The shell or command name cannot be used for completion installation."
+msgstr "O nome do shell ou do comando não pode ser usado para instalar o preenchimento automático."
 
 #: src/Auth/ActionHandlers/AuthManagement.php:228
 msgid "The sign-in code could not be sent. Please try again."
@@ -16687,7 +16713,7 @@ msgid "Themes change how the public pages look."
 msgstr "Os temas mudam a aparência das páginas públicas."
 
 #. translators: 1: line to add to ~/.zshrc, e.g. fpath=(~/.zsh/completions $fpath).
-#: src/Console/Commands/CompletionCommand.php:182
+#: src/Console/Commands/CompletionCommand.php:185
 #, php-format
 msgid "Then add %1$s before compinit in ~/.zshrc."
 msgstr "Depois adicione %1$s antes de compinit em ~/.zshrc."
@@ -17491,7 +17517,7 @@ msgstr "Tentar novamente"
 msgid "Try again, or sign in with your password."
 msgstr "Tente novamente ou entre com sua senha."
 
-#: src/Console/Commands/CompletionCommand.php:195
+#: src/Console/Commands/CompletionCommand.php:198
 msgid "Try it in this terminal only:"
 msgstr "Experimente só neste terminal:"
 
@@ -18313,9 +18339,13 @@ msgstr "Use um marcador %s ou uma URL completa."
 msgid "Use an app such as 1Password, Google Authenticator, or Microsoft Authenticator."
 msgstr "Use um aplicativo como 1Password, Google Authenticator ou Microsoft Authenticator."
 
-#: src/Console/Commands/CompletionCommand.php:289
+#: src/Console/Commands/CompletionCommand.php:352
 msgid "Use letters, digits, \".\", \"_\", \"-\" and \"/\" in --name."
 msgstr "Use letras, dígitos, \".\", \"_\", \"-\" e \"/\" em --name."
+
+#: src/Console/Commands/CompletionCommand.php:314
+msgid "Use letters, digits, \".\", \"_\", \"-\" and \"/\" in the command name."
+msgstr "Use letras, dígitos, \".\", \"_\", \"-\" e \"/\" no nome do comando."
 
 #: templates/admin/contents/repository/edit-wpplugin.php:30
 msgid "Use plugin readme.txt file to edit the minimum WordPress version required to install this plugin"
@@ -19629,7 +19659,7 @@ msgid "Your session security token is missing or has expired. Reload the page an
 msgstr "O token de segurança da sua sessão está ausente ou expirou. Recarregue a página e tente novamente."
 
 #. translators: %s: shell name, e.g. bash.
-#: src/Console/Commands/CompletionCommand.php:142
+#: src/Console/Commands/CompletionCommand.php:145
 #, php-format
 msgid "Your shell is %s. To enable Tab completion:"
 msgstr "Seu shell é %s. Para ativar o preenchimento com Tab:"

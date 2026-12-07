@@ -321,6 +321,26 @@ class Terminal {
 		return $this->terminal_size( $stream )['cols'];
 	}
 
+	/**
+	 * Set the terminal window title when the output stream is interactive.
+	 *
+	 * Control characters are stripped so caller-provided command text cannot
+	 * inject terminal control sequences.
+	 *
+	 * @param string   $title
+	 * @param resource $stream
+	 * @return bool Whether the title sequence was written.
+	 */
+	public function set_window_title( string $title, $stream = STDOUT ) : bool {
+		if ( ! is_resource( $stream ) || ! $this->is_tty( $stream ) ) {
+			return false;
+		}
+
+		$title = preg_replace( '/[\x00-\x1F\x7F]/', '', $title ) ?? '';
+
+		return false !== @fwrite( $stream, "\033]0;{$title}\007" );
+	}
+
 	/*
 	|--------------------------------------------
 	| EXTERNAL TOOL AVAILABILITY

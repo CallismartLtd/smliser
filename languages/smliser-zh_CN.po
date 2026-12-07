@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-07 11:43+0000\n"
+"POT-Creation-Date: 2026-12-07 12:11+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -3705,7 +3705,7 @@ msgstr "命令"
 msgid "Command line"
 msgstr "命令行"
 
-#: src/Console/Commands/CompletionCommand.php:89
+#: src/Console/Commands/CompletionCommand.php:91
 msgid "Command name to complete, comma-separated for several."
 msgstr "要补全的命令名称，多个名称用逗号分隔。"
 
@@ -3733,7 +3733,7 @@ msgstr "编译错误"
 msgid "Compile Warning"
 msgstr "编译警告"
 
-#: src/Console/Commands/CompletionCommand.php:98
+#: src/Console/Commands/CompletionCommand.php:100
 msgid "Completion works when the program is run by its name, not through \"php\": make it executable or add an alias."
 msgstr "仅当通过程序名称运行（而不是通过“php”）时补全才会生效：请将其设为可执行文件或添加别名。"
 
@@ -4108,6 +4108,11 @@ msgstr "无法访问更新服务器 %s（%s），因此自动更新将失败：%
 msgid "Could not reach the update server: %s"
 msgstr "无法访问更新服务器：%s"
 
+#: src/Console/Commands/CompletionCommand.php:461
+#, php-format
+msgid "Could not read %s."
+msgstr "无法读取 %s。"
+
 #. translators: 1: host name, 2: port, 3: Memcached result message
 #: src/Cache/CacheClientTranslations.php:70
 #, php-format
@@ -4135,7 +4140,7 @@ msgstr "无法删除 %s；请检查存储文件夹的权限。"
 msgid "Could not select Redis database %d on %s:%d. The database index may be out of range."
 msgstr "无法在 %2$s:%3$d 上选择 Redis 数据库 %1$d。数据库索引可能超出范围。"
 
-#: src/Console/Commands/CompletionCommand.php:138
+#: src/Console/Commands/CompletionCommand.php:141
 msgid "Could not tell which shell you use ($SHELL is not bash, zsh or fish). The examples below cover all three."
 msgstr "无法判断你使用的 shell（$SHELL 不是 bash、zsh 或 fish）。下面的示例涵盖这三种。"
 
@@ -4144,7 +4149,7 @@ msgid "Could not verify an existing installation: "
 msgstr "无法验证现有安装： "
 
 #. translators: %s: file path.
-#: src/Console/Commands/CompletionCommand.php:312
+#: src/Console/Commands/CompletionCommand.php:319 src/Console/Commands/CompletionCommand.php:375 src/Console/Commands/CompletionCommand.php:495
 #, php-format
 msgid "Could not write %s."
 msgstr "无法写入 %s。"
@@ -4614,7 +4619,7 @@ msgid "Default sender name."
 msgstr "默认发件人名称。"
 
 #. translators: 1: script name, e.g. smliser. 2: the same name run from the current directory, e.g. ./smliser.
-#: src/Console/Commands/CompletionCommand.php:92
+#: src/Console/Commands/CompletionCommand.php:94
 #, php-format
 msgid "Default: %1$s and %2$s."
 msgstr "默认：%1$s 和 %2$s。"
@@ -6248,7 +6253,7 @@ msgstr "正在使用新版本完成（%s %ssmliser update finish）。"
 msgid "Finishing&hellip;"
 msgstr "正在完成&hellip;"
 
-#: src/Console/Commands/CompletionCommand.php:375
+#: src/Console/Commands/CompletionCommand.php:545
 msgid "Fish loads it from ~/.config/fish/completions automatically; open a new shell."
 msgstr "fish 会自动从 ~/.config/fish/completions 加载它；请打开一个新的 shell。"
 
@@ -6500,7 +6505,7 @@ msgstr "Ghostscript 耗时超过 %d 秒。"
 msgid "Ghostscript wrote no pages."
 msgstr "Ghostscript 未写入任何页面。"
 
-#: src/Console/Commands/CompletionCommand.php:304
+#: src/Console/Commands/CompletionCommand.php:367
 msgid "Give a file path with --output=<file>."
 msgstr "请使用 --output=<file> 指定文件路径。"
 
@@ -7176,6 +7181,10 @@ msgstr "从程序包文件安装扩展。已签名的程序包会经过验证；
 msgid "Install anyway"
 msgstr "仍然安装"
 
+#: src/Console/Commands/CompletionCommand.php:83
+msgid "Install completion for the shell in $SHELL."
+msgstr "为 $SHELL 指定的 shell 安装命令补全。"
+
 #: templates/admin/contents/system/updates.php:69
 msgid "Install it as soon as possible."
 msgstr "请尽快安装。"
@@ -7237,6 +7246,11 @@ msgstr "手动安装；市场发布的是此版本。"
 #, javascript-format
 msgid "Installed manually; the marketplace publishes version %s."
 msgstr "手动安装；市场发布了版本 %s。"
+
+#: src/Console/Commands/CompletionCommand.php:327
+#, php-format
+msgid "Installed the %1$s completion script for the current user at %2$s."
+msgstr "已为当前用户将 %1$s 补全脚本安装到 %2$s。"
 
 #: src/Environments/Application/Modules/ModuleInstaller.php:824
 #, php-format
@@ -7550,7 +7564,7 @@ msgstr "加入 %s"
 msgid "Keep background work running"
 msgstr "保持后台工作运行"
 
-#: src/Console/Commands/CompletionCommand.php:196
+#: src/Console/Commands/CompletionCommand.php:199
 msgid "Keep it for your user (open a new terminal afterwards):"
 msgstr "为你的用户保留（之后打开一个新终端）："
 
@@ -8111,7 +8125,7 @@ msgid "Live status"
 msgstr "实时状态"
 
 #. translators: %s: shell command that loads the script, e.g. source /path/file.
-#: src/Console/Commands/CompletionCommand.php:372
+#: src/Console/Commands/CompletionCommand.php:542
 #, php-format
 msgid "Load it from ~/.bashrc with: %s"
 msgstr "在 ~/.bashrc 中使用以下命令加载：%s"
@@ -9938,7 +9952,7 @@ msgstr "选项"
 msgid "Or %1$sopen the authenticator app%2$s on this device."
 msgstr "或在此设备上%1$s打开身份验证器应用%2$s。"
 
-#: src/Console/Commands/CompletionCommand.php:203
+#: src/Console/Commands/CompletionCommand.php:206
 msgid "Or install it for every user of this machine (asks for your password):"
 msgstr "或为本机所有用户安装（会要求输入密码）："
 
@@ -10731,21 +10745,21 @@ msgstr "用于接收系统通知、错误报告和管理警报的主邮箱地址
 msgid "Principal must either be a valid resource owner or be acting for a resource owner."
 msgstr "主体必须是有效的资源所有者或代表资源所有者操作。"
 
-#: src/Console/Commands/CompletionCommand.php:68
-msgid "Print or save a Tab-completion script for bash, zsh or fish."
-msgstr "输出或保存适用于 bash、zsh 或 fish 的 Tab 补全脚本。"
-
-#: src/Console/Commands/CompletionCommand.php:82
+#: src/Console/Commands/CompletionCommand.php:84
 msgid "Print the bash completion script."
 msgstr "输出 bash 补全脚本。"
 
-#: src/Console/Commands/CompletionCommand.php:84
+#: src/Console/Commands/CompletionCommand.php:86
 msgid "Print the fish completion script."
 msgstr "输出 fish 补全脚本。"
 
-#: src/Console/Commands/CompletionCommand.php:83
+#: src/Console/Commands/CompletionCommand.php:85
 msgid "Print the zsh completion script."
 msgstr "输出 zsh 补全脚本。"
+
+#: src/Console/Commands/CompletionCommand.php:69
+msgid "Print, save or install a Tab-completion script for bash, zsh or fish."
+msgstr "打印、保存或安装 bash、zsh 或 fish 的 Tab 补全脚本。"
 
 #: templates/admin/contents/system/queues.php:138
 msgid "Priority"
@@ -10955,7 +10969,7 @@ msgid "Purged %d failed job record(s) older than %d day(s)."
 msgstr "已清理 %d 条超过 %d 天的失败任务记录。"
 
 #. translators: %s: shell command that loads the script, e.g. source /path/file.
-#: src/Console/Commands/CompletionCommand.php:374
+#: src/Console/Commands/CompletionCommand.php:544
 #, php-format
 msgid "Put its folder in $fpath before compinit in ~/.zshrc, or load it after compinit with: %s"
 msgstr "在 ~/.zshrc 中于 compinit 之前将其所在文件夹加入 $fpath，或在 compinit 之后使用以下命令加载：%s"
@@ -12073,7 +12087,7 @@ msgstr "保存许可证"
 msgid "Save profile"
 msgstr "保存个人资料"
 
-#: src/Console/Commands/CompletionCommand.php:88
+#: src/Console/Commands/CompletionCommand.php:90
 msgid "Save the script to this file instead of printing it."
 msgstr "将脚本保存到此文件，而不是输出。"
 
@@ -12123,7 +12137,7 @@ msgid "Saved successfully."
 msgstr "保存成功。"
 
 #. translators: 1: shell name, e.g. bash. 2: file path.
-#: src/Console/Commands/CompletionCommand.php:317
+#: src/Console/Commands/CompletionCommand.php:380
 #, php-format
 msgid "Saved the %1$s completion script to %2$s."
 msgstr "已将 %1$s 补全脚本保存到 %2$s。"
@@ -12818,6 +12832,14 @@ msgstr "会话已过期"
 msgid "Sessions"
 msgstr "会话"
 
+#: src/Console/Commands/CompletionCommand.php:289
+msgid "Set $HOME to install completion for the current user."
+msgstr "设置 $HOME 以为当前用户安装命令补全。"
+
+#: src/Console/Commands/CompletionCommand.php:282
+msgid "Set $SHELL to bash, zsh or fish to install completion automatically."
+msgstr "将 $SHELL 设置为 bash、zsh 或 fish，以自动安装命令补全。"
+
 #: src/Environments/Application/Health/SystemHealth.php:1321
 #, php-format
 msgid "Set it up in %s. On hosting without cron jobs, an external cron service calling the cron URL every 5 minutes is enough."
@@ -12902,7 +12924,7 @@ msgstr "显示密码"
 msgid "Show the license key"
 msgstr "显示许可证密钥"
 
-#: src/Console/Commands/CompletionCommand.php:85
+#: src/Console/Commands/CompletionCommand.php:87
 msgid "Show this help message."
 msgstr "显示此帮助信息。"
 
@@ -16038,7 +16060,7 @@ msgstr "回滚未完成。请查看“更新”页面。"
 msgid "The scheduler runs scheduled tasks, but no queue worker processes dispatched jobs: start the queue worker below."
 msgstr "调度器会运行计划任务，但没有队列工作进程处理已分派的任务：请启动下方的队列工作进程。"
 
-#: src/Console/Commands/CompletionCommand.php:97
+#: src/Console/Commands/CompletionCommand.php:99
 msgid "The script lists the commands installed now. Generate it again after adding commands or extensions."
 msgstr "该脚本列出当前已安装的命令。添加命令或扩展后请重新生成。"
 
@@ -16134,6 +16156,10 @@ msgstr "服务暂时不可用或正在维护。"
 #: assets/js/admin/updates.js:103
 msgid "The setting could not be saved."
 msgstr "无法保存设置。"
+
+#: src/Console/Commands/CompletionCommand.php:304
+msgid "The shell or command name cannot be used for completion installation."
+msgstr "无法使用此 shell 或命令名称安装命令补全。"
 
 #: src/Auth/ActionHandlers/AuthManagement.php:228
 msgid "The sign-in code could not be sent. Please try again."
@@ -16652,7 +16678,7 @@ msgid "Themes change how the public pages look."
 msgstr "主题可改变公共页面的外观。"
 
 #. translators: 1: line to add to ~/.zshrc, e.g. fpath=(~/.zsh/completions $fpath).
-#: src/Console/Commands/CompletionCommand.php:182
+#: src/Console/Commands/CompletionCommand.php:185
 #, php-format
 msgid "Then add %1$s before compinit in ~/.zshrc."
 msgstr "然后在 ~/.zshrc 中的 compinit 之前添加 %1$s。"
@@ -17456,7 +17482,7 @@ msgstr "重试"
 msgid "Try again, or sign in with your password."
 msgstr "请重试，或使用密码登录。"
 
-#: src/Console/Commands/CompletionCommand.php:195
+#: src/Console/Commands/CompletionCommand.php:198
 msgid "Try it in this terminal only:"
 msgstr "仅在当前终端中试用："
 
@@ -18277,9 +18303,13 @@ msgstr "使用 %s 占位符或完整 URL。"
 msgid "Use an app such as 1Password, Google Authenticator, or Microsoft Authenticator."
 msgstr "使用 1Password、Google Authenticator 或 Microsoft Authenticator 等应用。"
 
-#: src/Console/Commands/CompletionCommand.php:289
+#: src/Console/Commands/CompletionCommand.php:352
 msgid "Use letters, digits, \".\", \"_\", \"-\" and \"/\" in --name."
 msgstr "--name 中只能使用字母、数字、“.”、“_”、“-”和“/”。"
+
+#: src/Console/Commands/CompletionCommand.php:314
+msgid "Use letters, digits, \".\", \"_\", \"-\" and \"/\" in the command name."
+msgstr "命令名称只能使用字母、数字、“.”、“_”、“-”和“/”。"
 
 #: templates/admin/contents/repository/edit-wpplugin.php:30
 msgid "Use plugin readme.txt file to edit the minimum WordPress version required to install this plugin"
@@ -19591,7 +19621,7 @@ msgid "Your session security token is missing or has expired. Reload the page an
 msgstr "会话安全令牌缺失或已过期。请重新加载页面后重试。"
 
 #. translators: %s: shell name, e.g. bash.
-#: src/Console/Commands/CompletionCommand.php:142
+#: src/Console/Commands/CompletionCommand.php:145
 #, php-format
 msgid "Your shell is %s. To enable Tab completion:"
 msgstr "你的 shell 是 %s。启用 Tab 补全的方法："

@@ -53,8 +53,13 @@ final class Dispatcher {
 		$page = (string) $request->route_param( 'page', 'overview' );
 		$tab  = (string) $request->route_param( 'tab', '' );
 
-		if ( null === $this->registry->resolve_page( $page, $tab ) ) {
+		$resolved = $this->registry->resolve_page( $page, $tab );
+
+		if ( null === $resolved ) {
 			$response->set_status_code( 404 );
+		} elseif ( ! $this->registry->is_page_allowed( $resolved ) ) {
+			// A page this role's areas do not include (AdminAreas): the shell says so.
+			$response->set_status_code( 403 );
 		}
 
 		return $response;

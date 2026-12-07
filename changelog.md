@@ -18,6 +18,12 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - **Guides for extension and theme authors.** `docs/monetization.md`, `docs/extensions.md` and `docs/themes.md` explain how selling works, how to write a payment provider or an extension, and how to build a site theme. They are not part of the release download.
 - **Sell your apps from the client dashboard.** Apps > Monetization lists your apps and whether each is for sale. For each app you can add, edit and delete pricing tiers (term, sites per license, features), choose the payment provider the site administrator set up to sell each tier, and start or stop selling. Stopping a sale never stops the licenses already sold. The app page links to it as "Manage pricing".
 - **Manage your apps' licenses from the client dashboard.** App licenses now lets you issue a license by hand (a reviewer, a partner or a replacement), edit its licensee, site limit, dates and features, revoke it for good and delete it. What you see follows your role: a License Manager issues, edits and revokes but cannot delete; organization Viewers and Analysts only look.
+- **Platform roles for the admin dashboard.** Besides the system administrator, three built-in roles now open the admin dashboard, each only to its own areas:
+  - **Security Administrator**: the Accounts area (users, service accounts, owners, organizations, roles).
+  - **Repository Administrator** (new): every owner's apps, their monetization and licenses, purchase reviews and broadcasts.
+  - **Support Agent** (new): sees every owner's apps, licenses and accounts; frees licensed sites, changes a license's status and reviews purchase requests; deletes and edits nothing else.
+
+  Settings, Modules, Tools and Updates stay the system administrator's. These roles work only outside organizations: no organization role reaches the admin dashboard. A page a role cannot use is left out of its menu and answers "You do not have access to this page." After signing in, these roles go to the admin dashboard, and the client dashboard shows them the "Admin" link.
 
 ### Changed
 
@@ -26,6 +32,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Fixed
 
+- Creating a user, service account or other account from the admin Accounts area without an ID no longer fails with an internal error.
 - **Built-in roles can do the work they are named for.** A review of every built-in role against what each page and API call actually checks:
   - **Application Manager** can now replace and delete app images and files (artifacts), download app packages, and see the apps' downloads and statistics. Before, it could upload a file but not replace one, so publishing a release from CI failed with "403: The provided credentials do not grant access to this resource" on the second release.
   - **Resource Administrator** can now replace and delete app images and files, and delete or deactivate monetization and licenses like the resource owner.
@@ -38,6 +45,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 ### Security
 
 - Revoking a license from the admin dashboard now needs the "Revoke licenses" permission, as it already did through the REST API.
+- Only a system administrator can give platform administration rights (the system administrator role, or any role with admin capabilities, including a custom one), and only a system administrator can change or delete an account that has them. A security administrator manages every other account and role.
 
 ### Upgrade notes
 

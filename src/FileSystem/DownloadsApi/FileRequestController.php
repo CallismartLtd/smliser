@@ -180,7 +180,7 @@ class FileRequestController {
 	 */
 	public function get_admin_application_zip_file( FileRequest|Request $request ) : FileResponse {
 		try {
-			static::is_system_admin();
+			$this->require_admin_area( 'admin.repository', 'hosted_apps.access_files', 'repository.download' );
 
 			$app_type = $request->get( 'app_type', '' );
 			$id       = $request->get( 'app_id' );
@@ -273,7 +273,7 @@ class FileRequestController {
 	 */
 	public function get_admin_license_document( FileRequest|Request $request ) : FileResponse {
 		try {
-			static::is_system_admin();
+			$this->require_admin_area( 'admin.licenses' );
 			$license_id = (int) $request->get( 'license_id' );
 
 			if ( empty( $license_id ) ) {
@@ -749,7 +749,8 @@ class FileRequestController {
 			return;
 		}
 
-		if ( $this->guard->get_principal()?->is( 'system_admin' ) ) {
+		// Admins of every owner's apps download them without a token.
+		if ( $this->guard->get_principal()?->acts_for_every_owner() ) {
 			return;
 		}
 

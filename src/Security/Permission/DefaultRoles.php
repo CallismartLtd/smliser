@@ -218,14 +218,71 @@ final class DefaultRoles {
 		/**
 		 * Security Administrator.
 		 *
-		 * Identity, access control and role management: every security
-		 * capability, and nothing about apps or money.
+		 * A platform role. Identity, access control and role management:
+		 * every security capability and the admin Accounts area, and nothing
+		 * about apps or money.
 		 */
 		'security_admin' => [
 			'label'        => 'Security Administrator',
 			'is_canonical' => true,
 			'slug'         => 'security_admin',
 			'capabilities' => [ self::class, 'security_capabilities' ],
+		],
+
+		/**
+		 * Repository Administrator.
+		 *
+		 * A platform role: runs the repository for every owner from the
+		 * admin dashboard. Every owner's apps, their monetization and
+		 * licenses, purchase reviews and broadcasts. Not who owns an app
+		 * (transfers), not accounts, not the server (settings, modules,
+		 * tools and updates stay the system administrator's).
+		 */
+		'repository_admin' => [
+			'label'        => 'Repository Administrator',
+			'is_canonical' => true,
+			'slug'         => 'repository_admin',
+			'capabilities' => [
+				'admin.access',
+				'admin.all_owners',
+				'admin.repository',
+				'admin.licenses',
+				...self::APP_WORK,
+				'hosted_apps.delete',
+				...self::MONETIZATION,
+				...self::VISIBILITY,
+				'messaging.send_bulk',
+			],
+		],
+
+		/**
+		 * Support Agent.
+		 *
+		 * A platform role for helping customers from the admin dashboard:
+		 * sees every owner's apps, licenses and accounts, frees licensed
+		 * sites, changes a license's status and reviews purchase requests
+		 * (approving one issues the license). Deletes nothing, edits no
+		 * app, account, price or setting.
+		 */
+		'support_agent' => [
+			'label'        => 'Support Agent',
+			'is_canonical' => true,
+			'slug'         => 'support_agent',
+			'capabilities' => [
+				'admin.access',
+				'admin.all_owners',
+				'admin.repository',
+				'admin.licenses',
+				'admin.accounts',
+				...self::VISIBILITY,
+				'monetization.license.update',
+				'monetization.license.uninstall_domain',
+				'monetization.license.issue',
+				'security.owner.view',
+				'security.organization.view',
+				'security.user.view',
+				'security.service_account.view',
+			],
 		],
 
 		/**
@@ -303,6 +360,14 @@ final class DefaultRoles {
 	public const ORGANIZATION_ROLES = [ 'organization_admin', 'resource_admin', 'app_manager', 'license_manager', 'analyst', 'viewer' ];
 
 	/**
+	 * The platform roles: held outside organizations, they open the admin
+	 * dashboard (admin.* capabilities, which organizations never honour).
+	 *
+	 * @var list<string>
+	 */
+	public const PLATFORM_ROLES = [ 'system_admin', 'security_admin', 'repository_admin', 'support_agent' ];
+
+	/**
 	 * Prevent instantiation.
 	 */
 	private function __construct() {}
@@ -361,7 +426,7 @@ final class DefaultRoles {
 	 * @return string[]
 	 */
 	protected static function security_capabilities() : array {
-		return array_keys( Capability::by_domain( 'security' ) );
+		return [ ...array_keys( Capability::by_domain( 'security' ) ), 'admin.access', 'admin.accounts' ];
 	}
 
 	/**

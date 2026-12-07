@@ -8,6 +8,7 @@ declare( strict_types=1 );
 
 namespace SmartLicenseServer\Environments\Application\Middlewares;
 
+use SmartLicenseServer\Admin\AdminAreas;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Core\URL;
@@ -16,6 +17,12 @@ use SmartLicenseServer\Security\Context\Guard;
 
 /**
  * Guards against unauthenticated and unauthorized access to the admin dashboard.
+ *
+ * Only platform roles get in (AdminAreas::may_enter()); everyone else goes to
+ * the client dashboard. An admin JSON action also needs its area
+ * (AdminAreas::action_capability()); an action no area lists is the system
+ * administrator's. Pages are checked by the admin page dispatcher, which
+ * knows which page was asked for.
  */
 class AdminAccessMiddleware implements MiddlewareInterface {
 
@@ -67,12 +74,14 @@ class AdminAccessMiddleware implements MiddlewareInterface {
 				->set_header( 'Location', $location->url() );
 		}
 
-		// Handle authenticated users without admin privileges
-		if ( ! $this->guard->get_principal()->is( 'system_admin' ) ) {
+		$principal = $this->guard->get_principal();
+
+		// Signed in, but without a platform role: the client dashboard is theirs.
+		if ( ! AdminAreas::may_enter( $principal ) ) {
 			if ( $request->wantsJson() ) {
 				return Response::json( [
 					'success' => false,
-					'message' => smliser__( 'Unauthorized access. System admin privileges required.' ),
+					'message' => smliser__( 'Unauthorized access. Administrator privileges required.' ),
 					'code'    => 'UNAUTHORIZED',
 				], 403 );
 			}
@@ -81,6 +90,34 @@ class AdminAccessMiddleware implements MiddlewareInterface {
 				->set_header( 'Location', $this->urlmanager->client_dashboard_url()->url() );
 		}
 
+		$action = $this->json_action( $request );
+
+		if ( null !== $action && ! AdminAreas::allows( $principal, AdminAreas::action_capability( $action ) ) ) {
+			return Response::json( [
+				'success' => false,
+				'message' => smliser__( 'You do not have permission to do this.' ),
+				'code'    => 'UNAUTHORIZED',
+			], 403 );
+		}
+
 		return $next( $request );
+	}
+
+	/**
+	 * The admin JSON action a request asks for: the path after "admin/json/".
+	 *
+	 * @param Request $request
+	 * @return string|null Null for a page request.
+	 */
+	private function json_action( Request $request ) : ?string {
+		$marker = '/' . trim( $this->urlmanager->admin_url_prefix(), '/' ) . '/admin/json';
+		$path   = '/' . ltrim( $request->path(), '/' );
+		$at     = strpos( $path, $marker );
+
+		if ( false === $at ) {
+			return null;
+		}
+
+		return trim( substr( $path, $at + strlen( $marker ) ), '/' );
 	}
 }

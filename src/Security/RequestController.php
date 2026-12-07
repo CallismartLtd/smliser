@@ -24,6 +24,7 @@ use SmartLicenseServer\Security\Actors\ServiceAccount;
 use SmartLicenseServer\Security\Context\ContextServiceProvider;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\Security\Context\Principal;
 use SmartLicenseServer\Security\Permission\DefaultRoles;
 use SmartLicenseServer\Security\Permission\Role;
 use SmartLicenseServer\Security\OwnerSubjects\Organization;
@@ -71,8 +72,8 @@ class RequestController {
 				throw new RequestException( 'required_param', smliser__( 'This provided security entity is not supported.' ), ['status' => 400] );
 			}
 
-			$id         = $request->get( 'id' );
-			$ent_object = $class::get_by_id( $id );
+			$id         = (int) $request->get( 'id', 0 );
+			$ent_object = $id > 0 ? $class::get_by_id( $id ) : null;
 
 			if ( ! $ent_object ) {
 				$ent_object = new $class;
@@ -123,7 +124,7 @@ class RequestController {
 	 */
 	public function delete_entity( Request $request ) : Response {
 		try {
-			$this->is_system_admin();
+			$this->require_admin_area( 'admin.accounts' );
 
 			$entity = $request->get( 'entity_type' );
 
@@ -162,6 +163,10 @@ class RequestController {
 
 			$actor = $this->guard->principal()->get_actor();
 
+			if ( $ent_object instanceof ActorInterface ) {
+				$this->assert_may_manage( $ent_object );
+			}
+
 			if ( $ent_object instanceof User ) {
 				// Not yourself, and never the last active system administrator.
 				ContextServiceProvider::assert_can_delete_user( $ent_object, $actor );
@@ -198,8 +203,7 @@ class RequestController {
 	 */
 	public function service_account_api_key( Request $request ) : Response {
 		try {
-			$this->is_system_admin();
-			$this->check_permissions( 'security.service_account.update' );
+			$this->require_admin_area( 'admin.accounts', 'security.service_account.update' );
 
 			$action = (string) $request->get( 'key_action', '' );
 
@@ -272,7 +276,11 @@ class RequestController {
 				$this->check_permissions( 'security.user.create' );
 			} else {
 				$this->check_permissions( 'security.user.update' );
+				$this->assert_may_manage( $user );
 			}
+
+			// Before anything is saved, so a refused role leaves no account behind.
+			$this->assert_may_grant_requested( $request );
 
 			$display_name = $request->get( 'display_name' );
 			$status       = $request->get( 'status' );
@@ -401,6 +409,13 @@ class RequestController {
 			if ( $request->isEmpty( 'role_slug' ) ) {
 				throw new RequestException( 'required_param', smliser__( 'Please select a role for this service account' ), [ 'status' => 400 ] );
 			}
+
+			if ( $sa_acc->exists() ) {
+				$this->assert_may_manage( $sa_acc );
+			}
+
+			// Before anything is saved, so a refused role leaves no account behind.
+			$this->assert_may_grant_requested( $request );
 
 			$uid = $sa_acc->exists() ? $sa_acc->get_unique_identifier() : null;
 
@@ -849,6 +864,8 @@ class RequestController {
 			$this->check_permissions( 'security.role.update' );
 		}
 
+		$this->assert_may_grant( $role, $caps );
+
 		if ( ! $role->get_is_canonical() ) {
 			$role->set_label( $role_label )
 				->set_capabilities( $caps );
@@ -879,6 +896,90 @@ class RequestController {
 	}
 
 	/**
+	 * Refuse to give platform administration rights unless the system administrator does.
+	 *
+	 * Platform administration is the system_admin role and every capability
+	 * of the "admin" domain (DefaultRoles::PLATFORM_ROLES hold them). A
+	 * security administrator manages accounts and roles, but cannot make
+	 * anyone, themselves included, a platform administrator: not by
+	 * assigning such a role, and not by building a custom role with such
+	 * capabilities.
+	 *
+	 * @param Role     $role The role being assigned or saved.
+	 * @param string[] $caps The capabilities posted for a custom role.
+	 * @throws RequestException 403 when someone else tries.
+	 */
+	private function assert_may_grant( Role $role, array $caps ) : void {
+		if ( $this->guard->get_principal()?->is( 'system_admin' ) ) {
+			return;
+		}
+
+		$granted = $role->get_is_canonical() ? $role->get_capabilities() : array_map( 'strval', $caps );
+		$platform = 'system_admin' === $role->get_slug()
+			|| [] !== array_filter( $granted, static fn ( string $cap ) : bool => Principal::is_platform_capability( $cap ) );
+
+		if ( $platform ) {
+			throw new RequestException(
+				'unauthorized_scope',
+				smliser__( 'Only a system administrator can give platform administration rights.' ),
+				[ 'status' => 403 ]
+			);
+		}
+	}
+
+	/**
+	 * assert_may_grant() for the role a request asks to assign (role_slug,
+	 * and capabilities for a new custom role).
+	 *
+	 * @param Request $request
+	 * @throws RequestException 403 when the role gives platform administration rights.
+	 */
+	private function assert_may_grant_requested( Request $request ) : void {
+		$slug = (string) $request->get( 'role_slug', '' );
+
+		if ( '' === $slug ) {
+			return;
+		}
+
+		$role = Role::get_by_slug( $slug ) ?? ( new Role() )->set_slug( $slug );
+
+		$this->assert_may_grant( $role, (array) $request->get( 'capabilities', [] ) );
+	}
+
+	/**
+	 * Refuse to change or delete a platform administrator unless the system administrator does.
+	 *
+	 * An account whose role holds platform administration rights (see
+	 * assert_may_grant()) is the system administrator's to manage, so a
+	 * security administrator cannot suspend, edit or delete one.
+	 *
+	 * @param ActorInterface $account The account being changed or deleted.
+	 * @throws RequestException 403 when someone else tries.
+	 */
+	private function assert_may_manage( ActorInterface $account ) : void {
+		if ( $this->guard->get_principal()?->is( 'system_admin' ) ) {
+			return;
+		}
+
+		$role = ContextServiceProvider::get_principal_role( $account );
+
+		if ( null === $role ) {
+			return;
+		}
+
+		$platform = 'system_admin' === $role->get_slug()
+			|| [] !== array_filter( $role->get_capabilities(), static fn ( string $cap ) : bool => Principal::is_platform_capability( $cap ) );
+
+		if ( $platform ) {
+			throw new RequestException(
+				'unauthorized_scope',
+				smliser__( 'Only a system administrator can change or delete a platform administrator.' ),
+				[ 'status' => 403 ]
+			);
+		}
+	}
+
+	/**
 	 * Search for users and organizations.
 	 * 
 	 * @param Request $request The request object.
@@ -886,7 +987,7 @@ class RequestController {
 	 */
 	public function search_users_orgs( Request $request ) : Response {
 		try {
-			$this->is_system_admin();
+			$this->require_admin_area( 'admin.accounts', 'security.user.view', 'security.organization.view', 'security.user.update', 'security.organization.update' );
 
 			$search_term = $request->get( 'search' );
 
@@ -929,7 +1030,7 @@ class RequestController {
 	 */
 	public function search_resource_owners( Request $request ) : Response {
 		try {
-			$this->is_system_admin();
+			$this->require_admin_area( 'admin.accounts', 'security.owner.view', 'security.owner.update' );
 
 			$search_term = $request->get( 'search' );
 

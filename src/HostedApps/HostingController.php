@@ -154,7 +154,9 @@ class HostingController {
 			$zip_uploaded = $app_zip_file instanceof \SmartLicenseServer\Core\UploadedFile
 							   && $app_zip_file->is_upload_successful();
 			$old_owner_id = $app->get_owner_id();
-			$is_admin     = $this->guard->get_principal()?->is( 'system_admin' ) ?? false;
+			// Who acts for every owner (the system administrator, a platform role
+			// with admin.all_owners) may choose the app's owner.
+			$is_admin     = $this->guard->get_principal()?->acts_for_every_owner() ?? false;
 
 			// A version not read from the package is given when the app is
 			// published: without it the app would have no version, and the
@@ -855,7 +857,7 @@ class HostingController {
 			// suspends an app, and while it lasts its owner cannot change its status.
 			$suspension = AbstractHostedApp::STATUS_SUSPENDED;
 
-			if ( ( $suspension === $status || $suspension === $old_status ) && ! $this->guard->get_principal()?->is( 'system_admin' ) ) {
+			if ( ( $suspension === $status || $suspension === $old_status ) && ! $this->guard->get_principal()?->acts_for_every_owner() ) {
 				throw new RequestException(
 					'unauthorized_scope',
 					$suspension === $old_status
@@ -1259,7 +1261,8 @@ class HostingController {
 	 */
 	public function app_bulk_action( Request $request ) : Response {
 		try {
-			static::is_system_admin();
+			// change_app_status() checks each app's capability and ownership.
+			$this->require_admin_area( 'admin.repository', 'hosted_apps.change_status' );
 
 			$app_ids  = $request->get( 'ids', [] );
 			$action   = $request->get( 'bulk_action' );

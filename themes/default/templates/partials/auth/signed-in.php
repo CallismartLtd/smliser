@@ -7,7 +7,7 @@
  */
 
 $principal   = $this->principal();
-$destination = $principal->is( 'system_admin' ) ? $this->urls()->admin_url() : $this->urls()->client_dashboard_url();
+$destination = \SmartLicenseServer\Admin\AdminAreas::may_enter( $principal ) ? $this->urls()->admin_url() : $this->urls()->client_dashboard_url();
 ?>
 <div class="panel">
 	<h1 class="panel-heading"><?php smliser_esc_html_e( 'You are signed in' ); ?></h1>

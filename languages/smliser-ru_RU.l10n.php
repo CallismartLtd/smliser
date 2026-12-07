@@ -138,6 +138,7 @@ return [
 		'%s hour ago' => "%s час назад\x00%s часа назад\x00%s часов назад",
 		'%s in the last 30 days' => '%s за последние 30 дней',
 		'%s invited %s to join %s as %s. The invitation is valid until %s.' => '%s пригласил %s присоединиться к %s в роли %s. Приглашение действительно до %s.',
+		'%s is a located PHP %s command-line candidate, but it could not be runtime-verified from this web process. Confirm that it starts with the CLI SAPI and PHP %s before using it.' => '%s — найденный исполняемый файл PHP %s для командной строки, но его не удалось проверить во время выполнения из этого веб-процесса. Перед использованием убедитесь, что он запускается с CLI SAPI и PHP %s.',
 		'%s is a paid module. Enter the license key and service ID you received with your purchase.' => '%s — платный модуль. Введите ключ лицензии и ID сервиса, полученные при покупке.',
 		'%s is already a member of %s.' => '%s уже является участником %s.',
 		'%s is being restored. Please try again in a few minutes.' => '%s восстанавливается. Попробуйте ещё раз через несколько минут.',

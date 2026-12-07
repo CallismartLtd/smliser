@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-07 09:55+0000\n"
+"POT-Creation-Date: 2026-12-07 11:43+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Español (España)\n"
 "Language: es_ES\n"
@@ -277,7 +277,7 @@ msgid "%1$s is not an accepted type (%2$s)."
 msgstr "%1$s no es un tipo aceptado (%2$s)."
 
 #. translators: 1: environment variable name, 2: configured path, 3: PHP version such as 8.4
-#: src/Core/Process/PhpCli.php:125
+#: src/Core/Process/PhpCli.php:100
 #, php-format
 msgid "%1$s is set to \"%2$s\", but that is not a PHP %3$s command-line binary."
 msgstr "%1$s está configurado como «%2$s», pero no es un binario de línea de comandos de PHP %3$s."
@@ -495,7 +495,7 @@ msgstr "%d registrado(s)"
 msgid "%d scheduled task(s) recorded an error on their last run."
 msgstr "%d tarea(s) programada(s) registraron un error en su última ejecución."
 
-#: src/Background/BackgroundSetup.php:525
+#: src/Background/BackgroundSetup.php:537
 #, php-format
 msgid "%d task(s), %d job(s) in %ss"
 msgstr "%d tarea(s), %d trabajo(s) en %ss"
@@ -742,6 +742,11 @@ msgstr "%s en los últimos 30 días"
 msgid "%s invited %s to join %s as %s. The invitation is valid until %s."
 msgstr "%s ha invitado a %s a unirse a %s como %s. La invitación es válida hasta %s."
 
+#: src/Background/BackgroundSetup.php:484
+#, php-format
+msgid "%s is a located PHP %s command-line candidate, but it could not be runtime-verified from this web process. Confirm that it starts with the CLI SAPI and PHP %s before using it."
+msgstr "%s es un candidato de PHP %s encontrado para línea de comandos, pero no pudo verificarse en tiempo de ejecución desde este proceso web. Confirme que inicia con la SAPI CLI y PHP %s antes de usarlo."
+
 #. translators: %s: module name
 #: assets/js/admin/modules.js:189
 #, javascript-format
@@ -861,7 +866,7 @@ msgstr "%s está definido, pero no es una clave secreta Ed25519 en base64. Los p
 msgid "%s is temporarily unavailable. Please try again shortly."
 msgstr "%s no está disponible temporalmente. Inténtalo de nuevo en breve."
 
-#: src/Background/BackgroundSetup.php:477
+#: src/Background/BackgroundSetup.php:478
 #, php-format
 msgid "%s is the PHP %s command-line binary on this server, the same version this site runs on."
 msgstr "%s es el binario de línea de comandos de PHP %s en este servidor, la misma versión que usa este sitio."
@@ -3719,7 +3724,7 @@ msgstr "Contraer todos los nodos"
 msgid "Collapse menu"
 msgstr "Contraer menú"
 
-#: src/Background/BackgroundSetup.php:394
+#: src/Background/BackgroundSetup.php:395
 msgid "Command"
 msgstr "Comando"
 
@@ -4205,7 +4210,7 @@ msgstr "Portada"
 msgid "Create %s if missing and ensure the web server process can read and write to it."
 msgstr "Crea %s si no existe y asegúrate de que el proceso del servidor web pueda leerlo y escribir en él."
 
-#: src/Background/BackgroundSetup.php:414
+#: src/Background/BackgroundSetup.php:415
 msgid "Create a cron job at an external service"
 msgstr "Crear una tarea cron en un servicio externo"
 
@@ -5291,7 +5296,7 @@ msgstr "Nombre de host EHLO"
 msgid "Each app's main package is signed when it is uploaded, and the signature names the app, so it cannot be reused for another app. Packages uploaded before the key was set stay unsigned until they are uploaded again."
 msgstr "El paquete principal de cada aplicación se firma al subirlo, y la firma nombra la aplicación, así que no puede reutilizarse para otra. Los paquetes subidos antes de definir la clave quedan sin firmar hasta que se vuelvan a subir."
 
-#: src/Background/BackgroundSetup.php:431
+#: src/Background/BackgroundSetup.php:432
 msgid "Each call runs as a web request, so jobs are processed for up to 25 seconds per call. If your hosting offers cron jobs, the hosting panel option is more reliable."
 msgstr "Cada llamada se ejecuta como una solicitud web, así que los trabajos se procesan durante un máximo de 25 segundos por llamada. Si tu alojamiento ofrece tareas cron, la opción del panel de alojamiento es más fiable."
 
@@ -8974,7 +8979,7 @@ msgid "No PDF renderer is available: install the Imagick extension, Ghostscript 
 msgstr "No hay ningún renderizador de PDF disponible: instala la extensión Imagick, Ghostscript o Poppler (pdftoppm)."
 
 #. translators: 1: PHP version such as 8.4, 2: environment variable name
-#: src/Core/Process/PhpCli.php:132
+#: src/Core/Process/PhpCli.php:107
 #, php-format
 msgid "No PHP %1$s command-line binary was found. Set %2$s in .env to its full path, e.g. the path \"which php\" prints over SSH."
 msgstr "No se encontró ningún binario de línea de comandos de PHP %1$s. Define %2$s en .env con su ruta completa, por ejemplo la que muestra «which php» por SSH."
@@ -9881,7 +9886,7 @@ msgstr "Abre este enlace en otro navegador para usar el sitio mientras los visit
 msgid "Open your hosting control panel’s %1$sFile Manager%2$s, or connect with your FTP client."
 msgstr "Abre el %1$sAdministrador de archivos%2$s del panel de control de tu alojamiento o conéctate con tu cliente FTP."
 
-#: src/Background/BackgroundSetup.php:384
+#: src/Background/BackgroundSetup.php:385
 msgid "Open your hosting panel's cron jobs"
 msgstr "Abre las tareas cron de tu panel de alojamiento"
 
@@ -9971,7 +9976,7 @@ msgstr "O %1$sabre la aplicación de autenticación%2$s en este dispositivo."
 msgid "Or install it for every user of this machine (asks for your password):"
 msgstr "O instálelo para todos los usuarios de este equipo (pide su contraseña):"
 
-#: src/Background/BackgroundSetup.php:348
+#: src/Background/BackgroundSetup.php:349
 msgid "Or supervisord: /etc/supervisor/conf.d/smliser-worker.conf"
 msgstr "O supervisord: /etc/supervisor/conf.d/smliser-worker.conf"
 
@@ -10105,7 +10110,7 @@ msgid "PHP cannot connect to any supported database. Enable one of these extensi
 msgstr "PHP no puede conectarse a ninguna base de datos compatible. Habilite una de estas extensiones: mysqli (MySQL / MariaDB), pdo_pgsql (PostgreSQL) o sqlite3 (SQLite)."
 
 #. translators: %s: comma-separated PHP function names
-#: src/Core/Process/PhpCli.php:120
+#: src/Core/Process/PhpCli.php:113
 #, php-format
 msgid "PHP cannot start programs on this server: enable %s in php.ini (disable_functions)."
 msgstr "PHP no puede iniciar programas en este servidor: habilita %s en php.ini (disable_functions)."
@@ -10800,7 +10805,7 @@ msgstr "Problemas encontrados en los archivos guardados de la app. Nunca bloquea
 msgid "Process queue"
 msgstr "Procesar cola"
 
-#: src/Background/BackgroundSetup.php:450
+#: src/Background/BackgroundSetup.php:451
 msgid "Process queued jobs"
 msgstr "Procesar trabajos en cola"
 
@@ -10829,7 +10834,7 @@ msgstr "Producción"
 msgid "Profile"
 msgstr "Perfil"
 
-#: src/Core/Process/Process.php:148
+#: src/Core/Process/Process.php:120
 msgid "Programs cannot be started from this PHP (proc_open is unavailable)."
 msgstr "Este PHP no puede iniciar programas (proc_open no está disponible)."
 
@@ -11859,7 +11864,7 @@ msgstr "Ejecuta `smliser update finish` desde la consola: aplica las migraciones
 msgid "Run again"
 msgstr "Volver a ejecutar"
 
-#: src/Background/BackgroundSetup.php:445 templates/admin/contents/system/index.php:45
+#: src/Background/BackgroundSetup.php:446 templates/admin/contents/system/index.php:45
 msgid "Run due tasks"
 msgstr "Ejecutar tareas pendientes"
 
@@ -11885,7 +11890,7 @@ msgstr "Iniciar configuración"
 msgid "Run the checks again. If this keeps failing, check the server error log."
 msgstr "Vuelve a ejecutar las comprobaciones. Si sigue fallando, revisa el registro de errores del servidor."
 
-#: src/Background/BackgroundSetup.php:316
+#: src/Background/BackgroundSetup.php:317
 msgid "Run the scheduler every minute"
 msgstr "Ejecutar el programador cada minuto"
 
@@ -12186,7 +12191,7 @@ msgstr "Escanea este código QR con tu aplicación de autenticación"
 msgid "Scan this code with your authenticator app."
 msgstr "Escanea este código con tu aplicación de autenticación."
 
-#: src/Background/BackgroundSetup.php:389 src/Background/BackgroundSetup.php:424
+#: src/Background/BackgroundSetup.php:390 src/Background/BackgroundSetup.php:425
 msgid "Schedule"
 msgstr "Programación"
 
@@ -12340,7 +12345,7 @@ msgstr "Actualización de seguridad disponible: %s"
 msgid "Security update: %s %s is available"
 msgstr "Actualización de seguridad: %s %s está disponible"
 
-#: src/Background/BackgroundSetup.php:456
+#: src/Background/BackgroundSetup.php:457
 msgid "Security updates cannot install themselves in this mode."
 msgstr "Las actualizaciones de seguridad no pueden instalarse solas en este modo."
 
@@ -14050,7 +14055,7 @@ msgstr "No se pudo dibujar el PDF. %s"
 msgid "The PDF does not exist."
 msgstr "El PDF no existe."
 
-#: src/Background/BackgroundSetup.php:482
+#: src/Background/BackgroundSetup.php:494
 #, php-format
 msgid "The PHP %s command-line binary could not be located from here, so the commands use \"php\". If \"php -v\" on this server shows another version, replace it with the path your host gives for PHP %s (for example /usr/local/bin/ea-php%d%d on cPanel)."
 msgstr "No se encontró desde aquí el binario de línea de comandos de PHP %s, así que los comandos usan «php». Si «php -v» en este servidor muestra otra versión, sustitúyelo por la ruta que tu alojamiento indique para PHP %s (por ejemplo, /usr/local/bin/ea-php%d%d en cPanel)."
@@ -14137,7 +14142,7 @@ msgstr "Falló la negociación TLS con el servidor SMTP: %s"
 msgid "The URL must return a valid JSON response. CORS must be enabled on the server."
 msgstr "La URL debe devolver una respuesta JSON válida. CORS debe estar habilitado en el servidor."
 
-#: src/Background/BackgroundSetup.php:430
+#: src/Background/BackgroundSetup.php:431
 msgid "The URL needs no secret: every caller gets the same empty answer, and it only ever runs work that is already due."
 msgstr "La URL no necesita secreto: todos los que la llaman reciben la misma respuesta vacía y solo ejecuta trabajo que ya está pendiente."
 
@@ -15765,7 +15770,7 @@ msgstr "El nivel de precio se ha guardado."
 msgid "The pricing tier of this request was deleted, so no license can be issued from it. Reject the request instead."
 msgstr "Se eliminó el nivel de precios de esta solicitud, así que no se puede emitir ninguna licencia a partir de él. Rechaza la solicitud."
 
-#: src/Core/Process/Process.php:155
+#: src/Core/Process/Process.php:127
 #, php-format
 msgid "The program \"%s\" could not be started."
 msgstr "No se pudo iniciar el programa «%s»."
@@ -20039,7 +20044,7 @@ msgstr "ejecuta `theme publish`"
 msgid "select all"
 msgstr "seleccionar todo"
 
-#: src/Background/BackgroundSetup.php:321
+#: src/Background/BackgroundSetup.php:322
 msgid "systemd: /etc/systemd/system/smliser-worker.service"
 msgstr "systemd: /etc/systemd/system/smliser-worker.service"
 

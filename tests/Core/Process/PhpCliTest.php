@@ -9,6 +9,9 @@ namespace SmartLicenseServer\Tests\Core\Process;
 
 use PHPUnit\Framework\TestCase;
 use SmartLicenseServer\Core\Process\PhpCli;
+use SmartLicenseServer\Core\Process\PHPBinary;
+use SmartLicenseServer\Core\Process\PHPBinaryLookup;
+use SmartLicenseServer\Core\Process\PHPWeb;
 use SmartLicenseServer\Core\Process\Process;
 
 final class PhpCliTest extends TestCase {
@@ -103,5 +106,43 @@ final class PhpCliTest extends TestCase {
 		$this->assertNull( PhpCli::find() );
 		$this->assertStringContainsString( PhpCli::ENV_KEY, (string) PhpCli::failure_reason() );
 		$this->assertStringContainsString( '/bin/true', (string) PhpCli::failure_reason() );
+	}
+
+	public function test_facade_selects_cli_in_cli_sapi_and_exposes_status() : void {
+		if ( ! Process::can_run() ) {
+			$this->markTestSkipped( 'proc_open is not available.' );
+		}
+
+		PHPBinary::reset();
+
+		$this->assertSame( PHP_BINARY, PHPBinary::cli() );
+		$this->assertSame( PHPBinaryLookup::STATUS_VERIFIED, PHPBinary::status() );
+		$this->assertSame( PHPBinary::cli(), PhpCli::find() );
+	}
+
+	public function test_web_lookup_identifies_php_binary_without_cli_verification() : void {
+		PHPBinary::reset();
+
+		$found = PHPWeb::find();
+
+		$this->assertNotNull( $found );
+		$this->assertSame( PHPBinaryLookup::STATUS_UNVERIFIED, PHPWeb::status() );
+		$this->assertNotSame( 'cli', PHPWeb::find() );
+	}
+
+	public function test_cached_lookup_can_be_reset() : void {
+		PHPBinary::reset();
+
+		$_ENV[ PhpCli::ENV_KEY ] = PHP_BINARY;
+		$this->assertNotNull( PhpCli::find() );
+
+		PhpCli::reset();
+		$_ENV[ PhpCli::ENV_KEY ] = '/bin/true';
+
+		if ( Process::can_run() ) {
+			$this->assertNull( PhpCli::find() );
+		} else {
+			$this->assertNull( PhpCli::find() );
+		}
 	}
 }

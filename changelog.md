@@ -30,6 +30,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Changed
 
+- **PHP CLI discovery works in web runtimes with process functions disabled.** The server now separates PHP CLI lookup from web-runtime identification, keeps executable resolution on the filesystem, and distinguishes verified, unverified and missing PHP binaries. Background cron and worker commands explicitly request the CLI executable.
 - **Smaller downloads.** The release archive leaves out what an installation never uses: the translation source files (`.po`, `.mo`, `.pot`; the app reads the compiled `.l10n.php` catalogs), the older icon-font formats (every supported browser loads `woff2`), and the tests, documentation and version-control folders of the bundled libraries. The archive is roughly a third smaller, which helps on slow connections and hosts with upload limits.
 - **Built-in roles now take their permissions from the application, not the database.** Their permissions are defined in the code and read from there on every request, so every installation gets the corrected roles with the update, and no stored copy can fall out of step. Only custom roles keep their permissions in the database. The built-in roles stay locked in the role editor, as before.
 - **The app loads every extension class.** An extension that registers a class loader of its own is left out of the request, with the reason logged. One that still loads its own `vendor/autoload.php` keeps working: its class loader is removed after the extension registers, and a notice is logged.

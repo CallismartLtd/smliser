@@ -138,6 +138,7 @@ return [
 		'%s hour ago' => '%s 小时前',
 		'%s in the last 30 days' => '最近 30 天 %s',
 		'%s invited %s to join %s as %s. The invitation is valid until %s.' => '%s 邀请 %s 以 %s 身份加入 %s。邀请有效期至 %s。',
+		'%s is a located PHP %s command-line candidate, but it could not be runtime-verified from this web process. Confirm that it starts with the CLI SAPI and PHP %s before using it.' => '%s 是已找到的 PHP %s 命令行候选文件，但无法在此 Web 进程中进行运行时验证。使用前请确认它以 CLI SAPI 和 PHP %s 启动。',
 		'%s is a paid module. Enter the license key and service ID you received with your purchase.' => '%s 是付费模块。请输入购买时获得的许可证密钥和服务 ID。',
 		'%s is already a member of %s.' => '%s 已是 %s 的成员。',
 		'%s is being restored. Please try again in a few minutes.' => '%s 正在恢复。请几分钟后再试。',

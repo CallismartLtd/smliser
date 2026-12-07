@@ -70,21 +70,26 @@ final class Process {
 	 * The path of the first program found by one of the names.
 	 *
 	 * Searches PATH, then COMMON_DIRS. On Windows a name is also tried with
-	 * ".exe". Under open_basedir the file checks fail even for programs that
-	 * exist, so "which" (which open_basedir does not limit) is asked instead.
+	 * ".exe". It uses filesystem checks only and never needs a spawned process.
 	 *
 	 * @param string ...$names Program names, most preferred first, e.g. "gs".
 	 * @return string|null Null when none is found or programs cannot be run.
 	 */
 	public static function find_executable( string ...$names ) : ?string {
-		if ( ! self::can_run() ) {
-			return null;
-		}
-
 		$path = (string) ( getenv( 'PATH' ) ?: ( $_SERVER['PATH'] ?? '' ) );
 		$dirs = array_unique( array_filter( array_merge( explode( PATH_SEPARATOR, $path ), self::COMMON_DIRS ) ) );
 
 		foreach ( $names as $name ) {
+			if ( str_contains( $name, '/' ) || str_contains( $name, '\\' ) ) {
+				foreach ( '\\' === DIRECTORY_SEPARATOR ? [ $name . '.exe', $name ] : [ $name ] as $file ) {
+					if ( @is_file( $file ) && @is_executable( $file ) ) {
+						return $file;
+					}
+				}
+
+				continue;
+			}
+
 			foreach ( $dirs as $dir ) {
 				foreach ( '\\' === DIRECTORY_SEPARATOR ? [ $name . '.exe', $name ] : [ $name ] as $file ) {
 					$candidate = rtrim( $dir, '/\\' ) . DIRECTORY_SEPARATOR . $file;
@@ -94,39 +99,6 @@ final class Process {
 					}
 				}
 			}
-		}
-
-		if ( '' !== (string) ini_get( 'open_basedir' ) && '\\' !== DIRECTORY_SEPARATOR ) {
-			foreach ( $names as $name ) {
-				$found = self::which( $name, $dirs );
-
-				if ( null !== $found ) {
-					return $found;
-				}
-			}
-		}
-
-		return null;
-	}
-
-	/**
-	 * Ask "which" for a program's path, searching the given directories.
-	 *
-	 * @param string   $name Program name.
-	 * @param string[] $dirs Directories to search.
-	 * @return string|null
-	 */
-	private static function which( string $name, array $dirs ) : ?string {
-		if ( 1 !== preg_match( '/^[A-Za-z0-9._+-]+$/', $name ) ) {
-			return null;
-		}
-
-		// env sets PATH for "which" (FPM's own PATH is often empty) and finds it there.
-		$result = self::run( [ '/usr/bin/env', 'PATH=' . implode( ':', $dirs ), 'which', $name ], 5 );
-		$found  = trim( strtok( $result['output'], "\n" ) ?: '' );
-
-		if ( 0 === $result['exit_code'] && str_starts_with( $found, '/' ) ) {
-			return $found;
 		}
 
 		return null;

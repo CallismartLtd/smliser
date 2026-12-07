@@ -59,4 +59,29 @@ final class ProcessTest extends TestCase {
 	public function test_nothing_is_missing_here() : void {
 		$this->assertSame( [], Process::missing_functions() );
 	}
+
+	public function test_disabled_proc_open_is_detected_in_a_subprocess() : void {
+		$result = Process::run( [
+			PHP_BINARY,
+			'-d',
+			'disable_functions=proc_open',
+			'-r',
+			'require "vendor/autoload.php"; echo implode(",", SmartLicenseServer\\Core\\Process\\Process::missing_functions());',
+		], 10 );
+
+		$this->assertSame( 'proc_open', $result['output'] );
+		$this->assertFalse( Process::can_run() && str_contains( $result['output'], 'proc_open' ) && 'proc_open' === ini_get( 'disable_functions' ) );
+	}
+
+	public function test_run_is_safe_when_proc_open_is_disabled_in_a_subprocess() : void {
+		$result = Process::run( [
+			PHP_BINARY,
+			'-d',
+			'disable_functions=proc_open',
+			'-r',
+			'function smliser__($text){return $text;} require "vendor/autoload.php"; $r=SmartLicenseServer\\Core\\Process\\Process::run(["/bin/true"]); echo $r["exit_code"]."|".$r["error"];',
+		], 10 );
+
+		$this->assertStringStartsWith( '-1|', $result['output'] );
+	}
 }

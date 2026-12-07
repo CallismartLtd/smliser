@@ -12,7 +12,7 @@ namespace SmartLicenseServer\Background;
 
 use Callismart\Background\BackgroundStatus;
 use SmartLicenseServer\Core\URL;
-use SmartLicenseServer\Core\Process\PhpCli;
+use SmartLicenseServer\Core\Process\PHPBinary;
 
 /**
  * How background work can run on this server, which way it runs now, and
@@ -274,16 +274,17 @@ final class BackgroundSetup {
 	/**
 	 * What the generated configuration is based on.
 	 *
-	 * @return array{root: string, php: string, php_found: bool, user: ?string, group: ?string, cron_url: ?string}
+	 * @return array{root: string, php: string, php_found: bool, php_status: string, user: ?string, group: ?string, cron_url: ?string}
 	 */
 	public function environment() : array {
-		$php     = PhpCli::find();
+		$php     = PHPBinary::cli();
 		$process = $this->process_user();
 
 		return [
 			'root'      => $this->root_dir(),
 			'php'       => $php ?? 'php',
 			'php_found' => null !== $php,
+			'php_status' => PHPBinary::status(),
 			'user'      => $process['user'],
 			'group'     => $process['group'],
 			'cron_url'  => null === $this->cron_url ? null : (string) $this->cron_url,
@@ -473,8 +474,19 @@ final class BackgroundSetup {
 	private function php_notes( array $env ) : array {
 		$version = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
 
-		if ( $env['php_found'] ) {
+		if ( $env['php_found'] && 'verified' === $env['php_status'] ) {
 			return [ sprintf( smliser__( '%s is the PHP %s command-line binary on this server, the same version this site runs on.' ), $env['php'], $version ) ];
+		}
+
+		if ( $env['php_found'] && 'unverified' === $env['php_status'] ) {
+			return [
+				sprintf(
+					smliser__( '%s is a located PHP %s command-line candidate, but it could not be runtime-verified from this web process. Confirm that it starts with the CLI SAPI and PHP %s before using it.' ),
+					$env['php'],
+					$version,
+					$version
+				),
+			];
 		}
 
 		$notes = [
@@ -487,7 +499,7 @@ final class BackgroundSetup {
 			),
 		];
 
-		$reason = PhpCli::failure_reason();
+		$reason = PHPBinary::failure_reason();
 
 		if ( null !== $reason ) {
 			$notes[] = $reason;

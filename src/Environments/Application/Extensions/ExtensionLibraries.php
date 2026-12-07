@@ -77,7 +77,7 @@ final class ExtensionLibraries {
 	 * @return self
 	 */
 	public static function from_runtime( FileSystem $fs ) : self {
-		return new self( $fs, new ComposerCoreLibraries(), rtrim( \SMLISER_CACHE_DIR, '/\\' ) . '/' . self::CACHE_FOLDER );
+		return new self( $fs, new ComposerCoreLibraries( $fs ), rtrim( \SMLISER_CACHE_DIR, '/\\' ) . '/' . self::CACHE_FOLDER );
 	}
 
 	/*
@@ -502,7 +502,7 @@ final class ExtensionLibraries {
 					foreach ( (array) $dirs as $dir ) {
 						$path = $this->inside( $base, (string) $dir, $slug );
 
-						if ( is_dir( $path ) ) {
+						if ( $this->fs->is_dir( $path ) ) {
 							$generator->scanPaths( $path, $excluded, $type, (string) $prefix );
 						}
 					}
@@ -512,7 +512,7 @@ final class ExtensionLibraries {
 			foreach ( (array) ( $autoload['classmap'] ?? [] ) as $entry ) {
 				$path = $this->inside( $base, (string) $entry, $slug );
 
-				if ( is_dir( $path ) || is_file( $path ) ) {
+				if ( $this->fs->exists( $path ) ) {
 					$generator->scanPaths( $path, $excluded );
 				}
 			}

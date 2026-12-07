@@ -14,6 +14,7 @@ use Composer\Autoload\ClassLoader;
 use Composer\InstalledVersions;
 use Composer\Semver\VersionParser;
 use SmartLicenseServer\Autoloader;
+use SmartLicenseServer\FileSystem\FileSystem;
 use Throwable;
 
 /**
@@ -31,9 +32,10 @@ final class ComposerCoreLibraries implements CoreLibraries {
 	/**
 	 * Constructor.
 	 *
+	 * @param FileSystem       $fs     Filesystem API.
 	 * @param ClassLoader|null $loader The app's class loader; Autoloader's when null.
 	 */
-	public function __construct( private ?ClassLoader $loader = null ) {}
+	public function __construct( private FileSystem $fs, private ?ClassLoader $loader = null ) {}
 
 	/**
 	 * {@inheritdoc}
@@ -119,7 +121,7 @@ final class ComposerCoreLibraries implements CoreLibraries {
 	public function fingerprint() : string {
 		$vendor = $this->vendor_dir();
 		$file   = null === $vendor ? '' : $vendor . '/composer/installed.php';
-		$stamp  = '' !== $file && is_file( $file ) ? (string) filemtime( $file ) . ':' . (string) filesize( $file ) : '';
+		$stamp  = '' !== $file && $this->fs->is_file( $file ) ? (string) $this->fs->filemtime( $file ) . ':' . (string) $this->fs->filesize( $file ) : '';
 
 		return $file . '|' . $stamp;
 	}

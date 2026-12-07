@@ -410,7 +410,7 @@ final class ExtensionLibrariesTest extends TestCase {
 	public function test_the_apps_libraries_are_read_from_its_composer_installation() : void {
 		Autoloader::composer() ?? $this->markTestSkipped( 'Composer\'s class loader is not available.' );
 
-		$core = new ComposerCoreLibraries();
+		$core = new ComposerCoreLibraries( $this->fs );
 
 		$this->assertNotNull( $core->version( 'psr/log' ) );
 		$this->assertTrue( $core->satisfies( 'psr/log', '>=1.0' ) );

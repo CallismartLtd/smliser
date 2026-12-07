@@ -25,6 +25,20 @@ class Autoloader {
 	private static ?ClassLoader $composer = null;
 
 	/**
+	 * Namespaces added at runtime (extensions), prefix => directories.
+	 *
+	 * @var array<string, string[]>
+	 */
+	private static array $runtime_namespaces = [];
+
+	/**
+	 * Classes added at runtime (extension libraries), class => file.
+	 *
+	 * @var array<string, string>
+	 */
+	private static array $runtime_classes = [];
+
+	/**
 	 * Function directories to autoload
 	 * 
 	 * @var array
@@ -82,6 +96,8 @@ class Autoloader {
 
 		$base_dir = rtrim( $base_dir, '/\\' );
 
+		static::$runtime_namespaces[ $namespace ][] = $base_dir;
+
 		if ( ! in_array( $base_dir, $composer->getPrefixesPsr4()[ $namespace ] ?? [], true ) ) {
 			$composer->addPsr4( $namespace, $base_dir );
 		}
@@ -104,7 +120,26 @@ class Autoloader {
 
 		if ( [] !== $class_map ) {
 			static::$composer->addClassMap( $class_map );
+			static::$runtime_classes = array_merge( static::$runtime_classes, $class_map );
 		}
+	}
+
+	/**
+	 * The namespaces added with add_namespace(): not the core's own.
+	 *
+	 * @return array<string, string[]> Prefix => directories.
+	 */
+	public static function runtime_namespaces() : array {
+		return static::$runtime_namespaces;
+	}
+
+	/**
+	 * The classes added with add_class_map(): not the core's own.
+	 *
+	 * @return array<string, string> Class => file.
+	 */
+	public static function runtime_classes() : array {
+		return static::$runtime_classes;
 	}
 
 	/**

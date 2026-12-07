@@ -82,8 +82,9 @@ final class ComposerCoreLibraries implements CoreLibraries {
 	 */
 	public function has_class( string $class ) : bool {
 		$loader = $this->loader();
+		$file   = null === $loader ? false : $loader->findFile( $class );
 
-		return null !== $loader && false !== $loader->findFile( $class );
+		return false !== $file && ! $this->added_at_runtime( $file );
 	}
 
 	/**
@@ -98,16 +99,26 @@ final class ComposerCoreLibraries implements CoreLibraries {
 
 		$lower = strtolower( $prefix );
 
-		foreach ( array_keys( $loader->getPrefixesPsr4() ) as $namespace ) {
+		$runtime_namespaces = Autoloader::runtime_namespaces();
+		$runtime_classes    = Autoloader::runtime_classes();
+
+		foreach ( $loader->getPrefixesPsr4() as $namespace => $dirs ) {
 			$other = strtolower( $namespace );
 
-			if ( str_starts_with( $lower, $other ) || str_starts_with( $other, $lower ) ) {
-				return $namespace;
+			if ( ! str_starts_with( $lower, $other ) && ! str_starts_with( $other, $lower ) ) {
+				continue;
 			}
+
+			// A namespace an extension added in this process is not the app's.
+			if ( [] === array_diff( array_map( static fn ( string $dir ) : string => rtrim( $dir, '/\\' ), $dirs ), $runtime_namespaces[ $namespace ] ?? [] ) ) {
+				continue;
+			}
+
+			return $namespace;
 		}
 
-		foreach ( array_keys( $loader->getClassMap() ) as $class ) {
-			if ( str_starts_with( strtolower( $class ), $lower ) ) {
+		foreach ( $loader->getClassMap() as $class => $file ) {
+			if ( str_starts_with( strtolower( $class ), $lower ) && ( $runtime_classes[ $class ] ?? null ) !== $file ) {
 				return substr( $class, 0, strlen( $prefix ) );
 			}
 		}
@@ -133,6 +144,34 @@ final class ComposerCoreLibraries implements CoreLibraries {
 	 */
 	private function loader() : ?ClassLoader {
 		return $this->loader ?? Autoloader::composer();
+	}
+
+	/**
+	 * Whether a class file comes from what extensions added in this process
+	 * (their class map or namespaces), not from the app.
+	 *
+	 * Installing, updating and enabling an extension run after the enabled
+	 * extensions loaded, so the app's class loader holds their classes too.
+	 *
+	 * @param string $file
+	 * @return bool
+	 */
+	private function added_at_runtime( string $file ) : bool {
+		if ( in_array( $file, Autoloader::runtime_classes(), true ) ) {
+			return true;
+		}
+
+		$file = ExtensionVendor::normalize_path( $file );
+
+		foreach ( Autoloader::runtime_namespaces() as $dirs ) {
+			foreach ( $dirs as $dir ) {
+				if ( str_starts_with( $file, ExtensionVendor::normalize_path( $dir ) . '/' ) ) {
+					return true;
+				}
+			}
+		}
+
+		return false;
 	}
 
 	/**

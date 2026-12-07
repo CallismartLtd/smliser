@@ -49,12 +49,14 @@ final class ExtensionManager implements ModuleManager {
 	 * @param string     $installed_dir Absolute path of the installed extensions folder.
 	 * @param string     $enabled_file  Absolute path of the file recording the enabled extensions.
 	 * @param string     $app_version   The running app version.
+	 * @param ExtensionLibraries|null $libraries The extensions' libraries; null skips checking them (tests).
 	 */
 	public function __construct(
 		private FileSystem $fs,
 		private string $installed_dir,
 		private string $enabled_file,
-		private string $app_version
+		private string $app_version,
+		private ?ExtensionLibraries $libraries = null
 	) {
 		$this->installed_dir = rtrim( $installed_dir, '/\\' );
 	}
@@ -70,7 +72,8 @@ final class ExtensionManager implements ModuleManager {
 			$fs,
 			rtrim( \SMLISER_STORAGE_DIR, '/\\' ) . '/extensions',
 			rtrim( \SMLISER_STORAGE_DIR, '/\\' ) . '/extensions.json',
-			\SMLISER_VER
+			\SMLISER_VER,
+			ExtensionLibraries::from_runtime( $fs )
 		);
 	}
 
@@ -112,11 +115,21 @@ final class ExtensionManager implements ModuleManager {
 	 *                                                                  left-out slug was left out.
 	 */
 	public function resolve() : array {
+		return $this->resolve_slugs( $this->enabled_slugs() );
+	}
+
+	/**
+	 * Resolve a list of slugs as if they were the enabled list (see resolve()).
+	 *
+	 * @param string[] $slugs In the order they were enabled.
+	 * @return array{load: Extension[], skipped: array<string, string>}
+	 */
+	public function resolve_slugs( array $slugs ) : array {
 		$skipped    = [];
 		$candidates = [];
 		$namespaces = [];
 
-		foreach ( $this->enabled_slugs() as $slug ) {
+		foreach ( $slugs as $slug ) {
 			try {
 				$extension = $this->find( $slug );
 
@@ -186,6 +199,29 @@ final class ExtensionManager implements ModuleManager {
 			'load'    => $load,
 			'skipped' => $skipped,
 		];
+	}
+
+	/**
+	 * The enabled extensions that do not load, and why.
+	 *
+	 * What resolve() leaves out, and the extensions whose libraries cannot
+	 * load (ExtensionLibraries), e.g. after an app update.
+	 *
+	 * @return array<string, string> Slug => reason.
+	 */
+	public function not_loading() : array {
+		$resolved = $this->resolve();
+		$skipped  = $resolved['skipped'];
+
+		if ( null === $this->libraries || [] === $resolved['load'] ) {
+			return $skipped;
+		}
+
+		try {
+			return $skipped + $this->libraries->map( $resolved['load'] )->rejected;
+		} catch ( \Throwable ) {
+			return $skipped;
+		}
 	}
 
 	/*
@@ -318,8 +354,9 @@ final class ExtensionManager implements ModuleManager {
 	 * Enable an extension: it loads from the next request on.
 	 *
 	 * The extension must load, support this app version, have every
-	 * extension it depends on enabled already, and not share a namespace
-	 * with an enabled extension. Enabling an enabled extension changes
+	 * extension it depends on enabled already, not share a namespace with an
+	 * enabled extension, and its libraries must load beside the app's and
+	 * the enabled extensions' (ExtensionLibraries). Enabling an enabled extension changes
 	 * nothing.
 	 *
 	 * @param string $slug
@@ -357,6 +394,16 @@ final class ExtensionManager implements ModuleManager {
 			if ( 0 === strcasecmp( $other_extension->namespace, $extension->namespace ) ) {
 				throw new ExtensionException( sprintf( smliser__( 'The namespace "%s" of the extension "%s" is already used by the enabled extension "%s".' ), $extension->namespace, $slug, $other ) );
 			}
+		}
+
+		if ( null !== $this->libraries ) {
+			$order = $this->resolve_slugs( in_array( $slug, $enabled, true ) ? $enabled : [ ...$enabled, $slug ] );
+
+			if ( isset( $order['skipped'][ $slug ] ) ) {
+				throw new ExtensionException( $order['skipped'][ $slug ] );
+			}
+
+			$this->libraries->check( $order['load'], $slug );
 		}
 
 		if ( ! in_array( $slug, $enabled, true ) ) {
@@ -405,6 +452,15 @@ final class ExtensionManager implements ModuleManager {
 		if ( ! $this->fs->put_contents( $this->enabled_file, $record . "\n" ) ) {
 			throw new ExtensionException( sprintf( smliser__( 'Could not write %s; check the permissions of the storage folder.' ), $this->enabled_file ) );
 		}
+	}
+
+	/**
+	 * The extensions' libraries, or null when they are not checked.
+	 *
+	 * @return ExtensionLibraries|null
+	 */
+	public function libraries() : ?ExtensionLibraries {
+		return $this->libraries;
 	}
 
 	/*

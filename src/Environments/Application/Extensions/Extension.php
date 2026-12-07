@@ -22,6 +22,9 @@ use SmartLicenseServer\FileSystem\FileSystem;
  *                    The folder can be renamed with "source".
  *   assets/          Optional. Public assets (CSS, JS, images), published in
  *                    public/extensions/<slug>. No PHP in it.
+ *   composer.json    Optional. The libraries it needs and their versions,
+ *   vendor/          built by Composer. The app loads them (ExtensionLibraries);
+ *                    the extension never loads vendor/autoload.php.
  *
  * extension.json:
  *   {

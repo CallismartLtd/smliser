@@ -1114,7 +1114,6 @@ class SystemHealth {
 	private function module_health_checks() : array {
 		$checks = [];
 		$enabled = $this->extensions->enabled_slugs();
-		$resolved = $this->extensions->resolve();
 
 		foreach ( $this->extensions->installed() as $slug => $extension ) {
 			if ( $extension instanceof ExtensionException ) {
@@ -1129,7 +1128,7 @@ class SystemHealth {
 			}
 		}
 
-		foreach ( $resolved['skipped'] as $slug => $reason ) {
+		foreach ( $this->extensions->not_loading() as $slug => $reason ) {
 			$checks[] = $this->make_check(
 				'extension_unavailable_' . Format::slugify( $slug ),
 				sprintf( smliser__( 'Extension Unavailable: %s' ), $slug ),

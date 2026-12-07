@@ -3,7 +3,8 @@
 #   sample-extensions/dist/<slug>-<version>.zip
 #
 # Each ZIP holds one top-level folder named after the extension slug, as the
-# Smart License Server extension installer requires.
+# Smart License Server extension installer requires. An extension with a
+# composer.json gets its vendor/ folder installed first (Composer required).
 set -euo pipefail
 
 cd "$(dirname "$0")"
@@ -19,12 +20,17 @@ for manifest in */extension.json; do
 		exit 1
 	fi
 
-	for file in $(find "$dir" -name '*.php'); do
+	# Libraries: install them with Composer, without development packages.
+	if [ -f "$dir/composer.json" ]; then
+		composer install --working-dir="$dir" --no-dev --prefer-dist --no-interaction --quiet
+	fi
+
+	for file in $(find "$dir" -name '*.php' -not -path '*/vendor/*'); do
 		php -l "$file" > /dev/null
 	done
 
 	out="dist/${slug}-${version}.zip"
 	rm -f "./${out:?}"
-	zip -qr "$out" "$dir" -x '*.DS_Store'
+	zip -qr "$out" "$dir" -x '*.DS_Store' -x '*/.git/*'
 	echo "Built sample-extensions/$out"
 done

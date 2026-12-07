@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-07 04:16+0000\n"
+"POT-Creation-Date: 2026-12-07 08:15+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Português (Brasil)\n"
 "Language: pt_BR\n"
@@ -4171,7 +4171,7 @@ msgstr "Não foi possível verificar uma instalação existente: "
 msgid "Could not write %s."
 msgstr "Não foi possível gravar %s."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:406 src/Environments/Application/Theming/ThemeManager.php:300 src/Environments/Application/Theming/ThemeManager.php:319
+#: src/Environments/Application/Extensions/ExtensionManager.php:430 src/Environments/Application/Theming/ThemeManager.php:300 src/Environments/Application/Theming/ThemeManager.php:319
 #, php-format
 msgid "Could not write %s; check the permissions of the storage folder."
 msgstr "Não foi possível gravar %s; verifique as permissões da pasta de armazenamento."
@@ -5563,7 +5563,7 @@ msgstr "Ativar após a instalação"
 msgid "Enable the PHP extension this adapter requires, or select a different adapter."
 msgstr "Ative a extensão do PHP exigida por este adaptador ou selecione outro adaptador."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:342
+#: src/Environments/Application/Extensions/ExtensionManager.php:356
 #, php-format
 msgid "Enable the extension \"%s\" first: \"%s\" requires it."
 msgstr "Ative primeiro a extensão \"%s\": \"%s\" precisa dela."
@@ -13817,7 +13817,7 @@ msgstr "O cache \"%s\" está em uso; tokens e contadores de força bruta são ma
 msgid "The \"%s\" email template is disabled."
 msgstr "O modelo de e-mail \"%s\" está desativado."
 
-#: src/Environments/Application/Extensions/Extension.php:151
+#: src/Environments/Application/Extensions/Extension.php:154
 #, php-format
 msgid "The \"%s\" of the extension \"%s\" must be a string."
 msgstr "O valor \"%s\" da extensão \"%s\" deve ser um texto."
@@ -13849,12 +13849,12 @@ msgstr "O modelo \"Convite da organização\" está desativado."
 msgid "The \"Verify Email\" template is disabled."
 msgstr "O modelo \"Verificar e-mail\" está desativado."
 
-#: src/Environments/Application/Extensions/Extension.php:177
+#: src/Environments/Application/Extensions/Extension.php:180
 #, php-format
 msgid "The \"depends\" of the extension \"%s\" has an invalid slug."
 msgstr "O campo \"depends\" da extensão \"%s\" tem um slug inválido."
 
-#: src/Environments/Application/Extensions/Extension.php:172
+#: src/Environments/Application/Extensions/Extension.php:175
 #, php-format
 msgid "The \"depends\" of the extension \"%s\" must be a list of extension slugs."
 msgstr "O campo \"depends\" da extensão \"%s\" deve ser uma lista de slugs de extensões."
@@ -13954,12 +13954,12 @@ msgstr "%s de %s \"%s\" %s."
 msgid "The %s of %s \"%s\" could not be listed."
 msgstr "Não foi possível listar %s de %s \"%s\"."
 
-#: src/Environments/Application/Extensions/Extension.php:140
+#: src/Environments/Application/Extensions/Extension.php:143 src/Environments/Application/Extensions/ExtensionVendor.php:179
 #, php-format
 msgid "The %s of the extension \"%s\" is not valid JSON."
 msgstr "%s da extensão \"%s\" não é um JSON válido."
 
-#: src/Environments/Application/Extensions/Extension.php:145
+#: src/Environments/Application/Extensions/Extension.php:148
 #, php-format
 msgid "The %s of the extension \"%s\" needs a \"%s\"."
 msgstr "%s da extensão \"%s\" precisa de \"%s\"."
@@ -14569,6 +14569,12 @@ msgstr "Os checksums não estão assinados por uma chave de versão (aceitos com
 msgid "The checksums file does not list %s."
 msgstr "O arquivo de checksums não lista %s."
 
+#. translators: 1: extension slug, 2: error message
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:523
+#, php-format
+msgid "The classes of the extension \"%1$s\" could not be read: %2$s"
+msgstr "Não foi possível ler as classes da extensão \"%1$s\": %2$s"
+
 #. translators: 1: version of the code on disk, 2: version state.json records
 #: src/Environments/Application/Health/SystemHealth.php:1223
 #, php-format
@@ -14748,27 +14754,74 @@ msgstr "O provedor de e-mail usado para todos os e-mails de sistema enviados. Co
 msgid "The emails this site sends. Turn each one on or off, and open it to preview and customize it."
 msgstr "Os e-mails que este site envia. Ative ou desative cada um e abra-o para visualizar e personalizar."
 
-#: src/Environments/Application/Boot/ExtensionBootstrapper.php:113
+#: src/Environments/Application/Boot/ExtensionBootstrapper.php:126
 #, php-format
 msgid "The entry class \"%s\" of the extension \"%s\" does not implement %s."
 msgstr "A classe de entrada \"%s\" da extensão \"%s\" não implementa %s."
 
-#: src/Environments/Application/Extensions/Extension.php:195
+#: src/Environments/Application/Extensions/Extension.php:198
 #, php-format
 msgid "The entry class \"%s\" of the extension \"%s\" must be a class inside the namespace \"%s\"."
 msgstr "A classe de entrada \"%s\" da extensão \"%s\" deve ser uma classe no namespace \"%s\"."
 
-#: src/Environments/Application/Extensions/Extension.php:213
+#: src/Environments/Application/Extensions/Extension.php:216
 #, php-format
 msgid "The entry class \"%s\" of the extension \"%s\" was not found at %s."
 msgstr "A classe de entrada \"%s\" da extensão \"%s\" não foi encontrada em %s."
 
-#: src/Environments/Application/Extensions/Extension.php:207
+#. translators: 1: extension slug, 2: a path
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:595
+#, php-format
+msgid "The extension \"%1$s\" asks to load the file %2$s, which does not exist."
+msgstr "A extensão \"%1$s\" pede para carregar o arquivo %2$s, que não existe."
+
+#. translators: 1: extension slug, 2: class name, 3: package name or composer.json, 4: another extension's slug
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:474
+#, php-format
+msgid "The extension \"%1$s\" declares the class %2$s (in %3$s), inside the namespace of the extension \"%4$s\"."
+msgstr "A extensão \"%1$s\" declara a classe %2$s (em %3$s) dentro do namespace da extensão \"%4$s\"."
+
+#. translators: 1: extension slug, 2: class name, 3: package name or composer.json
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:460
+#, php-format
+msgid "The extension \"%1$s\" declares the class %2$s (in %3$s), which the app already loads. Prefix the library into the extension's namespace."
+msgstr "A extensão \"%1$s\" declara a classe %2$s (em %3$s), que o app já carrega. Prefixe a biblioteca com o namespace da extensão."
+
+#. translators: 1: extension slug, 2: class name, 3: package name or composer.json, 4: another extension's slug
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:468
+#, php-format
+msgid "The extension \"%1$s\" declares the class %2$s (in %3$s), which the extension \"%4$s\" already loads."
+msgstr "A extensão \"%1$s\" declara a classe %2$s (em %3$s), que a extensão \"%4$s\" já carrega."
+
+#. translators: 1: extension slug, 2: package name, 3: version constraint, e.g. ^8.0, 4: version
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:282
+#, php-format
+msgid "The extension \"%1$s\" needs %2$s %3$s, but the app ships %4$s. Use a version that fits, or prefix the library into the extension's namespace."
+msgstr "A extensão \"%1$s\" precisa de %2$s %3$s, mas o app inclui %4$s. Use uma versão compatível ou prefixe a biblioteca com o namespace da extensão."
+
+#. translators: 1: extension slug, 2: package name, 3: version constraint, e.g. ^8.0, 4: another extension's slug, 5: version
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:286
+#, php-format
+msgid "The extension \"%1$s\" needs %2$s %3$s, but the extension \"%4$s\" already loads %5$s. Use a version that fits, or prefix the library into the extension's namespace."
+msgstr "A extensão \"%1$s\" precisa de %2$s %3$s, mas a extensão \"%4$s\" já carrega %5$s. Use uma versão compatível ou prefixe a biblioteca com o namespace da extensão."
+
+#. translators: 1: extension slug, 2: a path
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:575
+#, php-format
+msgid "The extension \"%1$s\" points its class loading outside its folder: %2$s"
+msgstr "A extensão \"%1$s\" carrega classes de fora da sua pasta: %2$s"
+
+#: src/Environments/Application/Extensions/ExtensionVendor.php:76
+#, php-format
+msgid "The extension \"%s\" has a vendor folder without vendor/composer/installed.json. Build it with Composer 2."
+msgstr "A extensão \"%s\" tem uma pasta vendor sem vendor/composer/installed.json. Gere-a com o Composer 2."
+
+#: src/Environments/Application/Extensions/Extension.php:210
 #, php-format
 msgid "The extension \"%s\" has no \"%s\" source folder."
 msgstr "A extensão \"%s\" não tem a pasta de código-fonte \"%s\"."
 
-#: src/Environments/Application/Extensions/Extension.php:133
+#: src/Environments/Application/Extensions/Extension.php:136
 #, php-format
 msgid "The extension \"%s\" has no %s."
 msgstr "A extensão \"%s\" não tem %s."
@@ -14783,22 +14836,22 @@ msgstr "A extensão \"%s\" já está na versão mais recente."
 msgid "The extension \"%s\" is disabled and stops loading from the next request on."
 msgstr "A extensão \"%s\" está desativada e deixa de ser carregada a partir da próxima requisição."
 
-#: src/Environments/Application/Extensions/ExtensionInstaller.php:123
+#: src/Environments/Application/Extensions/ExtensionInstaller.php:158
 #, php-format
 msgid "The extension \"%s\" is enabled; disable it before removing it."
 msgstr "A extensão \"%s\" está ativada; desative-a antes de removê-la."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:96
+#: src/Environments/Application/Extensions/ExtensionManager.php:99
 #, php-format
 msgid "The extension \"%s\" is not installed."
 msgstr "A extensão \"%s\" não está instalada."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:178
+#: src/Environments/Application/Extensions/ExtensionManager.php:191
 #, php-format
 msgid "The extension \"%s\" is part of, or depends on, a dependency cycle."
 msgstr "A extensão \"%s\" faz parte de um ciclo de dependências ou depende de um."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:389
+#: src/Environments/Application/Extensions/ExtensionManager.php:413
 #, php-format
 msgid "The extension \"%s\" is required by %s; disable that first."
 msgstr "A extensão \"%s\" é exigida por %s; desative essa primeiro."
@@ -14808,12 +14861,17 @@ msgstr "A extensão \"%s\" é exigida por %s; desative essa primeiro."
 msgid "The extension \"%s\" is up to date."
 msgstr "A extensão \"%s\" está atualizada."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:147
+#: src/Environments/Application/Boot/ExtensionBootstrapper.php:244
+#, php-format
+msgid "The extension \"%s\" registered its own class loader. The app loads extension classes and libraries itself; remove it."
+msgstr "A extensão \"%s\" registrou seu próprio carregador de classes. O app carrega as classes e bibliotecas das extensões por conta própria; remova-o."
+
+#: src/Environments/Application/Extensions/ExtensionManager.php:160
 #, php-format
 msgid "The extension \"%s\" requires \"%s\", which is not enabled or cannot be loaded."
 msgstr "A extensão \"%s\" requer \"%s\", que não está ativada ou não pode ser carregada."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:124 src/Environments/Application/Extensions/ExtensionManager.php:335
+#: src/Environments/Application/Extensions/ExtensionManager.php:137 src/Environments/Application/Extensions/ExtensionManager.php:349
 #, php-format
 msgid "The extension \"%s\" requires app version %s or later; this is %s."
 msgstr "A extensão \"%s\" requer a versão %s ou posterior do aplicativo; esta é a %s."
@@ -14827,12 +14885,12 @@ msgstr "A extensão \"%s\" foi removida."
 msgid "The extension for the for this image could not be trusted."
 msgstr "A extensão de arquivo desta imagem não é confiável."
 
-#: src/Environments/Application/Extensions/Extension.php:165
+#: src/Environments/Application/Extensions/Extension.php:168
 #, php-format
 msgid "The extension slug \"%s\" does not match its folder \"%s\"."
 msgstr "O slug da extensão \"%s\" não corresponde à sua pasta \"%s\"."
 
-#: src/Environments/Application/Extensions/Extension.php:161
+#: src/Environments/Application/Extensions/Extension.php:164
 #, php-format
 msgid "The extension slug \"%s\" is invalid: use lowercase letters, digits and hyphens."
 msgstr "O slug da extensão \"%s\" é inválido: use letras minúsculas, dígitos e hífens."
@@ -14995,6 +15053,12 @@ msgstr "A última verificação de atualizações foi em %s; o agendador verific
 #, php-format
 msgid "The last queued %s, at %s, failed."
 msgstr "O último %s enfileirado, em %s, falhou."
+
+#. translators: 1: package name, e.g. guzzlehttp/guzzle, 2: extension slug
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:255
+#, php-format
+msgid "The library %1$s of the extension \"%2$s\" is outside its vendor folder."
+msgstr "A biblioteca %1$s da extensão \"%2$s\" está fora da sua pasta vendor."
 
 #: src/RESTAPI/Handlers/Licenses.php:116 src/RESTAPI/Handlers/Licenses.php:228 src/RESTAPI/Handlers/Licenses.php:314 src/RESTAPI/Handlers/Licenses.php:398
 #: src/RESTAPI/Handlers/Licenses.php:486 src/RESTAPI/Handlers/Licenses.php:599
@@ -15321,22 +15385,34 @@ msgstr "O nome pode ter no máximo %d caracteres."
 msgid "The name of the application"
 msgstr "O nome do aplicativo"
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:130
+#. translators: 1: namespace, 2: extension slug, 3: another extension's slug
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:442
+#, php-format
+msgid "The namespace \"%1$s\" of the extension \"%2$s\" holds classes the extension \"%3$s\" loads."
+msgstr "O namespace \"%1$s\" da extensão \"%2$s\" contém classes que a extensão \"%3$s\" carrega."
+
+#. translators: 1: namespace, 2: extension slug, 3: namespace of the app
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:429
+#, php-format
+msgid "The namespace \"%1$s\" of the extension \"%2$s\" overlaps \"%3$s\", which the app uses."
+msgstr "O namespace \"%1$s\" da extensão \"%2$s\" se sobrepõe a \"%3$s\", usado pelo app."
+
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:436 src/Environments/Application/Extensions/ExtensionManager.php:143
 #, php-format
 msgid "The namespace \"%s\" of the extension \"%s\" is already used by \"%s\"."
 msgstr "O namespace \"%s\" da extensão \"%s\" já é usado por \"%s\"."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:358
+#: src/Environments/Application/Extensions/ExtensionManager.php:372
 #, php-format
 msgid "The namespace \"%s\" of the extension \"%s\" is already used by the enabled extension \"%s\"."
 msgstr "O namespace \"%s\" da extensão \"%s\" já é usado pela extensão ativada \"%s\"."
 
-#: src/Environments/Application/Extensions/Extension.php:187
+#: src/Environments/Application/Extensions/Extension.php:190 src/Environments/Application/Extensions/ExtensionLibraries.php:320
 #, php-format
 msgid "The namespace \"%s\" of the extension \"%s\" is invalid: it must end with a backslash."
 msgstr "O namespace \"%s\" da extensão \"%s\" é inválido: deve terminar com uma barra invertida."
 
-#: src/Environments/Application/Extensions/Extension.php:191
+#: src/Environments/Application/Extensions/Extension.php:194 src/Environments/Application/Extensions/ExtensionLibraries.php:324
 #, php-format
 msgid "The namespace \"%s\" of the extension \"%s\" is reserved by the app."
 msgstr "O namespace \"%s\" da extensão \"%s\" é reservado pelo aplicativo."
@@ -16149,12 +16225,12 @@ msgstr "O slug é o nome público do aplicativo nas URLs de download e de atuali
 msgid "The slug was not changed"
 msgstr "O slug não foi alterado"
 
-#: src/Environments/Application/Extensions/Extension.php:199
+#: src/Environments/Application/Extensions/Extension.php:202
 #, php-format
 msgid "The source folder \"%s\" of the extension \"%s\" is invalid: use a relative folder."
 msgstr "A pasta de código-fonte \"%s\" da extensão \"%s\" é inválida: use uma pasta relativa."
 
-#: src/Environments/Application/Extensions/Extension.php:203
+#: src/Environments/Application/Extensions/Extension.php:206
 #, php-format
 msgid "The source folder of the extension \"%s\" cannot be assets/: assets are published in public/ and must not hold PHP."
 msgstr "A pasta de código-fonte da extensão \"%s\" não pode ser assets/: os recursos são publicados em public/ e não podem conter PHP."
@@ -19891,7 +19967,7 @@ msgstr "public/%s contém arquivos que não foram publicados por este aplicativo
 msgid "public/%s holds files that were not published by this application; they were left in place."
 msgstr "public/%s contém arquivos que não foram publicados por este aplicativo; eles foram mantidos."
 
-#: src/Environments/Application/Extensions/ExtensionInstaller.php:115
+#: src/Environments/Application/Extensions/ExtensionInstaller.php:150
 msgid "publish the assets again"
 msgstr "publique os recursos novamente"
 

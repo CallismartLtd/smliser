@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-07 04:16+0000\n"
+"POT-Creation-Date: 2026-12-07 08:15+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: العربية\n"
 "Language: ar\n"
@@ -4279,7 +4279,7 @@ msgstr "تعذّر التحقق من تثبيت موجود: "
 msgid "Could not write %s."
 msgstr "تعذّرت كتابة %s."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:406 src/Environments/Application/Theming/ThemeManager.php:300 src/Environments/Application/Theming/ThemeManager.php:319
+#: src/Environments/Application/Extensions/ExtensionManager.php:430 src/Environments/Application/Theming/ThemeManager.php:300 src/Environments/Application/Theming/ThemeManager.php:319
 #, php-format
 msgid "Could not write %s; check the permissions of the storage folder."
 msgstr "تعذّرت كتابة %s؛ تحقق من أذونات مجلد التخزين."
@@ -5671,7 +5671,7 @@ msgstr "فعّله بعد التثبيت"
 msgid "Enable the PHP extension this adapter requires, or select a different adapter."
 msgstr "فعّل إضافة PHP التي يحتاجها هذا المحوّل، أو اختر محوّلًا آخر."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:342
+#: src/Environments/Application/Extensions/ExtensionManager.php:356
 #, php-format
 msgid "Enable the extension \"%s\" first: \"%s\" requires it."
 msgstr "فعّل الإضافة «%s» أولًا: «%s» تحتاجها."
@@ -13953,7 +13953,7 @@ msgstr "التخزين المؤقت «%s» قيد الاستخدام؛ تبقى 
 msgid "The \"%s\" email template is disabled."
 msgstr "قالب البريد «%s» معطّل."
 
-#: src/Environments/Application/Extensions/Extension.php:151
+#: src/Environments/Application/Extensions/Extension.php:154
 #, php-format
 msgid "The \"%s\" of the extension \"%s\" must be a string."
 msgstr "يجب أن تكون قيمة «%s» للإضافة «%s» سلسلة نصية."
@@ -13985,12 +13985,12 @@ msgstr "قالب «دعوة المؤسسة» معطّل."
 msgid "The \"Verify Email\" template is disabled."
 msgstr "قالب «التحقق من البريد» معطّل."
 
-#: src/Environments/Application/Extensions/Extension.php:177
+#: src/Environments/Application/Extensions/Extension.php:180
 #, php-format
 msgid "The \"depends\" of the extension \"%s\" has an invalid slug."
 msgstr "يحتوي الحقل «depends» للإضافة «%s» على معرّف غير صالح."
 
-#: src/Environments/Application/Extensions/Extension.php:172
+#: src/Environments/Application/Extensions/Extension.php:175
 #, php-format
 msgid "The \"depends\" of the extension \"%s\" must be a list of extension slugs."
 msgstr "يجب أن يكون الحقل «depends» للإضافة «%s» قائمة بمعرّفات الإضافات."
@@ -14090,12 +14090,12 @@ msgstr "%s لـ %s «%s» %s."
 msgid "The %s of %s \"%s\" could not be listed."
 msgstr "تعذر سرد %s لـ %s «%s»."
 
-#: src/Environments/Application/Extensions/Extension.php:140
+#: src/Environments/Application/Extensions/Extension.php:143 src/Environments/Application/Extensions/ExtensionVendor.php:179
 #, php-format
 msgid "The %s of the extension \"%s\" is not valid JSON."
 msgstr "%s للإضافة «%s» ليس JSON صالحًا."
 
-#: src/Environments/Application/Extensions/Extension.php:145
+#: src/Environments/Application/Extensions/Extension.php:148
 #, php-format
 msgid "The %s of the extension \"%s\" needs a \"%s\"."
 msgstr "يحتاج %s للإضافة «%s» إلى «%s»."
@@ -14705,6 +14705,12 @@ msgstr "المجاميع الاختبارية غير موقّعة بمفتاح �
 msgid "The checksums file does not list %s."
 msgstr "لا يدرج ملف المجاميع الاختبارية %s."
 
+#. translators: 1: extension slug, 2: error message
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:523
+#, php-format
+msgid "The classes of the extension \"%1$s\" could not be read: %2$s"
+msgstr "تعذّرت قراءة أصناف الإضافة «%1$s»: %2$s"
+
 #. translators: 1: version of the code on disk, 2: version state.json records
 #: src/Environments/Application/Health/SystemHealth.php:1223
 #, php-format
@@ -14884,27 +14890,74 @@ msgstr "مزوّد البريد المستخدم لكل رسائل النظام 
 msgid "The emails this site sends. Turn each one on or off, and open it to preview and customize it."
 msgstr "الرسائل التي يرسلها هذا الموقع. فعّل كل رسالة أو أوقفها، وافتحها لمعاينتها وتخصيصها."
 
-#: src/Environments/Application/Boot/ExtensionBootstrapper.php:113
+#: src/Environments/Application/Boot/ExtensionBootstrapper.php:126
 #, php-format
 msgid "The entry class \"%s\" of the extension \"%s\" does not implement %s."
 msgstr "لا تنفّذ فئة الدخول «%s» للإضافة «%s» الواجهة %s."
 
-#: src/Environments/Application/Extensions/Extension.php:195
+#: src/Environments/Application/Extensions/Extension.php:198
 #, php-format
 msgid "The entry class \"%s\" of the extension \"%s\" must be a class inside the namespace \"%s\"."
 msgstr "يجب أن تكون فئة الدخول «%s» للإضافة «%s» فئة داخل مساحة الأسماء «%s»."
 
-#: src/Environments/Application/Extensions/Extension.php:213
+#: src/Environments/Application/Extensions/Extension.php:216
 #, php-format
 msgid "The entry class \"%s\" of the extension \"%s\" was not found at %s."
 msgstr "لم يتم العثور على فئة الدخول «%s» للإضافة «%s» في %s."
 
-#: src/Environments/Application/Extensions/Extension.php:207
+#. translators: 1: extension slug, 2: a path
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:595
+#, php-format
+msgid "The extension \"%1$s\" asks to load the file %2$s, which does not exist."
+msgstr "تطلب الإضافة «%1$s» تحميل الملف %2$s، وهو غير موجود."
+
+#. translators: 1: extension slug, 2: class name, 3: package name or composer.json, 4: another extension's slug
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:474
+#, php-format
+msgid "The extension \"%1$s\" declares the class %2$s (in %3$s), inside the namespace of the extension \"%4$s\"."
+msgstr "تعرّف الإضافة «%1$s» الصنف %2$s (في %3$s) داخل مساحة أسماء الإضافة «%4$s»."
+
+#. translators: 1: extension slug, 2: class name, 3: package name or composer.json
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:460
+#, php-format
+msgid "The extension \"%1$s\" declares the class %2$s (in %3$s), which the app already loads. Prefix the library into the extension's namespace."
+msgstr "تعرّف الإضافة «%1$s» الصنف %2$s (في %3$s)، والتطبيق يحمّله بالفعل. أضف بادئة مساحة أسماء الإضافة إلى المكتبة."
+
+#. translators: 1: extension slug, 2: class name, 3: package name or composer.json, 4: another extension's slug
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:468
+#, php-format
+msgid "The extension \"%1$s\" declares the class %2$s (in %3$s), which the extension \"%4$s\" already loads."
+msgstr "تعرّف الإضافة «%1$s» الصنف %2$s (في %3$s)، والإضافة «%4$s» تحمّله بالفعل."
+
+#. translators: 1: extension slug, 2: package name, 3: version constraint, e.g. ^8.0, 4: version
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:282
+#, php-format
+msgid "The extension \"%1$s\" needs %2$s %3$s, but the app ships %4$s. Use a version that fits, or prefix the library into the extension's namespace."
+msgstr "تحتاج الإضافة «%1$s» إلى %2$s %3$s، لكن التطبيق يوفّر %4$s. استخدم إصدارًا متوافقًا، أو أضف بادئة مساحة أسماء الإضافة إلى المكتبة."
+
+#. translators: 1: extension slug, 2: package name, 3: version constraint, e.g. ^8.0, 4: another extension's slug, 5: version
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:286
+#, php-format
+msgid "The extension \"%1$s\" needs %2$s %3$s, but the extension \"%4$s\" already loads %5$s. Use a version that fits, or prefix the library into the extension's namespace."
+msgstr "تحتاج الإضافة «%1$s» إلى %2$s %3$s، لكن الإضافة «%4$s» تحمّل بالفعل %5$s. استخدم إصدارًا متوافقًا، أو أضف بادئة مساحة أسماء الإضافة إلى المكتبة."
+
+#. translators: 1: extension slug, 2: a path
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:575
+#, php-format
+msgid "The extension \"%1$s\" points its class loading outside its folder: %2$s"
+msgstr "توجّه الإضافة «%1$s» تحميل أصنافها إلى خارج مجلدها: %2$s"
+
+#: src/Environments/Application/Extensions/ExtensionVendor.php:76
+#, php-format
+msgid "The extension \"%s\" has a vendor folder without vendor/composer/installed.json. Build it with Composer 2."
+msgstr "تحتوي الإضافة «%s» على مجلد vendor دون vendor/composer/installed.json. أنشئه باستخدام Composer 2."
+
+#: src/Environments/Application/Extensions/Extension.php:210
 #, php-format
 msgid "The extension \"%s\" has no \"%s\" source folder."
 msgstr "لا تحتوي الإضافة «%s» على مجلد المصدر «%s»."
 
-#: src/Environments/Application/Extensions/Extension.php:133
+#: src/Environments/Application/Extensions/Extension.php:136
 #, php-format
 msgid "The extension \"%s\" has no %s."
 msgstr "لا تحتوي الإضافة «%s» على %s."
@@ -14919,22 +14972,22 @@ msgstr "الإضافة «%s» على أحدث إصدار بالفعل."
 msgid "The extension \"%s\" is disabled and stops loading from the next request on."
 msgstr "الإضافة «%s» معطّلة وتتوقف عن التحميل بدءًا من الطلب التالي."
 
-#: src/Environments/Application/Extensions/ExtensionInstaller.php:123
+#: src/Environments/Application/Extensions/ExtensionInstaller.php:158
 #, php-format
 msgid "The extension \"%s\" is enabled; disable it before removing it."
 msgstr "الإضافة «%s» مفعّلة؛ عطّلها قبل إزالتها."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:96
+#: src/Environments/Application/Extensions/ExtensionManager.php:99
 #, php-format
 msgid "The extension \"%s\" is not installed."
 msgstr "الإضافة «%s» غير مثبتة."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:178
+#: src/Environments/Application/Extensions/ExtensionManager.php:191
 #, php-format
 msgid "The extension \"%s\" is part of, or depends on, a dependency cycle."
 msgstr "الإضافة «%s» جزء من حلقة تبعيات أو تعتمد عليها."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:389
+#: src/Environments/Application/Extensions/ExtensionManager.php:413
 #, php-format
 msgid "The extension \"%s\" is required by %s; disable that first."
 msgstr "الإضافة «%s» مطلوبة من %s؛ عطّل تلك أولًا."
@@ -14944,12 +14997,17 @@ msgstr "الإضافة «%s» مطلوبة من %s؛ عطّل تلك أولًا.
 msgid "The extension \"%s\" is up to date."
 msgstr "الإضافة «%s» محدّثة."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:147
+#: src/Environments/Application/Boot/ExtensionBootstrapper.php:244
+#, php-format
+msgid "The extension \"%s\" registered its own class loader. The app loads extension classes and libraries itself; remove it."
+msgstr "سجّلت الإضافة «%s» محمّل أصناف خاصًا بها. التطبيق يحمّل أصناف الإضافات ومكتباتها بنفسه؛ أزله."
+
+#: src/Environments/Application/Extensions/ExtensionManager.php:160
 #, php-format
 msgid "The extension \"%s\" requires \"%s\", which is not enabled or cannot be loaded."
 msgstr "تتطلب الإضافة «%s» ‏«%s»، وهي غير مفعّلة أو لا يمكن تحميلها."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:124 src/Environments/Application/Extensions/ExtensionManager.php:335
+#: src/Environments/Application/Extensions/ExtensionManager.php:137 src/Environments/Application/Extensions/ExtensionManager.php:349
 #, php-format
 msgid "The extension \"%s\" requires app version %s or later; this is %s."
 msgstr "تتطلب الإضافة «%s» إصدار التطبيق %s أو أحدث؛ والإصدار الحالي %s."
@@ -14963,12 +15021,12 @@ msgstr "تمت إزالة الإضافة «%s»."
 msgid "The extension for the for this image could not be trusted."
 msgstr "لا يمكن الوثوق بامتداد ملف هذه الصورة."
 
-#: src/Environments/Application/Extensions/Extension.php:165
+#: src/Environments/Application/Extensions/Extension.php:168
 #, php-format
 msgid "The extension slug \"%s\" does not match its folder \"%s\"."
 msgstr "معرّف الإضافة «%s» لا يطابق مجلدها «%s»."
 
-#: src/Environments/Application/Extensions/Extension.php:161
+#: src/Environments/Application/Extensions/Extension.php:164
 #, php-format
 msgid "The extension slug \"%s\" is invalid: use lowercase letters, digits and hyphens."
 msgstr "معرّف الإضافة «%s» غير صالح: استخدم أحرفًا صغيرة وأرقامًا وشرطات."
@@ -15131,6 +15189,12 @@ msgstr "كان آخر فحص للتحديثات في %s؛ يفحص المجدو�
 #, php-format
 msgid "The last queued %s, at %s, failed."
 msgstr "فشل آخر %s في قائمة الانتظار، في %s."
+
+#. translators: 1: package name, e.g. guzzlehttp/guzzle, 2: extension slug
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:255
+#, php-format
+msgid "The library %1$s of the extension \"%2$s\" is outside its vendor folder."
+msgstr "المكتبة %1$s للإضافة «%2$s» خارج مجلد vendor الخاص بها."
 
 #: src/RESTAPI/Handlers/Licenses.php:116 src/RESTAPI/Handlers/Licenses.php:228 src/RESTAPI/Handlers/Licenses.php:314 src/RESTAPI/Handlers/Licenses.php:398
 #: src/RESTAPI/Handlers/Licenses.php:486 src/RESTAPI/Handlers/Licenses.php:599
@@ -15461,22 +15525,34 @@ msgstr "يمكن أن يتكون الاسم من %d حرفًا كحد أقصى."
 msgid "The name of the application"
 msgstr "اسم التطبيق"
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:130
+#. translators: 1: namespace, 2: extension slug, 3: another extension's slug
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:442
+#, php-format
+msgid "The namespace \"%1$s\" of the extension \"%2$s\" holds classes the extension \"%3$s\" loads."
+msgstr "مساحة الأسماء «%1$s» للإضافة «%2$s» تحتوي على أصناف تحمّلها الإضافة «%3$s»."
+
+#. translators: 1: namespace, 2: extension slug, 3: namespace of the app
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:429
+#, php-format
+msgid "The namespace \"%1$s\" of the extension \"%2$s\" overlaps \"%3$s\", which the app uses."
+msgstr "مساحة الأسماء «%1$s» للإضافة «%2$s» تتداخل مع «%3$s» التي يستخدمها التطبيق."
+
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:436 src/Environments/Application/Extensions/ExtensionManager.php:143
 #, php-format
 msgid "The namespace \"%s\" of the extension \"%s\" is already used by \"%s\"."
 msgstr "مساحة الأسماء «%s» للإضافة «%s» مستخدمة بالفعل من «%s»."
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:358
+#: src/Environments/Application/Extensions/ExtensionManager.php:372
 #, php-format
 msgid "The namespace \"%s\" of the extension \"%s\" is already used by the enabled extension \"%s\"."
 msgstr "مساحة الأسماء «%s» للإضافة «%s» مستخدمة بالفعل من الإضافة المفعّلة «%s»."
 
-#: src/Environments/Application/Extensions/Extension.php:187
+#: src/Environments/Application/Extensions/Extension.php:190 src/Environments/Application/Extensions/ExtensionLibraries.php:320
 #, php-format
 msgid "The namespace \"%s\" of the extension \"%s\" is invalid: it must end with a backslash."
 msgstr "مساحة الأسماء «%s» للإضافة «%s» غير صالحة: يجب أن تنتهي بشرطة مائلة عكسية."
 
-#: src/Environments/Application/Extensions/Extension.php:191
+#: src/Environments/Application/Extensions/Extension.php:194 src/Environments/Application/Extensions/ExtensionLibraries.php:324
 #, php-format
 msgid "The namespace \"%s\" of the extension \"%s\" is reserved by the app."
 msgstr "مساحة الأسماء «%s» للإضافة «%s» محجوزة للتطبيق."
@@ -16289,12 +16365,12 @@ msgstr "المعرّف هو الاسم العام للتطبيق في روابط
 msgid "The slug was not changed"
 msgstr "لم يتم تغيير المعرّف"
 
-#: src/Environments/Application/Extensions/Extension.php:199
+#: src/Environments/Application/Extensions/Extension.php:202
 #, php-format
 msgid "The source folder \"%s\" of the extension \"%s\" is invalid: use a relative folder."
 msgstr "مجلد المصدر «%s» للإضافة «%s» غير صالح: استخدم مجلدًا نسبيًا."
 
-#: src/Environments/Application/Extensions/Extension.php:203
+#: src/Environments/Application/Extensions/Extension.php:206
 #, php-format
 msgid "The source folder of the extension \"%s\" cannot be assets/: assets are published in public/ and must not hold PHP."
 msgstr "لا يمكن أن يكون مجلد المصدر للإضافة «%s» هو assets/: تُنشر الأصول في public/ ويجب ألا تحتوي على PHP."
@@ -20059,7 +20135,7 @@ msgstr "يحتوي public/%s على ملفات لم ينشرها هذا التط
 msgid "public/%s holds files that were not published by this application; they were left in place."
 msgstr "يحتوي public/%s على ملفات لم ينشرها هذا التطبيق؛ وقد تُركت في مكانها."
 
-#: src/Environments/Application/Extensions/ExtensionInstaller.php:115
+#: src/Environments/Application/Extensions/ExtensionInstaller.php:150
 msgid "publish the assets again"
 msgstr "أعد نشر الأصول"
 

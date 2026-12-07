@@ -102,6 +102,41 @@ final class ExtensionInstaller extends ModuleInstaller {
 	}
 
 	/**
+	 * Refuse an extension whose libraries cannot load beside the app's.
+	 *
+	 * An update of an enabled extension is also checked against the other
+	 * enabled extensions, in its place in the load order; a new extension
+	 * is checked against them when it is enabled.
+	 *
+	 * @param Module $module The staged extension.
+	 * @return void
+	 * @throws ExtensionException
+	 */
+	protected function check_staged_extra( Module $module ) : void {
+		$libraries = $this->extensions->libraries();
+
+		if ( null === $libraries || ! $module instanceof Extension ) {
+			return;
+		}
+
+		$order = [ $module ];
+
+		if ( $this->extensions->is_enabled( $module->slug ) ) {
+			$order = [];
+
+			foreach ( $this->extensions->resolve()['load'] as $extension ) {
+				$order[] = $extension->slug === $module->slug ? $module : $extension;
+			}
+
+			if ( ! in_array( $module, $order, true ) ) {
+				$order[] = $module;
+			}
+		}
+
+		$libraries->check( $order, $module->slug );
+	}
+
+	/**
 	 * {@inheritdoc}
 	 */
 	protected function public_name_of( string $slug ) : string {

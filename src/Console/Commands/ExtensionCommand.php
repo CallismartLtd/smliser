@@ -18,6 +18,7 @@ use SmartLicenseServer\Console\ScriptName;
 use SmartLicenseServer\Environments\Application\Extensions\Extension;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionException;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionInstaller;
+use SmartLicenseServer\Environments\Application\Extensions\ExtensionLifecycle;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionManager;
 use SmartLicenseServer\Environments\Application\Modules\Module;
 use SmartLicenseServer\FileSystem\FileSystem;
@@ -28,6 +29,7 @@ final class ExtensionCommand extends AbstractModuleCommand {
 	public function __construct(
 		private ExtensionManager $extensions,
 		ExtensionInstaller $installer,
+		private ExtensionLifecycle $lifecycle,
 		FileSystem $fs,
 		InputInterface $io,
 		OutputInterface $output,
@@ -49,7 +51,7 @@ final class ExtensionCommand extends AbstractModuleCommand {
 	}
 
 	protected function remove_module( string $slug ) : array {
-		return $this->installer->remove_extension( $slug );
+		return $this->lifecycle->remove( $slug );
 	}
 
 	protected function module_status( Module $module ) : string {
@@ -114,10 +116,14 @@ final class ExtensionCommand extends AbstractModuleCommand {
 		}
 
 		try {
-			$this->extensions->disable( $slug );
+			$warnings = $this->lifecycle->disable( $slug );
 		} catch ( ExtensionException $e ) {
 			$this->output->error( $e->getMessage() );
 			return 1;
+		}
+
+		foreach ( $warnings as $warning ) {
+			$this->output->warning( $warning );
 		}
 
 		$this->output->success( sprintf( 'The extension "%s" is disabled.', $slug ) );
@@ -126,7 +132,7 @@ final class ExtensionCommand extends AbstractModuleCommand {
 
 	private function enable( string $slug ) : int {
 		try {
-			$extension = $this->extensions->enable( $slug );
+			$extension = $this->lifecycle->enable( $slug );
 		} catch ( ExtensionException $e ) {
 			$this->output->error( $e->getMessage() );
 			return 1;

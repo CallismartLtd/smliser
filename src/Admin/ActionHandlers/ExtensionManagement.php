@@ -15,6 +15,7 @@ use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Environments\Application\Extensions\Extension;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionException;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionInstaller;
+use SmartLicenseServer\Environments\Application\Extensions\ExtensionLifecycle;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionManager;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Environments\Application\Update\ModuleLicense;
@@ -40,11 +41,13 @@ class ExtensionManagement {
 	 *
 	 * @param ExtensionManager   $extensions The installed extensions and the enabled ones.
 	 * @param ExtensionInstaller $installer  Installs, updates and removes extensions.
+	 * @param ExtensionLifecycle $lifecycle  Enables, disables and removes extensions, running their hooks.
 	 * @param Guard              $guard      The signed-in principal.
 	 */
 	public function __construct(
 		protected ExtensionManager $extensions,
 		protected ExtensionInstaller $installer,
+		protected ExtensionLifecycle $lifecycle,
 		protected Guard $guard
 	) {}
 
@@ -58,7 +61,7 @@ class ExtensionManagement {
 	 */
 	public function enable( Request $request ) : Response {
 		return $this->run( function () use ( $request ) : Response {
-			$extension = $this->extensions->enable( $this->slug( $request ) );
+			$extension = $this->lifecycle->enable( $this->slug( $request ) );
 
 			return $this->ok( \sprintf( smliser__( '%s is enabled and loads from the next request on.' ), $extension->name ) );
 		} );
@@ -76,9 +79,9 @@ class ExtensionManagement {
 		return $this->run( function () use ( $request ) : Response {
 			$slug = $this->slug( $request );
 
-			$this->extensions->disable( $slug );
+			$warnings = $this->lifecycle->disable( $slug );
 
-			return $this->ok( \sprintf( smliser__( 'The extension "%s" is disabled and stops loading from the next request on.' ), $slug ) );
+			return $this->ok( \sprintf( smliser__( 'The extension "%s" is disabled and stops loading from the next request on.' ), $slug ), [ 'warnings' => $warnings ] );
 		} );
 	}
 
@@ -245,7 +248,7 @@ class ExtensionManagement {
 	public function remove( Request $request ) : Response {
 		return $this->run( function () use ( $request ) : Response {
 			$slug     = $this->slug( $request );
-			$warnings = $this->installer->remove_extension( $slug );
+			$warnings = $this->lifecycle->remove( $slug );
 
 			return $this->ok( \sprintf( smliser__( 'The extension "%s" was removed.' ), $slug ), [ 'warnings' => $warnings ] );
 		} );
@@ -324,7 +327,7 @@ class ExtensionManagement {
 
 		if ( $enable ) {
 			try {
-				$this->extensions->enable( $extension->slug );
+				$this->lifecycle->enable( $extension->slug );
 
 				$message .= smliser__( ' It is enabled and loads from the next request on.' );
 			} catch ( ExtensionException $e ) {

@@ -220,6 +220,54 @@ class SchemaRegistry extends AbstractRegistry {
 	}
 
 	/**
+	 * Register a table schema, by its logical (unprefixed) table name.
+	 *
+	 * For extensions: register the schemas of the tables an extension owns
+	 * in its register(), so the app knows them (system health checks they
+	 * exist) and SchemaInstaller can create and drop them. Registering the
+	 * same name again replaces the schema.
+	 *
+	 * @param class-string<DatabaseSchemaInterface> $class_string
+	 * @return static
+	 * @throws InvalidArgumentException When the class is not a schema, its table name is invalid, or it is a core table.
+	 */
+	public function add( string $class_string ) : static {
+		$this->ensure_core();
+		$this->assert_implements_interface( $class_string );
+
+		$name = $class_string::get_table_name();
+		$name = $name instanceof TableName ? $name->value : $name;
+
+		if ( 1 !== preg_match( '/^[a-z][a-z0-9_]{0,47}$/', $name ) ) {
+			throw new InvalidArgumentException(
+				sprintf( 'SchemaRegistry: invalid table name "%s" in %s. Use lowercase letters, digits and underscores, starting with a letter, at most 48 characters.', $name, $class_string )
+			);
+		}
+
+		if ( isset( $this->core[ $name ] ) ) {
+			throw new InvalidArgumentException(
+				sprintf( 'SchemaRegistry: "%s" is a core table; %s cannot register it.', $name, $class_string )
+			);
+		}
+
+		$this->custom[ $name ] = $class_string;
+
+		return $this;
+	}
+
+	/**
+	 * Whether a logical table name is a core table.
+	 *
+	 * @param TableName|string $table
+	 * @return bool
+	 */
+	public function is_core( TableName|string $table ) : bool {
+		$this->ensure_core();
+
+		return isset( $this->core[ $table instanceof TableName ? $table->value : $table ] );
+	}
+
+	/**
 	 * Load core database schemas.
 	 *
 	 * @return void

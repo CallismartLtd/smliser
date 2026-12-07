@@ -2,7 +2,8 @@
 
 Small extensions that show how a Smart License Server extension is built,
 and let you try installing, enabling, depending on, disabling and removing
-one. The greeters change no data; Example Pay issues licenses from the
+one. The greeters change no data; Example Notes creates a table when enabled
+and drops it when removed; Example Pay issues licenses from the
 webhooks you send it.
 
 | Extension | What it adds |
@@ -10,6 +11,7 @@ webhooks you send it.
 | [`example-greeter`](example-greeter) | A public text page at `/example-greeter/hello`. |
 | [`example-greeter-addon`](example-greeter-addon) | A page at `/example-greeter/addon` that uses a class from `example-greeter`, which it declares in `depends`. |
 | [`example-pay`](example-pay) | A monetization provider with a hosted checkout and signed webhooks: how an extension sells license tiers. |
+| [`example-notes`](example-notes) | A table of its own and the lifecycle hooks: created on activation, dropped on removal, queried with the query builder; lists notes at `/example-notes`. |
 | [`example-markdown`](example-markdown) | A page at `/example-markdown/hello` rendered with a Composer library the extension ships, beside one it shares with the app. |
 
 ## How an extension is laid out

@@ -364,6 +364,41 @@ final class ExtensionManager implements ModuleManager {
 	 * @throws ExtensionException When the extension cannot be enabled, or the record cannot be written.
 	 */
 	public function enable( string $slug ) : Extension {
+		$extension = $this->assert_can_enable( $slug );
+
+		$this->record_enabled( $slug );
+
+		return $extension;
+	}
+
+	/**
+	 * Add an extension to the enabled list, without checking it.
+	 *
+	 * Only after assert_can_enable() passed for it, in the same request
+	 * (ExtensionLifecycle runs the activation hook in between). Recording an
+	 * enabled extension changes nothing.
+	 *
+	 * @param string $slug
+	 * @return void
+	 * @throws ExtensionException When the record cannot be written.
+	 */
+	public function record_enabled( string $slug ) : void {
+		$enabled = $this->enabled_slugs();
+
+		if ( ! in_array( $slug, $enabled, true ) ) {
+			$enabled[] = $slug;
+			$this->write_enabled( $enabled );
+		}
+	}
+
+	/**
+	 * Check that an extension can be enabled, without enabling it (see enable()).
+	 *
+	 * @param string $slug
+	 * @return Extension The extension.
+	 * @throws ExtensionException When it cannot be enabled.
+	 */
+	public function assert_can_enable( string $slug ) : Extension {
 		$this->forget( $slug );
 
 		$extension = $this->find( $slug );
@@ -404,11 +439,6 @@ final class ExtensionManager implements ModuleManager {
 			}
 
 			$this->libraries->check( $order['load'], $slug );
-		}
-
-		if ( ! in_array( $slug, $enabled, true ) ) {
-			$enabled[] = $slug;
-			$this->write_enabled( $enabled );
 		}
 
 		return $extension;

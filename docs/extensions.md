@@ -9,6 +9,8 @@ only ones you trust.
 - [Layout](#layout)
 - [Libraries](#libraries)
 - [The entry class](#the-entry-class)
+- [Lifecycle hooks](#lifecycle-hooks)
+- [Database](#database)
 - [What an extension can add](#what-an-extension-can-add)
 - [Assets](#assets)
 - [Install, enable, update](#install-enable-update)
@@ -17,8 +19,8 @@ only ones you trust.
 
 Working examples are in [`sample-extensions/`](../sample-extensions):
 `example-greeter` (a route), `example-greeter-addon` (a dependency),
-`example-pay` (a payment provider) and `example-markdown` (Composer
-libraries).
+`example-pay` (a payment provider), `example-markdown` (Composer
+libraries) and `example-notes` (lifecycle hooks and a table of its own).
 
 ## Layout
 
@@ -152,6 +154,118 @@ Extensions load only in normal operation: not while the app is installing,
 upgrading or in maintenance. An extension that throws is skipped for that
 request and logged; the others still load.
 
+## Lifecycle hooks
+
+Code that must run once, when the extension is enabled, disabled or
+removed, goes in optional hooks. Implement their interfaces on the entry
+class, beside `ExtensionInterface`:
+
+```php
+use SmartLicenseServer\Core\Container\Container;
+use SmartLicenseServer\Environments\Application\Extensions\{
+    ExtensionInterface, ExtensionActivationInterface,
+    ExtensionDeactivationInterface, ExtensionUninstallInterface
+};
+use SmartLicenseServer\Schema\SchemaInstaller;
+
+final class Extension implements ExtensionInterface, ExtensionActivationInterface,
+    ExtensionDeactivationInterface, ExtensionUninstallInterface {
+
+    public function register( Container $container ) : void {
+        SchemaRegistry::instance()->add( InvoicesSchema::class );
+    }
+
+    public function boot( Container $container ) : void {}
+
+    public function before_activation( Container $container ) : void {
+        if ( ! extension_loaded( 'bcmath' ) ) {
+            throw new \RuntimeException( 'Acme Invoices needs the PHP bcmath extension.' );
+        }
+    }
+
+    public function after_activation( Container $container ) : void {
+        $container->get( SchemaInstaller::class )->create( InvoicesSchema::class );
+    }
+
+    public function after_deactivation( Container $container ) : void {
+        // Stop what you started; keep the data, the admin may enable it again.
+    }
+
+    public function uninstall( Container $container ) : void {
+        $container->get( SchemaInstaller::class )->drop( InvoicesSchema::class );
+        $container->get( Settings::class )->delete( 'acme_invoices_settings' );
+    }
+}
+```
+
+| Hook | Runs | If it throws |
+|---|---|---|
+| `before_activation()` | When the extension is enabled, after the app's own checks, before it is recorded as enabled. | The extension is not enabled; the admin sees the message. Use it to refuse. |
+| `after_activation()` | Once it is recorded as enabled. Create tables, seed settings. | It is disabled again; the admin sees the message. |
+| `after_deactivation()` | Once it is recorded as disabled. Cancel its jobs, clear its cache. | It stays disabled; the admin sees a warning. |
+| `uninstall()` | When it is removed (disabled first), before its files are deleted. Drop its tables, delete its settings and files it wrote outside its folder. | Nothing is removed; the admin sees the message. |
+
+The hooks run once, in the request that enables, disables or removes the
+extension, from the dashboard or the console. Enabling an enabled extension,
+disabling a disabled one and updating an extension run none. The app is
+booted and the database is ready; the extension's classes and libraries,
+and those of the extensions it depends on, can be loaded, but `register()`
+and `boot()` have not run for it in that request: get what a hook needs from
+the container. Make every hook safe to run twice; an admin can retry.
+
+An extension that cannot be loaded when it is removed (a broken manifest, a
+dependency that was removed) is removed without its uninstall hook, with a
+warning.
+
+## Database
+
+Keep an extension's data in its own tables, created through the app's
+schema and query APIs, so it works on every database the app supports
+(MySQL, MariaDB, PostgreSQL, SQLite).
+
+1. **Describe each table** with a class implementing
+   `SmartLicenseServer\Schema\DatabaseSchemaInterface` (columns and
+   constraints with `Callismart\DBPrism\Utils\Column` and `Constraint`; see
+   `src/Schema/Definitions/` for the core's). Name tables after the
+   extension (`acme_invoices`): lowercase letters, digits and underscores.
+   The app adds its table prefix.
+2. **Register it** with `SchemaRegistry::instance()->add( InvoicesSchema::class )`
+   in `register()`. The app then knows the table: system health reports it
+   when it is missing, and `TableName`-style lookups work through
+   `SchemaRegistry::instance()->table_name( 'acme_invoices' )`. A core table
+   name is refused.
+3. **Create it** in `after_activation()` with
+   `SchemaInstaller::create()`, and **drop it** in `uninstall()` with
+   `SchemaInstaller::drop()`. Both skip what is already done and refuse core
+   tables. To change a table in a later version, compare a version you store
+   in your settings in `after_activation()` or `boot()`, and alter it with
+   the query builder (`alter_table()`).
+4. **Query it with the query builder** and the `Database` service, never
+   with hand-written SQL:
+
+   ```php
+   $db    = $container->get( Database::class );
+   $table = SchemaRegistry::instance()->table_name( 'acme_invoices' );
+   $query = smliserQueryBuilder( $db->get_driver() )
+       ->select( 'id', 'number', 'total' )
+       ->from( $table )
+       ->where( 'customer_id', '=', $customer_id )
+       ->order_by( 'id', 'DESC' )
+       ->limit( 20 );
+
+   $rows = $db->get_results( $query->build(), $query->get_bindings() );
+   $db->insert( $table, [ 'number' => 'INV-1', 'total' => 1250 ] );
+   ```
+
+   The builder writes the SQL of the database in use and binds every value.
+   Engine-specific SQL (backticks, `AUTO_INCREMENT`, `ON DUPLICATE KEY`,
+   `LIMIT x, y`) breaks on the others; values concatenated into SQL are an
+   injection risk. Use `$db->transactional()` for several writes that belong
+   together.
+
+Never read or write the core's tables: their layout changes between
+versions. Use the core's models and services instead.
+
 ## What an extension can add
 
 All from `boot()`.
@@ -211,8 +325,12 @@ by slug and get updates with `smliser extension update`.
 ## Rules
 
 - Use the core's APIs, never its tables: the schema changes between
-  versions. Store your own data in your own tables (create them on boot when
-  missing, with your own version) or in settings.
+  versions. Store your own data in your own tables or in settings.
+- Register your tables with `SchemaRegistry`, create them on activation and
+  drop them on uninstall (`SchemaInstaller`), and run every query through
+  the query builder and the `Database` service ([Database](#database)).
+- Clean up after yourself in the uninstall hook: tables, settings, files
+  outside your folder, scheduled jobs.
 - Check permissions in every route and action that changes data
   (`Guard`, `Principal::can()`), and protect browser forms with the CSRF
   middleware, as the core does.

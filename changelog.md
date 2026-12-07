@@ -12,6 +12,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-07
+
 ### Added
 
 - **Install shell completion and track interactive commands.** Run `smliser completion install` to install completion for the detected bash, zsh or fish shell for the current user. In the interactive console, the terminal title shows the command and subcommand while they run.

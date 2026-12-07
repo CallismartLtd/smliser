@@ -146,7 +146,7 @@ class InteractiveShell extends AbstractCommandRouter implements RunnerInterface 
 
 		$this->register_signal_handlers();
 		$this->attach_completer();
-		$this->terminal->set_window_title( SMLISER_APP_NAME );
+		$this->terminal->set_window_title( SMLISER_APP_NAME . ' Console' );
 		$this->print_banner();
 
 		while ( true ) {
@@ -350,7 +350,7 @@ class InteractiveShell extends AbstractCommandRouter implements RunnerInterface 
 				$e->getLine()
 			) );
 		} finally {
-			$this->terminal->set_window_title( SMLISER_APP_NAME );
+			$this->terminal->set_window_title( SMLISER_APP_NAME . ' Console' );
 
 			if ( 0 !== $exit_code && ( $command || $subcommand ) ) {
 				$this->print_error(

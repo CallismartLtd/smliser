@@ -10,6 +10,7 @@ webhooks you send it.
 | [`example-greeter`](example-greeter) | A public text page at `/example-greeter/hello`. |
 | [`example-greeter-addon`](example-greeter-addon) | A page at `/example-greeter/addon` that uses a class from `example-greeter`, which it declares in `depends`. |
 | [`example-pay`](example-pay) | A monetization provider with a hosted checkout and signed webhooks: how an extension sells license tiers. |
+| [`example-markdown`](example-markdown) | A page at `/example-markdown/hello` rendered with a Composer library the extension ships, beside one it shares with the app. |
 
 ## How an extension is laid out
 
@@ -17,6 +18,8 @@ webhooks you send it.
 example-greeter/
   extension.json   slug, name, version, entry class, PSR-4 namespace, source folder
   src/             PHP classes; the entry class implements ExtensionInterface
+  composer.json    optional: libraries the extension needs (see example-markdown)
+  vendor/          optional: built by Composer; the app loads its classes
 ```
 
 The folder name must equal the slug. The entry class gets two calls on every
@@ -31,7 +34,9 @@ loaded first.
 sample-extensions/build
 ```
 
-Writes `sample-extensions/dist/<slug>-1.0.0.zip` for each one. A ZIP holds a
+Writes `sample-extensions/dist/<slug>-1.0.0.zip` for each one. For an
+extension with a `composer.json` it first runs `composer install --no-dev`,
+so Composer must be installed. A ZIP holds a
 single folder named after the slug, which the installer requires.
 
 ## Install and try them

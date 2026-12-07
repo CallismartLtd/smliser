@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-07 04:16+0000\n"
+"POT-Creation-Date: 2026-12-07 08:15+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -4144,7 +4144,7 @@ msgstr "无法验证现有安装： "
 msgid "Could not write %s."
 msgstr "无法写入 %s。"
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:406 src/Environments/Application/Theming/ThemeManager.php:300 src/Environments/Application/Theming/ThemeManager.php:319
+#: src/Environments/Application/Extensions/ExtensionManager.php:430 src/Environments/Application/Theming/ThemeManager.php:300 src/Environments/Application/Theming/ThemeManager.php:319
 #, php-format
 msgid "Could not write %s; check the permissions of the storage folder."
 msgstr "无法写入 %s；请检查存储文件夹的权限。"
@@ -5536,7 +5536,7 @@ msgstr "安装后启用"
 msgid "Enable the PHP extension this adapter requires, or select a different adapter."
 msgstr "请启用此适配器所需的 PHP 扩展，或选择其他适配器。"
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:342
+#: src/Environments/Application/Extensions/ExtensionManager.php:356
 #, php-format
 msgid "Enable the extension \"%s\" first: \"%s\" requires it."
 msgstr "请先启用扩展“%s”：“%s”需要它。"
@@ -13783,7 +13783,7 @@ msgstr "正在使用“%s”缓存；令牌和暴力破解计数器会在请求�
 msgid "The \"%s\" email template is disabled."
 msgstr "“%s”邮件模板已停用。"
 
-#: src/Environments/Application/Extensions/Extension.php:151
+#: src/Environments/Application/Extensions/Extension.php:154
 #, php-format
 msgid "The \"%s\" of the extension \"%s\" must be a string."
 msgstr "扩展“%2$s”的“%1$s”必须是字符串。"
@@ -13815,12 +13815,12 @@ msgstr "“组织邀请”模板已停用。"
 msgid "The \"Verify Email\" template is disabled."
 msgstr "“验证邮箱”模板已停用。"
 
-#: src/Environments/Application/Extensions/Extension.php:177
+#: src/Environments/Application/Extensions/Extension.php:180
 #, php-format
 msgid "The \"depends\" of the extension \"%s\" has an invalid slug."
 msgstr "扩展“%s”的“depends”包含无效的 slug。"
 
-#: src/Environments/Application/Extensions/Extension.php:172
+#: src/Environments/Application/Extensions/Extension.php:175
 #, php-format
 msgid "The \"depends\" of the extension \"%s\" must be a list of extension slugs."
 msgstr "扩展“%s”的“depends”必须是扩展 slug 列表。"
@@ -13920,12 +13920,12 @@ msgstr "%2$s“%3$s”的%1$s%4$s。"
 msgid "The %s of %s \"%s\" could not be listed."
 msgstr "无法列出%2$s“%3$s”的%1$s。"
 
-#: src/Environments/Application/Extensions/Extension.php:140
+#: src/Environments/Application/Extensions/Extension.php:143 src/Environments/Application/Extensions/ExtensionVendor.php:179
 #, php-format
 msgid "The %s of the extension \"%s\" is not valid JSON."
 msgstr "扩展“%2$s”的 %1$s 不是有效的 JSON。"
 
-#: src/Environments/Application/Extensions/Extension.php:145
+#: src/Environments/Application/Extensions/Extension.php:148
 #, php-format
 msgid "The %s of the extension \"%s\" needs a \"%s\"."
 msgstr "扩展“%2$s”的 %1$s 需要“%3$s”。"
@@ -14535,6 +14535,12 @@ msgstr "校验和未由发布密钥签名（可通过 --trust-unsigned 接受）
 msgid "The checksums file does not list %s."
 msgstr "校验和文件中未列出 %s。"
 
+#. translators: 1: extension slug, 2: error message
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:523
+#, php-format
+msgid "The classes of the extension \"%1$s\" could not be read: %2$s"
+msgstr "无法读取扩展“%1$s”的类：%2$s"
+
 #. translators: 1: version of the code on disk, 2: version state.json records
 #: src/Environments/Application/Health/SystemHealth.php:1223
 #, php-format
@@ -14714,27 +14720,74 @@ msgstr "用于所有外发系统邮件的邮件提供商。请使用下方卡片
 msgid "The emails this site sends. Turn each one on or off, and open it to preview and customize it."
 msgstr "本站发送的邮件。可逐一开启或关闭，并打开以预览和自定义。"
 
-#: src/Environments/Application/Boot/ExtensionBootstrapper.php:113
+#: src/Environments/Application/Boot/ExtensionBootstrapper.php:126
 #, php-format
 msgid "The entry class \"%s\" of the extension \"%s\" does not implement %s."
 msgstr "扩展“%2$s”的入口类“%1$s”未实现 %3$s。"
 
-#: src/Environments/Application/Extensions/Extension.php:195
+#: src/Environments/Application/Extensions/Extension.php:198
 #, php-format
 msgid "The entry class \"%s\" of the extension \"%s\" must be a class inside the namespace \"%s\"."
 msgstr "扩展“%2$s”的入口类“%1$s”必须是命名空间“%3$s”中的类。"
 
-#: src/Environments/Application/Extensions/Extension.php:213
+#: src/Environments/Application/Extensions/Extension.php:216
 #, php-format
 msgid "The entry class \"%s\" of the extension \"%s\" was not found at %s."
 msgstr "在 %3$s 中找不到扩展“%2$s”的入口类“%1$s”。"
 
-#: src/Environments/Application/Extensions/Extension.php:207
+#. translators: 1: extension slug, 2: a path
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:595
+#, php-format
+msgid "The extension \"%1$s\" asks to load the file %2$s, which does not exist."
+msgstr "扩展“%1$s”要求加载文件 %2$s，但该文件不存在。"
+
+#. translators: 1: extension slug, 2: class name, 3: package name or composer.json, 4: another extension's slug
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:474
+#, php-format
+msgid "The extension \"%1$s\" declares the class %2$s (in %3$s), inside the namespace of the extension \"%4$s\"."
+msgstr "扩展“%1$s”在扩展“%4$s”的命名空间中声明了类 %2$s（位于 %3$s）。"
+
+#. translators: 1: extension slug, 2: class name, 3: package name or composer.json
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:460
+#, php-format
+msgid "The extension \"%1$s\" declares the class %2$s (in %3$s), which the app already loads. Prefix the library into the extension's namespace."
+msgstr "扩展“%1$s”声明了类 %2$s（位于 %3$s），而应用已加载该类。请为该库加上扩展命名空间的前缀。"
+
+#. translators: 1: extension slug, 2: class name, 3: package name or composer.json, 4: another extension's slug
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:468
+#, php-format
+msgid "The extension \"%1$s\" declares the class %2$s (in %3$s), which the extension \"%4$s\" already loads."
+msgstr "扩展“%1$s”声明了类 %2$s（位于 %3$s），而扩展“%4$s”已加载该类。"
+
+#. translators: 1: extension slug, 2: package name, 3: version constraint, e.g. ^8.0, 4: version
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:282
+#, php-format
+msgid "The extension \"%1$s\" needs %2$s %3$s, but the app ships %4$s. Use a version that fits, or prefix the library into the extension's namespace."
+msgstr "扩展“%1$s”需要 %2$s %3$s，但应用提供的是 %4$s。请使用兼容的版本，或为该库加上扩展命名空间的前缀。"
+
+#. translators: 1: extension slug, 2: package name, 3: version constraint, e.g. ^8.0, 4: another extension's slug, 5: version
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:286
+#, php-format
+msgid "The extension \"%1$s\" needs %2$s %3$s, but the extension \"%4$s\" already loads %5$s. Use a version that fits, or prefix the library into the extension's namespace."
+msgstr "扩展“%1$s”需要 %2$s %3$s，但扩展“%4$s”已加载 %5$s。请使用兼容的版本，或为该库加上扩展命名空间的前缀。"
+
+#. translators: 1: extension slug, 2: a path
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:575
+#, php-format
+msgid "The extension \"%1$s\" points its class loading outside its folder: %2$s"
+msgstr "扩展“%1$s”从其文件夹之外加载类：%2$s"
+
+#: src/Environments/Application/Extensions/ExtensionVendor.php:76
+#, php-format
+msgid "The extension \"%s\" has a vendor folder without vendor/composer/installed.json. Build it with Composer 2."
+msgstr "扩展“%s”的 vendor 文件夹缺少 vendor/composer/installed.json。请使用 Composer 2 构建。"
+
+#: src/Environments/Application/Extensions/Extension.php:210
 #, php-format
 msgid "The extension \"%s\" has no \"%s\" source folder."
 msgstr "扩展“%s”没有“%s”源代码文件夹。"
 
-#: src/Environments/Application/Extensions/Extension.php:133
+#: src/Environments/Application/Extensions/Extension.php:136
 #, php-format
 msgid "The extension \"%s\" has no %s."
 msgstr "扩展“%s”没有 %s。"
@@ -14749,22 +14802,22 @@ msgstr "扩展“%s”已是最新版本。"
 msgid "The extension \"%s\" is disabled and stops loading from the next request on."
 msgstr "扩展“%s”已停用，从下一个请求起不再加载。"
 
-#: src/Environments/Application/Extensions/ExtensionInstaller.php:123
+#: src/Environments/Application/Extensions/ExtensionInstaller.php:158
 #, php-format
 msgid "The extension \"%s\" is enabled; disable it before removing it."
 msgstr "扩展“%s”已启用；请先停用再删除。"
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:96
+#: src/Environments/Application/Extensions/ExtensionManager.php:99
 #, php-format
 msgid "The extension \"%s\" is not installed."
 msgstr "扩展“%s”未安装。"
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:178
+#: src/Environments/Application/Extensions/ExtensionManager.php:191
 #, php-format
 msgid "The extension \"%s\" is part of, or depends on, a dependency cycle."
 msgstr "扩展“%s”属于或依赖于一个依赖循环。"
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:389
+#: src/Environments/Application/Extensions/ExtensionManager.php:413
 #, php-format
 msgid "The extension \"%s\" is required by %s; disable that first."
 msgstr "扩展“%s”被 %s 依赖；请先停用后者。"
@@ -14774,12 +14827,17 @@ msgstr "扩展“%s”被 %s 依赖；请先停用后者。"
 msgid "The extension \"%s\" is up to date."
 msgstr "扩展“%s”已是最新。"
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:147
+#: src/Environments/Application/Boot/ExtensionBootstrapper.php:244
+#, php-format
+msgid "The extension \"%s\" registered its own class loader. The app loads extension classes and libraries itself; remove it."
+msgstr "扩展“%s”注册了自己的类加载器。应用会自行加载扩展的类和库；请移除它。"
+
+#: src/Environments/Application/Extensions/ExtensionManager.php:160
 #, php-format
 msgid "The extension \"%s\" requires \"%s\", which is not enabled or cannot be loaded."
 msgstr "扩展“%s”需要“%s”，但后者未启用或无法加载。"
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:124 src/Environments/Application/Extensions/ExtensionManager.php:335
+#: src/Environments/Application/Extensions/ExtensionManager.php:137 src/Environments/Application/Extensions/ExtensionManager.php:349
 #, php-format
 msgid "The extension \"%s\" requires app version %s or later; this is %s."
 msgstr "扩展“%s”需要应用版本 %s 或更高；当前为 %s。"
@@ -14793,12 +14851,12 @@ msgstr "扩展“%s”已删除。"
 msgid "The extension for the for this image could not be trusted."
 msgstr "无法信任此图片的文件扩展名。"
 
-#: src/Environments/Application/Extensions/Extension.php:165
+#: src/Environments/Application/Extensions/Extension.php:168
 #, php-format
 msgid "The extension slug \"%s\" does not match its folder \"%s\"."
 msgstr "扩展 slug“%s”与其文件夹“%s”不匹配。"
 
-#: src/Environments/Application/Extensions/Extension.php:161
+#: src/Environments/Application/Extensions/Extension.php:164
 #, php-format
 msgid "The extension slug \"%s\" is invalid: use lowercase letters, digits and hyphens."
 msgstr "扩展 slug“%s”无效：请使用小写字母、数字和连字符。"
@@ -14961,6 +15019,12 @@ msgstr "上次检查更新的时间为 %s；调度器每 12 小时检查一次�
 #, php-format
 msgid "The last queued %s, at %s, failed."
 msgstr "最近一次排队的%s（%s）失败。"
+
+#. translators: 1: package name, e.g. guzzlehttp/guzzle, 2: extension slug
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:255
+#, php-format
+msgid "The library %1$s of the extension \"%2$s\" is outside its vendor folder."
+msgstr "扩展“%2$s”的库 %1$s 位于其 vendor 文件夹之外。"
 
 #: src/RESTAPI/Handlers/Licenses.php:116 src/RESTAPI/Handlers/Licenses.php:228 src/RESTAPI/Handlers/Licenses.php:314 src/RESTAPI/Handlers/Licenses.php:398
 #: src/RESTAPI/Handlers/Licenses.php:486 src/RESTAPI/Handlers/Licenses.php:599
@@ -15286,22 +15350,34 @@ msgstr "名称最多 %d 个字符。"
 msgid "The name of the application"
 msgstr "应用名称"
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:130
+#. translators: 1: namespace, 2: extension slug, 3: another extension's slug
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:442
+#, php-format
+msgid "The namespace \"%1$s\" of the extension \"%2$s\" holds classes the extension \"%3$s\" loads."
+msgstr "扩展“%2$s”的命名空间“%1$s”包含扩展“%3$s”加载的类。"
+
+#. translators: 1: namespace, 2: extension slug, 3: namespace of the app
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:429
+#, php-format
+msgid "The namespace \"%1$s\" of the extension \"%2$s\" overlaps \"%3$s\", which the app uses."
+msgstr "扩展“%2$s”的命名空间“%1$s”与应用使用的“%3$s”重叠。"
+
+#: src/Environments/Application/Extensions/ExtensionLibraries.php:436 src/Environments/Application/Extensions/ExtensionManager.php:143
 #, php-format
 msgid "The namespace \"%s\" of the extension \"%s\" is already used by \"%s\"."
 msgstr "扩展“%2$s”的命名空间“%1$s”已被“%3$s”使用。"
 
-#: src/Environments/Application/Extensions/ExtensionManager.php:358
+#: src/Environments/Application/Extensions/ExtensionManager.php:372
 #, php-format
 msgid "The namespace \"%s\" of the extension \"%s\" is already used by the enabled extension \"%s\"."
 msgstr "扩展“%2$s”的命名空间“%1$s”已被已启用的扩展“%3$s”使用。"
 
-#: src/Environments/Application/Extensions/Extension.php:187
+#: src/Environments/Application/Extensions/Extension.php:190 src/Environments/Application/Extensions/ExtensionLibraries.php:320
 #, php-format
 msgid "The namespace \"%s\" of the extension \"%s\" is invalid: it must end with a backslash."
 msgstr "扩展“%2$s”的命名空间“%1$s”无效：必须以反斜杠结尾。"
 
-#: src/Environments/Application/Extensions/Extension.php:191
+#: src/Environments/Application/Extensions/Extension.php:194 src/Environments/Application/Extensions/ExtensionLibraries.php:324
 #, php-format
 msgid "The namespace \"%s\" of the extension \"%s\" is reserved by the app."
 msgstr "扩展“%2$s”的命名空间“%1$s”为应用保留。"
@@ -16114,12 +16190,12 @@ msgstr "slug 是应用在下载和更新 URL 中的公开名称。许可证、�
 msgid "The slug was not changed"
 msgstr "slug 未更改"
 
-#: src/Environments/Application/Extensions/Extension.php:199
+#: src/Environments/Application/Extensions/Extension.php:202
 #, php-format
 msgid "The source folder \"%s\" of the extension \"%s\" is invalid: use a relative folder."
 msgstr "扩展“%2$s”的源代码文件夹“%1$s”无效：请使用相对路径文件夹。"
 
-#: src/Environments/Application/Extensions/Extension.php:203
+#: src/Environments/Application/Extensions/Extension.php:206
 #, php-format
 msgid "The source folder of the extension \"%s\" cannot be assets/: assets are published in public/ and must not hold PHP."
 msgstr "扩展“%s”的源代码文件夹不能是 assets/：资源会发布到 public/，不得包含 PHP。"
@@ -19849,7 +19925,7 @@ msgstr "public/%s 中包含并非由此应用发布的文件，因此 %s 资源�
 msgid "public/%s holds files that were not published by this application; they were left in place."
 msgstr "public/%s 中包含并非由此应用发布的文件；这些文件保持原样。"
 
-#: src/Environments/Application/Extensions/ExtensionInstaller.php:115
+#: src/Environments/Application/Extensions/ExtensionInstaller.php:150
 msgid "publish the assets again"
 msgstr "重新发布资源"
 

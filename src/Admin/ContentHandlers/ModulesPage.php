@@ -244,7 +244,7 @@ class ModulesPage implements AdminPageInterface {
 	 * @return list<array<string, mixed>> See card().
 	 */
 	public function extension_cards() : array {
-		$skipped = $this->extensions->resolve()['skipped'];
+		$skipped = $this->extensions->not_loading();
 		$cards   = [];
 
 		foreach ( $this->extensions->installed() as $slug => $extension ) {

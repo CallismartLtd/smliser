@@ -455,6 +455,6 @@ class GlobalErrorHandler {
 			);
 		}
 
-		$this->handler_class->logError( $error );
+		$this->resolveHandlerClass()->logError( $error );
 	}
 }

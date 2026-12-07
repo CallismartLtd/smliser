@@ -17,7 +17,7 @@ Code is PSR-4 under `SmartLicenseServer\` → `src/`.
 | Routes (every web request) | `src/Environments/Application/Web/HttpDispatcher.php` |
 | Hosted apps | `src/HostedApps/` (`HostedAppsRegistry`, `HostingController`, `OwnerAppScope`) |
 | Licenses, pricing | `src/Monetization/` (`License`, `LicensingService`, `Controller`; providers in `Providers/`, checkout and sale events in `Sales/`); guide in `docs/monetization.md` |
-| Extensions, site themes | `src/Environments/Application/Extensions/`, `.../Theming/`; examples in `sample-extensions/`; guides in `docs/extensions.md`, `docs/themes.md` |
+| Extensions, site themes | `src/Environments/Application/Extensions/` (extension libraries: `ExtensionLibraries` compiles one class map; extensions never register class loaders), `.../Theming/`; examples in `sample-extensions/`; guides in `docs/extensions.md`, `docs/themes.md` |
 | Public REST API | `src/RESTAPI/` (`Versions/V1.php`, `Handlers/`) |
 | Cache | Cache, groups and adapters (runtime, APCu, Redis, Memcached, SQLite) are the `callismart/cache` Composer package ([CallismartLtd/cache](https://github.com/CallismartLtd/cache)): change it there and release a new version. The app keeps `src/Cache/` (`CacheAdapterRegistry`, the admin cache page controller, provider icons) |
 | Background jobs | Job queue, storage adapters, scheduler, worker, runner and heartbeats are the `callismart/background` Composer package ([CallismartLtd/background](https://github.com/CallismartLtd/background)): change it there and release a new version. The app keeps `src/Background/` (the job classes, `CoreSchedules`, `CodeChangeDetector`, `BackgroundSetup`, `BackgroundSources`) |

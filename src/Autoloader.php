@@ -88,6 +88,63 @@ class Autoloader {
 	}
 
 	/**
+	 * Add classes to Composer's class loader, each with its file.
+	 *
+	 * Composer looks classes up in its class map before any namespace, also
+	 * when the class map is authoritative, so check that none of the classes
+	 * is one of the core's before adding it (ExtensionLibraries does).
+	 *
+	 * @param array<string, string> $class_map Fully qualified class name => absolute file path.
+	 * @throws \LogicException When Composer's loader is not available.
+	 */
+	public static function add_class_map( array $class_map ) : void {
+		if ( null === static::$composer ) {
+			throw new \LogicException( 'Composer\'s class loader is not available, so classes cannot be added.' );
+		}
+
+		if ( [] !== $class_map ) {
+			static::$composer->addClassMap( $class_map );
+		}
+	}
+
+	/**
+	 * Load files once each, in order (the "files" of Composer packages: functions, polyfills).
+	 *
+	 * A file keyed by Composer's file identifier is recorded where Composer
+	 * looks, so a vendor/autoload.php loaded later does not load it again.
+	 *
+	 * @param array<int|string, string> $files Absolute file paths, keyed by Composer's file identifier or listed.
+	 */
+	public static function require_files( array $files ) : void {
+		foreach ( $files as $identifier => $file ) {
+			if ( is_string( $identifier ) ) {
+				if ( ! empty( $GLOBALS['__composer_autoload_files'][ $identifier ] ) ) {
+					continue;
+				}
+
+				$GLOBALS['__composer_autoload_files'][ $identifier ] = true;
+			}
+
+			if ( isset( static::$loaded_function_files[ $file ] ) ) {
+				continue;
+			}
+
+			static::$loaded_function_files[ $file ] = true;
+
+			require_once $file;
+		}
+	}
+
+	/**
+	 * Composer's class loader for this installation's vendor folder.
+	 *
+	 * @return ClassLoader|null Null when Composer's loader is not available.
+	 */
+	public static function composer() : ?ClassLoader {
+		return static::$composer;
+	}
+
+	/**
 	 * Add a function directory to autoload
 	 * 
 	 * @param string $dir The directory path

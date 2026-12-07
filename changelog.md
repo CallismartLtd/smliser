@@ -18,6 +18,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - **Guides for extension and theme authors.** `docs/monetization.md`, `docs/extensions.md` and `docs/themes.md` explain how selling works, how to write a payment provider or an extension, and how to build a site theme. They are not part of the release download.
 - **Sell your apps from the client dashboard.** Apps > Monetization lists your apps and whether each is for sale. For each app you can add, edit and delete pricing tiers (term, sites per license, features), choose the payment provider the site administrator set up to sell each tier, and start or stop selling. Stopping a sale never stops the licenses already sold. The app page links to it as "Manage pricing".
 - **Manage your apps' licenses from the client dashboard.** App licenses now lets you issue a license by hand (a reviewer, a partner or a replacement), edit its licensee, site limit, dates and features, revoke it for good and delete it. What you see follows your role: a License Manager issues, edits and revokes but cannot delete; organization Viewers and Analysts only look.
+- **Extensions can ship Composer libraries without conflicts.** An extension keeps its libraries in `vendor/` (built by Composer) with a `composer.json`, and the app loads them. Each library loads once: the app's copy when the app ships it, otherwise the copy of the first extension that loads it, and only when its version fits what every extension asks for. An extension whose libraries cannot load beside the app's or the enabled extensions' is refused when it is installed, updated or enabled, with a message naming the library and the versions, not with a fatal error on a later page. An enabled extension whose libraries stop fitting (for example after an app update) shows as "Not loading", with the reason, in Admin → Modules and in the system health report. See "Libraries" in `docs/extensions.md` and the new `sample-extensions/example-markdown`.
 - **Platform roles for the admin dashboard.** Besides the system administrator, three built-in roles now open the admin dashboard, each only to its own areas:
   - **Security Administrator**: the Accounts area (users, service accounts, owners, organizations, roles).
   - **Repository Administrator** (new): every owner's apps, their monetization and licenses, purchase reviews and broadcasts.
@@ -29,6 +30,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 - **Smaller downloads.** The release archive leaves out what an installation never uses: the translation source files (`.po`, `.mo`, `.pot`; the app reads the compiled `.l10n.php` catalogs), the older icon-font formats (every supported browser loads `woff2`), and the tests, documentation and version-control folders of the bundled libraries. The archive is roughly a third smaller, which helps on slow connections and hosts with upload limits.
 - **Built-in roles now take their permissions from the application, not the database.** Their permissions are defined in the code and read from there on every request, so every installation gets the corrected roles with the update, and no stored copy can fall out of step. Only custom roles keep their permissions in the database. The built-in roles stay locked in the role editor, as before.
+- **The app loads every extension class.** An extension that registers a class loader of its own is left out of the request, with the reason logged. One that still loads its own `vendor/autoload.php` keeps working: its class loader is removed after the extension registers, and a notice is logged.
+- An extension's namespace can no longer overlap one the app's libraries use, and its libraries can no longer declare a class the app already loads.
 
 ### Fixed
 
@@ -51,6 +54,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 - Database version 0.2.9 removes the stored permissions of the built-in roles (they now come from the application), marks them as built-in, and adds any built-in role an installation is missing. Custom roles and every role assignment are kept. The migration can be reverted: it puts the stored permissions back exactly as they were.
 - No action is needed: service accounts and members holding a built-in role get the corrected permissions as soon as the update finishes.
+- Extension authors: stop loading `vendor/autoload.php` and ship a `composer.json` listing your libraries (see "Libraries" in `docs/extensions.md`). Until the Smliser Official Marketplace extension is updated, it keeps working and logs a notice on each request.
+- The compiled extension class map is cached in `storage/.cache/extension-autoload/`; the web server must be able to write there, or it is compiled again on every request.
 
 ## [0.6.0] - 2026-12-06
 

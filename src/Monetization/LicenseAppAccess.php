@@ -45,7 +45,7 @@ final class LicenseAppAccess {
 			return new RequestException( 'missing_auth' );
 		}
 
-		if ( $principal->is( 'system_admin' ) ) {
+		if ( $principal->acts_for_every_owner() ) {
 			return true;
 		}
 

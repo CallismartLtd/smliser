@@ -32,7 +32,8 @@ if ( ! $principal ) {
 	);
 }
 
-if ( ! $principal->is( 'system_admin' ) ) {
+// Platform roles only (AdminAreas); each page then checks its own area.
+if ( ! \SmartLicenseServer\Admin\AdminAreas::may_enter( $principal ) ) {
 	smliser_abort_request(
 		smliser__( 'Access Denied. You must be logged into a valid administrator account to view this page.[Log In Again][Return to Homepage]' ),
 		smliser__( '🚫 403 - Access Denied' ),
@@ -115,6 +116,11 @@ $callback = $resolved['callback'] ?? null;
 if ( ! $callback ) {
 	$callback = function() {
 		echo smliser_not_found_container( smliser__( 'Page not found' ) );
+	};
+} elseif ( ! $registry->is_page_allowed( $resolved ) ) {
+	// The page exists, but this role's areas do not include it (AdminAreas).
+	$callback = function() {
+		echo smliser_not_found_container( smliser__( 'You do not have access to this page.' ) );
 	};
 }
 

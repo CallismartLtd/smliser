@@ -105,7 +105,7 @@ final class ClientDashboardRegistry extends AbstractDashboardRegistry {
 			'type'       => 'link',
 			'href'       => $this->urlmanager->admin_url(),
 			'icon'       => 'ti ti-layout-dashboard',
-			'visibility' => fn () : bool => (bool) $this->guard->get_principal()?->is( 'system_admin' ),
+			'visibility' => fn () : bool => \SmartLicenseServer\Admin\AdminAreas::may_enter( $this->guard->get_principal() ),
 		] );
 
 		$this->add_top_menu( 'logout_button', [

@@ -93,6 +93,30 @@ final class Principal {
 	}
 
 	/**
+	 * Whether the principal may work on every owner's apps, monetization and
+	 * licenses, not only its own owner's: the system administrator, or a
+	 * platform role holding admin.all_owners (never inside an organization).
+	 *
+	 * What it may do to them is still decided by its other capabilities.
+	 *
+	 * @return bool
+	 */
+	public function acts_for_every_owner() : bool {
+		return $this->is( self::SYS_ADMIN ) || $this->can( 'admin.all_owners' );
+	}
+
+	/**
+	 * Whether a capability belongs to platform administration (the "admin"
+	 * domain), which is honoured only outside organizations.
+	 *
+	 * @param string $capability
+	 * @return bool
+	 */
+	public static function is_platform_capability( string $capability ) : bool {
+		return str_starts_with( $capability, 'admin.' );
+	}
+
+	/**
 	 * Whether the principal acts for an organization.
 	 *
 	 * system_admin is a platform role: it is honoured only when the principal
@@ -137,6 +161,11 @@ final class Principal {
 		try {
 			Capability::assert_exists( $capability );
 		} catch ( InvalidArgumentException $e ) {
+			return false;
+		}
+
+		// Platform administration is never granted inside an organization.
+		if ( self::is_platform_capability( $capability ) && $this->in_organization() ) {
 			return false;
 		}
 

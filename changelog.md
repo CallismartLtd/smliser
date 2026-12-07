@@ -16,6 +16,12 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 - **Sell through payment platforms with an extension.** An extension can now add a payment provider with a hosted checkout and webhooks. Each tier it sells gets a buy link (`/checkout/<tier>`) that sends the buyer to the provider's payment page, and the provider's webhooks (`POST /smliser/v1/monetization/webhooks/<provider>`) report purchases, renewals, refunds and cancellations. The server issues the license, extends it, revokes it after a refund or lets it run out after a cancellation, once per sale even when a notification arrives twice. Extensions can react to each change. A working example, `sample-extensions/example-pay`, shows how.
 - **Guides for extension and theme authors.** `docs/monetization.md`, `docs/extensions.md` and `docs/themes.md` explain how selling works, how to write a payment provider or an extension, and how to build a site theme. They are not part of the release download.
+- **Platform roles for the admin dashboard.** Besides the system administrator, three built-in roles now open the admin dashboard, each only to its own areas:
+  - **Security Administrator**: the Accounts area (users, service accounts, owners, organizations, roles).
+  - **Repository Administrator** (new): every owner's apps, their monetization and licenses, purchase reviews and broadcasts.
+  - **Support Agent** (new): sees every owner's apps, licenses and accounts; frees licensed sites, changes a license's status and reviews purchase requests; deletes and edits nothing else.
+
+  Settings, Modules, Tools and Updates stay the system administrator's. These roles work only outside organizations: no organization role reaches the admin dashboard. A page a role cannot use is left out of its menu and answers "You do not have access to this page." After signing in, these roles go to the admin dashboard, and the client dashboard shows them the "Admin" link.
 
 ### Changed
 
@@ -24,6 +30,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Fixed
 
+- Creating a user, service account or other account from the admin Accounts area without an ID no longer fails with an internal error.
 - **Built-in roles can do the work they are named for.** A review of every built-in role against what each page and API call actually checks:
   - **Application Manager** can now replace and delete app images and files (artifacts), download app packages, and see the apps' downloads and statistics. Before, it could upload a file but not replace one, so publishing a release from CI failed with "403: The provided credentials do not grant access to this resource" on the second release.
   - **Resource Administrator** can now replace and delete app images and files, and delete or deactivate monetization and licenses like the resource owner.
@@ -31,6 +38,10 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
   - **Security Administrator** now has every security permission: it could create users, owners and service accounts but not view, change or delete them, nor assign roles.
   - **Resource Owner** and **Organization Administrator** now also hold the two monetization permissions only the system administrator had (deleting monetization, deactivating licenses).
 - A custom role that still listed a permission the application no longer has lost all its permissions when loaded. It now keeps the rest.
+
+### Security
+
+- Only a system administrator can give platform administration rights (the system administrator role, or any role with admin capabilities, including a custom one), and only a system administrator can change or delete an account that has them. A security administrator manages every other account and role.
 
 ### Upgrade notes
 

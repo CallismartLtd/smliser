@@ -82,6 +82,21 @@ final class Capability {
 			],
 
 			/**
+			 * Platform administration (the admin dashboard).
+			 *
+			 * Honoured only outside organizations (Principal::can()), so no
+			 * organization role can reach the admin dashboard or other owners'
+			 * records, whatever capabilities it lists.
+			 */
+			'admin' => [
+				'admin.access'     => smliser__( 'Open the admin dashboard' ),
+				'admin.all_owners' => smliser__( 'Work on every owner\'s apps, monetization and licenses' ),
+				'admin.repository' => smliser__( 'Use the admin Repository area' ),
+				'admin.licenses'   => smliser__( 'Use the admin Licenses area' ),
+				'admin.accounts'   => smliser__( 'Use the admin Accounts area' ),
+			],
+
+			/**
 			 * Security & Identity Management
 			 */
 			'security' => [

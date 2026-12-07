@@ -39,7 +39,7 @@ class MessageController {
 	 */
 	public function save_bulk_message( Request $request ) : Response {
 		try {
-			$this->is_system_admin();
+			$this->require_admin_area( 'messaging.send_bulk', 'messaging.send_bulk' );
 
 			$subject = $request->post( 'subject', '' );
 
@@ -109,7 +109,7 @@ class MessageController {
 	 */
 	public function bulk_message_action( Request $request ) : Response {
 		try {
-			$this->is_system_admin();
+			$this->require_admin_area( 'messaging.send_bulk', 'messaging.send_bulk' );
 
 			$message_ids = $request->get( 'ids', [] );
 			$action      = $request->get( 'bulk_action', '' );

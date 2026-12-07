@@ -33,7 +33,10 @@ class AdminDownloadMiddleware implements MiddlewareInterface {
 			);
 		}
 
-		if ( ! $this->guard->principal()->is( 'system_admin' ) ) {
+		// App files and license documents of every owner: the admin Repository or Licenses area.
+		$principal = $this->guard->principal();
+
+		if ( ! \SmartLicenseServer\Admin\AdminAreas::allows( $principal, 'admin.repository' ) && ! \SmartLicenseServer\Admin\AdminAreas::allows( $principal, 'admin.licenses' ) ) {
 			return Response::error(
 				new Exception(
 					'unauthorized_download',

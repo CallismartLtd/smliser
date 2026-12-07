@@ -165,7 +165,7 @@ class AuthManagement {
 
 		$redirect_url = $this->redirect_url(
 			$request,
-			$this->guard->get_principal()?->is( 'system_admin' ) ? $this->urlmanager->admin_url() : $this->urlmanager->client_dashboard_url()
+			\SmartLicenseServer\Admin\AdminAreas::may_enter( $this->guard->get_principal() ) ? $this->urlmanager->admin_url() : $this->urlmanager->client_dashboard_url()
 		);
 
 		// Return success with redirect.
@@ -294,7 +294,7 @@ class AuthManagement {
 			$this->logger->warning( 'mfa_monitor_error', sprintf( 'Could not record successful MFA login: %s', $e->getMessage() ) );
 		}
 
-		$fallback = $principal->is( 'system_admin' ) ? $this->urlmanager->admin_url() : $this->urlmanager->client_dashboard_url();
+		$fallback = \SmartLicenseServer\Admin\AdminAreas::may_enter( $principal ) ? $this->urlmanager->admin_url() : $this->urlmanager->client_dashboard_url();
 		$redirect = URL::from( (string) ( $challenge['payload']['redirect_url'] ?? '' ) );
 		if ( ! $redirect->is_valid() || $redirect->get_origin() !== $this->urlmanager->url()->get_origin() ) {
 			$redirect = $fallback;
@@ -378,7 +378,7 @@ class AuthManagement {
 			$this->logger->warning( 'passkey_monitor_error', 'Could not record successful passkey login: ' . $e->getMessage() );
 		}
 
-		$fallback = $principal->is( 'system_admin' ) ? $this->urlmanager->admin_url() : $this->urlmanager->client_dashboard_url();
+		$fallback = \SmartLicenseServer\Admin\AdminAreas::may_enter( $principal ) ? $this->urlmanager->admin_url() : $this->urlmanager->client_dashboard_url();
 		$redirect = URL::from( (string) ( $result['context']['redirect_url'] ?? '' ) );
 
 		if ( ! $redirect->is_valid() || $redirect->get_origin() !== $this->urlmanager->url()->get_origin() ) {

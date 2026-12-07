@@ -41,8 +41,10 @@ trait SecurityAwareTrait {
 	 * Tells whether the current principal owns or has permission to work on the app.
 	 *
 	 * A new app has no owner yet, so it passes. A platform app (owner 0)
-	 * belongs to no one but the platform, so only a system administrator
-	 * may work on it, the same as on an app another owner holds.
+	 * belongs to no one but the platform, so only a principal acting for
+	 * every owner (Principal::acts_for_every_owner(): the system
+	 * administrator, or a platform role holding admin.all_owners) may work
+	 * on it, the same as on an app another owner holds.
 	 *
 	 * A service account whose API key is limited to some apps works only on
 	 * those, whatever its role: another app does not exist for it (404), and
@@ -75,7 +77,7 @@ trait SecurityAwareTrait {
 			throw new RequestException( 'resource_not_found', smliser__( 'This resource does not exist.' ), [ 'status' => 404 ] );
 		}
 
-		if ( $principal->is( 'system_admin' ) ) {
+		if ( $principal->acts_for_every_owner() ) {
 			return;
 		}
 
@@ -89,8 +91,9 @@ trait SecurityAwareTrait {
 	 * file) belongs to, failing closed.
 	 *
 	 * Unlike check_app_ownership(), an app that does not resolve (deleted,
-	 * never assigned) does not pass: only a system administrator may work
-	 * on a record whose app is gone; everyone else is told it does not exist.
+	 * never assigned) does not pass: only a principal acting for every owner
+	 * may work on a record whose app is gone; everyone else is told it does
+	 * not exist.
 	 *
 	 * @param HostedAppsInterface|null $app
 	 * @throws RequestException On failure.
@@ -107,8 +110,35 @@ trait SecurityAwareTrait {
 			throw new RequestException( 'missing_auth' );
 		}
 
-		if ( ! $principal->is( 'system_admin' ) ) {
+		if ( ! $principal->acts_for_every_owner() ) {
 			throw new RequestException( 'resource_not_found', smliser__( 'This resource does not exist.' ), [ 'status' => 404 ] );
+		}
+	}
+
+	/**
+	 * Require an area of the admin dashboard (AdminAreas) and, when given,
+	 * one of the capabilities the action itself needs.
+	 *
+	 * The system administrator passes. Anyone else needs admin.access and
+	 * the area capability, which organizations never honour.
+	 *
+	 * @param string $area   The area's capability, e.g. "admin.licenses".
+	 * @param string ...$any_of Capabilities, any one of which allows the action.
+	 * @throws RequestException missing_auth, or unauthorized_scope (403).
+	 */
+	private function require_admin_area( string $area, string ...$any_of ) : void {
+		$principal = $this->guard->get_principal();
+
+		if ( ! $principal ) {
+			throw new RequestException( 'missing_auth' );
+		}
+
+		if ( $principal->is( 'system_admin' ) ) {
+			return;
+		}
+
+		if ( ! $principal->can( 'admin.access' ) || ! $principal->can( $area ) || ( [] !== $any_of && ! $principal->can_any( $any_of ) ) ) {
+			throw new RequestException( 'unauthorized_scope' );
 		}
 	}
 

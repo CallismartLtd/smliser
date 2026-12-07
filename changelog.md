@@ -47,6 +47,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Security
 
+- Updated the HTML sanitizer library (symfony/html-sanitizer 8.1.13) for CVE-2026-133756: a meta refresh URL whose delay is followed by a vertical tab or a Unicode space could slip past the sanitizer. Also updated symfony/serializer, used by the passkey library, to 8.1.13 (CVE-2026-133761, CVE-2026-133752).
 - Revoking a license from the admin dashboard now needs the "Revoke licenses" permission, as it already did through the REST API.
 - Only a system administrator can give platform administration rights (the system administrator role, or any role with admin capabilities, including a custom one), and only a system administrator can change or delete an account that has them. A security administrator manages every other account and role.
 

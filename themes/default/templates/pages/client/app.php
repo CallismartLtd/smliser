@@ -20,6 +20,7 @@
  * @var array{owner: string, can_transfer: bool, problem: string, days: int,
  *     pending: array{id: int, to: string, expires: string, can_cancel: bool}|null} $ownership
  * @var array<string, string> $actions
+ * @var string $monetization_url The app's monetization page; "" when the role cannot sell it.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
 
@@ -293,6 +294,14 @@ $app_ref = [ 'app_type' => $app['type'], 'app_slug' => $app['slug'] ];
 				<button type="submit" class="btn btn-small"><?php smliser_esc_html_e( 'Add Artifact' ); ?></button>
 			</form>
 		<?php endif; ?>
+	</section>
+<?php endif; ?>
+
+<?php if ( '' !== ( $monetization_url ?? '' ) ) : ?>
+	<section class="dash-section" aria-labelledby="monetization-title">
+		<h2 id="monetization-title"><?php smliser_esc_html_e( 'Monetization' ); ?></h2>
+		<p class="muted"><?php smliser_esc_html_e( 'Sell this app: its pricing tiers, the provider that sells each one, and whether it is for sale.' ); ?></p>
+		<a class="btn btn-small" href="<?php echo escUrl( $monetization_url ); ?>"><?php smliser_esc_html_e( 'Manage pricing' ); ?></a>
 	</section>
 <?php endif; ?>
 

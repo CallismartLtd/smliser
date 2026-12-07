@@ -135,6 +135,12 @@ final class OwnerAppScopeTest extends TestCase {
 		yield 'analysts see stats'                  => [ 'view_stats', [ 'analytics.view' ], true ];
 		yield 'analysts see the apps'               => [ 'view', [ 'analytics.view' ], true ];
 		yield 'analysts change nothing'             => [ 'change_status', [ 'analytics.view' ], false ];
+		yield 'pricing page with a pricing cap'     => [ 'monetization', [ 'monetization.pricing.update' ], true ];
+		yield 'pricing page needs a selling cap'    => [ 'monetization', [ 'hosted_apps.update' ], false ];
+		yield 'saving a tier with pricing.create'   => [ 'pricing_save', [ 'monetization.pricing.create' ], true ];
+		yield 'deleting a tier needs pricing.delete' => [ 'pricing_delete', [ 'monetization.pricing.update' ], false ];
+		yield 'selling on and off needs change_status' => [ 'monetization_status', [ 'monetization.pricing.update' ], false ];
+		yield 'selling on and off with change_status'  => [ 'monetization_status', [ 'monetization.change_status' ], true ];
 	}
 
 	/**
@@ -157,5 +163,31 @@ final class OwnerAppScopeTest extends TestCase {
 		foreach ( [ 'delete', 'trash', 'transfer' ] as $action ) {
 			$this->assertFalse( $scope->can( $action ), $action );
 		}
+	}
+
+	public function test_license_manager_prices_but_does_not_switch_selling() : void {
+		$scope = $this->scope( DefaultRoles::get( 'license_manager' )['capabilities'], self::OWNER_ID, Owner::TYPE_ORGANIZATION, 'license_manager' );
+
+		$this->assertTrue( $scope->can( 'pricing_save' ) );
+		$this->assertTrue( $scope->can( 'pricing_delete' ) );
+		$this->assertFalse( $scope->can( 'monetization_status' ) );
+	}
+
+	public function test_read_only_roles_cannot_price() : void {
+		foreach ( [ 'viewer', 'analyst' ] as $role ) {
+			$scope = $this->scope( DefaultRoles::get( $role )['capabilities'], self::OWNER_ID, Owner::TYPE_ORGANIZATION, $role );
+
+			foreach ( [ 'monetization', 'pricing_save', 'pricing_delete', 'monetization_status' ] as $action ) {
+				$this->assertFalse( $scope->can( $action ), "{$role}: {$action}" );
+			}
+		}
+	}
+
+	public function test_a_listed_app_keeps_its_owner() : void {
+		// Lists hydrate apps from minimal rows; the scope must still recognise the owner's apps.
+		$app = WPPlugin::from_array_minimal( [ 'id' => 3, 'slug' => 'demo', 'owner_id' => (string) self::OWNER_ID ] );
+
+		$this->assertSame( self::OWNER_ID, $app->get_owner_id() );
+		$this->assertTrue( $this->scope( [ 'hosted_apps.update' ] )->allows( $app ) );
 	}
 }

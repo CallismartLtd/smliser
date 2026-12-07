@@ -31,13 +31,17 @@ use SmartLicenseServer\Monetization\PricingTier;
  * status, and searches license keys and licensees; one license shows its
  * activated sites and its activity.
  *
- * What the owner may change is what protects their app, not the sale:
+ * What the owner's role may do, each checked again by AppLicenseActions:
  *   freeing an activated site      monetization.license.uninstall_domain
  *   reactivating a deactivated
  *   license, suspending and
  *   unsuspending one               monetization.license.update
- * Keys, licensees, tiers, dates and site limits are issued by the store
- * and edited in the admin dashboard only.
+ *   editing the licensee, sites,
+ *   dates and features             monetization.license.update and .issue
+ *   issuing a license by hand      monetization.license.issue and .create
+ *   revoking one (for good)        monetization.license.revoke
+ *   deleting one                   monetization.license.delete
+ * License keys are generated, never typed.
  *
  * URLs: app-licenses (the list; ?app=type/slug, ?status=, ?q=, ?paged=),
  * app-licenses?license=<ID> (one license; ?history= pages its activity).
@@ -105,6 +109,7 @@ final class AppLicensesPage implements ClientPageInterface {
 	 *   array{app: string, status: string, q: string} $filters The filters applied.
 	 *   string $list_url The unfiltered list (the filter form's action).
 	 *   array{page: int, total_pages: int, total: int, previous_url: string, next_url: string} $pagination
+	 *   string $issue_url The issue action; empty when the role may not issue licenses.
 	 *
 	 * @param Request $request
 	 * @return View
@@ -157,6 +162,7 @@ final class AppLicensesPage implements ClientPageInterface {
 					'previous_url' => $pagination['page'] > 1 ? $list_url( $pagination['page'] - 1 ) : '',
 					'next_url'     => $pagination['page'] < $pagination['total_pages'] ? $list_url( $pagination['page'] + 1 ) : '',
 				],
+				'issue_url'  => $this->can_issue() && [] !== $owned ? $this->urlmanager->client_dashboard_url( 'json/app-licenses/issue' )->url() : '',
 			]
 		);
 	}
@@ -171,8 +177,11 @@ final class AppLicensesPage implements ClientPageInterface {
 	 *   list<array{host: string, origin: string, activated: string}> $sites
 	 *   list<array{event: string, website: string, comment: string, ip_address: string, date: string}> $history
 	 *   array{page: int, total_pages: int, total: int, previous_url: string, next_url: string} $history_pagination
-	 *   array{free_site: bool, reactivate: bool, suspend: bool, unsuspend: bool} $can
-	 *   array<string, string> $actions Action URLs: free_site, status.
+	 *   array{free_site: bool, reactivate: bool, suspend: bool, unsuspend: bool, revoke: bool,
+	 *       edit: bool, delete: bool} $can
+	 *   array{licensee_fullname: string, licensee_email: string, max_allowed_domains: string,
+	 *       start_date: string, end_date: string, features: string} $form The edit form's values.
+	 *   array<string, string> $actions Action URLs: free_site, status, save, delete.
 	 *   string $list_url The list.
 	 *
 	 * @param Request $request
@@ -247,10 +256,23 @@ final class AppLicensesPage implements ClientPageInterface {
 					'reactivate' => $change && License::STATUS_DEACTIVATED === $status,
 					'suspend'    => $change && ! in_array( $stored, [ License::STATUS_SUSPENDED, License::STATUS_REVOKED ], true ),
 					'unsuspend'  => $change && License::STATUS_SUSPENDED === $stored,
+					'revoke'     => $this->scope->can( AppOwnerScope::CAP_REVOKE ) && License::STATUS_REVOKED !== $stored,
+					'edit'       => $this->scope->can( AppOwnerScope::CAP_EDIT ) && $this->scope->can( AppOwnerScope::CAP_ISSUE ),
+					'delete'     => $this->scope->can( AppOwnerScope::CAP_DELETE ),
+				],
+				'form'               => [
+					'licensee_fullname'   => (string) $license->get_licensee_fullname(),
+					'licensee_email'      => $license->get_licensee_email(),
+					'max_allowed_domains' => (int) $license->get_max_allowed_domains( 'save' ) < 0 ? '' : (string) $license->get_max_allowed_domains( 'save' ),
+					'start_date'          => $license->get_start_date()?->format( 'Y-m-d' ) ?? '',
+					'end_date'            => $license->get_end_date()?->format( 'Y-m-d' ) ?? '',
+					'features'            => implode( "\n", $license->get_features() ),
 				],
 				'actions'            => [
 					'free_site' => $this->urlmanager->client_dashboard_url( 'json/app-licenses/free-site' )->url(),
 					'status'    => $this->urlmanager->client_dashboard_url( 'json/app-licenses/status' )->url(),
+					'save'      => $this->urlmanager->client_dashboard_url( 'json/app-licenses/save' )->url(),
+					'delete'    => $this->urlmanager->client_dashboard_url( 'json/app-licenses/delete' )->url(),
 				],
 				'list_url'           => $this->urlmanager->client_dashboard_url( 'app-licenses' )->url(),
 			]
@@ -262,6 +284,15 @@ final class AppLicensesPage implements ClientPageInterface {
 	| HELPERS
 	|---------
 	*/
+
+	/**
+	 * Whether the owner's role may issue licenses by hand.
+	 *
+	 * @return bool
+	 */
+	private function can_issue() : bool {
+		return $this->scope->can( AppOwnerScope::CAP_ISSUE ) && $this->scope->can( 'monetization.license.create' );
+	}
 
 	/**
 	 * What the list shows of a license.

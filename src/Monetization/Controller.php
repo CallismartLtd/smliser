@@ -324,8 +324,15 @@ class Controller {
 				$license->set_service_id( $service_id );
 			}
 
+			$status = (string) $request->get( 'status', '' );
+
+			// Revoking ends a license for good: it needs its own capability, as in the REST API.
+			if ( License::STATUS_REVOKED === $status && License::STATUS_REVOKED !== $license->get_status() ) {
+				$this->check_permissions( 'monetization.license.revoke' );
+			}
+
 			$license->set_licensee_fullname( $request->get( 'licensee_fullname', '' ) )
-				->set_status( (string) $request->get( 'status', '' ) )
+				->set_status( $status )
 				->set_max_allowed_domains( $max_allowed_domains )
 				->set_start_date( $request->get( 'start_date', '' ) )
 				->set_end_date( $request->get( 'end_date', '' ) )

@@ -17,6 +17,7 @@ use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\Monetization\License;
+use SmartLicenseServer\Monetization\Controller as MonetizationController;
 use SmartLicenseServer\Monetization\LicensingService;
 
 /**
@@ -25,7 +26,14 @@ use SmartLicenseServer\Monetization\LicensingService;
  *
  *   POST app-licenses/free-site   monetization.license.uninstall_domain   ("license_id", "domain")
  *   POST app-licenses/status      monetization.license.update             ("license_id", "license_action":
- *                                 reactivate (a deactivated license), suspend, unsuspend (a suspended one))
+ *                                 reactivate (a deactivated license), suspend, unsuspend (a suspended one));
+ *                                 monetization.license.revoke for "revoke" (ends it for good)
+ *   POST app-licenses/issue       monetization.license.issue and .create  ("app": "<type>/<slug>" of one of the
+ *                                 owner's apps, "licensee_fullname", "licensee_email", optional "service_id",
+ *                                 "max_allowed_domains", "start_date", "end_date", "features")
+ *   POST app-licenses/save        monetization.license.update             ("license_id", the same details; its app
+ *                                 and status stay as they are)
+ *   POST app-licenses/delete      monetization.license.delete             ("license_id")
  *
  * Every action looks the license up by ID and its app by the license's own
  * app properties, never by app IDs or types in the request, and acts only
@@ -47,7 +55,8 @@ final class AppLicenseActions {
 	public function __construct(
 		private AppOwnerScope $scope,
 		private LicensingService $licensing,
-		private URLManager $urlmanager
+		private URLManager $urlmanager,
+		private MonetizationController $monetization
 	) {}
 
 	/**
@@ -84,14 +93,14 @@ final class AppLicenseActions {
 	 * @return Response
 	 */
 	public function status( Request $request ) : Response {
-		$license = $this->scope->license( (int) $request->get( 'license_id', 0 ), AppOwnerScope::CAP_CHANGE_STATUS );
+		$action  = (string) $request->get( 'license_action', '' );
+		$license = $this->scope->license( (int) $request->get( 'license_id', 0 ), 'revoke' === $action ? AppOwnerScope::CAP_REVOKE : AppOwnerScope::CAP_CHANGE_STATUS );
 
 		if ( ! $license instanceof License ) {
 			return $this->failure( $license );
 		}
 
 		$stored = $license->get_status( 'edit' );
-		$action = (string) $request->get( 'license_action', '' );
 
 		[ $status, $message, $error ] = match ( $action ) {
 			'reactivate' => License::STATUS_DEACTIVATED === $license->get_status()
@@ -103,6 +112,9 @@ final class AppLicenseActions {
 			'unsuspend'  => License::STATUS_SUSPENDED === $stored
 				? [ '', smliser__( 'The license is unsuspended.' ), null ]
 				: [ null, null, smliser__( 'Only a suspended license can be unsuspended.' ) ],
+			'revoke'     => License::STATUS_REVOKED !== $stored
+				? [ License::STATUS_REVOKED, smliser__( 'The license is revoked. It can no longer be activated, validated or used to download the app.' ), null ]
+				: [ null, null, smliser__( 'This license is already revoked.' ) ],
 			default      => [ null, null, smliser__( 'Choose what to do with the license.' ) ],
 		};
 
@@ -119,11 +131,112 @@ final class AppLicenseActions {
 		return $this->success( (string) $message, $this->license_url( $license ) );
 	}
 
+	/**
+	 * Issue a license for one of the owner's apps.
+	 *
+	 * The app is chosen from the owner's apps by "type/slug"; a license
+	 * without an app is the platform's, issued in the admin dashboard.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function issue( Request $request ) : Response {
+		$owned = $this->scope->owned_apps();
+		$app   = $owned[ (string) $request->get( 'app', '' ) ] ?? null;
+
+		if ( null === $app ) {
+			return $this->failure( new RequestException( 'invalid_app', smliser__( 'Choose one of your apps.' ), [ 'status' => 400 ] ) );
+		}
+
+		if ( ! $this->scope->can( AppOwnerScope::CAP_ISSUE ) || ! $this->scope->can( 'monetization.license.create' ) ) {
+			return $this->failure( new RequestException( 'unauthorized_scope', smliser__( 'Your role here does not allow this.' ), [ 'status' => 403 ] ) );
+		}
+
+		$request->remove( 'license_id' );
+		$request->set( 'app_type', $app->get_type() );
+		$request->set( 'app_slug', $app->get_slug() );
+		$request->set( 'status', '' );
+
+		$response = $this->monetization->save_license( $request );
+
+		if ( $response->has_errors() ) {
+			return $this->relay_failure( $response );
+		}
+
+		// The controller leaves the saved license on the request.
+		$issued = $request->get( 'license', null, false );
+		$id     = $issued instanceof License ? (int) $issued->get_id() : 0;
+		$url  = $id > 0
+			? $this->urlmanager->client_dashboard_url( 'app-licenses', [ 'license' => $id ] )->url()
+			: $this->urlmanager->client_dashboard_url( 'app-licenses' )->url();
+
+		return $this->success( smliser__( 'The license is issued.' ), $url );
+	}
+
+	/**
+	 * Edit a license's details; its app and status stay as they are.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function save( Request $request ) : Response {
+		$license = $this->scope->license( (int) $request->get( 'license_id', 0 ), AppOwnerScope::CAP_EDIT );
+
+		if ( ! $license instanceof License ) {
+			return $this->failure( $license );
+		}
+
+		// Its own app, so the controller does not unassign it; its own status, changed only by status().
+		$prop = (array) $license->get_app_prop( 'edit' );
+		$request->set( 'app_type', (string) ( $prop['type'] ?? '' ) );
+		$request->set( 'app_slug', (string) ( $prop['slug'] ?? '' ) );
+		$request->set( 'status', $license->get_status( 'edit' ) );
+
+		$response = $this->monetization->save_license( $request );
+
+		return $response->has_errors()
+			? $this->relay_failure( $response )
+			: $this->success( smliser__( 'The license is saved.' ), $this->license_url( $license ) );
+	}
+
+	/**
+	 * Delete a license.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function delete( Request $request ) : Response {
+		$license = $this->scope->license( (int) $request->get( 'license_id', 0 ), AppOwnerScope::CAP_DELETE );
+
+		if ( ! $license instanceof License ) {
+			return $this->failure( $license );
+		}
+
+		$response = $this->monetization->delete_license( $request );
+
+		return $response->has_errors()
+			? $this->relay_failure( $response )
+			: $this->success( smliser__( 'The license is deleted.' ), $this->urlmanager->client_dashboard_url( 'app-licenses' )->url() );
+	}
+
 	/*
 	|---------
 	| HELPERS
 	|---------
 	*/
+
+	/**
+	 * Turn a Monetization\Controller error into page-forms.js's answer.
+	 *
+	 * @param Response $response
+	 * @return Response
+	 */
+	private function relay_failure( Response $response ) : Response {
+		$data = $response->get_error_data();
+		$data = is_array( $data ) ? $data : [];
+
+		return $this->failure( new RequestException( (string) $response->get_error_code(), (string) $response->get_error_message(), [ 'status' => (int) ( $data['status'] ?? $response->get_status_code() ) ] ) );
+	}
 
 	/**
 	 * The request's details for the license activity log.

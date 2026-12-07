@@ -9,7 +9,9 @@
  * @var list<array{host: string, origin: string, activated: string}> $sites
  * @var list<array{event: string, website: string, comment: string, ip_address: string, date: string}> $history
  * @var array{page: int, total_pages: int, total: int, previous_url: string, next_url: string} $history_pagination
- * @var array{free_site: bool, reactivate: bool, suspend: bool, unsuspend: bool} $can
+ * @var array{free_site: bool, reactivate: bool, suspend: bool, unsuspend: bool, revoke: bool, edit: bool, delete: bool} $can
+ * @var array{licensee_fullname: string, licensee_email: string, max_allowed_domains: string,
+ *     start_date: string, end_date: string, features: string} $form
  * @var array<string, string> $actions
  * @var string $list_url
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
@@ -124,7 +126,52 @@ $status_form = function ( string $action, string $label, string $question = '' )
 	<?php endif; ?>
 </section>
 
-<?php if ( $can['reactivate'] || $can['suspend'] || $can['unsuspend'] ) : ?>
+<?php if ( $can['edit'] ) : ?>
+	<section class="dash-section" aria-labelledby="edit-title">
+		<h2 id="edit-title"><?php smliser_esc_html_e( 'Details' ); ?></h2>
+		<form class="dash-form dash-form-wide" method="post" action="<?php echo escUrl( $actions['save'] ); ?>" data-smliser-form>
+			<input type="hidden" name="license_id" value="<?php echo escAttr( (string) $license['id'] ); ?>">
+			<div class="notice" data-smliser-form-message hidden></div>
+
+			<div class="field-row">
+				<label class="field">
+					<span class="field-label"><?php smliser_esc_html_e( 'Licensee email' ); ?></span>
+					<input type="email" name="licensee_email" value="<?php echo escAttr( $form['licensee_email'] ); ?>" required>
+				</label>
+				<label class="field">
+					<span class="field-label"><?php smliser_esc_html_e( 'Licensee name' ); ?></span>
+					<input type="text" name="licensee_fullname" value="<?php echo escAttr( $form['licensee_fullname'] ); ?>">
+				</label>
+			</div>
+
+			<label class="field">
+				<span class="field-label"><?php smliser_esc_html_e( 'Sites' ); ?></span>
+				<input type="number" name="max_allowed_domains" min="1" value="<?php echo escAttr( $form['max_allowed_domains'] ); ?>" placeholder="<?php smliser_esc_attr_e( 'Unlimited' ); ?>">
+			</label>
+
+			<div class="field-row">
+				<label class="field">
+					<span class="field-label"><?php smliser_esc_html_e( 'Starts' ); ?></span>
+					<input type="date" name="start_date" value="<?php echo escAttr( $form['start_date'] ); ?>">
+				</label>
+				<label class="field">
+					<span class="field-label"><?php smliser_esc_html_e( 'Expires' ); ?></span>
+					<input type="date" name="end_date" value="<?php echo escAttr( $form['end_date'] ); ?>">
+					<span class="field-hint"><?php smliser_esc_html_e( 'Leave empty for a lifetime license.' ); ?></span>
+				</label>
+			</div>
+
+			<label class="field">
+				<span class="field-label"><?php smliser_esc_html_e( 'Features' ); ?></span>
+				<textarea name="features" rows="3" placeholder="<?php smliser_esc_attr_e( 'One per line' ); ?>"><?php echo escHtml( $form['features'] ); ?></textarea>
+			</label>
+
+			<button type="submit" class="btn btn-accent"><?php smliser_esc_html_e( 'Save license' ); ?></button>
+		</form>
+	</section>
+<?php endif; ?>
+
+<?php if ( $can['reactivate'] || $can['suspend'] || $can['unsuspend'] || $can['revoke'] || $can['delete'] ) : ?>
 	<section class="dash-section dash-danger" aria-labelledby="status-title">
 		<h2 id="status-title"><?php smliser_esc_html_e( 'Status' ); ?></h2>
 		<p class="muted"><?php smliser_esc_html_e( 'A suspended or deactivated license cannot be validated or used to download the app.' ); ?></p>
@@ -141,7 +188,20 @@ $status_form = function ( string $action, string $label, string $question = '' )
 	if ( $can['suspend'] ) {
 		$status_form( 'suspend', smliser__( 'Suspend' ), smliser__( 'Suspend this license? It stops working on every site until you unsuspend it.' ) );
 	}
+
+	if ( $can['revoke'] ) {
+		$status_form( 'revoke', smliser__( 'Revoke' ), smliser__( 'Revoke this license for good? It stops working on every site and cannot be reactivated.' ) );
+	}
 	?>
+			<?php if ( $can['delete'] ) : ?>
+				<form method="post" action="<?php echo escUrl( $actions['delete'] ); ?>" data-smliser-form
+					data-confirm="<?php smliser_esc_attr_e( 'Delete this license and its activity? This cannot be undone.' ); ?>"
+					data-confirm-label="<?php smliser_esc_attr_e( 'Delete license' ); ?>" data-confirm-danger>
+					<input type="hidden" name="license_id" value="<?php echo escAttr( (string) $license['id'] ); ?>">
+					<div class="notice" data-smliser-form-message hidden></div>
+					<button type="submit" class="btn btn-small"><?php smliser_esc_html_e( 'Delete' ); ?></button>
+				</form>
+			<?php endif; ?>
 		</div>
 	</section>
 <?php endif; ?>

@@ -83,14 +83,16 @@ final class AppsPage implements ClientPageInterface {
 	 * @param URLManager         $urlmanager URL API.
 	 * @param AppStatsSummary    $stats      The apps' figures.
 	 * @param AppTransferService $transfers  Offers of apps to other owners.
-	 * @param Guard              $guard      The signed-in principal.
+	 * @param Guard               $guard        The signed-in principal.
+	 * @param AppMonetizationPage $monetization The apps' pricing (the Monetization submenu).
 	 */
 	public function __construct(
 		private OwnerAppScope $scope,
 		private URLManager $urlmanager,
 		private AppStatsSummary $stats,
 		private AppTransferService $transfers,
-		private Guard $guard
+		private Guard $guard,
+		private AppMonetizationPage $monetization
 	) {}
 
 	public function get_menu_key() : string {
@@ -114,6 +116,12 @@ final class AppsPage implements ClientPageInterface {
 				'slug'       => 'new',
 				'callback'   => [ $this, 'upload' ],
 				'visibility' => fn () : bool => $this->scope->can( 'create' ),
+			],
+			[
+				'title'      => smliser__( 'Monetization' ),
+				'slug'       => 'monetization',
+				'callback'   => [ $this->monetization, 'render' ],
+				'visibility' => fn () : bool => $this->scope->can( 'monetization' ),
 			],
 		];
 	}
@@ -428,6 +436,9 @@ final class AppsPage implements ClientPageInterface {
 				'max_size'  => \smliser_max_upload_size(),
 				'list_url'  => $this->urlmanager->client_dashboard_url( 'apps' )->url(),
 				'ownership' => $this->ownership( $app, $can['transfer'] ),
+				'monetization_url' => $can['monetization']
+					? $this->urlmanager->client_dashboard_url( 'apps/monetization' )->add_query_params( [ 'type' => $app->get_type(), 'app' => $app->get_id() ] )->url()
+					: '',
 				'actions'   => [
 					'save'             => $this->action_url( 'apps/save' ),
 					'status'           => $this->action_url( 'apps/status' ),

@@ -75,6 +75,32 @@ final class AppLicenseAuthorizationTest extends TestCase {
 		$this->assertStatus( 403, $scope->authorize( $this->license(), $this->app( self::OWNER_ID ), AppOwnerScope::CAP_FREE_SITE ) );
 	}
 
+	public function test_license_manager_issues_and_revokes_but_does_not_delete() : void {
+		$scope = $this->scope( $this->principal( 'license_manager', Owner::TYPE_ORGANIZATION, self::OWNER_ID ) );
+
+		$this->assertTrue( $scope->can( AppOwnerScope::CAP_ISSUE ) );
+		$this->assertTrue( $scope->can( AppOwnerScope::CAP_EDIT ) );
+		$this->assertInstanceOf( License::class, $scope->authorize( $this->license(), $this->app( self::OWNER_ID ), AppOwnerScope::CAP_REVOKE ) );
+		$this->assertStatus( 403, $scope->authorize( $this->license(), $this->app( self::OWNER_ID ), AppOwnerScope::CAP_DELETE ) );
+	}
+
+	public function test_owner_may_delete_their_apps_licenses() : void {
+		$scope = $this->scope( $this->principal( 'resource_owner', Owner::TYPE_INDIVIDUAL, self::OWNER_ID ) );
+
+		$this->assertInstanceOf( License::class, $scope->authorize( $this->license(), $this->app( self::OWNER_ID ), AppOwnerScope::CAP_DELETE ) );
+		$this->assertStatus( 404, $scope->authorize( $this->license(), $this->app( 8 ), AppOwnerScope::CAP_DELETE ) );
+	}
+
+	public function test_read_only_roles_change_no_license() : void {
+		foreach ( [ 'viewer', 'analyst' ] as $role ) {
+			$scope = $this->scope( $this->principal( $role, Owner::TYPE_ORGANIZATION, self::OWNER_ID ) );
+
+			foreach ( [ AppOwnerScope::CAP_ISSUE, AppOwnerScope::CAP_EDIT, AppOwnerScope::CAP_REVOKE, AppOwnerScope::CAP_DELETE ] as $capability ) {
+				$this->assertFalse( $scope->can( $capability ), "{$role}: {$capability}" );
+			}
+		}
+	}
+
 	public function test_license_with_missing_app_is_not_found_in_client_dashboard() : void {
 		$scope = $this->scope( $this->principal( 'resource_owner', Owner::TYPE_INDIVIDUAL, self::OWNER_ID ) );
 

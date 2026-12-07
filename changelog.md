@@ -16,6 +16,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 - **Sell through payment platforms with an extension.** An extension can now add a payment provider with a hosted checkout and webhooks. Each tier it sells gets a buy link (`/checkout/<tier>`) that sends the buyer to the provider's payment page, and the provider's webhooks (`POST /smliser/v1/monetization/webhooks/<provider>`) report purchases, renewals, refunds and cancellations. The server issues the license, extends it, revokes it after a refund or lets it run out after a cancellation, once per sale even when a notification arrives twice. Extensions can react to each change. A working example, `sample-extensions/example-pay`, shows how.
 - **Guides for extension and theme authors.** `docs/monetization.md`, `docs/extensions.md` and `docs/themes.md` explain how selling works, how to write a payment provider or an extension, and how to build a site theme. They are not part of the release download.
+- **Sell your apps from the client dashboard.** Apps > Monetization lists your apps and whether each is for sale. For each app you can add, edit and delete pricing tiers (term, sites per license, features), choose the payment provider the site administrator set up to sell each tier, and start or stop selling. Stopping a sale never stops the licenses already sold. The app page links to it as "Manage pricing".
+- **Manage your apps' licenses from the client dashboard.** App licenses now lets you issue a license by hand (a reviewer, a partner or a replacement), edit its licensee, site limit, dates and features, revoke it for good and delete it. What you see follows your role: a License Manager issues, edits and revokes but cannot delete; organization Viewers and Analysts only look.
 - **Platform roles for the admin dashboard.** Besides the system administrator, three built-in roles now open the admin dashboard, each only to its own areas:
   - **Security Administrator**: the Accounts area (users, service accounts, owners, organizations, roles).
   - **Repository Administrator** (new): every owner's apps, their monetization and licenses, purchase reviews and broadcasts.
@@ -38,9 +40,11 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
   - **Security Administrator** now has every security permission: it could create users, owners and service accounts but not view, change or delete them, nor assign roles.
   - **Resource Owner** and **Organization Administrator** now also hold the two monetization permissions only the system administrator had (deleting monetization, deactivating licenses).
 - A custom role that still listed a permission the application no longer has lost all its permissions when loaded. It now keeps the rest.
+- App licenses in the client dashboard showed no licenses and no apps to filter by: the list did not recognise the owner's own apps.
 
 ### Security
 
+- Revoking a license from the admin dashboard now needs the "Revoke licenses" permission, as it already did through the REST API.
 - Only a system administrator can give platform administration rights (the system administrator role, or any role with admin capabilities, including a custom one), and only a system administrator can change or delete an account that has them. A security administrator manages every other account and role.
 
 ### Upgrade notes

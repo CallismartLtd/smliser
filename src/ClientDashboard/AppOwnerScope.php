@@ -48,9 +48,29 @@ final class AppOwnerScope {
 	public const CAP_CHANGE_STATUS = 'monetization.license.update';
 
 	/**
+	 * Edit a license's details (licensee, sites, dates, features).
+	 */
+	public const CAP_EDIT = 'monetization.license.update';
+
+	/**
+	 * Issue a new license for one of the owner's apps.
+	 */
+	public const CAP_ISSUE = 'monetization.license.issue';
+
+	/**
+	 * Revoke a license: it ends for good.
+	 */
+	public const CAP_REVOKE = 'monetization.license.revoke';
+
+	/**
+	 * Delete a license and its history.
+	 */
+	public const CAP_DELETE = 'monetization.license.delete';
+
+	/**
 	 * Capabilities any of which shows the licenses of the owner's apps.
 	 */
-	public const LICENSE_CAPABILITIES = [ self::CAP_CHANGE_STATUS, self::CAP_FREE_SITE ];
+	public const LICENSE_CAPABILITIES = [ self::CAP_CHANGE_STATUS, self::CAP_FREE_SITE, self::CAP_ISSUE, self::CAP_REVOKE, self::CAP_DELETE ];
 
 	/**
 	 * @param Guard $guard The signed-in principal.

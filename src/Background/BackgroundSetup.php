@@ -308,7 +308,7 @@ final class BackgroundSetup {
 		$user    = $env['user'] ?? 'www-data';
 		$group   = $env['group'] ?? $user;
 		$console = $root . '/' . self::CONSOLE;
-		$log     = rtrim( (string) \SMLISER_LOGS_DIR, '/\\' ) . '/background-cron.log';
+		$log     = '/dev/null';
 
 		return [
 			'steps' => [
@@ -376,7 +376,7 @@ final class BackgroundSetup {
 	 */
 	private function panel_config() : array {
 		$env = $this->environment();
-		$log = rtrim( (string) \SMLISER_LOGS_DIR, '/\\' ) . '/background-cron.log';
+		$log = '/dev/null';
 
 		return [
 			'steps' => [

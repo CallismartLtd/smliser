@@ -13,6 +13,7 @@
  * @var SmartLicenseServer\Core\Request $request
  * @var \Callismart\Background\Queue\JobDTO[] $jobs
  * @var \SmartLicenseServer\Core\URLManager $urlmanager
+ * @var array{page: int, limit: int, total: int, total_pages: int} $pagination
  * @var array<string, int> $queue_stats Jobs in the queue by status (pending, running, retrying, completed).
  * @var int $failed_count Jobs in the failed jobs archive.
  * @var int $log_rentention
@@ -114,7 +115,9 @@ if ( 'failed' === $request->query( 'section' ) ) {
                         class="smliser-btn smliser-btn-glass"
                         data-bg-action="queue/purge"
                         data-days="7"
-                        data-confirm="<?php smliser_esc_attr_e( 'Delete completed jobs older than 7 days?' ); ?>"
+                        data-prompt-title="<?php smliser_esc_attr_e( 'Purge completed' ); ?>"
+                        data-prompt-label="<?php smliser_esc_attr_e( 'Days' ); ?>"
+                        data-prompt-confirm="<?php smliser_esc_attr_e( 'Purge completed' ); ?>"
                     ><i class="ti ti-trash"></i> <?php smliser_esc_html_e( 'Purge completed' ); ?></button>
                 <?php else : ?>
                     <button
@@ -224,6 +227,7 @@ if ( 'failed' === $request->query( 'section' ) ) {
                 <?php endif; ?>
             </tbody>
         </table>
+        <?php smliser_render_pagination( $pagination, page_param: 'page' ); ?>
         <span class="smliser-section-description">
             <i class="ti ti-info-circle"></i>
             <?php printf( smliser__( 'These records are automatically purged after %d days' ), $log_rentention ); ?>

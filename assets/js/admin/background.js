@@ -35,17 +35,39 @@
 	 * @return {Promise<void>}
 	 */
 	async function runAction( button ) {
-		if ( button.dataset.confirm && ! await SmliserModal.confirm( button.dataset.confirm ) ) {
+		const body = new FormData();
+
+		if ( 'queue/purge' === button.dataset.bgAction ) {
+			const days = await SmliserModal.prompt( {
+				title: button.dataset.promptTitle,
+				message: button.dataset.promptLabel,
+				defaultValue: button.dataset.days || '7',
+				inputType: 'number',
+				required: true,
+				confirmText: button.dataset.promptConfirm,
+				validator: ( value ) => {
+					const days = Number( value );
+
+					return Number.isSafeInteger( days ) && days >= 0
+						? null
+						: smliserI18n.__( 'Invalid number' );
+				},
+			} );
+
+			if ( null === days ) {
+				return;
+			}
+
+			body.set( 'days', days );
+		} else if ( button.dataset.confirm && ! await SmliserModal.confirm( button.dataset.confirm ) ) {
 			return;
 		}
-
-		const body = new FormData();
 
 		if ( button.dataset.taskId ) {
 			body.set( 'task_id', button.dataset.taskId );
 		}
 
-		if ( button.dataset.days ) {
+		if ( button.dataset.days && 'queue/purge' !== button.dataset.bgAction ) {
 			body.set( 'days', button.dataset.days );
 		}
 

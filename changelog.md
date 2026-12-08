@@ -17,6 +17,11 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - Installed themes and extensions can now be managed from their module cards, including automatic updates and securely saved premium marketplace credentials.
 - Administrators can independently hide an app from public repository pages and the public REST API (details and listings) without interrupting its release/update API.
 
+### Fixed
+
+- The admin queue monitor now paginates queued and completed jobs, so older records beyond the first 25 can be reviewed.
+- Administrators can choose how many days of completed jobs to keep when manually purging the queue.
+
 ### Upgrade notes
 
 - Database version 0.2.10 adds public-listing visibility controls to hosted apps. Existing apps remain listed on both surfaces after upgrading.

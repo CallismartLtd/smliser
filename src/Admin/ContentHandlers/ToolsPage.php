@@ -101,20 +101,34 @@ class ToolsPage implements AdminPageInterface {
 	}
 
 	/**
-	 * Render the queue monitor page (active jobs and failed jobs archive).
+	 * Render the queue monitor page (queued jobs and failed jobs archive).
 	 *
 	 * @param Request $request
 	 * @return void
 	 */
 	public function queues_page( Request $request ) : void {
 		$section = $request->query( 'section' );
-		$page    = (int) $request->get( 'page', 1 );
-		$limit   = (int) $request->get( 'limit', 25 );
+		$page    = max( 1, (int) $request->get( 'page', 1 ) );
+		$limit   = max( 1, (int) $request->get( 'limit', 25 ) );
 		$queue   = $request->get( 'queue', null );
 		$status  = $request->get( 'status', null );
-		$jobs    = 'failed' === $section
+		$queue   = is_string( $queue ) && '' !== $queue ? $queue : null;
+		$status  = is_string( $status ) && '' !== $status ? $status : null;
+		$total   = 'failed' === $section
+			? $this->job_queue->count_failed_jobs( $queue )
+			: $this->job_queue->count_jobs( $queue, $status );
+
+		$total_pages = max( 1, (int) ceil( $total / $limit ) );
+		$page        = min( $page, $total_pages );
+		$jobs        = 'failed' === $section
 			? $this->job_queue->get_failed_jobs( $page, $limit, $queue )
 			: $this->job_queue->get_jobs( $page, $limit, $queue, $status );
+		$pagination  = [
+			'page'        => $page,
+			'limit'       => $limit,
+			'total'       => $total,
+			'total_pages' => $total_pages,
+		];
 		$log_rentention = (int) $this->settings->get( Settings::LOG_RETENTION_DAYS, 30 );
 		$queue_stats    = $this->job_queue->get_status_counts();
 
@@ -125,7 +139,7 @@ class ToolsPage implements AdminPageInterface {
 		$page_handler = $this;
 		$urlmanager   = $this->urlmanager;
 		$vars         = \compact(
-			'jobs', 'page_handler', 'request', 'urlmanager', 'queue_stats', 'failed_count',
+			'jobs', 'page_handler', 'request', 'urlmanager', 'queue_stats', 'failed_count', 'pagination',
 			'log_rentention'
 		);
 		$this->locator->render( 'admin.contents.system.queues', $vars );

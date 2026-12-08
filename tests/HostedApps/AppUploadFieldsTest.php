@@ -50,7 +50,12 @@ final class AppUploadFieldsTest extends TestCase {
 	public function test_publishing_a_custom_type_asks_for_its_version() : void {
 		$fields = $this->fields( self::CUSTOM_TYPE );
 
-		$this->assertSame( [ 'app_name', 'app_version', 'app_author', 'app_author_url', 'app_owner_id' ], array_keys( $fields ) );
+		$this->assertSame(
+			[ 'app_name', 'app_version', 'app_author', 'app_author_url', 'app_owner_id', 'app_listed_on_repository', 'app_public_in_rest' ],
+			array_keys( $fields )
+		);
+		$this->assertSame( '1', $fields['app_listed_on_repository']['input']['value'] );
+		$this->assertSame( '1', $fields['app_public_in_rest']['input']['value'] );
 
 		$attr = $fields['app_version']['input']['attr'];
 		$this->assertArrayNotHasKey( 'readonly', $attr );

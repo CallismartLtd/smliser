@@ -175,6 +175,8 @@ class WPTheme extends AbstractHostedApp {
 		$self->set_created_at( $result['created_at'] ?? '' );
 		$self->set_updated_at( $result['updated_at'] ?? '' );
 		$self->set_status( $result['status'] ?? self::STATUS_ACTIVE );
+		$self->set_listed_on_repository( (bool) ( $result['listed_on_repository'] ?? true ) );
+		$self->set_public_in_rest( (bool) ( $result['public_in_rest'] ?? true ) );
 
 		$self->load_meta();
 		/** @var WPThemeRepository */

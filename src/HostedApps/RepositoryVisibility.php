@@ -13,11 +13,15 @@ namespace SmartLicenseServer\HostedApps;
 use SmartLicenseServer\Security\Context\Guard;
 
 /**
- * Which hosted apps the current principal may read from the public repository.
+ * Which hosted apps the current principal may read from public REST routes.
  *
- * The rule: active apps are public; apps in any other status (deactivated,
- * suspended, trash) are read only by a system admin. To everyone else they
- * do not exist: lookups answer "not found", listings never include them.
+ * Active status gates public reads; the per-app REST visibility setting
+ * additionally hides app details and listings. Release checks use only the
+ * status rule so opted-out apps can still update.
+ *
+ * Apps in any other status (deactivated, suspended, trash) are read only by
+ * a system admin. To everyone else they do not exist: lookups answer "not
+ * found", listings never include them.
  *
  * Read endpoints that cache per request arguments add audience() to their
  * cache key, so an admin's answer is never served to anyone else.
@@ -63,6 +67,19 @@ final class RepositoryVisibility {
 	 */
 	public function can_view( HostedAppsInterface $app ) : bool {
 		return $this->can_view_status( $app->get_status() );
+	}
+
+	/**
+	 * Whether the principal may read an app's public REST details.
+	 *
+	 * The release route deliberately uses can_view() instead: update checks
+	 * remain available when an app is hidden from public REST listings/details.
+	 *
+	 * @param AbstractHostedApp $app
+	 * @return bool
+	 */
+	public function can_view_rest_details( AbstractHostedApp $app ) : bool {
+		return $this->can_view( $app ) && ( $app->is_public_in_rest() || $this->sees_every_status() );
 	}
 
 	/**

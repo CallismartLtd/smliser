@@ -14,6 +14,7 @@ use SmartLicenseServer\Schema\DatabaseSchemaInterface;
 use Callismart\DBPrism\Utils\Column;
 use Callismart\DBPrism\Utils\Constraint;
 use Callismart\DBPrism\Utils\ColumnType;
+use Callismart\DBPrism\Utils\DefaultColumnValue;
 
 /**
  * Stores every hosted app, whatever its type.
@@ -67,6 +68,18 @@ class AppsSchema implements DatabaseSchemaInterface {
 				->type( ColumnType::VARCHAR )
 				->size( 55 )
 				->default( 'active' )
+				->required(),
+
+			Column::make( 'listed_on_repository' )
+				->type( ColumnType::BOOLEAN )
+				->size( 1 )
+				->default( DefaultColumnValue::make( true ) )
+				->required(),
+
+			Column::make( 'public_in_rest' )
+				->type( ColumnType::BOOLEAN )
+				->size( 1 )
+				->default( DefaultColumnValue::make( true ) )
 				->required(),
 
 			Column::make( 'author' )

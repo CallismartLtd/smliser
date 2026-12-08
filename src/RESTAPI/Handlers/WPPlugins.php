@@ -34,8 +34,8 @@ class WPPlugins extends DataStore {
 	/**
 	 * Plugin info endpoint permission callback.
 	 *
-	 * A plugin that is not active is not found (404), except for a system
-	 * admin (RepositoryVisibility).
+	 * A plugin that is not active or not visible in the public REST API is
+	 * not found (404), except for a system admin (RepositoryVisibility).
 	 * 
 	 * @param Request $request The REST API request object.
 	 * @return RequestException|false Error object if permission is denied, false otherwise.
@@ -69,7 +69,7 @@ class WPPlugins extends DataStore {
 				$plugin = HostedApplicationService::get_app_by_slug( 'wpplugin', $slug );
 			}
 
-			if ( ! $plugin || ! $this->visibility->can_view( $plugin ) ) {
+			if ( ! $plugin || ! $this->visibility->can_view_rest_details( $plugin ) ) {
 				$message = __( 'The plugin does not exist, please check the typography or the plugin slug.', 'smliser' );
 				$data    = new RequestException( 'plugin_not_found', $message, [ 'status' => 404 ] );
 			} else {

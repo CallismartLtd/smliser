@@ -22,6 +22,7 @@ use SmartLicenseServer\Environments\Application\Theming\Theme;
 use SmartLicenseServer\Environments\Application\Theming\ThemeException;
 use SmartLicenseServer\Environments\Application\Theming\ThemeInstaller;
 use SmartLicenseServer\Environments\Application\Theming\ThemeManager;
+use SmartLicenseServer\Environments\Application\Update\ModulePreferences;
 use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\Templates\TemplateLocator;
 
@@ -109,7 +110,8 @@ class ModulesPage implements AdminPageInterface {
 		protected ExtensionManager $extensions,
 		protected ThemeInstaller $theme_installer,
 		protected ExtensionInstaller $extension_installer,
-		protected FileSystem $fs
+		protected FileSystem $fs,
+		protected ModulePreferences $module_preferences
 	) {
 		$this->assets_manager->set_style_category( self::ASSETS, AssetsManager::CATEGORY_ADMIN_DASHBOARD );
 		$this->assets_manager->set_script_category( self::ASSETS, AssetsManager::CATEGORY_ADMIN_DASHBOARD );
@@ -224,7 +226,8 @@ class ModulesPage implements AdminPageInterface {
 					description: $theme->getMessage(),
 					badges: [ [ smliser__( 'Broken' ), 'danger' ] ],
 					meta: $this->record_meta( $record ),
-					actions: [ $this->action( 'remove', smliser__( 'Remove' ), 'ti ti-trash', \sprintf( smliser__( 'Remove the broken theme "%s" and its files?' ), $slug ), true ) ]
+					actions: [ $this->action( 'remove', smliser__( 'Remove' ), 'ti ti-trash', \sprintf( smliser__( 'Remove the broken theme "%s" and its files?' ), $slug ), true ) ],
+					manage: true
 				);
 				continue;
 			}
@@ -260,7 +263,8 @@ class ModulesPage implements AdminPageInterface {
 					meta: $this->record_meta( $record ),
 					actions: $this->extensions->is_enabled( $slug )
 						? [ $this->action( 'disable', smliser__( 'Disable' ), 'ti ti-player-pause', \sprintf( smliser__( 'Disable the broken extension "%s"?' ), $slug ) ) ]
-						: [ $this->action( 'remove', smliser__( 'Remove' ), 'ti ti-trash', \sprintf( smliser__( 'Remove the broken extension "%s" and its files?' ), $slug ), true ) ]
+						: [ $this->action( 'remove', smliser__( 'Remove' ), 'ti ti-trash', \sprintf( smliser__( 'Remove the broken extension "%s" and its files?' ), $slug ), true ) ],
+					manage: true
 				);
 				continue;
 			}
@@ -298,9 +302,13 @@ class ModulesPage implements AdminPageInterface {
 		array $meta = [],
 		array $actions = [],
 		array $links = [],
-		bool $highlight = false
+		bool $highlight = false,
+		bool $manage = false,
+		bool $automatic_updates = false,
+		bool $paid = false,
+		bool $saved_credentials = false
 	) : array {
-		return \compact( 'slug', 'name', 'kind', 'version', 'description', 'image', 'badges', 'meta', 'actions', 'links', 'highlight' );
+		return \compact( 'slug', 'name', 'kind', 'version', 'description', 'image', 'badges', 'meta', 'actions', 'links', 'highlight', 'manage', 'automatic_updates', 'paid', 'saved_credentials' );
 	}
 
 	/**
@@ -440,7 +448,11 @@ class ModulesPage implements AdminPageInterface {
 				$this->record_meta( $record )
 			),
 			actions: $actions,
-			highlight: $is_on
+			highlight: $is_on,
+			manage: true,
+			automatic_updates: $this->module_preferences->automatic_updates( 'theme', $theme->slug ),
+			paid: true === ( $record['paid'] ?? false ),
+			saved_credentials: $this->module_preferences->has_license( 'theme', $theme->slug )
 		);
 	}
 
@@ -511,7 +523,11 @@ class ModulesPage implements AdminPageInterface {
 			badges: $badges,
 			meta: \array_merge( $meta, $this->record_meta( $record ) ),
 			actions: $actions,
-			highlight: $enabled && null === $skipped
+			highlight: $enabled && null === $skipped,
+			manage: true,
+			automatic_updates: $this->module_preferences->automatic_updates( 'extension', $extension->slug ),
+			paid: true === ( $record['paid'] ?? false ),
+			saved_credentials: $this->module_preferences->has_license( 'extension', $extension->slug )
 		);
 	}
 

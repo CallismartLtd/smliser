@@ -19,6 +19,7 @@ use SmartLicenseServer\Environments\Application\Extensions\ExtensionLifecycle;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionManager;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Environments\Application\Update\ModuleLicense;
+use SmartLicenseServer\Environments\Application\Update\ModulePreferences;
 
 /**
  * Admin actions on extensions (admin/json/extensions/*), from the Modules >
@@ -48,7 +49,8 @@ class ExtensionManagement {
 		protected ExtensionManager $extensions,
 		protected ExtensionInstaller $installer,
 		protected ExtensionLifecycle $lifecycle,
-		protected Guard $guard
+		protected Guard $guard,
+		protected ModulePreferences $preferences
 	) {}
 
 	/**
@@ -99,7 +101,12 @@ class ExtensionManagement {
 	public function install( Request $request ) : Response {
 		return $this->run( function () use ( $request ) : Response {
 			$slug   = $this->slug( $request );
-			$result = $this->installer->install_from_marketplace( $slug, null, $this->license( $request ) );
+			$license = $this->resolve_license( $request, $slug );
+			$result = $this->installer->install_from_marketplace( $slug, null, $license );
+
+			if ( null !== $license && '1' === (string) $request->get( 'remember_license', '' ) ) {
+				$this->preferences->save_license( 'extension', $slug, $license );
+			}
 
 			if ( null === $result ) {
 				return $this->ok( \sprintf( smliser__( 'The extension "%s" is already the latest version.' ), $slug ) );
@@ -151,7 +158,12 @@ class ExtensionManagement {
 	public function update( Request $request ) : Response {
 		return $this->run( function () use ( $request ) : Response {
 			$slug   = $this->slug( $request );
-			$result = $this->installer->update( $slug, null, $this->license( $request ) );
+			$license = $this->resolve_license( $request, $slug );
+			$result = $this->installer->update( $slug, null, $license );
+
+			if ( null !== $license && '1' === (string) $request->get( 'remember_license', '' ) ) {
+				$this->preferences->save_license( 'extension', $slug, $license );
+			}
 
 			return null === $result
 				? $this->ok( \sprintf( smliser__( 'The extension "%s" is up to date.' ), $slug ) )
@@ -238,6 +250,59 @@ class ExtensionManagement {
 	}
 
 	/**
+	 * Save or remove an extension's marketplace license credentials.
+	 */
+	public function manage_license( Request $request ) : Response {
+		return $this->run( function () use ( $request ) : Response {
+			$slug = $this->slug( $request );
+			if ( ! array_key_exists( $slug, $this->extensions->installed() ) ) {
+				return $this->fail( smliser__( 'The requested extension is not installed.' ), 404 );
+			}
+
+			if ( 'delete' === (string) $request->get( 'operation', '' ) ) {
+				$this->preferences->delete_license( 'extension', $slug );
+
+				return $this->ok( smliser__( 'Saved license credentials removed.' ), [ 'saved' => false ] );
+			}
+
+			$license = ModuleLicense::from( $request->get( 'license_key' ), $request->get( 'service_id' ) );
+
+			if ( null === $license ) {
+				return $this->fail( smliser__( 'Enter both the license key and the service ID.' ), 400 );
+			}
+
+			$this->preferences->save_license( 'extension', $slug, $license );
+
+			return $this->ok( smliser__( 'License credentials saved securely.' ), [ 'saved' => true ] );
+		} );
+	}
+
+	/**
+	 * Change an extension's automatic-update preference.
+	 */
+	public function automatic_updates( Request $request ) : Response {
+		return $this->run( function () use ( $request ) : Response {
+			$slug = $this->slug( $request );
+			if ( ! array_key_exists( $slug, $this->extensions->installed() ) ) {
+				return $this->fail( smliser__( 'The requested extension is not installed.' ), 404 );
+			}
+			$value = (string) $request->get( 'enabled', '' );
+
+			if ( ! in_array( $value, [ '0', '1' ], true ) ) {
+				return $this->fail( smliser__( 'Choose whether automatic updates are enabled.' ), 400 );
+			}
+
+			$enabled = '1' === $value;
+			$this->preferences->set_automatic_updates( 'extension', $slug, $enabled );
+
+			return $this->ok(
+				$enabled ? smliser__( 'Automatic updates enabled.' ) : smliser__( 'Automatic updates disabled.' ),
+				[ 'enabled' => $enabled ]
+			);
+		} );
+	}
+
+	/**
 	 * POST extensions/remove
 	 *
 	 * Fields: slug.
@@ -249,6 +314,8 @@ class ExtensionManagement {
 		return $this->run( function () use ( $request ) : Response {
 			$slug     = $this->slug( $request );
 			$warnings = $this->lifecycle->remove( $slug );
+			$this->preferences->delete_license( 'extension', $slug );
+			$this->preferences->set_automatic_updates( 'extension', $slug, false );
 
 			return $this->ok( \sprintf( smliser__( 'The extension "%s" was removed.' ), $slug ), [ 'warnings' => $warnings ] );
 		} );
@@ -361,8 +428,9 @@ class ExtensionManagement {
 	 * @param Request $request
 	 * @return ModuleLicense|null
 	 */
-	private function license( Request $request ) : ?ModuleLicense {
-		return ModuleLicense::from( $request->get( 'license_key', '' ), $request->get( 'service_id', '' ) );
+	private function resolve_license( Request $request, string $slug ) : ?ModuleLicense {
+		return ModuleLicense::from( $request->get( 'license_key', '' ), $request->get( 'service_id', '' ) )
+			?? $this->preferences->license( 'extension', $slug );
 	}
 
 	/**

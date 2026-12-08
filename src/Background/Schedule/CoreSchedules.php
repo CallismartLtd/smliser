@@ -18,6 +18,7 @@ use SmartLicenseServer\Background\Jobs\Licenses\PruneLicenseMetaJob;
 use SmartLicenseServer\Background\Jobs\Monetization\CleanExpiredTokensJob;
 use SmartLicenseServer\Background\Jobs\Purchases\CleanPurchaseReceiptsJob;
 use SmartLicenseServer\Background\Jobs\Updates\ApplyUpdateJob;
+use SmartLicenseServer\Background\Jobs\Updates\UpdateModulesJob;
 use Callismart\Background\Schedule\Scheduler;
 use Callismart\Background\Queue\JobDTO;
 use Callismart\Background\Queue\JobQueue;
@@ -142,6 +143,13 @@ final class CoreSchedules {
 		)
 			->every_hours( 12 )
 			->label( smliser__( 'Check for Updates' ) );
+
+		$scheduler->call(
+			'module_update_check',
+			[ $this, 'checkForModuleUpdates' ]
+		)
+			->every_hours( 12 )
+			->label( smliser__( 'Update Themes and Extensions' ) );
 
 		// Purge completed jobs older than log retention days, nightly.
 		$scheduler->call(
@@ -331,5 +339,24 @@ final class CoreSchedules {
 				)
 			);
 		}
+	}
+
+	/**
+	 * Queue opted-in marketplace module updates.
+	 */
+	public function checkForModuleUpdates() : void {
+		foreach ( [ JobDTO::STATUS_PENDING, JobDTO::STATUS_RETRYING, JobDTO::STATUS_RUNNING ] as $status ) {
+			if ( $this->job_queue->count_jobs( null, $status, UpdateModulesJob::class ) > 0 ) {
+				return;
+			}
+		}
+
+		$this->job_queue->dispatch(
+			JobDTO::make(
+				job_class : UpdateModulesJob::class,
+				payload   : [],
+				queue     : JobDTO::QUEUE_LOW,
+			)
+		);
 	}
 }

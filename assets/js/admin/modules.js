@@ -57,6 +57,11 @@
 
 			const card = button.closest( '[data-module-card]' );
 
+			if ( 'manage' === button.dataset.moduleAction ) {
+				openManage( root, card );
+				return;
+			}
+
 			if ( 'preview' === button.dataset.moduleAction ) {
 				const module = previews.get( card );
 
@@ -102,10 +107,11 @@
 		}
 
 		const licensed = 'install' === action || 'update' === action;
+		const moduleCard = button.closest( '[data-module-card]' ) || button.moduleCard || null;
 		let license    = null;
 
-		if ( licensed && '1' === button.dataset.paid ) {
-			license = await askLicense( button.closest( '[data-module-card]' ), '', null );
+		if ( licensed && '1' === button.dataset.paid && '1' !== moduleCard?.dataset.savedCredentials ) {
+			license = await askLicense( moduleCard, '', null );
 
 			if ( null === license ) {
 				return;
@@ -125,6 +131,9 @@
 				if ( null !== license ) {
 					body.append( 'license_key', license.licenseKey );
 					body.append( 'service_id', license.serviceId );
+					if ( license.remember ) {
+						body.append( 'remember_license', '1' );
+					}
 				}
 
 				try {
@@ -136,7 +145,7 @@
 					}
 
 					// Paid: ask for the license (again, with the reason), or stop.
-					license = await askLicense( button.closest( '[data-module-card]' ), error.message || '', license );
+					license = await askLicense( moduleCard, error.message || '', license );
 
 					if ( null === license ) {
 						restore();
@@ -164,8 +173,8 @@
 	 *
 	 * @param {?HTMLElement} card     The module's card.
 	 * @param {string}       reason   Why it is asked again (the server's message); empty the first time.
-	 * @param {?{licenseKey: string, serviceId: string}} previous Values to fill in again.
-	 * @return {Promise<?{licenseKey: string, serviceId: string}>} Null when cancelled.
+	 * @param {?{licenseKey: string, serviceId: string, remember?: boolean}} previous Values to fill in again.
+	 * @return {Promise<?{licenseKey: string, serviceId: string, remember: boolean}>} Null when cancelled.
 	 */
 	function askLicense( card, reason, previous ) {
 		return new Promise( ( resolve ) => {
@@ -212,6 +221,16 @@
 
 			const keyInput     = field( 'license_key', smliserI18n.__( 'License key' ), previous?.licenseKey );
 			const serviceInput = field( 'service_id', smliserI18n.__( 'Service ID' ), previous?.serviceId );
+			const rememberWrap = document.createElement( 'label' );
+			const rememberInput = document.createElement( 'input' );
+			const rememberText = document.createElement( 'span' );
+
+			rememberWrap.className = 'smliser-module-license-remember';
+			rememberInput.type = 'checkbox';
+			rememberInput.checked = Boolean( previous?.remember );
+			rememberText.textContent = smliserI18n.__( 'Save these credentials securely for future updates' );
+			rememberWrap.append( rememberInput, rememberText );
+			body.append( rememberWrap );
 			const missing      = document.createElement( 'p' );
 			missing.className     = 'smliser-prompt-error';
 			missing.style.display = 'none';
@@ -257,7 +276,7 @@
 					return;
 				}
 
-				finish( { licenseKey, serviceId } );
+				finish( { licenseKey, serviceId, remember: rememberInput.checked } );
 			};
 
 			body.addEventListener( 'submit', ( event ) => {
@@ -363,6 +382,9 @@
 				return;
 			}
 
+			card.dataset.modulePaid = result.paid ? '1' : '0';
+			card.dataset.marketplaceUpdate = result.update ? '1' : '0';
+
 			card.querySelectorAll( '[data-module-action="update"]' ).forEach( ( button ) => {
 				button.dataset.paid = result.paid ? '1' : '';
 			} );
@@ -395,28 +417,7 @@
 			? smliserI18n.sprintf( smliserI18n.__( 'Installed manually; the marketplace publishes version %s.' ), result.latest )
 			: smliserI18n.__( 'Installed manually; the marketplace publishes this version.' );
 
-		card.querySelector( '[data-module-action="install"]' )?.remove();
-
-		if ( ! result.update ) {
-			return;
-		}
-
-		let footer = card.querySelector( '.smliser-module-card-actions' );
-
-		if ( ! footer ) {
-			footer = el( 'footer', 'smliser-module-card-actions' );
-			card.append( footer );
-		}
-
-		const button = el( 'button', 'smliser-btn smliser-btn-sm smliser-btn-primary' );
-
-		button.type                 = 'button';
-		button.dataset.moduleAction = 'install';
-		button.dataset.paid         = result.paid ? '1' : '';
-		// SmliserModal.confirm() shows its message as markup: escape what the marketplace sent.
-		button.dataset.confirm      = smliserI18n.sprintf( smliserI18n.__( 'Replace the installed version %1$s with version %2$s from the marketplace? Its files are replaced, and updates then come from the marketplace.' ), escapeHtml( result.installed || '' ), escapeHtml( result.latest || '' ) );
-		button.append( el( 'i', 'ti ti-download' ), ` ${ smliserI18n.sprintf( smliserI18n.__( 'Update to %s from the marketplace' ), result.latest ) }` );
-		footer.prepend( button );
+		card.dataset.marketplaceUpdate = result.update ? '1' : '0';
 	}
 
 	/*
@@ -848,6 +849,220 @@
 	 * @type {Map<string, Promise<Object>>}
 	 */
 	const details = new Map();
+
+	/**
+	 * Open the installed-module manager with state, details and available actions.
+	 *
+	 * @param {HTMLElement} root
+	 * @param {HTMLElement} card
+	 * @return {void}
+	 */
+	function openManage( root, card ) {
+		const kind = card.dataset.moduleKind;
+		const slug = card.dataset.slug;
+		const body = el( 'div', 'smliser-module-manage' );
+		const summary = card.querySelector( '.smliser-module-card-description' )?.textContent || '';
+		const meta = [ ...card.querySelectorAll( '.smliser-module-card-meta li' ) ].map( ( item ) => item.textContent.trim() );
+		const badges = [ ...card.querySelectorAll( '.smliser-module-card-badges li' ) ].map( ( item ) => item.textContent.trim() );
+		if ( summary ) {
+			body.append( el( 'p', 'smliser-module-preview-summary', summary ) );
+		}
+
+		if ( meta.length || badges.length ) {
+			const facts = el( 'ul', 'smliser-module-card-meta' );
+
+			[ ...badges, ...meta ].forEach( ( value ) => facts.append( el( 'li', '', value ) ) );
+			body.append( facts );
+		}
+
+		const actionsWrap = el( 'section', 'smliser-module-manage-section' );
+		actionsWrap.append( el( 'h4', '', smliserI18n.__( 'Module actions' ) ) );
+		const actions = JSON.parse( card.dataset.moduleActions || '[]' );
+
+		if ( '1' === card.dataset.marketplaceUpdate && ! actions.some( ( action ) => 'update' === action.action ) ) {
+			actions.unshift( {
+				action: 'install',
+				label: smliserI18n.__( 'Update from marketplace' ),
+				icon: 'ti ti-download',
+				confirm: smliserI18n.__( 'Replace this module with the latest version from the marketplace?' ),
+				danger: false,
+			} );
+		}
+
+		actions.forEach( ( action ) => {
+			const button = el( 'button', `smliser-btn smliser-btn-sm${ actionClass( action ) }` );
+
+			button.type = 'button';
+			button.dataset.moduleAction = action.action;
+			button.dataset.paid = card.dataset.modulePaid || '0';
+			button.moduleCard = card;
+			if ( action.confirm ) {
+				button.dataset.confirm = escapeHtml( action.confirm );
+			}
+			if ( action.danger ) {
+				button.dataset.danger = '1';
+			}
+			button.append( el( 'i', action.icon ), ` ${ action.label }` );
+			button.addEventListener( 'click', () => run( root, button, kind, action.action, { slug } ) );
+			actionsWrap.append( button );
+		} );
+
+		const autoLabel = document.createElement( 'label' );
+		const autoInput = document.createElement( 'input' );
+		autoInput.type = 'checkbox';
+		autoInput.checked = '1' === card.dataset.autoUpdates;
+		autoLabel.className = 'smliser-module-manage-toggle';
+		autoLabel.append( autoInput, document.createTextNode( ` ${ smliserI18n.__( 'Automatically install updates' ) }` ) );
+		autoInput.addEventListener( 'change', async () => {
+			if ( autoInput.checked && '1' === card.dataset.modulePaid && '1' !== card.dataset.savedCredentials ) {
+				autoInput.checked = false;
+				showLicense( true );
+				licenseNotice.textContent = smliserI18n.__( 'No credentials are saved for this module.' );
+				key.focus();
+				return;
+			}
+
+			autoInput.disabled = true;
+			const form = new FormData();
+
+			form.append( 'slug', slug );
+			form.append( 'enabled', autoInput.checked ? '1' : '0' );
+			try {
+				const response = await post( kind, 'automatic-updates', form );
+
+				card.dataset.autoUpdates = response?.data?.enabled ? '1' : '0';
+				SmliserToast.show( response?.data?.message || smliserI18n.__( 'Done.' ), { type: 'success' } );
+			} catch ( error ) {
+				autoInput.checked = ! autoInput.checked;
+				SmliserToast.show( error?.message || smliserI18n.__( 'The request failed.' ), { type: 'error' } );
+			} finally {
+				autoInput.disabled = false;
+			}
+		} );
+		actionsWrap.append( autoLabel );
+		body.append( actionsWrap );
+
+		const licenseSection = el( 'section', 'smliser-module-manage-section' );
+		const licenseTitle = el( 'h4', '', smliserI18n.__( 'License credentials' ) );
+		licenseSection.append( licenseTitle );
+		const licenseNotice = el( 'p', 'smliser-module-license-state' );
+		licenseSection.append( licenseNotice );
+		const licenseForm = document.createElement( 'form' );
+		licenseForm.className = 'smliser-module-license-form';
+		licenseForm.noValidate = true;
+		const key = document.createElement( 'input' );
+		key.type = 'password';
+		key.name = 'license_key';
+		key.autocomplete = 'new-password';
+		key.placeholder = smliserI18n.__( 'License key' );
+		key.setAttribute( 'aria-label', smliserI18n.__( 'License key' ) );
+		const service = document.createElement( 'input' );
+		service.type = 'text';
+		service.name = 'service_id';
+		service.autocomplete = 'off';
+		service.placeholder = smliserI18n.__( 'Service ID' );
+		service.setAttribute( 'aria-label', smliserI18n.__( 'Service ID' ) );
+		const save = el( 'button', 'smliser-btn smliser-btn-sm smliser-btn-primary', smliserI18n.__( 'Save credentials' ) );
+		save.type = 'submit';
+		const remove = el( 'button', 'smliser-btn smliser-btn-sm smliser-btn-danger', smliserI18n.__( 'Delete saved credentials' ) );
+		remove.type = 'button';
+		licenseForm.append( key, service, save, remove );
+		licenseSection.append( licenseForm );
+
+		let hasCredentials = '1' === card.dataset.savedCredentials;
+		const showLicense = ( isPaid ) => {
+			licenseSection.hidden = ! isPaid;
+			licenseNotice.textContent = hasCredentials
+				? smliserI18n.__( 'Credentials are saved encrypted on this server.' )
+				: smliserI18n.__( 'No credentials are saved for this module.' );
+			remove.hidden = ! hasCredentials;
+		};
+		showLicense( '1' === card.dataset.modulePaid || '1' === card.dataset.savedCredentials );
+
+		licenseForm.addEventListener( 'submit', async ( event ) => {
+			event.preventDefault();
+			if ( ! key.value.trim() || ! service.value.trim() ) {
+				SmliserToast.show( smliserI18n.__( 'Enter both the license key and the service ID.' ), { type: 'error' } );
+				return;
+			}
+			const form = new FormData( licenseForm );
+			form.append( 'slug', slug );
+			save.disabled = true;
+			try {
+				await post( kind, 'license', form );
+				hasCredentials = true;
+				card.dataset.savedCredentials = '1';
+				key.value = '';
+				service.value = '';
+				showLicense( true );
+				SmliserToast.show( smliserI18n.__( 'License credentials saved securely.' ), { type: 'success' } );
+			} catch ( error ) {
+				SmliserToast.show( error?.message || smliserI18n.__( 'The request failed.' ), { type: 'error' } );
+			} finally {
+				save.disabled = false;
+			}
+		} );
+		remove.addEventListener( 'click', async () => {
+			const form = new FormData();
+			form.append( 'slug', slug );
+			form.append( 'operation', 'delete' );
+			remove.disabled = true;
+			try {
+				await post( kind, 'license', form );
+				hasCredentials = false;
+				card.dataset.savedCredentials = '0';
+				showLicense( true );
+				SmliserToast.show( smliserI18n.__( 'Saved license credentials removed.' ), { type: 'success' } );
+			} catch ( error ) {
+				SmliserToast.show( error?.message || smliserI18n.__( 'The request failed.' ), { type: 'error' } );
+			} finally {
+				remove.disabled = false;
+			}
+		} );
+		body.append( licenseSection );
+
+		const footer = el( 'div', 'smliser-dialog-buttons' );
+		const marketplace = el( 'button', 'smliser-btn smliser-btn-secondary', smliserI18n.__( 'View marketplace details' ) );
+		const close = el( 'button', 'smliser-btn smliser-btn-secondary', smliserI18n.__( 'Close' ) );
+		marketplace.type = close.type = 'button';
+		footer.append( marketplace, close );
+
+		const modal = new SmliserModal( {
+			title: card.querySelector( '.smliser-module-card-title' )?.textContent || slug,
+			body,
+			footer,
+			width: '760px',
+			customClass: 'smliser-module-manage-modal',
+		} );
+		let destroyed = false;
+		const destroy = () => {
+			if ( ! destroyed ) {
+				destroyed = true;
+				return modal.destroy();
+			}
+
+			return Promise.resolve();
+		};
+		close.addEventListener( 'click', destroy );
+		modal.on( 'afterClose', destroy );
+		marketplace.addEventListener( 'click', async () => {
+			marketplace.disabled = true;
+			try {
+				const module = await loadDetails( kind, slug );
+
+				if ( ! destroyed ) {
+					card.dataset.modulePaid = module.paid ? '1' : '0';
+					await destroy();
+					openPreview( { ...module, kind, slug } );
+				}
+			} catch ( error ) {
+				SmliserToast.show( error?.message || smliserI18n.__( 'Marketplace details could not be read.' ), { type: 'error' } );
+			} finally {
+				marketplace.disabled = false;
+			}
+		} );
+		modal.open();
+	}
 
 	/**
 	 * A module's description and screenshots, from the cache or the server.

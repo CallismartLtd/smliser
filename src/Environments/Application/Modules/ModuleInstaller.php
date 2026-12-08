@@ -388,6 +388,7 @@ abstract class ModuleInstaller {
 					'sha256'    => $download['sha256'],
 					'signed_by' => $download['signed_by'],
 					'trusted'   => false,
+					'paid'      => $release['requires_token'],
 				],
 				null !== $installed,
 				[ 'slug' => $slug, 'version' => $latest['version'] ],
@@ -731,7 +732,7 @@ abstract class ModuleInstaller {
 	 * Where an installed module came from.
 	 *
 	 * @param string $slug Module slug.
-	 * @return array{source?: string, origin?: string, sha256?: string, signed_by?: ?string, trusted?: bool, version?: string, installed_at?: string}|null
+	 * @return array{source?: string, origin?: string, sha256?: string, signed_by?: ?string, trusted?: bool, paid?: bool, version?: string, installed_at?: string}|null
 	 *         Null when there is no record (a module copied in by hand).
 	 */
 	public function record( string $slug ) : ?array {

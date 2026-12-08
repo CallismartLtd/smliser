@@ -12,6 +12,10 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ## [Unreleased]
 
+### Added
+
+- Installed themes and extensions can now be managed from their module cards, including automatic updates and securely saved premium marketplace credentials.
+
 ## [0.6.1] - 2026-12-07
 
 ### Added

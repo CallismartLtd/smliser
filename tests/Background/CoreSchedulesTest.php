@@ -37,6 +37,7 @@ final class CoreSchedulesTest extends TestCase {
 			'clean_purchase_receipts',
 			'release_stale_running_jobs',
 			'update_check',
+			'module_update_check',
 			'purge_completed_jobs',
 			'purge_failed_jobs',
 		];

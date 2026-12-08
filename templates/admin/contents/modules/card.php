@@ -17,12 +17,13 @@
  *     slug: string, name: string, kind: string, version: string, description: string, image: string,
  *     badges: list<array{0: string, 1: string}>, meta: list<array{0: string, 1: string}>,
  *     actions: list<array{action: string, label: string, icon: string, confirm: string, danger: bool}>,
- *     links: list<array{0: string, 1: string}>, highlight: bool
+ *     links: list<array{0: string, 1: string}>, highlight: bool, manage?: bool,
+ *     automatic_updates?: bool, paid?: bool, saved_credentials?: bool
  * } $card See ModulesPage::card().
  */
 
 ?>
-<article class="smliser-module-card<?php echo $card['highlight'] ? ' is-highlighted' : ''; ?>" data-module-card data-module-kind="<?php echo escAttr( $card['kind'] ); ?>" data-slug="<?php echo escAttr( $card['slug'] ); ?>">
+<article class="smliser-module-card<?php echo $card['highlight'] ? ' is-highlighted' : ''; ?>" data-module-card data-module-kind="<?php echo escAttr( $card['kind'] ); ?>" data-slug="<?php echo escAttr( $card['slug'] ); ?>" data-module-paid="<?php echo ! empty( $card['paid'] ) ? '1' : '0'; ?>" data-saved-credentials="<?php echo ! empty( $card['saved_credentials'] ) ? '1' : '0'; ?>" data-auto-updates="<?php echo ! empty( $card['automatic_updates'] ) ? '1' : '0'; ?>"<?php if ( ! empty( $card['manage'] ) ) : ?> data-module-actions="<?php echo escAttr( (string) json_encode( $card['actions'], JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE ) ); ?>"<?php endif; ?>>
 	<div class="smliser-module-card-media">
 		<?php if ( '' !== $card['image'] ) : ?>
 			<img src="<?php echo escUrl( $card['image'] ); ?>" alt="" loading="lazy">
@@ -64,7 +65,11 @@
 		<p class="smliser-module-card-status" data-module-status hidden></p>
 	</div>
 
-	<?php if ( [] !== $card['actions'] || [] !== $card['links'] ) : ?>
+	<?php if ( ! empty( $card['manage'] ) ) : ?>
+		<footer class="smliser-module-card-actions">
+			<button type="button" class="smliser-btn smliser-btn-sm" data-module-action="manage"><i class="ti ti-settings"></i> <?php smliser_esc_html_e( 'Manage' ); ?></button>
+		</footer>
+	<?php elseif ( [] !== $card['actions'] || [] !== $card['links'] ) : ?>
 		<footer class="smliser-module-card-actions">
 			<?php foreach ( $card['actions'] as $action ) :
 				// The main action stands out; removing is quiet and set apart (modules.js actionClass() mirrors this).

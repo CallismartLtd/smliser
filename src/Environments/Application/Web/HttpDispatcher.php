@@ -625,6 +625,8 @@ final class HttpDispatcher {
 								'check'       => 'check',
 								'marketplace' => 'marketplace',
 								'preview'     => 'preview',
+								'license'     => 'manage_license',
+								'automatic-updates' => 'automatic_updates',
 								'remove'      => 'remove',
 								'publish'     => 'publish',
 							];
@@ -655,6 +657,8 @@ final class HttpDispatcher {
 								'check'       => 'check',
 								'marketplace' => 'marketplace',
 								'preview'     => 'preview',
+								'license'     => 'manage_license',
+								'automatic-updates' => 'automatic_updates',
 								'remove'      => 'remove',
 								'publish'     => 'publish',
 							];

@@ -33,7 +33,8 @@ class HostedApplicationService extends DataStore {
 
 	private const APP_COLUMNS = [
 		'id', 'app_type', 'owner_id', 'name', 'slug', 'status',
-		'author', 'download_link', 'created_at', 'updated_at',
+		'listed_on_repository', 'public_in_rest', 'author', 'download_link',
+		'created_at', 'updated_at',
 	];
 
 	/**
@@ -43,7 +44,9 @@ class HostedApplicationService extends DataStore {
 	 *   page?: int,
 	 *   limit?: int,
 	 *   status?: string,
-	 *   types?: array
+	 *   types?: array,
+	 *   listed_on_repository?: bool,
+	 *   public_in_rest?: bool
 	 * } $args
 	 * @return array{
 	 *   items: AbstractHostedApp[],
@@ -63,6 +66,8 @@ class HostedApplicationService extends DataStore {
 			'limit'  => 20,
 			'status' => AbstractHostedApp::STATUS_ACTIVE,
 			'types'  => HostedAppsRegistry::instance()->app_types(),
+			'listed_on_repository' => null,
+			'public_in_rest'       => null,
 		];
 	
 		$args   = parse_args( $args, $defaults );
@@ -71,8 +76,10 @@ class HostedApplicationService extends DataStore {
 		$offset = $db->calculate_query_offset( $page, $limit );
 		$status = $args['status'];
 		$types  = array_filter( (array) $args['types'] );
+		$listed_on_repository = null === $args['listed_on_repository'] ? null : (bool) $args['listed_on_repository'];
+		$public_in_rest       = null === $args['public_in_rest'] ? null : (bool) $args['public_in_rest'];
 	
-		$key     = static::make_cache_key( __METHOD__, compact( 'page', 'limit', 'status', 'types' ) );
+		$key     = static::make_cache_key( __METHOD__, compact( 'page', 'limit', 'status', 'types', 'listed_on_repository', 'public_in_rest' ) );
 		$results = static::cache_get( $key );
 	
 		if ( false === $results ) {
@@ -82,7 +89,14 @@ class HostedApplicationService extends DataStore {
 				return static::make_paginated_result( [], $page, $limit );
 			}
 
-			[ $rows, $total ] = static::fetch_page( $types, $status, limit: $limit, offset: $offset );
+			[ $rows, $total ] = static::fetch_page(
+				$types,
+				$status,
+				limit: $limit,
+				offset: $offset,
+				listed_on_repository: $listed_on_repository,
+				public_in_rest: $public_in_rest
+			);
 			$results          = static::make_paginated_result( static::hydrate_rows( $rows ), $page, $limit, $total );
 
 			static::cache_set( $key, $results, static::default_ttl() );
@@ -193,7 +207,9 @@ class HostedApplicationService extends DataStore {
 	 *  page?: int,
 	 *  limit?: int,
 	 *  status?: string,
-	 *  types?: string[]
+	 *   types?: string[],
+	 *   listed_on_repository?: bool,
+	 *   public_in_rest?: bool
 	 * } $args
 	 *
 	 * @return array{
@@ -215,6 +231,8 @@ class HostedApplicationService extends DataStore {
 			'limit'  => 20,
 			'status' => AbstractHostedApp::STATUS_ACTIVE,
 			'types'  => HostedAppsRegistry::instance()->app_types(),
+			'listed_on_repository' => null,
+			'public_in_rest'       => null,
 		];
 	
 		$args   = parse_args( $args, $defaults );
@@ -224,8 +242,10 @@ class HostedApplicationService extends DataStore {
 		$offset = $db->calculate_query_offset( $page, $limit );
 		$status = $args['status'];
 		$types  = array_filter( (array) $args['types'] );
+		$listed_on_repository = null === $args['listed_on_repository'] ? null : (bool) $args['listed_on_repository'];
+		$public_in_rest       = null === $args['public_in_rest'] ? null : (bool) $args['public_in_rest'];
 	
-		$key     = static::make_cache_key( __METHOD__, compact( 'term', 'page', 'limit', 'status', 'types' ) );
+		$key     = static::make_cache_key( __METHOD__, compact( 'term', 'page', 'limit', 'status', 'types', 'listed_on_repository', 'public_in_rest' ) );
 		$results = static::cache_get( $key );
 	
 		if ( false === $results ) {
@@ -239,7 +259,15 @@ class HostedApplicationService extends DataStore {
 				return static::make_paginated_result( data: [], page: $page, limit: $limit );
 			}
 
-			[ $rows, $total ] = static::fetch_page( $types, $status, term: $term, limit: $limit, offset: $offset );
+			[ $rows, $total ] = static::fetch_page(
+				$types,
+				$status,
+				term: $term,
+				limit: $limit,
+				offset: $offset,
+				listed_on_repository: $listed_on_repository,
+				public_in_rest: $public_in_rest
+			);
 			$results          = static::make_paginated_result( data: static::hydrate_rows( $rows ), page: $page, limit: $limit, total: $total );
 	
 			static::cache_set( $key, $results, static::default_ttl() );
@@ -413,7 +441,9 @@ class HostedApplicationService extends DataStore {
 	 *
 	 * @param array{
 	 *   status?: string,
-	 *   types?: string[]
+	 *   types?: string[],
+	 *   listed_on_repository?: bool,
+	 *   public_in_rest?: bool
 	 * } $args
 	 * @return int Total count of matching applications.
 	 */
@@ -421,13 +451,17 @@ class HostedApplicationService extends DataStore {
 		$defaults = [
 			'status' => AbstractHostedApp::STATUS_ACTIVE,
 			'types'  => HostedAppsRegistry::instance()->app_types(),
+			'listed_on_repository' => null,
+			'public_in_rest'       => null,
 		];
 	
 		$args   = parse_args( $args, $defaults );
 		$status = $args['status'];
 		$types  = array_filter( (array) $args['types'] );
+		$listed_on_repository = null === $args['listed_on_repository'] ? null : (bool) $args['listed_on_repository'];
+		$public_in_rest       = null === $args['public_in_rest'] ? null : (bool) $args['public_in_rest'];
 	
-		$key = static::make_cache_key( __METHOD__, compact( 'status', 'types' ) );
+		$key = static::make_cache_key( __METHOD__, compact( 'status', 'types', 'listed_on_repository', 'public_in_rest' ) );
 		/** @var int|false $count */
 		$count = static::cache_get( $key );
 	
@@ -438,7 +472,13 @@ class HostedApplicationService extends DataStore {
 				return 0;
 			}
 
-			$count_sql = static::apps_query( [ 'COUNT(*)' ], $types, $status );
+			$count_sql = static::apps_query(
+				[ 'COUNT(*)' ],
+				$types,
+				$status,
+				listed_on_repository: $listed_on_repository,
+				public_in_rest: $public_in_rest
+			);
 			$count     = (int) static::$DB->get_var( $count_sql->build(), $count_sql->get_bindings() );
 
 			static::cache_set( $key, $count, static::default_ttl() );
@@ -845,7 +885,15 @@ class HostedApplicationService extends DataStore {
 	 * @param int|null $owner_id Optional owner.
 	 * @return SelectionIntent
 	 */
-	private static function apps_query( array $columns, array $types, ?string $status, string $term = '', ?int $owner_id = null ) : SelectionIntent {
+	private static function apps_query(
+		array $columns,
+		array $types,
+		?string $status,
+		string $term = '',
+		?int $owner_id = null,
+		?bool $listed_on_repository = null,
+		?bool $public_in_rest = null
+	) : SelectionIntent {
 		$query = static::query()
 			->select( ...$columns )
 			->from( AbstractHostedApp::get_db_table() )
@@ -857,6 +905,14 @@ class HostedApplicationService extends DataStore {
 
 		if ( null !== $owner_id ) {
 			$query->where( 'owner_id', '=', $owner_id );
+		}
+
+		if ( null !== $listed_on_repository ) {
+			$query->where( 'listed_on_repository', '=', $listed_on_repository );
+		}
+
+		if ( null !== $public_in_rest ) {
+			$query->where( 'public_in_rest', '=', $public_in_rest );
 		}
 
 		if ( '' !== $term ) {
@@ -882,17 +938,26 @@ class HostedApplicationService extends DataStore {
 	 * @param int      $offset
 	 * @return array{ 0: array<int, array<string, mixed>>, 1: int } [ $rows, $total ]
 	 */
-	private static function fetch_page( array $types, ?string $status, string $term = '', ?int $owner_id = null, int $limit = 20, int $offset = 0 ) : array {
+	private static function fetch_page(
+		array $types,
+		?string $status,
+		string $term = '',
+		?int $owner_id = null,
+		int $limit = 20,
+		int $offset = 0,
+		?bool $listed_on_repository = null,
+		?bool $public_in_rest = null
+	) : array {
 		$db = static::$DB;
 
-		$count_sql = static::apps_query( [ 'COUNT(*)' ], $types, $status, $term, $owner_id );
+		$count_sql = static::apps_query( [ 'COUNT(*)' ], $types, $status, $term, $owner_id, $listed_on_repository, $public_in_rest );
 		$total     = (int) $db->get_var( $count_sql->build(), $count_sql->get_bindings() );
 
 		if ( 0 === $total ) {
 			return [ [], 0 ];
 		}
 
-		$data_sql = static::apps_query( static::APP_COLUMNS, $types, $status, $term, $owner_id )
+		$data_sql = static::apps_query( static::APP_COLUMNS, $types, $status, $term, $owner_id, $listed_on_repository, $public_in_rest )
 			->order_by( 'name', 'ASC' )
 			->order_by( 'id', 'ASC' )
 			->limit( $limit )

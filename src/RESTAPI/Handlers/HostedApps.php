@@ -93,11 +93,13 @@ class HostedApps extends DataStore {
 	/**
 	 * Repository REST API handler.
 	 *
-	 * Lists active apps of every registered app type (HostedAppsRegistry).
+	 * Lists active apps opted into the REST repository listing, from every
+	 * registered app type (HostedAppsRegistry).
 	 * The app_types parameter narrows the types; an unregistered type gets
 	 * 400. The status parameter lists apps in another status and is for
 	 * system admins only (RepositoryVisibility); anyone else asking for a
-	 * status other than active gets 403.
+	 * status other than active gets 403. System admins may also see apps
+	 * opted out of public REST details and listings.
 	 *
 	 * "fields" (optional) narrows each app to the fields it names, e.g. for
 	 * a listing that only draws cards.
@@ -140,17 +142,21 @@ class HostedApps extends DataStore {
 			);
 		}
 
+		$public_in_rest = $this->visibility->sees_every_status() ? null : true;
+
 		$args = $search ? [
 			'term'   => $search,
 			'page'   => $page,
 			'limit'  => $limit,
 			'status' => $status,
 			'types'  => (array) $types,
+			'public_in_rest' => $public_in_rest,
 		]: [
 			'page'   => $page,
 			'limit'  => $limit,
 			'status' => $status,
 			'types'  => (array) $types,
+			'public_in_rest' => $public_in_rest,
 		];
 
 		$cache_key = static::make_cache_key( __METHOD__, $args );
@@ -238,8 +244,8 @@ class HostedApps extends DataStore {
 	 * This method responds to /repostory/{app-type}/{app-slug}/ 
 	 * path of the our REST API namespace 
 	 *
-	 * An app that is not active is not found (404), except for a system
-	 * admin (RepositoryVisibility).
+	 * An app that is not active or not visible in the public REST API is not
+	 * found (404), except for a system admin (RepositoryVisibility).
 	 * 
 	 * @param Request $request The REST API request object.
 	 */
@@ -255,7 +261,7 @@ class HostedApps extends DataStore {
 		if ( false === $data ) {
 			$app = HostedApplicationService::get_app_by_slug( $app_type, $app_slug );
 
-			if ( ! $app || ! $this->visibility->can_view( $app ) ) {
+			if ( ! $app || ! $this->visibility->can_view_rest_details( $app ) ) {
 				$data = new RequestException( 'app_not_found', __( 'The requested app could not be found', 'smliser' ), ['status' => 404] );
 			} else {
 				$this->apps_analytics->log_client_access(

@@ -57,6 +57,8 @@ final class MigrationRegistry {
 		Migrations\CreateServiceAccountAppsTable::class,
 		// Schema 0.2.9.
 		Migrations\CanonicalRolesFromCode::class,
+		// Schema 0.2.10.
+		Migrations\AddAppListingVisibility::class,
 	];
 
 	/**

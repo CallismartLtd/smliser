@@ -32,7 +32,8 @@ use SmartLicenseServer\RESTAPI\RESTProviderInterface;
  *
  * Every page is built from HostedAppsRegistry::app_types(), so an app type
  * registered with HostedAppsRegistry::register() is listed, browsed and
- * searched with no change here or in a theme. Only active apps are shown.
+ * searched with no change here or in a theme. Only active apps opted into
+ * public repository pages are shown.
  *
  * Every page receives:
  *   list<array{slug: string, label: string, plural: string, url: string, count: int}> $types
@@ -135,7 +136,7 @@ final class RepositoryPages {
 				continue;
 			}
 
-			$result     = HostedApplicationService::get_apps( [ 'types' => [ $type['slug'] ], 'page' => 1, 'limit' => self::PER_SECTION ] );
+			$result     = HostedApplicationService::get_apps( [ 'types' => [ $type['slug'] ], 'page' => 1, 'limit' => self::PER_SECTION, 'listed_on_repository' => true ] );
 			$sections[] = [ 'type' => $type, 'apps' => $this->cards( $result['items'] ) ];
 		}
 
@@ -215,7 +216,7 @@ final class RepositoryPages {
 		$type  = $this->find_type( $types, (string) $request->route_param( 'app_type', '' ) );
 		$app   = null === $type ? null : HostedApplicationService::get_app_by_slug( $type['slug'], (string) $request->route_param( 'app_slug', '' ) );
 
-		if ( null === $app || ! $app->is_active() ) {
+		if ( null === $app || ! $app->is_active() || ! $app->is_listed_on_repository() ) {
 			return $this->core_pages->not_found( $request );
 		}
 
@@ -286,7 +287,7 @@ final class RepositoryPages {
 		$type  = $this->find_type( $types, (string) $request->route_param( 'app_type', '' ) );
 		$app   = null === $type ? null : HostedApplicationService::get_app_by_slug( $type['slug'], (string) $request->route_param( 'app_slug', '' ) );
 
-		if ( null === $app || ! $app->is_active() ) {
+		if ( null === $app || ! $app->is_active() || ! $app->is_listed_on_repository() ) {
 			return $this->core_pages->not_found( $request );
 		}
 
@@ -425,7 +426,7 @@ final class RepositoryPages {
 				'label'  => $labels['singular'],
 				'plural' => $labels['plural'],
 				'url'    => $this->urls->repository_url( $slug )->url(),
-				'count'  => HostedApplicationService::count_apps( [ 'types' => [ $slug ] ] ),
+				'count'  => HostedApplicationService::count_apps( [ 'types' => [ $slug ], 'listed_on_repository' => true ] ),
 			];
 		}
 
@@ -469,6 +470,7 @@ final class RepositoryPages {
 			'types' => $types,
 			'page'  => max( 1, (int) $request->get( 'page', 1 ) ),
 			'limit' => self::PER_PAGE,
+			'listed_on_repository' => true,
 		];
 
 		$result = '' === $search

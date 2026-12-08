@@ -31,8 +31,8 @@ class WPThemes extends DataStore {
 	/**
 	 * Theme info endpoint permission callback.
 	 *
-	 * A theme that is not active is not found (404), except for a system
-	 * admin (RepositoryVisibility).
+	 * A theme that is not active or not visible in the public REST API is
+	 * not found (404), except for a system admin (RepositoryVisibility).
 	 * 
 	 * @param Request $request The REST API request object.
 	 * @return RequestException|false Error object if permission is denied, false otherwise.
@@ -65,7 +65,7 @@ class WPThemes extends DataStore {
 				$theme = HostedApplicationService::get_app_by_slug( 'wptheme', $slug );
 			}
 
-			if ( ! $theme || ! $this->visibility->can_view( $theme ) ) {
+			if ( ! $theme || ! $this->visibility->can_view_rest_details( $theme ) ) {
 				$message = __( 'The theme does not exist.', 'smliser' );
 				$data    = new RequestException( 'theme_not_found', $message, [ 'status' => 404 ] );
 			} else {

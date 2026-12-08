@@ -15,8 +15,8 @@ use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\Sitemap\SitemapSource;
 
 /**
- * Every active app of every registered type, as `app_type` and `app_slug`,
- * with the app's last update as lastmod.
+ * Every active app listed on public repository pages, as `app_type` and
+ * `app_slug`, with the app's last update as lastmod.
  */
 final class ActiveAppsSource implements SitemapSource {
 
@@ -24,7 +24,7 @@ final class ActiveAppsSource implements SitemapSource {
 	 * {@inheritdoc}
 	 */
 	public function count() : int {
-		return HostedApplicationService::count_apps();
+		return HostedApplicationService::count_apps( [ 'listed_on_repository' => true ] );
 	}
 
 	/**
@@ -41,10 +41,10 @@ final class ActiveAppsSource implements SitemapSource {
 		$offset = max( 0, $offset );
 		$first  = intdiv( $offset, $limit ) + 1;
 		$skip   = $offset % $limit;
-		$apps   = HostedApplicationService::get_apps( [ 'page' => $first, 'limit' => $limit ] )['items'];
+		$apps   = HostedApplicationService::get_apps( [ 'page' => $first, 'limit' => $limit, 'listed_on_repository' => true ] )['items'];
 
 		if ( $skip > 0 ) {
-			$apps = array_merge( $apps, HostedApplicationService::get_apps( [ 'page' => $first + 1, 'limit' => $limit ] )['items'] );
+			$apps = array_merge( $apps, HostedApplicationService::get_apps( [ 'page' => $first + 1, 'limit' => $limit, 'listed_on_repository' => true ] )['items'] );
 		}
 
 		$entries = [];

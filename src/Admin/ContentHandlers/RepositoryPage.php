@@ -684,6 +684,34 @@ class RepositoryPage implements AdminPageInterface {
 					'options' => array_map( 'ucfirst', AbstractHostedApp::STATUSES )
 				]
 			],
+			[
+				'label' => smliser__( 'Show on public repository pages' ),
+				'help'  => smliser__( 'Choose whether this app appears on public repository pages.' ),
+				'input' => [
+					'type'    => 'select',
+					'name'    => 'app_listed_on_repository',
+					'value'   => $app ? ( $app->is_listed_on_repository() ? '1' : '0' ) : '1',
+					'class'   => 'app-uploader-form-row',
+					'options' => [
+						'1' => smliser__( 'Yes' ),
+						'0' => smliser__( 'No' ),
+					],
+				],
+			],
+			[
+				'label' => smliser__( 'Show in the public REST API' ),
+				'help'  => smliser__( 'Control public REST app details and listings; release and update checks remain available.' ),
+				'input' => [
+					'type'    => 'select',
+					'name'    => 'app_public_in_rest',
+					'value'   => $app ? ( $app->is_public_in_rest() ? '1' : '0' ) : '1',
+					'class'   => 'app-uploader-form-row',
+					'options' => [
+						'1' => smliser__( 'Yes' ),
+						'0' => smliser__( 'No' ),
+					],
+				],
+			],
 		];
 
 		if ( null !== $app ) {

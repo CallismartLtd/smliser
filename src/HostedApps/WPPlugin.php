@@ -249,6 +249,8 @@ class WPPlugin extends AbstractHostedApp {
 		$self->set_author( $result['author'] ?? '' );
 		$self->set_author_profile( $result['author_profile'] ?? '' );
 		$self->set_status( $result['status'] ?? self::STATUS_ACTIVE );
+		$self->set_listed_on_repository( (bool) ( $result['listed_on_repository'] ?? true ) );
+		$self->set_public_in_rest( (bool) ( $result['public_in_rest'] ?? true ) );
 		$self->set_download_url( (string) $result['download_link'] ?? '' );
 		$self->set_created_at( $result['created_at'] ?? '' );
 		$self->set_updated_at( $result['updated_at'] ?? '' );

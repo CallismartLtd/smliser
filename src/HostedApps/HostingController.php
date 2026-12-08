@@ -195,6 +195,8 @@ class HostingController {
 				$app->set_owner_id( $this->guard->get_principal()?->get_owner()?->get_id() ?? 0 );
 			}
 
+			$this->apply_listing_visibility( $app, $request );
+
 			$new_owner_id  = $app->get_owner_id();
 			$owner_changed = ! $is_new && $new_owner_id !== $old_owner_id;
 
@@ -314,6 +316,44 @@ class HostingController {
 		$app->update_meta( 'documentation_url', $request->get( 'app_documentation_url', '' ) );
 
 		return true;
+	}
+
+	/**
+	 * Apply optional public listing settings from a create or update request.
+	 *
+	 * Missing values preserve the app's current settings; supplied values
+	 * must be valid boolean forms.
+	 *
+	 * @param AbstractHostedApp $app
+	 * @param Request           $request
+	 * @return void
+	 * @throws RequestException When a setting is not a valid boolean.
+	 */
+	private function apply_listing_visibility( AbstractHostedApp $app, Request $request ) : void {
+		foreach (
+			[
+				'app_listed_on_repository' => 'set_listed_on_repository',
+				'app_public_in_rest'       => 'set_public_in_rest',
+			] as $parameter => $setter
+		) {
+			$value = $request->get( $parameter, null, false );
+
+			if ( null === $value ) {
+				continue;
+			}
+
+			$visible = filter_var( $value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE );
+
+			if ( null === $visible ) {
+				throw new RequestException(
+					'invalid_input',
+					smliser__( 'Repository listing settings must be yes or no.' ),
+					[ 'status' => 400 ]
+				);
+			}
+
+			$app->{$setter}( $visible );
+		}
 	}
 
 	/**

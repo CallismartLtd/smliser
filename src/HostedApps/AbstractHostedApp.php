@@ -63,6 +63,16 @@ abstract class AbstractHostedApp extends DataStore implements HostedAppsInterfac
 	protected string $status = self::STATUS_ACTIVE;
 
 	/**
+	 * Whether this app appears on public repository pages.
+	 */
+	protected bool $listed_on_repository = true;
+
+	/**
+	 * Whether this app appears in the public REST repository listing.
+	 */
+	protected bool $public_in_rest = true;
+
+	/**
 	 * App slug.
 	 * 
 	 * @var string $slug app slug.
@@ -348,6 +358,38 @@ abstract class AbstractHostedApp extends DataStore implements HostedAppsInterfac
 	 */
 	public function set_status( string $status ) : static {
 		$this->status = self::sanitize_text( $status );
+
+		return $this;
+	}
+
+	/**
+	 * Whether this app appears on public repository pages.
+	 */
+	public function is_listed_on_repository() : bool {
+		return $this->listed_on_repository;
+	}
+
+	/**
+	 * Set whether this app appears on public repository pages.
+	 */
+	public function set_listed_on_repository( bool $listed ) : static {
+		$this->listed_on_repository = $listed;
+
+		return $this;
+	}
+
+	/**
+	 * Whether this app is visible through public REST app details and listings.
+	 */
+	public function is_public_in_rest() : bool {
+		return $this->public_in_rest;
+	}
+
+	/**
+	 * Set whether this app is visible through public REST app details and listings.
+	 */
+	public function set_public_in_rest( bool $visible ) : static {
+		$this->public_in_rest = $visible;
 
 		return $this;
 	}
@@ -958,6 +1000,8 @@ abstract class AbstractHostedApp extends DataStore implements HostedAppsInterfac
 		$data = [
 			'name'				=> $this->get_name(),
 			'status'			=> $this->get_status(),
+			'listed_on_repository'	=> $this->is_listed_on_repository(),
+			'public_in_rest'		=> $this->is_public_in_rest(),
 			'owner_id'			=> $this->get_owner_id(),
 			'author'			=> $this->get_author(),
 			'author_profile'	=> $this->get_author_profile()?->is_valid() ? $this->get_author_profile()->url() : null,
@@ -1506,6 +1550,8 @@ abstract class AbstractHostedApp extends DataStore implements HostedAppsInterfac
 		$static->set_owner_id( $row['owner_id'] ?? 0 );
 		$static->set_author( $row['author'] ?? '' );
 		$static->set_status( $row['status'] ?? static::STATUS_ACTIVE );
+		$static->set_listed_on_repository( (bool) ( $row['listed_on_repository'] ?? true ) );
+		$static->set_public_in_rest( (bool) ( $row['public_in_rest'] ?? true ) );
 		$static->set_download_url( (string) ( $row['download_link'] ?? '' ) );
 		$static->set_created_at( $row['created_at'] ?? '' );
 		$static->set_updated_at( $row['updated_at'] ?? '' );

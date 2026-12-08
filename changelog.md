@@ -15,6 +15,11 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 ### Added
 
 - Installed themes and extensions can now be managed from their module cards, including automatic updates and securely saved premium marketplace credentials.
+- Administrators can independently hide an app from public repository pages and the public REST API (details and listings) without interrupting its release/update API.
+
+### Upgrade notes
+
+- Database version 0.2.10 adds public-listing visibility controls to hosted apps. Existing apps remain listed on both surfaces after upgrading.
 
 ## [0.6.1] - 2026-12-07
 

@@ -167,9 +167,9 @@ Then translate the notification into zero or more `SaleEvent`s:
 - `$reference` identifies the **sale** for its whole life: an order or
   subscription ID, not a payment ID. Renewals, refunds and cancellations
   find the license by it.
-- `$event_id` is the platform's ID of the notification. Pass it: an event a
-  license already applied is skipped, so a renewal delivered twice extends
-  once.
+- `$event_id` is the platform's stable ID for the notification. Pass it: the
+  core retains applied event IDs on the license, so a repeated notification
+  is skipped. Without an event ID, the core cannot deduplicate that event.
 - Notifications you do not care about: return `[]`.
 
 What the platform gets back:

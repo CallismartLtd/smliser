@@ -19,6 +19,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Fixed
 
+- Sale webhook retries remain deduplicated after a license has processed more than 20 distinct events.
 - The admin queue monitor now paginates queued and completed jobs, so older records beyond the first 25 can be reviewed.
 - Administrators can choose how many days of completed jobs to keep when manually purging the queue.
 

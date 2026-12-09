@@ -53,11 +53,6 @@ class SaleFulfillment {
 	public const META_CANCELLED_AT = 'sale_cancelled_at';
 
 	/**
-	 * How many applied event IDs a license remembers.
-	 */
-	private const APPLIED_EVENTS_KEPT = 20;
-
-	/**
 	 * @param LicensingService     $licensing The Licensing API.
 	 * @param EventDispatcher|null $events    Where SaleProcessed is fired; the app's dispatcher when null.
 	 */
@@ -219,7 +214,7 @@ class SaleFulfillment {
 		$applied[] = self::event_key( $sale->event_id );
 
 		// Comma-separated: stored license meta keeps commas, not line breaks.
-		$license->set_meta( self::META_APPLIED_EVENTS, implode( ',', array_slice( $applied, -self::APPLIED_EVENTS_KEPT ) ) );
+		$license->set_meta( self::META_APPLIED_EVENTS, implode( ',', $applied ) );
 	}
 
 	/**

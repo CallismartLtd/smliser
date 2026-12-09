@@ -174,6 +174,27 @@ final class SaleFulfillmentTest extends TestCase {
 		$this->assertSame( 'evt_1,evt_2_x', $license->get_meta( SaleFulfillment::META_APPLIED_EVENTS ) );
 	}
 
+	public function test_an_event_is_still_deduplicated_after_more_than_twenty_later_events() : void {
+		$license   = $this->license();
+		$licensing = $this->licensing();
+		$licensing->method( 'find_by_reference' )->willReturn( $license );
+		$licensing->expects( $this->exactly( 26 ) )->method( 'extend' )->willReturn( true );
+
+		$fulfillment = $this->fulfillment( $licensing, $this->yearly_tier() );
+		$first_event = SaleEvent::renewed( self::PROVIDER, 'sub_1', event_id: 'evt_1' );
+
+		$this->assertSame( SaleProcessed::RENEWED, $fulfillment->process( $first_event )['outcome'] );
+
+		for ( $i = 2; $i <= 26; $i++ ) {
+			$this->assertSame(
+				SaleProcessed::RENEWED,
+				$fulfillment->process( SaleEvent::renewed( self::PROVIDER, 'sub_1', event_id: 'evt_' . $i ) )['outcome']
+			);
+		}
+
+		$this->assertSame( 'unchanged', $fulfillment->process( $first_event )['outcome'] );
+	}
+
 	public function test_a_refund_revokes_the_license() : void {
 		$license   = $this->license();
 		$licensing = $this->licensing();

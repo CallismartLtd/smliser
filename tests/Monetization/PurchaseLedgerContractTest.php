@@ -10,6 +10,7 @@ namespace SmartLicenseServer\Tests\Monetization;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use SmartLicenseServer\Monetization\PurchaseRequest;
+use SmartLicenseServer\Monetization\Purchase;
 use SmartLicenseServer\Monetization\Sales\CheckoutStatusEvent;
 use SmartLicenseServer\Monetization\Sales\SaleEvent;
 
@@ -20,6 +21,37 @@ final class PurchaseLedgerContractTest extends TestCase {
 
 		$this->assertFalse( $purchase->can_approve() );
 		$this->assertFalse( $purchase->can_reject() );
+	}
+
+	public function test_only_unfulfilled_provider_checkouts_with_a_core_id_are_confirmable() : void {
+		$purchase = Purchase::from_array( [
+			'id' => 7,
+			'purchase_method' => 'provider',
+			'provider_id' => 'example',
+			'checkout_id' => 'checkout-7',
+			'status' => Purchase::STATUS_PROCESSING,
+		] );
+		$this->assertTrue( $purchase->can_confirm_provider_payment() );
+
+		$this->assertFalse( Purchase::from_array( [
+			'id' => 8,
+			'purchase_method' => 'provider',
+			'checkout_id' => '',
+			'status' => Purchase::STATUS_PENDING,
+		] )->can_confirm_provider_payment() );
+		$this->assertFalse( Purchase::from_array( [
+			'id' => 9,
+			'purchase_method' => 'provider',
+			'checkout_id' => 'checkout-9',
+			'status' => Purchase::STATUS_FULFILLED,
+			'license_id' => 10,
+		] )->can_confirm_provider_payment() );
+		$this->assertFalse( Purchase::from_array( [
+			'id' => 10,
+			'purchase_method' => 'manual',
+			'checkout_id' => 'checkout-10',
+			'status' => Purchase::STATUS_PENDING,
+		] )->can_confirm_provider_payment() );
 	}
 
 	public function test_sale_events_preserve_checkout_correlation_and_verified_amount() : void {

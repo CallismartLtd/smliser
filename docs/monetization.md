@@ -50,6 +50,12 @@ address or checkout ID. Clearing the cookie, closing the browser, signing in,
 or changing the server secret can lose that association. Use HTTPS to protect
 browser cookies. Older anonymous attempts have no browser binding.
 
+Inline checkout saves the guest's entered name and email to that exact
+browser-bound purchase before opening the provider modal. The details cannot
+be changed after fulfillment. For an older eligible purchase that has no saved
+email, an administrator must enter the delivery email when recording a payment
+attestation; the entered address is saved with the audited issuance.
+
 Flutterwave buyers can verify the existing attempt from checkout or, for
 signed-in buyers, My purchases. The provider verifies the payment before the
 license is issued. This verifies an existing attempt; it does not reopen a
@@ -60,6 +66,33 @@ checkout and return its provider-controlled continuation URL. Signed-in buyers
 can resume their own checkouts on another device; guest recovery remains
 bound to the original browser.
 
+ An administrator with license-issuance permission can request server-side
+ verification of an unresolved provider checkout from **Licenses → Purchase
+ Requests** when that provider implements `AdminPurchaseVerificationInterface`
+ or the recoverable hosted-checkout contract. The core passes the saved checkout
+ and provider reference to the adapter; it issues only after the provider returns
+ one authoritative settled payment matching the checkout, tier and verified
+ amount/currency. No administrator-entered transaction ID or assertion is
+ payment proof. A provider reference such as Flutterwave `tx_ref` alone is not
+ proof of a unique transaction: if a provider listing is ambiguous, its
+ verification must fail closed. Providers without this server-side verification
+ contract must complete payment through their verified webhook or be reconciled
+ with the provider before a license is issued. The normalized provider result,
+ reviewer and issuance are recorded atomically. The core checkout ID links later
+ provider events to the issued license even if the provider reports a different
+ sale reference; such references are retained for later refunds and subscription
+ events.
+
+ For providers that implement `AdminPurchaseAttestationInterface`, an authorized
+ reviewer also has a separate **Confirm payment and issue the license** action.
+ This is an explicit human attestation after independently confirming settlement,
+ not an alternative claim of provider verification. The reviewer must record how
+ they confirmed payment; no transaction IDs are required. Providers opt in only
+ when saved checkout data safely identifies the purchase and its later lifecycle
+ events. For example, Flutterwave currently permits this only for one-time
+ checkouts; recurring purchases remain blocked when a stable subscription mapping
+ cannot be established.
+
 Manual requests await seller review rather than indicating a completed payment.
 Signed-in buyers can withdraw a pending request from My purchases, including a
 guest request associated with their verified email. A guest can see and withdraw
@@ -69,7 +102,12 @@ Withdrawal only stops the review; it does not cancel or refund any payment.
 Permanently deleting a provider purchase keeps its license and retains hashed
 replay guards. Matching callbacks are rejected rather than recreating the
 purchase; verified renewals and refunds continue to update the existing license
-without recreating the purchase. Deletion does not cancel or refund a payment.
+without recreating the purchase. Sale-reference aliases remain mapped to the
+linked license so later lifecycle events still resolve after the purchase is
+deleted. This mapping is preserved for purchases deleted after the update;
+older deleted aliases that were only retained as hashed replay guards cannot be
+retroactively associated with a license when their reference differs from the
+license's own provider reference. Deletion does not cancel or refund a payment.
 Deleting an unresolved purchase also retains retry blocks and the purchase and
 payment references needed to reconcile them. After checking every represented
 payment directly with its provider, an authorized administrator can record
@@ -297,7 +335,7 @@ starting another payment.
 
 An inline page must not treat a browser callback as proof of payment. Use the
 callback's transaction identifier to verify the payment directly with the
-provider's API, validate the tier, amount, currency and buyer from that
+provider's API, validate the tier, amount, currency and payment from that
 verified response, and only then pass `SaleEvent`s to `SaleFulfillment`.
 Keep webhooks for renewals, refunds and other server-to-server events. The
 themed page sets `Cache-Control: no-store`. If an existing tier's provider
@@ -329,7 +367,7 @@ Then translate the notification into zero or more `SaleEvent`s:
 
 | Event | Build it with | The core |
 |---|---|---|
-| A payment for a new sale | `SaleEvent::purchased( $provider_id, $reference, $tier_id, $email, $name, $event_id )` | Issues a license from the tier, to that email. |
+| A payment for a new sale | `SaleEvent::purchased( $provider_id, $reference, $tier_id, $email, $name, $event_id )` | Issues a license from the tier, using the purchase's buyer details when a purchase exists. |
 | A subscription renewed | `SaleEvent::renewed( $provider_id, $reference, $ends_at, $event_id )` | Moves the license's end to `$ends_at`, or, when `null`, one term of its tier past the later of now and its current end. |
 | A refund or chargeback | `SaleEvent::refunded( $provider_id, $reference, $event_id )` | Revokes the license (it stops working everywhere, for good). |
 | A subscription cancelled | `SaleEvent::cancelled( $provider_id, $reference, $event_id )` | Records that it will not renew; the license runs to its end. |
@@ -346,6 +384,14 @@ Then translate the notification into zero or more `SaleEvent`s:
   named argument, and optionally `amount_minor` and `currency` when verified.
   The checkout must belong to the same provider and tier. An empty checkout ID
   remains supported for sales initiated outside this server.
+- For an existing purchase, the saved buyer email and name determine license
+  ownership, delivery and account signup, even when provider customer details
+  differ. A purchase without a valid saved email cannot issue a license; it
+  requires reconciliation. Provider details are used only when no purchase
+  exists, such as a sale initiated outside this server.
+- Guest hosted checkouts collect the buyer's name and email on the core
+  checkout page before redirecting to the provider. Custom themes replacing
+  that page must submit `buyer_name` and `buyer_email` with the start form.
 - For a verified pending, processing, failed, cancelled or expired checkout,
   return `new CheckoutStatusEvent( $provider_id, $checkout_id, $status,
   $reference, $event_id )`. These events record status without changing a
@@ -447,6 +493,8 @@ references are its own. Most providers have one seller and return `''`.
 | `Monetization\Providers\MonetizationProviderInterface` | Required provider contract. |
 | `Monetization\Providers\CheckoutProviderInterface` | Optional: hosted checkout. |
 | `Monetization\Providers\RecoverableHostedCheckoutProviderInterface` | Optional: server-verified hosted completion and recovery. |
+| `Monetization\Providers\AdminPurchaseVerificationInterface` | Optional: authoritative server-side verification for administrator-reviewed checkouts. |
+| `Monetization\Providers\AdminPurchaseAttestationInterface` | Optional: explicit, audited administrator attestation when saved checkout and lifecycle references can be safely correlated. |
 | `Monetization\Providers\InlineCheckoutProviderInterface` | Optional: app-hosted inline checkout. |
 | `Monetization\Providers\RecoverableInlineCheckoutProviderInterface` | Optional: verification of an interrupted inline checkout. |
 | `Monetization\Providers\WebhookProviderInterface` | Optional: webhooks. |

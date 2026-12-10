@@ -18,6 +18,7 @@ use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\Context\Principal;
+use SmartLicenseServer\Templates\SlotManager;
 
 /**
  * $this inside every theme template: renders one View with one theme chain.
@@ -70,6 +71,7 @@ final class ThemeContext {
 	 * @param AssetsManager $assets  Registered styles and scripts.
 	 * @param FileSystem    $fs      Filesystem API.
 	 * @param SiteFavicon|null $favicon The site icon, printed by head().
+	 * @param SlotManager|null $slots Content registered for template slots.
 	 */
 	public function __construct(
 		private array $chain,
@@ -79,7 +81,8 @@ final class ThemeContext {
 		private Guard $guard,
 		private AssetsManager $assets,
 		private FileSystem $fs,
-		private ?SiteFavicon $favicon = null
+		private ?SiteFavicon $favicon = null,
+		private ?SlotManager $slots = null
 	) {
 		if ( [] === $chain ) {
 			throw new \InvalidArgumentException( 'A theme chain needs at least one theme.' );
@@ -126,6 +129,16 @@ final class ThemeContext {
 		}
 
 		echo $this->capture( $this->locate( 'partials/' . str_replace( '.', '/', $name ) . '.php' ), $data ); // phpcs:ignore -- template output.
+	}
+
+	/**
+	 * Print extension content at an explicitly declared theme template slot.
+	 *
+	 * @param array<string, mixed> $context
+	 */
+	public function slot( string $name, array $context = [] ) : void {
+		$this->slots ??= new SlotManager();
+		echo $this->slots->render( $name, $context ); // phpcs:ignore -- HTML supplied by trusted extensions.
 	}
 
 	/**

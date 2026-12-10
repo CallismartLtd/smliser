@@ -14,8 +14,11 @@
 	const verifyingMessage = status.dataset.verifyingMessage || failureMessage;
 	const flutterwaveConfig = { ...checkout };
 	const callbackUrl = flutterwaveConfig.callback_url;
+	const buyerDetailsUrl = flutterwaveConfig.buyer_details_url;
 	const csrfToken = flutterwaveConfig.csrf_token;
+	const checkoutId = flutterwaveConfig.checkout_id;
 	delete flutterwaveConfig.callback_url;
+	delete flutterwaveConfig.buyer_details_url;
 	delete flutterwaveConfig.csrf_token;
 	delete flutterwaveConfig.failure_message;
 	delete flutterwaveConfig.checkout_id;
@@ -126,18 +129,45 @@
 		void verifyPayment();
 	});
 
-	form.addEventListener('submit', (event) => {
+	form.addEventListener('submit', async (event) => {
 		event.preventDefault();
+		if (button.disabled) return;
 		if (!form.reportValidity()) return;
-
-		if (typeof window.FlutterwaveCheckout !== 'function') {
-			showError(failureMessage);
-			return;
-		}
 
 		const email = form.querySelector('[name="licensee_email"]').value.trim();
 		const name = form.querySelector('[name="licensee_name"]').value.trim();
 		button.disabled = true;
+		try {
+			const response = await fetch(buyerDetailsUrl, {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+					'X-CSRF-Token': csrfToken
+				},
+				body: JSON.stringify({
+					checkout_id: checkoutId,
+					licensee_email: email,
+					licensee_name: name
+				})
+			});
+			const body = await response.json();
+			if (!response.ok || !body.success) {
+				showError(body.message);
+				button.disabled = false;
+				return;
+			}
+		} catch {
+			showError(failureMessage);
+			button.disabled = false;
+			return;
+		}
+
+		if (typeof window.FlutterwaveCheckout !== 'function') {
+			showError(failureMessage);
+			button.disabled = false;
+			return;
+		}
+
 		pendingPayment = { tx_ref: checkout.tx_ref, checkout_id: checkout.checkout_id };
 		try {
 			localStorage.setItem(`smliser-checkout:${checkout.tier_id}`, JSON.stringify({

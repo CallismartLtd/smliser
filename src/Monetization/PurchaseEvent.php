@@ -53,6 +53,7 @@ final class PurchaseEvent extends DataStore {
 			'checkout_started' => smliser__( 'Started' ),
 			'inline_checkout_ready', 'hosted_checkout_ready', 'provider_pending', 'manual_submitted' => smliser__( 'Pending' ),
 			'provider_processing', 'checkout_initialization_uncertain' => smliser__( 'Processing' ),
+			'sale_reference' => smliser__( 'Provider reference' ),
 			'checkout_initialization_failed', 'provider_failed' => smliser__( 'Failed' ),
 			'provider_cancelled', 'sale_cancelled' => smliser__( 'Cancelled' ),
 			'provider_expired' => smliser__( 'Expired' ),
@@ -60,6 +61,8 @@ final class PurchaseEvent extends DataStore {
 			'sale_renewed' => smliser__( 'Updated' ),
 			'sale_refunded' => smliser__( 'Refunded' ),
 			'manual_approved' => smliser__( 'Approved' ),
+			'admin_provider_confirmed' => smliser__( 'Provider payment verified by administrator' ),
+			'admin_payment_attested' => smliser__( 'Payment attested by administrator' ),
 			'manual_rejected' => smliser__( 'Rejected' ),
 			'review_note' => smliser__( 'Notes' ),
 			default => smliser__( 'Event' ),
@@ -125,6 +128,32 @@ final class PurchaseEvent extends DataStore {
 			->limit( 1 );
 
 		return (bool) static::$DB->get_var( $sql->build(), $sql->get_bindings() );
+	}
+
+	public static function sale_reference_exists( int $purchase_id, string $provider_id, string $reference ) : bool {
+		if ( $purchase_id <= 0 || '' === $provider_id || '' === $reference ) {
+			return false;
+		}
+
+		$sql = static::query()->select( 'id' )->from( TableName::PURCHASE_EVENTS->table() )
+			->where( 'purchase_id', '=', $purchase_id )
+			->where( 'provider_id', '=', $provider_id )
+			->where( 'event_type', '=', 'sale_reference' )
+			->where( 'body', '=', $reference )
+			->limit( 1 );
+
+		return (bool) static::$DB->get_var( $sql->build(), $sql->get_bindings() );
+	}
+
+	public static function provider_event_purchase_id( string $provider_id, string $provider_event_id ) : int {
+		if ( '' === $provider_id || '' === $provider_event_id ) {
+			return 0;
+		}
+		$sql = static::query()->select( 'purchase_id' )->from( TableName::PURCHASE_EVENTS->table() )
+			->where( 'provider_id', '=', $provider_id )
+			->where( 'provider_event_id', '=', $provider_event_id )
+			->limit( 1 );
+		return (int) static::$DB->get_var( $sql->build(), $sql->get_bindings() );
 	}
 
 	/**

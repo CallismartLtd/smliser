@@ -42,7 +42,12 @@ final class PurchaseLedger extends DataStore {
 		if ( $tier_id <= 0 ) {
 			$tier_id = $event->tier_id;
 			if ( $tier_id <= 0 ) {
-				$tier_id = License::get_by_source( $event->provider_id, $event->reference )?->get_tier_id() ?? 0;
+				$license = License::get_by_source( $event->provider_id, $event->reference );
+				if ( null === $license ) {
+					$deleted_license_id = PurchaseDeletion::license_id_for_reference( $event->provider_id, $event->reference );
+					$license = $deleted_license_id > 0 ? License::get_by_id( $deleted_license_id ) : null;
+				}
+				$tier_id = $license?->get_tier_id() ?? 0;
 				if ( static::$DB->get_last_error() ) {
 					throw new DatabaseException( 'sale_lock_lookup_failed', static::$DB->get_last_error() );
 				}
@@ -64,6 +69,28 @@ final class PurchaseLedger extends DataStore {
 		$id = static::$DB->get_var( $query->build(), $query->get_bindings() );
 		if ( static::$DB->get_last_error() ) {
 			throw new DatabaseException( 'sale_lock_failed', static::$DB->get_last_error() );
+		}
+
+		if ( ! $id ) {
+			$purchase = Purchase::get_by_provider_reference( $event->provider_id, $event->reference );
+			if ( static::$DB->get_last_error() ) {
+				throw new DatabaseException( 'sale_lock_failed', static::$DB->get_last_error() );
+			}
+			$license_id = $purchase?->get_license_id() ?? 0;
+			if ( $license_id <= 0 ) {
+				$license_id = PurchaseDeletion::license_id_for_reference( $event->provider_id, $event->reference );
+			}
+
+			if ( $license_id > 0 ) {
+				$alias_query = static::query()->select( 'id' )->from( TableName::LICENSES->table() )
+					->where( 'provider_id', '=', $event->provider_id )
+					->where( 'id', '=', $license_id )
+					->limit( 1 )->lock_for_update();
+				$id = static::$DB->get_var( $alias_query->build(), $alias_query->get_bindings() );
+				if ( static::$DB->get_last_error() ) {
+					throw new DatabaseException( 'sale_lock_failed', static::$DB->get_last_error() );
+				}
+			}
 		}
 
 		return (bool) $id;
@@ -161,6 +188,38 @@ final class PurchaseLedger extends DataStore {
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Save buyer details while the bound checkout is still awaiting payment.
+	 */
+	public function update_buyer_details( Purchase $purchase, string $browser_hash, string $name, string $email ) : Purchase|Exception {
+		$name = trim( $name );
+		$email = trim( $email );
+		if ( '' === $name || strlen( $name ) > 191 || strlen( $email ) > 254 || false === filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+			return new Exception( 'invalid_buyer_details', smliser__( 'The checkout details could not be saved. Please try again.' ), [ 'status' => 422 ] );
+		}
+
+		try {
+			return Purchase::transactional( static function () use ( $purchase, $browser_hash, $name, $email ) : Purchase|Exception {
+				$current = Purchase::get_by_id_for_update( $purchase->get_id() );
+				if ( ! $current || $current->get_checkout_id() !== $purchase->get_checkout_id()
+					|| $current->get_tier_id() !== $purchase->get_tier_id()
+					|| $current->get_provider_id() !== $purchase->get_provider_id()
+					|| 'provider' !== $current->get_purchase_method()
+					|| $current->get_license_id() > 0
+					|| ! in_array( $current->get_status(), [ Purchase::STATUS_STARTED, Purchase::STATUS_PENDING, Purchase::STATUS_PROCESSING ], true )
+					|| ( 0 === $current->get_user_id() && ! $current->is_bound_to_browser( $browser_hash ) ) ) {
+					return new Exception( 'checkout_not_editable', smliser__( 'The checkout details could not be saved. Please try again.' ), [ 'status' => 409 ] );
+				}
+
+				$current->set_buyer_name( $name )->set_buyer_email( $email )->save();
+				PurchaseEvent::record( $current, 'buyer_details_saved', $current->get_status(), $current->get_provider_id() );
+				return $current;
+			} );
+		} catch ( DatabaseException $e ) {
+			return new Exception( 'buyer_details_not_saved', smliser__( 'The checkout details could not be saved. Please try again.' ), [ 'status' => 500 ] );
+		}
 	}
 
 	/**
@@ -316,7 +375,9 @@ final class PurchaseLedger extends DataStore {
 				}
 
 				$current->set_purchase_status( $status );
-				$current->set_provider_reference( $event->reference );
+				if ( '' === $current->get_provider_reference() ) {
+					$current->set_provider_reference( $event->reference );
+				}
 				$current->set_checkout_id( $event->checkout_id ?: $current->get_checkout_id() );
 
 				if ( null !== $event->amount_minor || '' !== $event->currency ) {
@@ -325,15 +386,12 @@ final class PurchaseLedger extends DataStore {
 
 				if ( null !== $license ) {
 					$current->set_license_id( (int) $license->get_id() );
-
-					if ( '' === $current->get_buyer_email() ) {
-						$current->set_buyer_email( $license->get_licensee_email() );
-						$current->set_buyer_name( $license->get_licensee_fullname() );
-						$current->set_user_id( $license->get_user_id() );
-					}
 				}
 
 				$current->save();
+				if ( '' !== $event->reference && ! PurchaseEvent::sale_reference_exists( $current->get_id(), $event->provider_id, $event->reference ) ) {
+					PurchaseEvent::record( $current, 'sale_reference', $status, $event->provider_id, body: $event->reference );
+				}
 				PurchaseEvent::record(
 					$current,
 					'sale_' . $event->type,

@@ -17,6 +17,7 @@ use SmartLicenseServer\Core\SiteFavicon;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\Templates\SlotManager;
 use Throwable;
 
 /**
@@ -44,6 +45,7 @@ final class ThemeRenderer {
 	 * @param AssetsManager $assets Registered styles and scripts.
 	 * @param FileSystem    $fs      Filesystem API.
 	 * @param SiteFavicon|null $favicon The site icon, printed by ThemeContext::head().
+	 * @param SlotManager|null $slots Content registered for template slots.
 	 */
 	public function __construct(
 		private ThemeManager $themes,
@@ -51,7 +53,8 @@ final class ThemeRenderer {
 		private Guard $guard,
 		private AssetsManager $assets,
 		private FileSystem $fs,
-		private ?SiteFavicon $favicon = null
+		private ?SiteFavicon $favicon = null,
+		private ?SlotManager $slots = null
 	) {}
 
 	/**
@@ -100,6 +103,6 @@ final class ThemeRenderer {
 	 * @return string
 	 */
 	private function render_with( array $chain, View $view, Request $request ) : string {
-		return ( new ThemeContext( $chain, $view, $request, $this->urls, $this->guard, $this->assets, $this->fs, $this->favicon ) )->render_document();
+		return ( new ThemeContext( $chain, $view, $request, $this->urls, $this->guard, $this->assets, $this->fs, $this->favicon, $this->slots ) )->render_document();
 	}
 }

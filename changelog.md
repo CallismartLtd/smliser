@@ -14,6 +14,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Added
 
+- Extensions can contribute content to named page slots as those locations are introduced.
+- Flutterwave 1.1.7 requires Smart License Server 0.6.2 or later.
 - A shared purchase ledger records provider checkout attempts and manual purchases for buyers, app owners and administrators.
 - Checkout providers can optionally use the themed checkout page for inline payments, collecting guest details and verifying browser callbacks server-side while existing hosted redirects continue to work.
 - Inline checkout providers can add their own translated fields to the shared buyer form.
@@ -23,16 +25,23 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - Buyers can return to a Flutterwave checkout in the same browser to verify an existing payment. Guests can withdraw pending manual requests in that browser, and signed-in buyers can withdraw them from My purchases.
 - Hosted payment providers can opt into server-verified checkout recovery and the shared purchase result dialog.
 - Administrators can update the local status of provider checkout attempts and delete purchase records without deleting their licenses. These actions do not cancel or refund provider payments.
+- Administrators can request authoritative server-side verification of supported provider checkouts before issuing a license; ambiguous payments remain unissued until reconciled with the provider.
+- Administrators can separately attest to independently confirmed, eligible provider payments and issue their licenses with an audited evidence note; Flutterwave limits this to one-time checkouts that can be correlated with later provider events.
 - After reconciling deleted purchases with their payment providers, authorized administrators can record evidence and clear the retained retry blocks. Purchase and payment references are retained for this purpose.
 - Installed themes and extensions can now be managed from their module cards, including automatic updates and securely saved premium marketplace credentials.
 - Administrators can independently hide an app from public repository pages and the public REST API (details and listings) without interrupting its release/update API.
 
 ### Fixed
 
+- License delivery and account ownership now use the purchase's buyer details rather than a payment provider's customer details. Existing mismatched licenses are blocked from automatic delivery until reconciled.
 - Inline checkout and provider-configuration errors now use the active theme; a missing provider shows contact guidance instead of a misleading 404.
 - The Flutterwave checkout now reads its configuration from the core-generated JavaScript constant, so submitting the themed form opens the payment modal instead of reloading the page.
 - Successful Flutterwave callbacks now close the modal before server verification; the checkout shows progress and lets buyers retry verification without paying again.
 - Sale webhook retries remain deduplicated after a license has processed more than 20 distinct events.
+- Later provider lifecycle events using a retained sale-reference alias continue to update the linked license after its purchase record is deleted.
+- Guest buyer details are now saved to the bound checkout before Flutterwave opens; administrators can enter a delivery email when attesting older purchases that lack one.
+- Provider sale references already assigned to another checkout cannot be reused to issue or link a second license.
+- The purchase review page now renders provider verification and attestation controls from the provider-specific purchase record.
 - The admin queue monitor now paginates queued and completed jobs, so older records beyond the first 25 can be reviewed.
 - Administrators can choose how many days of completed jobs to keep when manually purging the queue.
 
@@ -57,6 +66,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - Flutterwave extension 1.1.2 displays the service ID, temporary download buttons and optional account sign-up after payment verification.
 - Flutterwave extension 1.1.3 replaces the exposed credentials with a result dialog and secure document download; update the extension to use it.
 - Flutterwave extension 1.1.4 adds interrupted-payment verification from My purchases; update the extension alongside the server.
+- Flutterwave extension 1.1.7 requires Smart License Server 0.6.2 and adds bounded-date administrator verification, safe one-time payment attestation and pre-payment guest detail persistence; update both to enable these review actions.
 
 ## [0.6.1] - 2026-12-07
 

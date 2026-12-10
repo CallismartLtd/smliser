@@ -21,6 +21,9 @@ use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\FileSystem\FileSystemHelper;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\Monetization\Providers\LocalProvider;
+use SmartLicenseServer\Monetization\Sales\PurchaseLedger;
+use SmartLicenseServer\Monetization\Sales\SaleEvent;
+use SmartLicenseServer\Monetization\Sales\SaleFulfillment;
 use SmartLicenseServer\Security\Actors\User;
 
 /**
@@ -384,9 +387,49 @@ class PurchaseRequestService {
 		if ( $result instanceof Exception ) {
 			return $result;
 		}
+
 		$this->email( $request, PurchaseRequestEmailJob::EVENT_APPROVED );
 
 		return $result;
+	}
+
+	/**
+	 * Fulfill a checkout from the provider's normalized verification result.
+	 *
+	 * The saved core checkout ID identifies the purchase attempt independently
+	 * of provider references, which may change between payment and later events.
+	 */
+	public function confirm_provider_purchase( PurchaseRequest $request, int $reviewer_id, SaleEvent $sale ) : License|Exception {
+		$purchase = Purchase::get_by_id( $request->get_id() );
+		if ( null === $purchase || ! $purchase->can_confirm_provider_payment() ) {
+			return new Exception( 'purchase_not_confirmable', smliser__( 'This provider purchase cannot be confirmed here.' ), [ 'status' => 409 ] );
+		}
+
+		$result = ( new SaleFulfillment( $this->licensing, purchases: new PurchaseLedger() ) )
+			->confirm_provider_checkout( $purchase, $sale, $reviewer_id );
+		if ( $result instanceof Exception ) {
+			return $result;
+		}
+
+		return $result['license'];
+	}
+
+	/**
+	 * Fulfill a checkout after a reviewer explicitly attests to payment.
+	 */
+	public function attest_provider_purchase( PurchaseRequest $request, int $reviewer_id, SaleEvent $sale, string $evidence ) : License|Exception {
+		$purchase = Purchase::get_by_id( $request->get_id() );
+		if ( null === $purchase || ! $purchase->can_confirm_provider_payment() ) {
+			return new Exception( 'purchase_not_confirmable', smliser__( 'This provider purchase cannot be confirmed here.' ), [ 'status' => 409 ] );
+		}
+
+		$result = ( new SaleFulfillment( $this->licensing, purchases: new PurchaseLedger() ) )
+			->attest_provider_checkout( $purchase, $sale, $reviewer_id, $evidence );
+		if ( $result instanceof Exception ) {
+			return $result;
+		}
+
+		return $result['license'];
 	}
 
 	/**

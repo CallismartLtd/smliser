@@ -34,6 +34,7 @@ use SmartLicenseServer\Monetization\LicensingService;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Monetization\PricingTier;
 use SmartLicenseServer\Monetization\Purchase;
+use SmartLicenseServer\Monetization\PurchaseDeletion;
 use SmartLicenseServer\Monetization\PurchaseEvent;
 use SmartLicenseServer\Monetization\Sales\LicenseDelivery;
 use SmartLicenseServer\Monetization\Sales\CheckoutRequest;
@@ -73,14 +74,16 @@ final class HostedCheckoutTest extends TestCase {
 		$id = str_repeat( 'a', 32 );
 		$hash = str_repeat( 'b', 64 );
 		$purchase = ( new Purchase() )->set_checkout_id( $id )->set_tier_id( 1 )->set_purchase_method( 'provider' )
-			->set_provider_id( 'example-pay' )->set_provider_reference( $id )->set_purchase_status( Purchase::STATUS_PENDING );
+			->set_provider_id( 'example-pay' )->set_provider_reference( $id )->set_buyer_email( 'buyer@example.test' )->set_purchase_status( Purchase::STATUS_PENDING );
 		$purchase->save();
 		PurchaseEvent::record( $purchase, 'checkout_browser_binding', body: $hash );
 		PurchaseEvent::record( $purchase, 'hosted_checkout_expected_payment', body: '1250|USD' );
 		$issued = null;
 		$license = ( new License() )->set_id( 10 )->set_tier_id( 1 );
 		$licensing = $this->createMock( LicensingService::class );
-		$licensing->method( 'find_by_reference' )->willReturnCallback( static function () use ( &$issued ) { return $issued; } );
+		$licensing->method( 'find_by_reference' )->willReturnCallback( static function ( string $provider, string $reference ) use ( &$issued, $id ) {
+			return $reference === $id ? $issued : null;
+		} );
 		$licensing->expects( $this->once() )->method( 'issue' )->willReturnCallback( static function () use ( &$issued, $license ) { return $issued = $license; } );
 		$fulfillment = new class( $licensing ) extends SaleFulfillment {
 			protected function fire( SaleEvent $sale, License $license, string $outcome ) : void {}
@@ -97,9 +100,346 @@ final class HostedCheckoutTest extends TestCase {
 		$result = $fulfillment->process_verified_checkout( $sale, $purchase->get_id(), $hash );
 		$this->assertIsArray( $result, $result instanceof Exception ? $result->get_error_message() : '' );
 		$this->assertSame( Purchase::STATUS_FULFILLED, Purchase::get_by_checkout_id( $id )?->get_status() );
-		$this->assertSame( 'unchanged', $fulfillment->process_verified_checkout( $sale, $purchase->get_id(), $hash )['outcome'] );
+		$second_checkout = ( new Purchase() )->set_checkout_id( str_repeat( 'd', 32 ) )->set_tier_id( 1 )
+			->set_purchase_method( 'provider' )->set_provider_id( 'example-pay' )
+			->set_provider_reference( 'different-reference' )->set_purchase_status( Purchase::STATUS_PENDING );
+		$second_checkout->save();
+		$collision = $fulfillment->process( SaleEvent::purchased(
+			'example-pay',
+			$id,
+			1,
+			'other@example.test',
+			checkout_id: $second_checkout->get_checkout_id()
+		) );
+		$this->assertInstanceOf( Exception::class, $collision );
+		$this->assertSame( 0, Purchase::get_by_checkout_id( $second_checkout->get_checkout_id() )?->get_license_id() );
+		$db->exec( "INSERT INTO hosted_lock_licenses VALUES (10, 1, 'example-pay')" );
+		$changed_reference = SaleEvent::purchased( 'example-pay', 'alternate-provider-reference', 1, 'buyer@example.test', event_id: 'event-2', checkout_id: $id );
+		$changed = $fulfillment->process( $changed_reference );
+		$this->assertIsArray( $changed, $changed instanceof Exception ? $changed->get_error_message() : '' );
+		$this->assertSame( 'unchanged', $changed['outcome'] );
+		$this->assertSame( 10, Purchase::get_by_checkout_id( $id )?->get_license_id() );
+		$this->assertSame( $purchase->get_id(), Purchase::get_by_provider_reference( 'example-pay', 'alternate-provider-reference' )?->get_id() );
+		$repeat = $fulfillment->process_verified_checkout( $sale, $purchase->get_id(), $hash );
+		$this->assertIsArray( $repeat, $repeat instanceof Exception ? $repeat->get_error_message() : '' );
+		$this->assertSame( 'unchanged', $repeat['outcome'] );
 		$db->exec( 'DELETE FROM hosted_lock_purchases WHERE id = ' . $purchase->get_id() );
 		$this->assertInstanceOf( Exception::class, $fulfillment->process_verified_checkout( $sale, $purchase->get_id(), $hash ) );
+	}
+
+	#[RunInSeparateProcess]
+	public function test_guest_buyer_details_require_the_checkout_browser_and_stop_after_fulfillment() : void {
+		defined( 'APP_DEBUG' ) || define( 'APP_DEBUG', false );
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/database-functions.php';
+		SchemaRegistry::instance()->set_prefix( 'buyer_details_' );
+		$db = new Database( new SqliteAdapter( new DBConfigDTO( [ 'driver' => 'sqlite', 'dbname' => ':memory:' ] ) ) );
+		$db->exec( 'CREATE TABLE buyer_details_apps (id INTEGER PRIMARY KEY, name TEXT)' );
+		$db->exec( 'CREATE TABLE buyer_details_monetization (id INTEGER PRIMARY KEY, app_id INTEGER)' );
+		$db->exec( 'CREATE TABLE buyer_details_pricing_tiers (id INTEGER PRIMARY KEY, monetization_id INTEGER, name TEXT)' );
+		$db->exec( 'CREATE TABLE buyer_details_licenses (id INTEGER PRIMARY KEY, tier_id INTEGER, provider_id TEXT)' );
+		( new CreatePurchaseLedger( $db ) )->up();
+		DataStore::set_database( $db );
+		( new \ReflectionClass( DataStore::class ) )->getProperty( 'cache' )->setValue( null, new Cache( new RuntimeCacheAdapter(), prefix: 'buyer-details' ) );
+
+		$checkout_id = str_repeat( 'e', 32 );
+		$browser_hash = str_repeat( 'f', 64 );
+		$purchase = ( new Purchase() )->set_checkout_id( $checkout_id )->set_tier_id( 1 )
+			->set_purchase_method( 'provider' )->set_provider_id( 'flutterwave' )
+			->set_purchase_status( Purchase::STATUS_PENDING );
+		$purchase->save();
+		PurchaseEvent::record( $purchase, 'checkout_browser_binding', body: $browser_hash );
+		$ledger = new PurchaseLedger();
+
+		$wrong_browser = $ledger->update_buyer_details( $purchase, str_repeat( 'a', 64 ), 'Buyer', 'buyer@example.test' );
+		$this->assertInstanceOf( Exception::class, $wrong_browser );
+		$this->assertSame( '', Purchase::get_by_id( $purchase->get_id() )?->get_buyer_email() );
+
+		$saved = $ledger->update_buyer_details( $purchase, $browser_hash, 'Buyer', 'buyer@example.test' );
+		$this->assertInstanceOf( Purchase::class, $saved );
+		$this->assertSame( 'buyer@example.test', Purchase::get_by_id( $purchase->get_id() )?->get_buyer_email() );
+
+		Purchase::get_by_id( $purchase->get_id() )->set_purchase_status( Purchase::STATUS_FULFILLED )->set_license_id( 99 )->save();
+		$after_fulfillment = $ledger->update_buyer_details( $purchase, $browser_hash, 'Changed', 'changed@example.test' );
+		$this->assertInstanceOf( Exception::class, $after_fulfillment );
+		$this->assertSame( 'buyer@example.test', Purchase::get_by_id( $purchase->get_id() )?->get_buyer_email() );
+	}
+
+	#[RunInSeparateProcess]
+	public function test_admin_confirmation_audits_unique_transaction_and_deduplicates_reference_changes() : void {
+		defined( 'APP_DEBUG' ) || define( 'APP_DEBUG', false );
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/database-functions.php';
+		SchemaRegistry::instance()->set_prefix( 'admin_confirm_' );
+		$db = new Database( new SqliteAdapter( new DBConfigDTO( [ 'driver' => 'sqlite', 'dbname' => ':memory:' ] ) ) );
+		$db->exec( 'CREATE TABLE admin_confirm_apps (id INTEGER PRIMARY KEY, name TEXT)' );
+		$db->exec( 'CREATE TABLE admin_confirm_monetization (id INTEGER PRIMARY KEY, app_id INTEGER)' );
+		$db->exec( 'CREATE TABLE admin_confirm_pricing_tiers (id INTEGER PRIMARY KEY, monetization_id INTEGER, name TEXT)' );
+		$db->exec( 'CREATE TABLE admin_confirm_licenses (id INTEGER PRIMARY KEY, tier_id INTEGER, provider_id TEXT, external_ref TEXT)' );
+		$db->exec( "INSERT INTO admin_confirm_pricing_tiers VALUES (1, 0, 'Tier')" );
+		( new CreatePurchaseLedger( $db ) )->up();
+		DataStore::set_database( $db );
+		( new \ReflectionClass( DataStore::class ) )->getProperty( 'cache' )->setValue( null, new Cache( new RuntimeCacheAdapter(), prefix: 'admin-confirm' ) );
+
+		$purchase = ( new Purchase() )->set_checkout_id( 'checkout-admin-1' )->set_tier_id( 1 )
+			->set_purchase_method( 'provider' )->set_provider_id( 'flutterwave' )
+			->set_provider_reference( 'tx-ref-1' )->set_buyer_email( 'buyer@example.test' )->set_buyer_name( 'Checkout Buyer' )
+			->set_purchase_status( Purchase::STATUS_PENDING );
+		$purchase->save();
+		$license = ( new License() )->set_id( 20 )->set_tier_id( 1 );
+		$licensing = $this->createMock( LicensingService::class );
+		$licensing->method( 'find_by_reference' )->willReturn( null );
+		$licensing->expects( $this->once() )->method( 'issue' )
+			->with( $this->isInstanceOf( PricingTier::class ), 'buyer@example.test', 'Checkout Buyer', 'flutterwave', 'tx-ref-1' )
+			->willReturn( $license );
+		$fulfillment = new class( $licensing, purchases: new PurchaseLedger() ) extends SaleFulfillment {
+			protected function persist( License $license ) : true|Exception {
+				return true;
+			}
+			protected function fire( SaleEvent $sale, License $license, string $outcome ) : void {}
+		};
+
+		$verified_sale = SaleEvent::purchased(
+			'flutterwave',
+			'tx-ref-1',
+			1,
+			'payer@example.test',
+			event_id: 'txn-100',
+			checkout_id: 'checkout-admin-1',
+			amount_minor: 1250,
+			currency: 'USD'
+		);
+		$confirmed = $fulfillment->confirm_provider_checkout( $purchase, $verified_sale, 7 );
+		$this->assertIsArray( $confirmed, $confirmed instanceof Exception ? $confirmed->get_error_message() : '' );
+		$current = Purchase::get_by_checkout_id( 'checkout-admin-1' );
+		$this->assertSame( Purchase::STATUS_FULFILLED, $current?->get_status() );
+		$this->assertSame( 20, $current?->get_license_id() );
+		$this->assertTrue( PurchaseEvent::provider_event_exists( 'flutterwave', 'txn-100' ) );
+		$admin_event = array_values( array_filter(
+			PurchaseEvent::get_for_purchase( $purchase->get_id() ),
+			static fn ( PurchaseEvent $event ) : bool => 'Provider payment verified by administrator' === $event->get_label()
+		) )[0] ?? null;
+		$this->assertInstanceOf( PurchaseEvent::class, $admin_event );
+		$this->assertSame( 7, $admin_event->get_author_id() );
+		$this->assertStringContainsString( '"provider_event_id":"txn-100"', $admin_event->get_body() );
+
+		$db->exec( "INSERT INTO admin_confirm_licenses VALUES (20, 1, 'flutterwave', 'tx-ref-1')" );
+		$later = $fulfillment->process( SaleEvent::purchased( 'flutterwave', 'new-provider-reference', 1, 'buyer@example.test', checkout_id: 'checkout-admin-1' ) );
+		$this->assertIsArray( $later, $later instanceof Exception ? $later->get_error_message() : '' );
+		$this->assertSame( 'unchanged', $later['outcome'] );
+		$this->assertSame( $purchase->get_id(), Purchase::get_by_provider_reference( 'flutterwave', 'new-provider-reference' )?->get_id() );
+
+		$duplicate = ( new Purchase() )->set_checkout_id( 'checkout-admin-2' )->set_tier_id( 1 )
+			->set_purchase_method( 'provider' )->set_provider_id( 'flutterwave' )
+			->set_purchase_status( Purchase::STATUS_PENDING );
+		$duplicate->save();
+		$duplicate_sale = SaleEvent::purchased(
+			'flutterwave',
+			'tx-ref-2',
+			1,
+			'buyer@example.test',
+			event_id: 'txn-100',
+			checkout_id: 'checkout-admin-2',
+			amount_minor: 1250,
+			currency: 'USD'
+		);
+		$rejected = $fulfillment->confirm_provider_checkout( $duplicate, $duplicate_sale, 7 );
+		$this->assertInstanceOf( Exception::class, $rejected );
+		$this->assertSame( 'provider_event_already_recorded', $rejected->get_error_code() );
+		$this->assertSame( Purchase::STATUS_PENDING, Purchase::get_by_checkout_id( 'checkout-admin-2' )?->get_status() );
+	}
+
+	#[RunInSeparateProcess]
+	public function test_admin_attestation_issues_once_and_records_reviewer_evidence() : void {
+		defined( 'APP_DEBUG' ) || define( 'APP_DEBUG', false );
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/database-functions.php';
+		SchemaRegistry::instance()->set_prefix( 'admin_attest_' );
+		$db = new Database( new SqliteAdapter( new DBConfigDTO( [ 'driver' => 'sqlite', 'dbname' => ':memory:' ] ) ) );
+		$db->exec( 'CREATE TABLE admin_attest_apps (id INTEGER PRIMARY KEY, name TEXT)' );
+		$db->exec( 'CREATE TABLE admin_attest_monetization (id INTEGER PRIMARY KEY, app_id INTEGER)' );
+		$db->exec( 'CREATE TABLE admin_attest_pricing_tiers (id INTEGER PRIMARY KEY, monetization_id INTEGER, name TEXT)' );
+		$db->exec( 'CREATE TABLE admin_attest_licenses (id INTEGER PRIMARY KEY, tier_id INTEGER, provider_id TEXT, external_ref TEXT)' );
+		$db->exec( "INSERT INTO admin_attest_pricing_tiers VALUES (1, 0, 'Tier')" );
+		( new CreatePurchaseLedger( $db ) )->up();
+		DataStore::set_database( $db );
+		( new \ReflectionClass( DataStore::class ) )->getProperty( 'cache' )->setValue( null, new Cache( new RuntimeCacheAdapter(), prefix: 'admin-attest' ) );
+
+		$purchase = ( new Purchase() )->set_checkout_id( 'checkout-attest-1' )->set_tier_id( 1 )
+			->set_purchase_method( 'provider' )->set_provider_id( 'flutterwave' )
+			->set_provider_reference( 'saved-tx-ref' )
+			->set_purchase_status( Purchase::STATUS_PENDING );
+		$purchase->save();
+		$license = ( new License() )->set_id( 21 )->set_tier_id( 1 );
+		$licensing = $this->createMock( LicensingService::class );
+		$licensing->method( 'find_by_reference' )->willReturn( null );
+		$licensing->expects( $this->once() )->method( 'issue' )->willReturn( $license );
+		$fulfillment = new class( $licensing, purchases: new PurchaseLedger() ) extends SaleFulfillment {
+			protected function persist( License $license ) : true|Exception {
+				return true;
+			}
+			protected function fire( SaleEvent $sale, License $license, string $outcome ) : void {}
+		};
+		$sale = SaleEvent::purchased(
+			'flutterwave',
+			'saved-tx-ref',
+			1,
+			'recovered@example.test',
+			checkout_id: 'checkout-attest-1',
+			amount_minor: 1250,
+			currency: 'USD'
+		);
+		$evidence = 'Confirmed settlement in the provider dashboard.';
+
+		$confirmed = $fulfillment->attest_provider_checkout( $purchase, $sale, 7, $evidence );
+
+		$this->assertIsArray( $confirmed, $confirmed instanceof Exception ? $confirmed->get_error_message() : '' );
+		$current = Purchase::get_by_checkout_id( 'checkout-attest-1' );
+		$this->assertSame( Purchase::STATUS_FULFILLED, $current?->get_status() );
+		$this->assertSame( 21, $current?->get_license_id() );
+		$this->assertSame( 'recovered@example.test', $current?->get_buyer_email() );
+		$admin_event = array_values( array_filter(
+			PurchaseEvent::get_for_purchase( $purchase->get_id() ),
+			static fn ( PurchaseEvent $event ) : bool => 'Payment attested by administrator' === $event->get_label()
+		) )[0] ?? null;
+		$this->assertInstanceOf( PurchaseEvent::class, $admin_event );
+		$this->assertSame( 7, $admin_event->get_author_id() );
+		$this->assertSame( $evidence, $admin_event->get_body() );
+		$metadata = $db->get_var(
+			"SELECT metadata FROM admin_attest_purchase_events WHERE event_type = 'admin_payment_attested' AND purchase_id = ?",
+			[ $purchase->get_id() ]
+		);
+		$this->assertStringContainsString( '"attestation_evidence":"Confirmed settlement', (string) $metadata );
+
+		$duplicate = $fulfillment->attest_provider_checkout( $current, $sale, 7, $evidence );
+		$this->assertInstanceOf( Exception::class, $duplicate );
+		$this->assertSame( Purchase::STATUS_FULFILLED, Purchase::get_by_checkout_id( 'checkout-attest-1' )?->get_status() );
+	}
+
+	#[RunInSeparateProcess]
+	public function test_checkout_buyer_details_override_provider_identity_and_missing_email_fails_closed() : void {
+		defined( 'APP_DEBUG' ) || define( 'APP_DEBUG', false );
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/database-functions.php';
+		SchemaRegistry::instance()->set_prefix( 'buyer_identity_' );
+		$db = new Database( new SqliteAdapter( new DBConfigDTO( [ 'driver' => 'sqlite', 'dbname' => ':memory:' ] ) ) );
+		$db->exec( 'CREATE TABLE buyer_identity_apps (id INTEGER PRIMARY KEY, name TEXT)' );
+		$db->exec( 'CREATE TABLE buyer_identity_monetization (id INTEGER PRIMARY KEY, app_id INTEGER)' );
+		$db->exec( 'CREATE TABLE buyer_identity_pricing_tiers (id INTEGER PRIMARY KEY, monetization_id INTEGER, name TEXT)' );
+		$db->exec( 'CREATE TABLE buyer_identity_licenses (id INTEGER PRIMARY KEY, tier_id INTEGER, provider_id TEXT, external_ref TEXT)' );
+		$db->exec( "INSERT INTO buyer_identity_pricing_tiers VALUES (1, 0, 'Tier')" );
+		( new CreatePurchaseLedger( $db ) )->up();
+		DataStore::set_database( $db );
+		DataStore::set_cache( new Cache( new RuntimeCacheAdapter(), prefix: 'buyer-identity' ) );
+
+		$first = ( new Purchase() )->set_checkout_id( 'buyer-checkout' )->set_tier_id( 1 )
+			->set_purchase_method( 'provider' )->set_provider_id( 'example' )->set_provider_reference( 'buyer-ref' )
+			->set_buyer_email( 'checkout@example.test' )->set_buyer_name( 'Checkout Buyer' )->set_purchase_status( Purchase::STATUS_PENDING );
+		$first->save();
+		$second = ( new Purchase() )->set_checkout_id( 'reference-checkout' )->set_tier_id( 1 )
+			->set_purchase_method( 'provider' )->set_provider_id( 'example' )->set_provider_reference( 'reference-only' )
+			->set_buyer_email( 'second@example.test' )->set_buyer_name( 'Second Buyer' )->set_purchase_status( Purchase::STATUS_PENDING );
+		$second->save();
+		$missing = ( new Purchase() )->set_checkout_id( 'missing-checkout' )->set_tier_id( 1 )
+			->set_purchase_method( 'provider' )->set_provider_id( 'example' )->set_provider_reference( 'missing-ref' )
+			->set_purchase_status( Purchase::STATUS_PENDING );
+		$missing->save();
+
+		$licensing = $this->createMock( LicensingService::class );
+		$licensing->method( 'find_by_reference' )->willReturn( null );
+		$issued = [];
+		$licensing->expects( $this->exactly( 2 ) )->method( 'issue' )
+			->willReturnCallback( static function ( PricingTier $tier, string $email, string $name, string $provider, string $reference ) use ( &$issued ) : License {
+				$issued[] = [ $email, $name ];
+				return ( new License() )->set_id( count( $issued ) )->set_tier_id( $tier->get_id() )->set_licensee_email( $email )->set_licensee_fullname( $name );
+			} );
+		$fulfillment = new class( $licensing, purchases: new PurchaseLedger() ) extends SaleFulfillment {
+			protected function fire( SaleEvent $sale, License $license, string $outcome ) : void {}
+		};
+		$result = $fulfillment->process( SaleEvent::purchased( 'example', 'buyer-ref', 1, 'payer@example.test', 'Provider Name', checkout_id: 'buyer-checkout' ) );
+		$this->assertIsArray( $result );
+		$this->assertSame( 'checkout@example.test', $result['license']->get_licensee_email() );
+		$result = $fulfillment->process( SaleEvent::purchased( 'example', 'reference-only', 1, 'payer@example.test', 'Provider Name' ) );
+		$this->assertIsArray( $result );
+		$this->assertSame( [
+			[ 'checkout@example.test', 'Checkout Buyer' ],
+			[ 'second@example.test', 'Second Buyer' ],
+		], $issued );
+		$rejected = $fulfillment->process( SaleEvent::purchased( 'example', 'missing-ref', 1, 'payer@example.test', checkout_id: 'missing-checkout' ) );
+		$this->assertInstanceOf( Exception::class, $rejected );
+		$this->assertSame( 'missing_email', $rejected->get_error_code() );
+		$this->assertSame( 0, Purchase::get_by_id( $missing->get_id() )?->get_license_id() );
+
+		$urls = $this->createStub( URLManager::class );
+		$delivery = new LicenseDelivery( $urls );
+		$wrong = ( new License() )->set_id( 1 )->set_licensee_email( 'payer@example.test' );
+		$blocked = $delivery->prepare( $wrong );
+		$this->assertInstanceOf( Exception::class, $blocked );
+		$this->assertSame( 'license_delivery_mismatch', $blocked->get_error_code() );
+		$correct = $this->createStub( License::class );
+		$correct->method( 'get_id' )->willReturn( 1 );
+		$correct->method( 'get_licensee_email' )->willReturn( 'CHECKOUT@example.test' );
+		$correct->method( 'get_app' )->willReturn( null );
+		$this->assertSame( 'license_app_missing', $delivery->prepare( $correct )->get_error_code() );
+
+		$legacy = ( new License() )->set_id( 3 )->set_tier_id( 1 )->set_licensee_email( 'payer@example.test' );
+		$recorded = ( new PurchaseLedger() )->record_sale(
+			SaleEvent::purchased( 'example', 'missing-ref', 1, 'payer@example.test', checkout_id: 'missing-checkout' ),
+			$legacy,
+			Purchase::STATUS_FULFILLED
+		);
+		$this->assertInstanceOf( Purchase::class, $recorded );
+		$this->assertSame( '', $recorded->get_buyer_email(), 'An old license cannot fill in missing checkout details.' );
+		$this->assertSame( 'license_delivery_mismatch', $delivery->prepare( $legacy )->get_error_code() );
+	}
+
+	#[RunInSeparateProcess]
+	public function test_deleted_purchase_alias_still_routes_later_renewal_and_refund_to_license() : void {
+		defined( 'APP_DEBUG' ) || define( 'APP_DEBUG', false );
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/database-functions.php';
+		SchemaRegistry::instance()->set_prefix( 'deleted_alias_' );
+		$db = new Database( new SqliteAdapter( new DBConfigDTO( [ 'driver' => 'sqlite', 'dbname' => ':memory:' ] ) ) );
+		$db->exec( 'CREATE TABLE deleted_alias_apps (id INTEGER PRIMARY KEY, name TEXT)' );
+		$db->exec( 'CREATE TABLE deleted_alias_monetization (id INTEGER PRIMARY KEY, app_id INTEGER)' );
+		$db->exec( 'CREATE TABLE deleted_alias_pricing_tiers (id INTEGER PRIMARY KEY, monetization_id INTEGER, name TEXT)' );
+		$db->exec( 'CREATE TABLE deleted_alias_licenses (id INTEGER PRIMARY KEY, tier_id INTEGER, provider_id TEXT, external_ref TEXT, status TEXT)' );
+		$db->exec( 'CREATE TABLE deleted_alias_license_meta (id INTEGER PRIMARY KEY, license_id INTEGER, meta_key TEXT, meta_value TEXT)' );
+		$db->exec( "INSERT INTO deleted_alias_pricing_tiers VALUES (1, 0, 'Tier')" );
+		( new CreatePurchaseLedger( $db ) )->up();
+		DataStore::set_database( $db );
+		( new \ReflectionClass( DataStore::class ) )->getProperty( 'cache' )->setValue( null, new Cache( new RuntimeCacheAdapter(), prefix: 'deleted-alias' ) );
+		$purchase = ( new Purchase() )->set_checkout_id( 'deleted-checkout' )->set_tier_id( 1 )
+			->set_purchase_method( 'provider' )->set_provider_id( 'flutterwave' )
+			->set_provider_reference( 'stable-license-reference' )->set_license_id( 50 )
+			->set_purchase_status( Purchase::STATUS_FULFILLED );
+		$purchase->save();
+		$db->exec( "INSERT INTO deleted_alias_licenses VALUES (50, 1, 'flutterwave', 'stable-license-reference', 'active')" );
+		PurchaseEvent::record( $purchase, 'sale_reference', body: 'provider-alias' );
+
+		$this->assertTrue( Purchase::get_by_id( $purchase->get_id() )?->delete() ?? false );
+		$this->assertSame( 50, PurchaseDeletion::license_id_for_reference( 'flutterwave', 'provider-alias' ) );
+
+		$license = License::get_by_id( 50 );
+		$this->assertNotNull( $license );
+		$licensing = $this->createMock( LicensingService::class );
+		$licensing->method( 'find_by_reference' )->willReturn( null );
+		$licensing->expects( $this->once() )->method( 'extend' )->willReturn( true );
+		$licensing->expects( $this->once() )->method( 'set_status' )->willReturn( true );
+		$fulfillment = new class( $licensing, purchases: new PurchaseLedger() ) extends SaleFulfillment {
+			protected function persist( License $license ) : true|Exception {
+				return true;
+			}
+			protected function fire( SaleEvent $sale, License $license, string $outcome ) : void {}
+		};
+
+		$renewed = $fulfillment->process( SaleEvent::renewed(
+			'flutterwave',
+			'provider-alias',
+			new \DateTimeImmutable( '+1 year', new \DateTimeZone( 'UTC' ) ),
+			'renewal-1'
+		) );
+		$refunded = $fulfillment->process( SaleEvent::refunded( 'flutterwave', 'provider-alias', 'refund-1' ) );
+
+		$this->assertIsArray( $renewed, $renewed instanceof Exception ? $renewed->get_error_message() : '' );
+		$this->assertIsArray( $refunded, $refunded instanceof Exception ? $refunded->get_error_message() : '' );
+		$this->assertSame( 50, $renewed['license']->get_id() );
+		$this->assertSame( 50, $refunded['license']->get_id() );
 	}
 
 	#[RunInSeparateProcess]
@@ -127,7 +467,7 @@ final class HostedCheckoutTest extends TestCase {
 		$cookie = $_COOKIE['hosted-csrf'];
 		$id = str_repeat( 'a', 32 );
 		$purchase = ( new Purchase() )->set_checkout_id( $id )->set_tier_id( 1 )->set_purchase_method( 'provider' )
-			->set_provider_id( 'example-pay' )->set_provider_reference( $id )->set_purchase_status( Purchase::STATUS_PENDING );
+			->set_provider_id( 'example-pay' )->set_provider_reference( $id )->set_buyer_email( 'buyer@example.test' )->set_purchase_status( Purchase::STATUS_PENDING );
 		$purchase->save();
 		PurchaseEvent::record( $purchase, 'checkout_browser_binding', body: $hash );
 		PurchaseEvent::record( $purchase, 'hosted_checkout_expected_payment', body: '1250|USD' );
@@ -137,7 +477,7 @@ final class HostedCheckoutTest extends TestCase {
 		$url_adapter->method( 'assets_url' )->willReturn( new URL( 'https://example.test/asset.js' ) );
 		$url_adapter->method( 'repository_url' )->willReturn( new URL( 'https://example.test/repository' ) );
 		$url_adapter->method( 'document_download_url' )->willReturn( new URL( 'https://example.test/license' ) );
-		$url_adapter->method( 'login_url' )->willReturnCallback( static fn ( string $path = '', array $query = [] ) : URL => new URL( 'https://example.test/signup' . ( $query ? '?email=buyer%40example.test' : '' ) ) );
+		$url_adapter->method( 'login_url' )->willReturnCallback( static fn ( string $path = '', array $query = [] ) : URL => new URL( 'https://example.test/signup' . ( $query ? '?' . http_build_query( $query ) : '' ) ) );
 		$urls = new URLManager( $url_adapter );
 		$state = 'pending';
 		$api_tier = 1;
@@ -259,6 +599,7 @@ final class HostedCheckoutTest extends TestCase {
 		$license = $this->createStub( License::class );
 		$license->method( 'get_app' )->willReturn( $app );
 		$license->method( 'get_id' )->willReturn( 7 );
+		$license->method( 'get_tier_id' )->willReturn( 1 );
 		$license->method( 'get_licensee_email' )->willReturn( 'buyer@example.test' );
 		$license->method( 'to_document' )->willReturn( 'document' );
 		$issued = [];
@@ -285,6 +626,10 @@ final class HostedCheckoutTest extends TestCase {
 				return $this->tier;
 			}
 			protected function record_purchase( SaleEvent $sale, License $license ) : true|Exception {
+				$purchase = Purchase::get_by_checkout_id( $sale->checkout_id );
+				if ( $purchase ) {
+					$purchase->set_license_id( $license->get_id() )->set_purchase_status( Purchase::STATUS_FULFILLED )->save();
+				}
 				return true;
 			}
 			protected function fire( SaleEvent $sale, License $license, string $outcome ) : void {}
@@ -365,8 +710,11 @@ final class HostedCheckoutTest extends TestCase {
 		$this->assertSame( 'https://example.test/license', $success->get_body()['license_document_url'] );
 		$this->assertStringContainsString( '/signup', $success->get_body()['account_signup_url'] );
 		$this->assertStringNotContainsString( 'buyer', $success->get_body()['account_signup_url'] );
+		$this->assertStringContainsString( 'email=buyer%40example.test', ( new LicenseDelivery( $urls ) )->prepare( $license )['account_signup_url'] );
 		$this->assertSame( 'no-store, private', $success->get_header( 'Cache-Control' ) );
-		$this->assertSame( 'unchanged', $fulfillment->process( $event )['outcome'] );
+		$repeat_sale = $fulfillment->process( $event );
+		$this->assertIsArray( $repeat_sale, $repeat_sale instanceof Exception ? $repeat_sale->get_error_code() . ': ' . $repeat_sale->get_error_message() : '' );
+		$this->assertSame( 'unchanged', $repeat_sale['outcome'] );
 		$this->assertTrue( $middleware->handle( $request( $token ), $next )->get_body()['success'] );
 		$purchase->set_purchase_status( Purchase::STATUS_FULFILLED )->save();
 		$state = 'pending';
@@ -387,7 +735,7 @@ final class HostedCheckoutTest extends TestCase {
 		$id = str_repeat( 'd', 32 );
 		$signed_hash = hash( 'sha256', $csrf->token( 'checkout-browser' ) );
 		$purchase = ( new Purchase() )->set_checkout_id( $id )->set_tier_id( 1 )->set_purchase_method( 'provider' )
-			->set_provider_id( 'example-pay' )->set_provider_reference( $id )->set_user_id( 7 )->set_purchase_status( Purchase::STATUS_PENDING );
+			->set_provider_id( 'example-pay' )->set_provider_reference( $id )->set_user_id( 7 )->set_buyer_email( 'buyer@example.test' )->set_purchase_status( Purchase::STATUS_PENDING );
 		$purchase->save();
 		PurchaseEvent::record( $purchase, 'checkout_browser_binding', body: $signed_hash );
 		PurchaseEvent::record( $purchase, 'hosted_checkout_expected_payment', body: '1250|USD' );

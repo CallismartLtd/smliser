@@ -191,7 +191,37 @@ final class Purchase extends PurchaseRequest {
 			->limit( 1 );
 		$data = static::$DB->get_row( $sql->build(), $sql->get_bindings() );
 
-		return $data ? static::from_array( $data ) : null;
+		if ( $data ) {
+			return static::from_array( $data );
+		}
+
+		$alias = static::query()->select( 'purchase_id' )->from( TableName::PURCHASE_EVENTS->table() )
+			->where( 'provider_id', '=', $provider_id )
+			->where( 'event_type', '=', 'sale_reference' )
+			->where( 'body', '=', $reference )
+			->order_by( 'id', 'DESC' )->limit( 1 );
+		$purchase_id = (int) static::$DB->get_var( $alias->build(), $alias->get_bindings() );
+
+		return $purchase_id > 0 ? static::get_by_id( $purchase_id ) : null;
+	}
+
+	/**
+	 * Check every retained purchase before delivering its linked license.
+	 */
+	public static function license_buyer_matches( License $license ) : bool {
+		$sql = static::query()->select( 'buyer_email' )->from( TableName::PURCHASES->table() )
+			->where( 'license_id', '=', $license->get_id() );
+		$rows = static::$DB->get_results( $sql->build(), $sql->get_bindings() );
+		if ( static::$DB->get_last_error() ) {
+			throw new DatabaseException( 'purchase_lookup_failed', static::$DB->get_last_error() );
+		}
+		foreach ( $rows as $row ) {
+			$email = (string) ( $row['buyer_email'] ?? '' );
+			if ( '' === $email || 0 !== strcasecmp( trim( $email ), trim( $license->get_licensee_email() ) ) ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	public function is_bound_to_browser( string $browser_hash ) : bool {
@@ -235,7 +265,7 @@ final class Purchase extends PurchaseRequest {
 		}
 		$sql = static::query()->select( 'id' )->from( TableName::PURCHASE_EVENTS->table() )
 			->where( 'purchase_id', '=', $this->get_id() )
-			->where( 'event_type', '=', 'checkout_provider_reference' )
+			->where_in( 'event_type', [ 'checkout_provider_reference', 'sale_reference' ] )
 			->where( 'body', '=', $reference )->limit( 1 );
 		$id = static::$DB->get_var( $sql->build(), $sql->get_bindings() );
 		if ( static::$DB->get_last_error() ) {

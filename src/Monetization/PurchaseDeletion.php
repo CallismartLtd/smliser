@@ -243,13 +243,13 @@ final class PurchaseDeletion extends DataStore {
 		return self::has_retry_guard( 'browser', $tier_id, $browser_hash );
 	}
 
-	public static function record( string $provider, string $kind, string $value ) : void {
+	public static function record( string $provider, string $kind, string $value, int $license_id = 0 ) : void {
 		if ( '' === $provider || '' === $value ) {
 			return;
 		}
 
 		$key = self::key( $kind, $value );
-		$query = static::query()->select( 'id', 'event_type' )->from( TableName::PURCHASE_EVENTS->table() )
+		$query = static::query()->select( 'id', 'event_type', 'metadata' )->from( TableName::PURCHASE_EVENTS->table() )
 			->where( 'provider_id', '=', $provider )->where( 'provider_event_id', '=', $key )->limit( 1 );
 		$existing = static::$DB->get_row( $query->build(), $query->get_bindings() );
 		if ( static::$DB->get_last_error() ) {
@@ -257,12 +257,42 @@ final class PurchaseDeletion extends DataStore {
 		}
 		if ( $existing ) {
 			if ( self::EVENT_TYPE === $existing['event_type'] ) {
+				$metadata = json_decode( (string) ( $existing['metadata'] ?? '' ), true );
+				if ( $license_id > 0 && (int) ( $metadata['license_id'] ?? 0 ) > 0 && (int) $metadata['license_id'] !== $license_id ) {
+					throw new DatabaseException( 'deletion_guard_exists', 'A provider reference is already linked to a different license.' );
+				}
+
 				return;
 			}
 			throw new DatabaseException( 'deletion_guard_exists', 'Purchase deletion guard already exists.' );
 		}
 
-		( new PurchaseEvent( 0, self::EVENT_TYPE, '', $provider, $key ) )->save();
+		( new PurchaseEvent( 0, self::EVENT_TYPE, '', $provider, $key, metadata: $license_id > 0 ? [ 'license_id' => $license_id ] : [] ) )->save();
+	}
+
+	/**
+	 * Resolve a retained lifecycle alias to the license that owned it before deletion.
+	 */
+	public static function license_id_for_reference( string $provider, string $reference ) : int {
+		if ( '' === $provider || '' === $reference ) {
+			return 0;
+		}
+
+		$query = static::query()->select( 'metadata' )->from( TableName::PURCHASE_EVENTS->table() )
+			->where( 'provider_id', '=', $provider )
+			->where( 'provider_event_id', '=', self::key( 'reference', $reference ) )
+			->where( 'event_type', '=', self::EVENT_TYPE )
+			->limit( 1 );
+		$metadata = static::$DB->get_var( $query->build(), $query->get_bindings() );
+
+		if ( static::$DB->get_last_error() ) {
+			throw new DatabaseException( 'deletion_guard_read_failed', static::$DB->get_last_error() );
+		}
+
+		$decoded = is_string( $metadata ) ? json_decode( $metadata, true ) : null;
+		$license_id = is_array( $decoded ) ? (int) ( $decoded['license_id'] ?? 0 ) : 0;
+
+		return max( 0, $license_id );
 	}
 
 	/**

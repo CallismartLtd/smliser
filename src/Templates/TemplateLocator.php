@@ -22,6 +22,8 @@ use SmartLicenseServer\Exceptions\EnvironmentBootstrapException;
 
 class TemplateLocator {
 
+	public function __construct( private ?SlotManager $slots = null ) {}
+
 	/**
 	 * Registered base paths, keyed by label.
 	 *
@@ -257,6 +259,16 @@ class TemplateLocator {
 		ob_start();
 		$this->render( $slug, $data );
 		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Print extension content at an explicitly declared admin template slot.
+	 *
+	 * @param array<string, mixed> $context
+	 */
+	public function slot( string $name, array $context = [] ) : void {
+		$this->slots ??= new SlotManager();
+		echo $this->slots->render( $name, $context ); // phpcs:ignore -- HTML supplied by trusted extensions.
 	}
 
 	/**

@@ -44,6 +44,20 @@ Verification uses the existing reference and does not reopen an abandoned
 Flutterwave modal or create another payment. If the result is still uncertain,
 the buyer should contact the seller rather than pay again.
 
+Administrators can also ask Flutterwave to verify an unresolved checkout from
+its saved reference; no transaction ID is entered. The extension paginates the
+provider's transaction listing, verifies every matching transaction directly,
+and only returns a purchase when exactly one successful payment matches the
+checkout, tier, amount and currency. The listing uses a bounded date range
+around the saved purchase date, as required by Flutterwave. Missing dates,
+pages or multiple successful transactions fail closed.
+
+For eligible one-time checkouts, administrators may instead use the separate
+attestation action after independently confirming settlement. It does not ask
+for provider transaction IDs, records the reviewer's evidence, and is not
+provider verification. Recurring purchases are excluded because their saved
+checkout record alone cannot establish the stable subscription mapping.
+
 The Flutterwave webhook is public and authenticated with the configured
 `verif-hash`. The extension also re-verifies completed transactions through
 the API. Webhooks are still needed for renewals, cancellations and refunds. A

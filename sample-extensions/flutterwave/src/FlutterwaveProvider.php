@@ -8,6 +8,8 @@ declare( strict_types = 1 );
 namespace SmliserFlutterwave;
 
 use Callismart\Http\HttpClient;
+use DateTimeImmutable;
+use DateTimeZone;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Core\URLManager;
@@ -16,6 +18,8 @@ use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\Monetization\PricingTier;
 use SmartLicenseServer\Monetization\Purchase;
+use SmartLicenseServer\Monetization\Providers\AdminPurchaseAttestationInterface;
+use SmartLicenseServer\Monetization\Providers\AdminPurchaseVerificationInterface;
 use SmartLicenseServer\Monetization\Providers\RecoverableInlineCheckoutProviderInterface;
 use SmartLicenseServer\Monetization\Providers\WebhookProviderInterface;
 use SmartLicenseServer\Monetization\Sales\CheckoutRequest;
@@ -29,10 +33,12 @@ use Throwable;
 /**
  * Sells one-time and recurring license tiers through Flutterwave.
  */
-final class FlutterwaveProvider implements RecoverableInlineCheckoutProviderInterface, WebhookProviderInterface {
+final class FlutterwaveProvider implements AdminPurchaseAttestationInterface, AdminPurchaseVerificationInterface, RecoverableInlineCheckoutProviderInterface, WebhookProviderInterface {
 
 	private const API_URL = 'https://api.flutterwave.com/v3';
 	private const REQUEST_TIMEOUT = 15;
+	private const TRANSACTION_PAGE_SIZE = 100;
+	private const TRANSACTION_MAX_PAGES = 100;
 
 	private string $secret_key  = '';
 	private string $public_key  = '';
@@ -265,6 +271,7 @@ final class FlutterwaveProvider implements RecoverableInlineCheckoutProviderInte
 				'title' => $request->tier->get_name(),
 			],
 			'callback_url'   => $this->urlmanager->url( 'flutterwave/checkout/complete' )->url(),
+			'buyer_details_url' => $this->urlmanager->url( sprintf( '%s/%d/buyer-details', \SmartLicenseServer\Monetization\Sales\SalesUrls::CHECKOUT_PATH, $request->tier->get_id() ) )->url(),
 			'checkout_id'    => $request->checkout_id,
 			'tier_id'        => $request->tier->get_id(),
 			'csrf_token'     => $this->csrf->token(),
@@ -289,7 +296,7 @@ final class FlutterwaveProvider implements RecoverableInlineCheckoutProviderInte
 				'flutterwave-checkout',
 				$this->urlmanager->url( 'flutterwave/checkout.js' ),
 				[ 'flutterwave-sdk', 'checkout-result' ],
-				'1.1.5'
+				'1.1.7'
 			);
 
 		return null;
@@ -379,7 +386,6 @@ final class FlutterwaveProvider implements RecoverableInlineCheckoutProviderInte
 	 * The browser data only identifies the transaction; the payment status,
 	 * metadata, amount, currency and licensee are read from Flutterwave's API.
 	 *
-	 * @param string $transaction_id
 	 * @param string $tx_ref
 	 * @return list<SaleEvent|CheckoutStatusEvent>|Exception
 	 */
@@ -397,6 +403,144 @@ final class FlutterwaveProvider implements RecoverableInlineCheckoutProviderInte
 			return $this->error( 'transaction_unconfirmed', smliser__( 'We could not confirm whether checkout started. Contact the seller before trying to pay again.' ), 503 );
 		}
 		return $this->verify_checkout( $id, $tx_ref );
+	}
+
+	/**
+	 * Verify an administrator-reviewed checkout using its saved Flutterwave reference.
+	 *
+	 * The transaction listing is paginated completely before any candidate is
+	 * trusted. Each matching transaction is then independently verified by ID.
+	 */
+	public function verify_admin_purchase( Purchase $purchase ) : SaleEvent|Exception {
+		$reference = $purchase->get_provider_reference();
+
+		if (
+			! $purchase->can_confirm_provider_payment()
+			|| self::get_id() !== $purchase->get_provider_id()
+			|| 1 !== preg_match( '/^smliser-[a-f0-9]{40}$/', $reference )
+			|| 1 !== preg_match( '/^[a-f0-9]{32}$/', $purchase->get_checkout_id() )
+		) {
+			return $this->admin_verification_error();
+		}
+
+		$date_range = $this->admin_transaction_date_range( $purchase );
+		if ( null === $date_range ) {
+			return $this->admin_verification_error();
+		}
+
+		$tier = $purchase->get_tier();
+
+		if ( null === $tier || self::get_id() !== $tier->get_provider_id() || ! $tier->is_active() || $tier->get_id() !== $purchase->get_tier_id() ) {
+			return $this->admin_verification_error();
+		}
+
+		$transaction_ids = $this->transaction_ids_for_reference( $reference, $date_range );
+
+		if ( $transaction_ids instanceof Exception || [] === $transaction_ids ) {
+			return $transaction_ids instanceof Exception ? $transaction_ids : $this->admin_verification_error();
+		}
+
+		$settled = [];
+
+		foreach ( $transaction_ids as $transaction_id ) {
+			$response = $this->api( 'GET', '/transactions/' . rawurlencode( $transaction_id ) . '/verify' );
+
+			if ( $response instanceof Exception ) {
+				return $this->admin_verification_error();
+			}
+
+			$transaction = $response['data'] ?? null;
+
+			if (
+				! is_array( $transaction )
+				|| $this->text( $transaction['id'] ?? '' ) !== $transaction_id
+				|| $this->text( $transaction['tx_ref'] ?? '' ) !== $reference
+			) {
+				return $this->admin_verification_error();
+			}
+
+			$status = strtolower( $this->text( $transaction['status'] ?? '' ) );
+
+			if ( 'successful' === $status ) {
+				$settled[] = $transaction;
+			} elseif ( ! in_array( $status, [ 'failed', 'pending', 'processing', 'reversed', 'cancelled', 'canceled' ], true ) ) {
+				return $this->admin_verification_error();
+			}
+		}
+
+		if ( 1 !== count( $settled ) ) {
+			return $this->admin_verification_error();
+		}
+
+		return $this->admin_sale_for_purchase( $settled[0], $purchase, $tier );
+	}
+
+	/**
+	 * Only one-time checkouts with a saved reference and buyer identity can be
+	 * safely attested without Flutterwave: subscription IDs are not recoverable
+	 * from the local checkout record alone.
+	 */
+	public function can_attest_admin_purchase( Purchase $purchase, string $buyer_email = '' ) : bool {
+		if (
+			! $purchase->can_confirm_provider_payment()
+			|| self::get_id() !== $purchase->get_provider_id()
+			|| 1 !== preg_match( '/^smliser-[a-f0-9]{40}$/', $purchase->get_provider_reference() )
+			|| 1 !== preg_match( '/^[a-f0-9]{32}$/', $purchase->get_checkout_id() )
+		) {
+			return false;
+		}
+
+		$tier = $purchase->get_tier();
+		$saved_email = strtolower( trim( $purchase->get_buyer_email() ) );
+		$email = '' !== $saved_email ? $saved_email : strtolower( trim( $buyer_email ) );
+		$amount = $tier ? $this->normalize_amount( $this->text( $tier->get_provider_data()['amount'] ?? '' ) ) : null;
+		$currency = $tier ? strtoupper( $this->text( $tier->get_provider_data()['currency'] ?? '' ) ) : '';
+
+		return null !== $tier
+			&& self::get_id() === $tier->get_provider_id()
+			&& $tier->is_active()
+			&& 'one_time' === ( $tier->get_provider_data()['payment_type'] ?? '' )
+			&& null !== $amount
+			&& 0 < $this->compare_amounts( $amount, '0' )
+			&& null !== $this->amount_to_minor( $amount )
+			&& 1 === preg_match( '/^[A-Z]{3}$/', $currency )
+			&& ( '' === $email || false !== filter_var( $email, FILTER_VALIDATE_EMAIL ) )
+			&& ( '' === $saved_email || '' === $buyer_email || hash_equals( $saved_email, strtolower( trim( $buyer_email ) ) ) );
+	}
+
+	/**
+	 * Build a purchase event from saved checkout facts after the administrator
+	 * attests they independently confirmed settlement.
+	 */
+	public function attest_admin_purchase( Purchase $purchase, string $buyer_email = '' ) : SaleEvent|Exception {
+		if ( ! $this->can_attest_admin_purchase( $purchase, $buyer_email ) ) {
+			return $this->error( 'purchase_not_confirmable', smliser__( 'This provider purchase cannot be confirmed here.' ), 409 );
+		}
+
+		$tier = $purchase->get_tier();
+		if ( null === $tier ) {
+			return $this->error( 'purchase_not_confirmable', smliser__( 'This provider purchase cannot be confirmed here.' ), 409 );
+		}
+
+		$data = $tier->get_provider_data();
+		$amount = $this->normalize_amount( $this->text( $data['amount'] ?? '' ) );
+		$currency = strtoupper( $this->text( $data['currency'] ?? '' ) );
+		$amount_minor = null === $amount ? null : $this->amount_to_minor( $amount );
+
+		if ( null === $amount_minor ) {
+			return $this->error( 'purchase_not_confirmable', smliser__( 'This provider purchase cannot be confirmed here.' ), 409 );
+		}
+
+		return SaleEvent::purchased(
+			self::get_id(),
+			$purchase->get_provider_reference(),
+			$tier->get_id(),
+			strtolower( trim( '' !== $purchase->get_buyer_email() ? $purchase->get_buyer_email() : $buyer_email ) ),
+			$purchase->get_buyer_name(),
+			checkout_id: $purchase->get_checkout_id(),
+			amount_minor: $amount_minor,
+			currency: $currency
+		);
 	}
 
 	public function verify_checkout( string $transaction_id, string $tx_ref ) : array|Exception {
@@ -760,6 +904,346 @@ final class FlutterwaveProvider implements RecoverableInlineCheckoutProviderInte
 		}
 
 		return [];
+	}
+
+	/**
+	 * Find every Flutterwave transaction associated with the saved checkout reference.
+	 *
+	 * Missing or inconsistent pagination metadata is not treated as a complete
+	 * result, because an unseen transaction could make the payment ambiguous.
+	 *
+	 * @return list<string>|Exception
+	 */
+	private function transaction_ids_for_reference( string $reference, array $date_range ) : array|Exception {
+		$transaction_ids = [];
+		$total_pages     = null;
+		$total_records   = null;
+		$page_size       = null;
+		$listed_records  = 0;
+
+		for ( $page = 1; $page <= self::TRANSACTION_MAX_PAGES; $page++ ) {
+			$response = $this->api( 'GET', '/transactions', [
+				'tx_ref'  => $reference,
+				'from'    => $date_range['from'],
+				'to'      => $date_range['to'],
+				'page'    => $page,
+				'perPage' => self::TRANSACTION_PAGE_SIZE,
+			] );
+
+			if ( $response instanceof Exception ) {
+				return $this->admin_verification_error();
+			}
+
+			$data = $response['data'] ?? null;
+			$meta = is_array( $response['meta'] ?? null ) ? $response['meta'] : [];
+			$page_info = $meta['page_info'] ?? null;
+
+			if ( ! is_array( $data ) || ! is_array( $page_info ) ) {
+				return $this->admin_verification_error();
+			}
+
+			$current_page = $this->positive_integer( $page_info['current_page'] ?? null );
+			$page_count   = $this->nonnegative_integer( $page_info['total_pages'] ?? null );
+			$reported_total = array_key_exists( 'total', $page_info ) ? $this->nonnegative_integer( $page_info['total'] ) : null;
+			$reported_page_size = array_key_exists( 'page_size', $page_info ) ? $this->positive_integer( $page_info['page_size'] ) : null;
+
+			if (
+				( array_key_exists( 'total', $page_info ) && null === $reported_total )
+				|| ( array_key_exists( 'page_size', $page_info ) && null === $reported_page_size )
+				|| ( null !== $total_records && $total_records !== $reported_total )
+				|| ( null !== $page_size && $page_size !== $reported_page_size )
+			) {
+				return $this->admin_verification_error();
+			}
+
+			$total_records ??= $reported_total;
+			$page_size ??= $reported_page_size;
+
+			if ( null === $page_count ) {
+				if ( null === $total_records || null === $page_size ) {
+					return $this->admin_verification_error();
+				}
+
+				$page_count = (int) ceil( $total_records / $page_size );
+			}
+
+			if (
+				( 0 === $page_count && ( 1 !== $page || [] !== $data || ! in_array( $current_page, [ null, 0, 1 ], true ) ) )
+				|| ( 0 < $page_count && $current_page !== $page )
+				|| $page_count > self::TRANSACTION_MAX_PAGES
+				|| ( null !== $total_records && null !== $page_size && $page_count !== (int) ceil( $total_records / $page_size ) )
+				|| ( null !== $total_pages && $total_pages !== $page_count )
+			) {
+				return $this->admin_verification_error();
+			}
+
+			$total_pages ??= $page_count;
+
+			$records = isset( $data['id'] ) ? [ $data ] : ( array_is_list( $data ) ? $data : null );
+
+			if ( ! is_array( $records ) ) {
+				return $this->admin_verification_error();
+			}
+			$listed_records += count( $records );
+
+			if ( null !== $total_records && null !== $page_size && 0 < $page_count ) {
+				$expected_rows = min( $page_size, max( 0, $total_records - ( ( $page - 1 ) * $page_size ) ) );
+
+				if ( count( $records ) !== $expected_rows ) {
+					return $this->admin_verification_error();
+				}
+			}
+
+			foreach ( $records as $record ) {
+				if ( ! is_array( $record ) ) {
+					return $this->admin_verification_error();
+				}
+
+				$record_reference = $this->text( $record['tx_ref'] ?? '' );
+
+				if ( '' === $record_reference ) {
+					return $this->admin_verification_error();
+				}
+
+				if ( $reference !== $record_reference ) {
+					continue;
+				}
+
+				$id = $this->text( $record['id'] ?? '' );
+
+				if ( 1 !== preg_match( '/^[1-9][0-9]*$/', $id ) || isset( $transaction_ids[ $id ] ) ) {
+					return $this->admin_verification_error();
+				}
+
+				$transaction_ids[ $id ] = $id;
+			}
+
+			if ( 0 === $page_count || $page === $page_count ) {
+				if ( null !== $total_records && $listed_records !== $total_records ) {
+					return $this->admin_verification_error();
+				}
+				return array_values( $transaction_ids );
+			}
+		}
+
+		return $this->admin_verification_error();
+	}
+
+	/**
+	 * Flutterwave requires date bounds for the transaction listing. Use a
+	 * small UTC margin around the saved checkout date for provider timezones.
+	 *
+	 * @return array{from:string,to:string}|null
+	 */
+	private function admin_transaction_date_range( Purchase $purchase ) : ?array {
+		$created_at = $purchase->get_created_at();
+		if ( null === $created_at ) {
+			return null;
+		}
+
+		try {
+			$utc = new DateTimeZone( 'UTC' );
+			$from = $created_at->setTimezone( $utc )->modify( '-2 days' );
+			$to = ( new DateTimeImmutable( 'now', $utc ) )->modify( '+2 days' );
+		} catch ( Throwable $e ) {
+			return null;
+		}
+
+		if ( $from > $to ) {
+			return null;
+		}
+
+		return [ 'from' => $from->format( 'Y-m-d' ), 'to' => $to->format( 'Y-m-d' ) ];
+	}
+
+	/**
+	 * Validate one verified transaction against the saved checkout and tier.
+	 */
+	private function admin_sale_for_purchase( array $transaction, Purchase $purchase, PricingTier $tier ) : SaleEvent|Exception {
+		$meta        = $this->transaction_meta( $transaction['meta'] ?? null );
+		$tier_data   = $tier->get_provider_data();
+		$payment_type = $this->text( $tier_data['payment_type'] ?? '' );
+		$currency    = strtoupper( $this->text( $tier_data['currency'] ?? '' ) );
+		$amount      = $this->normalize_amount( $this->text( $tier_data['amount'] ?? '' ) );
+		$paid_amount = $this->normalize_amount( $this->text( $transaction['amount'] ?? '' ) );
+		$amount_minor = null === $paid_amount ? null : $this->amount_to_minor( $paid_amount );
+		$transaction_currency = strtoupper( $this->text( $transaction['currency'] ?? '' ) );
+		$transaction_id = $this->text( $transaction['id'] ?? '' );
+
+		if (
+			self::get_id() !== ( $meta['smliser_provider'] ?? '' )
+			|| (string) $purchase->get_tier_id() !== $this->text( $meta['smliser_tier_id'] ?? '' )
+			|| $purchase->get_checkout_id() !== $this->text( $meta['smliser_checkout_id'] ?? '' )
+			|| ! in_array( $payment_type, [ 'one_time', 'subscription' ], true )
+			|| $payment_type !== ( $meta['smliser_payment_type'] ?? '' )
+			|| null === $amount
+			|| null === $amount_minor
+			|| $amount_minor < 0
+			|| 0 !== $this->compare_amounts( $paid_amount, $amount )
+			|| $transaction_currency !== $currency
+			|| 1 !== preg_match( '/^[A-Z]{3}$/', $currency )
+			|| 1 !== preg_match( '/^[1-9][0-9]*$/', $transaction_id )
+			|| ( 'subscription' === $payment_type && ! $this->tier_term_matches_interval( $tier, $this->text( $tier_data['interval'] ?? '' ) ) )
+		) {
+			return $this->admin_verification_error();
+		}
+
+		$customer = is_array( $transaction['customer'] ?? null ) ? $transaction['customer'] : [];
+		$email    = strtolower( trim( $this->text( $customer['email'] ?? '' ) ) );
+
+		if ( '' === $email || ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+			return $this->admin_verification_error();
+		}
+
+		$reference = $purchase->get_provider_reference();
+
+		if ( 'subscription' === $payment_type ) {
+			$plan_id = $this->text( $tier_data['payment_plan_id'] ?? '' );
+
+			if ( '' === $plan_id || $plan_id !== $this->text( $meta['smliser_plan_id'] ?? '' ) ) {
+				return $this->admin_verification_error();
+			}
+
+			$subscriptions = $this->admin_subscriptions_for_transaction( $transaction_id );
+
+			if ( $subscriptions instanceof Exception || 1 !== count( $subscriptions ) ) {
+				return $this->admin_verification_error();
+			}
+
+			$subscription_id = $this->text( $subscriptions[0]['id'] ?? '' );
+
+			if ( 1 !== preg_match( '/^[1-9][0-9]*$/', $subscription_id ) || $plan_id !== $this->subscription_plan_id( $subscriptions[0] ) ) {
+				return $this->admin_verification_error();
+			}
+
+			$mapping = $this->subscriptions->find( $subscription_id );
+
+			if ( null !== $mapping ) {
+				if (
+					$this->text( $mapping['initial_transaction_id'] ?? '' ) !== $transaction_id
+					|| (int) ( $mapping['tier_id'] ?? 0 ) !== $tier->get_id()
+					|| $this->text( $mapping['plan_id'] ?? '' ) !== $plan_id
+					|| $this->text( $mapping['amount'] ?? '' ) !== $amount
+					|| strtoupper( $this->text( $mapping['currency'] ?? '' ) ) !== $currency
+					|| strtolower( trim( $this->text( $mapping['customer_email'] ?? '' ) ) ) !== $email
+					|| 1 !== preg_match( '/^flwsub_[1-9][0-9]*$/', $this->text( $mapping['external_ref'] ?? '' ) )
+				) {
+					return $this->admin_verification_error();
+				}
+				$reference = $this->text( $mapping['external_ref'] );
+			} else {
+				$reference = $this->subscription_reference( $subscription_id );
+				$saved = $this->subscriptions->remember( [
+					'subscription_id' => $subscription_id,
+					'initial_transaction_id' => $transaction_id,
+					'external_ref' => $reference,
+					'customer_email' => $email,
+					'plan_id' => $plan_id,
+					'tier_id' => $tier->get_id(),
+					'amount' => $amount,
+					'currency' => $currency,
+				] );
+
+				if ( ! $saved ) {
+					return $this->admin_verification_error();
+				}
+			}
+		}
+
+		return SaleEvent::purchased(
+			self::get_id(),
+			$reference,
+			$tier->get_id(),
+			$email,
+			$this->text( $customer['name'] ?? '' ),
+			'charge-' . $transaction_id,
+			$purchase->get_checkout_id(),
+			$amount_minor,
+			$currency
+		);
+	}
+
+	private function amount_to_minor( string $amount ) : ?int {
+		[ $whole, $fraction ] = array_pad( explode( '.', $amount, 2 ), 2, '' );
+
+		if ( strlen( $fraction ) > 2 ) {
+			return null;
+		}
+
+		$minor = filter_var(
+			ltrim( $whole . str_pad( $fraction, 2, '0' ), '0' ) ?: '0',
+			FILTER_VALIDATE_INT,
+			[ 'options' => [ 'min_range' => 0 ] ]
+		);
+
+		return false === $minor ? null : $minor;
+	}
+
+	private function admin_verification_error() : Exception {
+		return $this->error( 'provider_verification_failed', smliser__( 'Flutterwave has not confirmed this payment.' ), 503 );
+	}
+
+	/**
+	 * Query the subscription associated with an initial payment and require a complete,
+	 * single-page response. More than one page is ambiguous for this transaction.
+	 *
+	 * @return list<array<string, mixed>>|Exception
+	 */
+	private function admin_subscriptions_for_transaction( string $transaction_id ) : array|Exception {
+		$response = $this->api( 'GET', '/subscriptions', [
+			'transaction_id' => $transaction_id,
+			'page' => 1,
+			'perPage' => self::TRANSACTION_PAGE_SIZE,
+		] );
+
+		if ( $response instanceof Exception ) {
+			return $this->admin_verification_error();
+		}
+
+		$data = $response['data'] ?? null;
+		$meta = is_array( $response['meta'] ?? null ) ? $response['meta'] : [];
+		$page_info = $meta['page_info'] ?? null;
+
+		if ( ! is_array( $data ) || ! is_array( $page_info ) ) {
+			return $this->admin_verification_error();
+		}
+
+		$current_page = $this->positive_integer( $page_info['current_page'] ?? null );
+		$page_count = $this->positive_integer( $page_info['total_pages'] ?? null );
+
+		if ( 1 !== $current_page || 1 !== $page_count ) {
+			return $this->admin_verification_error();
+		}
+
+		$records = isset( $data['id'] ) ? [ $data ] : ( array_is_list( $data ) ? $data : null );
+
+		if ( ! is_array( $records ) ) {
+			return $this->admin_verification_error();
+		}
+
+		foreach ( $records as $record ) {
+			if ( ! is_array( $record ) || '' === $this->text( $record['id'] ?? '' ) ) {
+				return $this->admin_verification_error();
+			}
+		}
+
+		return $records;
+	}
+
+	private function positive_integer( mixed $value ) : ?int {
+		$integer = $this->nonnegative_integer( $value );
+
+		return null !== $integer && 0 < $integer ? $integer : null;
+	}
+
+	private function nonnegative_integer( mixed $value ) : ?int {
+		if ( ! is_int( $value ) && ( ! is_string( $value ) || 1 !== preg_match( '/^[0-9]+$/', $value ) ) ) {
+			return null;
+		}
+
+		$integer = filter_var( $value, FILTER_VALIDATE_INT, [ 'options' => [ 'min_range' => 0 ] ] );
+
+		return false === $integer ? null : $integer;
 	}
 
 	/**

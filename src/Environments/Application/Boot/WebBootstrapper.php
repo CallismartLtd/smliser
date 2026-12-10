@@ -51,6 +51,7 @@ use SmartLicenseServer\Security\CSRF\CSRF;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\SettingsAPI\UserSettings;
 use SmartLicenseServer\Templates\TemplateDiscovery;
+use SmartLicenseServer\Templates\SlotManager;
 
 /**
  * Class WebBootstrapper
@@ -148,7 +149,8 @@ class WebBootstrapper implements BootstrapperInterface {
 				$c->get( Guard::class ),
 				$c->get( AssetsManager::class ),
 				$c->get( FileSystem::class ),
-				$c->get( SiteFavicon::class )
+				$c->get( SiteFavicon::class ),
+				$c->get( SlotManager::class )
 			)
 		);
 

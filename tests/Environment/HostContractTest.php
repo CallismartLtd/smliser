@@ -56,6 +56,8 @@ use SmartLicenseServer\SettingsAPI\Providers\SettingsStorageInterface;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateDiscovery;
 use SmartLicenseServer\Templates\TemplateLocator;
+use SmartLicenseServer\Templates\SlotContentInterface;
+use SmartLicenseServer\Templates\SlotManager;
 use SmartLicenseServer\Tests\HostedApps\InMemoryAppTransferRepository;
 use SmartLicenseServer\I18n\TextDomain;
 
@@ -174,6 +176,21 @@ final class HostContractTest extends TestCase {
 		$this->assertInstanceOf( InMemorySettings::class, $c->get( SettingsStorageInterface::class ) );
 		$this->assertInstanceOf( InMemoryAppTransferRepository::class, $c->get( AppTransferRepository::class ) );
 		$this->assertSame( $this->host, $c->get( Environment::class ) );
+	}
+
+	public function test_admin_templates_share_the_host_slot_manager() : void {
+		$c = $this->host->container();
+		$slots = $c->get( SlotManager::class );
+		$slots->add( 'admin.example', new class implements SlotContentInterface {
+			public function render( array $context ) : string {
+				return (string) $context['value'];
+			}
+		} );
+
+		$this->assertSame( $slots, $c->get( SlotManager::class ) );
+		ob_start();
+		$c->get( TemplateLocator::class )->slot( 'admin.example', [ 'value' => 'shared' ] );
+		$this->assertSame( 'shared', ob_get_clean() );
 	}
 
 	public function test_environment_translator_becomes_the_global_translator() : void {

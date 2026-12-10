@@ -15,7 +15,7 @@ define( 'SMLISER_APP_NAME', 'Smart License Server' );
  *
  * @var string
  */
-define( 'SMLISER_VER', '0.6.1' );
+define( 'SMLISER_VER', '0.6.2' );
 
 /**
  * Current database schema version.

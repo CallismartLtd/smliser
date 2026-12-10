@@ -21,6 +21,8 @@ use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\LicensingService;
 use SmartLicenseServer\Monetization\PricingTier;
 use SmartLicenseServer\Monetization\Purchase;
+use SmartLicenseServer\Monetization\PurchaseDeletion;
+use SmartLicenseServer\Monetization\PurchaseEvent;
 use SmartLicenseServer\Security\Actors\User;
 
 /**
@@ -104,9 +106,103 @@ class SaleFulfillment {
 		} );
 	}
 
-	private function process_event( SaleEvent $sale, ?callable $validate_locked = null ) : array|Exception {
+	/**
+	 * Commit a provider's authoritative verification and the license issuance
+	 * in one transaction. The provider adapter must have resolved one payment.
+	 */
+	public function confirm_provider_checkout( Purchase $purchase, SaleEvent $sale, int $reviewer_id ) : array|Exception {
+		return $this->admin_provider_checkout( $purchase, $sale, $reviewer_id, 'admin_provider_confirmed' );
+	}
+
+	/**
+	 * Commit an administrator's explicit payment attestation and license issuance.
+	 * The evidence is a reviewer note, not a transaction ID or provider assertion.
+	 */
+	public function attest_provider_checkout( Purchase $purchase, SaleEvent $sale, int $reviewer_id, string $evidence ) : array|Exception {
+		$evidence = trim( $evidence );
+
+		if ( strlen( $evidence ) < 12 || strlen( $evidence ) > 2000 ) {
+			return new Exception( 'payment_attestation_required', smliser__( 'Describe how you confirmed this payment (at least 12 characters).' ), [ 'status' => 400, 'field_id' => 'evidence' ] );
+		}
+
+		return $this->admin_provider_checkout( $purchase, $sale, $reviewer_id, 'admin_payment_attested', $evidence );
+	}
+
+	private function admin_provider_checkout( Purchase $purchase, SaleEvent $sale, int $reviewer_id, string $audit_type, string $evidence = '' ) : array|Exception {
+		$attested = 'admin_payment_attested' === $audit_type;
+		$failure_message = $attested
+			? smliser__( 'This provider checkout cannot be safely matched to later payment events.' )
+			: smliser__( 'The provider could not verify one settled payment for this checkout.' );
+
+		if ( $reviewer_id <= 0 || SaleEvent::PURCHASED !== $sale->type
+			|| $purchase->get_id() <= 0 || '' === $purchase->get_checkout_id()
+			|| $sale->checkout_id !== $purchase->get_checkout_id()
+			|| $sale->provider_id !== $purchase->get_provider_id()
+			|| $sale->tier_id !== $purchase->get_tier_id()
+			|| ( $attested && ( '' === $sale->reference || null === $sale->amount_minor || $sale->amount_minor <= 0 ) )
+			|| strlen( $sale->reference ) > 191 || strlen( $sale->event_id ) > 191
+			|| null === $sale->amount_minor || 1 !== preg_match( '/^[A-Z]{3}$/', $sale->currency ) ) {
+			return new Exception( 'provider_verification_failed', $failure_message, [ 'status' => 409 ] );
+		}
 		try {
-			$result = $this->with_locked_sale( $sale, function () use ( $sale, $validate_locked ) : array {
+			$expected = $purchase->hosted_checkout_expected_payment();
+		} catch ( \Throwable $e ) {
+			return new Exception( 'provider_verification_failed', $failure_message, [ 'status' => 409 ] );
+		}
+		if ( null !== $expected && ( $expected['amount_minor'] !== $sale->amount_minor || $expected['currency'] !== $sale->currency ) ) {
+			return new Exception( 'provider_verification_failed', $failure_message, [ 'status' => 409 ] );
+		}
+		if ( ! $purchase->can_confirm_provider_payment() ) {
+			return new Exception( 'purchase_not_confirmable', smliser__( 'This provider purchase cannot be confirmed here.' ), [ 'status' => 409 ] );
+		}
+		if ( $attested && ( false === filter_var( $sale->licensee_email, FILTER_VALIDATE_EMAIL )
+			|| ( '' !== $purchase->get_buyer_email() && 0 !== strcasecmp( $purchase->get_buyer_email(), $sale->licensee_email ) ) ) ) {
+			return new Exception( 'payment_attestation_email_invalid', smliser__( 'The license delivery email does not match this purchase.' ), [ 'status' => 409 ] );
+		}
+		if ( '' !== $sale->event_id && PurchaseEvent::provider_event_purchase_id( $sale->provider_id, $sale->event_id ) > 0 ) {
+			return new Exception( 'provider_event_already_recorded', smliser__( 'This provider payment has already been recorded.' ), [ 'status' => 409 ] );
+		}
+
+		if ( $attested && ( $sale->reference !== $purchase->get_provider_reference() || '' !== $sale->event_id ) ) {
+			return new Exception( 'payment_attestation_not_correlated', smliser__( 'This provider checkout cannot be safely matched to later payment events.' ), [ 'status' => 409 ] );
+		}
+
+		return $this->process_event( $sale, static function () use ( $purchase, $sale, $expected, $attested, $reviewer_id ) : true|Exception {
+			$current = Purchase::get_by_id_for_update( $purchase->get_id() );
+			if ( null === $current || 'provider' !== $current->get_purchase_method()
+				|| $current->get_provider_id() !== $purchase->get_provider_id()
+				|| $current->get_checkout_id() !== $purchase->get_checkout_id()
+				|| $current->get_tier_id() !== $purchase->get_tier_id()
+				|| $current->get_provider_reference() !== $purchase->get_provider_reference()
+				|| $current->hosted_checkout_expected_payment() !== $expected
+				|| ( $attested && $sale->reference !== $current->get_provider_reference() )
+				|| $sale->provider_id !== $current->get_provider_id()
+				|| $sale->checkout_id !== $current->get_checkout_id()
+				|| $sale->tier_id !== $current->get_tier_id()
+				|| ! $current->can_confirm_provider_payment() ) {
+				return new Exception( 'purchase_not_confirmable', smliser__( 'This provider purchase cannot be confirmed here.' ), [ 'status' => 409 ] );
+			}
+			if ( $attested && '' === $current->get_buyer_email() ) {
+				$current->set_buyer_email( $sale->licensee_email )->set_buyer_name( $sale->licensee_name )->save();
+				PurchaseEvent::record( $current, 'buyer_details_saved', $current->get_status(), $current->get_provider_id(), author_id: $reviewer_id );
+			}
+			$recorded_purchase = PurchaseEvent::provider_event_purchase_id( $current->get_provider_id(), $sale->event_id );
+			if ( $recorded_purchase > 0 ) {
+				return new Exception( 'provider_event_already_recorded', smliser__( 'This provider payment has already been recorded.' ), [ 'status' => 409 ] );
+			}
+			return true;
+		}, [
+			'purchase_id' => $purchase->get_id(),
+			'reviewer_id' => $reviewer_id,
+			'sale' => $sale,
+			'event_type' => $audit_type,
+			'evidence' => $evidence,
+		] );
+	}
+
+	private function process_event( SaleEvent $sale, ?callable $validate_locked = null, ?array $admin_confirmation = null ) : array|Exception {
+		try {
+			$result = $this->with_locked_sale( $sale, function () use ( $sale, $validate_locked, $admin_confirmation ) : array {
 				if ( null !== $validate_locked ) {
 					$valid = $validate_locked();
 					if ( $valid instanceof Exception ) {
@@ -116,6 +212,34 @@ class SaleFulfillment {
 				$result = $this->process_locked( $sale );
 				if ( $result instanceof Exception ) {
 					throw $result;
+				}
+				if ( null !== $admin_confirmation ) {
+					$confirmed = Purchase::get_by_id_for_update( (int) $admin_confirmation['purchase_id'] );
+					if ( null === $confirmed || $confirmed->get_license_id() !== $result['license']->get_id() ) {
+						throw new DatabaseException( 'purchase_update_failed', 'The confirmed purchase could not be reloaded.' );
+					}
+					$confirmation_metadata = [
+						'checkout_id' => $sale->checkout_id,
+						'provider_reference' => $sale->reference,
+						'provider_event_id' => $sale->event_id,
+						'tier_id' => $sale->tier_id,
+						'amount_minor' => $sale->amount_minor,
+						'currency' => $sale->currency,
+					];
+					if ( '' !== (string) ( $admin_confirmation['evidence'] ?? '' ) ) {
+						$confirmation_metadata['attestation_evidence'] = (string) $admin_confirmation['evidence'];
+					}
+					PurchaseEvent::record(
+						$confirmed,
+						(string) $admin_confirmation['event_type'],
+						Purchase::STATUS_FULFILLED,
+						$confirmed->get_provider_id(),
+						body: '' !== (string) ( $admin_confirmation['evidence'] ?? '' )
+							? (string) $admin_confirmation['evidence']
+							: json_encode( $confirmation_metadata, JSON_THROW_ON_ERROR ),
+						metadata: $confirmation_metadata,
+						author_id: (int) $admin_confirmation['reviewer_id']
+					);
 				}
 
 				return $result;
@@ -213,7 +337,7 @@ class SaleFulfillment {
 			return $this->purchase( $sale );
 		}
 
-		$license = $this->licensing->find_by_reference( $sale->provider_id, $sale->reference );
+		$license = $this->find_sale_license( $sale );
 
 		if ( null === $license ) {
 			return $this->sale_not_found( $sale );
@@ -292,7 +416,31 @@ class SaleFulfillment {
 	 * @return array{license: License, outcome: string}|Exception
 	 */
 	protected function purchase( SaleEvent $sale ) : array|Exception {
-		$existing = $this->licensing->find_by_reference( $sale->provider_id, $sale->reference );
+		$existing = $this->find_sale_license( $sale );
+		$checkout_purchase = '' !== $sale->checkout_id ? Purchase::get_by_checkout_id( $sale->checkout_id ) : null;
+		$reference_license = $this->licensing->find_by_reference( $sale->provider_id, $sale->reference );
+		$reference_purchase = Purchase::get_by_provider_reference( $sale->provider_id, $sale->reference );
+		if ( '' !== $sale->checkout_id && null === $checkout_purchase ) {
+			return new Exception( 'checkout_not_found', smliser__( 'The checkout could not be found.' ), [ 'status' => 404 ] );
+		}
+		if ( ( $reference_license && (
+			! $existing
+			|| $reference_license->get_id() !== $existing->get_id()
+			|| ( $checkout_purchase && $checkout_purchase->get_license_id() !== $reference_license->get_id() )
+		) )
+			|| ( $reference_purchase && '' !== $sale->checkout_id && $reference_purchase->get_checkout_id() !== $sale->checkout_id ) ) {
+			return new Exception( 'sale_reference_collision', smliser__( 'The provider reference is already linked to a different purchase.' ), [ 'status' => 409 ] );
+		}
+		if ( $checkout_purchase && $checkout_purchase->get_license_id() > 0 ) {
+			$linked = $existing && $existing->get_id() === $checkout_purchase->get_license_id()
+				? $existing
+				: License::get_by_id( $checkout_purchase->get_license_id() );
+			if ( ! $linked || $linked->get_tier_id() !== $checkout_purchase->get_tier_id()
+				|| $checkout_purchase->get_provider_id() !== $sale->provider_id ) {
+				return new Exception( 'purchase_license_mismatch', smliser__( 'The provider purchase is already linked to a different license.' ), [ 'status' => 409 ] );
+			}
+			$existing = $linked;
+		}
 
 		if ( null !== $existing ) {
 			$ledger = $this->record_purchase( $sale, $existing );
@@ -310,7 +458,13 @@ class SaleFulfillment {
 			return new Exception( 'tier_not_found', smliser__( 'The pricing tier does not exist.' ), [ 'status' => 404 ] );
 		}
 
-		$license = $this->licensing->issue( $tier, $sale->licensee_email, $sale->licensee_name, $sale->provider_id, $sale->reference );
+		$purchase = $checkout_purchase ?? $reference_purchase;
+		$email = $purchase ? $purchase->get_buyer_email() : $sale->licensee_email;
+		$name = $purchase ? $purchase->get_buyer_name() : $sale->licensee_name;
+		if ( $purchase && false === filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+			return new Exception( 'missing_email', smliser__( 'The licensee email is required.' ), [ 'status' => 409 ] );
+		}
+		$license = $this->licensing->issue( $tier, $email, $name, $sale->provider_id, $sale->reference );
 
 		if ( $license instanceof Exception ) {
 			return $license;
@@ -332,6 +486,67 @@ class SaleFulfillment {
 		}
 
 		return [ 'license' => $license, 'outcome' => SaleProcessed::ISSUED ];
+	}
+
+	/**
+	 * Resolve lifecycle events through the checkout's linked license or a
+	 * previously recorded provider-reference alias as well as the original source.
+	 */
+	private function find_sale_license( SaleEvent $sale ) : ?License {
+		if ( '' !== $sale->checkout_id ) {
+			$purchase = Purchase::get_by_checkout_id( $sale->checkout_id );
+			if ( null !== $purchase ) {
+				if ( $purchase->get_provider_id() !== $sale->provider_id
+					|| ( $purchase->get_provider_reference() !== $sale->reference && ! $purchase->is_bound_to_provider_reference( $sale->reference ) ) ) {
+					return null;
+				}
+				if ( $purchase->get_license_id() > 0 ) {
+					$source = $this->licensing->find_by_reference( $sale->provider_id, $sale->reference );
+					if ( $source ) {
+						return $source->get_id() === $purchase->get_license_id()
+							&& $source->get_tier_id() === $purchase->get_tier_id()
+							? $source
+							: null;
+					}
+					return $this->linked_purchase_license( $purchase, $sale );
+				}
+				$source = $this->licensing->find_by_reference( $sale->provider_id, $sale->reference );
+				return $source && $source->get_tier_id() === $purchase->get_tier_id() ? $source : null;
+			}
+		}
+
+		$license = $this->licensing->find_by_reference( $sale->provider_id, $sale->reference );
+		if ( $license ) {
+			return $license;
+		}
+		$purchase = Purchase::get_by_provider_reference( $sale->provider_id, $sale->reference );
+		if ( null !== $purchase && $purchase->get_provider_id() === $sale->provider_id && $purchase->get_license_id() > 0 ) {
+			return $this->linked_purchase_license( $purchase, $sale );
+		}
+
+		try {
+			$deleted_license_id = PurchaseDeletion::license_id_for_reference( $sale->provider_id, $sale->reference );
+		} catch ( DatabaseException $e ) {
+			return null;
+		}
+
+		$deleted_license = $deleted_license_id > 0 ? License::get_by_id( $deleted_license_id ) : null;
+
+		return $deleted_license
+			&& $deleted_license->get_provider_id() === $sale->provider_id
+			&& ( $sale->tier_id <= 0 || $deleted_license->get_tier_id() === $sale->tier_id )
+			? $deleted_license
+			: null;
+	}
+
+	private function linked_purchase_license( Purchase $purchase, SaleEvent $sale ) : ?License {
+		$license = License::get_by_id( $purchase->get_license_id() );
+
+		return $license
+			&& $license->get_provider_id() === $sale->provider_id
+			&& $license->get_tier_id() === $purchase->get_tier_id()
+			? $license
+			: null;
 	}
 
 	/**

@@ -7,14 +7,22 @@ namespace SmartLicenseServer\Tests\Admin;
 use Callismart\DBPrism\Adapters\SqliteAdapter;
 use Callismart\DBPrism\Database;
 use Callismart\DBPrism\DBConfigDTO;
+use Callismart\Cache\Cache;
+use Callismart\Cache\Adapters\RuntimeCacheAdapter;
+use Callismart\Http\HttpAdapterInterface;
+use Callismart\Http\HttpClient;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use SmartLicenseServer\Admin\ActionHandlers\PurchaseReview;
+use SmartLicenseServer\Admin\ContentHandlers\LicensePage;
 use SmartLicenseServer\Admin\AdminAreas;
+use SmartLicenseServer\Analytics\RepositoryAnalytics;
+use SmartLicenseServer\Assets\AssetsManager;
 use SmartLicenseServer\Core\DataStore;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Core\URLManager;
+use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Contracts\URLManagerInterface;
 use SmartLicenseServer\Environments\Application\Middlewares\CSRFMiddleware;
 use SmartLicenseServer\Monetization\PurchaseRequestService;
@@ -24,9 +32,13 @@ use SmartLicenseServer\Monetization\LicensingService;
 use SmartLicenseServer\Monetization\Purchase;
 use SmartLicenseServer\Monetization\PurchaseDeletion;
 use SmartLicenseServer\Monetization\PurchaseRequest;
-use SmartLicenseServer\Monetization\Sales\PurchaseLedger;
+use SmartLicenseServer\Monetization\PurchaseEvent;
+use SmartLicenseServer\Monetization\MonetizationRegistry;
+use SmartLicenseServer\Monetization\Providers\RecoverableHostedCheckoutProviderInterface;
 use SmartLicenseServer\Monetization\Sales\CheckoutRequest;
+use SmartLicenseServer\Monetization\Sales\CheckoutSession;
 use SmartLicenseServer\Monetization\Sales\SaleEvent;
+use SmartLicenseServer\Monetization\Sales\PurchaseLedger;
 use SmartLicenseServer\Monetization\Sales\SaleFulfillment;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\Exceptions\Exception as SmliserException;
@@ -44,6 +56,9 @@ use SmartLicenseServer\Security\Permission\Role;
 use SmartLicenseServer\Security\SecurityLogger;
 use SmartLicenseServer\SettingsAPI\Providers\SettingsStorageInterface;
 use SmartLicenseServer\SettingsAPI\Settings;
+use SmartLicenseServer\Templates\TemplateLocator;
+use SmartLicenseServer\HostedApps\HostedAppsInterface;
+use SmartLicenseServer\Exceptions\Exception as ProviderException;
 
 final class PurchaseReviewTest extends TestCase {
 	#[RunInSeparateProcess]
@@ -150,6 +165,7 @@ final class PurchaseReviewTest extends TestCase {
 			public function get_menu_args( Request $request ) : array {
 				return [ 'breadcrumbs' => [], 'actions' => [] ];
 			}
+
 		};
 		$request = new Request();
 		$request_id = 1;
@@ -165,19 +181,27 @@ final class PurchaseReviewTest extends TestCase {
 		$actions = [
 			'status' => 'https://example.test/status',
 			'approve' => 'https://example.test/approve',
+			'provider_confirm' => 'https://example.test/provider-confirm',
 			'reject' => 'https://example.test/reject',
 			'delete' => 'https://example.test/delete',
 			'note' => 'https://example.test/note',
 		];
 
-		$purchase = PurchaseRequest::from_array( [ 'id' => 1, 'purchase_method' => 'provider', 'status' => 'pending', 'buyer_name' => '<buyer>' ] );
+		$can_provider_verify = true;
+		$purchase = PurchaseRequest::from_array( [ 'id' => 1, 'purchase_method' => 'provider', 'checkout_id' => 'checkout-1', 'status' => 'pending', 'buyer_name' => '<buyer>' ] );
 		ob_start();
 		require dirname( __DIR__, 2 ) . '/templates/admin/contents/license/purchase-request.php';
 		$provider = (string) ob_get_clean();
 		$this->assertStringContainsString( 'smliser-app-overview_grid', $provider );
 		$this->assertStringContainsString( 'action="https://example.test/status"', $provider );
+		$this->assertStringContainsString( 'action="https://example.test/provider-confirm"', $provider );
+		$this->assertStringContainsString( 'No transaction ID needs to be entered.', $provider );
+		$this->assertStringNotContainsString( 'name="transaction_id"', $provider );
+		$this->assertStringNotContainsString( 'name="evidence"', $provider );
 		$this->assertStringContainsString( 'Cancel locally', $provider );
 		$this->assertStringContainsString( 'action="https://example.test/delete"', $provider );
+
+		$can_provider_verify = false;
 		$this->assertStringNotContainsString( 'action="https://example.test/approve"', $provider );
 		$this->assertStringContainsString( '&lt;buyer&gt;', $provider );
 
@@ -273,6 +297,7 @@ final class PurchaseReviewTest extends TestCase {
 		$db->exec( "INSERT INTO delete_test_licenses VALUES (10, 1, 'example', 'order-1')" );
 		$db->exec( "INSERT INTO delete_test_purchases (id, purchase_method, provider_id, provider_reference, checkout_id, tier_id, buyer_email, status, license_id, created_at, updated_at) VALUES (1, 'provider', 'example', 'order-1', 'checkout-1', 1, 'buyer@example.test', 'fulfilled', 10, '2026-01-01', '2026-01-01')" );
 		$db->exec( "INSERT INTO delete_test_purchase_events (purchase_id, provider_id, provider_event_id, event_type, body, created_at) VALUES (1, 'example', 'event-1', 'sale_purchased', 'private note', '2026-01-01')" );
+		$db->exec( "INSERT INTO delete_test_purchase_events (purchase_id, provider_id, event_type, body, created_at) VALUES (1, 'example', 'sale_reference', 'alternate-order-ref', '2026-01-01')" );
 
 		$db->exec( "CREATE TRIGGER reject_guard BEFORE INSERT ON delete_test_purchase_events WHEN NEW.event_type = 'deleted_purchase_guard' BEGIN SELECT RAISE(FAIL, 'guard failure'); END" );
 		try {
@@ -280,7 +305,7 @@ final class PurchaseReviewTest extends TestCase {
 			$this->fail( 'Deleting without a replay guard must fail.' );
 		} catch ( \SmartLicenseServer\Exceptions\DatabaseException $e ) {
 			$this->assertSame( 1, (int) $db->get_var( 'SELECT COUNT(*) FROM delete_test_purchases WHERE id = 1', [] ) );
-			$this->assertSame( 1, (int) $db->get_var( 'SELECT COUNT(*) FROM delete_test_purchase_events WHERE purchase_id = 1', [] ) );
+			$this->assertSame( 2, (int) $db->get_var( 'SELECT COUNT(*) FROM delete_test_purchase_events WHERE purchase_id = 1', [] ) );
 		}
 		$db->exec( 'DROP TRIGGER reject_guard' );
 		$guard = new Guard();
@@ -300,6 +325,7 @@ final class PurchaseReviewTest extends TestCase {
 		$this->assertSame( 0, (int) $db->get_var( 'SELECT COUNT(*) FROM delete_test_purchases', [] ) );
 		$this->assertSame( 1, (int) $db->get_var( 'SELECT COUNT(*) FROM delete_test_licenses WHERE id = 10', [] ) );
 		$this->assertSame( 0, (int) $db->get_var( "SELECT COUNT(*) FROM delete_test_purchase_events WHERE body = 'private note'", [] ) );
+		$this->assertTrue( PurchaseDeletion::matches( 'example', '', 'alternate-order-ref' ) );
 
 		$licensing = $this->createMock( LicensingService::class );
 		$licensing->expects( $this->never() )->method( 'issue' );
@@ -818,4 +844,137 @@ PHP;
 		$this->assertSame( 1, $logs );
 		$this->assertSame( 2, $fulfillment->fired );
 	}
+
+	#[RunInSeparateProcess]
+	public function test_purchase_page_renders_flutterwave_attestation_and_hosted_verification() : void {
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/functions.php';
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/html-functions.php';
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/formating-functions.php';
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/database-functions.php';
+		require_once dirname( __DIR__, 2 ) . '/sample-extensions/flutterwave/src/SubscriptionStore.php';
+		require_once dirname( __DIR__, 2 ) . '/sample-extensions/flutterwave/src/FlutterwaveProvider.php';
+		defined( 'SMLISER_ROOT' ) || define( 'SMLISER_ROOT', dirname( __DIR__, 2 ) );
+		defined( 'APP_DEBUG' ) || define( 'APP_DEBUG', false );
+
+		SchemaRegistry::instance()->set_prefix( 'purchase_page_' );
+		$db = new Database( new SqliteAdapter( new DBConfigDTO( [ 'driver' => 'sqlite', 'dbname' => ':memory:' ] ) ) );
+		$db->exec( 'CREATE TABLE purchase_page_apps (id INTEGER PRIMARY KEY, name TEXT)' );
+		$db->exec( 'CREATE TABLE purchase_page_monetization (id INTEGER PRIMARY KEY, app_id INTEGER)' );
+		$db->exec( 'CREATE TABLE purchase_page_pricing_tiers (id INTEGER PRIMARY KEY, monetization_id INTEGER, name TEXT, term_unit TEXT, term_length INTEGER, max_sites INTEGER, features TEXT, provider_id TEXT, provider_data TEXT, status TEXT, created_at TEXT, updated_at TEXT)' );
+		$db->exec( 'CREATE TABLE purchase_page_licenses (id INTEGER PRIMARY KEY, tier_id INTEGER, provider_id TEXT)' );
+		$db->exec( "INSERT INTO purchase_page_pricing_tiers VALUES (1, 0, 'Hosted', 'year', 1, 1, '[]', 'test-review-provider', '{}', 'active', '2026-01-01', '2026-01-01')" );
+		$db->exec( "INSERT INTO purchase_page_pricing_tiers VALUES (42, 0, 'Premium', 'year', 1, 1, '[]', 'flutterwave', '{\"payment_type\":\"one_time\",\"amount\":\"25.50\",\"currency\":\"USD\"}', 'active', '2026-01-01', '2026-01-01')" );
+		( new CreatePurchaseLedger( $db ) )->up();
+		DataStore::set_database( $db );
+		DataStore::set_cache( new Cache( new RuntimeCacheAdapter(), prefix: 'purchase-page' ) );
+		$db->exec( "INSERT INTO purchase_page_purchases (id, checkout_id, purchase_method, provider_id, provider_reference, tier_id, buyer_email, status, created_at, updated_at) VALUES (1, '" . str_repeat( 'a', 32 ) . "', 'provider', 'test-review-provider', 'hosted-reference', 1, 'hosted@example.test', 'pending', '2026-01-01', '2026-01-01')" );
+		$db->exec( "INSERT INTO purchase_page_purchases (id, checkout_id, purchase_method, provider_id, provider_reference, tier_id, buyer_email, status, created_at, updated_at) VALUES (2, '" . str_repeat( 'b', 32 ) . "', 'provider', 'flutterwave', 'smliser-" . str_repeat( 'c', 40 ) . "', 42, '', 'pending', '2026-01-01', '2026-01-01')" );
+		PurchaseEvent::record( Purchase::get_by_id( 1 ), 'hosted_checkout_expected_payment', body: '1250|USD' );
+
+		$storage = $this->createStub( SettingsStorageInterface::class );
+		$storage->method( 'get' )->willReturnCallback( static fn ( string $key, mixed $default = null ) => $default );
+		$settings = Settings::instance( $storage );
+		$url_adapter = $this->createStub( URLManagerInterface::class );
+		$url_adapter->method( 'admin_license_page_url' )->willReturn( new URL( 'https://example.test/admin/licenses' ) );
+		$url_adapter->method( 'admin_url' )->willReturnCallback( static fn ( string $path ) => new URL( 'https://example.test/' . $path ) );
+		$url_adapter->method( 'admin_downloads_url' )->willReturnCallback( static fn ( string $path ) => new URL( 'https://example.test/downloads/' . $path ) );
+		$urlmanager = new URLManager( $url_adapter );
+		$container = new Container();
+		$container->set( Settings::class, $settings );
+		$provider_registry = MonetizationRegistry::instance( $container );
+		$provider_registry->add( PurchasePageTestProvider::class );
+		$csrf = new CSRF( 'test-secret', 'test-salt', new SessionManager( 'test-secret', 'test-salt', 'purchase-page-session', secure: false ), false, 'purchase-page-csrf' );
+		$flutterwave = new \SmliserFlutterwave\FlutterwaveProvider(
+			new HttpClient( $this->createStub( HttpAdapterInterface::class ) ),
+			new \SmliserFlutterwave\SubscriptionStore( $db ),
+			$urlmanager,
+			$csrf
+		);
+		$container->set( \SmliserFlutterwave\FlutterwaveProvider::class, $flutterwave );
+		$provider_registry->add( \SmliserFlutterwave\FlutterwaveProvider::class );
+
+		$locator = new class extends TemplateLocator {
+			public string $html = '';
+			public function render( string $slug, array $data = [] ) : void {
+				extract( $data, EXTR_SKIP );
+				ob_start();
+				require dirname( __DIR__, 2 ) . '/templates/admin/contents/license/purchase-request.php';
+				$this->html = (string) ob_get_clean();
+			}
+		};
+		$requests = $this->createStub( PurchaseRequestService::class );
+		$requests->method( 'get_receipt_path' )->willReturn( null );
+		$requests->method( 'get_receipt_pages' )->willReturn( [] );
+		$assets = ( new \ReflectionClass( AssetsManager::class ) )->newInstanceWithoutConstructor();
+		$assets->register_script( 'page-forms', new URL( 'https://example.test/page-forms.js' ) );
+		$assets->register_script( 'purchase-review', new URL( 'https://example.test/purchase-review.js' ) );
+		$page = new class(
+			$locator,
+			$this->createStub( RepositoryAnalytics::class ),
+			$urlmanager,
+			$settings,
+			$requests,
+			$assets,
+			$this->createStub( FileSystem::class ),
+			new Guard()
+		) extends LicensePage {
+			public function get_menu_args( Request $request ) : array {
+				return [ 'breadcrumbs' => [ [ 'label' => 'Admin' ] ], 'actions' => [] ];
+			}
+		};
+
+		$page->purchase_request_page( new Request( [ 'id' => 1 ] ) );
+		$this->assertStringContainsString( 'Verify payment and issue the license', $locator->html );
+		$this->assertStringNotContainsString( 'Confirm payment and issue the license', $locator->html );
+
+		$page->purchase_request_page( new Request( [ 'id' => 2 ] ) );
+		$this->assertStringContainsString( 'Confirm payment and issue the license', $locator->html );
+		$this->assertStringContainsString( 'Buyer email for license delivery (required)', $locator->html );
+	}
+}
+
+final class PurchasePageTestProvider implements RecoverableHostedCheckoutProviderInterface {
+
+	public static function get_id() : string {
+		return 'test-review-provider';
+	}
+
+	public static function get_name() : string {
+		return 'Test review provider';
+	}
+
+	public function get_settings_schema() : array {
+		return [];
+	}
+
+	public function set_settings( array $settings ) : void {}
+
+	public function get_tier_schema( HostedAppsInterface $app ) : array {
+		return [];
+	}
+
+	public function prepare_tier_data( array $input, HostedAppsInterface $app ) : array|ProviderException {
+		return $input;
+	}
+
+	public function get_channel( array $data ) : string {
+		return '';
+	}
+
+	public function get_offer( PricingTier $tier ) : array {
+		return [ 'price' => '', 'checkout_url' => '' ];
+	}
+
+	public function create_checkout( CheckoutRequest $request ) : CheckoutSession|ProviderException {
+		return new ProviderException( 'not_used', 'Not used.' );
+	}
+
+	public function expected_hosted_payment( PricingTier $tier ) : array|ProviderException {
+		return [ 'amount_minor' => 1250, 'currency' => 'USD' ];
+	}
+
+	public function verify_hosted_checkout( Purchase $purchase ) : SaleEvent|CheckoutSession|ProviderException {
+		return new ProviderException( 'not_used', 'Not used.' );
+	}
+
 }

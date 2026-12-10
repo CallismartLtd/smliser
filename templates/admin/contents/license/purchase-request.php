@@ -182,6 +182,25 @@ $args = $page_handler->get_menu_args( $request );
 					</div>
 				<?php endif; ?>
 
+				<?php if ( 'provider' === $purchase->get_purchase_method() && ! $purchase->get_license_id() && in_array( $purchase->get_status(), [ 'started', 'pending', 'processing' ], true ) ) : ?>
+					<h3><?php smliser_esc_html_e( 'Manage purchase' ); ?></h3>
+					<p class="smliser-review-help"><?php smliser_esc_html_e( 'This only changes the local record; it does not cancel, refund or verify a provider payment. A verified payment may still issue a license, and the buyer remains blocked from starting another checkout.' ); ?></p>
+					<form class="smliser-review-form" method="post" action="<?php echo escUrl( $actions['status'] ); ?>" data-smliser-form
+						data-confirm="<?php smliser_esc_attr_e( 'This only changes the local record; it does not cancel, refund or verify a provider payment. A verified payment may still issue a license, and the buyer remains blocked from starting another checkout.' ); ?>">
+						<div class="notice" data-smliser-form-message hidden></div>
+						<input type="hidden" name="request_id" value="<?php echo escAttr( (string) $purchase->get_id() ); ?>">
+						<label>
+							<span><?php smliser_esc_html_e( 'Status' ); ?></span>
+							<select name="status">
+								<option value="cancelled"><?php smliser_esc_html_e( 'Cancelled' ); ?></option>
+								<option value="failed"><?php smliser_esc_html_e( 'Failed' ); ?></option>
+								<option value="expired"><?php smliser_esc_html_e( 'Expired' ); ?></option>
+							</select>
+						</label>
+						<button type="submit" class="smliser-btn smliser-surface-btn"><?php smliser_esc_html_e( 'Update status' ); ?></button>
+					</form>
+				<?php endif; ?>
+
 				<h3><?php smliser_esc_html_e( 'Purchase events' ); ?></h3>
 				<?php if ( [] === $events ) : ?>
 					<p class="smliser-review-help"><?php smliser_esc_html_e( 'No events have been recorded yet.' ); ?></p>
@@ -189,7 +208,7 @@ $args = $page_handler->get_menu_args( $request );
 					<ol class="smliser-review-notes">
 						<?php foreach ( $events as $event ) : ?>
 							<li class="smliser-review-note">
-								<p class="smliser-review-note__meta"><strong><?php echo escHtml( $event->get_label() ); ?></strong> · <?php echo escHtml( $purchase::status_label( $event->get_status(), $purchase->get_purchase_method() ) ); ?> · <?php echo escHtml( \smliser_format_datetime( $event->get_created_at(), null, '' ) ); ?></p>
+								<p class="smliser-review-note__meta"><strong><?php echo escHtml( $event->get_label() ); ?></strong> · <?php echo escHtml( $purchase::status_label( $event->get_status(), $purchase->get_purchase_method() ) ); ?> · <?php echo escHtml( \smliser_format_datetime( $event->get_created_at(), null, '' ) ); ?><?php if ( $event->get_author_id() ) : ?> · <?php echo escHtml( $authors[ $event->get_author_id() ] ?? smliser__( 'Unknown' ) ); ?><?php endif; ?></p>
 							</li>
 						<?php endforeach; ?>
 					</ol>
@@ -227,7 +246,6 @@ $args = $page_handler->get_menu_args( $request );
 					<button type="submit" class="smliser-btn smliser-surface-btn"><i class="ti ti-note"></i> <?php smliser_esc_html_e( 'Add note' ); ?></button>
 				</form>
 
-				<?php if ( 'manual' === $purchase->get_purchase_method() ) : ?>
 				<h3><?php smliser_esc_html_e( 'Delete' ); ?></h3>
 				<p class="smliser-review-help">
 					<?php if ( $purchase->get_license_id() ) : ?>
@@ -236,13 +254,16 @@ $args = $page_handler->get_menu_args( $request );
 						<?php smliser_esc_html_e( 'Deletes this request, its notes and its receipt. The buyer is not told.' ); ?>
 					<?php endif; ?>
 				</p>
+				<?php if ( 'provider' === $purchase->get_purchase_method() ) : ?>
+					<p class="smliser-review-help"><?php smliser_esc_html_e( 'Provider payments are not cancelled or refunded. Verified renewals and refunds can still update the existing license; purchase replays will not recreate this record.' ); ?></p>
+				<?php endif; ?>
+				<p class="smliser-review-help"><?php smliser_esc_html_e( 'Before deleting an unresolved purchase, check the payment with the provider and resolve or refund it. After deletion, even a verified payment cannot issue a license from this checkout, and future checkout attempts may remain blocked.' ); ?></p>
 				<form class="smliser-review-form" method="post" action="<?php echo escUrl( $actions['delete'] ); ?>" data-smliser-form
 					data-confirm="<?php echo escAttr( sprintf( smliser__( 'Delete purchase request #%d? This cannot be undone.' ), $purchase->get_id() ) ); ?>" data-confirm-label="Delete" data-confirm-danger>
 					<div class="notice" data-smliser-form-message hidden></div>
 					<input type="hidden" name="request_id" value="<?php echo escAttr( (string) $purchase->get_id() ); ?>">
 					<button type="submit" class="smliser-btn smliser-btn-danger"><i class="ti ti-trash"></i> <?php smliser_esc_html_e( 'Delete request' ); ?></button>
 				</form>
-				<?php endif; ?>
 			</div>
 		</div>
 	<?php endif; ?>

@@ -741,7 +741,7 @@ class PurchaseRequest extends DataStore {
 	}
 
 	/**
-	 * Delete the request and its notes.
+	 * Delete the purchase and its events, retaining hashed provider replay guards.
 	 *
 	 * Only the records: the receipt file is the caller's to delete
 	 * (PurchaseRequestService::delete()), and a license issued from the
@@ -755,19 +755,89 @@ class PurchaseRequest extends DataStore {
 			return false;
 		}
 
-		if ( 'manual' !== $this->purchase_method ) {
-			throw new \LogicException( 'Only manual purchases can be deleted from the purchase request workflow.' );
-		}
-
 		$table        = TableName::PURCHASES->table();
-		$lock_query   = static::query()->select( 'id' )->from( $table )->where( 'id', '=', $this->id )->limit( 1 );
+		$lock_query   = static::query()->select( '*' )->from( $table )->where( 'id', '=', $this->id )->limit( 1 );
+		$event_query  = static::query()->select( 'provider_event_id' )->from( TableName::PURCHASE_EVENTS->table() )
+			->where( 'purchase_id', '=', $this->id )->where_not_null( 'provider_event_id' );
 		$delete_notes = static::query()->delete( TableName::PURCHASE_EVENTS->table() )
 			->where( 'purchase_id', '=', $this->id );
 		$delete_row   = static::query()->delete( $table )->where( 'id', '=', $this->id );
+		$tier_query   = static::query()->select( 'tier_id' )->from( $table )
+			->where( 'id', '=', $this->id )->limit( 1 );
+		$tier_id = (int) static::$DB->get_var( $tier_query->build(), $tier_query->get_bindings() );
+		if ( static::$DB->get_last_error() ) {
+			throw new DatabaseException( 'delete_failed', static::$DB->get_last_error() );
+		}
 
-		return (bool) static::$DB->transactional( function ( Database $db ) use ( $lock_query, $delete_notes, $delete_row ) {
-			if ( ! $db->get_row( $lock_query->lock_for_update()->build(), $lock_query->get_bindings() ) ) {
+		$deleted = (bool) static::$DB->transactional( function ( Database $db ) use ( $lock_query, $event_query, $delete_notes, $delete_row, $tier_id ) {
+			if ( $db->get_last_error() ) {
+				throw new DatabaseException( 'delete_failed', $db->get_last_error() );
+			}
+			if ( $tier_id > 0 ) {
+				Purchase::lock_tier( $tier_id );
+				if ( $db->get_last_error() ) {
+					throw new DatabaseException( 'delete_failed', $db->get_last_error() );
+				}
+			}
+			$current = $db->get_row( $lock_query->lock_for_update()->build(), $lock_query->get_bindings() );
+			if ( ! $current ) {
 				throw new DatabaseException( 'delete_failed', 'The purchase request was already deleted.' );
+			}
+			if ( (int) $current['tier_id'] !== $tier_id ) {
+				throw new DatabaseException( 'delete_failed', 'The purchase tier changed while acquiring its lock.' );
+			}
+
+			$event_ids = [];
+			$checkout_references = [];
+			if ( 'provider' === $current['purchase_method'] ) {
+				$event_ids = $db->get_results( $event_query->build(), $event_query->get_bindings() );
+				if ( ! empty( $db->get_last_error() ) ) {
+					throw new DatabaseException( 'delete_failed', $db->get_last_error() );
+				}
+				$reference_query = static::query()->select( 'body' )->from( TableName::PURCHASE_EVENTS->table() )
+					->where( 'purchase_id', '=', $this->id )->where( 'event_type', '=', 'checkout_provider_reference' );
+				$reference_rows = $db->get_results( $reference_query->build(), $reference_query->get_bindings() );
+				if ( $db->get_last_error() ) {
+					throw new DatabaseException( 'delete_failed', $db->get_last_error() );
+				}
+				$checkout_references = array_values( array_unique( array_filter( array_map(
+					static fn ( array $row ) : string => (string) $row['body'], $reference_rows
+				), static fn ( string $value ) : bool => '' !== $value ) ) );
+			}
+
+			$withdrawn = 'manual' === $current['purchase_method'] && self::STATUS_CANCELLED === $current['status'];
+			$unresolved = ! $withdrawn && ( empty( $current['license_id'] )
+				|| ( 'provider' === $current['purchase_method']
+					&& in_array( (string) $current['status'], [ self::STATUS_STARTED, self::STATUS_PENDING, self::STATUS_PROCESSING, self::STATUS_FAILED, self::STATUS_CANCELLED, self::STATUS_EXPIRED ], true ) ) );
+			if ( $unresolved ) {
+				$tier_id = (int) $current['tier_id'];
+				$user_id = (int) ( $current['user_id'] ?? 0 );
+				$case = [
+					'purchase_id' => $this->id,
+					'tier_id' => $tier_id,
+					'method' => (string) $current['purchase_method'],
+					'status' => (string) $current['status'],
+					'provider' => (string) ( $current['provider_id'] ?? '' ),
+					'checkout' => (string) ( $current['checkout_id'] ?? '' ),
+					'reference' => (string) ( $current['provider_reference'] ?? '' ),
+					'checkout_references' => $checkout_references,
+					'payment_reference' => (string) ( $current['payment_reference'] ?? '' ),
+				];
+				if ( $user_id > 0 ) {
+					PurchaseDeletion::record_retry_guard( 'user', $tier_id, (string) $user_id, $case );
+				} else {
+					$email = strtolower( trim( (string) ( $current['buyer_email'] ?? '' ) ) );
+					PurchaseDeletion::record_retry_guard( 'email', $tier_id, $email, $case );
+					$browser_query = static::query()->select( 'body' )->from( TableName::PURCHASE_EVENTS->table() )
+						->where( 'purchase_id', '=', $this->id )->where( 'event_type', '=', 'checkout_browser_binding' )->limit( 1 );
+					$browser = (string) $db->get_var( $browser_query->build(), $browser_query->get_bindings() );
+					if ( $db->get_last_error() ) {
+						throw new DatabaseException( 'delete_failed', $db->get_last_error() );
+					}
+					if ( 1 === preg_match( '/^[a-f0-9]{64}$/', $browser ) ) {
+						PurchaseDeletion::record_retry_guard( 'browser', $tier_id, $browser, $case );
+					}
+				}
 			}
 
 			// A request may have no notes, so 0 fails only with an error.
@@ -779,10 +849,32 @@ class PurchaseRequest extends DataStore {
 				throw new DatabaseException( 'delete_failed', $db->get_last_error() ?: 'The purchase request could not be deleted.' );
 			}
 
-			$this->id = 0;
+			if ( 'provider' === $current['purchase_method'] ) {
+				$provider = (string) $current['provider_id'];
+				PurchaseDeletion::record( $provider, 'checkout', (string) ( $current['checkout_id'] ?? '' ) );
+				PurchaseDeletion::record( $provider, 'reference', (string) ( $current['provider_reference'] ?? '' ) );
+				foreach ( $checkout_references as $reference ) {
+					if ( $reference !== (string) ( $current['provider_reference'] ?? '' ) ) {
+						PurchaseDeletion::record( $provider, 'reference', $reference );
+					}
+				}
+				foreach ( $event_ids as $event ) {
+					PurchaseDeletion::record( $provider, 'event', (string) $event['provider_event_id'] );
+				}
+			}
 
 			return true;
 		} );
+		if ( static::$DB->get_last_error() ) {
+			$error = static::$DB->get_last_error();
+			static::$DB->rollback();
+			throw new DatabaseException( 'delete_failed', $error );
+		}
+		if ( $deleted ) {
+			$this->id = 0;
+		}
+
+		return $deleted;
 	}
 
 	/**

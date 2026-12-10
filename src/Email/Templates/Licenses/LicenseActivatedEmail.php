@@ -48,7 +48,9 @@ class LicenseActivatedEmail extends EmailTemplate {
 	protected function variables() : array {
 		return array_merge( parent::variables(), [
 			'{{licensee_name}}' => $this->license->get_licensee_fullname(),
-			'{{license_key}}'   => $this->license->get_license_key(),
+			// Clear legacy placeholders in saved custom templates.
+			'{{license_key}}'   => '',
+			'{{service_id}}'    => '',
 			'{{domain}}'        => $this->domain,
 			'{{end_date}}'      => \smliser_format_datetime( $this->license->get_end_date() ),
 		] );
@@ -58,7 +60,6 @@ class LicenseActivatedEmail extends EmailTemplate {
 		$vars = $this->variables();
 
 		$licensee_name = \escHtml( $vars['{{licensee_name}}'] );
-		$license_key   = \escHtml( $vars['{{license_key}}'] );
 		$domain        = \escHtml( $vars['{{domain}}'] );
 		$end_date      = \escHtml( $vars['{{end_date}}'] );
 		$support       = \escHtml( $vars['{{support_email}}'] );
@@ -68,7 +69,6 @@ class LicenseActivatedEmail extends EmailTemplate {
 			sprintf( smliser_esc_html__( 'Hi %s,' ), $licensee_name ),
 			smliser_esc_html__( 'Your license has been successfully activated on the domain below.' ),
 			smliser_esc_html__( 'Activated Domain' ),
-			smliser_esc_html__( 'License Key' ),
 			smliser_esc_html__( 'License Expires' ),
 			/* translators: %s: support (formatted) */
 			sprintf( smliser_esc_html__( 'If you did not activate this license or do not recognize the domain above, please contact us immediately at %s.' ), '<a href="mailto:' . $support . '" style="color:#6366f1;text-decoration:none;">' . $support . '</a>' ),
@@ -103,22 +103,10 @@ class LicenseActivatedEmail extends EmailTemplate {
                             </td>
                         </tr>
                         <tr>
-                            <td style="padding:0 0 16px;vertical-align:top;">
-                                <p style="margin:0 0 4px;font-size:11px;font-weight:700;
-                                           text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[3]}
-                                </p>
-                                <p style="margin:0;font-size:14px;color:#334155;
-                                           font-family:monospace;font-weight:600;letter-spacing:0.05em;">
-                                    {$license_key}
-                                </p>
-                            </td>
-                        </tr>
-                        <tr>
                             <td style="vertical-align:top;">
                                 <p style="margin:0 0 4px;font-size:11px;font-weight:700;
                                            text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[4]}
+                                    {$i18n[3]}
                                 </p>
                                 <p style="margin:0;font-size:14px;color:#334155;font-weight:600;">
                                     {$end_date}
@@ -132,7 +120,7 @@ class LicenseActivatedEmail extends EmailTemplate {
         </table>
 
         <p style="margin:0 0 16px;font-size:14px;color:#64748b;line-height:1.6;">
-            {$i18n[5]}
+            {$i18n[4]}
         </p>
         HTML;
 	}
@@ -175,7 +163,6 @@ class LicenseActivatedEmail extends EmailTemplate {
 				'type' => 'detail_card',
 				'rows' => [
 					[ 'label' => smliser__( 'Activated Domain' ), 'value' => '{{domain}}' ],
-					[ 'label' => smliser__( 'License Key' ),      'value' => '{{license_key}}' ],
 					[ 'label' => smliser__( 'License Expires' ),  'value' => '{{end_date}}' ],
 				],
 				'editable'  => true,

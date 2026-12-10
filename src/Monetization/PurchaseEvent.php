@@ -52,7 +52,7 @@ final class PurchaseEvent extends DataStore {
 		return match ( $this->event_type ) {
 			'checkout_started' => smliser__( 'Started' ),
 			'inline_checkout_ready', 'hosted_checkout_ready', 'provider_pending', 'manual_submitted' => smliser__( 'Pending' ),
-			'provider_processing' => smliser__( 'Processing' ),
+			'provider_processing', 'checkout_initialization_uncertain' => smliser__( 'Processing' ),
 			'checkout_initialization_failed', 'provider_failed' => smliser__( 'Failed' ),
 			'provider_cancelled', 'sale_cancelled' => smliser__( 'Cancelled' ),
 			'provider_expired' => smliser__( 'Expired' ),

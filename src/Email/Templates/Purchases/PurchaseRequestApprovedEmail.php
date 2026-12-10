@@ -17,13 +17,12 @@ use SmartLicenseServer\Monetization\PurchaseRequest;
 /**
  * Sent to a buyer when their purchase request is approved: the license.
  *
- * Carries the license key, service ID and terms, download links, the
+ * Carries license terms, download links, the
  * reviewer's message when there is one, and a sign-up link for a guest.
  * The license document is attached, and a small locally stored app archive
  * is attached when it fits within the mail attachment limit.
  *
  * Tokens, besides PurchaseRequestEmail's:
- *   {{license_key}}      The license key.
  *   {{start_date}}       When the license starts.
  *   {{end_date}}         When it ends; "Never (lifetime)" for a lifetime license.
  *   {{activation_limit}} Sites it can be activated on; "Unlimited" when unlimited.
@@ -60,15 +59,16 @@ class PurchaseRequestApprovedEmail extends PurchaseRequestEmail {
 	}
 
 	protected function preheader() : string {
-		return smliser__( 'Your payment is confirmed. Your license key and its terms are inside.' );
+		return $this->subject();
 	}
 
 	protected function request_variables() : array {
 		$sites = $this->license->get_max_allowed_domains();
 
 		return [
-			'{{license_key}}'      => $this->license->get_license_key(),
-			'{{service_id}}'       => $this->license->get_service_id(),
+			// Clear legacy placeholders in saved custom templates.
+			'{{license_key}}'      => '',
+			'{{service_id}}'       => '',
 			'{{start_date}}'       => \smliser_format_datetime( $this->license->get_start_date(), null, 'N/A' ),
 			'{{end_date}}'         => \smliser_format_datetime( $this->license->get_end_date(), null, 'Never (lifetime)' ),
 			'{{activation_limit}}' => -1 === (int) $sites ? 'Unlimited' : (string) $sites,
@@ -106,7 +106,7 @@ class PurchaseRequestApprovedEmail extends PurchaseRequestEmail {
 	}
 
 	public function description() : string {
-		return smliser__( 'Sent to a buyer when their purchase request is approved: the license key and terms, with the license document attached.' );
+		return smliser__( 'Sent to a buyer when their purchase request is approved, with the license document attached.' );
 	}
 
 	public static function preview() : static {
@@ -151,8 +151,6 @@ class PurchaseRequestApprovedEmail extends PurchaseRequestEmail {
 				'id'        => 'details',
 				'type'      => 'detail_card',
 				'rows'      => [
-					[ 'label' => smliser__( 'License Key' ), 'value' => '{{license_key}}' ],
-					[ 'label' => smliser__( 'Service ID' ), 'value' => '{{service_id}}' ],
 					[ 'label' => smliser__( 'Start Date' ), 'value' => '{{start_date}}' ],
 					[ 'label' => smliser__( 'Expiry Date' ), 'value' => '{{end_date}}' ],
 					[ 'label' => smliser__( 'Activation Limit' ), 'value' => '{{activation_limit}} site(s)' ],

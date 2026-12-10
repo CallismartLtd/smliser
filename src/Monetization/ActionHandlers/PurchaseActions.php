@@ -12,10 +12,12 @@ namespace SmartLicenseServer\Monetization\ActionHandlers;
 
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
+use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Monetization\PurchaseRequestService;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\Security\CSRF\CSRF;
 
 /**
  * The action of the purchase page (PurchasePages): a POST answering JSON.
@@ -33,7 +35,9 @@ class PurchaseActions {
 	 */
 	public function __construct(
 		private PurchaseRequestService $requests,
-		private Guard $guard
+		private Guard $guard,
+		private CSRF $csrf,
+		private URLManager $urls
 	) {}
 
 	/**
@@ -59,7 +63,8 @@ class PurchaseActions {
 			],
 			$request->get_file( 'receipt' ),
 			$user instanceof User ? $user : null,
-			(string) $request->ip()
+			(string) $request->ip(),
+			$user instanceof User ? '' : hash( 'sha256', $this->csrf->token( 'checkout-browser' ) )
 		);
 
 		if ( $result instanceof Exception ) {
@@ -90,5 +95,31 @@ class PurchaseActions {
 			],
 			200
 		);
+	}
+
+	/**
+	 * Withdraw a guest's manual request from its bound browser.
+	 */
+	public function withdraw( Request $request ) : Response {
+		if ( $this->guard->has_principal() ) {
+			return Response::json( [ 'success' => false, 'message' => smliser__( 'The purchase could not be found.' ) ], 404 )->set_header( 'Cache-Control', 'no-store' );
+		}
+		$tier_id = (int) $request->route_param( 'tier_id', 0 );
+		$result = $this->requests->cancel_by_browser(
+			(int) $request->get( 'purchase_id', 0 ),
+			$tier_id,
+			hash( 'sha256', $this->csrf->token( 'checkout-browser' ) )
+		);
+		if ( $result instanceof Exception ) {
+			return Response::json( [
+				'success' => false,
+				'message' => $result->get_error_message(),
+			], (int) ( $result->get_error_data()['status'] ?? 500 ) )->set_header( 'Cache-Control', 'no-store' );
+		}
+		return Response::json( [
+			'success' => true,
+			'message' => smliser__( 'Your review request was withdrawn. This does not cancel or refund any payment.' ),
+			'redirect' => $this->urls->url( sprintf( '%s/%d', \SmartLicenseServer\Monetization\Sales\SalesUrls::CHECKOUT_PATH, $tier_id ) )->url(),
+		] )->set_header( 'Cache-Control', 'no-store' );
 	}
 }

@@ -57,6 +57,10 @@ final class SaleFulfillmentTest extends TestCase {
 				parent::__construct( $licensing );
 			}
 
+			protected function with_locked_sale( SaleEvent $sale, callable $work ) : array {
+				return $work();
+			}
+
 			protected function find_tier( int $id ) : ?PricingTier {
 				return $this->tier;
 			}
@@ -68,6 +72,10 @@ final class SaleFulfillmentTest extends TestCase {
 			}
 
 			protected function record_purchase( SaleEvent $sale, License $license ) : true|Exception {
+				return true;
+			}
+
+			protected function validate_sale_checkout( SaleEvent $sale ) : true|Exception {
 				return true;
 			}
 

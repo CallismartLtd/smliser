@@ -87,8 +87,13 @@ final class PurchasesPage implements PersonalOnlyPageInterface {
 				'id'            => $purchase->get_id(),
 				'product'       => $this->requests->get_product_name( $purchase ),
 				'price'         => $purchase->get_price() ?: 'N/A',
-				'status'        => PurchaseRequest::status_label( $purchase->get_status(), $purchase->get_purchase_method() ),
+				'status'        => 'manual' === $purchase->get_purchase_method() && PurchaseRequest::STATUS_CANCELLED === $purchase->get_status()
+					? smliser__( 'Request withdrawn' )
+					: ( 'provider' === $purchase->get_purchase_method() && in_array( $purchase->get_status(), [ PurchaseRequest::STATUS_FAILED, PurchaseRequest::STATUS_CANCELLED, PurchaseRequest::STATUS_EXPIRED ], true )
+						? smliser__( 'Unresolved' )
+						: PurchaseRequest::status_label( $purchase->get_status(), $purchase->get_purchase_method() ) ),
 				'status_key'    => $purchase->get_status(),
+				'can_cancel'    => 'manual' === $purchase->get_purchase_method() && $purchase->is_pending(),
 				'submitted'     => $this->format_date( $purchase->get_created_at() ),
 				'decided'       => $purchase->is_pending() ? '' : $this->format_date( $purchase->get_reviewed_at() ),
 				'message_label' => PurchaseRequest::STATUS_APPROVED === $purchase->get_status() ? smliser__( 'Message from the seller' ) : smliser__( 'Reason' ),
@@ -111,7 +116,8 @@ final class PurchasesPage implements PersonalOnlyPageInterface {
 				'purchases'  => $purchases,
 				'pagination' => $this->pagination( $result['pagination'], 'purchases' ),
 				'verified'   => (bool) $user?->is_email_verified(),
+				'cancel_url' => $this->urlmanager->client_dashboard_url( 'json/purchases/cancel' )->url(),
 			]
-		);
+		)->add_script( View::FORMS_SCRIPT );
 	}
 }

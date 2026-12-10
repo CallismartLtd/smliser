@@ -7,21 +7,81 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Monetization\Sales;
 
+use SmartLicenseServer\Core\DataStore;
 use SmartLicenseServer\Exceptions\DatabaseException;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\Monetization;
 use SmartLicenseServer\Monetization\Purchase;
+use SmartLicenseServer\Monetization\PurchaseDeletion;
 use SmartLicenseServer\Monetization\PurchaseEvent;
 use SmartLicenseServer\Monetization\PricingTier;
+use SmartLicenseServer\Schema\TableName;
 
 /**
  * Creates purchase attempts and records normalized provider lifecycle events.
  */
-final class PurchaseLedger {
+final class PurchaseLedger extends DataStore {
+
+	/**
+	 * Resolve the lock without starting a transaction snapshot. All fields are
+	 * revalidated after the lock is held.
+	 *
+	 * @return array{tier_id:int, purchase_id:int}
+	 */
+	public function sale_lock_context( SaleEvent $event ) : array {
+		$purchase = '' !== $event->checkout_id
+			? Purchase::get_by_checkout_id( $event->checkout_id )
+			: Purchase::get_by_provider_reference( $event->provider_id, $event->reference );
+		if ( static::$DB->get_last_error() ) {
+			throw new DatabaseException( 'sale_lock_lookup_failed', static::$DB->get_last_error() );
+		}
+
+		$tier_id = $purchase?->get_tier_id() ?? 0;
+		if ( $tier_id <= 0 ) {
+			$tier_id = $event->tier_id;
+			if ( $tier_id <= 0 ) {
+				$tier_id = License::get_by_source( $event->provider_id, $event->reference )?->get_tier_id() ?? 0;
+				if ( static::$DB->get_last_error() ) {
+					throw new DatabaseException( 'sale_lock_lookup_failed', static::$DB->get_last_error() );
+				}
+			}
+		}
+
+		return [ 'tier_id' => $tier_id, 'purchase_id' => $purchase?->get_id() ?? 0 ];
+	}
+
+	/**
+	 * Serialize lifecycle changes when the pricing tier no longer exists.
+	 * Must be called inside a transaction, after locking any purchase row.
+	 */
+	public function lock_sale_license( SaleEvent $event ) : bool {
+		$query = static::query()->select( 'id' )->from( TableName::LICENSES->table() )
+			->where( 'provider_id', '=', $event->provider_id )
+			->where( 'external_ref', '=', $event->reference )
+			->limit( 1 )->lock_for_update();
+		$id = static::$DB->get_var( $query->build(), $query->get_bindings() );
+		if ( static::$DB->get_last_error() ) {
+			throw new DatabaseException( 'sale_lock_failed', static::$DB->get_last_error() );
+		}
+
+		return (bool) $id;
+	}
 
 	public function validate_sale_checkout( SaleEvent $event ) : true|Exception {
+		try {
+			if ( PurchaseDeletion::matches( $event->provider_id, $event->checkout_id, $event->reference, $event->event_id ) ) {
+				if ( SaleEvent::PURCHASED !== $event->type && PurchaseDeletion::matches( $event->provider_id, '', $event->reference ) ) {
+					return true;
+				}
+
+				return new Exception( 'checkout_not_found', smliser__( 'The checkout could not be found.' ), [ 'status' => 404 ] );
+			}
+		} catch ( DatabaseException $e ) {
+			return new Exception( 'purchase_guard_failed', smliser__( 'The provider event could not be recorded.' ), [ 'status' => 500 ] );
+		}
+
 		if ( '' === $event->checkout_id ) {
 			return true;
 		}
@@ -35,9 +95,24 @@ final class PurchaseLedger {
 		return true;
 	}
 
+	/**
+	 * Lifecycle events may update the retained license without a ledger entry.
+	 */
+	public function is_deleted_reference( SaleEvent $event ) : bool|Exception {
+		try {
+			return PurchaseDeletion::matches( $event->provider_id, '', $event->reference );
+		} catch ( DatabaseException $e ) {
+			return new Exception( 'purchase_guard_failed', smliser__( 'The provider event could not be recorded.' ), [ 'status' => 500 ] );
+		}
+	}
+
 	public function start_checkout( CheckoutRequest $request ) : Purchase|Exception {
 		if ( '' === $request->checkout_id ) {
 			return new Exception( 'checkout_id_missing', smliser__( 'The checkout could not be recorded.' ), [ 'status' => 500 ] );
+		}
+
+		if ( $request->user_id <= 0 && 1 !== preg_match( '/^[a-f0-9]{64}$/', $request->browser_hash ) ) {
+			return new Exception( 'checkout_browser_missing', smliser__( 'The checkout could not be recorded.' ), [ 'status' => 400 ] );
 		}
 
 		$purchase = ( new Purchase() )
@@ -54,7 +129,19 @@ final class PurchaseLedger {
 			->set_purchase_status( Purchase::STATUS_STARTED );
 
 		try {
-			Purchase::transactional( static function () use ( $purchase, $request ) : void {
+			$result = Purchase::transactional( static function () use ( $purchase, $request ) : Purchase|Exception {
+				if ( ! Purchase::lock_tier( $request->tier->get_id() ) ) {
+					return new Exception( 'checkout_not_found', smliser__( 'The checkout could not be found.' ), [ 'status' => 404 ] );
+				}
+
+				$unresolved = $request->user_id > 0
+					? Purchase::unresolved_for_user( $request->tier->get_id(), $request->user_id, $request->email_verified ? $request->licensee_email : '' )
+					: Purchase::unresolved_for_browser( $request->tier->get_id(), $request->browser_hash );
+
+				if ( null !== $unresolved || PurchaseDeletion::buyer_retry_blocked( $request->tier->get_id(), $request->user_id, $request->email_verified ? $request->licensee_email : '', $request->browser_hash ) ) {
+					return new Exception( 'checkout_unresolved', smliser__( 'An earlier purchase for this option is unresolved. Contact the seller before trying to pay again.' ), [ 'status' => 409 ] );
+				}
+
 				$purchase->save();
 				PurchaseEvent::record(
 					$purchase,
@@ -62,12 +149,18 @@ final class PurchaseLedger {
 					Purchase::STATUS_STARTED,
 					$request->provider_id
 				);
+
+				if ( $request->user_id <= 0 ) {
+					PurchaseEvent::record( $purchase, 'checkout_browser_binding', body: $request->browser_hash );
+				}
+
+				return $purchase;
 			} );
 		} catch ( DatabaseException $e ) {
 			return new Exception( 'purchase_not_recorded', smliser__( 'The checkout could not be recorded.' ), [ 'status' => 500 ] );
 		}
 
-		return $purchase;
+		return $result;
 	}
 
 	/**
@@ -108,6 +201,10 @@ final class PurchaseLedger {
 					}
 
 					$current->save();
+				}
+
+				if ( 'inline_checkout_ready' === $event_type && '' !== $provider_reference ) {
+					PurchaseEvent::record( $current, 'checkout_provider_reference', body: $provider_reference );
 				}
 
 				PurchaseEvent::record(
@@ -159,6 +256,18 @@ final class PurchaseLedger {
 		?License $license,
 		string $status
 	) : Purchase|Exception {
+		$valid = $this->validate_sale_checkout( $event );
+		if ( $valid instanceof Exception ) {
+			return $valid;
+		}
+		$deleted = $this->is_deleted_reference( $event );
+		if ( $deleted instanceof Exception ) {
+			return $deleted;
+		}
+		if ( $deleted ) {
+			return new Exception( 'checkout_not_found', smliser__( 'The checkout could not be found.' ), [ 'status' => 404 ] );
+		}
+
 		$purchase = '' !== $event->checkout_id
 			? Purchase::get_by_checkout_id( $event->checkout_id )
 			: null;

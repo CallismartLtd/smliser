@@ -254,6 +254,8 @@ final class FlutterwaveProvider implements InlineCheckoutProviderInterface, Webh
 				'title' => $request->tier->get_name(),
 			],
 			'callback_url'   => $this->urlmanager->url( 'flutterwave/checkout/complete' )->url(),
+			'checkout_id'    => $request->checkout_id,
+			'tier_id'        => $request->tier->get_id(),
 			'csrf_token'     => $this->csrf->token(),
 			'failure_message' => smliser__( 'The checkout could not be started. Please contact us for help.' ),
 		];
@@ -275,8 +277,8 @@ final class FlutterwaveProvider implements InlineCheckoutProviderInterface, Webh
 			->add_script(
 				'flutterwave-checkout',
 				$this->urlmanager->url( 'flutterwave/checkout.js' ),
-				[ 'flutterwave-sdk' ],
-				'1.1.2'
+				[ 'flutterwave-sdk', 'checkout-result' ],
+				'1.1.3'
 			);
 
 		return null;
@@ -370,6 +372,22 @@ final class FlutterwaveProvider implements InlineCheckoutProviderInterface, Webh
 	 * @param string $tx_ref
 	 * @return list<SaleEvent|CheckoutStatusEvent>|Exception
 	 */
+	public function verify_checkout_reference( string $tx_ref ) : array|Exception {
+		if ( 1 !== preg_match( '/^smliser-[a-f0-9]{40}$/', $tx_ref ) ) {
+			return $this->error( 'invalid_checkout_response', smliser__( 'The Flutterwave payment response is invalid.' ), 400 );
+		}
+		$response = $this->api( 'GET', '/transactions/verify_by_reference?tx_ref=' . rawurlencode( $tx_ref ) );
+		if ( $response instanceof Exception ) {
+			return $this->error( 'transaction_unconfirmed', smliser__( 'We could not confirm whether checkout started. Contact the seller before trying to pay again.' ), 503 );
+		}
+		$transaction = $response['data'] ?? null;
+		$id = is_array( $transaction ) ? $this->text( $transaction['id'] ?? '' ) : '';
+		if ( '' === $id || ! is_array( $transaction ) || $this->text( $transaction['tx_ref'] ?? '' ) !== $tx_ref ) {
+			return $this->error( 'transaction_unconfirmed', smliser__( 'We could not confirm whether checkout started. Contact the seller before trying to pay again.' ), 503 );
+		}
+		return $this->verify_checkout( $id, $tx_ref );
+	}
+
 	public function verify_checkout( string $transaction_id, string $tx_ref ) : array|Exception {
 		if ( 1 !== preg_match( '/^[0-9]+$/', $transaction_id ) || 1 !== preg_match( '/^smliser-[a-f0-9]{40}$/', $tx_ref ) ) {
 			return $this->error( 'invalid_checkout_response', smliser__( 'The Flutterwave payment response is invalid.' ), 400 );

@@ -35,6 +35,8 @@ final class CheckoutRequest {
 	 * @param string            $checkout_id   The core's opaque ledger ID; attach it to provider metadata and callbacks.
 	 * @param int               $user_id       Signed-in buyer ID, or 0 for a guest.
 	 * @param string            $price         The display price shown on the core checkout page.
+	 * @param bool              $email_verified Whether the signed-in buyer verified their email.
+	 * @param string            $browser_hash   Guest browser capability digest; never the cookie itself.
 	 */
 	public function __construct(
 		public readonly PricingTier $tier,
@@ -46,6 +48,8 @@ final class CheckoutRequest {
 		public readonly string $cancel_url,
 		public readonly string $checkout_id = '',
 		public readonly int $user_id = 0,
-		public readonly string $price = ''
+		public readonly string $price = '',
+		public readonly bool $email_verified = false,
+		public readonly string $browser_hash = ''
 	) {}
 }

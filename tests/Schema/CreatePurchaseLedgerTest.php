@@ -35,6 +35,61 @@ use SmartLicenseServer\Security\Actors\User;
 final class CreatePurchaseLedgerTest extends TestCase {
 
 	#[RunInSeparateProcess]
+	public function test_signed_in_checkout_blocks_unresolved_attempts_for_the_same_tier() : void {
+		if ( ! extension_loaded( 'sqlite3' ) ) {
+			$this->markTestSkipped( 'Needs ext-sqlite3.' );
+		}
+
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/database-functions.php';
+		SchemaRegistry::instance()->set_prefix( 'ledger_' );
+		$db = new Database( new SqliteAdapter( new DBConfigDTO( [ 'driver' => 'sqlite', 'dbname' => ':memory:' ] ) ) );
+		$db->exec( 'CREATE TABLE ledger_apps (id INTEGER PRIMARY KEY, name TEXT)' );
+		$db->exec( 'CREATE TABLE ledger_monetization (id INTEGER PRIMARY KEY, app_id INTEGER)' );
+		$db->exec( 'CREATE TABLE ledger_pricing_tiers (id INTEGER PRIMARY KEY, monetization_id INTEGER, name TEXT)' );
+		$db->exec( 'CREATE TABLE ledger_licenses (id INTEGER PRIMARY KEY, tier_id INTEGER, provider_id TEXT)' );
+		$db->exec( "INSERT INTO ledger_pricing_tiers VALUES (1, 1, 'Annual'), (2, 1, 'Lifetime'), (3, 1, 'Monthly')" );
+		( new CreatePurchaseLedger( $db ) )->up();
+		DataStore::set_database( $db );
+		$app = $this->createStub( AbstractHostedApp::class );
+		$app->method( 'get_id' )->willReturn( 1 );
+		$app->method( 'get_name' )->willReturn( 'App' );
+		$tier = ( new PricingTier() )->set_id( 1 )->set_name( 'Annual' );
+		$other_tier = ( new PricingTier() )->set_id( 2 )->set_name( 'Lifetime' );
+		$ledger = new PurchaseLedger();
+		$request = static fn ( PricingTier $tier, string $id, int $user ) : CheckoutRequest => new CheckoutRequest( $tier, $app, 'example', '', '', '', '', $id, $user );
+
+		$first = $ledger->start_checkout( $request( $tier, 'first', 7 ) );
+		$this->assertInstanceOf( Purchase::class, $first );
+		$blocked = $ledger->start_checkout( $request( $tier, 'duplicate', 7 ) );
+		$this->assertInstanceOf( Exception::class, $blocked );
+		$this->assertSame( 'checkout_unresolved', $blocked->get_error_code() );
+		$this->assertInstanceOf( Purchase::class, $ledger->start_checkout( $request( $tier, 'other-user', 8 ) ) );
+		$this->assertInstanceOf( Purchase::class, $ledger->start_checkout( $request( $other_tier, 'other-tier', 7 ) ) );
+		$ledger->update_checkout( $first, Purchase::STATUS_FAILED, 'checkout_initialization_uncertain' );
+		$this->assertInstanceOf( Exception::class, $ledger->start_checkout( $request( $tier, 'still-blocked', 7 ) ) );
+		$ledger->update_checkout( $first, Purchase::STATUS_FULFILLED, 'verified_sale' );
+		$after = $ledger->start_checkout( $request( $tier, 'after-fulfillment', 7 ) );
+		$this->assertInstanceOf( Purchase::class, $after );
+
+		$db->exec( "INSERT INTO ledger_purchases (purchase_method, provider_id, tier_id, buyer_email, user_id, status, created_at, updated_at) VALUES ('manual', 'local', 3, 'buyer@example.test', NULL, 'pending', '2026-01-01', '2026-01-01')" );
+		$guest_tier = ( new PricingTier() )->set_id( 3 )->set_name( 'Monthly' );
+		$this->assertInstanceOf( Exception::class, $ledger->start_checkout( new CheckoutRequest( $guest_tier, $app, 'example', 'buyer@example.test', '', '', '', 'verified-guest', 9, '', true ) ) );
+		$this->assertInstanceOf( Purchase::class, $ledger->start_checkout( new CheckoutRequest( $guest_tier, $app, 'example', 'buyer@example.test', '', '', '', 'unverified-guest', 10 ) ) );
+
+		$browser = str_repeat( 'a', 64 );
+		$guest = $ledger->start_checkout( new CheckoutRequest( $tier, $app, 'example', '', '', '', '', 'guest-first', browser_hash: $browser ) );
+		$this->assertInstanceOf( Purchase::class, $guest );
+		$this->assertSame( $guest->get_id(), Purchase::unresolved_for_browser( 1, $browser )?->get_id() );
+		$this->assertInstanceOf( Exception::class, $ledger->start_checkout( new CheckoutRequest( $tier, $app, 'example', '', '', '', '', 'guest-repeat', browser_hash: $browser ) ) );
+		$this->assertInstanceOf( Purchase::class, $ledger->start_checkout( new CheckoutRequest( $tier, $app, 'example', '', '', '', '', 'guest-other', browser_hash: str_repeat( 'b', 64 ) ) ) );
+		$this->assertInstanceOf( Exception::class, $ledger->start_checkout( new CheckoutRequest( $tier, $app, 'example', '', '', '', '', 'guest-no-binding' ) ) );
+		$this->assertTrue( $guest->delete() );
+		$this->assertInstanceOf( Exception::class, $ledger->start_checkout( new CheckoutRequest( $tier, $app, 'example', '', '', '', '', 'guest-after-deletion', browser_hash: $browser ) ) );
+		$this->assertTrue( $after->delete() );
+		$this->assertInstanceOf( Exception::class, $ledger->start_checkout( $request( $tier, 'signed-after-deletion', 7 ) ) );
+	}
+
+	#[RunInSeparateProcess]
 	public function test_provider_checkout_records_sale_and_does_not_regress_on_replay() : void {
 		if ( ! extension_loaded( 'sqlite3' ) ) {
 			$this->markTestSkipped( 'Needs ext-sqlite3.' );
@@ -47,6 +102,7 @@ final class CreatePurchaseLedgerTest extends TestCase {
 		$db->exec( 'CREATE TABLE ledger_monetization (id INTEGER PRIMARY KEY, app_id INTEGER)' );
 		$db->exec( 'CREATE TABLE ledger_pricing_tiers (id INTEGER PRIMARY KEY, monetization_id INTEGER, name TEXT)' );
 		$db->exec( 'CREATE TABLE ledger_licenses (id INTEGER PRIMARY KEY, tier_id INTEGER, provider_id TEXT)' );
+		$db->exec( "INSERT INTO ledger_pricing_tiers VALUES (1, 1, 'Annual')" );
 		( new CreatePurchaseLedger( $db ) )->up();
 		DataStore::set_database( $db );
 		$app = $this->createStub( AbstractHostedApp::class );
@@ -54,7 +110,7 @@ final class CreatePurchaseLedgerTest extends TestCase {
 		$app->method( 'get_name' )->willReturn( 'App' );
 		$tier = ( new PricingTier() )->set_id( 1 )->set_name( 'Annual' );
 		$ledger = new PurchaseLedger();
-		$purchase = $ledger->start_checkout( new CheckoutRequest( $tier, $app, 'example', '', '', '', '', 'checkout-1' ) );
+		$purchase = $ledger->start_checkout( new CheckoutRequest( $tier, $app, 'example', '', '', '', '', 'checkout-1', browser_hash: str_repeat( 'a', 64 ) ) );
 		$this->assertInstanceOf( Purchase::class, $purchase );
 		$license = ( new License() )->set_id( 7 )->set_tier_id( 1 );
 		$sale = SaleEvent::purchased( 'example', 'order-1', 1, 'buyer@example.test', event_id: 'sale-1', checkout_id: 'checkout-1' );
@@ -68,7 +124,7 @@ final class CreatePurchaseLedgerTest extends TestCase {
 		$this->assertSame( Purchase::STATUS_REFUNDED, Purchase::get_by_checkout_id( 'checkout-1' )?->get_status() );
 		$this->assertInstanceOf( Exception::class, $ledger->record_checkout_status( new CheckoutStatusEvent( 'other', 'checkout-1', CheckoutStatusEvent::FAILED ) ) );
 
-		$second = $ledger->start_checkout( new CheckoutRequest( $tier, $app, 'example', '', '', '', '', 'checkout-2' ) );
+		$second = $ledger->start_checkout( new CheckoutRequest( $tier, $app, 'example', '', '', '', '', 'checkout-2', browser_hash: str_repeat( 'b', 64 ) ) );
 		$this->assertInstanceOf( Purchase::class, $second );
 		$db->exec( "CREATE TRIGGER reject_ledger_events BEFORE INSERT ON ledger_purchase_events BEGIN SELECT RAISE(FAIL, 'event failure'); END" );
 		$this->assertInstanceOf( Exception::class, $ledger->update_checkout( $second, Purchase::STATUS_PENDING, 'inline_checkout_ready' ) );

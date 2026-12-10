@@ -46,7 +46,9 @@ class LicenseRenewedEmail extends EmailTemplate {
 	protected function variables() : array {
 		return array_merge( parent::variables(), [
 			'{{licensee_name}}' => $this->license->get_licensee_fullname(),
-			'{{license_key}}'   => $this->license->get_license_key(),
+			// Clear legacy placeholders in saved custom templates.
+			'{{license_key}}'   => '',
+			'{{service_id}}'    => '',
 			'{{end_date}}'      => \smliser_format_datetime( $this->license->get_end_date() ),
 		] );
 	}
@@ -55,7 +57,6 @@ class LicenseRenewedEmail extends EmailTemplate {
 		$vars = $this->variables();
 
 		$licensee_name = \escHtml( $vars['{{licensee_name}}'] );
-		$license_key   = \escHtml( $vars['{{license_key}}'] );
 		$end_date      = \escHtml( $vars['{{end_date}}'] );
 		$support       = \escHtml( $vars['{{support_email}}'] );
 
@@ -64,7 +65,6 @@ class LicenseRenewedEmail extends EmailTemplate {
 			sprintf( smliser_esc_html__( 'Hi %s,' ), $licensee_name ),
 			/* translators: %s: end date (formatted) */
 			sprintf( smliser_esc_html__( '✓ Your license has been renewed successfully. Your new expiry date is %s.' ), '<strong>' . $end_date . '</strong>' ),
-			smliser_esc_html__( 'License Key' ),
 			smliser_esc_html__( 'New Expiry Date' ),
 			/* translators: %s: support (formatted) */
 			sprintf( smliser_esc_html__( 'Thank you for renewing. If you have any questions, please contact us at %s.' ), '<a href="mailto:' . $support . '" style="color:#6366f1;text-decoration:none;">' . $support . '</a>' ),
@@ -96,22 +96,10 @@ class LicenseRenewedEmail extends EmailTemplate {
                 <td style="padding:24px;">
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                         <tr>
-                            <td style="padding:0 0 16px;vertical-align:top;">
-                                <p style="margin:0 0 4px;font-size:11px;font-weight:700;
-                                           text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[2]}
-                                </p>
-                                <p style="margin:0;font-size:15px;color:#1a1a2e;
-                                           font-family:monospace;font-weight:700;letter-spacing:0.05em;">
-                                    {$license_key}
-                                </p>
-                            </td>
-                        </tr>
-                        <tr>
                             <td style="vertical-align:top;">
                                 <p style="margin:0 0 4px;font-size:11px;font-weight:700;
                                            text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[3]}
+                                    {$i18n[2]}
                                 </p>
                                 <p style="margin:0;font-size:14px;color:#334155;font-weight:600;">
                                     {$end_date}
@@ -124,7 +112,7 @@ class LicenseRenewedEmail extends EmailTemplate {
         </table>
 
         <p style="margin:0 0 16px;font-size:14px;color:#64748b;line-height:1.6;">
-            {$i18n[4]}
+            {$i18n[3]}
         </p>
         HTML;
 	}
@@ -165,7 +153,6 @@ class LicenseRenewedEmail extends EmailTemplate {
 				'id'   => 'details',
 				'type' => 'detail_card',
 				'rows' => [
-					[ 'label' => smliser__( 'License Key' ),     'value' => '{{license_key}}' ],
 					[ 'label' => smliser__( 'New Expiry Date' ), 'value' => '{{end_date}}' ],
 				],
 				'editable'  => true,

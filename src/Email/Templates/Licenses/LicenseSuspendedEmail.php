@@ -48,7 +48,9 @@ class LicenseSuspendedEmail extends EmailTemplate {
 	protected function variables() : array {
 		return array_merge( parent::variables(), [
 			'{{licensee_name}}' => $this->license->get_licensee_fullname(),
-			'{{license_key}}'   => $this->license->get_license_key(),
+			// Clear legacy placeholders in saved custom templates.
+			'{{license_key}}'   => '',
+			'{{service_id}}'    => '',
 			'{{reason}}'        => $this->reason ?? 'No reason provided.',
 		] );
 	}
@@ -57,7 +59,6 @@ class LicenseSuspendedEmail extends EmailTemplate {
 		$vars = $this->variables();
 
 		$licensee_name = \escHtml( $vars['{{licensee_name}}'] );
-		$license_key   = \escHtml( $vars['{{license_key}}'] );
 		$reason        = \escHtml( $vars['{{reason}}'] );
 		$support       = \escHtml( $vars['{{support_email}}'] );
 
@@ -65,7 +66,6 @@ class LicenseSuspendedEmail extends EmailTemplate {
 			/* translators: %s: licensee name */
 			sprintf( smliser_esc_html__( 'Hi %s,' ), $licensee_name ),
 			smliser_esc_html__( '🚫 Your license has been suspended and is currently inactive. Please contact support to resolve this.' ),
-			smliser_esc_html__( 'License Key' ),
 			smliser_esc_html__( 'Reason' ),
 			/* translators: %s: support (formatted) */
 			sprintf( smliser_esc_html__( 'If you believe this suspension was made in error or need further assistance, please contact us at %s.' ), '<a href="mailto:' . $support . '" style="color:#6366f1;text-decoration:none;">' . $support . '</a>' ),
@@ -97,22 +97,10 @@ class LicenseSuspendedEmail extends EmailTemplate {
                 <td style="padding:24px;">
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                         <tr>
-                            <td style="padding:0 0 16px;vertical-align:top;">
-                                <p style="margin:0 0 4px;font-size:11px;font-weight:700;
-                                           text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[2]}
-                                </p>
-                                <p style="margin:0;font-size:15px;color:#1a1a2e;
-                                           font-family:monospace;font-weight:700;letter-spacing:0.05em;">
-                                    {$license_key}
-                                </p>
-                            </td>
-                        </tr>
-                        <tr>
                             <td style="vertical-align:top;">
                                 <p style="margin:0 0 4px;font-size:11px;font-weight:700;
                                            text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[3]}
+                                    {$i18n[2]}
                                 </p>
                                 <p style="margin:0;font-size:14px;color:#334155;line-height:1.6;">
                                     {$reason}
@@ -125,7 +113,7 @@ class LicenseSuspendedEmail extends EmailTemplate {
         </table>
 
         <p style="margin:0 0 16px;font-size:14px;color:#64748b;line-height:1.6;">
-            {$i18n[4]}
+            {$i18n[3]}
         </p>
         HTML;
 	}
@@ -165,7 +153,6 @@ class LicenseSuspendedEmail extends EmailTemplate {
 				'id'   => 'details',
 				'type' => 'detail_card',
 				'rows' => [
-					[ 'label' => smliser__( 'License Key' ), 'value' => '{{license_key}}' ],
 					[ 'label' => smliser__( 'Reason' ),      'value' => '{{reason}}' ],
 				],
 				'editable'  => true,

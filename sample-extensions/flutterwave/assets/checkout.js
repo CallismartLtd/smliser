@@ -5,16 +5,10 @@
 	const form = document.querySelector('[data-smliser-inline-checkout]');
 	const status = document.querySelector('[data-smliser-checkout-status]');
 	const result = document.querySelector('[data-smliser-checkout-result]');
-	const licenseKey = document.querySelector('[data-smliser-license-key]');
-	const serviceId = document.querySelector('[data-smliser-license-service-id]');
-	const licenseDocument = document.querySelector('[data-smliser-license-document]');
-	const appDownload = document.querySelector('[data-smliser-app-download]');
-	const createAccountMessage = document.querySelector('[data-smliser-create-account-message]');
-	const createAccount = document.querySelector('[data-smliser-create-account]');
 	const verifyButton = document.querySelector('[data-smliser-checkout-verify]');
 	const button = form?.querySelector('button[type="submit"]');
 
-	if (!checkout || !form || !status || !result || !licenseKey || !serviceId || !licenseDocument || !appDownload || !createAccountMessage || !createAccount || !verifyButton || !button) return;
+	if (!checkout || !form || !status || !result || !verifyButton || !button) return;
 
 	const failureMessage = checkout.failure_message;
 	const verifyingMessage = status.dataset.verifyingMessage || failureMessage;
@@ -24,6 +18,8 @@
 	delete flutterwaveConfig.callback_url;
 	delete flutterwaveConfig.csrf_token;
 	delete flutterwaveConfig.failure_message;
+	delete flutterwaveConfig.checkout_id;
+	delete flutterwaveConfig.tier_id;
 	let pendingPayment = null;
 	let verifying = false;
 
@@ -64,18 +60,13 @@
 				return;
 			}
 
-			licenseKey.textContent = body.license_key;
-			serviceId.textContent = body.service_id;
-			licenseDocument.href = body.license_document_url;
-			licenseDocument.hidden = !body.license_document_url;
-			appDownload.href = body.app_download_url;
-			appDownload.hidden = !body.app_download_url;
-			createAccount.href = body.account_signup_url;
-			createAccount.hidden = !body.account_signup_url;
-			createAccountMessage.hidden = !body.account_signup_url;
+			await window.SmliserCheckoutResult.open(result, body);
+			try {
+				localStorage.removeItem(`smliser-checkout:${checkout.tier_id}`);
+			} catch { /* The checkout has already been verified. */ }
 			form.hidden = true;
 			status.hidden = true;
-			result.hidden = false;
+			verifyButton.hidden = true;
 		} catch {
 			showError(failureMessage);
 			verifyButton.hidden = false;
@@ -102,6 +93,13 @@
 		const email = form.querySelector('[name="licensee_email"]').value.trim();
 		const name = form.querySelector('[name="licensee_name"]').value.trim();
 		button.disabled = true;
+		pendingPayment = { tx_ref: checkout.tx_ref, checkout_id: checkout.checkout_id };
+		try {
+			localStorage.setItem(`smliser-checkout:${checkout.tier_id}`, JSON.stringify({
+				callback_url: callbackUrl,
+				payment: pendingPayment
+			}));
+		} catch { /* Verification remains available on this page. */ }
 
 		try {
 			window.FlutterwaveCheckout({
@@ -110,25 +108,30 @@
 				callback: (payment) => {
 					if (null == payment?.transaction_id) {
 						showError(failureMessage);
-						button.disabled = false;
+						verifyButton.hidden = false;
 						return;
 					}
 
 					pendingPayment = {
 						transaction_id: payment.transaction_id,
-						tx_ref: payment.tx_ref || checkout.tx_ref
+						tx_ref: payment.tx_ref || checkout.tx_ref,
+						checkout_id: checkout.checkout_id
 					};
+					try {
+						localStorage.setItem(`smliser-checkout:${checkout.tier_id}`, JSON.stringify({
+							callback_url: callbackUrl,
+							payment: pendingPayment
+						}));
+					} catch { /* Verification remains available on this page. */ }
 					void verifyPayment();
 				},
 				onclose: () => {
-					if (!pendingPayment) {
-						button.disabled = false;
-					}
+					if (pendingPayment) verifyButton.hidden = false;
 				}
 			});
 		} catch {
 			showError(failureMessage);
-			button.disabled = false;
+			verifyButton.hidden = false;
 		}
 	});
 })();

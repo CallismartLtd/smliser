@@ -11,12 +11,16 @@ use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
+use SmartLicenseServer\Monetization\Purchase;
 use SmartLicenseServer\Monetization\Providers\InlineCheckoutProviderInterface;
 use SmartLicenseServer\Monetization\Sales\CheckoutStatusEvent;
 use SmartLicenseServer\Monetization\Sales\PurchaseLedger;
 use SmartLicenseServer\Monetization\Sales\SaleEvent;
 use SmartLicenseServer\Monetization\Sales\SaleFulfillment;
 use SmartLicenseServer\Monetization\Sales\LicenseDelivery;
+use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\Security\Actors\User;
+use SmartLicenseServer\Security\CSRF\CSRF;
 
 /**
  * Verifies modal callbacks with Flutterwave and applies the resulting sale.
@@ -27,7 +31,9 @@ final class FlutterwaveCheckoutActions {
 		private MonetizationRegistry $providers,
 		private SaleFulfillment $fulfillment,
 		private LicenseDelivery $delivery,
-		private PurchaseLedger $purchases
+		private PurchaseLedger $purchases,
+		private Guard $guard,
+		private CSRF $csrf
 	) {}
 
 	/**
@@ -61,9 +67,27 @@ final class FlutterwaveCheckoutActions {
 	public function complete( Request $request ) : Response {
 		$transaction_id = $request->json( 'transaction_id' );
 		$tx_ref         = $request->json( 'tx_ref' );
+		$checkout_id    = $request->json( 'checkout_id' );
 
-		if ( ( ! is_string( $transaction_id ) && ! is_int( $transaction_id ) ) || ! is_string( $tx_ref ) ) {
+		if ( ( null !== $transaction_id && ! is_string( $transaction_id ) && ! is_int( $transaction_id ) ) || ! is_string( $tx_ref ) || ! is_string( $checkout_id ) || 1 !== preg_match( '/^[a-f0-9]{32}$/', $checkout_id ) ) {
 			return $this->error( 'invalid_checkout_response', smliser__( 'The Flutterwave payment response is invalid.' ), 400 );
+		}
+
+		try {
+			$purchase = Purchase::get_by_checkout_id( $checkout_id );
+			$user = $this->guard->get_principal()?->get_actor();
+			$owned = $purchase && $user instanceof User && (
+				$purchase->get_user_id() > 0
+					? $purchase->get_user_id() === $user->get_id()
+					: $user->is_email_verified() && '' !== $purchase->get_buyer_email() && hash_equals( strtolower( trim( $user->get_email() ) ), strtolower( trim( $purchase->get_buyer_email() ) ) )
+			);
+			$browser = $purchase && ! $user instanceof User && $purchase->is_bound_to_browser( hash( 'sha256', $this->csrf->token( 'checkout-browser' ) ) );
+			if ( ! $purchase || FlutterwaveProvider::get_id() !== $purchase->get_provider_id() || ( ! $owned && ! $browser )
+				|| ! $purchase->is_bound_to_provider_reference( $tx_ref ) || Purchase::STATUS_REFUNDED === $purchase->get_status() ) {
+				return $this->error( 'checkout_not_found', smliser__( 'The checkout could not be found.' ), 404 );
+			}
+		} catch ( \Throwable $e ) {
+			return $this->error( 'checkout_not_found', smliser__( 'The checkout could not be found.' ), 404 );
 		}
 
 		$provider = $this->providers->get_provider( FlutterwaveProvider::get_id() );
@@ -72,7 +96,9 @@ final class FlutterwaveCheckoutActions {
 			return $this->error( 'provider_not_found', smliser__( 'The Flutterwave checkout is not available.' ), 404 );
 		}
 
-		$events = $provider->verify_checkout( (string) $transaction_id, $tx_ref );
+		$events = null === $transaction_id
+			? $provider->verify_checkout_reference( $tx_ref )
+			: $provider->verify_checkout( (string) $transaction_id, $tx_ref );
 
 		if ( $events instanceof Exception ) {
 			return $this->error(
@@ -86,6 +112,9 @@ final class FlutterwaveCheckoutActions {
 
 		foreach ( $events as $event ) {
 			if ( $event instanceof CheckoutStatusEvent && FlutterwaveProvider::get_id() === $event->provider_id ) {
+				if ( $checkout_id !== $event->checkout_id ) {
+					return $this->error( 'checkout_not_found', smliser__( 'The checkout could not be found.' ), 404 );
+				}
 				$recorded = $this->purchases->record_checkout_status( $event );
 
 				if ( $recorded instanceof Exception ) {
@@ -97,6 +126,9 @@ final class FlutterwaveCheckoutActions {
 
 			if ( ! $event instanceof SaleEvent || FlutterwaveProvider::get_id() !== $event->provider_id ) {
 				continue;
+			}
+			if ( $checkout_id !== $event->checkout_id || $purchase->get_tier_id() !== $event->tier_id ) {
+				return $this->error( 'checkout_not_found', smliser__( 'The checkout could not be found.' ), 404 );
 			}
 
 			$result = $this->fulfillment->process( $event );
@@ -128,14 +160,21 @@ final class FlutterwaveCheckoutActions {
 			);
 		}
 
+		return $this->delivery_response( $delivery );
+	}
+
+	/**
+	 * Return only the delivery links intended for the checkout page.
+	 *
+	 * @param array<string, mixed> $delivery
+	 */
+	private function delivery_response( array $delivery ) : Response {
 		return Response::json(
 			[
 				'success'                => true,
-				'license_key'            => $delivery['license_key'],
-				'service_id'             => $delivery['service_id'],
 				'license_document_url'   => $delivery['license_document_url'],
 				'app_download_url'       => $delivery['app_download_url'],
-				'account_signup_url'     => $delivery['account_signup_url'],
+				'account_signup_url'     => $this->guard->has_principal() ? '' : $delivery['account_signup_url'],
 				'download_links_expires' => $delivery['expires_at'],
 			]
 		)->set_header( 'Cache-Control', 'no-store' );

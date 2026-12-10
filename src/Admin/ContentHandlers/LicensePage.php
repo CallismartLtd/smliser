@@ -9,6 +9,7 @@
 namespace SmartLicenseServer\Admin\ContentHandlers;
 
 use SmartLicenseServer\Admin\Contracts\AdminPageInterface;
+use SmartLicenseServer\Admin\AdminAreas;
 use SmartLicenseServer\Admin\LicenseLogQuery;
 use SmartLicenseServer\Analytics\RepositoryAnalytics;
 use SmartLicenseServer\Background\Jobs\Purchases\CleanPurchaseReceiptsJob;
@@ -18,8 +19,10 @@ use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\Environments\Application\Theming\View;
 use SmartLicenseServer\Security\Actors\User;
+use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\Monetization;
+use SmartLicenseServer\Monetization\PurchaseDeletion;
 use SmartLicenseServer\Monetization\PurchaseRequest;
 use SmartLicenseServer\Monetization\PurchaseEvent;
 use SmartLicenseServer\Monetization\PurchaseRequestNote;
@@ -43,7 +46,8 @@ class LicensePage implements AdminPageInterface {
 		protected Settings $settings,
 		protected PurchaseRequestService $purchase_requests,
 		protected AssetsManager $assets_manager,
-		protected FileSystem $fs
+		protected FileSystem $fs,
+		protected Guard $guard
 	) {
 		// The purchase request review page: its forms post through page-forms.js; purchase-review.js shows receipts.
 		$this->assets_manager->set_script_category( View::FORMS_SCRIPT, AssetsManager::CATEGORY_ADMIN_DASHBOARD );
@@ -285,9 +289,17 @@ class LicensePage implements AdminPageInterface {
 		$pagination        = $data['pagination'];
 		$method_counts     = PurchaseRequest::count_by_method();
 		$delete_url        = $this->urlmanager->admin_url( 'admin/json/purchase-request-delete' )->url();
+		$status_url        = $this->urlmanager->admin_url( 'admin/json/purchase-request-status' )->url();
+		$principal         = $this->guard->get_principal();
+		$can_reconcile     = $principal?->acts_for_every_owner()
+			&& AdminAreas::allows( $principal, 'admin.licenses' )
+			&& AdminAreas::allows( $principal, 'monetization.license.issue' );
+		$guard_page        = max( 1, min( 100000, (int) $request->get( 'guard_page', 1 ) ) );
+		$retry_guards      = $can_reconcile ? PurchaseDeletion::retry_guards( $guard_page, 20 ) : [ 'items' => [], 'has_more' => false ];
+		$reconcile_url     = $this->urlmanager->admin_url( 'admin/json/purchase-request-reconcile-retry' )->url();
 		$page_handler      = $this;
 		$urlmanager        = $this->urlmanager;
-		$vars              = compact( 'request', 'method', 'purchase_requests', 'pagination', 'method_counts', 'delete_url', 'page_handler', 'urlmanager' );
+		$vars              = compact( 'request', 'method', 'purchase_requests', 'pagination', 'method_counts', 'delete_url', 'status_url', 'page_handler', 'urlmanager', 'can_reconcile', 'guard_page', 'retry_guards', 'reconcile_url' );
 
 		$this->locator->render( 'admin.contents.license.purchase-requests', $vars );
 	}
@@ -321,6 +333,7 @@ class LicensePage implements AdminPageInterface {
 		// Reviewers' names, for the notes and the decision.
 		$author_ids = array_unique( array_filter( array_merge(
 			array_map( static fn ( PurchaseRequestNote $note ) : int => $note->get_author_id(), $notes ),
+			array_map( static fn ( PurchaseEvent $event ) : int => $event->get_author_id(), $events ),
 			[ (int) $purchase?->get_reviewed_by() ]
 		) ) );
 		$authors    = [];
@@ -334,6 +347,7 @@ class LicensePage implements AdminPageInterface {
 			'note'    => $this->urlmanager->admin_url( 'admin/json/purchase-request-note' )->url(),
 			'approve' => $this->urlmanager->admin_url( 'admin/json/purchase-request-approve' )->url(),
 			'reject'  => $this->urlmanager->admin_url( 'admin/json/purchase-request-reject' )->url(),
+			'status'  => $this->urlmanager->admin_url( 'admin/json/purchase-request-status' )->url(),
 			'delete'  => $this->urlmanager->admin_url( 'admin/json/purchase-request-delete' )->url(),
 		];
 

@@ -19,6 +19,7 @@
  * @var string   $action        Manual-payment form URL.
  * @var string   $accept        Accepted receipt MIME types.
  * @var int      $max_bytes     Largest receipt in bytes.
+ * @var string   $downloads_url The purchased app's downloads page.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
 
@@ -44,6 +45,7 @@ if ( '' !== $unavailable ) {
 	<h1 class="panel-heading"><?php smliser_esc_html_e( 'Buy' ); ?> <?php echo escHtml( $app_name ); ?></h1>
 	<p class="panel-lead"><?php echo escHtml( $tier_name ); ?></p>
 
+	<?php if ( empty( $manual_recovery_only ) ) : ?>
 	<dl class="purchase-summary">
 		<dt><?php smliser_esc_html_e( 'Price' ); ?></dt>
 		<dd><?php echo escHtml( $price ); ?></dd>
@@ -56,9 +58,62 @@ if ( '' !== $unavailable ) {
 			<dd><?php echo escHtml( implode( ', ', $features ) ); ?></dd>
 		<?php endif; ?>
 	</dl>
+	<?php endif; ?>
 
 	<?php if ( '' !== $provider_name ) : ?>
 		<p class="field-hint"><?php echo escHtml( $provider_name ); ?></p>
+	<?php endif; ?>
+
+	<?php if ( ! empty( $manual_recovery ) ) : ?>
+		<section class="record-message" data-smliser-manual-recovery>
+			<strong><?php smliser_esc_html_e( 'Request' ); ?> #<?php echo escHtml( (string) $manual_recovery['id'] ); ?></strong>
+			<p><?php smliser_esc_html_e( 'Status' ); ?>: <?php echo escHtml( $manual_recovery['status'] ); ?></p>
+			<p><?php smliser_esc_html_e( 'This status describes the request, not the payment. Contact the seller about any payment.' ); ?></p>
+			<?php if ( ! empty( $manual_recovery['withdraw_url'] ) ) : ?>
+				<form method="post" action="<?php echo escUrl( $manual_recovery['withdraw_url'] ); ?>" data-smliser-form data-confirm="<?php smliser_esc_attr_e( 'Withdraw this review request? This does not cancel or refund any payment.' ); ?>" data-confirm-label="<?php smliser_esc_attr_e( 'Withdraw request' ); ?>">
+					<input type="hidden" name="_token" value="<?php echo escAttr( $manual_recovery['withdraw_token'] ); ?>">
+					<input type="hidden" name="purchase_id" value="<?php echo escAttr( (string) $manual_recovery['id'] ); ?>">
+					<button type="submit" class="btn btn-small"><?php smliser_esc_html_e( 'Withdraw request' ); ?></button>
+					<p data-smliser-form-message hidden></p>
+				</form>
+			<?php endif; ?>
+		</section>
+		<?php if ( ! empty( $manual_recovery_blocked ) ) : ?>
+			<p><?php smliser_esc_html_e( 'An earlier purchase for this option is unresolved. Contact the seller before trying to pay again.' ); ?></p>
+			</div>
+			<?php return; ?>
+		<?php endif; ?>
+		<?php if ( ! empty( $manual_recovery_only ) ) : ?>
+			</div>
+			<?php return; ?>
+		<?php endif; ?>
+	<?php endif; ?>
+
+	<?php if ( ! empty( $start_url ) ) : ?>
+		<div data-checkout-recovery data-tier="<?php echo escAttr( (string) ( $recovery_tier ?? 0 ) ); ?>" data-token="<?php echo escAttr( $start_token ); ?>" data-error="<?php smliser_esc_attr_e( 'The checkout could not be started. Please contact us for help.' ); ?>"<?php if ( ! empty( $hosted_checkout_id ) ) : ?> data-hosted-id="<?php echo escAttr( $hosted_checkout_id ); ?>" data-hosted-url="<?php echo escUrl( $hosted_verify_url ); ?>" data-hosted-auto="<?php echo ! empty( $hosted_auto_verify ) ? '1' : '0'; ?>"<?php endif; ?>>
+		<p data-checkout-recovery-status hidden></p>
+		<button type="button" class="btn btn-block" data-checkout-recovery-verify hidden><?php smliser_esc_html_e( 'Verify payment' ); ?></button>
+		<a class="btn btn-block" data-checkout-recovery-resume hidden><?php smliser_esc_html_e( 'Continue' ); ?></a>
+		<?php if ( ! empty( $checkout_blocked ) ) : ?>
+			<p><?php smliser_esc_html_e( 'An earlier purchase for this option is unresolved. Contact the seller before trying to pay again.' ); ?></p>
+		<?php else : ?>
+		<p><?php smliser_esc_html_e( 'Continue to payment. If you have an earlier payment in progress, contact the seller before trying again.' ); ?></p>
+		<form method="post" action="<?php echo escUrl( $start_url ); ?>" data-checkout-recovery-start>
+			<input type="hidden" name="_token" value="<?php echo escAttr( $start_token ); ?>">
+			<button type="submit" class="btn btn-accent btn-block"><?php smliser_esc_html_e( 'Continue' ); ?></button>
+		</form>
+		<?php endif; ?>
+		<section data-smliser-checkout-result data-title="<?php smliser_esc_attr_e( 'License Issued' ); ?>" data-downloads-url="<?php echo escUrl( $downloads_url ?? '' ); ?>" hidden>
+			<p><?php smliser_esc_html_e( 'The license is issued.' ); ?></p>
+			<p><a class="btn btn-block" data-smliser-license-document hidden><?php smliser_esc_html_e( 'Download license document' ); ?></a></p>
+			<p><a class="btn btn-block" data-smliser-app-download hidden><?php smliser_esc_html_e( 'Download app' ); ?></a></p>
+			<p><?php smliser_esc_html_e( 'Download links expire after 7 days.' ); ?></p>
+			<p data-smliser-create-account-message hidden><?php smliser_esc_html_e( 'Create an account to find this license in your dashboard. Verify this email address after signing up.' ); ?></p>
+			<p><a class="btn btn-block" data-smliser-create-account hidden><?php smliser_esc_html_e( 'Create my account' ); ?></a></p>
+		</section>
+		</div>
+		</div>
+		<?php return; ?>
 	<?php endif; ?>
 
 	<?php if ( $manual_payment ) : ?>
@@ -68,7 +123,7 @@ if ( '' !== $unavailable ) {
 
 	<form
 		<?php if ( $manual_payment ) : ?>
-			method="post" action="<?php echo escUrl( $action ); ?>" enctype="multipart/form-data" data-smliser-form
+			method="post" action="<?php echo escUrl( $action ); ?>" enctype="multipart/form-data" data-smliser-form data-smliser-manual-checkout
 		<?php else : ?>
 			data-smliser-inline-checkout
 		<?php endif; ?>
@@ -179,16 +234,18 @@ if ( '' !== $unavailable ) {
 		<?php endif; ?>
 	</form>
 
-	<section data-smliser-checkout-result hidden>
-		<p><?php smliser_esc_html_e( 'Your license has been successfully issued. Below are your license details. Please keep this information safe.' ); ?></p>
-		<strong><?php smliser_esc_html_e( 'License Key' ); ?></strong>
-		<code data-smliser-license-key></code>
-		<strong><?php smliser_esc_html_e( 'Service ID' ); ?></strong>
-		<code data-smliser-license-service-id></code>
+	<?php if ( $manual_payment ) : ?>
+	<section data-smliser-manual-result data-title="<?php smliser_esc_attr_e( 'Purchase request received' ); ?>" data-downloads-url="<?php echo escUrl( $downloads_url ); ?>" hidden>
+		<p data-smliser-manual-message></p>
+	</section>
+	<?php else : ?>
+	<section data-smliser-checkout-result data-title="<?php smliser_esc_attr_e( 'License Issued' ); ?>" data-downloads-url="<?php echo escUrl( $downloads_url ); ?>" hidden>
+		<p><?php smliser_esc_html_e( 'The license is issued.' ); ?></p>
 		<p><a class="btn btn-block" data-smliser-license-document hidden><?php smliser_esc_html_e( 'Download license document' ); ?></a></p>
 		<p><a class="btn btn-block" data-smliser-app-download hidden><?php smliser_esc_html_e( 'Download app' ); ?></a></p>
 		<p><?php smliser_esc_html_e( 'Download links expire after 7 days.' ); ?></p>
 		<p data-smliser-create-account-message hidden><?php smliser_esc_html_e( 'Create an account to find this license in your dashboard. Verify this email address after signing up.' ); ?></p>
 		<p><a class="btn btn-block" data-smliser-create-account hidden><?php smliser_esc_html_e( 'Create my account' ); ?></a></p>
 	</section>
+	<?php endif; ?>
 </div>

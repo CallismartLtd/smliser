@@ -43,14 +43,15 @@ class LicenseIssuedEmail extends EmailTemplate {
 	}
 
 	protected function preheader() : string {
-		return smliser__( 'Your license key has been issued. Find your key and activation details inside.' );
+		return $this->subject();
 	}
 
 	protected function variables() : array {
 		return array_merge( parent::variables(), [
 			'{{licensee_name}}'    => $this->license->get_licensee_fullname(),
-			'{{license_key}}'      => $this->license->get_license_key(),
-			'{{service_id}}'       => $this->license->get_service_id(),
+			// Clear legacy placeholders in saved custom templates.
+			'{{license_key}}'      => '',
+			'{{service_id}}'       => '',
 			'{{start_date}}'       => \smliser_format_datetime( $this->license->get_start_date(), null, 'N/A' ),
 			// A lifetime license has no end date.
 			'{{end_date}}'         => \smliser_format_datetime( $this->license->get_end_date(), null, 'Never (lifetime)' ),
@@ -65,8 +66,6 @@ class LicenseIssuedEmail extends EmailTemplate {
 		$vars = $this->variables();
 
 		$licensee_name    = \escHtml( $vars['{{licensee_name}}'] );
-		$license_key      = \escHtml( $vars['{{license_key}}'] );
-		$service_id       = \escHtml( $vars['{{service_id}}'] );
 		$start_date       = \escHtml( $vars['{{start_date}}'] );
 		$end_date         = \escHtml( $vars['{{end_date}}'] );
 		$activation_limit = \escHtml( $vars['{{activation_limit}}'] );
@@ -97,8 +96,6 @@ class LicenseIssuedEmail extends EmailTemplate {
 			/* translators: %s: licensee name */
 			sprintf( smliser_esc_html__( 'Hi %s,' ), $licensee_name ),
 			smliser_esc_html__( 'Your license has been successfully issued. Below are your license details. Please keep this information safe.' ),
-			smliser_esc_html__( 'License Key' ),
-			smliser_esc_html__( 'Service ID' ),
 			smliser_esc_html__( 'Start Date' ),
 			smliser_esc_html__( 'Expiry Date' ),
 			smliser_esc_html__( 'Activation Limit' ),
@@ -124,29 +121,12 @@ class LicenseIssuedEmail extends EmailTemplate {
             <tr>
                 <td style="padding:24px;">
 
-                    <p style="margin:0 0 4px;font-size:11px;font-weight:700;
-                               text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                        {$i18n[2]}
-                    </p>
-                    <p style="margin:0 0 20px;font-size:18px;font-weight:700;
-                               color:#1a1a2e;font-family:monospace;letter-spacing:0.05em;">
-                        {$license_key}
-                    </p>
-
-                    <p style="margin:0 0 4px;font-size:11px;font-weight:700;
-                               text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                        {$i18n[3]}
-                    </p>
-                    <p style="margin:0 0 20px;font-size:14px;color:#334155;font-weight:600;font-family:monospace;">
-                        {$service_id}
-                    </p>
-
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                         <tr>
                             <td width="50%" style="padding:0 16px 0 0;vertical-align:top;">
                                 <p style="margin:0 0 4px;font-size:11px;font-weight:700;
                                            text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[4]}
+                                    {$i18n[2]}
                                 </p>
                                 <p style="margin:0;font-size:14px;color:#334155;font-weight:600;">
                                     {$start_date}
@@ -155,7 +135,7 @@ class LicenseIssuedEmail extends EmailTemplate {
                             <td width="50%" style="vertical-align:top;">
                                 <p style="margin:0 0 4px;font-size:11px;font-weight:700;
                                            text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[5]}
+                                    {$i18n[3]}
                                 </p>
                                 <p style="margin:0;font-size:14px;color:#334155;font-weight:600;">
                                     {$end_date}
@@ -166,10 +146,10 @@ class LicenseIssuedEmail extends EmailTemplate {
                             <td colspan="2" style="padding-top:16px;vertical-align:top;">
                                 <p style="margin:0 0 4px;font-size:11px;font-weight:700;
                                            text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[6]}
+                                    {$i18n[4]}
                                 </p>
                                 <p style="margin:0;font-size:14px;color:#334155;font-weight:600;">
-                                    {$i18n[7]}
+                                    {$i18n[5]}
                                 </p>
                             </td>
                         </tr>
@@ -182,7 +162,7 @@ class LicenseIssuedEmail extends EmailTemplate {
         {$delivery_links}
 
         <p style="margin:0 0 16px;font-size:14px;color:#64748b;line-height:1.6;">
-            {$i18n[8]}
+            {$i18n[6]}
         </p>
         HTML;
 	}
@@ -246,8 +226,6 @@ class LicenseIssuedEmail extends EmailTemplate {
 				'id'   => 'details',
 				'type' => 'detail_card',
 				'rows' => [
-					[ 'label' => smliser__( 'License Key' ),       'value' => '{{license_key}}' ],
-					[ 'label' => smliser__( 'Service ID' ),        'value' => '{{service_id}}' ],
 					[ 'label' => smliser__( 'Start Date' ),        'value' => '{{start_date}}' ],
 					[ 'label' => smliser__( 'Expiry Date' ),       'value' => '{{end_date}}' ],
 					[ 'label' => smliser__( 'Activation Limit' ),  'value' => '{{activation_limit}} site(s)' ],

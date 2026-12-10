@@ -189,12 +189,21 @@ class LicensingService {
 		$saved = $this->save( $license );
 
 		if ( true === $saved && null !== $activity ) {
-			$this->log( $license, 'status_change', $activity + [
-				'comment' => sprintf( 'Status changed from %s to %s', $previous, $license->get_status() ),
-			] );
+			$this->log_status_change( $license, $previous, $activity );
 		}
 
 		return $saved;
+	}
+
+	/**
+	 * Record a committed status change.
+	 *
+	 * @param array{ip_address?: string, user_agent?: string, comment?: string, duration?: float} $activity
+	 */
+	public function log_status_change( License $license, string $previous, array $activity = [] ) : void {
+		$this->log( $license, 'status_change', $activity + [
+			'comment' => sprintf( 'Status changed from %s to %s', $previous, $license->get_status() ),
+		] );
 	}
 
 	/**

@@ -94,6 +94,13 @@ $tones = [
 						</a>
 					</div>
 				<?php endif; ?>
+				<?php if ( $purchase['can_cancel'] ) : ?>
+					<form method="post" action="<?php echo escUrl( $cancel_url ); ?>" data-smliser-form data-confirm="<?php smliser_esc_attr_e( 'Withdraw this review request? This does not cancel or refund any payment.' ); ?>" data-confirm-label="<?php smliser_esc_attr_e( 'Withdraw request' ); ?>">
+						<input type="hidden" name="purchase_id" value="<?php echo escAttr( (string) $purchase['id'] ); ?>">
+						<button type="submit" class="btn btn-small"><?php smliser_esc_html_e( 'Withdraw request' ); ?></button>
+						<p data-smliser-form-message hidden></p>
+					</form>
+				<?php endif; ?>
 			</li>
 		<?php endforeach; ?>
 	</ul>

@@ -18,8 +18,12 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - Checkout providers can optionally use the themed checkout page for inline payments, collecting guest details and verifying browser callbacks server-side while existing hosted redirects continue to work.
 - Inline checkout providers can add their own translated fields to the shared buyer form.
 - New licenses issued after provider sales are emailed to the buyer using the License Issued template; delivery is queued and requires a running background worker.
-- Confirmed sales now share license delivery: emails include the license key, service ID, license document and temporary download links; suitably small locally stored app ZIPs are attached too.
+- Confirmed sales now share license delivery: emails include a license document and temporary download links; suitably small locally stored app ZIPs are attached too.
 - The Flutterwave extension can sell one-time and recurring license tiers through an inline payment modal, with server-side transaction verification before issuing a license.
+- Buyers can return to a Flutterwave checkout in the same browser to verify an existing payment. Guests can withdraw pending manual requests in that browser, and signed-in buyers can withdraw them from My purchases.
+- Hosted payment providers can opt into server-verified checkout recovery and the shared purchase result dialog.
+- Administrators can update the local status of provider checkout attempts and delete purchase records without deleting their licenses. These actions do not cancel or refund provider payments.
+- After reconciling deleted purchases with their payment providers, authorized administrators can record evidence and clear the retained retry blocks. Purchase and payment references are retained for this purpose.
 - Installed themes and extensions can now be managed from their module cards, including automatic updates and securely saved premium marketplace credentials.
 - Administrators can independently hide an app from public repository pages and the public REST API (details and listings) without interrupting its release/update API.
 
@@ -34,6 +38,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Changed
 
+- License credentials are no longer displayed in email bodies or the Flutterwave checkout result; they remain in the attached license document.
+- After Flutterwave verifies a purchase, a dedicated result dialog offers downloads and eligible guest account creation before returning to the app's downloads page.
+- Manual checkout confirms submitted requests in a result dialog; closing it returns the buyer to the app's downloads page.
 - Manual-payment purchases now use the same themed `/checkout/<tier>` page as payment providers; existing `/purchase/<tier>` links continue to work.
 - Guest buyers can choose to create an account after a license is issued; they remain anonymous unless they follow the sign-up link and verify their email.
 
@@ -44,6 +51,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - Flutterwave extension 1.1.0 adds inline checkout and requires its public key in **Admin → Settings → Monetization → Flutterwave**. Keep the existing secret key and webhook hash configured.
 - Flutterwave extension 1.1.1 fixes the post-payment verification flow; update the extension to apply the fix and refresh its checkout script.
 - Flutterwave extension 1.1.2 displays the service ID, temporary download buttons and optional account sign-up after payment verification.
+- Flutterwave extension 1.1.3 replaces the exposed credentials with a result dialog and secure document download; update the extension to use it.
 
 ## [0.6.1] - 2026-12-07
 

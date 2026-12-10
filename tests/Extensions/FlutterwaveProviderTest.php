@@ -14,6 +14,7 @@ use Callismart\Http\HttpRequest;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use SmliserFlutterwave\FlutterwaveProvider;
+use SmliserFlutterwave\FlutterwaveCheckoutActions;
 use SmliserFlutterwave\SubscriptionStore;
 use SmartLicenseServer\Assets\AssetsManager;
 use SmartLicenseServer\Contracts\URLManagerInterface;
@@ -31,9 +32,14 @@ use SmartLicenseServer\Monetization\Sales\CheckoutSession;
 use SmartLicenseServer\Monetization\Sales\SaleEvent;
 use SmartLicenseServer\Security\Authentication\Session\SessionManager;
 use SmartLicenseServer\Security\CSRF\CSRF;
+use SmartLicenseServer\Security\Actors\User;
+use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\Security\Context\Principal;
+use SmartLicenseServer\Security\Permission\Role;
 
 require_once __DIR__ . '/../../sample-extensions/flutterwave/src/SubscriptionStore.php';
 require_once __DIR__ . '/../../sample-extensions/flutterwave/src/FlutterwaveProvider.php';
+require_once __DIR__ . '/../../sample-extensions/flutterwave/src/FlutterwaveCheckoutActions.php';
 
 final class FlutterwaveProviderTest extends TestCase {
 
@@ -203,7 +209,7 @@ final class FlutterwaveProviderTest extends TestCase {
 		$this->assertSame( $config['tx_ref'], $view->get( 'provider_reference' ) );
 		$this->assertSame( 'https://example.test/flutterwave/checkout/complete', $config['callback_url'] );
 		$this->assertTrue( $assets->has_script( 'flutterwave-sdk' ) );
-		$this->assertSame( [ 'flutterwave-sdk' ], $assets->get_script( 'flutterwave-checkout' )['dependencies'] );
+		$this->assertSame( [ 'flutterwave-sdk', 'checkout-result' ], $assets->get_script( 'flutterwave-checkout' )['dependencies'] );
 		$this->assertSame( '', $view->get( 'buyer_email' ) );
 	}
 
@@ -229,6 +235,43 @@ final class FlutterwaveProviderTest extends TestCase {
 
 		$this->assertInstanceOf( Exception::class, $result );
 		$this->assertSame( 503, $result->get_error_data()['status'] );
+	}
+
+	public function test_checkout_response_only_contains_delivery_links_and_gates_signup() : void {
+		$guard = new Guard();
+		$reflection = new ReflectionClass( FlutterwaveCheckoutActions::class );
+		$actions = $reflection->newInstanceWithoutConstructor();
+		$reflection->getProperty( 'guard' )->setValue( $actions, $guard );
+		$respond = $reflection->getMethod( 'delivery_response' );
+		$delivery = [
+			'license_key' => 'secret-key',
+			'service_id' => 'secret-service',
+			'license_document_url' => '/document',
+			'app_download_url' => '/package',
+			'account_signup_url' => '/signup',
+			'expires_at' => 'tomorrow',
+			'attachments' => [ 'secret-attachment' ],
+		];
+
+		$response = $respond->invoke( $actions, $delivery );
+		$this->assertSame(
+			[
+				'success' => true,
+				'license_document_url' => '/document',
+				'app_download_url' => '/package',
+				'account_signup_url' => '/signup',
+				'download_links_expires' => 'tomorrow',
+			],
+			$response->get_body()
+		);
+		$this->assertSame( 'no-store', $response->get_header( 'Cache-Control' ) );
+
+		$delivery['account_signup_url'] = '';
+		$this->assertSame( '', $respond->invoke( $actions, $delivery )->get_body()['account_signup_url'] );
+
+		$guard->set_principal( new Principal( new User(), new Role() ) );
+		$delivery['account_signup_url'] = '/signup';
+		$this->assertSame( '', $respond->invoke( $actions, $delivery )->get_body()['account_signup_url'] );
 	}
 
 	public function test_inline_checkout_rejects_invalid_callback_reference_before_api_request() : void {
@@ -280,6 +323,34 @@ final class FlutterwaveProviderTest extends TestCase {
 		$this->assertInstanceOf( CheckoutStatusEvent::class, $result[0] );
 		$this->assertSame( 'checkout-example', $result[0]->checkout_id );
 		$this->assertSame( CheckoutStatusEvent::FAILED, $result[0]->status );
+	}
+
+	public function test_reference_recovery_verifies_the_provider_transaction_before_reporting_status() : void {
+		$reference = 'smliser-' . str_repeat( 'a', 40 );
+		$adapter = $this->createMock( HttpAdapterInterface::class );
+		$adapter->expects( $this->exactly( 2 ) )->method( 'send' )->willReturn(
+			new HttpResponse( 200, 'OK', body: json_encode( [ 'status' => 'success', 'data' => [ 'id' => 123, 'tx_ref' => $reference ] ], JSON_THROW_ON_ERROR ) ),
+			new HttpResponse( 200, 'OK', body: json_encode( [ 'status' => 'success', 'data' => [
+				'id' => 123, 'tx_ref' => $reference, 'status' => 'failed',
+				'meta' => [ 'smliser_provider' => 'flutterwave', 'smliser_checkout_id' => 'checkout-example' ],
+			] ], JSON_THROW_ON_ERROR ) )
+		);
+		$provider = $this->provider( $adapter );
+		$provider->set_settings( [ 'secret_key' => 'test-secret' ] );
+		$result = $provider->verify_checkout_reference( $reference );
+		$this->assertInstanceOf( CheckoutStatusEvent::class, $result[0] );
+		$this->assertSame( CheckoutStatusEvent::FAILED, $result[0]->status );
+	}
+
+	public function test_reference_recovery_rejects_mismatched_response() : void {
+		$adapter = $this->createMock( HttpAdapterInterface::class );
+		$adapter->expects( $this->once() )->method( 'send' )->willReturn(
+			new HttpResponse( 200, 'OK', body: '{"status":"success","data":{"id":123,"tx_ref":"wrong"}}' )
+		);
+		$provider = $this->provider( $adapter );
+		$provider->set_settings( [ 'secret_key' => 'test-secret' ] );
+		$result = $provider->verify_checkout_reference( 'smliser-' . str_repeat( 'a', 40 ) );
+		$this->assertInstanceOf( Exception::class, $result );
 	}
 
 	public function test_full_refund_webhook_uses_flutterwaves_top_level_payload() : void {

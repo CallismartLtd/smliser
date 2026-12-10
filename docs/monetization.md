@@ -1,9 +1,10 @@
 # Monetization
 
 How Smart License Server sells licenses, and how an extension adds a way to
-sell them. The server never collects money and never keeps orders or
-subscriptions: a **provider** sells, and the server issues and manages the
-**license** the buyer gets.
+sell them. A **provider** collects payment; the server records purchase
+attempts and sales, and issues and manages the buyer's **license**. The
+purchase ledger supports administration and reconciliation, but it does not
+replace the provider's authoritative payment or subscription records.
 
 - [The model](#the-model)
 - [Built-in providers](#built-in-providers)
@@ -11,6 +12,7 @@ subscriptions: a **provider** sells, and the server issues and manages the
 - [Writing a provider](#writing-a-provider)
   - [The provider contract](#the-provider-contract)
   - [Hosted checkout](#hosted-checkout-checkoutproviderinterface)
+  - [Inline checkout](#inline-checkout-inlinecheckoutproviderinterface)
   - [Webhooks and sale events](#webhooks-and-sale-events-webhookproviderinterface)
   - [What the core does with a sale](#what-the-core-does-with-a-sale)
   - [Listening to sales](#listening-to-sales)
@@ -25,6 +27,7 @@ subscriptions: a **provider** sells, and the server issues and manages the
 | Monetization | An app's selling switch: on or off, plus its tiers. Turning it off stops new sales; licenses already sold keep working. | `Monetization\Monetization` |
 | Pricing tier | What a buyer gets: term (days, months, years or lifetime), sites per license, features. Each tier is sold by **one** provider, which keeps its own data on the tier (a price, a product ID...). | `Monetization\PricingTier` |
 | Provider | How a tier is sold. Registered in `MonetizationRegistry`. | `Monetization\Providers\MonetizationProviderInterface` |
+| Purchase | The local record of a manual request or provider checkout and its events, including its fulfillment status. | `Monetization\Purchase` |
 | License | What the buyer gets: a key, the app, the tier's terms copied onto it, and where it came from (provider ID + the provider's sale reference). | `Monetization\License` |
 | Licensing API | The only way licenses are issued and changed: issue, extend, set status, change terms, free a site. | `Monetization\LicensingService` |
 
@@ -32,11 +35,52 @@ A provider ID and a sale reference identify **one** license. Issuing again
 with the same pair returns the license already issued, so a repeated
 notification never issues twice.
 
+For signed-in buyers, checkout refuses a new attempt for the same tier while
+an earlier attempt is unresolved, including failed, cancelled, or expired
+attempts whose provider status may be uncertain. Verified email addresses also
+match guest records made with that email. Contact the seller to reconcile an
+unresolved payment; a local status change is not proof of a refund or provider
+cancellation. Initialization errors are recorded as processing because the
+provider may have received the request.
+
+New guest checkouts are bound to the browser's HTTP-only CSRF cookie
+using an action-specific server-signed token. Refreshing checkout on that
+browser detects the attempt; other browsers cannot recover it from an email
+address or checkout ID. Clearing the cookie, closing the browser, signing in,
+or changing the server secret can lose that association. Use HTTPS to protect
+browser cookies. Older anonymous attempts have no browser binding.
+
+Flutterwave stores the checkout reference in the browser so that buyers can
+return and verify a payment with Flutterwave after a refresh. Recovery verifies
+the existing attempt; it does not start another payment. If browser data is
+lost or the payment cannot be confirmed, buyers should contact the seller.
+Hosted providers do not yet have a general recovery mechanism.
+
+Manual requests await seller review rather than indicating a completed payment.
+Signed-in buyers can withdraw a pending request from My purchases, including a
+guest request associated with their verified email. A guest can see and withdraw
+their pending request from the checkout page in the browser that submitted it.
+Withdrawal only stops the review; it does not cancel or refund any payment.
+
+Permanently deleting a provider purchase keeps its license and retains hashed
+replay guards. Matching callbacks are rejected rather than recreating the
+purchase; verified renewals and refunds continue to update the existing license
+without recreating the purchase. Deletion does not cancel or refund a payment.
+Deleting an unresolved purchase also retains retry blocks and the purchase and
+payment references needed to reconcile them. After checking every represented
+payment directly with its provider, an authorized administrator can record
+evidence and clear the corresponding blocks under **Licenses → Purchase
+requests → Deleted purchase retry blocks**. Guest email and browser blocks
+must be reviewed separately. Clearing a block does not verify, cancel or refund
+a payment, issue a license, or remove provider replay guards. Older anonymous
+blocks require extra attestation because their original purchase details cannot
+be recovered.
+
 ## Built-in providers
 
 | ID | Name | How it sells |
 |---|---|---|
-| `local` | Manual payment | A purchase page (`/purchase/<tier ID>`) shows the price and payment instructions; the buyer uploads a receipt; an admin approves the purchase request and the license is issued. |
+| `local` | Manual payment | The shared themed checkout (`/checkout/<tier ID>`) shows payment instructions and collects the buyer details and receipt; an admin approves the purchase request before the license is issued. The former `/purchase/<tier ID>` URL remains an alias. |
 | `remote` | Remote store | A store you run elsewhere (WooCommerce, a custom shop) sells, then calls the [REST Licensing API](#other-ways-to-issue-licenses) with a service account. Each service account is a [channel](#channels). |
 
 Every other provider (Stripe, Paddle, Paystack, ...) comes from an extension.
@@ -92,8 +136,8 @@ example `SalesUrls`, `URLManager`, `Guard`). A complete, working example is
 Field types the dashboards render: `text`, `number`, `url`, `email`,
 `textarea`, `select`, `checkbox`.
 
-On top of it, two optional contracts give the provider a full sales flow
-without writing routes of its own.
+Optional checkout and webhook contracts give the provider a full sales flow
+without writing routes of its own. Checkout can be hosted or inline.
 
 ### Hosted checkout (`CheckoutProviderInterface`)
 
@@ -123,8 +167,10 @@ on sale and active (otherwise the buyer sees why), then calls
 | `provider_id` | The tier's full provider ID. Report the sale with it. |
 | `licensee_email`, `licensee_name` | The signed-in buyer; empty for a guest (your checkout asks). |
 | `success_url`, `cancel_url` | Where to send the buyer back (their licenses page; the app's page). |
+| `checkout_id` | Opaque core purchase ID; retain it in provider metadata and return it in verified events. |
+| `user_id`, `price` | Signed-in buyer ID (zero for a guest) and the displayed price. |
 
-Create the payment on your platform, passing the tier ID and provider ID
+Create the payment on your platform, passing the tier ID, provider ID and checkout ID
 along (as metadata), and return `new CheckoutSession( $payment_page_url )`.
 The buyer is redirected there (303). Return an `Exception` when the platform
 fails; the buyer sees "The checkout could not be started" and the error is
@@ -133,10 +179,117 @@ logged.
 The checkout issues nothing. The license is issued when your webhook reports
 the payment.
 
+#### Recoverable hosted checkout
+
+Hosted providers can opt into same-browser completion and recovery by
+implementing `RecoverableHostedCheckoutProviderInterface`. Existing hosted
+providers keep their redirect and webhook behavior without opting in.
+
+`expected_hosted_payment()` returns the tier's exact expected amount in minor
+units and ISO currency before the checkout starts. The core snapshots these
+values. `create_checkout()` must return a stable, nonempty provider reference
+and send the core checkout ID to the provider. Use the same reference for
+webhooks, and return buyers to the supplied success or cancellation URL.
+
+`verify_hosted_checkout()` must query the provider from the server and verify
+the checkout ID, provider, tier, actual paid amount and currency against the
+original snapshot. Return a purchased `SaleEvent` only after confirmed payment;
+include its checkout ID, stable reference, verified amount and currency. Return
+a `CheckoutSession` only when the existing unpaid checkout can safely resume,
+or an `Exception` when it cannot be verified. Never trust a browser callback or
+the expected amount alone as proof of payment. The core checks the event again
+under its purchase lock before issuing a license.
+
+The shared checkout shows verification and, where safe, a continuation link
+in the original browser. A confirmed sale opens the same result dialog used by
+inline providers. Browser data or cookies may be lost, so merchants should use
+the purchase ledger and provider records to reconcile interrupted payments.
+`sample-extensions/example-pay` demonstrates the contract using a fictional
+provider API; it must be adapted and verified against a real platform.
+
+### Inline checkout (`InlineCheckoutProviderInterface`)
+
+Use this optional contract when the buyer should stay on Smliser while paying
+in a provider's modal or embedded flow:
+
+```php
+public function prepare_inline_checkout( CheckoutRequest $request, View $view ) : ?Exception;
+```
+
+`InlineCheckoutProviderInterface` extends `CheckoutProviderInterface`, so
+`get_offer()` still points to `/checkout/<tier ID>`. The core validates the
+tier and app, builds the shared checkout `View` and passes it to the provider.
+The provider adds its public configuration and scripts with `View`'s asset
+methods; the active theme renders `templates/pages/checkout.php` around the
+standard buyer form and tier summary. To add provider-specific buyer fields,
+set `provider_fields` on the `View`:
+
+```php
+$view->set( 'provider_fields', [
+    [
+        'id'          => 'tax_id',
+        'type'        => 'text',
+        'label'       => 'Tax ID',
+        'required'    => true,
+        'description' => 'Enter the tax ID for your receipt.',
+    ],
+    [
+        'id'      => 'country',
+        'type'    => 'select',
+        'label'   => 'Country',
+        'options' => [ 'us' => 'United States', 'gb' => 'United Kingdom' ],
+    ],
+] );
+```
+
+Field IDs use lowercase letters, digits, `_` or `-`; supported types are
+`text`, `email`, `number`, `url`, `textarea`, `select` and `checkbox`.
+Labels, option labels and descriptions should be translated by the provider.
+The form names fields `provider_fields[<id>]`, so provider scripts can read
+them from the shared form. Hosted providers collect provider-specific fields
+on their own checkout page; the manual-payment provider uses the common
+receipt and payment-reference fields.
+
+When the provider generates a checkout reference during preparation, call
+`$view->set( 'provider_reference', $reference )`. The core records it before
+rendering the form so an interrupted checkout can be investigated. Do not put
+secrets or raw payment data in this field.
+
+The default page exposes
+`[data-smliser-inline-checkout]`, `#smliser-checkout-email`,
+`#smliser-checkout-name`, `[data-smliser-checkout-status]`,
+`[data-smliser-checkout-verify]`, `[data-smliser-checkout-result]`,
+`[data-smliser-license-document]`, `[data-smliser-app-download]` and
+`[data-smliser-create-account]` and `[data-smliser-create-account-message]`
+for provider scripts. The result element has `data-title` and
+`data-downloads-url`, the purchased app's downloads page. The core enqueues
+the `modal` script and style for inline pages. After verifying and fulfilling a
+purchase, providers can use `LicenseDelivery::prepare( $license )` to obtain
+temporary download URLs; expose only those URLs, not its license key, service
+ID or attachments, in checkout responses. Only offer its optional signup URL
+to signed-out buyers. The links expire after seven days.
+
+The Flutterwave example moves the result into a `SmliserModal` that cannot
+close via backdrop or Escape; its close button redirects to `data-downloads-url`.
+The status element exposes the translated progress message in
+`data-verifying-message`. Themes may restyle or replace the page while
+preserving these hooks, so a failed server verification can be retried without
+starting another payment.
+
+An inline page must not treat a browser callback as proof of payment. Use the
+callback's transaction identifier to verify the payment directly with the
+provider's API, validate the tier, amount, currency and buyer from that
+verified response, and only then pass `SaleEvent`s to `SaleFulfillment`.
+Keep webhooks for renewals, refunds and other server-to-server events. The
+themed page sets `Cache-Control: no-store`. If an existing tier's provider
+is missing or cannot start checkout, the same theme displays a clear
+unavailable message; a missing provider returns 503, and provider errors
+retain a valid HTTP error status. Only an unknown tier returns 404.
+
 ### Webhooks and sale events (`WebhookProviderInterface`)
 
 ```php
-public function handle_webhook( Request $request ) : array|Exception; // list<SaleEvent>
+public function handle_webhook( Request $request ) : array|Exception; // list<SaleEvent|CheckoutStatusEvent>
 ```
 
 The core receives your platform's webhooks at one fixed URL per provider:
@@ -170,6 +323,15 @@ Then translate the notification into zero or more `SaleEvent`s:
 - `$event_id` is the platform's stable ID for the notification. Pass it: the
   core retains applied event IDs on the license, so a repeated notification
   is skipped. Without an event ID, the core cannot deduplicate that event.
+- Pass the verified core `checkout_id` to `SaleEvent::purchased()` using its
+  named argument, and optionally `amount_minor` and `currency` when verified.
+  The checkout must belong to the same provider and tier. An empty checkout ID
+  remains supported for sales initiated outside this server.
+- For a verified pending, processing, failed, cancelled or expired checkout,
+  return `new CheckoutStatusEvent( $provider_id, $checkout_id, $status,
+  $reference, $event_id )`. These events record status without changing a
+  license. A pending attempt alone does not establish whether a buyer was
+  charged: reconcile it with the payment platform.
 - Notifications you do not care about: return `[]`.
 
 What the platform gets back:
@@ -201,6 +363,34 @@ $result = $container->get( SaleFulfillment::class )->process(
 Outcomes: `issued`, `renewed`, `revoked`, `cancelled`, or `unchanged` for a
 repeated purchase or an event already applied.
 
+Call `process()` outside any transaction opened by the extension. Fulfillment
+commits the license and purchase together before dispatching its notification;
+the database API cannot defer that notification until an enclosing transaction
+commits.
+
+When a provider sale issues a license, the core queues the **License Issued**
+email to the licensee. Manual-payment approvals use the same delivery contract.
+Both emails attach the license document, which contains the license key and
+service ID, and provide temporary download buttons for the document and app
+package when one is stored. Neither credential appears in the email body.
+A local app ZIP up to 10 MiB is attached too;
+larger or remotely stored packages remain available through the temporary
+download button. The buyer can create an account after the sale by following
+the optional sign-up link and verifying their email, or ignore it and keep
+using the license anonymously. No account is created automatically. The email
+template must be enabled and a background worker must be running.
+
+The download-token exchange endpoint requires **both** license credentials:
+
+```
+POST /smliser/v1/download-token/<app type>/<app slug>
+```
+
+Send `license_key` and `service_id` in the request body, never in the URL.
+`artifact` is optional; when omitted, the endpoint redirects to the app ZIP.
+The response is a short-lived download redirect (or a JSON URL when JSON is
+requested). The attached license document includes both required values.
+
 ### Listening to sales
 
 Every change fires `Events\Monetization\SaleProcessed`, after the license is
@@ -212,7 +402,7 @@ EventDispatcher::instance()->listen( SaleProcessed::class, function ( SaleProces
 } );
 ```
 
-Use it to email the buyer their key, notify the seller, or sync a CRM. Any
+Use it to notify the seller or sync a CRM. Any
 extension can listen, not only the provider's.
 
 ### Channels
@@ -237,6 +427,8 @@ references are its own. Most providers have one seller and return `''`.
 |---|---|
 | `Monetization\Providers\MonetizationProviderInterface` | Required provider contract. |
 | `Monetization\Providers\CheckoutProviderInterface` | Optional: hosted checkout. |
+| `Monetization\Providers\RecoverableHostedCheckoutProviderInterface` | Optional: server-verified hosted completion and recovery. |
+| `Monetization\Providers\InlineCheckoutProviderInterface` | Optional: app-hosted inline checkout. |
 | `Monetization\Providers\WebhookProviderInterface` | Optional: webhooks. |
 | `Monetization\Sales\SaleEvent` | A sale event: purchased, renewed, refunded, cancelled. |
 | `Monetization\Sales\CheckoutRequest`, `CheckoutSession` | Checkout input and output. |

@@ -15,6 +15,8 @@ use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Monetization\Providers\WebhookProviderInterface;
+use SmartLicenseServer\Monetization\Sales\CheckoutStatusEvent;
+use SmartLicenseServer\Monetization\Sales\PurchaseLedger;
 use SmartLicenseServer\Monetization\Sales\SaleEvent;
 use SmartLicenseServer\Monetization\Sales\SaleFulfillment;
 
@@ -37,10 +39,12 @@ class MonetizationWebhooks {
 	/**
 	 * @param MonetizationRegistry $providers   The monetization providers.
 	 * @param SaleFulfillment      $fulfillment Applies sale events to licenses.
+	 * @param PurchaseLedger       $purchases   Records checkout lifecycle updates.
 	 */
 	public function __construct(
 		protected MonetizationRegistry $providers,
-		protected SaleFulfillment $fulfillment
+		protected SaleFulfillment $fulfillment,
+		protected PurchaseLedger $purchases
 	) {}
 
 	/**
@@ -78,8 +82,26 @@ class MonetizationWebhooks {
 		$retry   = false;
 
 		foreach ( $events as $event ) {
-			if ( ! $event instanceof SaleEvent || MonetizationRegistry::parse_provider_id( $event->provider_id )['provider'] !== $provider_id ) {
+			if ( ( ! $event instanceof SaleEvent && ! $event instanceof CheckoutStatusEvent )
+				|| MonetizationRegistry::parse_provider_id( $event->provider_id )['provider'] !== $provider_id
+			) {
 				$errors[] = [ 'code' => 'foreign_event', 'message' => smliser__( 'The provider reported a sale of another provider.' ) ];
+				continue;
+			}
+
+			if ( $event instanceof CheckoutStatusEvent ) {
+				$result = $this->purchases->record_checkout_status( $event );
+
+				if ( $result instanceof Exception ) {
+					$status   = (int) ( $result->get_error_data()['status'] ?? 500 );
+					$retry    = $retry || $status >= 500;
+					$errors[] = [ 'checkout_id' => $event->checkout_id, 'type' => $event->status, 'code' => $result->get_error_code(), 'message' => $result->get_error_message() ];
+
+					\smliser_log_error( sprintf( 'Checkout event %s %s from "%s" failed: %s', $event->status, $event->checkout_id, $event->provider_id, $result->get_error_message() ) );
+					continue;
+				}
+
+				$results[] = [ 'checkout_id' => $event->checkout_id, 'type' => $event->status, 'outcome' => 'recorded' ];
 				continue;
 			}
 

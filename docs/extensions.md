@@ -309,8 +309,11 @@ smliser extension update --all
 smliser extension remove acme-invoices
 ```
 
-A package is a ZIP holding one folder named after the slug
-(`sample-extensions/build` makes them). Installing never enables. Installed
+A package is a ZIP holding one folder named after the slug.
+`sample-extensions/build` writes its `.sha256` checksum; it writes the
+`.sha256.sig` signature only when given a trusted signing key. Without a
+valid signature, use `--trust-unsigned` only for packages you trust.
+Installing never enables. Installed
 extensions live in `storage/extensions/`; the enabled list in
 `storage/extensions.json`.
 

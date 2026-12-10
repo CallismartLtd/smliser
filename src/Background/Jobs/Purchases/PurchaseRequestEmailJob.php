@@ -23,7 +23,7 @@ use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\PurchaseRequest;
 use SmartLicenseServer\Monetization\PurchaseRequestNote;
 use SmartLicenseServer\Monetization\PurchaseRequestService;
-use SmartLicenseServer\Security\Actors\User;
+use SmartLicenseServer\Monetization\Sales\LicenseDelivery;
 use SmartLicenseServer\SettingsAPI\Settings;
 
 /**
@@ -51,23 +51,31 @@ class PurchaseRequestEmailJob implements JobHandlerInterface {
 		protected Mailer $mailer,
 		protected Settings $settings,
 		protected URLManager $urlmanager,
-		protected PurchaseRequestService $requests
+		protected PurchaseRequestService $requests,
+		protected LicenseDelivery $delivery
 	) {}
 
 	/**
 	 * {@inheritdoc}
 	 *
-	 * @param array{request_id?: int, event?: string, note_id?: int} $payload
+	 * @param array{request_id?: int, event?: string, note_id?: int, ledger_ids?: bool} $payload
 	 * @return mixed
 	 */
 	public function handle( array $payload = [] ) : mixed {
-		$request = PurchaseRequest::get_by_id( (int) ( $payload['request_id'] ?? 0 ) );
+		$ledger_ids = ! empty( $payload['ledger_ids'] );
+		$request_id = (int) ( $payload['request_id'] ?? 0 );
+		$request = $ledger_ids ? PurchaseRequest::get_by_id( $request_id ) : PurchaseRequest::get_by_legacy_id( $request_id );
 
 		if ( ! $request ) {
 			return [ 'success' => false, 'message' => smliser__( 'The purchase request does not exist.' ) ];
 		}
 
-		$email = $this->build( $request, (string) ( $payload['event'] ?? '' ), (int) ( $payload['note_id'] ?? 0 ) );
+		$note_id = (int) ( $payload['note_id'] ?? 0 );
+		if ( ! $ledger_ids && $note_id > 0 ) {
+			$note_id = PurchaseRequestNote::get_by_legacy_id( $note_id )?->get_id() ?? 0;
+		}
+
+		$email = $this->build( $request, (string) ( $payload['event'] ?? '' ), $note_id );
 
 		if ( ! $email instanceof EmailTemplate ) {
 			return [ 'success' => false, 'message' => $email ];
@@ -125,12 +133,13 @@ class PurchaseRequestEmailJob implements JobHandlerInterface {
 					return 'The request is not approved, or its license does not exist.';
 				}
 
-				// The account is the buyer's to create; until they have one, invite them.
-				$signup_url = $request->wants_account() && ! User::get_by_email( $buyer )
-					? $this->urlmanager->login_url( 'signup', [ 'email' => $buyer ] )->url()
-					: '';
+				$delivery = $this->delivery->prepare( $license );
 
-				return new PurchaseRequestApprovedEmail( $request, $buyer, $product, $license, $signup_url );
+				if ( $delivery instanceof \SmartLicenseServer\Exceptions\Exception ) {
+					return $delivery->get_error_message();
+				}
+
+				return new PurchaseRequestApprovedEmail( $request, $buyer, $product, $license, (string) $delivery['account_signup_url'], $delivery );
 
 			case self::EVENT_REJECTED:
 				if ( PurchaseRequest::STATUS_REJECTED !== $request->get_status() ) {

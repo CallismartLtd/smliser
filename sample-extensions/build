@@ -1,18 +1,42 @@
 #!/usr/bin/env bash
 # Build an installable ZIP of each example extension in this folder:
-#   sample-extensions/dist/<slug>-<version>.zip
+#   sample-extensions/dist/<slug>/<slug>-<version>.zip
+#   sample-extensions/dist/<slug>/<slug>-<version>.sha256
+#   sample-extensions/dist/<slug>/<slug>-<version>.sha256.sig (when signed)
 #
 # Each ZIP holds one top-level folder named after the extension slug, as the
 # Smart License Server extension installer requires. An extension with a
 # composer.json gets its vendor/ folder installed first (Composer required).
 set -euo pipefail
 
+sign_key="${SMLISER_SIGNING_KEY:-}"
+
+for arg in "$@"; do
+	case "$arg" in
+		--sign-key=*)
+			sign_key="${arg#--sign-key=}"
+			;;
+		--help)
+			echo "Usage: sample-extensions/build [--sign-key=<trusted Ed25519 key file>]"
+			exit 0
+			;;
+		*)
+			echo "Unknown option: $arg" >&2
+			echo "Usage: sample-extensions/build [--sign-key=<trusted Ed25519 key file>]" >&2
+			exit 1
+			;;
+	esac
+done
+
 cd "$(dirname "$0")"
 mkdir -p dist
 
 for manifest in */extension.json; do
 	dir=$(dirname "$manifest")
+	# PHP variables here are deliberately protected from shell expansion.
+	# shellcheck disable=SC2016
 	slug=$(php -r '$m = json_decode( file_get_contents( $argv[1] ), true ); echo $m["slug"] ?? "";' "$manifest")
+	# shellcheck disable=SC2016
 	version=$(php -r '$m = json_decode( file_get_contents( $argv[1] ), true ); echo $m["version"] ?? "";' "$manifest")
 
 	if [ "$slug" != "$dir" ] || [ -z "$version" ]; then
@@ -25,12 +49,60 @@ for manifest in */extension.json; do
 		composer install --working-dir="$dir" --no-dev --prefer-dist --no-interaction --quiet
 	fi
 
-	for file in $(find "$dir" -name '*.php' -not -path '*/vendor/*'); do
+	while IFS= read -r -d '' file; do
 		php -l "$file" > /dev/null
-	done
+	done < <(find "$dir" -name '*.php' -not -path '*/vendor/*' -print0)
 
-	out="dist/${slug}-${version}.zip"
-	rm -f "./${out:?}"
+	mkdir -p "dist/$slug"
+	out="dist/${slug}/${slug}-${version}.zip"
+	checksums="${out%.zip}.sha256"
+	signature="${checksums}.sig"
+	legacy_checksums="${out}.sha256"
+	legacy_signature="${legacy_checksums}.sig"
+	rm -f "./${out:?}" "./${checksums:?}" "./${signature:?}" "./${legacy_checksums:?}" "./${legacy_signature:?}"
 	zip -qr "$out" "$dir" -x '*.DS_Store' -x '*/.git/*'
+	(
+		cd "dist/$slug"
+		sha256sum "${slug}-${version}.zip" > "${slug}-${version}.sha256"
+	)
+
+	if [ -n "$sign_key" ]; then
+		# PHP variables here are deliberately protected from shell expansion.
+		# shellcheck disable=SC2016
+		php -r '
+			if ( ! function_exists( "sodium_crypto_sign_detached" ) ) {
+				fwrite( STDERR, "Signing needs the PHP sodium extension.\n" );
+				exit( 1 );
+			}
+
+			$key_file = file_get_contents( $argv[1] );
+			$secret   = false === $key_file ? false : base64_decode( trim( $key_file ), true );
+
+			if ( false === $secret || SODIUM_CRYPTO_SIGN_SECRETKEYBYTES !== strlen( $secret ) ) {
+				fwrite( STDERR, "The signing key must be a readable base64 Ed25519 secret-key file.\n" );
+				exit( 1 );
+			}
+
+			$contents = file_get_contents( $argv[2] );
+
+			if ( false === $contents ) {
+				sodium_memzero( $secret );
+				fwrite( STDERR, "Could not read the checksum file to sign it.\n" );
+				exit( 1 );
+			}
+
+			$signature = base64_encode( sodium_crypto_sign_detached( $contents, $secret ) ) . "\n";
+			sodium_memzero( $secret );
+
+			if ( false === file_put_contents( $argv[2] . ".sig", $signature ) ) {
+				fwrite( STDERR, "Could not write the checksum signature.\n" );
+				exit( 1 );
+			}
+		' "$sign_key" "$checksums"
+		echo "Signed sample-extensions/$checksums"
+	else
+		echo "Unsigned sample-extensions/$out; install locally with --trust-unsigned."
+	fi
+
 	echo "Built sample-extensions/$out"
 done

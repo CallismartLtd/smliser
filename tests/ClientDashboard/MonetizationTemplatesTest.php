@@ -54,6 +54,7 @@ final class MonetizationTemplatesTest extends TestCase {
 			'actions'      => [ 'save' => 'SAVE', 'status' => 'STATUS', 'delete' => 'DELETE' ],
 			'new_url'      => 'NEW',
 			'back_url'     => 'BACK',
+			'sales_url'    => 'SALES',
 		] );
 	}
 

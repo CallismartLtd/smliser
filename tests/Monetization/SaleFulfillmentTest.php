@@ -10,8 +10,10 @@ namespace SmartLicenseServer\Tests\Monetization;
 use DateTimeImmutable;
 use DateTimeZone;
 use InvalidArgumentException;
+use Callismart\Background\Queue\JobQueue;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Events\EventDispatcher;
 use SmartLicenseServer\Events\Monetization\SaleProcessed;
 use SmartLicenseServer\Exceptions\Exception;
@@ -30,7 +32,9 @@ final class SaleFulfillmentTest extends TestCase {
 	private array $fired = [];
 
 	protected function setUp() : void {
-		EventDispatcher::instance()->listen( SaleProcessed::class, function ( SaleProcessed $event ) : void {
+		$container = new Container();
+		$container->set( JobQueue::class, $this->createStub( JobQueue::class ) );
+		EventDispatcher::instance( $container )->listen( SaleProcessed::class, function ( SaleProcessed $event ) : void {
 			$this->fired[] = $event;
 		} );
 	}
@@ -53,6 +57,10 @@ final class SaleFulfillmentTest extends TestCase {
 				parent::__construct( $licensing );
 			}
 
+			protected function with_locked_sale( SaleEvent $sale, callable $work ) : array {
+				return $work();
+			}
+
 			protected function find_tier( int $id ) : ?PricingTier {
 				return $this->tier;
 			}
@@ -60,6 +68,14 @@ final class SaleFulfillmentTest extends TestCase {
 			protected function persist( License $license ) : true|Exception {
 				$this->saves++;
 
+				return true;
+			}
+
+			protected function record_purchase( SaleEvent $sale, License $license ) : true|Exception {
+				return true;
+			}
+
+			protected function validate_sale_checkout( SaleEvent $sale ) : true|Exception {
 				return true;
 			}
 

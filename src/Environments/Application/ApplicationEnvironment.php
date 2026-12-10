@@ -43,6 +43,9 @@ use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Core\CoreURLManager;
 use SmartLicenseServer\Core\DataStore;
 use SmartLicenseServer\Core\Request;
+use SmartLicenseServer\Events\EventDispatcher;
+use SmartLicenseServer\Events\Monetization\SaleProcessed;
+use SmartLicenseServer\Events\Monetization\SendSaleLicenseEmailListener;
 use SmartLicenseServer\Monetization\DownloadToken;
 use SmartLicenseServer\Security\Actors\ServiceAccount;
 use SmartLicenseServer\Core\URLManager;
@@ -117,6 +120,15 @@ class ApplicationEnvironment extends Environment {
 	 */
 	protected function registerDependencies() : void {
 		$this->container->singleton( ApplicationEnvironment::class, $this );
+		$events   = EventDispatcher::instance( $this->container );
+
+		$this->container->singleton( EventDispatcher::class, $events );
+
+		$listener = SendSaleLicenseEmailListener::class;
+
+		if ( ! in_array( $listener, $events->listeners_for( SaleProcessed::class ), true ) ) {
+			$events->listen( SaleProcessed::class, $listener );
+		}
 
 		/*
 		 * Resolve the boot mode first, from files only (no database access).

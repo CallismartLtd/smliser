@@ -31,11 +31,12 @@ class RasterizeReceiptJob implements JobHandlerInterface {
 	/**
 	 * {@inheritdoc}
 	 *
-	 * @param array{request_id?: int} $payload
+	 * @param array{request_id?: int, ledger_ids?: bool} $payload
 	 * @return mixed
 	 */
 	public function handle( array $payload = [] ) : mixed {
-		$request = PurchaseRequest::get_by_id( (int) ( $payload['request_id'] ?? 0 ) );
+		$request_id = (int) ( $payload['request_id'] ?? 0 );
+		$request = ! empty( $payload['ledger_ids'] ) ? PurchaseRequest::get_by_id( $request_id ) : PurchaseRequest::get_by_legacy_id( $request_id );
 
 		if ( ! $request ) {
 			return [ 'success' => false, 'message' => smliser__( 'The purchase request does not exist.' ) ];

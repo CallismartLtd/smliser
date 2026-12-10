@@ -55,7 +55,9 @@ class NewAppVersionNotificationEmail extends EmailTemplate {
 			'{{app_name}}'      => $this->app->get_name(),
 			'{{app_version}}'   => $this->app->get_version(),
 			'{{app_type}}'      => HostedAppsRegistry::instance()->get_app_type_label( $this->app->get_type() ),
-			'{{license_key}}'   => $this->license->get_license_key(),
+			// Clear legacy placeholders in saved custom templates.
+			'{{license_key}}'   => '',
+			'{{service_id}}'    => '',
 		] );
 	}
 
@@ -65,7 +67,6 @@ class NewAppVersionNotificationEmail extends EmailTemplate {
 		$app_name      = \escHtml( $vars['{{app_name}}'] );
 		$app_version   = \escHtml( $vars['{{app_version}}'] );
 		$app_type      = \escHtml( $vars['{{app_type}}'] );
-		$license_key   = \escHtml( $vars['{{license_key}}'] );
 		$support       = \escHtml( $vars['{{support_email}}'] );
 
 		$i18n = [
@@ -76,7 +77,6 @@ class NewAppVersionNotificationEmail extends EmailTemplate {
 			smliser_esc_html__( 'Application' ),
 			smliser_esc_html__( 'Type' ),
 			smliser_esc_html__( 'New Version' ),
-			smliser_esc_html__( 'Your License Key' ),
 			/* translators: %s: support (formatted) */
 			sprintf( smliser_esc_html__( 'To download the update, use your license key through the standard update mechanism on your site. If you need help, contact us at %s.' ), '<a href="mailto:' . $support . '" style="color:#6366f1;text-decoration:none;">' . $support . '</a>' ),
 		];
@@ -127,16 +127,6 @@ class NewAppVersionNotificationEmail extends EmailTemplate {
                                     {$app_version}
                                 </p>
                             </td>
-                            <td width="50%" style="vertical-align:top;">
-                                <p style="margin:0 0 4px;font-size:11px;font-weight:700;
-                                           text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[5]}
-                                </p>
-                                <p style="margin:0;font-size:13px;color:#334155;
-                                           font-family:monospace;font-weight:600;letter-spacing:0.05em;">
-                                    {$license_key}
-                                </p>
-                            </td>
                         </tr>
                     </table>
                 </td>
@@ -144,7 +134,7 @@ class NewAppVersionNotificationEmail extends EmailTemplate {
         </table>
 
         <p style="margin:0 0 16px;font-size:14px;color:#64748b;line-height:1.6;">
-            {$i18n[6]}
+            {$i18n[5]}
         </p>
         HTML;
 	}
@@ -193,7 +183,6 @@ class NewAppVersionNotificationEmail extends EmailTemplate {
 					[ 'label' => smliser__( 'Application' ),      'value' => '{{app_name}}' ],
 					[ 'label' => smliser__( 'Type' ),             'value' => '{{app_type}}' ],
 					[ 'label' => smliser__( 'New Version' ),      'value' => '{{app_version}}' ],
-					[ 'label' => smliser__( 'Your License Key' ), 'value' => '{{license_key}}' ],
 				],
 				'editable'  => true,
 				'removable' => false,

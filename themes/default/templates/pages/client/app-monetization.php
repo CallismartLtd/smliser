@@ -15,6 +15,7 @@
  * @var array{save: string, status: string, delete: string} $actions
  * @var string $new_url The page without a tier being edited.
  * @var string $back_url The app's page.
+ * @var string $sales_url The app owner's sales ledger.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
 
@@ -78,6 +79,7 @@ $provider_field = static function ( string $provider, string $key, array $field,
 		</div>
 		<span class="badge" data-tone="<?php echo escAttr( $on_sale ? 'success' : 'neutral' ); ?>"><?php echo escHtml( $on_sale ? smliser__( 'For sale' ) : smliser__( 'Not for sale' ) ); ?></span>
 	</div>
+	<p><a class="btn btn-small" href="<?php echo escUrl( $sales_url ); ?>"><?php smliser_esc_html_e( 'View sales' ); ?></a></p>
 
 	<?php if ( $can['status'] && $monetization['exists'] && [] !== $tiers ) : ?>
 		<form method="post" action="<?php echo escUrl( $actions['status'] ); ?>" data-smliser-form>

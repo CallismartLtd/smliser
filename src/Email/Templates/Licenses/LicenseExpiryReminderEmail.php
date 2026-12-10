@@ -48,7 +48,9 @@ class LicenseExpiryReminderEmail extends EmailTemplate {
 	protected function variables() : array {
 		return array_merge( parent::variables(), [
 			'{{licensee_name}}' => $this->license->get_licensee_fullname(),
-			'{{license_key}}'   => $this->license->get_license_key(),
+			// Clear legacy placeholders in saved custom templates.
+			'{{license_key}}'   => '',
+			'{{service_id}}'    => '',
 			'{{end_date}}'      => \smliser_format_datetime( $this->license->get_end_date() ),
 			'{{days_left}}'     => (string) $this->days_left,
 		] );
@@ -58,7 +60,6 @@ class LicenseExpiryReminderEmail extends EmailTemplate {
 		$vars = $this->variables();
 
 		$licensee_name = \escHtml( $vars['{{licensee_name}}'] );
-		$license_key   = \escHtml( $vars['{{license_key}}'] );
 		$end_date      = \escHtml( $vars['{{end_date}}'] );
 		$days_left     = \escHtml( $vars['{{days_left}}'] );
 		$support       = \escHtml( $vars['{{support_email}}'] );
@@ -68,7 +69,6 @@ class LicenseExpiryReminderEmail extends EmailTemplate {
 			sprintf( smliser_esc_html__( 'Hi %s,' ), $licensee_name ),
 			/* translators: 1: days left (formatted), 2: closing <strong> tag, 3: end date (formatted) */
 			sprintf( smliser_esc_html__( '⚠ Your license expires in %1$s day(s)%2$s on %3$s. Renew now to avoid any interruption to your service.' ), '<strong>' . $days_left, '</strong>', '<strong>' . $end_date . '</strong>' ),
-			smliser_esc_html__( 'License Key' ),
 			smliser_esc_html__( 'Expiry Date' ),
 			/* translators: %s: support (formatted) */
 			sprintf( smliser_esc_html__( 'If you have already renewed or have any questions, please contact us at %s.' ), '<a href="mailto:' . $support . '" style="color:#6366f1;text-decoration:none;">' . $support . '</a>' ),
@@ -100,22 +100,10 @@ class LicenseExpiryReminderEmail extends EmailTemplate {
                 <td style="padding:24px;">
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                         <tr>
-                            <td style="padding:0 0 16px;vertical-align:top;">
-                                <p style="margin:0 0 4px;font-size:11px;font-weight:700;
-                                           text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[2]}
-                                </p>
-                                <p style="margin:0;font-size:15px;color:#1a1a2e;
-                                           font-family:monospace;font-weight:700;letter-spacing:0.05em;">
-                                    {$license_key}
-                                </p>
-                            </td>
-                        </tr>
-                        <tr>
                             <td style="vertical-align:top;">
                                 <p style="margin:0 0 4px;font-size:11px;font-weight:700;
                                            text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;">
-                                    {$i18n[3]}
+                                    {$i18n[2]}
                                 </p>
                                 <p style="margin:0;font-size:14px;color:#334155;font-weight:600;">
                                     {$end_date}
@@ -128,7 +116,7 @@ class LicenseExpiryReminderEmail extends EmailTemplate {
         </table>
 
         <p style="margin:0 0 16px;font-size:14px;color:#64748b;line-height:1.6;">
-            {$i18n[4]}
+            {$i18n[3]}
         </p>
         HTML;
 	}
@@ -169,7 +157,6 @@ class LicenseExpiryReminderEmail extends EmailTemplate {
 				'id'   => 'details',
 				'type' => 'detail_card',
 				'rows' => [
-					[ 'label' => smliser__( 'License Key' ),   'value' => '{{license_key}}' ],
 					[ 'label' => smliser__( 'Expiry Date' ),   'value' => '{{end_date}}' ],
 					[ 'label' => smliser__( 'Days Remaining' ), 'value' => '{{days_left}}' ],
 				],

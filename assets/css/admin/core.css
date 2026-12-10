@@ -2807,21 +2807,25 @@ textarea[data-support-report-text] {
     margin: 0;
 }
 
-.smliser-row-action__delete {
+.smliser-row-action > button {
     padding: 0;
     border: 0;
     background: none;
     font: inherit;
-    color: var(--dashboard-danger);
+    color: var(--dashboard-accent);
     cursor: pointer;
 }
 
-.smliser-row-action__delete:hover,
-.smliser-row-action__delete:focus-visible {
+.smliser-row-action > button:hover,
+.smliser-row-action > button:focus-visible {
     text-decoration: underline;
 }
 
-.smliser-row-action__delete:disabled {
+.smliser-row-action > .smliser-row-action__delete {
+    color: var(--dashboard-danger);
+}
+
+.smliser-row-action > button:disabled {
     opacity: .6;
     cursor: progress;
 }
@@ -2830,6 +2834,18 @@ textarea[data-support-report-text] {
     margin: 0;
     padding: 2px 6px;
     font-size: .85em;
+}
+
+.smliser-purchase-overview_body {
+    padding: 16px;
+    overflow-wrap: anywhere;
+}
+
+.smliser-list-overview > .smliser-table-wrapper {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
 }
 
 /* App view: the activity log. */

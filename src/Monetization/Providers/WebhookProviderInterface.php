@@ -12,6 +12,7 @@ namespace SmartLicenseServer\Monetization\Providers;
 
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Exceptions\Exception;
+use SmartLicenseServer\Monetization\Sales\CheckoutStatusEvent;
 use SmartLicenseServer\Monetization\Sales\SaleEvent;
 
 /**
@@ -23,8 +24,8 @@ use SmartLicenseServer\Monetization\Sales\SaleEvent;
  * and calls handle_webhook() with the request. The provider:
  *   1. verifies the request came from its platform (a signature over
  *      $request->getContent(), with a secret from its settings);
- *   2. turns the notification into zero or more SaleEvents, with its own
- *      provider ID (and channel) and its reference for the sale.
+ *   2. turns the notification into zero or more SaleEvents or
+ *      CheckoutStatusEvents, with its own provider ID (and channel).
  * The core then issues, extends, revokes or marks the license
  * (SaleFulfillment), idempotently, and fires a SaleProcessed event.
  *
@@ -39,8 +40,8 @@ interface WebhookProviderInterface extends MonetizationProviderInterface {
 	 * Verify a webhook and turn it into sale events.
 	 *
 	 * @param Request $request The webhook as received; the raw body is $request->getContent().
-	 * @return list<SaleEvent>|Exception The events, or why the webhook is rejected:
-	 *                                   status 401 for a bad signature, 400 for a body it cannot read.
+	 * @return list<SaleEvent|CheckoutStatusEvent>|Exception The events, or why the webhook is rejected:
+	 *                                                       status 401 for a bad signature, 400 for a body it cannot read.
 	 */
 	public function handle_webhook( Request $request ) : array|Exception;
 }

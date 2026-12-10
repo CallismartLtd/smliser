@@ -59,6 +59,8 @@ final class MigrationRegistry {
 		Migrations\CanonicalRolesFromCode::class,
 		// Schema 0.2.10.
 		Migrations\AddAppListingVisibility::class,
+		// Schema 0.2.11.
+		Migrations\CreatePurchaseLedger::class,
 	];
 
 	/**

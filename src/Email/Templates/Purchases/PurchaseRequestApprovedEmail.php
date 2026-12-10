@@ -17,18 +17,17 @@ use SmartLicenseServer\Monetization\PurchaseRequest;
 /**
  * Sent to a buyer when their purchase request is approved: the license.
  *
- * Carries the license key and terms, the reviewer's message when there is
- * one, and, for a buyer who asked for an account, a link to sign up with
- * their address (the license joins the account once the address is
- * verified). The license document is attached.
+ * Carries license terms, download links, the
+ * reviewer's message when there is one, and a sign-up link for a guest.
+ * The license document is attached, and a small locally stored app archive
+ * is attached when it fits within the mail attachment limit.
  *
  * Tokens, besides PurchaseRequestEmail's:
- *   {{license_key}}      The license key.
  *   {{start_date}}       When the license starts.
  *   {{end_date}}         When it ends; "Never (lifetime)" for a lifetime license.
  *   {{activation_limit}} Sites it can be activated on; "Unlimited" when unlimited.
  *   {{message}}          The reviewer's message; may be empty.
- *   {{signup_url}}       The sign-up link; empty unless the buyer asked for an account.
+ *   {{signup_url}}       The sign-up link; empty when the buyer already has an account.
  */
 class PurchaseRequestApprovedEmail extends PurchaseRequestEmail {
 
@@ -37,14 +36,16 @@ class PurchaseRequestApprovedEmail extends PurchaseRequestEmail {
 	 * @param string          $to         Recipient email address.
 	 * @param string          $product    What was bought.
 	 * @param License         $license    The license issued.
-	 * @param string          $signup_url Sign-up link for a buyer who asked for an account; empty otherwise.
+	 * @param string          $signup_url Sign-up link for a guest buyer; empty when they have an account.
+	 * @param array<string, mixed> $delivery Temporary links and attachments.
 	 */
 	public function __construct(
 		PurchaseRequest $request,
 		string $to,
 		string $product,
 		private readonly License $license,
-		private readonly string $signup_url = ''
+		private readonly string $signup_url = '',
+		private readonly array $delivery = []
 	) {
 		parent::__construct( $request, $to, $product );
 	}
@@ -58,19 +59,23 @@ class PurchaseRequestApprovedEmail extends PurchaseRequestEmail {
 	}
 
 	protected function preheader() : string {
-		return smliser__( 'Your payment is confirmed. Your license key and its terms are inside.' );
+		return $this->subject();
 	}
 
 	protected function request_variables() : array {
 		$sites = $this->license->get_max_allowed_domains();
 
 		return [
-			'{{license_key}}'      => $this->license->get_license_key(),
+			// Clear legacy placeholders in saved custom templates.
+			'{{license_key}}'      => '',
+			'{{service_id}}'       => '',
 			'{{start_date}}'       => \smliser_format_datetime( $this->license->get_start_date(), null, 'N/A' ),
 			'{{end_date}}'         => \smliser_format_datetime( $this->license->get_end_date(), null, 'Never (lifetime)' ),
 			'{{activation_limit}}' => -1 === (int) $sites ? 'Unlimited' : (string) $sites,
 			'{{message}}'          => $this->request->get_review_note(),
 			'{{signup_url}}'       => $this->signup_url,
+			'{{license_document_url}}' => (string) ( $this->delivery['license_document_url'] ?? '' ),
+			'{{app_download_url}}' => (string) ( $this->delivery['app_download_url'] ?? '' ),
 		];
 	}
 
@@ -82,17 +87,16 @@ class PurchaseRequestApprovedEmail extends PurchaseRequestEmail {
 	public function to_message() : ?EmailMessage {
 		$message = parent::to_message();
 
-		$message?->set(
-			'attachments',
+		$attachments = $this->delivery['attachments'] ?? [
 			[
-				[
-					'type'     => 'base64',
-					'content'  => base64_encode( $this->license->to_document() ),
-					'filename' => sprintf( 'license-document-%d.txt', $this->license->get_id() ),
-					'mime'     => 'text/plain',
-				],
-			]
-		);
+				'type'     => 'base64',
+				'content'  => base64_encode( $this->license->to_document() ),
+				'filename' => sprintf( 'license-document-%d.txt', $this->license->get_id() ),
+				'mime'     => 'text/plain',
+			],
+		];
+
+		$message?->set( 'attachments', $attachments );
 
 		return $message;
 	}
@@ -102,7 +106,7 @@ class PurchaseRequestApprovedEmail extends PurchaseRequestEmail {
 	}
 
 	public function description() : string {
-		return smliser__( 'Sent to a buyer when their purchase request is approved: the license key and terms, with the license document attached.' );
+		return smliser__( 'Sent to a buyer when their purchase request is approved, with the license document attached.' );
 	}
 
 	public static function preview() : static {
@@ -147,7 +151,6 @@ class PurchaseRequestApprovedEmail extends PurchaseRequestEmail {
 				'id'        => 'details',
 				'type'      => 'detail_card',
 				'rows'      => [
-					[ 'label' => smliser__( 'License Key' ), 'value' => '{{license_key}}' ],
 					[ 'label' => smliser__( 'Start Date' ), 'value' => '{{start_date}}' ],
 					[ 'label' => smliser__( 'Expiry Date' ), 'value' => '{{end_date}}' ],
 					[ 'label' => smliser__( 'Activation Limit' ), 'value' => '{{activation_limit}} site(s)' ],
@@ -156,9 +159,36 @@ class PurchaseRequestApprovedEmail extends PurchaseRequestEmail {
 				'removable' => false,
 			],
 			[
+				'id'        => 'license_document_download',
+				'type'      => 'button',
+				'label'     => smliser__( 'Download license document' ),
+				'url'       => '{{license_document_url}}',
+				'editable'  => true,
+				'removable' => true,
+				'visible'   => '' !== (string) ( $this->delivery['license_document_url'] ?? '' ),
+			],
+			[
+				'id'        => 'app_download',
+				'type'      => 'button',
+				'label'     => smliser__( 'Download app' ),
+				'url'       => '{{app_download_url}}',
+				'editable'  => true,
+				'removable' => true,
+				'visible'   => '' !== (string) ( $this->delivery['app_download_url'] ?? '' ),
+			],
+			[
+				'id'        => 'download_expiry',
+				'type'      => 'text',
+				'content'   => smliser__( 'Download links expire after 7 days.' ),
+				'editable'  => true,
+				'removable' => true,
+				'visible'   => '' !== (string) ( $this->delivery['license_document_url'] ?? '' )
+					|| '' !== (string) ( $this->delivery['app_download_url'] ?? '' ),
+			],
+			[
 				'id'        => 'signup_intro',
 				'type'      => 'text',
-				'content'   => smliser__( 'You asked for an account. Sign up with this email address and verify it; this license then appears in your account.' ),
+				'content'   => smliser__( 'Create an account to find this license in your dashboard. Verify this email address after signing up.' ),
 				'editable'  => true,
 				'removable' => true,
 				'visible'   => '' !== $this->signup_url,

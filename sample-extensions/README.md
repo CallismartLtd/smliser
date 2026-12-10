@@ -11,6 +11,7 @@ webhooks you send it.
 | [`example-greeter`](example-greeter) | A public text page at `/example-greeter/hello`. |
 | [`example-greeter-addon`](example-greeter-addon) | A page at `/example-greeter/addon` that uses a class from `example-greeter`, which it declares in `depends`. |
 | [`example-pay`](example-pay) | A monetization provider with a hosted checkout and signed webhooks: how an extension sells license tiers. |
+| [`flutterwave`](flutterwave) | An installable provider extension for Flutterwave hosted checkout, recurring plans, and verified payment webhooks. |
 | [`example-notes`](example-notes) | A table of its own and the lifecycle hooks: created on activation, dropped on removal, queried with the query builder; lists notes at `/example-notes`. |
 | [`example-markdown`](example-markdown) | A page at `/example-markdown/hello` rendered with a Composer library the extension ships, beside one it shares with the app. |
 
@@ -36,19 +37,31 @@ loaded first.
 sample-extensions/build
 ```
 
-Writes `sample-extensions/dist/<slug>-1.0.0.zip` for each one. For an
+Writes `sample-extensions/dist/<slug>/<slug>-1.0.0.zip` for each one. For an
 extension with a `composer.json` it first runs `composer install --no-dev`,
 so Composer must be installed. A ZIP holds a
-single folder named after the slug, which the installer requires.
+single folder named after the slug, which the installer requires. The build
+also writes `<slug>-<version>.sha256` beside the ZIP, matching the installer’s
+package-verification convention. Builds are unsigned by default;
+to sign the checksums, provide a key trusted by the target installation:
+
+```sh
+sample-extensions/build --sign-key=/path/to/trusted-ed25519-key
+```
+
+`SMLISER_SIGNING_KEY` can be set to the key-file path instead. The matching
+public key must be listed in the target installation's
+`ReleaseSignature::PUBLIC_KEYS`; otherwise, install an unsigned local build
+with `--trust-unsigned`. Never commit or distribute the private key.
 
 ## Install and try them
 
-The ZIPs are not signed, so confirm that you trust them: in **Admin →
+Unsigned ZIPs require you to confirm that you trust them: in **Admin →
 Extensions** when uploading, or with `--trust-unsigned`:
 
 ```sh
-smliser extension install sample-extensions/dist/example-greeter-1.0.0.zip --trust-unsigned
-smliser extension install sample-extensions/dist/example-greeter-addon-1.0.0.zip --trust-unsigned
+smliser extension install sample-extensions/dist/example-greeter/example-greeter-1.0.0.zip --trust-unsigned
+smliser extension install sample-extensions/dist/example-greeter-addon/example-greeter-addon-1.0.0.zip --trust-unsigned
 smliser extension list
 ```
 

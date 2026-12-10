@@ -191,11 +191,14 @@ class PurchaseRequestService {
 	 * @return PurchaseRequest|Exception The saved request, or why it was refused
 	 *                                   (with a "status" and, when it applies, a "field_id").
 	 */
-	public function submit( int $tier_id, array $input, ?UploadedFile $receipt, ?User $user, string $ip ) : PurchaseRequest|Exception {
+	public function submit( int $tier_id, array $input, ?UploadedFile $receipt, ?User $user, string $ip, string $browser_hash = '' ) : PurchaseRequest|Exception {
 		$tier = $this->get_purchasable_tier( $tier_id );
 
 		if ( $tier instanceof Exception ) {
 			return $tier;
+		}
+		if ( ! $user && 1 !== preg_match( '/^[a-f0-9]{64}$/', $browser_hash ) ) {
+			return new Exception( 'checkout_browser_missing', smliser__( 'The checkout could not be recorded.' ), [ 'status' => 400 ] );
 		}
 
 		// A signed-in buyer buys as their account; the license follows its email.
@@ -241,9 +244,12 @@ class PurchaseRequestService {
 			return new Exception( 'receipt_not_saved', smliser__( 'Your receipt could not be saved. Please try again.' ), [ 'status' => 500 ] );
 		}
 
-		$request = ( new PurchaseRequest() )
+		$monetization = Monetization::get_by_id( $tier->get_monetization_id() );
+		$app          = $monetization?->get_app();
+		$request      = ( new PurchaseRequest() )
 			->set_tier_id( $tier->get_id() )
 			->set_price( (string) ( $tier->get_provider_data()['price'] ?? '' ) )
+			->set_tier_name( $tier->get_name() )
 			->set_buyer_name( $name )
 			->set_buyer_email( $email )
 			->set_user_id( $user?->get_id() ?? 0 )
@@ -253,12 +259,36 @@ class PurchaseRequestService {
 			->set_receipt( $subdir . '/' . basename( $stored ), $client_name, $mime )
 			->set_ip_address( $ip );
 
+		if ( $app instanceof AbstractHostedApp ) {
+			$request->set_app( $app->get_id(), $app->get_name() );
+		}
+
 		try {
-			$request->save();
+			$saved = PurchaseRequest::transactional( static function () use ( $request, $user, $tier, $browser_hash, $email ) : true|Exception {
+				if ( ! Purchase::lock_tier( $tier->get_id() ) ) {
+					return new Exception( 'checkout_not_found', smliser__( 'The checkout could not be found.' ), [ 'status' => 404 ] );
+				}
+				$unresolved = $user
+					? Purchase::unresolved_for_user( $tier->get_id(), $user->get_id(), $user->is_email_verified() ? $email : '' )
+					: Purchase::unresolved_for_browser( $tier->get_id(), $browser_hash );
+				if ( null !== $unresolved || PurchaseDeletion::buyer_retry_blocked( $tier->get_id(), $user?->get_id() ?? 0, $user?->is_email_verified() ? $email : '', $browser_hash ) || PurchaseRequest::has_pending( $email, $tier->get_id() ) ) {
+					return new Exception( 'checkout_unresolved', smliser__( 'An earlier purchase for this option is unresolved. Contact the seller before trying to pay again.' ), [ 'status' => 409 ] );
+				}
+				$request->save();
+				PurchaseEvent::record( $request, 'manual_submitted', PurchaseRequest::STATUS_PENDING );
+				if ( ! $user ) {
+					PurchaseEvent::record( $request, 'checkout_browser_binding', body: $browser_hash );
+				}
+				return true;
+			} );
 		} catch ( \Throwable $e ) {
 			$this->fs->delete( $stored );
 
 			return new Exception( 'request_not_saved', smliser__( 'Your purchase request could not be saved. Please try again.' ), [ 'status' => 500 ] );
+		}
+		if ( $saved instanceof Exception ) {
+			$this->fs->delete( $stored );
+			return $saved;
 		}
 
 		$this->email( $request, PurchaseRequestEmailJob::EVENT_RECEIVED );
@@ -266,7 +296,7 @@ class PurchaseRequestService {
 
 		// Reviewers see a PDF as images of its pages, drawn by the worker (PdfRasterizer), which may have a renderer the web PHP lacks.
 		if ( 'application/pdf' === $mime ) {
-			$this->dispatch_job( RasterizeReceiptJob::class, [ 'request_id' => $request->get_id() ] );
+			$this->dispatch_job( RasterizeReceiptJob::class, [ 'request_id' => $request->get_id(), 'ledger_ids' => true ] );
 		}
 
 		return $request;
@@ -325,43 +355,38 @@ class PurchaseRequestService {
 	 * @return License|Exception The license issued.
 	 */
 	public function approve( PurchaseRequest $request, int $reviewer_id, string $message = '' ) : License|Exception {
-		if ( ! $request->can_approve() ) {
-			return new Exception( 'request_decided', sprintf( smliser__( 'This request was already approved; its license is #%d.' ), $request->get_license_id() ), [ 'status' => 409 ] );
-		}
-
-		$tier = $request->get_tier();
-
-		if ( ! $tier ) {
-			return new Exception( 'tier_not_found', smliser__( 'The pricing tier of this request was deleted, so no license can be issued from it. Reject the request instead.' ), [ 'status' => 409 ] );
-		}
-
-		$license = $this->licensing->issue(
-			$tier,
-			$request->get_buyer_email(),
-			$request->get_buyer_name(),
-			LocalProvider::get_id(),
-			sprintf( 'request-%d', $request->get_id() )
-		);
-
-		if ( $license instanceof Exception ) {
-			return $license;
-		}
-
-		if ( PurchaseRequest::STATUS_REJECTED === $request->get_status() ) {
-			$this->record_rejection( $request );
-		}
-
-		$request->set_review( PurchaseRequest::STATUS_APPROVED, $reviewer_id, $message, (int) $license->get_id() );
-
 		try {
-			$request->save();
+			$result = PurchaseRequest::transactional( function () use ( $request, $reviewer_id, $message ) : License|Exception {
+				$current = Purchase::get_by_id_for_update( $request->get_id() );
+				if ( null === $current || ! $current->can_approve() ) {
+					return new Exception( 'request_decided', smliser__( 'This purchase request can no longer be approved.' ), [ 'status' => 409 ] );
+				}
+				$tier = $current->get_tier();
+				if ( ! $tier ) {
+					return new Exception( 'tier_not_found', smliser__( 'The pricing tier of this request was deleted, so no license can be issued from it. Reject the request instead.' ), [ 'status' => 409 ] );
+				}
+				$license = $this->licensing->issue( $tier, $current->get_buyer_email(), $current->get_buyer_name(), LocalProvider::get_id(), sprintf( 'request-%d', $current->get_id() ) );
+				if ( $license instanceof Exception ) {
+					return $license;
+				}
+				if ( PurchaseRequest::STATUS_REJECTED === $current->get_status() ) {
+					$this->record_rejection( $current );
+				}
+				$current->set_review( PurchaseRequest::STATUS_APPROVED, $reviewer_id, $message, (int) $license->get_id() );
+				$current->save();
+				PurchaseEvent::record( $current, 'manual_approved', PurchaseRequest::STATUS_APPROVED, author_id: $reviewer_id );
+				return $license;
+			} );
 		} catch ( \Throwable $e ) {
-			return new Exception( 'request_not_saved', sprintf( smliser__( 'License #%d was issued, but the request could not be marked approved. Please try again.' ), $license->get_id() ), [ 'status' => 500 ] );
+			return new Exception( 'request_not_saved', smliser__( 'The request could not be saved. Please try again.' ), [ 'status' => 500 ] );
 		}
 
+		if ( $result instanceof Exception ) {
+			return $result;
+		}
 		$this->email( $request, PurchaseRequestEmailJob::EVENT_APPROVED );
 
-		return $license;
+		return $result;
 	}
 
 	/**
@@ -373,25 +398,83 @@ class PurchaseRequestService {
 	 * @return PurchaseRequest|Exception
 	 */
 	public function reject( PurchaseRequest $request, int $reviewer_id, string $reason ) : PurchaseRequest|Exception {
-		if ( ! $request->can_reject() ) {
-			return new Exception( 'request_decided', sprintf( smliser__( 'This request was already %s; only a pending request can be rejected.' ), $request->get_status() ), [ 'status' => 409 ] );
-		}
-
 		if ( '' === trim( $reason ) ) {
 			return new Exception( 'missing_reason', smliser__( 'Tell the buyer why the request is rejected.' ), [ 'status' => 400, 'field_id' => 'reason' ] );
 		}
 
-		$request->set_review( PurchaseRequest::STATUS_REJECTED, $reviewer_id, $reason );
-
 		try {
-			$request->save();
+			$result = PurchaseRequest::transactional( static function () use ( $request, $reviewer_id, $reason ) : PurchaseRequest|Exception {
+				$current = Purchase::get_by_id_for_update( $request->get_id() );
+				if ( null === $current || ! $current->can_reject() ) {
+					return new Exception( 'request_decided', smliser__( 'This purchase request can no longer be rejected.' ), [ 'status' => 409 ] );
+				}
+				$current->set_review( PurchaseRequest::STATUS_REJECTED, $reviewer_id, $reason );
+				$current->save();
+				PurchaseEvent::record( $current, 'manual_rejected', PurchaseRequest::STATUS_REJECTED, author_id: $reviewer_id );
+				return $current;
+			} );
 		} catch ( \Throwable $e ) {
 			return new Exception( 'request_not_saved', smliser__( 'The request could not be rejected. Please try again.' ), [ 'status' => 500 ] );
 		}
 
-		$this->email( $request, PurchaseRequestEmailJob::EVENT_REJECTED );
+		if ( $result instanceof Exception ) {
+			return $result;
+		}
+		$this->email( $result, PurchaseRequestEmailJob::EVENT_REJECTED );
 
-		return $request;
+		return $result;
+	}
+
+	/**
+	 * Withdraw a manual review request; this never reverses the payment.
+	 */
+	public function cancel_by_buyer( int $purchase_id, User $user ) : Purchase|Exception {
+		try {
+			return Purchase::transactional( static function () use ( $purchase_id, $user ) : Purchase|Exception {
+				$current = Purchase::get_by_id_for_update( $purchase_id );
+				$owned = null !== $current && (
+					$current->get_user_id() > 0
+						? $current->get_user_id() === $user->get_id()
+						: $user->is_email_verified() && '' !== $current->get_buyer_email() && hash_equals( strtolower( trim( $user->get_email() ) ), $current->get_buyer_email() )
+				);
+				if ( ! $owned ) {
+					return new Exception( 'purchase_not_found', smliser__( 'The purchase could not be found.' ), [ 'status' => 404 ] );
+				}
+				if ( 'manual' !== $current->get_purchase_method() || ! $current->is_pending() ) {
+					return new Exception( 'purchase_not_cancellable', smliser__( 'This purchase cannot be cancelled here. Contact the seller for help.' ), [ 'status' => 409 ] );
+				}
+				$current->set_purchase_status( Purchase::STATUS_CANCELLED );
+				$current->save();
+				PurchaseEvent::record( $current, 'buyer_cancelled_request', Purchase::STATUS_CANCELLED, author_id: $user->get_id() );
+				return $current;
+			} );
+		} catch ( \Throwable $e ) {
+			return new Exception( 'purchase_cancel_failed', smliser__( 'The purchase request could not be cancelled. Please try again.' ), [ 'status' => 500 ] );
+		}
+	}
+
+	/**
+	 * Withdraw a guest's manual review request using its browser binding.
+	 */
+	public function cancel_by_browser( int $purchase_id, int $tier_id, string $browser_hash ) : Purchase|Exception {
+		try {
+			return Purchase::transactional( static function () use ( $purchase_id, $tier_id, $browser_hash ) : Purchase|Exception {
+				$current = Purchase::get_by_id_for_update( $purchase_id );
+				if ( null === $current || $tier_id <= 0 || $current->get_user_id() > 0 || $current->get_tier_id() !== $tier_id
+					|| ! $current->is_bound_to_browser( $browser_hash ) ) {
+					return new Exception( 'purchase_not_found', smliser__( 'The purchase could not be found.' ), [ 'status' => 404 ] );
+				}
+				if ( 'manual' !== $current->get_purchase_method() || ! $current->is_pending() ) {
+					return new Exception( 'purchase_not_cancellable', smliser__( 'This purchase cannot be cancelled here. Contact the seller for help.' ), [ 'status' => 409 ] );
+				}
+				$current->set_purchase_status( Purchase::STATUS_CANCELLED );
+				$current->save();
+				PurchaseEvent::record( $current, 'buyer_cancelled_request', Purchase::STATUS_CANCELLED );
+				return $current;
+			} );
+		} catch ( \Throwable $e ) {
+			return new Exception( 'purchase_cancel_failed', smliser__( 'The purchase request could not be cancelled. Please try again.' ), [ 'status' => 500 ] );
+		}
 	}
 
 	/**
@@ -429,8 +512,8 @@ class PurchaseRequestService {
 
 		return sprintf(
 			'%s — %s',
-			$app ? $app->get_name() : 'Unknown app',
-			$tier ? $tier->get_name() : sprintf( 'deleted tier #%d', $request->get_tier_id() )
+			$request->get_app_name() ?: ( $app ? $app->get_name() : smliser__( 'Unknown app' ) ),
+			$request->get_tier_name() ?: ( $tier ? $tier->get_name() : sprintf( /* translators: %d: pricing tier ID. */ smliser__( 'Deleted tier #%d' ), $request->get_tier_id() ) )
 		);
 	}
 
@@ -445,7 +528,7 @@ class PurchaseRequestService {
 	protected function email( PurchaseRequest $request, string $event, array $extra = [] ) : void {
 		$this->dispatch_job(
 			PurchaseRequestEmailJob::class,
-			array_merge( [ 'request_id' => $request->get_id(), 'event' => $event ], $extra )
+			array_merge( [ 'request_id' => $request->get_id(), 'event' => $event, 'ledger_ids' => true ], $extra )
 		);
 	}
 
@@ -521,13 +604,16 @@ class PurchaseRequestService {
 	*/
 
 	/**
-	 * Delete a request: its record, its notes, its receipt and the receipt's page images.
+	 * Delete a purchase, its notes, receipt and receipt page images.
 	 *
 	 * Any status can be deleted, e.g. spam while pending. Nobody is emailed.
-	 * A license issued from the request is kept: it is the buyer's, and is
+	 * A license issued from the purchase is kept: it is the buyer's, and is
 	 * changed or revoked on its own page. The records go first; a receipt
 	 * file that cannot be deleted then is removed later by
 	 * clean_orphaned_receipts().
+	 * Provider purchases retain hashed replay guards, not the purchase itself.
+	 * Replayed purchases are rejected; verified lifecycle notifications may
+	 * still update an existing license without recreating the purchase.
 	 *
 	 * @param PurchaseRequest $request
 	 * @return true|Exception

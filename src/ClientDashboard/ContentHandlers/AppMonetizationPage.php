@@ -19,6 +19,8 @@ use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\HostedApps\OwnerAppScope;
 use SmartLicenseServer\Monetization\Monetization;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
+use SmartLicenseServer\Monetization\Purchase;
+use SmartLicenseServer\Monetization\PurchaseEvent;
 use SmartLicenseServer\Monetization\PricingTier;
 use Throwable;
 
@@ -135,6 +137,21 @@ final class AppMonetizationPage {
 				->set_title( smliser__( 'App not found' ) );
 		}
 
+		if ( 'sales' === $request->get( 'view', '' ) ) {
+			if ( ! $this->scope->can( 'monetization' ) ) {
+				return View::make(
+					'client.not-found',
+					[
+						'message'    => smliser__( 'Your role does not allow viewing sales for this app.' ),
+						'back_url'   => $this->urlmanager->client_dashboard_url( 'apps' )->url(),
+						'back_label' => smliser__( 'Apps' ),
+					]
+				)->set_status_code( 403 )->set_title( smliser__( 'Access denied' ) );
+			}
+
+			return $this->sales( $app, $request );
+		}
+
 		$monetization = Monetization::get_by_app( $app->get_type(), $app->get_id() );
 		$providers    = $this->providers( $app );
 		$tiers        = [];
@@ -175,8 +192,70 @@ final class AppMonetizationPage {
 				],
 				'new_url'      => $this->page_url( $app ),
 				'back_url'     => $app_url,
+				'sales_url'    => $this->sales_url( $app ),
 			]
 		)->set_title( sprintf( /* translators: %s: app name. */ smliser__( 'Selling %s' ), $app->get_name() ) );
+	}
+
+	/**
+	 * Sales for one app already authorized by OwnerAppScope.
+	 */
+	private function sales( AbstractHostedApp $app, Request $request ) : View {
+		$page   = max( 1, (int) $request->get( 'paged', 1 ) );
+		$result = Purchase::get_for_apps( [ $app->get_id() ], $page, self::PER_PAGE );
+		$rows   = [];
+
+		foreach ( $result['items'] as $purchase ) {
+			$rows[] = [
+				'id'               => $purchase->get_id(),
+				'product'          => $purchase->get_app_name() . ' — ' . $purchase->get_tier_name(),
+				'buyer_name'       => $purchase->get_buyer_name(),
+				'buyer_email'      => $purchase->get_buyer_email(),
+				'price'            => $purchase->get_price(),
+				'amount_minor'     => $purchase->get_amount_minor(),
+				'currency'         => $purchase->get_currency(),
+				'provider'         => $purchase->get_provider_id(),
+				'reference'        => $purchase->get_provider_reference(),
+				'status'       => Purchase::status_label( $purchase->get_status(), $purchase->get_purchase_method() ),
+				'status_key'   => $purchase->get_status(),
+				'created_at'       => \smliser_format_datetime( $purchase->get_created_at() ),
+				'events'           => array_map(
+					static fn ( PurchaseEvent $event ) : array => [
+						'type'       => $event->get_label(),
+						'status'     => Purchase::status_label( $event->get_status(), $purchase->get_purchase_method() ),
+						'created_at' => \smliser_format_datetime( $event->get_created_at() ),
+					],
+					PurchaseEvent::get_for_purchase( $purchase->get_id() )
+				),
+			];
+		}
+
+		$pagination = $result['pagination'];
+
+		return View::make(
+			'client.app-sales',
+			[
+				'app'        => [ 'name' => $app->get_name() ],
+				'purchases'  => $rows,
+				'pagination' => [
+					'page'         => $pagination['page'],
+					'total_pages'  => $pagination['total_pages'],
+					'previous_url' => $pagination['page'] > 1 ? $this->sales_url( $app, $pagination['page'] - 1 ) : '',
+					'next_url'     => $pagination['page'] < $pagination['total_pages'] ? $this->sales_url( $app, $pagination['page'] + 1 ) : '',
+				],
+				'back_url'   => $this->page_url( $app ),
+			]
+		)->set_title( sprintf( /* translators: %s: app name. */ smliser__( 'Sales for %s' ), $app->get_name() ) );
+	}
+
+	private function sales_url( AbstractHostedApp $app, int $page = 1 ) : string {
+		$query = [ 'type' => $app->get_type(), 'app' => $app->get_id(), 'view' => 'sales' ];
+
+		if ( $page > 1 ) {
+			$query['paged'] = $page;
+		}
+
+		return $this->urlmanager->client_dashboard_url( 'apps/monetization', $query )->url();
 	}
 
 	/*

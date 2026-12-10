@@ -14,6 +14,7 @@ use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\Monetization\PricingTier;
+use SmartLicenseServer\Monetization\Sales\SalesUrls;
 
 /**
  * Sells by manual payment, with no store and no extension.
@@ -132,7 +133,7 @@ class LocalProvider implements MonetizationProviderInterface {
 	public function get_offer( PricingTier $tier ) : array {
 		return [
 			'price'        => (string) ( $tier->get_provider_data()['price'] ?? '' ),
-			'checkout_url' => $this->get_purchase_url( $tier )->url(),
+			'checkout_url' => $this->urlmanager->url( sprintf( '%s/%d', SalesUrls::CHECKOUT_PATH, $tier->get_id() ) )->url(),
 		];
 	}
 
@@ -164,5 +165,15 @@ class LocalProvider implements MonetizationProviderInterface {
 	 */
 	public function get_submit_url( PricingTier $tier ) : URL {
 		return $this->urlmanager->url( sprintf( '%s/%d/submit', self::PURCHASE_PATH, $tier->get_id() ) );
+	}
+
+	/**
+	 * Where the unified checkout form posts a manual payment request.
+	 *
+	 * @param PricingTier $tier
+	 * @return URL
+	 */
+	public function get_checkout_submit_url( PricingTier $tier ) : URL {
+		return $this->urlmanager->url( sprintf( '%s/%d/submit', SalesUrls::CHECKOUT_PATH, $tier->get_id() ) );
 	}
 }

@@ -35,6 +35,7 @@ use SmartLicenseServer\ClientDashboard\ActionHandlers\MonetizationActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\AppLicenseActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\OrganizationActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\PreferenceManagement;
+use SmartLicenseServer\ClientDashboard\ActionHandlers\PurchaseActions as ClientPurchaseActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\AccountManagement;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\SecurityManagement;
 use SmartLicenseServer\ClientDashboard\Page\Dispatcher as ClientDashboardDispatcher;
@@ -63,9 +64,9 @@ use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\FileSystem\DownloadsApi\FileRequestController;
 use SmartLicenseServer\HostedApps\ContentHandlers\RepositoryPages;
 use SmartLicenseServer\Monetization\ActionHandlers\CheckoutActions;
+use SmartLicenseServer\Monetization\ActionHandlers\HostedCheckoutActions;
 use SmartLicenseServer\Monetization\ActionHandlers\PurchaseActions;
 use SmartLicenseServer\Monetization\Sales\SalesUrls;
-use SmartLicenseServer\Monetization\ContentHandlers\PurchasePages;
 use SmartLicenseServer\Monetization\Providers\LocalProvider;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\RESTAPI\RESTProviderInterface;
@@ -445,8 +446,18 @@ final class HttpDispatcher {
 					);
 
 					$this->router->post(
+						pattern: 'purchase-request-status',
+						handler: [PurchaseReview::class, 'handle_status']
+					);
+
+					$this->router->post(
 						pattern: 'purchase-request-delete',
 						handler: [PurchaseReview::class, 'handle_delete']
+					);
+
+					$this->router->post(
+						pattern: 'purchase-request-reconcile-retry',
+						handler: [PurchaseReview::class, 'handle_retry_reconcile']
 					);
 
 					$this->router->post(
@@ -756,6 +767,7 @@ final class HttpDispatcher {
 				|-------------------------------------------------------------
 				*/
 				$this->router->group( 'json', function () {
+					$this->router->post( 'purchases/cancel', [ ClientPurchaseActions::class, 'cancel' ] );
 					$this->router->post(
 						pattern: 'preferences',
 						handler: [PreferenceManagement::class, 'save']
@@ -989,12 +1001,16 @@ final class HttpDispatcher {
 
 		/*
 		|------------------------------------------------------------
-		| Purchase pages of tiers sold by manual payment (LocalProvider).
+		| Legacy manual purchase URLs, served by the shared checkout.
 		|------------------------------------------------------------
 		*/
 		$this->router->group( LocalProvider::PURCHASE_PATH,
 			function() {
-				$this->pages->get( '{tier_id:int}', [PurchasePages::class, 'purchase'] );
+				$this->pages->get(
+					'{tier_id:int}',
+					[CheckoutActions::class, 'unavailable_page'],
+					[ [CheckoutActions::class, 'redirect'] ]
+				);
 
 				$this->router->post(
 					pattern: '{tier_id:int}/submit',
@@ -1008,13 +1024,35 @@ final class HttpDispatcher {
 
 		/*
 		|------------------------------------------------------------------------
-		| Checkout of tiers sold by a hosted-checkout provider (CheckoutProviderInterface).
+		| Checkout of tiers sold through a checkout provider.
 		|------------------------------------------------------------------------
 		*/
 		$this->pages->get(
 			SalesUrls::CHECKOUT_PATH . '/{tier_id:int}',
 			[CheckoutActions::class, 'unavailable_page'],
 			[ [CheckoutActions::class, 'redirect'] ]
+		);
+		$this->router->group( SalesUrls::CHECKOUT_PATH,
+			function() {
+				$this->router->post(
+					pattern: '{tier_id:int}/start',
+					handler: new PageHandler( [CheckoutActions::class, 'unavailable_page'] ),
+					middleware: [ [CheckoutActions::class, 'redirect'] ]
+				);
+				$this->router->post(
+					pattern: '{tier_id:int}/verify',
+					handler: [HostedCheckoutActions::class, 'verify']
+				);
+				$this->router->post(
+					pattern: '{tier_id:int}/submit',
+					handler: [PurchaseActions::class, 'submit']
+				);
+				$this->router->post(
+					pattern: '{tier_id:int}/withdraw',
+					handler: [PurchaseActions::class, 'withdraw']
+				);
+			},
+			middleware: [ CSRFMiddleware::class ]
 		);
 
 		/*

@@ -38,6 +38,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Changed
 
+- The admin repository, license and purchase listings now share consistent filter controls, and purchase details use the same overview layout as apps and licenses.
 - License credentials are no longer displayed in email bodies or the Flutterwave checkout result; they remain in the attached license document.
 - After Flutterwave verifies a purchase, a dedicated result dialog offers downloads and eligible guest account creation before returning to the app's downloads page.
 - Manual checkout confirms submitted requests in a result dialog; closing it returns the buyer to the app's downloads page.

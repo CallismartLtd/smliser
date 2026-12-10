@@ -50,10 +50,13 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Events;
 
+use Callismart\Background\Queue\JobQueue;
+use Callismart\Background\Queue\QueueAwareTrait;
 use Closure;
 use InvalidArgumentException;
 use RuntimeException;
 use SmartLicenseServer\Core\Container\Container;
+use SmartLicenseServer\Events\Jobs\AsyncEventJob;
 use SmartLicenseServer\Exceptions\EnvironmentBootstrapException;
 use Throwable;
 
@@ -61,6 +64,7 @@ use Throwable;
  * Central event bus — singleton dispatcher.
  */
 class EventDispatcher {
+	use QueueAwareTrait;
 
 	/*
 	|--------------------------------------------
@@ -74,10 +78,15 @@ class EventDispatcher {
 	private static ?self $instance = null;
 
 	/**
+	 * Singleton instance of event dispatcher.
+	 * 
+	 * @param Container|null $container The DIC used to build the listener and subscribers instance.
+	 * - Required on the first call.
 	 * @return static
 	 */
 	public static function instance( ?Container $container = null ) : static {
 		if ( null === static::$instance ) {
+
 			if ( null === $container ) {
 				throw new EnvironmentBootstrapException( 'misconfiguration', 'The event dispatcher class must be called early with the DI container.' );
 			}
@@ -88,7 +97,9 @@ class EventDispatcher {
 		return static::$instance;
 	}
 
-	private function __construct( private Container $container ) {}
+	private function __construct( private Container $container ) {
+		$this->job_queue	= $container->get( JobQueue::class );
+	}
 
 	/*
 	|--------------------------------------------
@@ -300,7 +311,10 @@ class EventDispatcher {
 	 * @return void
 	 */
 	public function dispatch_async( AbstractEvent $event ) : void {
-		smliser_job_queue()->dispatch( new Jobs\AsyncEventJob( $event ) );
+		$this->dispatch_job(
+			job_class: AsyncEventJob::class,
+			payload: $event->to_array()
+		);
 	}
 
 	/*

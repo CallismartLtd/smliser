@@ -120,7 +120,7 @@ class AsyncEventJob implements JobHandlerInterface {
 	 * (or the subclass can override this method for custom hydration).
 	 *
 	 * @param  array $payload The job payload, as stored on the JobDTO.
-	 * @return void
+	 * @return mixed
 	 * @throws RuntimeException If the event class is missing or not hydratable.
 	 */
 	public function handle( array $payload = [] ) : mixed {

@@ -22,6 +22,9 @@
 	delete flutterwaveConfig.tier_id;
 	let pendingPayment = null;
 	let verifying = false;
+	let verifyAgain = false;
+	let verificationModal = null;
+	let providerModal = null;
 
 	const showError = (message) => {
 		status.textContent = message || failureMessage;
@@ -29,10 +32,45 @@
 		status.hidden = false;
 	};
 
+	const showVerification = async () => {
+		if (verificationModal || typeof SmliserModal === 'undefined') return;
+		const body = document.createElement('div');
+		const footer = document.createElement('div');
+		body.appendChild(status);
+		footer.appendChild(verifyButton);
+		const modal = new SmliserModal({
+			title: status.dataset.verifyingTitle,
+			body,
+			footer,
+			closeOnBackdropClick: false,
+			closeOnEscape: false,
+		});
+		verificationModal = modal;
+		modal.on('afterClose', () => {
+			form.insertBefore(status, button);
+			form.insertBefore(verifyButton, button);
+			verificationModal = null;
+		});
+		try {
+			await modal.open();
+		} catch (error) {
+			verificationModal = null;
+			form.insertBefore(status, button);
+			form.insertBefore(verifyButton, button);
+			await modal.destroy();
+			throw error;
+		}
+	};
+
 	const verifyPayment = async () => {
-		if (!pendingPayment || verifying) return;
+		if (!pendingPayment) return;
+		if (verifying) {
+			verifyAgain = true;
+			return;
+		}
 
 		verifying = true;
+		let completed = false;
 		verifyButton.disabled = true;
 		verifyButton.hidden = true;
 		status.textContent = verifyingMessage;
@@ -43,6 +81,7 @@
 		const timeout = window.setTimeout(() => controller.abort(), 30_000);
 
 		try {
+			await showVerification();
 			const response = await fetch(callbackUrl, {
 				method: 'POST',
 				headers: {
@@ -60,6 +99,7 @@
 				return;
 			}
 
+			if (verificationModal) await verificationModal.close();
 			await window.SmliserCheckoutResult.open(result, body);
 			try {
 				localStorage.removeItem(`smliser-checkout:${checkout.tier_id}`);
@@ -67,6 +107,7 @@
 			form.hidden = true;
 			status.hidden = true;
 			verifyButton.hidden = true;
+			completed = true;
 		} catch {
 			showError(failureMessage);
 			verifyButton.hidden = false;
@@ -74,6 +115,10 @@
 			window.clearTimeout(timeout);
 			verifying = false;
 			verifyButton.disabled = false;
+			if (verifyAgain && !completed) {
+				verifyAgain = false;
+				void verifyPayment();
+			}
 		}
 	};
 
@@ -102,13 +147,13 @@
 		} catch { /* Verification remains available on this page. */ }
 
 		try {
-			window.FlutterwaveCheckout({
+			providerModal = window.FlutterwaveCheckout({
 				...flutterwaveConfig,
 				customer: { email, name },
 				callback: (payment) => {
 					if (null == payment?.transaction_id) {
-						showError(failureMessage);
-						verifyButton.hidden = false;
+						providerModal?.close?.();
+						void verifyPayment();
 						return;
 					}
 
@@ -123,10 +168,11 @@
 							payment: pendingPayment
 						}));
 					} catch { /* Verification remains available on this page. */ }
+					providerModal?.close?.();
 					void verifyPayment();
 				},
 				onclose: () => {
-					if (pendingPayment) verifyButton.hidden = false;
+					if (pendingPayment) void verifyPayment();
 				}
 			});
 		} catch {

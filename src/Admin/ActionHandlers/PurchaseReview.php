@@ -107,33 +107,86 @@ class PurchaseReview {
 	 */
 	public function handle_status( Request $request ) : Response {
 		return $this->run( $request, function ( PurchaseRequest $purchase, int $reviewer ) use ( $request ) {
-			$status = (string) $request->get( 'status', '' );
-
-			if ( ! in_array( $status, [ Purchase::STATUS_FAILED, Purchase::STATUS_CANCELLED, Purchase::STATUS_EXPIRED ], true ) ) {
-				return new Exception( 'invalid_status', smliser__( 'This status cannot be set manually.' ), [ 'status' => 400 ] );
-			}
-
-			try {
-				return Purchase::transactional( static function () use ( $purchase, $reviewer, $status ) {
-					$current = Purchase::get_by_id_for_update( $purchase->get_id() );
-
-					if ( ! $current ) {
-						return new Exception( 'request_not_found', smliser__( 'This purchase request does not exist.' ), [ 'status' => 404 ] );
-					}
-
-					if ( 'provider' !== $current->get_purchase_method() || $current->get_license_id() || ! in_array( $current->get_status(), [ Purchase::STATUS_STARTED, Purchase::STATUS_PENDING, Purchase::STATUS_PROCESSING ], true ) ) {
-						return new Exception( 'invalid_transition', smliser__( 'This purchase cannot be changed to that status.' ), [ 'status' => 409 ] );
-					}
-
-					$current->set_purchase_status( $status )->save();
-					PurchaseEvent::record( $current, 'admin_status_changed', $status, author_id: $reviewer );
-
-					return smliser__( 'Purchase status updated.' );
-				} );
-			} catch ( \Throwable $e ) {
-				return new Exception( 'purchase_update_failed', smliser__( 'The purchase status could not be recorded.' ), [ 'status' => 500 ] );
-			}
+			return $this->change_status( $purchase, $reviewer, (string) $request->get( 'status', '' ) );
 		} );
+	}
+
+	private function change_status( PurchaseRequest $purchase, int $reviewer, string $status ) : string|Exception {
+		if ( ! in_array( $status, [ Purchase::STATUS_FAILED, Purchase::STATUS_CANCELLED, Purchase::STATUS_EXPIRED ], true ) ) {
+			return new Exception( 'invalid_status', smliser__( 'This status cannot be set manually.' ), [ 'status' => 400 ] );
+		}
+
+		try {
+			return Purchase::transactional( static function () use ( $purchase, $reviewer, $status ) {
+				$current = Purchase::get_by_id_for_update( $purchase->get_id() );
+
+				if ( ! $current ) {
+					return new Exception( 'request_not_found', smliser__( 'This purchase request does not exist.' ), [ 'status' => 404 ] );
+				}
+
+				if ( 'provider' !== $current->get_purchase_method() || $current->get_license_id() || ! in_array( $current->get_status(), [ Purchase::STATUS_STARTED, Purchase::STATUS_PENDING, Purchase::STATUS_PROCESSING ], true ) ) {
+					return new Exception( 'invalid_transition', smliser__( 'This purchase cannot be changed to that status.' ), [ 'status' => 409 ] );
+				}
+
+				$current->set_purchase_status( $status )->save();
+				PurchaseEvent::record( $current, 'admin_status_changed', $status, author_id: $reviewer );
+
+				return smliser__( 'Purchase status updated.' );
+			} );
+		} catch ( \Throwable $e ) {
+			return new Exception( 'purchase_update_failed', smliser__( 'The purchase status could not be recorded.' ), [ 'status' => 500 ] );
+		}
+	}
+
+	public function handle_bulk( Request $request ) : Response {
+		$action = (string) $request->get( 'bulk_action', '' );
+		if ( 'delete' === $action ) {
+			return $this->handle_delete( $request );
+		}
+		try {
+			$this->require_admin_area( 'admin.licenses', 'monetization.license.issue' );
+		} catch ( RequestException $e ) {
+			return Response::error( $e )->set_header( 'Content-Type', 'application/json; charset=utf-8' );
+		}
+		if ( ! in_array( $action, [ Purchase::STATUS_FAILED, Purchase::STATUS_CANCELLED, Purchase::STATUS_EXPIRED ], true ) ) {
+			return $this->failure( new Exception( 'invalid_status', smliser__( 'This status cannot be set manually.' ), [ 'status' => 400 ] ) );
+		}
+		$ids = array_values( array_unique( array_filter( array_map( 'intval', (array) $request->get( 'ids', [] ) ), static fn ( int $id ) : bool => $id > 0 ) ) );
+		if ( [] === $ids ) {
+			return $this->failure( new Exception( 'no_selection', smliser__( 'Select the purchases to update.' ), [ 'status' => 400 ] ) );
+		}
+		$reviewer = (int) $this->guard->get_principal()?->get_actor()->get_id();
+		$errors = [];
+		$updated = 0;
+		$has_conflict = false;
+		foreach ( $ids as $id ) {
+			$purchase = PurchaseRequest::get_by_id( $id );
+			try {
+				if ( ! $purchase ) {
+					throw new RequestException( 'not_found' );
+				}
+				$this->check_purchase_ownership( $purchase );
+			} catch ( RequestException $e ) {
+				$errors[] = sprintf( '#%d: %s', $id, smliser__( 'This purchase request does not exist.' ) );
+				continue;
+			}
+			$result = $this->change_status( $purchase, $reviewer, $action );
+			if ( $result instanceof Exception ) {
+				$has_conflict = true;
+				$errors[] = sprintf( '#%d: %s', $id, $result->get_error_message() );
+			} else {
+				++$updated;
+			}
+		}
+		if ( [] !== $errors ) {
+			/* translators: %1$d: number updated; %2$s: errors for purchases not updated. */
+			return $this->failure( new Exception( 'purchase_update_failed', sprintf( smliser__( 'Updated %1$d purchases. Not updated: %2$s' ), $updated, implode( ' ', $errors ) ), [ 'status' => 0 === $updated && ! $has_conflict ? 404 : 409 ] ) );
+		}
+		return Response::json( [
+			'success' => true,
+			'message' => smliser__( 'Purchase status updated.' ),
+			'redirect' => $this->urlmanager->admin_license_page_url( 'purchase-requests' )->url(),
+		] );
 	}
 
 	/**
@@ -180,7 +233,7 @@ class PurchaseReview {
 		return Response::json( [
 			'success' => true,
 			'message' => smliser__( 'Retry block cleared. No payment or license was changed.' ),
-			'redirect' => $this->urlmanager->admin_license_page_url( 'purchase-requests' )->url(),
+			'redirect' => $this->urlmanager->admin_license_page_url( 'purchase-requests', [ 'retry_blocks' => 1 ] )->url(),
 		], 200 );
 	}
 

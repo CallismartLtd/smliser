@@ -289,17 +289,19 @@ class LicensePage implements AdminPageInterface {
 		$pagination        = $data['pagination'];
 		$method_counts     = PurchaseRequest::count_by_method();
 		$delete_url        = $this->urlmanager->admin_url( 'admin/json/purchase-request-delete' )->url();
+		$bulk_url          = $this->urlmanager->admin_url( 'admin/json/purchase-request-bulk' )->url();
 		$status_url        = $this->urlmanager->admin_url( 'admin/json/purchase-request-status' )->url();
 		$principal         = $this->guard->get_principal();
 		$can_reconcile     = $principal?->acts_for_every_owner()
 			&& AdminAreas::allows( $principal, 'admin.licenses' )
 			&& AdminAreas::allows( $principal, 'monetization.license.issue' );
 		$guard_page        = max( 1, min( 100000, (int) $request->get( 'guard_page', 1 ) ) );
-		$retry_guards      = $can_reconcile ? PurchaseDeletion::retry_guards( $guard_page, 20 ) : [ 'items' => [], 'has_more' => false ];
+		$show_retry_guards = $can_reconcile && '1' === (string) $request->get( 'retry_blocks', '' );
+		$retry_guards      = $show_retry_guards ? PurchaseDeletion::retry_guards( $guard_page, 20 ) : [ 'items' => [], 'has_more' => false ];
 		$reconcile_url     = $this->urlmanager->admin_url( 'admin/json/purchase-request-reconcile-retry' )->url();
 		$page_handler      = $this;
 		$urlmanager        = $this->urlmanager;
-		$vars              = compact( 'request', 'method', 'purchase_requests', 'pagination', 'method_counts', 'delete_url', 'status_url', 'page_handler', 'urlmanager', 'can_reconcile', 'guard_page', 'retry_guards', 'reconcile_url' );
+		$vars              = compact( 'request', 'method', 'purchase_requests', 'pagination', 'method_counts', 'delete_url', 'bulk_url', 'status_url', 'page_handler', 'urlmanager', 'can_reconcile', 'show_retry_guards', 'guard_page', 'retry_guards', 'reconcile_url' );
 
 		$this->locator->render( 'admin.contents.license.purchase-requests', $vars );
 	}

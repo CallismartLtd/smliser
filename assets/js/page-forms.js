@@ -284,13 +284,14 @@
 	 * @return {Promise<boolean>}
 	 */
 	async function confirmed( form ) {
-		const message = form.dataset.confirm;
+		const deleting = form.querySelector( '[name="bulk_action"]' )?.value === 'delete' && form.dataset.confirmDelete;
+		const message = deleting ? form.dataset.confirmDelete : form.dataset.confirm;
 
 		if ( 'undefined' !== typeof SmliserModal && 'function' === typeof SmliserModal.confirm ) {
 			return SmliserModal.confirm( {
 				message,
 				confirmText: form.dataset.confirmLabel || 'OK',
-				danger: form.hasAttribute( 'data-confirm-danger' ),
+				danger: !! deleting || form.hasAttribute( 'data-confirm-danger' ),
 			} );
 		}
 

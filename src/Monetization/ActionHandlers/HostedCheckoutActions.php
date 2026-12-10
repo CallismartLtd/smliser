@@ -64,7 +64,7 @@ final class HostedCheckoutActions {
 				if ( ! $current || ! $this->current_purchase_matches( $current, $purchase, $browser_hash )
 					|| $current->hosted_checkout_expected_payment() !== $expected
 					|| $result->reference !== $purchase->get_provider_reference() || ! $this->safe_resume_url( $result->url )
-					|| $current->get_license_id() > 0 || Purchase::STATUS_FULFILLED === $current->get_status() ) {
+					|| $current->get_license_id() > 0 || ! in_array( $current->get_status(), [ Purchase::STATUS_STARTED, Purchase::STATUS_PENDING, Purchase::STATUS_PROCESSING ], true ) ) {
 					return $this->error();
 				}
 				return $this->response( [ 'success' => false, 'resume_url' => $result->url ] );
@@ -79,7 +79,8 @@ final class HostedCheckoutActions {
 			if ( ! $current || ! $this->current_purchase_matches( $current, $purchase, $browser_hash ) ) {
 				return $this->error();
 			}
-			$fulfilled = $this->fulfillment->process_verified_checkout( $result, $purchase->get_id(), $browser_hash );
+			$actor = $this->guard->get_principal()?->get_actor();
+			$fulfilled = $this->fulfillment->process_verified_checkout( $result, $purchase->get_id(), $browser_hash, $actor instanceof User ? $actor : null );
 			if ( $fulfilled instanceof Exception ) {
 				return $this->error( 409 );
 			}
@@ -120,11 +121,8 @@ final class HostedCheckoutActions {
 			&& 'provider' === $current->get_purchase_method()
 			&& $current->get_provider_id() === $original->get_provider_id()
 			&& $current->get_provider_reference() === $original->get_provider_reference()
-			&& in_array( $current->get_status(), [ Purchase::STATUS_STARTED, Purchase::STATUS_PENDING, Purchase::STATUS_PROCESSING, Purchase::STATUS_FULFILLED ], true )
-			&& $current->is_bound_to_browser( $browser_hash )
-			&& ( ! $actor instanceof User || $current->get_user_id() <= 0 || $actor->get_id() === $current->get_user_id() )
-			&& ( ! $actor instanceof User || $current->get_user_id() > 0 || '' === $current->get_buyer_email()
-				|| ( $actor->is_email_verified() && strtolower( trim( $actor->get_email() ) ) === strtolower( trim( $current->get_buyer_email() ) ) ) );
+			&& in_array( $current->get_status(), [ Purchase::STATUS_STARTED, Purchase::STATUS_PENDING, Purchase::STATUS_PROCESSING, Purchase::STATUS_FULFILLED, Purchase::STATUS_CANCELLED, Purchase::STATUS_FAILED, Purchase::STATUS_EXPIRED ], true )
+			&& ( $actor instanceof User ? $current->belongs_to_buyer( $actor ) : $current->is_bound_to_browser( $browser_hash ) );
 	}
 
 	private function safe_resume_url( string $url ) : bool {

@@ -13,6 +13,38 @@ final class MonetizationTemplatesTest extends TestCase {
 
 	private const DIR = __DIR__ . '/../../themes/default/templates/pages/client/';
 
+	public function test_purchase_recovery_and_local_cancellation_are_visible_with_warning() : void {
+		$path = self::DIR . 'purchases.php';
+		$render = function ( array $purchase ) use ( $path ) : string {
+			$purchases = [ $purchase ];
+			$pagination = [];
+			$cancel_url = 'https://example.test/cancel';
+			ob_start();
+			require $path;
+			return (string) ob_get_clean();
+		};
+		$theme = new class {
+			public function partial( string $name, array $data ) : void {}
+		};
+		$purchase = [
+			'id' => 8, 'product' => 'App', 'status' => 'Pending', 'status_key' => 'pending',
+			'price' => '$10', 'submitted' => 'today', 'decided' => '', 'receipt' => '',
+			'message' => '', 'notes' => [], 'license_url' => '', 'can_cancel' => true,
+			'provider_checkout' => true, 'locally_cancelled' => false,
+			'resume_url' => 'https://example.test/checkout/1', 'resume_label' => 'Verify payment',
+		];
+		$html = $render->call( $theme, $purchase );
+		$this->assertStringContainsString( 'https://example.test/checkout/1', $html );
+		$this->assertStringContainsString( 'Verify payment', $html );
+		$this->assertStringContainsString( 'Cancel locally', $html );
+		$this->assertStringContainsString( 'does not cancel, refund or verify a provider payment', $html );
+		$purchase['can_cancel'] = false;
+		$purchase['locally_cancelled'] = true;
+		$html = $render->call( $theme, $purchase );
+		$this->assertStringNotContainsString( '<form', $html );
+		$this->assertStringContainsString( 'does not cancel, refund or verify a provider payment', $html );
+	}
+
 	/**
 	 * Render a template with these variables.
 	 *

@@ -25,6 +25,7 @@ use SmartLicenseServer\Monetization\PricingTier;
 use SmartLicenseServer\Monetization\Providers\CheckoutProviderInterface;
 use SmartLicenseServer\Monetization\Providers\InlineCheckoutProviderInterface;
 use SmartLicenseServer\Monetization\Providers\RecoverableHostedCheckoutProviderInterface;
+use SmartLicenseServer\Monetization\Providers\RecoverableInlineCheckoutProviderInterface;
 use SmartLicenseServer\Monetization\Providers\LocalProvider;
 use SmartLicenseServer\Monetization\PurchaseEvent;
 use SmartLicenseServer\Monetization\PurchaseRequestService;
@@ -255,14 +256,32 @@ class CheckoutActions {
 					if ( $recovery && $recovery->get_tier_id() === $tier->get_id()
 						&& $recovery->get_provider_id() === $tier->get_provider_id()
 						&& 'provider' === $recovery->get_purchase_method()
-						&& ( ! $user || 0 === $recovery->get_user_id() || $recovery->get_user_id() === $user->get_id() )
-						&& ( ! $user || $recovery->get_user_id() > 0 || '' === $recovery->get_buyer_email()
-							|| ( $user->is_email_verified() && strtolower( trim( $user->get_email() ) ) === strtolower( trim( $recovery->get_buyer_email() ) ) ) )
-						&& $recovery->is_bound_to_browser( hash( 'sha256', $this->csrf->token( 'checkout-browser' ) ) ) ) {
+						&& ( $user ? $recovery->belongs_to_buyer( $user ) : $recovery->is_bound_to_browser( hash( 'sha256', $this->csrf->token( 'checkout-browser' ) ) ) ) ) {
 						$data['hosted_checkout_id'] = $recovery->get_checkout_id();
 						$data['hosted_verify_url'] = $this->urlmanager->url( sprintf( '%s/%d/verify', \SmartLicenseServer\Monetization\Sales\SalesUrls::CHECKOUT_PATH, $tier->get_id() ) )->url();
 						$data['hosted_auto_verify'] = is_string( $checkout_id ) && $checkout_id === $recovery->get_checkout_id();
 						$data['checkout_blocked'] = $blocked || $data['hosted_auto_verify'];
+					}
+				} catch ( DatabaseException $e ) {
+					return $this->failure( smliser__( 'The checkout could not be started. Please contact us for help.' ), 500, $data );
+				}
+			}
+			if ( $provider instanceof RecoverableInlineCheckoutProviderInterface ) {
+				try {
+					$requested_id = $request->query( 'checkout_id' );
+					$recovery = is_string( $requested_id ) && 1 === preg_match( '/^[a-f0-9]{32}$/', $requested_id )
+						? Purchase::get_by_checkout_id( $requested_id ) : $unresolved;
+					if ( $recovery && $recovery->get_tier_id() === $tier->get_id()
+						&& $recovery->get_provider_id() === $tier->get_provider_id()
+						&& 'provider' === $recovery->get_purchase_method()
+						&& '' !== $recovery->get_provider_reference()
+						&& ( $user ? $recovery->belongs_to_buyer( $user ) : $recovery->is_bound_to_browser( hash( 'sha256', $this->csrf->token( 'checkout-browser' ) ) ) ) ) {
+						$recovery_data = $provider->checkout_recovery( $recovery );
+						$data['hosted_checkout_id'] = $recovery->get_checkout_id();
+						$data['hosted_verify_url'] = $recovery_data['url'];
+						$data['hosted_verify_payload'] = $recovery_data['payload'];
+						$data['hosted_auto_verify'] = is_string( $requested_id ) && $requested_id === $recovery->get_checkout_id();
+						$data['checkout_blocked'] = true;
 					}
 				} catch ( DatabaseException $e ) {
 					return $this->failure( smliser__( 'The checkout could not be started. Please contact us for help.' ), 500, $data );
@@ -443,17 +462,16 @@ class CheckoutActions {
 				: ( $user ? Purchase::unresolved_for_user( $tier_id, $user->get_id(), $user->is_email_verified() ? $user->get_email() : '' ) : Purchase::unresolved_for_browser( $tier_id, $hash ) );
 			$purchase ??= Purchase::latest_completed_provider_for_browser( $tier_id, '', $hash );
 			if ( ! $purchase || $purchase->get_tier_id() !== $tier_id || 'provider' !== $purchase->get_purchase_method()
-				|| ( $user && $purchase->get_user_id() > 0 && $purchase->get_user_id() !== $user->get_id() )
-				|| ( $user && 0 === $purchase->get_user_id() && '' !== $purchase->get_buyer_email()
-					&& ( ! $user->is_email_verified() || strtolower( trim( $user->get_email() ) ) !== strtolower( trim( $purchase->get_buyer_email() ) ) ) )
-				|| ! $purchase->is_bound_to_browser( $hash ) ) {
+				|| ! ( $user ? $purchase->belongs_to_buyer( $user ) : $purchase->is_bound_to_browser( $hash ) ) ) {
 				return null;
 			}
 			$provider = $this->providers->get_provider( $purchase->get_provider_id() );
-			if ( ! $provider instanceof RecoverableHostedCheckoutProviderInterface || $provider instanceof InlineCheckoutProviderInterface ) {
+			$inline = $provider instanceof RecoverableInlineCheckoutProviderInterface;
+			if ( ! $inline && ( ! $provider instanceof RecoverableHostedCheckoutProviderInterface || $provider instanceof InlineCheckoutProviderInterface ) ) {
 				return null;
 			}
 			$path = sprintf( '%s/%d', \SmartLicenseServer\Monetization\Sales\SalesUrls::CHECKOUT_PATH, $tier_id );
+			$recovery_data = $inline ? $provider->checkout_recovery( $purchase ) : null;
 			return $this->checkout_view( [
 				'unavailable' => '',
 				'app_name' => $purchase->get_app_name(),
@@ -468,7 +486,8 @@ class CheckoutActions {
 				'recovery_tier' => $tier_id,
 				'checkout_blocked' => true,
 				'hosted_checkout_id' => $purchase->get_checkout_id(),
-				'hosted_verify_url' => $this->urlmanager->url( $path . '/verify' )->url(),
+				'hosted_verify_url' => $inline ? $recovery_data['url'] : $this->urlmanager->url( $path . '/verify' )->url(),
+				'hosted_verify_payload' => $inline ? $recovery_data['payload'] : [],
 				'hosted_auto_verify' => is_string( $id ) && $id === $purchase->get_checkout_id(),
 				'downloads_url' => $app
 					? $this->urlmanager->downloads_url( $app->get_type() )->append_path( $app->get_slug() )->url()

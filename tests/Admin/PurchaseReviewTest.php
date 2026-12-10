@@ -47,7 +47,7 @@ use SmartLicenseServer\SettingsAPI\Settings;
 
 final class PurchaseReviewTest extends TestCase {
 	#[RunInSeparateProcess]
-	public function test_listing_renders_cancel_action_only_in_the_pending_provider_row() : void {
+	public function test_listing_renders_bulk_actions_without_row_cancellation() : void {
 		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/functions.php';
 		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/html-functions.php';
 		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/formating-functions.php';
@@ -62,7 +62,7 @@ final class PurchaseReviewTest extends TestCase {
 		$urlmanager = new URLManager( $adapter );
 		$page_handler = new class {
 			public function get_menu_args( Request $request ) : array {
-				return [];
+				return [ 'breadcrumbs' => [ [ 'label' => 'Purchase Requests' ] ], 'actions' => [] ];
 			}
 		};
 		$prototype = new class extends PurchaseRequest {
@@ -79,6 +79,7 @@ final class PurchaseReviewTest extends TestCase {
 		$method_counts = [ 'manual' => 1, 'provider' => 1 ];
 		$pagination = [ 'total' => 0 ];
 		$delete_url = 'https://example.test/delete';
+		$bulk_url = 'https://example.test/bulk';
 		$status_url = 'https://example.test/status';
 		$can_reconcile = false;
 
@@ -86,9 +87,9 @@ final class PurchaseReviewTest extends TestCase {
 		require dirname( __DIR__, 2 ) . '/templates/admin/contents/license/purchase-requests.php';
 		$html = (string) ob_get_clean();
 
-		$this->assertSame( 1, substr_count( $html, 'Cancel locally' ) );
-		$this->assertGreaterThan( strpos( $html, '<tbody>' ), strpos( $html, 'Cancel locally' ) );
-		$this->assertMatchesRegularExpression( '/action="https:\/\/example\.test\/status"[^>]*>\\s*<input type="hidden" name="request_id" value="1">/', $html );
+		$this->assertStringNotContainsString( 'Cancel locally', $html );
+		$this->assertStringContainsString( 'name="bulk_action"', $html );
+		$this->assertStringContainsString( 'action="https://example.test/bulk"', $html );
 		$this->assertStringContainsString( 'smliser-log-filters', $html );
 		$this->assertStringContainsString( 'smliser-filter-btn--active', $html );
 
@@ -101,6 +102,14 @@ final class PurchaseReviewTest extends TestCase {
 		$this->assertStringContainsString( 'No purchases yet', $empty_html );
 
 		$can_reconcile = true;
+		ob_start();
+		require dirname( __DIR__, 2 ) . '/templates/admin/contents/license/purchase-requests.php';
+		$admin_html = (string) ob_get_clean();
+		$this->assertStringContainsString( 'Deleted Purchase Reconciliation', $admin_html );
+		$this->assertLessThan( strpos( $admin_html, 'purchase-filters-title' ), strpos( $admin_html, 'Deleted Purchase Reconciliation' ) );
+		$this->assertStringNotContainsString( 'Deleted Purchase Reconciliation', $empty_html );
+
+		$show_retry_guards = true;
 		$guard_page = 1;
 		$reconcile_url = 'https://example.test/reconcile';
 		$retry_guards = [
@@ -116,6 +125,10 @@ final class PurchaseReviewTest extends TestCase {
 		$this->assertStringContainsString( 'Legacy block:', $reconcile_html );
 		$this->assertStringContainsString( 'name="legacy_attest"', $reconcile_html );
 		$this->assertStringContainsString( 'payment can still settle', $reconcile_html );
+		$this->assertStringContainsString( 'This page lists retry blocks for deleted purchases', $reconcile_html );
+		$this->assertStringContainsString( 'Deleted purchase #4', $reconcile_html );
+		$this->assertStringContainsString( 'Clear this retry block', $reconcile_html );
+		$this->assertStringNotContainsString( 'purchase-filters-title', $reconcile_html );
 		$this->assertStringContainsString( '&lt;script&gt;', $reconcile_html );
 		$this->assertStringNotContainsString( '<script>', $reconcile_html );
 	}
@@ -163,6 +176,7 @@ final class PurchaseReviewTest extends TestCase {
 		$provider = (string) ob_get_clean();
 		$this->assertStringContainsString( 'smliser-app-overview_grid', $provider );
 		$this->assertStringContainsString( 'action="https://example.test/status"', $provider );
+		$this->assertStringContainsString( 'Cancel locally', $provider );
 		$this->assertStringContainsString( 'action="https://example.test/delete"', $provider );
 		$this->assertStringNotContainsString( 'action="https://example.test/approve"', $provider );
 		$this->assertStringContainsString( '&lt;buyer&gt;', $provider );
@@ -172,6 +186,8 @@ final class PurchaseReviewTest extends TestCase {
 		require dirname( __DIR__, 2 ) . '/templates/admin/contents/license/purchase-request.php';
 		$manual = (string) ob_get_clean();
 		$this->assertStringContainsString( 'action="https://example.test/approve"', $manual );
+		$this->assertStringContainsString( 'href="#purchase-decision"', $manual );
+		$this->assertStringContainsString( 'id="purchase-decision"', $manual );
 		$this->assertStringContainsString( 'action="https://example.test/reject"', $manual );
 		$this->assertStringContainsString( 'action="https://example.test/delete"', $manual );
 		$this->assertStringNotContainsString( 'action="https://example.test/status"', $manual );
@@ -210,6 +226,15 @@ final class PurchaseReviewTest extends TestCase {
 		$this->assertSame( 400, $call( 1, 'fulfilled' )->get_status_code() );
 		$this->assertSame( 409, $call( 2, 'cancelled' )->get_status_code() );
 		$this->assertSame( 409, $call( 3, 'failed' )->get_status_code() );
+		$this->assertSame( 400, $review->handle_bulk( new Request( [ 'bulk_action' => 'fulfilled', 'ids' => [ 1 ] ] ) )->get_status_code() );
+		$this->assertSame( 400, $review->handle_bulk( new Request( [ 'bulk_action' => 'failed' ] ) )->get_status_code() );
+		$this->assertSame( 404, $review->handle_bulk( new Request( [ 'bulk_action' => 'failed', 'ids' => [ 999 ] ] ) )->get_status_code() );
+		$bulk = $review->handle_bulk( new Request( [ 'bulk_action' => 'failed', 'ids' => [ 1, 2 ] ] ) );
+		$this->assertSame( 409, $bulk->get_status_code() );
+		$this->assertStringContainsString( 'Updated 1 purchases.', $bulk->get_body()['message'] );
+		$this->assertSame( 'failed', Purchase::get_by_id( 1 )?->get_status() );
+		$this->assertSame( 'pending', Purchase::get_by_id( 2 )?->get_status() );
+		Purchase::get_by_id( 1 )->set_purchase_status( 'pending' )->save();
 		$db->exec( "CREATE TRIGGER reject_admin_event BEFORE INSERT ON admin_test_purchase_events BEGIN SELECT RAISE(FAIL, 'event failure'); END" );
 		$this->assertSame( 500, $call( 1, 'cancelled' )->get_status_code() );
 		$this->assertSame( 'pending', $db->get_var( 'SELECT status FROM admin_test_purchases WHERE id = 1', [] ) );

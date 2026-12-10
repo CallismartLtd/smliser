@@ -15,7 +15,8 @@ use SmartLicenseServer\Environments\Application\Theming\View;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\Monetization\PricingTier;
-use SmartLicenseServer\Monetization\Providers\InlineCheckoutProviderInterface;
+use SmartLicenseServer\Monetization\Purchase;
+use SmartLicenseServer\Monetization\Providers\RecoverableInlineCheckoutProviderInterface;
 use SmartLicenseServer\Monetization\Providers\WebhookProviderInterface;
 use SmartLicenseServer\Monetization\Sales\CheckoutRequest;
 use SmartLicenseServer\Monetization\Sales\CheckoutStatusEvent;
@@ -28,7 +29,7 @@ use Throwable;
 /**
  * Sells one-time and recurring license tiers through Flutterwave.
  */
-final class FlutterwaveProvider implements InlineCheckoutProviderInterface, WebhookProviderInterface {
+final class FlutterwaveProvider implements RecoverableInlineCheckoutProviderInterface, WebhookProviderInterface {
 
 	private const API_URL = 'https://api.flutterwave.com/v3';
 	private const REQUEST_TIMEOUT = 15;
@@ -214,6 +215,16 @@ final class FlutterwaveProvider implements InlineCheckoutProviderInterface, Webh
 		];
 	}
 
+	public function checkout_recovery( Purchase $purchase ) : array {
+		return [
+			'url' => $this->urlmanager->url( 'flutterwave/checkout/complete' )->url(),
+			'payload' => [
+				'checkout_id' => $purchase->get_checkout_id(),
+				'tx_ref' => $purchase->get_provider_reference(),
+			],
+		];
+	}
+
 	public function prepare_inline_checkout( CheckoutRequest $request, View $view ) : ?Exception {
 		$data         = $request->tier->get_provider_data();
 		$payment_type = $this->text( $data['payment_type'] ?? '' );
@@ -278,7 +289,7 @@ final class FlutterwaveProvider implements InlineCheckoutProviderInterface, Webh
 				'flutterwave-checkout',
 				$this->urlmanager->url( 'flutterwave/checkout.js' ),
 				[ 'flutterwave-sdk', 'checkout-result' ],
-				'1.1.3'
+				'1.1.5'
 			);
 
 		return null;

@@ -139,7 +139,7 @@ final class ContextIsolationTest extends TestCase {
 		return [
 			'overview'      => new OverviewPage( $guard, $urls, new OwnerAppScope( $guard ), new AppOwnerScope( $guard ) ),
 			'licenses'      => new LicensesPage( $guard, $urls, $this->createStub( RepositoryAnalytics::class ) ),
-			'purchases'     => new PurchasesPage( $guard, $urls, $this->createStub( PurchaseRequestService::class ) ),
+			'purchases'     => new PurchasesPage( $guard, $urls, $this->createStub( PurchaseRequestService::class ), $this->bare( MonetizationRegistry::class ) ),
 			'apps'          => new AppsPage( new OwnerAppScope( $guard ), $urls, $this->bare( AppStatsSummary::class ), $this->bare( AppTransferService::class ), $guard, new AppMonetizationPage( new OwnerAppScope( $guard ), $urls, $this->bare( MonetizationRegistry::class ) ) ),
 			'app-licenses'  => new AppLicensesPage( new AppOwnerScope( $guard ), $urls, $this->createStub( RepositoryAnalytics::class ) ),
 			'organizations' => new OrganizationsPage( $guard, $urls, $this->bare( OrganizationInvitations::class ), $this->createStub( AvatarManager::class ) ),

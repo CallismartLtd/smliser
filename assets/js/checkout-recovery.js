@@ -18,6 +18,12 @@
 		}
 		if ( callback.origin !== window.location.origin || ! [ 'http:', 'https:' ].includes( callback.protocol ) ) return;
 		const resume = container.querySelector( '[data-checkout-recovery-resume]' );
+		let payload = { checkout_id: container.dataset.hostedId };
+		try {
+			if ( container.dataset.hostedPayload ) payload = JSON.parse( container.dataset.hostedPayload );
+		} catch {
+			return;
+		}
 		button.hidden = false;
 		const verify = async () => {
 			button.disabled = true;
@@ -26,7 +32,7 @@
 				const response = await fetch( callback.href, {
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': container.dataset.token },
-					body: JSON.stringify( { checkout_id: container.dataset.hostedId } ),
+					body: JSON.stringify( payload ),
 				} );
 				const body = await response.json();
 				if ( response.ok && true === body.success ) {

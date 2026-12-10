@@ -22,7 +22,7 @@ or yearly). Flutterwave payment plans charge cards only.
 Flutterwave requires a customer email, so the checkout page asks guest buyers
 for one; signing in is not required. After a successful modal payment, the
 extension verifies the transaction with Flutterwave's API before issuing the
-license. The license key is shown on the completion page and the core queues
+license. The result dialog offers document downloads and the core queues
 the License Issued email. A background worker must be running to send queued
 emails. Payments are deposited to the merchant account configured by the site
 administrator. Connected seller accounts are not included.
@@ -38,6 +38,11 @@ only identifies the transaction; the server verifies its status, reference,
 tier, amount, currency and customer with Flutterwave before reporting it to
 the core. Subscription IDs are stored in an extension-owned table so multiple
 subscriptions for the same customer and plan remain distinct.
+
+Buyers can verify an interrupted payment from checkout or My purchases.
+Verification uses the existing reference and does not reopen an abandoned
+Flutterwave modal or create another payment. If the result is still uncertain,
+the buyer should contact the seller rather than pay again.
 
 The Flutterwave webhook is public and authenticated with the configured
 `verif-hash`. The extension also re-verifies completed transactions through

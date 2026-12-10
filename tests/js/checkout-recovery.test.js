@@ -37,7 +37,7 @@ async function exercise( callback, replies ) {
 	return { click, status, button, start, calls, store, result };
 }
 
-async function hosted( replies, auto = '0' ) {
+async function hosted( replies, auto = '0', payload = null ) {
 	let click;
 	const status = { hidden: true };
 	const button = { hidden: true, addEventListener: ( event, fn ) => { click = fn; } };
@@ -45,7 +45,7 @@ async function hosted( replies, auto = '0' ) {
 	const start = { hidden: false };
 	const result = {};
 	const container = {
-		dataset: { hostedId: '0123', hostedUrl: '/checkout/42/verify', hostedAuto: auto, token: 'csrf', error: 'Try again' },
+		dataset: { hostedId: '0123', hostedUrl: '/checkout/42/verify', hostedAuto: auto, hostedPayload: payload && JSON.stringify( payload ), token: 'csrf', error: 'Try again' },
 		querySelector: selector => ( {
 			'[data-checkout-recovery-status]': status,
 			'[data-checkout-recovery-verify]': button,
@@ -62,7 +62,7 @@ async function hosted( replies, auto = '0' ) {
 	const fetch = async ( url, options ) => {
 		assert.equal( url, 'https://example.test/checkout/42/verify' );
 		assert.equal( options.headers['X-CSRF-Token'], 'csrf' );
-		assert.deepEqual( JSON.parse( options.body ), { checkout_id: '0123' } );
+		assert.deepEqual( JSON.parse( options.body ), payload || { checkout_id: '0123' } );
 		return replies.shift();
 	};
 	vm.runInNewContext( source, { document: { querySelector: () => container }, window, fetch, URL } );
@@ -106,5 +106,8 @@ async function hosted( replies, auto = '0' ) {
 	const returned = await hosted( [ { ok: true, json: async () => ( { success: true } ) } ], '1' );
 	await new Promise( resolve => setImmediate( resolve ) );
 	assert.equal( returned.calls.length, 1 );
+	const inline = await hosted( [ { ok: true, json: async () => ( { success: true } ) } ], '0', { checkout_id: '0123', tx_ref: 'original-reference' } );
+	await inline.click();
+	assert.equal( inline.calls.length, 1 );
 	console.log( 'checkout recovery ok' );
 } )().catch( error => { console.error( error ); process.exit( 1 ); } );

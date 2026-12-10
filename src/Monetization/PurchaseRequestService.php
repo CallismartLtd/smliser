@@ -440,7 +440,10 @@ class PurchaseRequestService {
 				if ( ! $owned ) {
 					return new Exception( 'purchase_not_found', smliser__( 'The purchase could not be found.' ), [ 'status' => 404 ] );
 				}
-				if ( 'manual' !== $current->get_purchase_method() || ! $current->is_pending() ) {
+				$manual = 'manual' === $current->get_purchase_method() && $current->is_pending();
+				$provider = 'provider' === $current->get_purchase_method() && ! $current->get_license_id()
+					&& in_array( $current->get_status(), [ Purchase::STATUS_STARTED, Purchase::STATUS_PENDING, Purchase::STATUS_PROCESSING ], true );
+				if ( ! $manual && ! $provider ) {
 					return new Exception( 'purchase_not_cancellable', smliser__( 'This purchase cannot be cancelled here. Contact the seller for help.' ), [ 'status' => 409 ] );
 				}
 				$current->set_purchase_status( Purchase::STATUS_CANCELLED );

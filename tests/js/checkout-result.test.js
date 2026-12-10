@@ -12,16 +12,22 @@ const documentLink = link();
 const appLink = link();
 const accountLink = link();
 const accountMessage = { hidden: true };
+const footer = {};
+const expiryTime = {};
+const expiry = { hidden: true, querySelector: () => expiryTime };
 const nodes = {
 	'[data-smliser-license-document]': documentLink,
 	'[data-smliser-app-download]': appLink,
 	'[data-smliser-create-account]': accountLink,
 	'[data-smliser-create-account-message]': accountMessage,
+	'[data-smliser-checkout-footer]': footer,
+	'[data-smliser-download-expiry]': expiry,
 };
 const result = {
 	hidden: true,
 	dataset: { title: 'License Issued', downloadsUrl: '/downloads/wpplugin/premium' },
 	querySelector: ( selector ) => nodes[selector],
+	insertBefore() {},
 };
 let modal;
 class SmliserModal {
@@ -41,7 +47,8 @@ const window = {
 		assign( href ) { window.redirect = href; },
 	},
 };
-vm.runInNewContext( source, { window, SmliserModal, URL } );
+const document = { createElement: () => ( { append( ...children ) { this.children = children; } } ) };
+vm.runInNewContext( source, { window, document, SmliserModal, URL } );
 const helper = window.SmliserCheckoutResult;
 
 ( async () => {
@@ -53,6 +60,7 @@ const helper = window.SmliserCheckoutResult;
 		license_document_url: '/downloads/document/license.txt?download_token=doc',
 		app_download_url: '/downloads/wpplugin/premium.zip?download_token=app',
 		account_signup_url: '/auth/signup?email=buyer%40example.test',
+		download_links_expires: '2026-12-17T14:00:00+00:00',
 		license_key: 'must-not-render',
 		service_id: 'must-not-render-either',
 	};
@@ -61,6 +69,9 @@ const helper = window.SmliserCheckoutResult;
 	await opening;
 	assert.equal( modal.opened, true );
 	assert.equal( modal.options.body, result );
+	assert.equal( modal.options.footer, footer );
+	assert.equal( expiry.hidden, false );
+	assert.equal( expiryTime.dateTime, '2026-12-17T14:00:00.000Z' );
 	assert.equal( modal.options.title, 'License Issued' );
 	assert.equal( modal.options.closeOnBackdropClick, false );
 	assert.equal( modal.options.closeOnEscape, false );
@@ -87,9 +98,17 @@ const helper = window.SmliserCheckoutResult;
 	for ( const element of [ documentLink, appLink, accountLink, accountMessage ] ) {
 		assert.equal( element.hidden, true );
 	}
+	assert.equal( expiry.hidden, true );
 	assert.equal( documentLink.href, undefined );
 	assert.equal( appLink.href, undefined );
 	assert.equal( accountLink.href, undefined );
+
+	const olderTheme = {
+		...result,
+		querySelector: selector => [ '[data-smliser-checkout-footer]', '[data-smliser-download-expiry]' ].includes( selector ) ? null : nodes[selector],
+	};
+	await helper.open( olderTheme, delivery );
+	assert.deepEqual( Array.from( modal.options.footer.children ), [ documentLink, appLink ] );
 
 	const invalidRedirect = { ...result, dataset: { downloadsUrl: 'https://other.test/' } };
 	await assert.rejects( helper.open( invalidRedirect, { success: true } ) );

@@ -68,6 +68,10 @@ $tones = [
 					<?php endif; ?>
 				</dl>
 
+				<?php if ( $purchase['locally_cancelled'] ) : ?>
+					<p><?php smliser_esc_html_e( 'This only changes the local record; it does not cancel, refund or verify a provider payment. A verified payment may still issue a license, and the buyer remains blocked from starting another checkout.' ); ?></p>
+				<?php endif; ?>
+
 				<?php if ( '' !== $purchase['message'] ) : ?>
 					<div class="record-message">
 						<strong><?php echo escHtml( $purchase['message_label'] ); ?></strong>
@@ -94,10 +98,15 @@ $tones = [
 						</a>
 					</div>
 				<?php endif; ?>
+				<?php if ( '' !== $purchase['resume_url'] ) : ?>
+					<div class="record-actions">
+						<a class="btn btn-small" href="<?php echo escUrl( $purchase['resume_url'] ); ?>"><?php echo escHtml( $purchase['resume_label'] ); ?></a>
+					</div>
+				<?php endif; ?>
 				<?php if ( $purchase['can_cancel'] ) : ?>
-					<form method="post" action="<?php echo escUrl( $cancel_url ); ?>" data-smliser-form data-confirm="<?php smliser_esc_attr_e( 'Withdraw this review request? This does not cancel or refund any payment.' ); ?>" data-confirm-label="<?php smliser_esc_attr_e( 'Withdraw request' ); ?>">
+					<form method="post" action="<?php echo escUrl( $cancel_url ); ?>" data-smliser-form data-confirm="<?php echo escAttr( $purchase['provider_checkout'] ? smliser__( 'This only changes the local record; it does not cancel, refund or verify a provider payment. A verified payment may still issue a license, and the buyer remains blocked from starting another checkout.' ) : smliser__( 'Withdraw this review request? This does not cancel or refund any payment.' ) ); ?>" data-confirm-label="<?php echo escAttr( $purchase['provider_checkout'] ? smliser__( 'Cancel locally' ) : smliser__( 'Withdraw request' ) ); ?>">
 						<input type="hidden" name="purchase_id" value="<?php echo escAttr( (string) $purchase['id'] ); ?>">
-						<button type="submit" class="btn btn-small"><?php smliser_esc_html_e( 'Withdraw request' ); ?></button>
+						<button type="submit" class="btn btn-small"><?php echo escHtml( $purchase['provider_checkout'] ? smliser__( 'Cancel locally' ) : smliser__( 'Withdraw request' ) ); ?></button>
 						<p data-smliser-form-message hidden></p>
 					</form>
 				<?php endif; ?>

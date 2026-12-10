@@ -50,11 +50,15 @@ address or checkout ID. Clearing the cookie, closing the browser, signing in,
 or changing the server secret can lose that association. Use HTTPS to protect
 browser cookies. Older anonymous attempts have no browser binding.
 
-Flutterwave stores the checkout reference in the browser so that buyers can
-return and verify a payment with Flutterwave after a refresh. Recovery verifies
-the existing attempt; it does not start another payment. If browser data is
-lost or the payment cannot be confirmed, buyers should contact the seller.
-Hosted providers do not yet have a general recovery mechanism.
+Flutterwave buyers can verify the existing attempt from checkout or, for
+signed-in buyers, My purchases. The provider verifies the payment before the
+license is issued. This verifies an existing attempt; it does not reopen a
+closed Flutterwave payment session or start another payment. If a payment
+cannot be confirmed, buyers should contact the seller. Hosted providers that
+implement `RecoverableHostedCheckoutProviderInterface` can verify an existing
+checkout and return its provider-controlled continuation URL. Signed-in buyers
+can resume their own checkouts on another device; guest recovery remains
+bound to the original browser.
 
 Manual requests await seller review rather than indicating a completed payment.
 Signed-in buyers can withdraw a pending request from My purchases, including a
@@ -181,7 +185,7 @@ the payment.
 
 #### Recoverable hosted checkout
 
-Hosted providers can opt into same-browser completion and recovery by
+Hosted providers can opt into completion and recovery by
 implementing `RecoverableHostedCheckoutProviderInterface`. Existing hosted
 providers keep their redirect and webhook behavior without opting in.
 
@@ -200,8 +204,10 @@ or an `Exception` when it cannot be verified. Never trust a browser callback or
 the expected amount alone as proof of payment. The core checks the event again
 under its purchase lock before issuing a license.
 
-The shared checkout shows verification and, where safe, a continuation link
-in the original browser. A confirmed sale opens the same result dialog used by
+The shared checkout shows verification and, where safe, a continuation link.
+Guests must use the original browser; signed-in buyers can use another device
+when the record belongs to their account or their verified email address.
+A confirmed sale opens the same result dialog used by
 inline providers. Browser data or cookies may be lost, so merchants should use
 the purchase ledger and provider records to reconcile interrupted payments.
 `sample-extensions/example-pay` demonstrates the contract using a fictional
@@ -221,8 +227,18 @@ public function prepare_inline_checkout( CheckoutRequest $request, View $view ) 
 tier and app, builds the shared checkout `View` and passes it to the provider.
 The provider adds its public configuration and scripts with `View`'s asset
 methods; the active theme renders `templates/pages/checkout.php` around the
-standard buyer form and tier summary. To add provider-specific buyer fields,
-set `provider_fields` on the `View`:
+standard buyer form and tier summary.
+
+For verification after interruption, implement
+`RecoverableInlineCheckoutProviderInterface::checkout_recovery()`. Return the
+same-origin verification endpoint and the existing checkout identifiers in
+`url` and `payload`. The endpoint must use CSRF protection, authorize the
+buyer or bound guest browser, independently verify payment with the provider,
+and fulfill idempotently; it must not trust the browser's payment status.
+This contract verifies existing payments, not a guarantee that an abandoned
+provider session can safely be reopened.
+
+To add provider-specific buyer fields, set `provider_fields` on the `View`:
 
 ```php
 $view->set( 'provider_fields', [
@@ -266,13 +282,16 @@ for provider scripts. The result element has `data-title` and
 the `modal` script and style for inline pages. After verifying and fulfilling a
 purchase, providers can use `LicenseDelivery::prepare( $license )` to obtain
 temporary download URLs; expose only those URLs, not its license key, service
-ID or attachments, in checkout responses. Only offer its optional signup URL
-to signed-out buyers. The links expire after seven days.
+ID or attachments, in checkout responses. Return `expires_at` as
+`download_links_expires` and only offer its optional signup URL to signed-out
+buyers. The default result markup uses `[data-smliser-download-expiry]` with a
+`time` element for the expiry and `[data-smliser-checkout-footer]` for the
+download buttons. The links expire after seven days.
 
 The Flutterwave example moves the result into a `SmliserModal` that cannot
 close via backdrop or Escape; its close button redirects to `data-downloads-url`.
 The status element exposes the translated progress message in
-`data-verifying-message`. Themes may restyle or replace the page while
+`data-verifying-message` and `data-verifying-title`. Themes may restyle or replace the page while
 preserving these hooks, so a failed server verification can be retried without
 starting another payment.
 
@@ -429,6 +448,7 @@ references are its own. Most providers have one seller and return `''`.
 | `Monetization\Providers\CheckoutProviderInterface` | Optional: hosted checkout. |
 | `Monetization\Providers\RecoverableHostedCheckoutProviderInterface` | Optional: server-verified hosted completion and recovery. |
 | `Monetization\Providers\InlineCheckoutProviderInterface` | Optional: app-hosted inline checkout. |
+| `Monetization\Providers\RecoverableInlineCheckoutProviderInterface` | Optional: verification of an interrupted inline checkout. |
 | `Monetization\Providers\WebhookProviderInterface` | Optional: webhooks. |
 | `Monetization\Sales\SaleEvent` | A sale event: purchased, renewed, refunded, cancelled. |
 | `Monetization\Sales\CheckoutRequest`, `CheckoutSession` | Checkout input and output. |

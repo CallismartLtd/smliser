@@ -21,6 +21,7 @@ use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\LicensingService;
 use SmartLicenseServer\Monetization\PricingTier;
 use SmartLicenseServer\Monetization\Purchase;
+use SmartLicenseServer\Security\Actors\User;
 
 /**
  * Turns a provider's sale events into license changes.
@@ -81,22 +82,22 @@ class SaleFulfillment {
 	 * Complete a browser-bound hosted checkout only if its original purchase
 	 * still matches under the same locks used by refunds and deletion.
 	 */
-	public function process_verified_checkout( SaleEvent $sale, int $purchase_id, string $browser_hash ) : array|Exception {
+	public function process_verified_checkout( SaleEvent $sale, int $purchase_id, string $browser_hash, ?User $buyer = null ) : array|Exception {
 		if ( SaleEvent::PURCHASED !== $sale->type || $purchase_id <= 0 || '' === $sale->checkout_id
 			|| 1 !== preg_match( '/^[a-f0-9]{64}$/', $browser_hash ) ) {
 			return new Exception( 'checkout_not_found', smliser__( 'The checkout could not be found.' ), [ 'status' => 404 ] );
 		}
-		return $this->process_event( $sale, static function () use ( $sale, $purchase_id, $browser_hash ) : true|Exception {
+		return $this->process_event( $sale, static function () use ( $sale, $purchase_id, $browser_hash, $buyer ) : true|Exception {
 			$purchase = Purchase::get_by_id_for_update( $purchase_id );
 			$expected = $purchase?->hosted_checkout_expected_payment();
 			if ( ! $purchase || 'provider' !== $purchase->get_purchase_method()
-				|| ! in_array( $purchase->get_status(), [ Purchase::STATUS_STARTED, Purchase::STATUS_PENDING, Purchase::STATUS_PROCESSING, Purchase::STATUS_FULFILLED ], true )
+				|| ! in_array( $purchase->get_status(), [ Purchase::STATUS_STARTED, Purchase::STATUS_PENDING, Purchase::STATUS_PROCESSING, Purchase::STATUS_FULFILLED, Purchase::STATUS_CANCELLED, Purchase::STATUS_FAILED, Purchase::STATUS_EXPIRED ], true )
 				|| $purchase->get_checkout_id() !== $sale->checkout_id
 				|| $purchase->get_provider_id() !== $sale->provider_id
 				|| $purchase->get_provider_reference() !== $sale->reference
 				|| $purchase->get_tier_id() !== $sale->tier_id
 				|| null === $expected || $expected['amount_minor'] !== $sale->amount_minor || $expected['currency'] !== $sale->currency
-				|| ! $purchase->is_bound_to_browser( $browser_hash ) ) {
+				|| ! ( $buyer ? $purchase->belongs_to_buyer( $buyer ) : $purchase->is_bound_to_browser( $browser_hash ) ) ) {
 				return new Exception( 'checkout_not_found', smliser__( 'The checkout could not be found.' ), [ 'status' => 404 ] );
 			}
 			return true;

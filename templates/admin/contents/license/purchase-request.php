@@ -25,6 +25,15 @@ defined( 'SMLISER_ROOT' ) || exit;
 
 $args = $page_handler->get_menu_args( $request );
 
+if ( $purchase && $purchase->can_approve() ) {
+	$args['actions'][] = [
+		'title' => smliser__( 'Approve and issue the license' ),
+		'label' => smliser__( 'Approve and issue the license' ),
+		'url'   => '#purchase-decision',
+		'icon'  => 'ti ti-circle-check',
+	];
+}
+
 \array_splice(
 	$args['breadcrumbs'],
 	1,
@@ -145,8 +154,8 @@ $args = $page_handler->get_menu_args( $request );
 				<?php endif; ?>
 
 				<?php if ( $purchase->can_approve() ) : ?>
-					<section class="smliser-panel smliser-app-overview_panel">
-					<header class="smliser-app-overview_panel-head"><h2><?php echo escHtml( $purchase->is_pending() ? 'Decision' : 'Reconsider' ); ?></h2></header>
+					<section id="purchase-decision" class="smliser-panel smliser-app-overview_panel">
+					<header class="smliser-app-overview_panel-head"><h2><?php smliser_esc_html_e( 'Approve and issue the license' ); ?></h2></header>
 					<div class="smliser-purchase-overview_body">
 					<?php if ( $purchase->is_pending() ) : ?>
 						<p class="smliser-review-help"><?php smliser_esc_html_e( 'Check the receipt against your account for' ); ?> <?php echo escHtml( $purchase->get_price() ?: 'the price shown' ); ?><?php smliser_esc_html_e( '. The decision is emailed to the buyer. A rejected request can still be approved later; an approval is final.' ); ?></p>
@@ -198,6 +207,13 @@ $args = $page_handler->get_menu_args( $request );
 							</select>
 						</label>
 						<button type="submit" class="smliser-btn smliser-surface-btn"><?php smliser_esc_html_e( 'Update status' ); ?></button>
+					</form>
+					<form class="smliser-review-form" method="post" action="<?php echo escUrl( $actions['status'] ); ?>" data-smliser-form
+						data-confirm="<?php smliser_esc_attr_e( 'This only changes the local record; it does not cancel, refund or verify a provider payment. A verified payment may still issue a license, and the buyer remains blocked from starting another checkout.' ); ?>">
+						<div class="notice" data-smliser-form-message hidden></div>
+						<input type="hidden" name="request_id" value="<?php echo escAttr( (string) $purchase->get_id() ); ?>">
+						<input type="hidden" name="status" value="cancelled">
+						<button type="submit" class="smliser-btn smliser-surface-btn"><?php smliser_esc_html_e( 'Cancel locally' ); ?></button>
 					</form>
 					</div>
 					</section>

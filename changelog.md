@@ -38,6 +38,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Changed
 
+- Buyers can verify interrupted Flutterwave payments and resume supported hosted checkouts from My purchases, including on another device. Local cancellations do not cancel or refund provider payments.
+- Checkout shows a purchase confirmation with download actions and the links' actual expiry time. Flutterwave payment checks open in a dedicated dialog.
+- Administrators can apply bulk actions to purchase records and find deleted purchase reconciliation in the purchase page header.
 - The admin repository, license and purchase listings now share consistent filter controls, and purchase details use the same overview layout as apps and licenses.
 - License credentials are no longer displayed in email bodies or the Flutterwave checkout result; they remain in the attached license document.
 - After Flutterwave verifies a purchase, a dedicated result dialog offers downloads and eligible guest account creation before returning to the app's downloads page.
@@ -53,6 +56,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - Flutterwave extension 1.1.1 fixes the post-payment verification flow; update the extension to apply the fix and refresh its checkout script.
 - Flutterwave extension 1.1.2 displays the service ID, temporary download buttons and optional account sign-up after payment verification.
 - Flutterwave extension 1.1.3 replaces the exposed credentials with a result dialog and secure document download; update the extension to use it.
+- Flutterwave extension 1.1.4 adds interrupted-payment verification from My purchases; update the extension alongside the server.
 
 ## [0.6.1] - 2026-12-07
 

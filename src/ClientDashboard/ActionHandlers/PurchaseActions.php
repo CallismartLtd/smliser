@@ -37,7 +37,9 @@ final class PurchaseActions {
 		}
 		return Response::json( [
 			'success' => true,
-			'message' => smliser__( 'Your review request was withdrawn. This does not cancel or refund any payment.' ),
+			'message' => 'manual' === $result->get_purchase_method()
+				? smliser__( 'Your review request was withdrawn. This does not cancel or refund any payment.' )
+				: smliser__( 'This only changes the local record; it does not cancel, refund or verify a provider payment. A verified payment may still issue a license, and the buyer remains blocked from starting another checkout.' ),
 			'redirect' => $this->urls->client_dashboard_url( 'purchases' )->url(),
 		] )->set_header( 'Cache-Control', 'no-store' );
 	}

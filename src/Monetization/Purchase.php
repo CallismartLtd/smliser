@@ -10,6 +10,7 @@ namespace SmartLicenseServer\Monetization;
 use SmartLicenseServer\Core\DataStore;
 use SmartLicenseServer\Exceptions\DatabaseException;
 use SmartLicenseServer\Schema\TableName;
+use SmartLicenseServer\Security\Actors\User;
 
 /**
  * A provider checkout, confirmed sale, or manual payment request.
@@ -18,6 +19,13 @@ use SmartLicenseServer\Schema\TableName;
  * payment workflows.
  */
 final class Purchase extends PurchaseRequest {
+
+	public function belongs_to_buyer( User $user ) : bool {
+		return $this->get_user_id() > 0
+			? $this->get_user_id() === $user->get_id()
+			: $user->is_email_verified() && '' !== $this->get_buyer_email()
+				&& hash_equals( strtolower( trim( $this->get_buyer_email() ) ), strtolower( trim( $user->get_email() ) ) );
+	}
 
 	/**
 	 * Serialize checkout creation for a tier, including the first attempt.

@@ -456,6 +456,11 @@ final class HttpDispatcher {
 					);
 
 					$this->router->post(
+						pattern: 'purchase-request-bulk',
+						handler: [PurchaseReview::class, 'handle_bulk']
+					);
+
+					$this->router->post(
 						pattern: 'purchase-request-reconcile-retry',
 						handler: [PurchaseReview::class, 'handle_retry_reconcile']
 					);

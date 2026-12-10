@@ -17,6 +17,10 @@ use SmartLicenseServer\Environments\Application\Theming\View;
 use SmartLicenseServer\Monetization\PurchaseRequest;
 use SmartLicenseServer\Monetization\PurchaseRequestNote;
 use SmartLicenseServer\Monetization\PurchaseRequestService;
+use SmartLicenseServer\Monetization\MonetizationRegistry;
+use SmartLicenseServer\Monetization\Providers\RecoverableHostedCheckoutProviderInterface;
+use SmartLicenseServer\Monetization\Providers\InlineCheckoutProviderInterface;
+use SmartLicenseServer\Monetization\Providers\RecoverableInlineCheckoutProviderInterface;
 use SmartLicenseServer\Security\Context\Guard;
 
 /**
@@ -37,7 +41,7 @@ final class PurchasesPage implements PersonalOnlyPageInterface {
 	 * @param URLManager             $urlmanager URL API.
 	 * @param PurchaseRequestService $requests   Names what a request bought.
 	 */
-	public function __construct( Guard $guard, URLManager $urlmanager, private PurchaseRequestService $requests ) {
+	public function __construct( Guard $guard, URLManager $urlmanager, private PurchaseRequestService $requests, private MonetizationRegistry $providers ) {
 		$this->guard      = $guard;
 		$this->urlmanager = $urlmanager;
 	}
@@ -83,30 +87,39 @@ final class PurchasesPage implements PersonalOnlyPageInterface {
 		$result = $user ? PurchaseRequest::get_for_buyer( $user, (int) $request->get( 'paged', 1 ), 20 ) : [ 'items' => [], 'pagination' => [ 'page' => 1, 'limit' => 20, 'total' => 0, 'total_pages' => 0 ] ];
 
 		$purchases = array_map(
-			fn ( PurchaseRequest $purchase ) : array => [
-				'id'            => $purchase->get_id(),
-				'product'       => $this->requests->get_product_name( $purchase ),
-				'price'         => $purchase->get_price() ?: 'N/A',
-				'status'        => 'manual' === $purchase->get_purchase_method() && PurchaseRequest::STATUS_CANCELLED === $purchase->get_status()
-					? smliser__( 'Request withdrawn' )
-					: ( 'provider' === $purchase->get_purchase_method() && in_array( $purchase->get_status(), [ PurchaseRequest::STATUS_FAILED, PurchaseRequest::STATUS_CANCELLED, PurchaseRequest::STATUS_EXPIRED ], true )
-						? smliser__( 'Unresolved' )
-						: PurchaseRequest::status_label( $purchase->get_status(), $purchase->get_purchase_method() ) ),
-				'status_key'    => $purchase->get_status(),
-				'can_cancel'    => 'manual' === $purchase->get_purchase_method() && $purchase->is_pending(),
-				'submitted'     => $this->format_date( $purchase->get_created_at() ),
-				'decided'       => $purchase->is_pending() ? '' : $this->format_date( $purchase->get_reviewed_at() ),
-				'message_label' => PurchaseRequest::STATUS_APPROVED === $purchase->get_status() ? smliser__( 'Message from the seller' ) : smliser__( 'Reason' ),
-				'message'       => $purchase->is_pending() ? '' : $purchase->get_review_note(),
-				'license_url'   => $purchase->get_license_id() ? $this->urlmanager->client_dashboard_url( 'licenses' )->url() : '',
-				'receipt'       => $purchase->get_receipt_name(),
-				'notes'         => array_values(
-					array_map(
-						fn ( PurchaseRequestNote $note ) : array => [ 'date' => $this->format_date( $note->get_created_at() ), 'body' => $note->get_body() ],
-						array_filter( PurchaseRequestNote::get_for_request( $purchase->get_id() ), static fn ( PurchaseRequestNote $note ) : bool => $note->is_sent_to_buyer() )
-					)
-				),
-			],
+			function ( PurchaseRequest $purchase ) : array {
+				$recovery = $this->recovery_link( $purchase );
+				return [
+					'id'            => $purchase->get_id(),
+					'product'       => $this->requests->get_product_name( $purchase ),
+					'price'         => $purchase->get_price() ?: 'N/A',
+					'status'        => 'manual' === $purchase->get_purchase_method() && PurchaseRequest::STATUS_CANCELLED === $purchase->get_status()
+						? smliser__( 'Request withdrawn' )
+						: ( 'provider' === $purchase->get_purchase_method() && in_array( $purchase->get_status(), [ PurchaseRequest::STATUS_FAILED, PurchaseRequest::STATUS_EXPIRED ], true )
+							? smliser__( 'Unresolved' )
+							: PurchaseRequest::status_label( $purchase->get_status(), $purchase->get_purchase_method() ) ),
+					'status_key'    => $purchase->get_status(),
+					'can_cancel'    => ( 'manual' === $purchase->get_purchase_method() && $purchase->is_pending() )
+						|| ( 'provider' === $purchase->get_purchase_method() && ! $purchase->get_license_id()
+							&& in_array( $purchase->get_status(), [ PurchaseRequest::STATUS_STARTED, PurchaseRequest::STATUS_PENDING, PurchaseRequest::STATUS_PROCESSING ], true ) ),
+					'provider_checkout' => 'provider' === $purchase->get_purchase_method(),
+					'locally_cancelled' => 'provider' === $purchase->get_purchase_method() && PurchaseRequest::STATUS_CANCELLED === $purchase->get_status(),
+					'resume_url'    => $recovery['url'],
+					'resume_label'  => $recovery['label'],
+					'submitted'     => $this->format_date( $purchase->get_created_at() ),
+					'decided'       => $purchase->is_pending() ? '' : $this->format_date( $purchase->get_reviewed_at() ),
+					'message_label' => PurchaseRequest::STATUS_APPROVED === $purchase->get_status() ? smliser__( 'Message from the seller' ) : smliser__( 'Reason' ),
+					'message'       => $purchase->is_pending() ? '' : $purchase->get_review_note(),
+					'license_url'   => $purchase->get_license_id() ? $this->urlmanager->client_dashboard_url( 'licenses' )->url() : '',
+					'receipt'       => $purchase->get_receipt_name(),
+					'notes'         => array_values(
+						array_map(
+							fn ( PurchaseRequestNote $note ) : array => [ 'date' => $this->format_date( $note->get_created_at() ), 'body' => $note->get_body() ],
+							array_filter( PurchaseRequestNote::get_for_request( $purchase->get_id() ), static fn ( PurchaseRequestNote $note ) : bool => $note->is_sent_to_buyer() )
+						)
+					),
+				];
+			},
 			$result['items']
 		);
 
@@ -119,5 +132,29 @@ final class PurchasesPage implements PersonalOnlyPageInterface {
 				'cancel_url' => $this->urlmanager->client_dashboard_url( 'json/purchases/cancel' )->url(),
 			]
 		)->add_script( View::FORMS_SCRIPT );
+	}
+
+	private function recovery_link( PurchaseRequest $purchase ) : array {
+		if ( 'provider' !== $purchase->get_purchase_method() || $purchase->get_license_id()
+			|| ! in_array( $purchase->get_status(), [ PurchaseRequest::STATUS_STARTED, PurchaseRequest::STATUS_PENDING, PurchaseRequest::STATUS_PROCESSING, PurchaseRequest::STATUS_CANCELLED, PurchaseRequest::STATUS_FAILED, PurchaseRequest::STATUS_EXPIRED ], true )
+			|| '' === $purchase->get_checkout_id() ) {
+			return [ 'url' => '', 'label' => '' ];
+		}
+		try {
+			$provider = $this->providers->get_provider( $purchase->get_provider_id() );
+		} catch ( \Throwable $e ) {
+			return [ 'url' => '', 'label' => '' ];
+		}
+		if ( ! $provider instanceof RecoverableInlineCheckoutProviderInterface
+			&& ( ! $provider instanceof RecoverableHostedCheckoutProviderInterface || $provider instanceof InlineCheckoutProviderInterface ) ) {
+			return [ 'url' => '', 'label' => '' ];
+		}
+		return [
+			'url' => $this->urlmanager->url( sprintf( '%s/%d', \SmartLicenseServer\Monetization\Sales\SalesUrls::CHECKOUT_PATH, $purchase->get_tier_id() ) )
+				->add_query_param( 'checkout_id', $purchase->get_checkout_id() )->url(),
+			'label' => $provider instanceof RecoverableInlineCheckoutProviderInterface
+				|| ! in_array( $purchase->get_status(), [ PurchaseRequest::STATUS_STARTED, PurchaseRequest::STATUS_PENDING, PurchaseRequest::STATUS_PROCESSING ], true )
+				? smliser__( 'Verify payment' ) : smliser__( 'Continue' ),
+		];
 	}
 }

@@ -224,6 +224,38 @@ final class HostedCheckoutTest extends TestCase {
 		$this->assertTrue( $view->get( 'checkout_blocked' ) );
 		$this->assertSame( 'no-store', $view->get_headers()['Cache-Control'] ?? null );
 
+		require_once dirname( __DIR__, 2 ) . '/sample-extensions/flutterwave/src/SubscriptionStore.php';
+		require_once dirname( __DIR__, 2 ) . '/sample-extensions/flutterwave/src/FlutterwaveProvider.php';
+		$flutterwave = new \SmliserFlutterwave\FlutterwaveProvider(
+			new HttpClient( $http ),
+			( new \ReflectionClass( \SmliserFlutterwave\SubscriptionStore::class ) )->newInstanceWithoutConstructor(),
+			$urls,
+			$csrf
+		);
+		$container->set( \SmliserFlutterwave\FlutterwaveProvider::class, $flutterwave );
+		$registry->add( \SmliserFlutterwave\FlutterwaveProvider::class );
+		$this->assertSame( $flutterwave, $registry->get_provider( 'flutterwave' ) );
+		$inline_id = str_repeat( 'f', 32 );
+		$reference = 'smliser-' . str_repeat( 'b', 40 );
+		$inline = ( new Purchase() )->set_checkout_id( $inline_id )->set_tier_id( 1 )->set_purchase_method( 'provider' )
+			->set_provider_id( 'flutterwave' )->set_provider_reference( $reference )->set_purchase_status( Purchase::STATUS_PENDING );
+		$inline->save();
+		PurchaseEvent::record( $inline, 'checkout_browser_binding', body: $hash );
+		$inline_get = ( new Request( [], [], 'GET', '/checkout/1?checkout_id=' . $inline_id ) )->set_route_param( 'tier_id', 1 );
+		$this->assertSame( $inline_id, $inline_get->query( 'checkout_id' ) );
+		$this->assertSame( 'flutterwave', Purchase::get_by_checkout_id( $inline_id )?->get_provider_id() );
+		$this->assertTrue( Purchase::get_by_checkout_id( $inline_id )->is_bound_to_browser( $hash ) );
+		$this->assertSame( $hash, hash( 'sha256', $csrf->token( 'checkout-browser' ) ) );
+		$assets = ( new \ReflectionClass( AssetsManager::class ) )->newInstanceWithoutConstructor();
+		$assets->register_script( 'modal', new URL( 'https://example.test/modal.js' ) );
+		$assets->register_style( 'modal', new URL( 'https://example.test/modal.css' ) );
+		View::use_assets( static fn () : AssetsManager => $assets );
+		$inline_view = $checkout->begin( $inline_get );
+		$this->assertInstanceOf( View::class, $inline_view, is_array( $inline_view ) ? json_encode( $inline_view ) : '' );
+		$this->assertSame( [ 'checkout_id' => $inline_id, 'tx_ref' => $reference ], $inline_view->get( 'hosted_verify_payload' ) );
+		$this->assertTrue( $inline_view->get( 'checkout_blocked' ) );
+		$db->exec( 'DELETE FROM hosted_purchases WHERE id = ' . $inline->get_id() );
+
 		$license = $this->createStub( License::class );
 		$license->method( 'get_app' )->willReturn( $app );
 		$license->method( 'get_id' )->willReturn( 7 );
@@ -374,17 +406,22 @@ final class HostedCheckoutTest extends TestCase {
 		$signed_get = ( new Request( [], [], 'GET', '/checkout/1?checkout_id=' . $id ) )->set_route_param( 'tier_id', 1 );
 		$this->assertSame( $id, $signed_checkout->begin( $signed_get )->get( 'hosted_checkout_id' ) );
 		$sessions->create( 7 );
-		$this->assertSame( 404, $middleware->handle( $request( $csrf->token() ), $next )->get_status_code() );
+		$this->assertSame( 'https://pay.example.com/continue', $middleware->handle( $request( $csrf->token() ), $next )->get_body()['resume_url'] );
 		$_COOKIE['test-session'] = $signed_cookie;
 		$token = $csrf->token();
 		$guard->set_principal( new Principal( ( new User() )->set_id( 8 ), new Role() ) );
 		$this->assertSame( 404, $middleware->handle( $request( $token ), $next )->get_status_code() );
 		$guard->set_principal( new Principal( ( new User() )->set_id( 7 ), new Role() ) );
 		$state = 'paid';
+		$fulfillment->before_lock = static fn () => Purchase::get_by_checkout_id( $id )->set_user_id( 8 )->save();
+		$this->assertSame( 409, $middleware->handle( $request( $token ), $next )->get_status_code() );
+		$this->assertArrayNotHasKey( $id, $issued );
+		Purchase::get_by_checkout_id( $id )->set_user_id( 7 )->save();
 		$fulfillment->before_lock = static fn () => Purchase::get_by_checkout_id( $id )->set_provider_reference( 'other' )->save();
 		$this->assertSame( 409, $middleware->handle( $request( $token ), $next )->get_status_code() );
 		$this->assertArrayNotHasKey( $id, $issued );
 		Purchase::get_by_checkout_id( $id )->set_provider_reference( $id )->save();
+		Purchase::get_by_checkout_id( $id )->set_purchase_status( Purchase::STATUS_CANCELLED )->save();
 		$signed_in = $middleware->handle( $request( $token ), $next );
 		$this->assertTrue( $signed_in->get_body()['success'] );
 		$this->assertSame( '', $signed_in->get_body()['account_signup_url'] );

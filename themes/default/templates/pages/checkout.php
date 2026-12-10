@@ -90,7 +90,7 @@ if ( '' !== $unavailable ) {
 	<?php endif; ?>
 
 	<?php if ( ! empty( $start_url ) ) : ?>
-		<div data-checkout-recovery data-tier="<?php echo escAttr( (string) ( $recovery_tier ?? 0 ) ); ?>" data-token="<?php echo escAttr( $start_token ); ?>" data-error="<?php smliser_esc_attr_e( 'The checkout could not be started. Please contact us for help.' ); ?>"<?php if ( ! empty( $hosted_checkout_id ) ) : ?> data-hosted-id="<?php echo escAttr( $hosted_checkout_id ); ?>" data-hosted-url="<?php echo escUrl( $hosted_verify_url ); ?>" data-hosted-auto="<?php echo ! empty( $hosted_auto_verify ) ? '1' : '0'; ?>"<?php endif; ?>>
+		<div data-checkout-recovery data-tier="<?php echo escAttr( (string) ( $recovery_tier ?? 0 ) ); ?>" data-token="<?php echo escAttr( $start_token ); ?>" data-error="<?php smliser_esc_attr_e( 'The checkout could not be started. Please contact us for help.' ); ?>"<?php if ( ! empty( $hosted_checkout_id ) ) : ?> data-hosted-id="<?php echo escAttr( $hosted_checkout_id ); ?>" data-hosted-url="<?php echo escUrl( $hosted_verify_url ); ?>" data-hosted-auto="<?php echo ! empty( $hosted_auto_verify ) ? '1' : '0'; ?>"<?php if ( ! empty( $hosted_verify_payload ) ) : ?> data-hosted-payload="<?php echo escAttr( (string) smliser_safe_json_encode( $hosted_verify_payload ) ); ?>"<?php endif; ?><?php endif; ?>>
 		<p data-checkout-recovery-status hidden></p>
 		<button type="button" class="btn btn-block" data-checkout-recovery-verify hidden><?php smliser_esc_html_e( 'Verify payment' ); ?></button>
 		<a class="btn btn-block" data-checkout-recovery-resume hidden><?php smliser_esc_html_e( 'Continue' ); ?></a>
@@ -103,13 +103,15 @@ if ( '' !== $unavailable ) {
 			<button type="submit" class="btn btn-accent btn-block"><?php smliser_esc_html_e( 'Continue' ); ?></button>
 		</form>
 		<?php endif; ?>
-		<section data-smliser-checkout-result data-title="<?php smliser_esc_attr_e( 'License Issued' ); ?>" data-downloads-url="<?php echo escUrl( $downloads_url ?? '' ); ?>" hidden>
-			<p><?php smliser_esc_html_e( 'The license is issued.' ); ?></p>
-			<p><a class="btn btn-block" data-smliser-license-document hidden><?php smliser_esc_html_e( 'Download license document' ); ?></a></p>
-			<p><a class="btn btn-block" data-smliser-app-download hidden><?php smliser_esc_html_e( 'Download app' ); ?></a></p>
-			<p><?php smliser_esc_html_e( 'Download links expire after 7 days.' ); ?></p>
+		<section data-smliser-checkout-result data-title="<?php smliser_esc_attr_e( 'Purchase successful' ); ?>" data-downloads-url="<?php echo escUrl( $downloads_url ?? '' ); ?>" hidden>
+			<p><?php smliser_esc_html_e( 'Your purchase was successful. Your license details will be sent to your email address.' ); ?></p>
+			<p data-smliser-download-expiry hidden><?php smliser_esc_html_e( 'Download links expire on:' ); ?> <time></time></p>
 			<p data-smliser-create-account-message hidden><?php smliser_esc_html_e( 'Create an account to find this license in your dashboard. Verify this email address after signing up.' ); ?></p>
 			<p><a class="btn btn-block" data-smliser-create-account hidden><?php smliser_esc_html_e( 'Create my account' ); ?></a></p>
+			<div class="smliser-dialog-buttons smliser-choice-buttons" data-smliser-checkout-footer>
+				<a class="btn" data-smliser-license-document hidden><?php smliser_esc_html_e( 'Download license document' ); ?></a>
+				<a class="btn btn-accent" data-smliser-app-download hidden><?php smliser_esc_html_e( 'Download app' ); ?></a>
+			</div>
 		</section>
 		</div>
 		</div>
@@ -223,7 +225,8 @@ if ( '' !== $unavailable ) {
 		<?php else : ?>
 			<p
 				data-smliser-checkout-status
-				data-verifying-message="<?php echo escAttr( smliser__( 'We received your payment. Verifying it now...' ) ); ?>"
+				data-verifying-message="<?php smliser_esc_attr_e( 'Checking the payment status with the provider...' ); ?>"
+				data-verifying-title="<?php smliser_esc_attr_e( 'Verify payment' ); ?>"
 				class="notice"
 				role="status"
 				aria-live="polite"
@@ -239,13 +242,15 @@ if ( '' !== $unavailable ) {
 		<p data-smliser-manual-message></p>
 	</section>
 	<?php else : ?>
-	<section data-smliser-checkout-result data-title="<?php smliser_esc_attr_e( 'License Issued' ); ?>" data-downloads-url="<?php echo escUrl( $downloads_url ); ?>" hidden>
-		<p><?php smliser_esc_html_e( 'The license is issued.' ); ?></p>
-		<p><a class="btn btn-block" data-smliser-license-document hidden><?php smliser_esc_html_e( 'Download license document' ); ?></a></p>
-		<p><a class="btn btn-block" data-smliser-app-download hidden><?php smliser_esc_html_e( 'Download app' ); ?></a></p>
-		<p><?php smliser_esc_html_e( 'Download links expire after 7 days.' ); ?></p>
+	<section data-smliser-checkout-result data-title="<?php smliser_esc_attr_e( 'Purchase successful' ); ?>" data-downloads-url="<?php echo escUrl( $downloads_url ); ?>" hidden>
+		<p><?php smliser_esc_html_e( 'Your purchase was successful. Your license details will be sent to your email address.' ); ?></p>
+		<p data-smliser-download-expiry hidden><?php smliser_esc_html_e( 'Download links expire on:' ); ?> <time></time></p>
 		<p data-smliser-create-account-message hidden><?php smliser_esc_html_e( 'Create an account to find this license in your dashboard. Verify this email address after signing up.' ); ?></p>
 		<p><a class="btn btn-block" data-smliser-create-account hidden><?php smliser_esc_html_e( 'Create my account' ); ?></a></p>
+		<div class="smliser-dialog-buttons smliser-choice-buttons" data-smliser-checkout-footer>
+			<a class="btn" data-smliser-license-document hidden><?php smliser_esc_html_e( 'Download license document' ); ?></a>
+			<a class="btn btn-accent" data-smliser-app-download hidden><?php smliser_esc_html_e( 'Download app' ); ?></a>
+		</div>
 	</section>
 	<?php endif; ?>
 </div>

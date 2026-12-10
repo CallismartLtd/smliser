@@ -331,6 +331,8 @@ PHP;
 		$user = ( new User() )->set_id( 7 )->set_email( 'buyer@example.test' );
 		$this->assertSame( 404, $service->cancel_by_buyer( 2, $user )->get_error_data()['status'] );
 		$this->assertSame( 404, $service->cancel_by_buyer( 4, $user )->get_error_data()['status'] );
+		$this->assertInstanceOf( Purchase::class, $service->cancel_by_buyer( 3, $user ) );
+		$this->assertSame( Purchase::STATUS_CANCELLED, Purchase::get_by_id_for_update( 3 )?->get_status() );
 		$this->assertSame( 409, $service->cancel_by_buyer( 3, $user )->get_error_data()['status'] );
 		$user->set_email_verified_at( new DateTimeImmutable() );
 		$this->assertInstanceOf( Purchase::class, $service->cancel_by_buyer( 2, $user ) );

@@ -18,12 +18,16 @@ const elements = {
 	appDownload: { hidden: true, href: '' },
 	createAccountMessage: { hidden: true },
 	createAccount: { hidden: true, href: '' },
+	footer: {},
+	expiry: { hidden: true, querySelector: () => ({}) },
 };
 elements.result.querySelector = (selector) => ({
 	'[data-smliser-license-document]': elements.licenseDocument,
 	'[data-smliser-app-download]': elements.appDownload,
 	'[data-smliser-create-account-message]': elements.createAccountMessage,
 	'[data-smliser-create-account]': elements.createAccount,
+	'[data-smliser-checkout-footer]': elements.footer,
+	'[data-smliser-download-expiry]': elements.expiry,
 })[selector] || null;
 const formListeners = {};
 const verificationListeners = {};
@@ -40,10 +44,12 @@ const inputs = {
 const form = {
 	hidden: false,
 	addEventListener: (event, listener) => { formListeners[event] = listener; },
+	insertBefore() {},
 	reportValidity: () => true,
 	querySelector: (selector) => inputs[selector] || ( 'button[type="submit"]' === selector ? button : null ),
 };
 const document = {
+	createElement: () => ({ appendChild() {} }),
 	querySelector: (selector) => ({
 		'[data-smliser-inline-checkout]': form,
 		'[data-smliser-checkout-status]': elements.status,
@@ -66,7 +72,10 @@ const localStorage = {
 	removeItem: (key) => saved.delete(key),
 };
 let openedConfig;
+let providerClosed = false;
 const requests = [];
+let finishFirstRequest;
+const firstRequest = new Promise( resolve => { finishFirstRequest = resolve; } );
 const replies = [
 	{ ok: false, body: { success: false, message: 'Flutterwave has not finalized this transaction.' } },
 	{
@@ -89,7 +98,7 @@ const replies = [
 	},
 ];
 const window = {
-	FlutterwaveCheckout: (config) => { openedConfig = config; },
+	FlutterwaveCheckout: (config) => { openedConfig = config; return { close: () => { providerClosed = true; } }; },
 	location: {
 		href: 'https://example.test/checkout/42',
 		origin: 'https://example.test',
@@ -103,10 +112,13 @@ class SmliserModal {
 	constructor(options) { this.options = options; modal = this; }
 	on(event, callback) { this[event] = callback; }
 	async open() { this.opened = true; }
+	async close() { this.afterClose?.(); }
+	async destroy() {}
 }
 const fetch = async (url, options) => {
 	requests.push( { url, options } );
 	const reply = replies.shift();
+	if ( requests.length === 1 ) await firstRequest;
 	return { ok: reply.ok, json: async () => reply.body };
 };
 const context = vm.createContext( { window, document, fetch, AbortController, SmliserModal, URL, localStorage } );
@@ -138,44 +150,44 @@ assert.deepEqual(JSON.parse(saved.get('smliser-checkout:42')).payment, {
 	tx_ref: 'smliser-reference',
 	checkout_id: checkoutConfig.checkout_id,
 }, 'checkout is recoverable even before the provider callback');
-openedConfig.onclose();
-assert.equal(button.disabled, true, 'closing the provider does not prove that no payment occurred');
-assert.equal(verifyButton.hidden, false);
-
 (async () => {
+	openedConfig.onclose(true);
+	await new Promise( ( resolve ) => setImmediate( resolve ) );
+	assert.equal(button.disabled, true, 'closing the provider does not prove that no payment occurred');
+	assert.equal(requests.length, 1, 'closing the payment modal checks the existing reference');
+	assert.deepEqual(JSON.parse(requests[0].options.body), {
+		tx_ref: 'smliser-reference',
+		checkout_id: checkoutConfig.checkout_id,
+	});
+	assert.equal(modal.options.title, elements.status.dataset.verifyingTitle);
+
 	const callbackResult = openedConfig.callback( { transaction_id: 123, tx_ref: 'smliser-reference' } );
 	assert.equal(callbackResult, undefined, 'verification does not hold the payment modal open');
+	finishFirstRequest();
 	await new Promise( ( resolve ) => setImmediate( resolve ) );
 
-	assert.equal(requests.length, 1, 'payment callback starts server verification');
-	assert.equal(requests[0].url, checkoutConfig.callback_url);
-	assert.equal(requests[0].options.headers['X-CSRF-Token'], checkoutConfig.csrf_token);
-	assert.deepEqual(JSON.parse(requests[0].options.body), {
+	assert.equal(providerClosed, true, 'the provider modal closes before showing the result');
+	assert.equal(requests.length, 2, 'payment callback starts server verification');
+	assert.equal(requests[1].url, checkoutConfig.callback_url);
+	assert.equal(requests[1].options.headers['X-CSRF-Token'], checkoutConfig.csrf_token);
+	assert.deepEqual(JSON.parse(requests[1].options.body), {
 		transaction_id: 123,
 		tx_ref: 'smliser-reference',
 		checkout_id: checkoutConfig.checkout_id,
 	});
-	assert.deepEqual(JSON.parse(saved.get('smliser-checkout:42')).payment, JSON.parse(requests[0].options.body), 'callback survives a reload');
-	assert.equal(elements.status.textContent, 'Flutterwave has not finalized this transaction.');
-	assert.equal(verifyButton.hidden, false, 'a failed verification can be retried');
+	assert.deepEqual(JSON.parse(saved.get('smliser-checkout:42')).payment, JSON.parse(requests[1].options.body), 'callback survives a reload');
+	assert.equal(verifyButton.hidden, false, 'a failed result modal can be retried');
 	assert.equal(button.disabled, true, 'the buyer cannot accidentally start a duplicate payment');
-	assert.equal(helperCalls.length, 0, 'unverified payments never open the result');
+	assert.equal(helperCalls.length, 1, 'confirmed delivery is passed to the shared helper');
+	assert.equal(form.hidden, false, 'a modal failure leaves the form available');
 
 	verificationListeners.click();
 	await new Promise( ( resolve ) => setImmediate( resolve ) );
 
-	assert.equal(requests.length, 2, 'retry resubmits verification, not payment');
-	assert.equal(helperCalls.length, 1, 'confirmed delivery is passed to the shared helper');
+	assert.equal(requests.length, 3, 'retry resubmits verification, not payment');
+	assert.equal(helperCalls.length, 2);
 	assert.equal(helperCalls[0].result, elements.result);
 	assert.equal(helperCalls[0].body.success, true);
-	assert.equal(form.hidden, false, 'a modal failure leaves the form available');
-	assert.equal(verifyButton.hidden, false, 'a modal failure can be retried');
-	assert.equal(button.disabled, true, 'a modal failure cannot start another payment');
-
-	verificationListeners.click();
-	await new Promise( ( resolve ) => setImmediate( resolve ) );
-	assert.equal(requests.length, 3);
-	assert.equal(helperCalls.length, 2);
 	assert.equal(form.hidden, true, 'form hides after the server confirms the sale');
 	assert.equal(saved.has('smliser-checkout:42'), false, 'successful delivery clears recovery');
 	assert.equal(elements.result.hidden, false);

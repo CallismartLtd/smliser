@@ -45,11 +45,20 @@
 		const appLink = result.querySelector( '[data-smliser-app-download]' );
 		const accountLink = result.querySelector( '[data-smliser-create-account]' );
 		const accountMessage = result.querySelector( '[data-smliser-create-account-message]' );
+		let footer = result.querySelector( '[data-smliser-checkout-footer]' );
+		const expiry = result.querySelector( '[data-smliser-download-expiry]' );
+		const expiryTime = expiry?.querySelector( 'time' );
 
 		if ( ! redirect || ! documentLink || ! appLink || ! accountLink || ! accountMessage || 'undefined' === typeof SmliserModal ) {
 			return Promise.reject( new Error( 'The checkout result is not available.' ) );
 		}
 
+		const originalLinks = footer ? [] : [ documentLink, appLink ].map( link => ( { link, parent: link.parentNode, next: link.nextSibling } ) );
+		if ( ! footer ) {
+			footer = document.createElement( 'div' );
+			footer.className = 'smliser-dialog-buttons smliser-choice-buttons';
+			footer.append( documentLink, appLink );
+		}
 		const setLink = ( link, value, sameOrigin = false ) => {
 			const href = url( value, sameOrigin );
 			link.hidden = ! href;
@@ -61,15 +70,26 @@
 			return !! href;
 		};
 
-		setLink( documentLink, delivery.license_document_url );
-		setLink( appLink, delivery.app_download_url );
+		const hasDocument = setLink( documentLink, delivery.license_document_url );
+		const hasApp = setLink( appLink, delivery.app_download_url );
 		accountMessage.hidden = ! setLink( accountLink, delivery.account_signup_url, true );
+
+		const expires = new Date( delivery.download_links_expires );
+		if ( expiry && expiryTime ) {
+			expiry.hidden = ! ( hasDocument || hasApp ) || 'string' !== typeof delivery.download_links_expires || Number.isNaN( expires.getTime() );
+			if ( ! expiry.hidden ) {
+				expiryTime.dateTime = expires.toISOString();
+				expiryTime.textContent = expires.toLocaleString();
+			}
+		}
 
 		const parent = result.parentNode;
 		const next = result.nextSibling;
+		const footerNext = footer.nextSibling;
 		const modal = new SmliserModal( {
 			title: result.dataset.title,
 			body: result,
+			footer,
 			closeOnBackdropClick: false,
 			closeOnEscape: false,
 		} );
@@ -83,6 +103,13 @@
 				await modal.destroy();
 			} finally {
 				result.hidden = true;
+				if ( originalLinks.length ) {
+					for ( const { link, parent: linkParent, next: linkNext } of originalLinks ) {
+						if ( linkParent ) linkParent.insertBefore( link, linkNext && linkNext.parentNode === linkParent ? linkNext : null );
+					}
+				} else {
+					result.insertBefore( footer, footerNext && footerNext.parentNode === result ? footerNext : null );
+				}
 				if ( parent ) {
 					parent.insertBefore( result, next && next.parentNode === parent ? next : null );
 				}

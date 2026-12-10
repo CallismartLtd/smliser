@@ -26,6 +26,7 @@ use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\Monetization\PricingTier;
+use SmartLicenseServer\Monetization\Purchase;
 use SmartLicenseServer\Monetization\Sales\CheckoutRequest;
 use SmartLicenseServer\Monetization\Sales\CheckoutStatusEvent;
 use SmartLicenseServer\Monetization\Sales\CheckoutSession;
@@ -42,6 +43,16 @@ require_once __DIR__ . '/../../sample-extensions/flutterwave/src/FlutterwaveProv
 require_once __DIR__ . '/../../sample-extensions/flutterwave/src/FlutterwaveCheckoutActions.php';
 
 final class FlutterwaveProviderTest extends TestCase {
+
+	public function test_recovery_uses_the_existing_checkout_and_reference() : void {
+		$purchase = ( new Purchase() )->set_checkout_id( str_repeat( 'a', 32 ) )->set_provider_reference( 'smliser-' . str_repeat( 'b', 40 ) );
+		$recovery = $this->provider()->checkout_recovery( $purchase );
+		$this->assertStringEndsWith( '/flutterwave/checkout/complete', $recovery['url'] );
+		$this->assertSame( [
+			'checkout_id' => str_repeat( 'a', 32 ),
+			'tx_ref' => 'smliser-' . str_repeat( 'b', 40 ),
+		], $recovery['payload'] );
+	}
 
 	public static function setUpBeforeClass() : void {
 		defined( 'APP_DEBUG' ) || define( 'APP_DEBUG', false );

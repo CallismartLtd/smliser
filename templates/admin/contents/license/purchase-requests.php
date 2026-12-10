@@ -18,6 +18,20 @@ defined( 'SMLISER_ROOT' ) || exit;
 
 $args = $page_handler->get_menu_args( $request );
 
+if ( $can_reconcile ) {
+	if ( ! empty( $show_retry_guards ) ) {
+		$args['breadcrumbs'][ count( $args['breadcrumbs'] ) - 1 ]['url'] = $urlmanager->admin_license_page_url( 'purchase-requests' );
+		$args['breadcrumbs'][] = [ 'label' => smliser__( 'Deleted Purchase Reconciliation' ) ];
+	} else {
+		$args['actions'][] = [
+			'title' => smliser__( 'Deleted Purchase Reconciliation' ),
+			'label' => smliser__( 'Deleted Purchase Reconciliation' ),
+			'url'   => $urlmanager->admin_license_page_url( 'purchase-requests', [ 'retry_blocks' => 1 ] )->url(),
+			'icon'  => 'ti ti-file-search',
+		];
+	}
+}
+
 $filters = [
 	'all'      => [ smliser__( 'All' ), array_sum( $method_counts ) ],
 	'manual'   => [ smliser__( 'Manual' ), $method_counts['manual'] ],
@@ -28,6 +42,7 @@ $limit    = (int) $request->get( 'limit', 20 );
 ?>
 <div class="smliser-admin-page smliser-app-overview smliser-list-overview">
 	<?php smliser_print_admin_content_header( $args ); ?>
+	<?php if ( empty( $show_retry_guards ) ) : ?>
 	<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="purchase-filters-title">
 		<header class="smliser-app-overview_panel-head">
 			<h2 id="purchase-filters-title"><?php smliser_esc_html_e( 'Filters' ); ?></h2>
@@ -74,15 +89,21 @@ $limit    = (int) $request->get( 'limit', 20 );
 			<?php echo sanitize_html( smliser_not_found_container( smliser__( 'No purchases yet' ) ) ); ?>
 		<?php else : ?>
 			<?php // The row checkboxes belong to this form through their form attribute, so each row can hold its own delete form. ?>
-			<form id="smliser-purchase-requests-bulk" method="post" action="<?php echo escUrl( $delete_url ); ?>" data-smliser-form
-				data-confirm="<?php smliser_esc_attr_e( 'Delete the selected purchases, notes and receipts? Licenses are kept. Check and resolve or refund unresolved payments first: deleted checkouts cannot issue licenses, and future attempts may remain blocked. Provider payments are not cancelled or refunded. This cannot be undone.' ); ?>" data-confirm-label="Delete" data-confirm-danger>
+			<form id="smliser-purchase-requests-bulk" method="post" action="<?php echo escUrl( $bulk_url ); ?>" data-smliser-form
+				data-confirm="<?php smliser_esc_attr_e( 'This only changes the local record; it does not cancel, refund or verify a provider payment. A verified payment may still issue a license, and the buyer remains blocked from starting another checkout.' ); ?>"
+				data-confirm-delete="<?php smliser_esc_attr_e( 'Delete the selected purchases, notes and receipts? Licenses are kept. Check and resolve or refund unresolved payments first: deleted checkouts cannot issue licenses, and future attempts may remain blocked. Provider payments are not cancelled or refunded. This cannot be undone.' ); ?>">
 				<div class="notice" data-smliser-form-message hidden></div>
 				<input type="hidden" name="method" value="<?php echo escAttr( $method ); ?>">
 				<div class="smliser-actions-wrapper">
 					<div class="smliser-bulk-actions">
-						<button type="submit" class="smliser-btn smliser-btn-danger" data-smliser-needs-selection hidden>
-							<i class="ti ti-trash"></i> <?php smliser_esc_html_e( 'Delete selected (' ); ?><span data-smliser-selection-count>0</span>)
-						</button>
+						<select name="bulk_action" id="smliser-bulk-action" class="smliser-bulk-action-select" required>
+							<option value=""><?php smliser_esc_html_e( 'Bulk Actions' ); ?></option>
+							<option value="cancelled"><?php smliser_esc_html_e( 'Cancelled' ); ?></option>
+							<option value="failed"><?php smliser_esc_html_e( 'Failed' ); ?></option>
+							<option value="expired"><?php smliser_esc_html_e( 'Expired' ); ?></option>
+							<option value="delete"><?php smliser_esc_html_e( 'Delete' ); ?></option>
+						</select>
+						<button type="submit" class="button action smliser-bulk-action-button"><?php smliser_esc_html_e( 'Apply' ); ?></button>
 					</div>
 				</div>
 			</form>
@@ -118,15 +139,6 @@ $limit    = (int) $request->get( 'limit', 20 );
 										<button type="submit" class="smliser-row-action__delete"><?php smliser_esc_html_e( 'delete' ); ?></button>
 										<span class="notice" data-smliser-form-message hidden></span>
 									</form>
-									<?php if ( 'provider' === $purchase->get_purchase_method() && ! $purchase->get_license_id() && in_array( $purchase->get_status(), [ 'started', 'pending', 'processing' ], true ) ) : ?> |
-									<form class="smliser-row-action" method="post" action="<?php echo escUrl( $status_url ); ?>" data-smliser-form
-										data-confirm="<?php smliser_esc_attr_e( 'This only changes the local record; it does not cancel, refund or verify a provider payment. A verified payment may still issue a license, and the buyer remains blocked from starting another checkout.' ); ?>" data-confirm-label="Cancel">
-										<input type="hidden" name="request_id" value="<?php echo escAttr( (string) $purchase->get_id() ); ?>">
-										<input type="hidden" name="status" value="cancelled">
-										<button type="submit"><?php smliser_esc_html_e( 'Cancel locally' ); ?></button>
-										<span class="notice" data-smliser-form-message hidden></span>
-									</form>
-									<?php endif; ?>
 								</div>
 							</td>
 							<td>
@@ -145,9 +157,11 @@ $limit    = (int) $request->get( 'limit', 20 );
 			<?php smliser_render_pagination( $pagination ); ?>
 		<?php endif; ?>
 	</div>
-	<?php if ( $can_reconcile ) : ?>
+	<?php endif; ?>
+	<?php if ( ! empty( $show_retry_guards ) && $can_reconcile ) : ?>
 		<section class="smliser-table-wrapper">
-			<h2><?php smliser_esc_html_e( 'Deleted purchase retry blocks' ); ?></h2>
+			<h2><?php smliser_esc_html_e( 'Deleted Purchase Reconciliation' ); ?></h2>
+			<p><?php smliser_esc_html_e( 'This page lists retry blocks for deleted purchases that may still need payment reconciliation. A block can cover multiple purchases, and a purchase can have separate blocks.' ); ?></p>
 			<p><?php smliser_esc_html_e( 'Before clearing a block, verify the final outcome of every listed payment directly with its provider, or reconcile the manual payment records. Confirm that no further charge or settlement can occur and resolve or refund any payment received. Never clear a block while an outcome is unknown or a payment can still settle. A new attempt may charge the buyer again; this action does not verify, cancel or refund a payment, or issue a license.' ); ?></p>
 			<p><?php smliser_esc_html_e( 'Purchase and payment references are retained for reconciliation after deletion. Guest email and browser blocks are separate and must each be reviewed. Other unresolved purchases may still block retries.' ); ?></p>
 			<?php if ( empty( $retry_guards['items'] ) ) : ?>
@@ -193,10 +207,10 @@ $limit    = (int) $request->get( 'limit', 20 );
 				</article>
 			<?php endforeach; ?>
 			<?php if ( $guard_page > 1 ) : ?>
-				<a href="<?php echo escUrl( $urlmanager->admin_license_page_url( 'purchase-requests', [ 'method' => $method, 'guard_page' => $guard_page - 1 ] )->url() ); ?>"><?php smliser_esc_html_e( 'Previous blocks' ); ?></a>
+				<a href="<?php echo escUrl( $urlmanager->admin_license_page_url( 'purchase-requests', [ 'retry_blocks' => 1, 'guard_page' => $guard_page - 1 ] )->url() ); ?>"><?php smliser_esc_html_e( 'Previous blocks' ); ?></a>
 			<?php endif; ?>
 			<?php if ( $retry_guards['has_more'] ) : ?>
-				<a href="<?php echo escUrl( $urlmanager->admin_license_page_url( 'purchase-requests', [ 'method' => $method, 'guard_page' => $guard_page + 1 ] )->url() ); ?>"><?php smliser_esc_html_e( 'Next blocks' ); ?></a>
+				<a href="<?php echo escUrl( $urlmanager->admin_license_page_url( 'purchase-requests', [ 'retry_blocks' => 1, 'guard_page' => $guard_page + 1 ] )->url() ); ?>"><?php smliser_esc_html_e( 'Next blocks' ); ?></a>
 			<?php endif; ?>
 		</section>
 	<?php endif; ?>

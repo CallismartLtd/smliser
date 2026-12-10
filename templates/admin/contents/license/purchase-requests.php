@@ -19,28 +19,59 @@ defined( 'SMLISER_ROOT' ) || exit;
 $args = $page_handler->get_menu_args( $request );
 
 $filters = [
-	'all'      => sprintf( smliser__( 'All (%d)' ), array_sum( $method_counts ) ),
-	'manual'   => sprintf( smliser__( 'Manual (%d)' ), $method_counts['manual'] ),
-	'provider' => sprintf( smliser__( 'Provider (%d)' ), $method_counts['provider'] ),
+	'all'      => [ smliser__( 'All' ), array_sum( $method_counts ) ],
+	'manual'   => [ smliser__( 'Manual' ), $method_counts['manual'] ],
+	'provider' => [ smliser__( 'Provider' ), $method_counts['provider'] ],
 ];
-$last_filter = array_key_last( $filters );
+$base_url = $urlmanager->admin_license_page_url( 'purchase-requests' );
+$limit    = (int) $request->get( 'limit', 20 );
 ?>
-<div class="smliser-admin-page">
+<div class="smliser-admin-page smliser-app-overview smliser-list-overview">
 	<?php smliser_print_admin_content_header( $args ); ?>
-	<div class="smliser-table-wrapper">
-		<p class="smliser-purchase-request-filters">
-			<?php foreach ( $filters as $value => $label ) : ?>
-				<?php if ( $value === $method ) : ?>
-					<strong><?php echo escHtml( $label ); ?></strong>
-				<?php else : ?>
-					<a href="<?php echo escUrl( $urlmanager->admin_license_page_url( 'purchase-requests', [ 'method' => $value ] )->url() ); ?>"><?php echo escHtml( $label ); ?></a>
+	<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="purchase-filters-title">
+		<header class="smliser-app-overview_panel-head">
+			<h2 id="purchase-filters-title"><?php smliser_esc_html_e( 'Filters' ); ?></h2>
+			<?php if ( 'all' !== $method || 20 !== $limit ) : ?>
+				<span class="smliser-app-overview_panel-links"><a href="<?php echo escUrl( $urlmanager->admin_license_page_url( 'purchase-requests' )->url() ); ?>"><?php smliser_esc_html_e( 'Clear filters' ); ?></a></span>
+			<?php endif; ?>
+		</header>
+		<form class="smliser-log-filters" method="get" action="<?php echo escUrl( $base_url->url() ); ?>">
+			<?php foreach ( $base_url->get_query_params() as $name => $value ) : ?>
+				<?php if ( is_scalar( $value ) ) : ?>
+					<input type="hidden" name="<?php echo escAttr( (string) $name ); ?>" value="<?php echo escAttr( (string) $value ); ?>">
 				<?php endif; ?>
-				<?php echo $last_filter !== $value ? ' | ' : ''; ?>
 			<?php endforeach; ?>
-		</p>
+			<label class="smliser-log-filters_field">
+				<span><?php smliser_esc_html_e( 'Type' ); ?></span>
+				<select name="method">
+					<?php foreach ( $filters as $value => [ $label, $count ] ) : ?>
+						<option value="<?php echo escAttr( $value ); ?>"<?php echo $value === $method ? ' selected' : ''; ?>><?php echo escHtml( $label ); ?> (<?php echo escHtml( (string) $count ); ?>)</option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+			<label class="smliser-log-filters_field">
+				<span><?php smliser_esc_html_e( 'Per page' ); ?></span>
+				<select name="limit">
+					<?php foreach ( [ 10, 20, 50, 100 ] as $option ) : ?>
+						<option value="<?php echo escAttr( (string) $option ); ?>"<?php echo $option === $limit ? ' selected' : ''; ?>><?php echo escHtml( (string) $option ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</label>
+			<div class="smliser-log-filters_submit"><button type="submit" class="smliser-btn smliser-btn-primary"><i class="ti ti-filter" aria-hidden="true"></i> <?php smliser_esc_html_e( 'Apply' ); ?></button></div>
+		</form>
+		<nav class="smliser-template-filter smliser-log-filters_events" aria-labelledby="purchase-filters-title">
+			<?php foreach ( $filters as $value => [ $label, $count ] ) : ?>
+				<?php $active = $value === $method; ?>
+				<a class="smliser-filter-btn<?php echo $active ? ' smliser-filter-btn--active' : ''; ?>" href="<?php echo escUrl( $base_url->add_query_params( [ 'method' => $value, 'limit' => $limit ] )->url() ); ?>"<?php echo $active ? ' aria-current="page"' : ''; ?>>
+					<?php echo escHtml( $label ); ?> <span class="smliser-filter-count"><?php echo escHtml( (string) $count ); ?></span>
+				</a>
+			<?php endforeach; ?>
+		</nav>
+	</section>
+	<div class="smliser-table-wrapper">
 
 		<?php if ( empty( $purchase_requests ) ) : ?>
-			<?php echo sanitize_html( smliser_not_found_container( smliser__( 'Purchase requests buyers send for tiers sold by manual payment will appear here.' ) ) ); ?>
+			<?php echo sanitize_html( smliser_not_found_container( smliser__( 'No purchases yet' ) ) ); ?>
 		<?php else : ?>
 			<?php // The row checkboxes belong to this form through their form attribute, so each row can hold its own delete form. ?>
 			<form id="smliser-purchase-requests-bulk" method="post" action="<?php echo escUrl( $delete_url ); ?>" data-smliser-form

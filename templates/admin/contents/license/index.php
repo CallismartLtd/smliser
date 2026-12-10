@@ -38,15 +38,45 @@ unset( $args['breadcrumbs'][0] ); // Remove the home link.
 
 );
 ?>
-<div class="smliser-admin-page">
+<div class="smliser-admin-page smliser-app-overview smliser-list-overview">
     <?php smliser_print_admin_content_header( $args ); ?>
+    <?php if ( $message = $request->get( 'message' ) ) : ?>
+        <div class="notice notice-info is-dismissible"><p><?php echo escHtml( $message ); ?></p></div>
+    <?php endif; ?>
+
+    <?php $base_url = $urlmanager->admin_license_page_url(); ?>
+    <section class="smliser-panel smliser-app-overview_panel" aria-labelledby="licenses-filters-title">
+        <header class="smliser-app-overview_panel-head">
+            <h2 id="licenses-filters-title"><?php smliser_esc_html_e( 'Filters' ); ?></h2>
+            <?php if ( $request->get( 'search_term' ) || $request->get( 'limit' ) ) : ?>
+                <span class="smliser-app-overview_panel-links"><a href="<?php echo escUrl( $base_url->url() ); ?>"><?php smliser_esc_html_e( 'Clear filters' ); ?></a></span>
+            <?php endif; ?>
+        </header>
+        <form class="smliser-log-filters" method="get" action="<?php echo escUrl( $base_url->url() ); ?>" role="search">
+            <?php foreach ( $base_url->get_query_params() as $name => $value ) : ?>
+                <?php if ( is_scalar( $value ) ) : ?>
+                    <input type="hidden" name="<?php echo escAttr( (string) $name ); ?>" value="<?php echo escAttr( (string) $value ); ?>">
+                <?php endif; ?>
+            <?php endforeach; ?>
+            <label class="smliser-log-filters_field smliser-log-filters_field--wide">
+                <span><?php smliser_esc_html_e( 'Search' ); ?></span>
+                <input type="search" name="search_term" value="<?php echo escAttr( (string) $request->get( 'search_term', '' ) ); ?>" placeholder="<?php smliser_esc_attr_e( 'Search licenses...' ); ?>">
+            </label>
+            <label class="smliser-log-filters_field">
+                <span><?php smliser_esc_html_e( 'Per page' ); ?></span>
+                <select name="limit">
+                    <?php foreach ( [ 10, 20, 50, 100 ] as $limit ) : ?>
+                        <option value="<?php echo escAttr( (string) $limit ); ?>"<?php echo $limit === (int) $request->get( 'limit', 20 ) ? ' selected' : ''; ?>><?php echo escHtml( (string) $limit ); ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <div class="smliser-log-filters_submit"><button type="submit" class="smliser-btn smliser-btn-primary"><i class="ti ti-filter" aria-hidden="true"></i> <?php smliser_esc_html_e( 'Apply' ); ?></button></div>
+        </form>
+    </section>
     <div class="smliser-table-wrapper">
-        <?php if ( $message = $request->get( 'message' ) ) : ?>
-            <div class="notice notice-info is-dismissible"><p><?php echo escHtml( $message ); ?></p></div>
-        <?php endif; ?>
 
         <?php if ( empty( $licenses ) ) : ?>
-            <?php echo sanitize_html( smliser_not_found_container( smliser__( 'All licenses will appear here' ) ) ); ?>
+            <?php echo sanitize_html( smliser_not_found_container( $request->get( 'search_term' ) ? smliser__( 'No licenses found.' ) : smliser__( 'All licenses will appear here' ) ) ); ?>
         <?php else : ?>
             <form id="smliser-bulk-action-form" method="post">
             
@@ -62,7 +92,6 @@ unset( $args['breadcrumbs'][0] ); // Remove the home link.
                         </select>
                         <button type="submit" class="button action smliser-bulk-action-button"><?php echo smliser_esc_html__( 'Apply' ); ?></button>
                     </div>
-                    <a href="<?php echo escUrl( $urlmanager->admin_license_page_url( 'search' )->url() ); ?>" class="smliser-btn smliser-surface-btn"><?php smliser_esc_html_e( 'Search Licenses' ); ?></a>
                 </div>
             
                 <input type="hidden" name="action" value="smliser_bulk_action">

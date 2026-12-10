@@ -61,48 +61,77 @@ if ( ! $current_url->has_query_param( 'status' ) || ( $current_url->has_query_pa
 	unset( $menu_args['breadcrumbs'][1] );
 }
 ?>
-<div class="smliser-admin-page">
+<div class="smliser-admin-page smliser-app-overview smliser-list-overview">
     <?php smliser_print_admin_content_header( $menu_args ); ?>
-    <div class="smliser-table-wrapper">
-      
-        <?php if ( $message = $request->query( 'message' ) ) : ?>
-            <div class="notice notice-info is-dismissible"><p><?php echo escHtml( $message ); ?></p></div>
-        <?php endif; ?>
+    <?php if ( $message = $request->query( 'message' ) ) : ?>
+        <div class="notice notice-info is-dismissible"><p><?php echo escHtml( $message ); ?></p></div>
+    <?php endif; ?>
 
-        <ul class="subsubsub smliser-status-filter">
-            <?php $current_status = $request->query( 'status', '' ); ?>
-
-            <?php foreach ( AbstractHostedApp::STATUSES as $k => $label ) :
-
-            	$is_active = ( $current_status === $k );
-            	$count     = HostedApplicationService::count_apps(
-            		[
-            			'status' => $k,
-            			'types'  => $type ?? HostedAppsRegistry::instance()->app_types(),
-            		]
-            	);
+    <?php
+	$base_url = $urlmanager->admin_repo_url();
+$limit    = (int) $request->get( 'limit', 10 );
+$status_labels = [
+	AbstractHostedApp::STATUS_ACTIVE    => smliser__( 'Active' ),
+	AbstractHostedApp::STATUS_INACTIVE  => smliser__( 'Inactive' ),
+	AbstractHostedApp::STATUS_SUSPENDED => smliser__( 'Suspended' ),
+	AbstractHostedApp::STATUS_TRASH     => smliser__( 'Trash' ),
+];
+?>
+    <section class="smliser-panel smliser-app-overview_panel" aria-labelledby="repository-filters-title">
+        <header class="smliser-app-overview_panel-head">
+            <h2 id="repository-filters-title"><?php smliser_esc_html_e( 'Filters' ); ?></h2>
+            <span class="smliser-app-overview_panel-links">
+                <?php if ( AbstractHostedApp::STATUS_ACTIVE !== $status || 10 !== $limit ) : ?>
+                    <a href="<?php echo escUrl( $type ? $base_url->add_query_param( 'type', $type )->url() : $base_url->url() ); ?>"><?php smliser_esc_html_e( 'Clear filters' ); ?></a>
+                <?php endif; ?>
+                <a href="<?php echo escUrl( $urlmanager->admin_repo_url( 'search' )->url() ); ?>"><?php smliser_esc_html_e( 'Search Repository' ); ?></a>
+            </span>
+        </header>
+        <form class="smliser-log-filters" method="get" action="<?php echo escUrl( $base_url->url() ); ?>">
+            <?php foreach ( $base_url->get_query_params() as $name => $value ) : ?>
+                <?php if ( is_scalar( $value ) ) : ?>
+                    <input type="hidden" name="<?php echo escAttr( (string) $name ); ?>" value="<?php echo escAttr( (string) $value ); ?>">
+                <?php endif; ?>
+            <?php endforeach; ?>
+            <?php if ( $type ) : ?><input type="hidden" name="type" value="<?php echo escAttr( $type ); ?>"><?php endif; ?>
+            <label class="smliser-log-filters_field">
+                <span><?php smliser_esc_html_e( 'Status' ); ?></span>
+                <select name="status">
+                    <?php foreach ( $status_labels as $value => $label ) : ?>
+                        <option value="<?php echo escAttr( $value ); ?>"<?php echo $status === $value ? ' selected' : ''; ?>><?php echo escHtml( $label ); ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <label class="smliser-log-filters_field">
+                <span><?php smliser_esc_html_e( 'Per page' ); ?></span>
+                <select name="limit">
+                    <?php foreach ( [ 10, 20, 50, 100 ] as $option ) : ?>
+                        <option value="<?php echo escAttr( (string) $option ); ?>"<?php echo $option === $limit ? ' selected' : ''; ?>><?php echo escHtml( (string) $option ); ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <div class="smliser-log-filters_submit"><button type="submit" class="smliser-btn smliser-btn-primary"><i class="ti ti-filter" aria-hidden="true"></i> <?php smliser_esc_html_e( 'Apply' ); ?></button></div>
+        </form>
+        <nav class="smliser-template-filter smliser-log-filters_events" aria-label="<?php smliser_esc_attr_e( 'Filter by status' ); ?>">
+            <?php foreach ( $status_labels as $k => $label ) : ?>
+                <?php $is_active = ( $status === $k ); ?>
+                <?php
+				$count     = HostedApplicationService::count_apps(
+					[
+						'status' => $k,
+						'types'  => $type ?? HostedAppsRegistry::instance()->app_types(),
+					]
+				);
             	?>
 
-                <li class="smliser-status-item">
-                    <a 
-                        href="<?php echo escUrl( $current_url->add_query_param( 'status', $k )->url() ); ?>"
-                        class="smliser-status-link<?php echo $is_active ? ' is-active' : ''; ?>"
-                        aria-current="<?php echo $is_active ? 'page' : 'false'; ?>"
-                    >
-                        <span class="smliser-status-label">
-                            <?php echo escHtml( $label ); ?>
-                        </span>
-                        <span class="smliser-status-count">
-                            (<?php echo intval( $count ); ?>)
-                        </span>
-                    </a>
-                </li>
-
+                <a href="<?php echo escUrl( $current_url->remove_query_param( 'paged' )->add_query_param( 'status', $k )->url() ); ?>"
+                    class="smliser-filter-btn<?php echo $is_active ? ' smliser-filter-btn--active' : ''; ?>"<?php echo $is_active ? ' aria-current="page"' : ''; ?>>
+                    <?php echo escHtml( $label ); ?> <span class="smliser-filter-count"><?php echo intval( $count ); ?></span>
+                </a>
             <?php endforeach; ?>
-        </ul>
-
-        <br class="clear" />
-
+        </nav>
+    </section>
+    <div class="smliser-table-wrapper">
         <?php if ( empty( $apps ) ) : ?>
             <?php if ( ! $current_url->has_query_param( 'status' ) ) :
             	$type_name = $type ? HostedAppsRegistry::instance()->get_app_type_label( $type ) : 'application';
@@ -130,7 +159,6 @@ if ( ! $current_url->has_query_param( 'status' ) || ( $current_url->has_query_pa
                         </select>
                         <button type="submit" class="button action smliser-bulk-action-button"><?php echo smliser_esc_html__( 'Apply' ); ?></button>
                     </div>
-                    <a href="<?php echo escUrl( $urlmanager->admin_repo_url( 'search' )->url() ); ?>" class="smliser-btn smliser-surface-btn"><?php smliser_esc_html_e( 'Search Repository' ); ?></a>
                 </div>
             
                 <input type="hidden" name="action" value="smliser_bulk_action">

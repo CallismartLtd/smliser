@@ -89,6 +89,8 @@ final class PurchaseReviewTest extends TestCase {
 		$this->assertSame( 1, substr_count( $html, 'Cancel locally' ) );
 		$this->assertGreaterThan( strpos( $html, '<tbody>' ), strpos( $html, 'Cancel locally' ) );
 		$this->assertMatchesRegularExpression( '/action="https:\/\/example\.test\/status"[^>]*>\\s*<input type="hidden" name="request_id" value="1">/', $html );
+		$this->assertStringContainsString( 'smliser-log-filters', $html );
+		$this->assertStringContainsString( 'smliser-filter-btn--active', $html );
 
 		$purchase_requests = [];
 		$method_counts = [ 'manual' => 0, 'provider' => 0 ];
@@ -96,7 +98,7 @@ final class PurchaseReviewTest extends TestCase {
 		require dirname( __DIR__, 2 ) . '/templates/admin/contents/license/purchase-requests.php';
 		$empty_html = (string) ob_get_clean();
 		$this->assertStringNotContainsString( 'Cancel locally', $empty_html );
-		$this->assertStringContainsString( 'Purchase requests buyers send', $empty_html );
+		$this->assertStringContainsString( 'No purchases yet', $empty_html );
 
 		$can_reconcile = true;
 		$guard_page = 1;
@@ -116,6 +118,63 @@ final class PurchaseReviewTest extends TestCase {
 		$this->assertStringContainsString( 'payment can still settle', $reconcile_html );
 		$this->assertStringContainsString( '&lt;script&gt;', $reconcile_html );
 		$this->assertStringNotContainsString( '<script>', $reconcile_html );
+	}
+
+	#[RunInSeparateProcess]
+	public function test_purchase_overview_keeps_provider_and_manual_controls() : void {
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/functions.php';
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/html-functions.php';
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/formating-functions.php';
+		defined( 'SMLISER_ROOT' ) || define( 'SMLISER_ROOT', dirname( __DIR__, 2 ) );
+		defined( 'APP_DEBUG' ) || define( 'APP_DEBUG', false );
+		$settings = $this->createStub( SettingsStorageInterface::class );
+		$settings->method( 'get' )->willReturnCallback( static fn ( string $key, mixed $default = null ) => $default );
+		Settings::instance( $settings );
+		$adapter = $this->createStub( URLManagerInterface::class );
+		$adapter->method( 'admin_license_page_url' )->willReturn( new URL( 'https://example.test/admin' ) );
+		$urlmanager = new URLManager( $adapter );
+		$page_handler = new class {
+			public function get_menu_args( Request $request ) : array {
+				return [ 'breadcrumbs' => [], 'actions' => [] ];
+			}
+		};
+		$request = new Request();
+		$request_id = 1;
+		$tier = null;
+		$app = null;
+		$receipt_url = '';
+		$receipt_size = 0;
+		$receipt_pages = [];
+		$receipt_retention = 0;
+		$notes = [];
+		$events = [];
+		$authors = [];
+		$actions = [
+			'status' => 'https://example.test/status',
+			'approve' => 'https://example.test/approve',
+			'reject' => 'https://example.test/reject',
+			'delete' => 'https://example.test/delete',
+			'note' => 'https://example.test/note',
+		];
+
+		$purchase = PurchaseRequest::from_array( [ 'id' => 1, 'purchase_method' => 'provider', 'status' => 'pending', 'buyer_name' => '<buyer>' ] );
+		ob_start();
+		require dirname( __DIR__, 2 ) . '/templates/admin/contents/license/purchase-request.php';
+		$provider = (string) ob_get_clean();
+		$this->assertStringContainsString( 'smliser-app-overview_grid', $provider );
+		$this->assertStringContainsString( 'action="https://example.test/status"', $provider );
+		$this->assertStringContainsString( 'action="https://example.test/delete"', $provider );
+		$this->assertStringNotContainsString( 'action="https://example.test/approve"', $provider );
+		$this->assertStringContainsString( '&lt;buyer&gt;', $provider );
+
+		$purchase = PurchaseRequest::from_array( [ 'id' => 2, 'purchase_method' => 'manual', 'status' => 'pending' ] );
+		ob_start();
+		require dirname( __DIR__, 2 ) . '/templates/admin/contents/license/purchase-request.php';
+		$manual = (string) ob_get_clean();
+		$this->assertStringContainsString( 'action="https://example.test/approve"', $manual );
+		$this->assertStringContainsString( 'action="https://example.test/reject"', $manual );
+		$this->assertStringContainsString( 'action="https://example.test/delete"', $manual );
+		$this->assertStringNotContainsString( 'action="https://example.test/status"', $manual );
 	}
 
 	#[RunInSeparateProcess]

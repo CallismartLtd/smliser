@@ -21,6 +21,7 @@ use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\Monetization;
 use SmartLicenseServer\Monetization\PurchaseRequest;
+use SmartLicenseServer\Monetization\PurchaseEvent;
 use SmartLicenseServer\Monetization\PurchaseRequestNote;
 use SmartLicenseServer\Monetization\PurchaseRequestService;
 use SmartLicenseServer\SettingsAPI\Settings;
@@ -276,17 +277,17 @@ class LicensePage implements AdminPageInterface {
 	 * @param Request $request
 	 */
 	public function purchase_requests_page( Request $request ) : void {
-		$status = (string) $request->get( 'status', 'all' );
-		$status = in_array( $status, [ PurchaseRequest::STATUS_PENDING, PurchaseRequest::STATUS_APPROVED, PurchaseRequest::STATUS_REJECTED, 'all' ], true ) ? $status : 'all';
-		$data   = PurchaseRequest::get_all( (int) $request->get( 'paged', 1 ), (int) $request->get( 'limit', 20 ), 'all' === $status ? '' : $status );
+		$method = (string) $request->get( 'method', 'all' );
+		$method = in_array( $method, [ 'manual', 'provider', 'all' ], true ) ? $method : 'all';
+		$data   = PurchaseRequest::get_all( (int) $request->get( 'paged', 1 ), (int) $request->get( 'limit', 20 ), '', $method );
 
 		$purchase_requests = $data['items'];
 		$pagination        = $data['pagination'];
-		$status_counts     = PurchaseRequest::count_by_status();
+		$method_counts     = PurchaseRequest::count_by_method();
 		$delete_url        = $this->urlmanager->admin_url( 'admin/json/purchase-request-delete' )->url();
 		$page_handler      = $this;
 		$urlmanager        = $this->urlmanager;
-		$vars              = compact( 'request', 'status', 'purchase_requests', 'pagination', 'status_counts', 'delete_url', 'page_handler', 'urlmanager' );
+		$vars              = compact( 'request', 'method', 'purchase_requests', 'pagination', 'method_counts', 'delete_url', 'page_handler', 'urlmanager' );
 
 		$this->locator->render( 'admin.contents.license.purchase-requests', $vars );
 	}
@@ -312,6 +313,7 @@ class LicensePage implements AdminPageInterface {
 		);
 
 		$notes = $purchase ? PurchaseRequestNote::get_for_request( $purchase->get_id() ) : [];
+		$events = $purchase ? PurchaseEvent::get_for_purchase( $purchase->get_id() ) : [];
 
 		// When a decided request's receipt is deleted (CleanPurchaseReceiptsJob); 0 keeps it.
 		$receipt_retention = max( 0, (int) $this->settings->get( Settings::RECEIPT_RETENTION_DAYS, CleanPurchaseReceiptsJob::DEFAULT_RETENTION_DAYS ) );
@@ -337,7 +339,7 @@ class LicensePage implements AdminPageInterface {
 
 		$page_handler = $this;
 		$urlmanager   = $this->urlmanager;
-		$vars         = compact( 'request', 'request_id', 'purchase', 'tier', 'app', 'receipt_url', 'receipt_size', 'receipt_pages', 'receipt_retention', 'notes', 'authors', 'actions', 'page_handler', 'urlmanager' );
+		$vars         = compact( 'request', 'request_id', 'purchase', 'tier', 'app', 'receipt_url', 'receipt_size', 'receipt_pages', 'receipt_retention', 'notes', 'events', 'authors', 'actions', 'page_handler', 'urlmanager' );
 
 		$this->locator->render( 'admin.contents.license.purchase-request', $vars );
 	}

@@ -87,7 +87,7 @@ final class PurchasesPage implements PersonalOnlyPageInterface {
 				'id'            => $purchase->get_id(),
 				'product'       => $this->requests->get_product_name( $purchase ),
 				'price'         => $purchase->get_price() ?: 'N/A',
-				'status'        => ucfirst( $purchase->get_status() ),
+				'status'        => PurchaseRequest::status_label( $purchase->get_status(), $purchase->get_purchase_method() ),
 				'status_key'    => $purchase->get_status(),
 				'submitted'     => $this->format_date( $purchase->get_created_at() ),
 				'decided'       => $purchase->is_pending() ? '' : $this->format_date( $purchase->get_reviewed_at() ),

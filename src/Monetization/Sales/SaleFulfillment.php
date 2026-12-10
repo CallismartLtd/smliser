@@ -18,6 +18,7 @@ use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\LicensingService;
 use SmartLicenseServer\Monetization\PricingTier;
+use SmartLicenseServer\Monetization\Purchase;
 
 /**
  * Turns a provider's sale events into license changes.
@@ -55,10 +56,12 @@ class SaleFulfillment {
 	/**
 	 * @param LicensingService     $licensing The Licensing API.
 	 * @param EventDispatcher|null $events    Where SaleProcessed is fired; the app's dispatcher when null.
+	 * @param PurchaseLedger|null  $purchases The shared purchase ledger.
 	 */
 	public function __construct(
 		protected LicensingService $licensing,
-		protected ?EventDispatcher $events = null
+		protected ?EventDispatcher $events = null,
+		protected ?PurchaseLedger $purchases = null
 	) {}
 
 	/**
@@ -69,6 +72,12 @@ class SaleFulfillment {
 	 *         a SaleProcessed outcome, or "unchanged" for a repeat.
 	 */
 	public function process( SaleEvent $sale ) : array|Exception {
+		$valid = ( $this->purchases ?? new PurchaseLedger() )->validate_sale_checkout( $sale );
+
+		if ( $valid instanceof Exception ) {
+			return $valid;
+		}
+
 		if ( SaleEvent::PURCHASED === $sale->type ) {
 			return $this->purchase( $sale );
 		}
@@ -85,6 +94,12 @@ class SaleFulfillment {
 		}
 
 		if ( $this->already_applied( $license, $sale ) ) {
+			$ledger = $this->record_purchase( $sale, $license );
+
+			if ( $ledger instanceof Exception ) {
+				return $ledger;
+			}
+
 			return [ 'license' => $license, 'outcome' => 'unchanged' ];
 		}
 
@@ -119,6 +134,11 @@ class SaleFulfillment {
 		}
 
 		$this->fire( $sale, $license, $outcome );
+		$ledger = $this->record_purchase( $sale, $license );
+
+		if ( $ledger instanceof Exception ) {
+			return $ledger;
+		}
 
 		return [ 'license' => $license, 'outcome' => $outcome ];
 	}
@@ -133,6 +153,12 @@ class SaleFulfillment {
 		$existing = $this->licensing->find_by_reference( $sale->provider_id, $sale->reference );
 
 		if ( null !== $existing ) {
+			$ledger = $this->record_purchase( $sale, $existing );
+
+			if ( $ledger instanceof Exception ) {
+				return $ledger;
+			}
+
 			return [ 'license' => $existing, 'outcome' => 'unchanged' ];
 		}
 
@@ -148,12 +174,22 @@ class SaleFulfillment {
 			return $license;
 		}
 
+		$this->fire( $sale, $license, SaleProcessed::ISSUED );
+
 		if ( '' !== $sale->event_id ) {
 			$this->remember( $license, $sale );
-			$this->persist( $license );
+			$saved = $this->persist( $license );
+
+			if ( $saved instanceof Exception ) {
+				return $saved;
+			}
 		}
 
-		$this->fire( $sale, $license, SaleProcessed::ISSUED );
+		$ledger = $this->record_purchase( $sale, $license );
+
+		if ( $ledger instanceof Exception ) {
+			return $ledger;
+		}
 
 		return [ 'license' => $license, 'outcome' => SaleProcessed::ISSUED ];
 	}
@@ -269,6 +305,24 @@ class SaleFulfillment {
 		return $license->save()
 			? true
 			: new Exception( 'license_not_saved', smliser__( 'The license could not be saved.' ), [ 'status' => 500 ] );
+	}
+
+	/**
+	 * Synchronize a successfully applied provider event to the shared ledger.
+	 *
+	 * @param SaleEvent $sale
+	 * @param License   $license
+	 * @return true|Exception
+	 */
+	protected function record_purchase( SaleEvent $sale, License $license ) : true|Exception {
+		$status = match ( $sale->type ) {
+			SaleEvent::REFUNDED => Purchase::STATUS_REFUNDED,
+			SaleEvent::CANCELLED => Purchase::STATUS_CANCELLED,
+			default => Purchase::STATUS_FULFILLED,
+		};
+		$result = ( $this->purchases ?? new PurchaseLedger() )->record_sale( $sale, $license, $status );
+
+		return $result instanceof Exception ? $result : true;
 	}
 
 	/**

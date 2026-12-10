@@ -21,7 +21,8 @@ use SmartLicenseServer\Utils\DatePropertyAwareTrait;
 use SmartLicenseServer\Utils\SanitizeAwareTrait;
 
 /**
- * A buyer's claim that they paid for a pricing tier sold by the local provider.
+ * The shared purchase record. PurchaseRequest remains the compatibility
+ * model used by the manual-payment review workflow.
  *
  * The request carries the receipt and the price the buyer was shown. It is
  * pending until an admin approves it, which issues the license, or rejects
@@ -35,12 +36,39 @@ class PurchaseRequest extends DataStore {
 	public const STATUS_PENDING  = 'pending';
 	public const STATUS_APPROVED = 'approved';
 	public const STATUS_REJECTED = 'rejected';
+	public const STATUS_STARTED  = 'started';
+	public const STATUS_PROCESSING = 'processing';
+	public const STATUS_FULFILLED = 'fulfilled';
+	public const STATUS_FAILED   = 'failed';
+	public const STATUS_CANCELLED = 'cancelled';
+	public const STATUS_EXPIRED  = 'expired';
+	public const STATUS_REFUNDED = 'refunded';
 
 	protected int $id = 0;
 
+	protected string $checkout_id = '';
+
+	protected int $legacy_request_id = 0;
+
+	protected string $purchase_method = 'manual';
+
+	protected string $provider_id = 'local';
+
+	protected string $provider_reference = '';
+
 	protected int $tier_id = 0;
 
+	protected int $app_id = 0;
+
+	protected string $app_name = '';
+
+	protected string $tier_name = '';
+
 	protected string $price = '';
+
+	protected ?int $amount_minor = null;
+
+	protected string $currency = '';
 
 	protected string $buyer_name = '';
 
@@ -88,6 +116,76 @@ class PurchaseRequest extends DataStore {
 	 */
 	public function set_tier_id( $tier_id ) : static {
 		$this->tier_id = max( 0, (int) $tier_id );
+		return $this;
+	}
+
+	/**
+	 * Counts of all purchases by their payment method.
+	 *
+	 * @return array{manual:int,provider:int}
+	 */
+	public static function count_by_method() : array {
+		$sql    = static::query()->select( 'purchase_method', 'COUNT(*) as total' )->from( TableName::PURCHASES->table() )->group_by( 'purchase_method' );
+		$counts = [ 'manual' => 0, 'provider' => 0 ];
+
+		foreach ( static::$DB->get_results( $sql->build(), $sql->get_bindings() ) as $row ) {
+			if ( isset( $counts[ $row['purchase_method'] ?? '' ] ) ) {
+				$counts[ $row['purchase_method'] ] = (int) $row['total'];
+			}
+		}
+
+		return $counts;
+	}
+
+	public function set_checkout_id( string $checkout_id ) : static {
+		$this->checkout_id = static::sanitize_text( $checkout_id );
+		return $this;
+	}
+
+	public function set_legacy_request_id( int $id ) : static {
+		$this->legacy_request_id = max( 0, $id );
+		return $this;
+	}
+
+	public function set_purchase_method( string $method ) : static {
+		$this->purchase_method = 'manual' === $method ? 'manual' : 'provider';
+		return $this;
+	}
+
+	public function set_provider_id( string $provider_id ) : static {
+		$this->provider_id = static::sanitize_text( $provider_id );
+		return $this;
+	}
+
+	public function set_provider_reference( string $reference ) : static {
+		$this->provider_reference = static::sanitize_text( $reference );
+		return $this;
+	}
+
+	public function set_app( int $id, string $name ) : static {
+		$this->app_id   = max( 0, $id );
+		$this->app_name = static::sanitize_text( $name );
+		return $this;
+	}
+
+	public function set_tier_name( string $name ) : static {
+		$this->tier_name = static::sanitize_text( $name );
+		return $this;
+	}
+
+	public function set_amount( ?int $amount_minor, string $currency = '' ) : static {
+		$this->amount_minor = null === $amount_minor ? null : max( 0, $amount_minor );
+		$this->currency     = strtoupper( substr( static::sanitize_text( $currency ), 0, 3 ) );
+		return $this;
+	}
+
+	public function set_purchase_status( string $status ) : static {
+		$this->status = static::sanitize_text( $status );
+		return $this;
+	}
+
+	public function set_license_id( int $license_id ) : static {
+		$this->license_id = max( 0, $license_id );
 		return $this;
 	}
 
@@ -225,6 +323,42 @@ class PurchaseRequest extends DataStore {
 		return $this->id;
 	}
 
+	public function get_checkout_id() : string {
+		return $this->checkout_id;
+	}
+
+	public function get_purchase_method() : string {
+		return $this->purchase_method;
+	}
+
+	public function get_provider_id() : string {
+		return $this->provider_id;
+	}
+
+	public function get_provider_reference() : string {
+		return $this->provider_reference;
+	}
+
+	public function get_app_id() : int {
+		return $this->app_id;
+	}
+
+	public function get_app_name() : string {
+		return $this->app_name;
+	}
+
+	public function get_tier_name() : string {
+		return $this->tier_name;
+	}
+
+	public function get_amount_minor() : ?int {
+		return $this->amount_minor;
+	}
+
+	public function get_currency() : string {
+		return $this->currency;
+	}
+
 	public function get_tier_id() : int {
 		return $this->tier_id;
 	}
@@ -291,6 +425,22 @@ class PurchaseRequest extends DataStore {
 		return $this->status;
 	}
 
+	public static function status_label( string $status, string $method = '' ) : string {
+		return match ( $status ) {
+			self::STATUS_STARTED    => smliser__( 'Started' ),
+			self::STATUS_PENDING    => 'manual' === $method ? smliser__( 'Awaiting review' ) : smliser__( 'Pending' ),
+			self::STATUS_PROCESSING => smliser__( 'Processing' ),
+			self::STATUS_FULFILLED  => smliser__( 'Fulfilled' ),
+			self::STATUS_APPROVED   => smliser__( 'Approved' ),
+			self::STATUS_REJECTED   => smliser__( 'Rejected' ),
+			self::STATUS_FAILED     => smliser__( 'Failed' ),
+			self::STATUS_CANCELLED  => smliser__( 'Cancelled' ),
+			self::STATUS_EXPIRED    => smliser__( 'Expired' ),
+			self::STATUS_REFUNDED   => smliser__( 'Refunded' ),
+			default                 => $status,
+		};
+	}
+
 	public function is_pending() : bool {
 		return self::STATUS_PENDING === $this->status;
 	}
@@ -303,7 +453,7 @@ class PurchaseRequest extends DataStore {
 	 * @return bool
 	 */
 	public function can_approve() : bool {
-		return in_array( $this->status, [ self::STATUS_PENDING, self::STATUS_REJECTED ], true );
+		return 'manual' === $this->purchase_method && in_array( $this->status, [ self::STATUS_PENDING, self::STATUS_REJECTED ], true );
 	}
 
 	/**
@@ -312,7 +462,7 @@ class PurchaseRequest extends DataStore {
 	 * @return bool
 	 */
 	public function can_reject() : bool {
-		return self::STATUS_PENDING === $this->status;
+		return 'manual' === $this->purchase_method && self::STATUS_PENDING === $this->status;
 	}
 
 	public function get_review_note() : string {
@@ -352,7 +502,13 @@ class PurchaseRequest extends DataStore {
 	 * @return static|null
 	 */
 	public static function get_by_id( int $id ) : ?static {
-		$data = $id > 0 ? static::fetch_by( 'id', $id, TableName::PURCHASE_REQUESTS->table() ) : null;
+		$data = $id > 0 ? static::fetch_by( 'id', $id, TableName::PURCHASES->table() ) : null;
+
+		return $data ? static::from_array( $data ) : null;
+	}
+
+	public static function get_by_legacy_id( int $id ) : ?static {
+		$data = $id > 0 ? static::fetch_by( 'legacy_request_id', $id, TableName::PURCHASES->table() ) : null;
 
 		return $data ? static::from_array( $data ) : null;
 	}
@@ -362,16 +518,17 @@ class PurchaseRequest extends DataStore {
 	 *
 	 * @param int    $page   Page number.
 	 * @param int    $limit  Requests per page.
-	 * @param string $status Only requests with this status; empty for all.
+	 * @param string $status Only purchases with this status; empty for all.
+	 * @param string $method Only manual or provider purchases; all for either.
 	 * @return array{
 	 *  items: static[],
 	 *  pagination: array{page: int, limit: int, total: int, total_pages: int}
 	 * }
 	 */
-	public static function get_all( int $page = 1, int $limit = 20, string $status = '' ) : array {
+	public static function get_all( int $page = 1, int $limit = 20, string $status = '', string $method = 'all' ) : array {
 		$page   = max( 1, $page );
 		$limit  = max( 1, $limit );
-		$table  = TableName::PURCHASE_REQUESTS->table();
+		$table  = TableName::PURCHASES->table();
 		$offset = static::$DB->calculate_query_offset( $page, $limit );
 
 		$sql   = static::query()->select( '*' )->from( $table );
@@ -380,6 +537,11 @@ class PurchaseRequest extends DataStore {
 		if ( '' !== $status ) {
 			$sql->where( 'status', '=', $status );
 			$count->where( 'status', '=', $status );
+		}
+
+		if ( in_array( $method, [ 'manual', 'provider' ], true ) ) {
+			$sql->where( 'purchase_method', '=', $method );
+			$count->where( 'purchase_method', '=', $method );
 		}
 
 		$sql->order_by( 'id', 'DESC' )->limit( $limit )->offset( $offset );
@@ -416,7 +578,7 @@ class PurchaseRequest extends DataStore {
 	public static function get_for_buyer( User $user, int $page = 1, int $limit = 20 ) : array {
 		$page    = max( 1, $page );
 		$limit   = max( 1, $limit );
-		$table   = TableName::PURCHASE_REQUESTS->table();
+		$table   = TableName::PURCHASES->table();
 		$sql     = static::query()->select( '*' )->from( $table );
 		$count   = static::query()->select( 'COUNT(*)' )->from( $table );
 		$user_id = (int) $user->get_id();
@@ -428,7 +590,9 @@ class PurchaseRequest extends DataStore {
 					$group->where( 'user_id', '=', $user_id );
 
 					if ( '' !== $email ) {
-						$group->or_where( 'buyer_email', '=', $email );
+						$group->or_where_group( static function ( $guest ) use ( $email ) : void {
+							$guest->where_null( 'user_id' )->where( 'buyer_email', '=', $email );
+						} );
 					}
 				}
 			);
@@ -458,9 +622,10 @@ class PurchaseRequest extends DataStore {
 	 * @return bool
 	 */
 	public static function has_pending( string $email, int $tier_id ) : bool {
-		$sql = static::query()->select( 'id' )->from( TableName::PURCHASE_REQUESTS->table() )
+		$sql = static::query()->select( 'id' )->from( TableName::PURCHASES->table() )
 			->where( 'buyer_email', '=', strtolower( trim( $email ) ) )
 			->where( 'tier_id', '=', $tier_id )
+			->where( 'purchase_method', '=', 'manual' )
 			->where( 'status', '=', self::STATUS_PENDING )
 			->limit( 1 );
 
@@ -474,8 +639,9 @@ class PurchaseRequest extends DataStore {
 	 * @return int
 	 */
 	public static function count_pending_from_ip( string $ip ) : int {
-		$sql = static::query()->select( 'COUNT(*)' )->from( TableName::PURCHASE_REQUESTS->table() )
+		$sql = static::query()->select( 'COUNT(*)' )->from( TableName::PURCHASES->table() )
 			->where( 'ip_address', '=', substr( $ip, 0, 45 ) )
+			->where( 'purchase_method', '=', 'manual' )
 			->where( 'status', '=', self::STATUS_PENDING );
 
 		return (int) static::$DB->get_var( $sql->build(), $sql->get_bindings() );
@@ -487,7 +653,8 @@ class PurchaseRequest extends DataStore {
 	 * @return int
 	 */
 	public static function count_pending() : int {
-		$sql = static::query()->select( 'COUNT(*)' )->from( TableName::PURCHASE_REQUESTS->table() )
+		$sql = static::query()->select( 'COUNT(*)' )->from( TableName::PURCHASES->table() )
+			->where( 'purchase_method', '=', 'manual' )
 			->where( 'status', '=', self::STATUS_PENDING );
 
 		return (int) static::$DB->get_var( $sql->build(), $sql->get_bindings() );
@@ -499,7 +666,9 @@ class PurchaseRequest extends DataStore {
 	 * @return array{pending: int, approved: int, rejected: int} A status with no requests counts 0.
 	 */
 	public static function count_by_status() : array {
-		$sql    = static::query()->select( 'status', 'COUNT(*) as total' )->from( TableName::PURCHASE_REQUESTS->table() )->group_by( 'status' );
+		$sql    = static::query()->select( 'status', 'COUNT(*) as total' )->from( TableName::PURCHASES->table() )
+			->where( 'purchase_method', '=', 'manual' )
+			->group_by( 'status' );
 		$counts = [ self::STATUS_PENDING => 0, self::STATUS_APPROVED => 0, self::STATUS_REJECTED => 0 ];
 
 		foreach ( static::$DB->get_results( $sql->build(), $sql->get_bindings() ) as $row ) {
@@ -524,7 +693,8 @@ class PurchaseRequest extends DataStore {
 	 */
 	public static function get_with_receipts_reviewed_before( DateTimeImmutable $before, int $limit = 100 ) : array {
 		$moment = $before->setTimezone( new DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' );
-		$sql    = static::query()->select( '*' )->from( TableName::PURCHASE_REQUESTS->table() )
+		$sql    = static::query()->select( '*' )->from( TableName::PURCHASES->table() )
+			->where( 'purchase_method', '=', 'manual' )
 			->where_in( 'status', [ self::STATUS_APPROVED, self::STATUS_REJECTED ] )
 			->where( 'receipt_file', '!=', '' )
 			->where_group(
@@ -554,7 +724,7 @@ class PurchaseRequest extends DataStore {
 			return [];
 		}
 
-		$sql = static::query()->select( 'receipt_file' )->from( TableName::PURCHASE_REQUESTS->table() )
+		$sql = static::query()->select( 'receipt_file' )->from( TableName::PURCHASES->table() )
 			->where_in( 'receipt_file', $files );
 
 		return array_values( array_map( 'strval', (array) static::$DB->get_col( $sql->build(), $sql->get_bindings() ) ) );
@@ -565,6 +735,10 @@ class PurchaseRequest extends DataStore {
 	| WRITERS
 	|---------
 	*/
+
+	public static function transactional( callable $work ) : mixed {
+		return static::$DB->transactional( $work );
+	}
 
 	/**
 	 * Delete the request and its notes.
@@ -581,9 +755,14 @@ class PurchaseRequest extends DataStore {
 			return false;
 		}
 
-		$table        = TableName::PURCHASE_REQUESTS->table();
+		if ( 'manual' !== $this->purchase_method ) {
+			throw new \LogicException( 'Only manual purchases can be deleted from the purchase request workflow.' );
+		}
+
+		$table        = TableName::PURCHASES->table();
 		$lock_query   = static::query()->select( 'id' )->from( $table )->where( 'id', '=', $this->id )->limit( 1 );
-		$delete_notes = static::query()->delete( TableName::PURCHASE_REQUEST_NOTES->table() )->where( 'request_id', '=', $this->id );
+		$delete_notes = static::query()->delete( TableName::PURCHASE_EVENTS->table() )
+			->where( 'purchase_id', '=', $this->id );
 		$delete_row   = static::query()->delete( $table )->where( 'id', '=', $this->id );
 
 		return (bool) static::$DB->transactional( function ( Database $db ) use ( $lock_query, $delete_notes, $delete_row ) {
@@ -615,10 +794,20 @@ class PurchaseRequest extends DataStore {
 	public function save() : bool {
 		return (bool) static::$DB->transactional( function ( Database $db ) {
 			$now   = new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) );
-			$table = TableName::PURCHASE_REQUESTS->table();
+			$table = TableName::PURCHASES->table();
 			$data  = [
+				'checkout_id'        => '' !== $this->checkout_id ? $this->checkout_id : null,
+				'legacy_request_id'  => $this->legacy_request_id ?: null,
+				'purchase_method'    => $this->purchase_method,
+				'provider_id'        => $this->provider_id,
+				'provider_reference' => '' !== $this->provider_reference ? $this->provider_reference : null,
 				'tier_id'           => $this->tier_id,
+				'app_id'            => $this->app_id ?: null,
+				'app_name'          => $this->app_name,
+				'tier_name'         => $this->tier_name,
 				'price'             => $this->price,
+				'amount_minor'      => $this->amount_minor,
+				'currency'          => '' !== $this->currency ? $this->currency : null,
 				'buyer_name'        => $this->buyer_name,
 				'buyer_email'       => $this->buyer_email,
 				'user_id'           => $this->user_id ?: null,
@@ -673,8 +862,18 @@ class PurchaseRequest extends DataStore {
 		$static = new static();
 
 		$static->id                = (int) ( $data['id'] ?? 0 );
+		$static->checkout_id       = (string) ( $data['checkout_id'] ?? '' );
+		$static->legacy_request_id = (int) ( $data['legacy_request_id'] ?? 0 );
+		$static->purchase_method   = (string) ( $data['purchase_method'] ?? 'manual' );
+		$static->provider_id       = (string) ( $data['provider_id'] ?? 'local' );
+		$static->provider_reference = (string) ( $data['provider_reference'] ?? '' );
 		$static->tier_id           = (int) ( $data['tier_id'] ?? 0 );
+		$static->app_id            = (int) ( $data['app_id'] ?? 0 );
+		$static->app_name          = (string) ( $data['app_name'] ?? '' );
+		$static->tier_name         = (string) ( $data['tier_name'] ?? '' );
 		$static->price             = (string) ( $data['price'] ?? '' );
+		$static->amount_minor      = isset( $data['amount_minor'] ) ? (int) $data['amount_minor'] : null;
+		$static->currency          = (string) ( $data['currency'] ?? '' );
 		$static->buyer_name        = (string) ( $data['buyer_name'] ?? '' );
 		$static->buyer_email       = (string) ( $data['buyer_email'] ?? '' );
 		$static->user_id           = (int) ( $data['user_id'] ?? 0 );

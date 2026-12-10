@@ -19,7 +19,7 @@ use SmartLicenseServer\Utils\DatePropertyAwareTrait;
 use SmartLicenseServer\Utils\SanitizeAwareTrait;
 
 /**
- * A reviewer's note on a purchase request.
+ * A compatibility view of a review-note event in the purchase ledger.
  *
  * Internal unless it was also emailed to the buyer (is_sent_to_buyer()).
  * A note is written once and never edited, so the timeline of a request
@@ -103,7 +103,13 @@ class PurchaseRequestNote extends DataStore {
 	 * @return static|null
 	 */
 	public static function get_by_id( int $id ) : ?static {
-		$data = $id > 0 ? static::fetch_by( 'id', $id, TableName::PURCHASE_REQUEST_NOTES->table() ) : null;
+		$data = $id > 0 ? static::fetch_by( 'id', $id, TableName::PURCHASE_EVENTS->table() ) : null;
+
+		return $data ? static::from_array( $data ) : null;
+	}
+
+	public static function get_by_legacy_id( int $id ) : ?static {
+		$data = $id > 0 ? static::fetch_by( 'legacy_note_id', $id, TableName::PURCHASE_EVENTS->table() ) : null;
 
 		return $data ? static::from_array( $data ) : null;
 	}
@@ -115,8 +121,9 @@ class PurchaseRequestNote extends DataStore {
 	 * @return static[]
 	 */
 	public static function get_for_request( int $request_id ) : array {
-		$sql = static::query()->select( '*' )->from( TableName::PURCHASE_REQUEST_NOTES->table() )
-			->where( 'request_id', '=', $request_id )
+		$sql = static::query()->select( '*' )->from( TableName::PURCHASE_EVENTS->table() )
+			->where( 'purchase_id', '=', $request_id )
+			->where( 'event_type', '=', 'review_note' )
 			->order_by( 'id', 'ASC' );
 
 		return array_map( [ static::class, 'from_array' ], static::$DB->get_results( $sql->build(), $sql->get_bindings() ) );
@@ -142,9 +149,10 @@ class PurchaseRequestNote extends DataStore {
 
 		$now    = new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) );
 		$result = static::$DB->insert(
-			TableName::PURCHASE_REQUEST_NOTES->table(),
+			TableName::PURCHASE_EVENTS->table(),
 			[
-				'request_id'    => $this->request_id,
+				'purchase_id'   => $this->request_id,
+				'event_type'    => 'review_note',
 				'author_id'     => $this->author_id ?: null,
 				'body'          => $this->body,
 				'sent_to_buyer' => $this->sent_to_buyer ? 1 : 0,
@@ -176,7 +184,7 @@ class PurchaseRequestNote extends DataStore {
 		$static = new static();
 
 		$static->id            = (int) ( $data['id'] ?? 0 );
-		$static->request_id    = (int) ( $data['request_id'] ?? 0 );
+		$static->request_id    = (int) ( $data['purchase_id'] ?? $data['request_id'] ?? 0 );
 		$static->author_id     = (int) ( $data['author_id'] ?? 0 );
 		$static->body          = (string) ( $data['body'] ?? '' );
 		$static->sent_to_buyer = (bool) ( $data['sent_to_buyer'] ?? false );

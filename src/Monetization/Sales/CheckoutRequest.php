@@ -17,7 +17,8 @@ use SmartLicenseServer\Monetization\PricingTier;
  * A buyer asking to buy a tier: what a checkout provider needs to start a sale.
  *
  * Built by the core's checkout route (CheckoutActions) once it has checked
- * the tier is for sale; passed to CheckoutProviderInterface::create_checkout().
+ * the tier is for sale; passed to a checkout provider's hosted or inline
+ * checkout method.
  */
 final class CheckoutRequest {
 
@@ -31,6 +32,9 @@ final class CheckoutRequest {
 	 * @param string            $licensee_name  The signed-in buyer's name; empty for a guest.
 	 * @param string            $success_url    Where to send the buyer after paying.
 	 * @param string            $cancel_url     Where to send the buyer when they give up.
+	 * @param string            $checkout_id   The core's opaque ledger ID; attach it to provider metadata and callbacks.
+	 * @param int               $user_id       Signed-in buyer ID, or 0 for a guest.
+	 * @param string            $price         The display price shown on the core checkout page.
 	 */
 	public function __construct(
 		public readonly PricingTier $tier,
@@ -39,6 +43,9 @@ final class CheckoutRequest {
 		public readonly string $licensee_email,
 		public readonly string $licensee_name,
 		public readonly string $success_url,
-		public readonly string $cancel_url
+		public readonly string $cancel_url,
+		public readonly string $checkout_id = '',
+		public readonly int $user_id = 0,
+		public readonly string $price = ''
 	) {}
 }

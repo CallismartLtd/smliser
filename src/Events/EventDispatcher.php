@@ -53,6 +53,8 @@ namespace SmartLicenseServer\Events;
 use Closure;
 use InvalidArgumentException;
 use RuntimeException;
+use SmartLicenseServer\Core\Container\Container;
+use SmartLicenseServer\Exceptions\EnvironmentBootstrapException;
 use Throwable;
 
 /**
@@ -74,15 +76,19 @@ class EventDispatcher {
 	/**
 	 * @return static
 	 */
-	public static function instance() : static {
+	public static function instance( ?Container $container = null ) : static {
 		if ( null === static::$instance ) {
-			static::$instance = new static();
+			if ( null === $container ) {
+				throw new EnvironmentBootstrapException( 'misconfiguration', 'The event dispatcher class must be called early with the DI container.' );
+			}
+
+			static::$instance = new static( $container );
 		}
 
 		return static::$instance;
 	}
 
-	private function __construct() {}
+	private function __construct( private Container $container ) {}
 
 	/*
 	|--------------------------------------------
@@ -154,7 +160,7 @@ class EventDispatcher {
 			);
 		}
 
-		$instance = new $subscriber();
+		$instance = $this->container->get( $subscriber );
 
 		foreach ( $subscriber::subscribed_events() as $event => $spec ) {
 			[ $method, $priority ] = is_array( $spec ) ? $spec : [ $spec, 10 ];
@@ -341,7 +347,7 @@ class EventDispatcher {
 			return;
 		}
 
-		( new $listener() )->handle( $event );
+		$this->container->get( $listener )->handle( $event );
 	}
 
 	/**

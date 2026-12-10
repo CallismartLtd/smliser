@@ -15,18 +15,21 @@
 $tones = [
 	'pending'  => 'neutral',
 	'approved' => 'success',
+	'fulfilled' => 'success',
 	'rejected' => 'failure',
+	'failed' => 'failure',
+	'refunded' => 'failure',
 ];
 ?>
-<p class="dash-lead"><?php smliser_esc_html_e( 'Purchases you paid for by transfer, and what became of them.' ); ?></p>
+<p class="dash-lead"><?php smliser_esc_html_e( 'Your checkout attempts and purchases.' ); ?></p>
 
 <?php if ( [] === $purchases ) : ?>
 	<div class="cell">
 		<h3><?php smliser_esc_html_e( 'No purchases yet' ); ?></h3>
 		<p>
 			<?php echo escHtml( $verified
-				? smliser__( 'When you buy a license and send your payment receipt, it appears here while it is reviewed.' )
-				: smliser__( 'When you buy a license and send your payment receipt, it appears here while it is reviewed. Verify your email address to see purchases made with it before you signed in.' ) ); ?>
+				? smliser__( 'Your purchases and checkout attempts appear here.' )
+				: smliser__( 'Your purchases and checkout attempts appear here. Verify your email address to see purchases made with it before you signed in.' ) ); ?>
 		</p>
 	</div>
 <?php else : ?>
@@ -35,7 +38,7 @@ $tones = [
 			<li class="record">
 				<div class="record-head">
 					<h3><?php echo escHtml( $purchase['product'] ); ?></h3>
-					<span class="badge" data-tone="<?php echo escAttr( $tones[ $purchase['status_key'] ] ?? 'neutral' ); ?>"><?php echo escHtml( 'pending' === $purchase['status_key'] ? smliser__( 'Awaiting review' ) : $purchase['status'] ); ?></span>
+					<span class="badge" data-tone="<?php echo escAttr( $tones[ $purchase['status_key'] ] ?? 'neutral' ); ?>"><?php echo escHtml( $purchase['status'] ); ?></span>
 				</div>
 
 				<dl class="record-facts">

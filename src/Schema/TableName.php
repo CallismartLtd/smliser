@@ -34,6 +34,8 @@ enum TableName : string {
 	case APP_DOWNLOAD_TOKENS      = 'app_download_tokens';
 	case MONETIZATION             = 'monetization';
 	case PRICING_TIERS            = 'pricing_tiers';
+	case PURCHASES                = 'purchases';
+	case PURCHASE_EVENTS          = 'purchase_events';
 	case PURCHASE_REQUESTS        = 'purchase_requests';
 	case PURCHASE_REQUEST_NOTES   = 'purchase_request_notes';
 	case BULK_MESSAGES            = 'bulk_messages';

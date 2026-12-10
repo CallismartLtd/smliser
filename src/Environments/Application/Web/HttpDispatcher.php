@@ -65,7 +65,6 @@ use SmartLicenseServer\HostedApps\ContentHandlers\RepositoryPages;
 use SmartLicenseServer\Monetization\ActionHandlers\CheckoutActions;
 use SmartLicenseServer\Monetization\ActionHandlers\PurchaseActions;
 use SmartLicenseServer\Monetization\Sales\SalesUrls;
-use SmartLicenseServer\Monetization\ContentHandlers\PurchasePages;
 use SmartLicenseServer\Monetization\Providers\LocalProvider;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\RESTAPI\RESTProviderInterface;
@@ -989,12 +988,16 @@ final class HttpDispatcher {
 
 		/*
 		|------------------------------------------------------------
-		| Purchase pages of tiers sold by manual payment (LocalProvider).
+		| Legacy manual purchase URLs, served by the shared checkout.
 		|------------------------------------------------------------
 		*/
 		$this->router->group( LocalProvider::PURCHASE_PATH,
 			function() {
-				$this->pages->get( '{tier_id:int}', [PurchasePages::class, 'purchase'] );
+				$this->pages->get(
+					'{tier_id:int}',
+					[CheckoutActions::class, 'unavailable_page'],
+					[ [CheckoutActions::class, 'redirect'] ]
+				);
 
 				$this->router->post(
 					pattern: '{tier_id:int}/submit',
@@ -1008,13 +1011,22 @@ final class HttpDispatcher {
 
 		/*
 		|------------------------------------------------------------------------
-		| Checkout of tiers sold by a hosted-checkout provider (CheckoutProviderInterface).
+		| Checkout of tiers sold through a checkout provider.
 		|------------------------------------------------------------------------
 		*/
 		$this->pages->get(
 			SalesUrls::CHECKOUT_PATH . '/{tier_id:int}',
 			[CheckoutActions::class, 'unavailable_page'],
 			[ [CheckoutActions::class, 'redirect'] ]
+		);
+		$this->router->group( SalesUrls::CHECKOUT_PATH,
+			function() {
+				$this->router->post(
+					pattern: '{tier_id:int}/submit',
+					handler: [PurchaseActions::class, 'submit']
+				);
+			},
+			middleware: [ CSRFMiddleware::class ]
 		);
 
 		/*

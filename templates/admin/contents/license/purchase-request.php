@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin purchase request review page.
+ * Admin purchase and manual-review detail page.
  *
  * @author Callistus Nwachukwu
  * @package Smliser\templates
@@ -13,6 +13,7 @@
  * @var string[] $receipt_pages URLs of a PDF receipt's page images; empty when not rendered.
  * @var int $receipt_retention Days a decided request's receipt is kept; 0 keeps it.
  * @var \SmartLicenseServer\Monetization\PurchaseRequestNote[] $notes Oldest first.
+ * @var \SmartLicenseServer\Monetization\PurchaseEvent[] $events Ledger events, oldest first.
  * @var array<int, string> $authors Reviewer names by user ID.
  * @var array{note: string, approve: string, reject: string, delete: string} $actions URLs the review forms post to.
  * @var \SmartLicenseServer\Core\Request $request
@@ -51,9 +52,10 @@ $args = $page_handler->get_menu_args( $request );
 		<div class="smliser-admin-view-page-wrapper">
 			<div class="smliser-admin-view-page-header">
 				<div class="smliser-admin-view-page-header-child">
-					<h2><?php smliser_esc_html_e( 'Request' ); ?></h2>
+					<h2><?php smliser_esc_html_e( 'Purchase' ); ?></h2>
 					<p><i class="ti ti-database"></i> <?php smliser_esc_html_e( 'Request ID:' ); ?> <?php echo escHtml( (string) $purchase->get_id() ); ?></p>
-					<p><i class="ti ti-circle-check"></i> <?php smliser_esc_html_e( 'Status:' ); ?> <?php echo escHtml( ucfirst( $purchase->get_status() ) ); ?></p>
+					<p><i class="ti ti-credit-card"></i> <?php echo escHtml( 'manual' === $purchase->get_purchase_method() ? smliser__( 'Manual payment' ) : smliser__( 'Provider checkout' ) ); ?></p>
+					<p><i class="ti ti-circle-check"></i> <?php smliser_esc_html_e( 'Status:' ); ?> <?php echo escHtml( $purchase::status_label( $purchase->get_status(), $purchase->get_purchase_method() ) ); ?></p>
 					<p><i class="ti ti-calendar"></i> <?php smliser_esc_html_e( 'Submitted:' ); ?> <?php echo escHtml( \smliser_format_datetime( $purchase->get_created_at(), null, 'N/A' ) ); ?></p>
 				</div>
 
@@ -66,9 +68,12 @@ $args = $page_handler->get_menu_args( $request );
 
 				<div class="smliser-admin-view-page-header-child">
 					<h2><?php smliser_esc_html_e( 'Bought' ); ?></h2>
-					<p><i class="ti ti-apps"></i> <?php echo escHtml( $app ? $app->get_name() : smliser__( 'Unknown app' ) ); ?></p>
-					<p><i class="ti ti-tag"></i> <?php echo escHtml( $tier ? $tier->get_name() : sprintf( smliser__( 'Deleted tier #%d' ), $purchase->get_tier_id() ) ); ?></p>
+					<p><i class="ti ti-apps"></i> <?php echo escHtml( $app ? $app->get_name() : ( $purchase->get_app_name() ?: smliser__( 'Unknown app' ) ) ); ?></p>
+					<p><i class="ti ti-tag"></i> <?php echo escHtml( $purchase->get_tier_name() ?: ( $tier ? $tier->get_name() : sprintf( smliser__( 'Deleted tier #%d' ), $purchase->get_tier_id() ) ) ); ?></p>
 					<p><i class="ti ti-cash"></i> <?php smliser_esc_html_e( 'Price shown:' ); ?> <?php echo escHtml( $purchase->get_price() ?: 'N/A' ); ?></p>
+					<?php if ( null !== $purchase->get_amount_minor() ) : ?>
+						<p><i class="ti ti-cash"></i> <?php smliser_esc_html_e( 'Verified amount (minor units):' ); ?> <?php echo escHtml( sprintf( '%s %d', $purchase->get_currency(), $purchase->get_amount_minor() ) ); ?></p>
+					<?php endif; ?>
 				</div>
 			</div>
 
@@ -77,18 +82,27 @@ $args = $page_handler->get_menu_args( $request );
 				<table class="widefat smliser-license-table">
 					<tbody>
 						<tr>
+							<th><?php smliser_esc_html_e( 'Provider' ); ?></th>
+							<td><?php echo escHtml( $purchase->get_provider_id() ); ?></td>
+						</tr>
+						<?php if ( '' !== $purchase->get_checkout_id() ) : ?>
+							<tr><th><?php smliser_esc_html_e( 'Checkout ID' ); ?></th><td><?php echo escHtml( $purchase->get_checkout_id() ); ?></td></tr>
+						<?php endif; ?>
+						<tr>
 							<th><?php smliser_esc_html_e( 'Payment reference' ); ?></th>
-							<td><?php echo escHtml( $purchase->get_payment_reference() ?: smliser__( 'None given' ) ); ?></td>
+							<td><?php echo escHtml( $purchase->get_provider_reference() ?: $purchase->get_payment_reference() ?: smliser__( 'None given' ) ); ?></td>
 						</tr>
-						<tr>
-							<th><?php smliser_esc_html_e( 'Buyer\'s note' ); ?></th>
-							<td><?php echo nl2br( escHtml( $purchase->get_note() ?: 'None' ) ); ?></td>
-						</tr>
-						<tr>
-							<th><?php smliser_esc_html_e( 'Submitted from' ); ?></th>
-							<td><?php echo escHtml( $purchase->get_ip_address() ?: 'N/A' ); ?></td>
-						</tr>
-						<?php if ( ! $purchase->is_pending() ) : ?>
+						<?php if ( 'manual' === $purchase->get_purchase_method() ) : ?>
+							<tr>
+								<th><?php smliser_esc_html_e( 'Buyer\'s note' ); ?></th>
+								<td><?php echo nl2br( escHtml( $purchase->get_note() ?: 'None' ) ); ?></td>
+							</tr>
+							<tr>
+								<th><?php smliser_esc_html_e( 'Submitted from' ); ?></th>
+								<td><?php echo escHtml( $purchase->get_ip_address() ?: 'N/A' ); ?></td>
+							</tr>
+						<?php endif; ?>
+						<?php if ( 'manual' === $purchase->get_purchase_method() && ! $purchase->is_pending() ) : ?>
 							<tr>
 								<th><?php smliser_esc_html_e( 'Reviewed' ); ?></th>
 								<td><?php echo escHtml( sprintf( smliser__( '%s on %s by %s' ), ucfirst( $purchase->get_status() ), \smliser_format_datetime( $purchase->get_reviewed_at(), null, 'N/A' ), $authors[ $purchase->get_reviewed_by() ] ?? 'Unknown' ) ); ?></td>
@@ -99,18 +113,19 @@ $args = $page_handler->get_menu_args( $request );
 									<td><?php echo nl2br( escHtml( $purchase->get_review_note() ) ); ?></td>
 								</tr>
 							<?php endif; ?>
-							<?php if ( $purchase->get_license_id() ) : ?>
-								<tr>
-									<th><?php smliser_esc_html_e( 'License' ); ?></th>
-									<td><a href="<?php echo escUrl( $urlmanager->admin_license_page_url( 'view', [ 'id' => $purchase->get_license_id() ] )->url() ); ?>"><?php smliser_esc_html_e( 'License #' ); ?><?php echo escHtml( (string) $purchase->get_license_id() ); ?></a></td>
-								</tr>
-							<?php endif; ?>
+						<?php endif; ?>
+						<?php if ( $purchase->get_license_id() ) : ?>
+							<tr>
+								<th><?php smliser_esc_html_e( 'License' ); ?></th>
+								<td><a href="<?php echo escUrl( $urlmanager->admin_license_page_url( 'view', [ 'id' => $purchase->get_license_id() ] )->url() ); ?>"><?php smliser_esc_html_e( 'License #' ); ?><?php echo escHtml( (string) $purchase->get_license_id() ); ?></a></td>
+							</tr>
 						<?php endif; ?>
 					</tbody>
 				</table>
 
-				<h3><?php smliser_esc_html_e( 'Receipt' ); ?></h3>
-				<?php if ( '' === $receipt_url && '' === $purchase->get_receipt_file() ) : ?>
+				<?php if ( 'manual' === $purchase->get_purchase_method() ) : ?>
+					<h3><?php smliser_esc_html_e( 'Receipt' ); ?></h3>
+					<?php if ( '' === $receipt_url && '' === $purchase->get_receipt_file() ) : ?>
 					<p class="smliser-review-help"><?php echo escHtml( sprintf( smliser__( 'The receipt (%s) was deleted after the receipt retention period. See the notes.' ), $purchase->get_receipt_name() ?: 'receipt' ) ); ?></p>
 				<?php elseif ( '' === $receipt_url ) : ?>
 					<p class="smliser-review-help"><?php smliser_esc_html_e( 'The receipt file is missing from storage.' ); ?></p>
@@ -131,6 +146,7 @@ $args = $page_handler->get_menu_args( $request );
 					</div>
 					<?php if ( ! $purchase->is_pending() && $receipt_retention > 0 && $purchase->get_reviewed_at() ) : ?>
 						<p class="smliser-review-help"><?php echo escHtml( sprintf( smliser__( 'Kept until about %s (%d days after the decision), then deleted automatically. The request stays.' ), \smliser_format_datetime( $purchase->get_reviewed_at()->modify( sprintf( '+%d days', $receipt_retention ) ) ), $receipt_retention ) ); ?></p>
+						<?php endif; ?>
 					<?php endif; ?>
 				<?php endif; ?>
 
@@ -166,6 +182,19 @@ $args = $page_handler->get_menu_args( $request );
 					</div>
 				<?php endif; ?>
 
+				<h3><?php smliser_esc_html_e( 'Purchase events' ); ?></h3>
+				<?php if ( [] === $events ) : ?>
+					<p class="smliser-review-help"><?php smliser_esc_html_e( 'No events have been recorded yet.' ); ?></p>
+				<?php else : ?>
+					<ol class="smliser-review-notes">
+						<?php foreach ( $events as $event ) : ?>
+							<li class="smliser-review-note">
+								<p class="smliser-review-note__meta"><strong><?php echo escHtml( $event->get_label() ); ?></strong> · <?php echo escHtml( $purchase::status_label( $event->get_status(), $purchase->get_purchase_method() ) ); ?> · <?php echo escHtml( \smliser_format_datetime( $event->get_created_at(), null, '' ) ); ?></p>
+							</li>
+						<?php endforeach; ?>
+					</ol>
+				<?php endif; ?>
+
 				<h3><?php smliser_esc_html_e( 'Notes' ); ?></h3>
 				<?php if ( [] === $notes ) : ?>
 					<p class="smliser-review-help"><?php smliser_esc_html_e( 'No notes yet.' ); ?></p>
@@ -198,6 +227,7 @@ $args = $page_handler->get_menu_args( $request );
 					<button type="submit" class="smliser-btn smliser-surface-btn"><i class="ti ti-note"></i> <?php smliser_esc_html_e( 'Add note' ); ?></button>
 				</form>
 
+				<?php if ( 'manual' === $purchase->get_purchase_method() ) : ?>
 				<h3><?php smliser_esc_html_e( 'Delete' ); ?></h3>
 				<p class="smliser-review-help">
 					<?php if ( $purchase->get_license_id() ) : ?>
@@ -212,6 +242,7 @@ $args = $page_handler->get_menu_args( $request );
 					<input type="hidden" name="request_id" value="<?php echo escAttr( (string) $purchase->get_id() ); ?>">
 					<button type="submit" class="smliser-btn smliser-btn-danger"><i class="ti ti-trash"></i> <?php smliser_esc_html_e( 'Delete request' ); ?></button>
 				</form>
+				<?php endif; ?>
 			</div>
 		</div>
 	<?php endif; ?>

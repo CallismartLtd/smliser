@@ -14,18 +14,36 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Added
 
+- A shared purchase ledger records provider checkout attempts and manual purchases for buyers, app owners and administrators.
+- Checkout providers can optionally use the themed checkout page for inline payments, collecting guest details and verifying browser callbacks server-side while existing hosted redirects continue to work.
+- Inline checkout providers can add their own translated fields to the shared buyer form.
+- New licenses issued after provider sales are emailed to the buyer using the License Issued template; delivery is queued and requires a running background worker.
+- Confirmed sales now share license delivery: emails include the license key, service ID, license document and temporary download links; suitably small locally stored app ZIPs are attached too.
+- The Flutterwave extension can sell one-time and recurring license tiers through an inline payment modal, with server-side transaction verification before issuing a license.
 - Installed themes and extensions can now be managed from their module cards, including automatic updates and securely saved premium marketplace credentials.
 - Administrators can independently hide an app from public repository pages and the public REST API (details and listings) without interrupting its release/update API.
 
 ### Fixed
 
+- Inline checkout and provider-configuration errors now use the active theme; a missing provider shows contact guidance instead of a misleading 404.
+- The Flutterwave checkout now reads its configuration from the core-generated JavaScript constant, so submitting the themed form opens the payment modal instead of reloading the page.
+- Successful Flutterwave callbacks now close the modal before server verification; the checkout shows progress and lets buyers retry verification without paying again.
 - Sale webhook retries remain deduplicated after a license has processed more than 20 distinct events.
 - The admin queue monitor now paginates queued and completed jobs, so older records beyond the first 25 can be reviewed.
 - Administrators can choose how many days of completed jobs to keep when manually purging the queue.
 
+### Changed
+
+- Manual-payment purchases now use the same themed `/checkout/<tier>` page as payment providers; existing `/purchase/<tier>` links continue to work.
+- Guest buyers can choose to create an account after a license is issued; they remain anonymous unless they follow the sign-up link and verify their email.
+
 ### Upgrade notes
 
+- Database version 0.2.11 migrates manual purchase requests and notes into the shared purchase ledger and imports provider-issued licenses. Back up the database before upgrading.
 - Database version 0.2.10 adds public-listing visibility controls to hosted apps. Existing apps remain listed on both surfaces after upgrading.
+- Flutterwave extension 1.1.0 adds inline checkout and requires its public key in **Admin → Settings → Monetization → Flutterwave**. Keep the existing secret key and webhook hash configured.
+- Flutterwave extension 1.1.1 fixes the post-payment verification flow; update the extension to apply the fix and refresh its checkout script.
+- Flutterwave extension 1.1.2 displays the service ID, temporary download buttons and optional account sign-up after payment verification.
 
 ## [0.6.1] - 2026-12-07
 

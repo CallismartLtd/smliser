@@ -241,9 +241,12 @@ class PurchaseRequestService {
 			return new Exception( 'receipt_not_saved', smliser__( 'Your receipt could not be saved. Please try again.' ), [ 'status' => 500 ] );
 		}
 
-		$request = ( new PurchaseRequest() )
+		$monetization = Monetization::get_by_id( $tier->get_monetization_id() );
+		$app          = $monetization?->get_app();
+		$request      = ( new PurchaseRequest() )
 			->set_tier_id( $tier->get_id() )
 			->set_price( (string) ( $tier->get_provider_data()['price'] ?? '' ) )
+			->set_tier_name( $tier->get_name() )
 			->set_buyer_name( $name )
 			->set_buyer_email( $email )
 			->set_user_id( $user?->get_id() ?? 0 )
@@ -253,8 +256,15 @@ class PurchaseRequestService {
 			->set_receipt( $subdir . '/' . basename( $stored ), $client_name, $mime )
 			->set_ip_address( $ip );
 
+		if ( $app instanceof AbstractHostedApp ) {
+			$request->set_app( $app->get_id(), $app->get_name() );
+		}
+
 		try {
-			$request->save();
+			PurchaseRequest::transactional( static function () use ( $request ) : void {
+				$request->save();
+				PurchaseEvent::record( $request, 'manual_submitted', PurchaseRequest::STATUS_PENDING );
+			} );
 		} catch ( \Throwable $e ) {
 			$this->fs->delete( $stored );
 
@@ -266,7 +276,7 @@ class PurchaseRequestService {
 
 		// Reviewers see a PDF as images of its pages, drawn by the worker (PdfRasterizer), which may have a renderer the web PHP lacks.
 		if ( 'application/pdf' === $mime ) {
-			$this->dispatch_job( RasterizeReceiptJob::class, [ 'request_id' => $request->get_id() ] );
+			$this->dispatch_job( RasterizeReceiptJob::class, [ 'request_id' => $request->get_id(), 'ledger_ids' => true ] );
 		}
 
 		return $request;
@@ -354,7 +364,10 @@ class PurchaseRequestService {
 		$request->set_review( PurchaseRequest::STATUS_APPROVED, $reviewer_id, $message, (int) $license->get_id() );
 
 		try {
-			$request->save();
+			PurchaseRequest::transactional( static function () use ( $request, $reviewer_id ) : void {
+				$request->save();
+				PurchaseEvent::record( $request, 'manual_approved', PurchaseRequest::STATUS_APPROVED, author_id: $reviewer_id );
+			} );
 		} catch ( \Throwable $e ) {
 			return new Exception( 'request_not_saved', sprintf( smliser__( 'License #%d was issued, but the request could not be marked approved. Please try again.' ), $license->get_id() ), [ 'status' => 500 ] );
 		}
@@ -384,7 +397,10 @@ class PurchaseRequestService {
 		$request->set_review( PurchaseRequest::STATUS_REJECTED, $reviewer_id, $reason );
 
 		try {
-			$request->save();
+			PurchaseRequest::transactional( static function () use ( $request, $reviewer_id ) : void {
+				$request->save();
+				PurchaseEvent::record( $request, 'manual_rejected', PurchaseRequest::STATUS_REJECTED, author_id: $reviewer_id );
+			} );
 		} catch ( \Throwable $e ) {
 			return new Exception( 'request_not_saved', smliser__( 'The request could not be rejected. Please try again.' ), [ 'status' => 500 ] );
 		}
@@ -429,8 +445,8 @@ class PurchaseRequestService {
 
 		return sprintf(
 			'%s — %s',
-			$app ? $app->get_name() : 'Unknown app',
-			$tier ? $tier->get_name() : sprintf( 'deleted tier #%d', $request->get_tier_id() )
+			$request->get_app_name() ?: ( $app ? $app->get_name() : smliser__( 'Unknown app' ) ),
+			$request->get_tier_name() ?: ( $tier ? $tier->get_name() : sprintf( /* translators: %d: pricing tier ID. */ smliser__( 'Deleted tier #%d' ), $request->get_tier_id() ) )
 		);
 	}
 
@@ -445,7 +461,7 @@ class PurchaseRequestService {
 	protected function email( PurchaseRequest $request, string $event, array $extra = [] ) : void {
 		$this->dispatch_job(
 			PurchaseRequestEmailJob::class,
-			array_merge( [ 'request_id' => $request->get_id(), 'event' => $event ], $extra )
+			array_merge( [ 'request_id' => $request->get_id(), 'event' => $event, 'ledger_ids' => true ], $extra )
 		);
 	}
 

@@ -100,6 +100,17 @@ if ( '' !== $unavailable ) {
 		<p><?php smliser_esc_html_e( 'Continue to payment. If you have an earlier payment in progress, contact the seller before trying again.' ); ?></p>
 		<form method="post" action="<?php echo escUrl( $start_url ); ?>" data-checkout-recovery-start>
 			<input type="hidden" name="_token" value="<?php echo escAttr( $start_token ); ?>">
+			<?php if ( ! empty( $collect_hosted_buyer ) ) : ?>
+				<label class="field">
+					<span class="field-label"><?php smliser_esc_html_e( 'Name on the license' ); ?></span>
+					<input type="text" name="buyer_name" autocomplete="name" maxlength="191" required>
+				</label>
+				<label class="field">
+					<span class="field-label"><?php smliser_esc_html_e( 'Email address' ); ?></span>
+					<input type="email" name="buyer_email" autocomplete="email" maxlength="254" required>
+					<span class="field-hint"><?php smliser_esc_html_e( 'The license is sent here.' ); ?></span>
+				</label>
+			<?php endif; ?>
 			<button type="submit" class="btn btn-accent btn-block"><?php smliser_esc_html_e( 'Continue' ); ?></button>
 		</form>
 		<?php endif; ?>

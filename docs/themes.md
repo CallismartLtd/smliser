@@ -102,6 +102,7 @@ do not remove it.
 | `$this->head()` | Prints the title, meta, favicon, styles and head scripts. Call it in `<head>` of `layout.php`. |
 | `$this->footer()` | Prints footer scripts. Call it before `</body>`. |
 | `$this->partial( 'repository.cards', [ 'apps' => $apps ] )` | Includes `partials/repository/cards.php` from the chain. `has_partial()` checks first. |
+| `$this->slot( 'repository.app.after-summary', [ 'app_name' => $app_name ] )` | Prints registered extension content at an explicitly declared slot; see [Page slots](extensions.md#page-slots). The name shown is an example, not a built-in slot. |
 | `$this->enqueue_style( 'style', 'css/acme.css' )`, `enqueue_script( 'script', 'js/acme.js', [ 'i18n' ] )` | Your theme's assets, by path under `assets/`. Call before `head()`. |
 | `$this->asset_url( 'img/logo.svg' )` | URL of a theme asset (from the chain). |
 | `$this->url( '/path' )`, `$this->urls()` | Site URLs; the URL manager (repository, client dashboard, login URLs). |

@@ -69,6 +69,7 @@ use SmartLicenseServer\SettingsAPI\Providers\SettingsStorageInterface;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateDiscovery;
 use SmartLicenseServer\Templates\TemplateLocator;
+use SmartLicenseServer\Templates\SlotManager;
 use SmartLicenseServer\Utils\MDParser;
 use SmartLicenseServer\I18n\TextDomain;
 
@@ -191,8 +192,12 @@ abstract class Environment {
 		);
 
 		$this->container->singleton(
+			SlotManager::class
+		);
+
+		$this->container->singleton(
 			TemplateLocator::class,
-			fn () : TemplateLocator => new TemplateLocator()
+			fn ( Container $c ) : TemplateLocator => new TemplateLocator( $c->get( SlotManager::class ) )
 		);
 
 		$this->container->singleton(

@@ -104,6 +104,7 @@ final class CheckoutActionsTest extends TestCase {
 			'provider_name' => 'Provider',
 			'start_url' => 'https://example.test/checkout/1/start',
 			'start_token' => 'token"><invalid',
+			'collect_hosted_buyer' => true,
 		];
 
 		ob_start();
@@ -115,6 +116,8 @@ final class CheckoutActionsTest extends TestCase {
 
 		$this->assertStringContainsString( 'method="post" action="https://example.test/checkout/1/start"', $html );
 		$this->assertStringContainsString( 'name="_token" value="token&quot;&gt;&lt;invalid"', $html );
+		$this->assertStringContainsString( 'name="buyer_name"', $html );
+		$this->assertStringContainsString( 'name="buyer_email"', $html );
 		$this->assertStringNotContainsString( 'data-smliser-inline-checkout', $html );
 	}
 

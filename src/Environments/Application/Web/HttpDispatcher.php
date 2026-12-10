@@ -441,6 +441,16 @@ final class HttpDispatcher {
 					);
 
 					$this->router->post(
+						pattern: 'purchase-request-provider-confirm',
+						handler: [PurchaseReview::class, 'handle_provider_confirm']
+					);
+
+					$this->router->post(
+						pattern: 'purchase-request-provider-attest',
+						handler: [PurchaseReview::class, 'handle_provider_attest']
+					);
+
+					$this->router->post(
 						pattern: 'purchase-request-reject',
 						handler: [PurchaseReview::class, 'handle_reject']
 					);
@@ -1047,6 +1057,10 @@ final class HttpDispatcher {
 				$this->router->post(
 					pattern: '{tier_id:int}/verify',
 					handler: [HostedCheckoutActions::class, 'verify']
+				);
+				$this->router->post(
+					pattern: '{tier_id:int}/buyer-details',
+					handler: [CheckoutActions::class, 'save_buyer_details']
 				);
 				$this->router->post(
 					pattern: '{tier_id:int}/submit',

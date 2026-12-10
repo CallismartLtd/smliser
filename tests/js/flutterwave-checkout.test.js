@@ -60,6 +60,7 @@ const document = {
 const checkoutConfig = {
 	public_key: 'FLWPUBK_TEST',
 	callback_url: 'https://example.test/flutterwave/checkout/complete',
+	buyer_details_url: 'https://example.test/checkout/42/buyer-details',
 	csrf_token: 'csrf-token',
 	failure_message: 'Checkout failed.',
 	tx_ref: 'smliser-reference',
@@ -76,6 +77,8 @@ let providerClosed = false;
 const requests = [];
 let finishFirstRequest;
 const firstRequest = new Promise( resolve => { finishFirstRequest = resolve; } );
+let finishBuyerDetails;
+const buyerDetailsRequest = new Promise( resolve => { finishBuyerDetails = resolve; } );
 const replies = [
 	{ ok: false, body: { success: false, message: 'Flutterwave has not finalized this transaction.' } },
 	{
@@ -117,8 +120,12 @@ class SmliserModal {
 }
 const fetch = async (url, options) => {
 	requests.push( { url, options } );
+	if (url === checkoutConfig.buyer_details_url) {
+		await buyerDetailsRequest;
+		return { ok: true, json: async () => ({ success: true }) };
+	}
 	const reply = replies.shift();
-	if ( requests.length === 1 ) await firstRequest;
+	if ( requests.length === 2 ) await firstRequest;
 	return { ok: reply.ok, json: async () => reply.body };
 };
 const context = vm.createContext( { window, document, fetch, AbortController, SmliserModal, URL, localStorage } );
@@ -139,23 +146,36 @@ assert.equal(typeof formListeners.submit, 'function', 'checkout handler is attac
 assert.equal(typeof verificationListeners.click, 'function', 'verification retry handler is attached');
 
 let defaultPrevented = false;
-formListeners.submit( { preventDefault: () => { defaultPrevented = true; } } );
-
-assert.equal(defaultPrevented, true, 'native GET form submission is prevented');
-assert.equal(openedConfig.public_key, 'FLWPUBK_TEST');
-assert.equal(openedConfig.customer.email, 'buyer@example.com');
-assert.equal(openedConfig.customer.name, 'Ada Buyer');
-assert.equal(typeof openedConfig.callback, 'function');
-assert.deepEqual(JSON.parse(saved.get('smliser-checkout:42')).payment, {
-	tx_ref: 'smliser-reference',
-	checkout_id: checkoutConfig.checkout_id,
-}, 'checkout is recoverable even before the provider callback');
 (async () => {
+	const submit = formListeners.submit( { preventDefault: () => { defaultPrevented = true; } } );
+	await formListeners.submit( { preventDefault() {} } );
+	assert.equal(defaultPrevented, true, 'native GET form submission is prevented');
+	assert.equal(button.disabled, true);
+	assert.equal(requests.length, 1, 'a repeated submission cannot start another checkout');
+	assert.equal(requests[0].url, checkoutConfig.buyer_details_url);
+	assert.equal(requests[0].options.headers['X-CSRF-Token'], checkoutConfig.csrf_token);
+	assert.deepEqual(JSON.parse(requests[0].options.body), {
+		checkout_id: checkoutConfig.checkout_id,
+		licensee_email: 'buyer@example.com',
+		licensee_name: 'Ada Buyer',
+	});
+	assert.equal(openedConfig, undefined, 'buyer details are saved before the provider opens');
+	finishBuyerDetails();
+	await submit;
+	assert.equal(openedConfig.public_key, 'FLWPUBK_TEST');
+	assert.equal(openedConfig.customer.email, 'buyer@example.com');
+	assert.equal(openedConfig.customer.name, 'Ada Buyer');
+	assert.equal(typeof openedConfig.callback, 'function');
+	assert.deepEqual(JSON.parse(saved.get('smliser-checkout:42')).payment, {
+		tx_ref: 'smliser-reference',
+		checkout_id: checkoutConfig.checkout_id,
+	}, 'checkout is recoverable even before the provider callback');
+
 	openedConfig.onclose(true);
 	await new Promise( ( resolve ) => setImmediate( resolve ) );
 	assert.equal(button.disabled, true, 'closing the provider does not prove that no payment occurred');
-	assert.equal(requests.length, 1, 'closing the payment modal checks the existing reference');
-	assert.deepEqual(JSON.parse(requests[0].options.body), {
+	assert.equal(requests.length, 2, 'closing the payment modal checks the existing reference');
+	assert.deepEqual(JSON.parse(requests[1].options.body), {
 		tx_ref: 'smliser-reference',
 		checkout_id: checkoutConfig.checkout_id,
 	});
@@ -167,15 +187,15 @@ assert.deepEqual(JSON.parse(saved.get('smliser-checkout:42')).payment, {
 	await new Promise( ( resolve ) => setImmediate( resolve ) );
 
 	assert.equal(providerClosed, true, 'the provider modal closes before showing the result');
-	assert.equal(requests.length, 2, 'payment callback starts server verification');
-	assert.equal(requests[1].url, checkoutConfig.callback_url);
-	assert.equal(requests[1].options.headers['X-CSRF-Token'], checkoutConfig.csrf_token);
-	assert.deepEqual(JSON.parse(requests[1].options.body), {
+	assert.equal(requests.length, 3, 'payment callback starts server verification');
+	assert.equal(requests[2].url, checkoutConfig.callback_url);
+	assert.equal(requests[2].options.headers['X-CSRF-Token'], checkoutConfig.csrf_token);
+	assert.deepEqual(JSON.parse(requests[2].options.body), {
 		transaction_id: 123,
 		tx_ref: 'smliser-reference',
 		checkout_id: checkoutConfig.checkout_id,
 	});
-	assert.deepEqual(JSON.parse(saved.get('smliser-checkout:42')).payment, JSON.parse(requests[1].options.body), 'callback survives a reload');
+	assert.deepEqual(JSON.parse(saved.get('smliser-checkout:42')).payment, JSON.parse(requests[2].options.body), 'callback survives a reload');
 	assert.equal(verifyButton.hidden, false, 'a failed result modal can be retried');
 	assert.equal(button.disabled, true, 'the buyer cannot accidentally start a duplicate payment');
 	assert.equal(helperCalls.length, 1, 'confirmed delivery is passed to the shared helper');
@@ -184,7 +204,7 @@ assert.deepEqual(JSON.parse(saved.get('smliser-checkout:42')).payment, {
 	verificationListeners.click();
 	await new Promise( ( resolve ) => setImmediate( resolve ) );
 
-	assert.equal(requests.length, 3, 'retry resubmits verification, not payment');
+	assert.equal(requests.length, 4, 'retry resubmits verification, not payment');
 	assert.equal(helperCalls.length, 2);
 	assert.equal(helperCalls[0].result, elements.result);
 	assert.equal(helperCalls[0].body.success, true);

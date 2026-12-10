@@ -127,6 +127,63 @@ class CheckoutActions {
 	}
 
 	/**
+	 * Persist inline-checkout buyer details before the payment provider opens.
+	 * Guest checkouts are authorized by the browser binding recorded at start.
+	 */
+	public function save_buyer_details( Request $request ) : Response {
+		$tier_id = (int) $request->route_param( 'tier_id', 0 );
+		$checkout_id = $request->json( 'checkout_id' );
+		$name = $request->json( 'licensee_name' );
+		$email = $request->json( 'licensee_email' );
+		$failure = smliser__( 'The checkout details could not be saved. Please try again.' );
+
+		if ( ! is_string( $checkout_id ) || 1 !== preg_match( '/^[a-f0-9]{32}$/', $checkout_id )
+			|| ! is_string( $name ) || ! is_string( $email ) ) {
+			return Response::json( [ 'success' => false, 'message' => $failure ], 400 );
+		}
+
+		$name = trim( $name );
+		$email = trim( $email );
+		if ( '' === $name || strlen( $name ) > 191 || strlen( $email ) > 254
+			|| false === filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+			return Response::json( [ 'success' => false, 'message' => $failure ], 422 );
+		}
+
+		try {
+			$purchase = Purchase::get_by_checkout_id( $checkout_id );
+			$tier = PricingTier::get_by_id( $tier_id );
+			$provider = $purchase ? $this->providers->get_provider( $purchase->get_provider_id() ) : null;
+			if ( ! $purchase || $purchase->get_tier_id() !== $tier_id
+				|| ! $tier || $purchase->get_provider_id() !== $tier->get_provider_id()
+				|| 'provider' !== $purchase->get_purchase_method()
+				|| ! $provider instanceof InlineCheckoutProviderInterface ) {
+				return Response::json( [ 'success' => false, 'message' => $failure ], 404 );
+			}
+
+			$browser_hash = hash( 'sha256', $this->csrf->token( 'checkout-browser' ) );
+			$principal = $this->guard->get_principal();
+			$user = $principal?->get_actor();
+			if ( $purchase->get_user_id() > 0 ) {
+				if ( ! $user instanceof User || $user->get_id() !== $purchase->get_user_id()
+					|| 0 !== strcasecmp( $purchase->get_buyer_email(), $email ) ) {
+					return Response::json( [ 'success' => false, 'message' => $failure ], 404 );
+				}
+			} elseif ( ! $purchase->is_bound_to_browser( $browser_hash ) ) {
+				return Response::json( [ 'success' => false, 'message' => $failure ], 404 );
+			}
+
+			$updated = $this->purchases->update_buyer_details( $purchase, $browser_hash, $name, $email );
+			if ( $updated instanceof Exception ) {
+				return Response::json( [ 'success' => false, 'message' => $failure ], $this->provider_error_status( $updated, 500 ) );
+			}
+		} catch ( \Throwable $e ) {
+			return Response::json( [ 'success' => false, 'message' => $failure ], 500 );
+		}
+
+		return Response::json( [ 'success' => true ] );
+	}
+
+	/**
 	 * Start the checkout of the tier in the URL.
 	 *
 	 * @param Request $request
@@ -247,6 +304,7 @@ class CheckoutActions {
 			$data['start_token'] = $this->csrf->token();
 			$data['recovery_tier'] = $tier->get_id();
 			$data['checkout_blocked'] = $blocked;
+			$data['collect_hosted_buyer'] = ! $user && ! $provider instanceof InlineCheckoutProviderInterface;
 			if ( $provider instanceof RecoverableHostedCheckoutProviderInterface && ! $provider instanceof InlineCheckoutProviderInterface ) {
 				$checkout_id = $request->query( 'checkout_id' );
 				try {
@@ -293,6 +351,18 @@ class CheckoutActions {
 				->add_style( 'modal' )
 				->add_script( 'checkout-result', $this->urlmanager->assets_url( 'js/checkout-result.js' ), [ 'modal' ] )
 				->add_script( 'checkout-recovery', $this->urlmanager->assets_url( 'js/checkout-recovery.js' ), [ 'checkout-result' ] );
+		}
+
+		if ( ! $user && ! $provider instanceof InlineCheckoutProviderInterface ) {
+			$name = $request->post( 'buyer_name' );
+			$email = $request->post( 'buyer_email' );
+			if ( ! is_string( $name ) || ! is_string( $email )
+				|| '' === trim( $name ) || strlen( trim( $name ) ) > 191
+				|| strlen( trim( $email ) ) > 254 || false === filter_var( trim( $email ), FILTER_VALIDATE_EMAIL ) ) {
+				return $this->failure( smliser__( 'The checkout details could not be saved. Please try again.' ), 422, $data );
+			}
+			$data['buyer_name'] = trim( $name );
+			$data['buyer_email'] = trim( $email );
 		}
 
 		$checkout_id = bin2hex( random_bytes( 16 ) );

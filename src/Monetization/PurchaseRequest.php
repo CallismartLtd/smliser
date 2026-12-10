@@ -465,6 +465,23 @@ class PurchaseRequest extends DataStore {
 		return 'manual' === $this->purchase_method && self::STATUS_PENDING === $this->status;
 	}
 
+	/**
+	 * Whether an administrator may confirm this provider checkout.
+	 */
+	public function can_confirm_provider_payment() : bool {
+		return 'provider' === $this->purchase_method
+			&& '' !== $this->checkout_id
+			&& 0 === $this->license_id
+			&& in_array( $this->status, [
+				self::STATUS_STARTED,
+				self::STATUS_PENDING,
+				self::STATUS_PROCESSING,
+				self::STATUS_FAILED,
+				self::STATUS_CANCELLED,
+				self::STATUS_EXPIRED,
+			], true );
+	}
+
 	public function get_review_note() : string {
 		return $this->review_note;
 	}
@@ -795,7 +812,7 @@ class PurchaseRequest extends DataStore {
 					throw new DatabaseException( 'delete_failed', $db->get_last_error() );
 				}
 				$reference_query = static::query()->select( 'body' )->from( TableName::PURCHASE_EVENTS->table() )
-					->where( 'purchase_id', '=', $this->id )->where( 'event_type', '=', 'checkout_provider_reference' );
+					->where( 'purchase_id', '=', $this->id )->where_in( 'event_type', [ 'checkout_provider_reference', 'sale_reference' ] );
 				$reference_rows = $db->get_results( $reference_query->build(), $reference_query->get_bindings() );
 				if ( $db->get_last_error() ) {
 					throw new DatabaseException( 'delete_failed', $db->get_last_error() );
@@ -851,11 +868,12 @@ class PurchaseRequest extends DataStore {
 
 			if ( 'provider' === $current['purchase_method'] ) {
 				$provider = (string) $current['provider_id'];
+				$license_id = (int) ( $current['license_id'] ?? 0 );
 				PurchaseDeletion::record( $provider, 'checkout', (string) ( $current['checkout_id'] ?? '' ) );
-				PurchaseDeletion::record( $provider, 'reference', (string) ( $current['provider_reference'] ?? '' ) );
+				PurchaseDeletion::record( $provider, 'reference', (string) ( $current['provider_reference'] ?? '' ), $license_id );
 				foreach ( $checkout_references as $reference ) {
 					if ( $reference !== (string) ( $current['provider_reference'] ?? '' ) ) {
-						PurchaseDeletion::record( $provider, 'reference', $reference );
+						PurchaseDeletion::record( $provider, 'reference', $reference, $license_id );
 					}
 				}
 				foreach ( $event_ids as $event ) {

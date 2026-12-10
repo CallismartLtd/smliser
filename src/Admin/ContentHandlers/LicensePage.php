@@ -22,7 +22,13 @@ use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\Monetization;
+use SmartLicenseServer\Monetization\MonetizationRegistry;
+use SmartLicenseServer\Monetization\Providers\AdminPurchaseAttestationInterface;
+use SmartLicenseServer\Monetization\Providers\AdminPurchaseVerificationInterface;
+use SmartLicenseServer\Monetization\Providers\InlineCheckoutProviderInterface;
+use SmartLicenseServer\Monetization\Providers\RecoverableHostedCheckoutProviderInterface;
 use SmartLicenseServer\Monetization\PurchaseDeletion;
+use SmartLicenseServer\Monetization\Purchase;
 use SmartLicenseServer\Monetization\PurchaseRequest;
 use SmartLicenseServer\Monetization\PurchaseEvent;
 use SmartLicenseServer\Monetization\PurchaseRequestNote;
@@ -314,6 +320,9 @@ class LicensePage implements AdminPageInterface {
 	public function purchase_request_page( Request $request ) : void {
 		$request_id = (int) $request->get( 'id', 0 );
 		$purchase   = PurchaseRequest::get_by_id( $request_id );
+		$provider_purchase = $purchase && 'provider' === $purchase->get_purchase_method()
+			? Purchase::get_by_id( $request_id )
+			: null;
 		$tier       = $purchase?->get_tier();
 		$app        = $tier ? Monetization::get_by_id( $tier->get_monetization_id() )?->get_app() : null;
 		$receipt    = $purchase ? $this->purchase_requests->get_receipt_path( $purchase ) : null;
@@ -345,9 +354,35 @@ class LicensePage implements AdminPageInterface {
 		}
 
 		// The review forms post to PurchaseReview through page-forms.js.
+		$provider = $purchase && 'provider' === $purchase->get_purchase_method()
+			? MonetizationRegistry::instance()->get_provider( $purchase->get_provider_id() )
+			: null;
+		$can_provider_verify = false;
+		if ( $provider_purchase && $provider_purchase->can_confirm_provider_payment() ) {
+			$can_provider_verify = $provider instanceof AdminPurchaseVerificationInterface;
+			if ( ! $can_provider_verify && $provider instanceof RecoverableHostedCheckoutProviderInterface
+				&& ! $provider instanceof InlineCheckoutProviderInterface
+				&& '' !== $provider_purchase->get_provider_reference() ) {
+				try {
+					$can_provider_verify = null !== $provider_purchase->hosted_checkout_expected_payment();
+				} catch ( \Throwable $e ) {
+					$can_provider_verify = false;
+				}
+			}
+		}
+		$can_provider_attest = false;
+		if ( $provider_purchase && $provider_purchase->can_confirm_provider_payment() && $provider instanceof AdminPurchaseAttestationInterface ) {
+			try {
+				$can_provider_attest = $provider->can_attest_admin_purchase( $provider_purchase );
+			} catch ( \Throwable $e ) {
+				$can_provider_attest = false;
+			}
+		}
 		$actions = [
 			'note'    => $this->urlmanager->admin_url( 'admin/json/purchase-request-note' )->url(),
 			'approve' => $this->urlmanager->admin_url( 'admin/json/purchase-request-approve' )->url(),
+			'provider_confirm' => $this->urlmanager->admin_url( 'admin/json/purchase-request-provider-confirm' )->url(),
+			'provider_attest' => $this->urlmanager->admin_url( 'admin/json/purchase-request-provider-attest' )->url(),
 			'reject'  => $this->urlmanager->admin_url( 'admin/json/purchase-request-reject' )->url(),
 			'status'  => $this->urlmanager->admin_url( 'admin/json/purchase-request-status' )->url(),
 			'delete'  => $this->urlmanager->admin_url( 'admin/json/purchase-request-delete' )->url(),
@@ -355,7 +390,7 @@ class LicensePage implements AdminPageInterface {
 
 		$page_handler = $this;
 		$urlmanager   = $this->urlmanager;
-		$vars         = compact( 'request', 'request_id', 'purchase', 'tier', 'app', 'receipt_url', 'receipt_size', 'receipt_pages', 'receipt_retention', 'notes', 'events', 'authors', 'actions', 'page_handler', 'urlmanager' );
+		$vars         = compact( 'request', 'request_id', 'purchase', 'tier', 'app', 'receipt_url', 'receipt_size', 'receipt_pages', 'receipt_retention', 'notes', 'events', 'authors', 'actions', 'can_provider_verify', 'can_provider_attest', 'page_handler', 'urlmanager' );
 
 		$this->locator->render( 'admin.contents.license.purchase-request', $vars );
 	}

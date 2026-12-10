@@ -9,10 +9,12 @@ namespace SmartLicenseServer\Monetization\Sales;
 
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Exceptions\Exception;
+use SmartLicenseServer\Exceptions\DatabaseException;
 use SmartLicenseServer\Exceptions\StorageException;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\HostedApps\Storage\AppStorage;
 use SmartLicenseServer\Monetization\License;
+use SmartLicenseServer\Monetization\Purchase;
 use SmartLicenseServer\Security\Actors\User;
 
 /**
@@ -48,6 +50,13 @@ final class LicenseDelivery {
 	 * }|Exception
 	 */
 	public function prepare( License $license ) : array|Exception {
+		try {
+			if ( ! Purchase::license_buyer_matches( $license ) ) {
+				return new Exception( 'license_delivery_mismatch', smliser__( 'The license delivery email does not match this purchase.' ), [ 'status' => 409 ] );
+			}
+		} catch ( DatabaseException $e ) {
+			return new Exception( 'license_delivery_mismatch', smliser__( 'The license delivery email does not match this purchase.' ), [ 'status' => 500 ] );
+		}
 		$app = $license->get_app();
 
 		if ( ! $app instanceof AbstractHostedApp ) {

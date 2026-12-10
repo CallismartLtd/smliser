@@ -17,11 +17,17 @@ use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Exceptions\DatabaseException;
 use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\Monetization\Monetization;
+use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Monetization\Purchase;
 use SmartLicenseServer\Monetization\PurchaseDeletion;
 use SmartLicenseServer\Monetization\PurchaseEvent;
 use SmartLicenseServer\Monetization\PurchaseRequest;
 use SmartLicenseServer\Monetization\PurchaseRequestService;
+use SmartLicenseServer\Monetization\Providers\AdminPurchaseAttestationInterface;
+use SmartLicenseServer\Monetization\Providers\AdminPurchaseVerificationInterface;
+use SmartLicenseServer\Monetization\Providers\InlineCheckoutProviderInterface;
+use SmartLicenseServer\Monetization\Providers\RecoverableHostedCheckoutProviderInterface;
+use SmartLicenseServer\Monetization\Sales\SaleEvent;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\SecurityLogger;
 use SmartLicenseServer\Security\SecurityAwareTrait;
@@ -31,6 +37,8 @@ use SmartLicenseServer\Security\SecurityAwareTrait;
  *
  *   POST <admin>/admin/json/purchase-request-note     Add a note (field "note"; "notify_buyer" to email it).
  *   POST <admin>/admin/json/purchase-request-approve  Issue the license (optional field "message").
+ *   POST <admin>/admin/json/purchase-request-provider-confirm  Verify provider payment and issue the license.
+ *   POST <admin>/admin/json/purchase-request-provider-attest   Attest to payment and issue the license (field "evidence").
  *   POST <admin>/admin/json/purchase-request-reject   Reject it (field "reason").
  *   POST <admin>/admin/json/purchase-request-status   Change an unfinished provider record's local state.
  *   POST <admin>/admin/json/purchase-request-delete   Delete purchases ("request_id" or "ids[]").
@@ -86,6 +94,112 @@ class PurchaseReview {
 				? $license
 				: sprintf( smliser__( 'Approved. License #%d was issued and is being emailed to %s.' ), $license->get_id(), $purchase->get_buyer_email() );
 		} );
+	}
+
+	/**
+	 * Confirm a provider payment after authoritative server-side verification.
+	 */
+	public function handle_provider_confirm( Request $request ) : Response {
+		return $this->run( $request, function ( PurchaseRequest $purchase, int $reviewer ) {
+			$verified = $this->verify_provider_payment( $purchase );
+			if ( $verified instanceof Exception ) {
+				return $verified;
+			}
+			$license = $this->requests->confirm_provider_purchase( $purchase, $reviewer, $verified );
+			return $license instanceof Exception
+				? $license
+				: sprintf( smliser__( 'Payment verified with the provider. License #%d was issued and is being emailed to %s.' ), $license->get_id(), $purchase->get_buyer_email() );
+		} );
+	}
+
+	/**
+	 * Issue a license after the reviewer independently attests to payment.
+	 */
+	public function handle_provider_attest( Request $request ) : Response {
+		return $this->run( $request, function ( PurchaseRequest $purchase, int $reviewer ) use ( $request ) {
+			$current = Purchase::get_by_id( $purchase->get_id() );
+			if ( null === $current || ! $current->can_confirm_provider_payment() ) {
+				return new Exception( 'purchase_not_confirmable', smliser__( 'This provider purchase cannot be confirmed here.' ), [ 'status' => 409 ] );
+			}
+
+			$evidence = $request->get( 'evidence' );
+			if ( ! is_string( $evidence ) || strlen( trim( $evidence ) ) < 12 || strlen( $evidence ) > 2000 ) {
+				return new Exception( 'payment_attestation_required', smliser__( 'Describe how you confirmed this payment (at least 12 characters).' ), [ 'status' => 400, 'field_id' => 'evidence' ] );
+			}
+			$buyer_email = trim( $current->get_buyer_email() );
+			if ( '' === $buyer_email ) {
+				$buyer_email = $request->get( 'buyer_email' );
+				if ( ! is_string( $buyer_email ) || strlen( $buyer_email ) > 254 || false === filter_var( $buyer_email, FILTER_VALIDATE_EMAIL ) ) {
+					return new Exception( 'buyer_email_required', smliser__( 'Enter a valid email address for license delivery.' ), [ 'status' => 400, 'field_id' => 'buyer_email' ] );
+				}
+				$buyer_email = strtolower( trim( $buyer_email ) );
+			}
+
+			try {
+				$provider = MonetizationRegistry::instance()->get_provider( $current->get_provider_id() );
+				if ( ! $provider instanceof AdminPurchaseAttestationInterface || ! $provider->can_attest_admin_purchase( $current, $buyer_email ) ) {
+					return new Exception( 'payment_attestation_unavailable', smliser__( 'This provider checkout cannot be safely matched to later payment events.' ), [ 'status' => 409 ] );
+				}
+				$sale = $provider->attest_admin_purchase( $current, $buyer_email );
+			} catch ( \Throwable $e ) {
+				return new Exception( 'payment_attestation_unavailable', smliser__( 'This provider checkout cannot be safely matched to later payment events.' ), [ 'status' => 409 ] );
+			}
+
+			if ( $sale instanceof Exception ) {
+				return $sale;
+			}
+			if ( ! $sale instanceof SaleEvent
+				|| SaleEvent::PURCHASED !== $sale->type
+				|| $sale->provider_id !== $current->get_provider_id()
+				|| $sale->checkout_id !== $current->get_checkout_id()
+				|| $sale->tier_id !== $current->get_tier_id()
+				|| $sale->reference !== $current->get_provider_reference()
+				|| 0 !== strcasecmp( $sale->licensee_email, $buyer_email )
+				|| '' !== $sale->event_id
+				|| null === $sale->amount_minor || $sale->amount_minor <= 0
+				|| 1 !== preg_match( '/^[A-Z]{3}$/', $sale->currency ) ) {
+				return new Exception( 'payment_attestation_unavailable', smliser__( 'This provider checkout cannot be safely matched to later payment events.' ), [ 'status' => 409 ] );
+			}
+
+			$license = $this->requests->attest_provider_purchase( $purchase, $reviewer, $sale, trim( $evidence ) );
+
+			return $license instanceof Exception
+				? $license
+				: sprintf( smliser__( 'Payment attested by an administrator. License #%d was issued and is being emailed to %s.' ), $license->get_id(), $sale->licensee_email );
+		} );
+	}
+
+	private function verify_provider_payment( PurchaseRequest $purchase ) : SaleEvent|Exception {
+		$current = Purchase::get_by_id( $purchase->get_id() );
+		if ( null === $current || ! $current->can_confirm_provider_payment() ) {
+			return new Exception( 'purchase_not_confirmable', smliser__( 'This provider purchase cannot be confirmed here.' ), [ 'status' => 409 ] );
+		}
+
+		try {
+			$provider = MonetizationRegistry::instance()->get_provider( $current->get_provider_id() );
+			if ( $provider instanceof AdminPurchaseVerificationInterface ) {
+				$result = $provider->verify_admin_purchase( $current );
+			} elseif ( $provider instanceof RecoverableHostedCheckoutProviderInterface
+				&& ! $provider instanceof InlineCheckoutProviderInterface
+				&& '' !== $current->get_provider_reference()
+				&& null !== $current->hosted_checkout_expected_payment() ) {
+				$result = $provider->verify_hosted_checkout( $current );
+			} else {
+				return new Exception( 'provider_verification_unavailable', smliser__( 'This provider has no authoritative server-side verification for administrator review. Wait for its verified webhook or reconcile the payment with the provider.' ), [ 'status' => 409 ] );
+			}
+		} catch ( \Throwable $e ) {
+			return new Exception( 'provider_verification_failed', smliser__( 'The provider could not verify one settled payment for this checkout.' ), [ 'status' => 409 ] );
+		}
+
+		if ( ! $result instanceof SaleEvent || SaleEvent::PURCHASED !== $result->type
+			|| $result->provider_id !== $current->get_provider_id()
+			|| $result->checkout_id !== $current->get_checkout_id()
+			|| $result->tier_id !== $current->get_tier_id()
+			|| null === $result->amount_minor || ! preg_match( '/^[A-Z]{3}$/', $result->currency ) ) {
+			return new Exception( 'provider_verification_failed', smliser__( 'The provider could not verify one settled payment for this checkout.' ), [ 'status' => 409 ] );
+		}
+
+		return $result;
 	}
 
 	/**

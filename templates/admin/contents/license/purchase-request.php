@@ -15,13 +15,17 @@
  * @var \SmartLicenseServer\Monetization\PurchaseRequestNote[] $notes Oldest first.
  * @var \SmartLicenseServer\Monetization\PurchaseEvent[] $events Ledger events, oldest first.
  * @var array<int, string> $authors Reviewer names by user ID.
- * @var array{note: string, approve: string, reject: string, delete: string} $actions URLs the review forms post to.
+ * @var array{note: string, approve: string, provider_confirm: string, provider_attest: string, reject: string, delete: string} $actions URLs the review forms post to.
+ * @var bool $can_provider_verify Whether the provider supports authoritative server-side verification.
+ * @var bool $can_provider_attest Whether the provider can safely correlate an administrator attestation to later events.
  * @var \SmartLicenseServer\Core\Request $request
  * @var \SmartLicenseServer\Admin\ContentHandlers\LicensePage $page_handler
  * @var \SmartLicenseServer\Core\URLManager $urlmanager
  */
 
 defined( 'SMLISER_ROOT' ) || exit;
+$can_provider_verify = (bool) ( $can_provider_verify ?? false );
+$can_provider_attest = (bool) ( $can_provider_attest ?? false );
 
 $args = $page_handler->get_menu_args( $request );
 
@@ -30,6 +34,22 @@ if ( $purchase && $purchase->can_approve() ) {
 		'title' => smliser__( 'Approve and issue the license' ),
 		'label' => smliser__( 'Approve and issue the license' ),
 		'url'   => '#purchase-decision',
+		'icon'  => 'ti ti-circle-check',
+	];
+}
+if ( $purchase && $can_provider_verify && $purchase->can_confirm_provider_payment() ) {
+	$args['actions'][] = [
+		'title' => smliser__( 'Verify payment and issue the license' ),
+		'label' => smliser__( 'Verify payment and issue the license' ),
+		'url'   => '#provider-payment-confirmation',
+		'icon'  => 'ti ti-circle-check',
+	];
+}
+if ( $purchase && $can_provider_attest && $purchase->can_confirm_provider_payment() ) {
+	$args['actions'][] = [
+		'title' => smliser__( 'Confirm payment and issue the license' ),
+		'label' => smliser__( 'Confirm payment and issue the license' ),
+		'url'   => '#provider-payment-attestation',
 		'icon'  => 'ti ti-circle-check',
 	];
 }
@@ -153,6 +173,48 @@ if ( $purchase && $purchase->can_approve() ) {
 					</section>
 				<?php endif; ?>
 
+				<?php if ( 'provider' === $purchase->get_purchase_method() && $purchase->can_confirm_provider_payment() && $can_provider_verify ) : ?>
+					<section id="provider-payment-confirmation" class="smliser-panel smliser-app-overview_panel">
+					<header class="smliser-app-overview_panel-head"><h2><?php smliser_esc_html_e( 'Verify provider payment and issue the license' ); ?></h2></header>
+					<div class="smliser-purchase-overview_body">
+					<p class="smliser-review-help"><?php smliser_esc_html_e( 'The server will ask the provider to verify this saved checkout and will issue a license only for one authoritative, settled payment matching the checkout. No transaction ID needs to be entered. If the provider cannot uniquely identify the payment or reports ambiguous results, no license is issued. This does not refund or cancel any payment.' ); ?></p>
+					<form class="smliser-review-form" method="post" action="<?php echo escUrl( $actions['provider_confirm'] ); ?>" data-smliser-form
+						data-confirm="<?php smliser_esc_attr_e( 'Ask the provider to verify this checkout. The license is issued only if the server receives an unambiguous successful payment result.' ); ?>">
+						<div class="notice" data-smliser-form-message hidden></div>
+						<input type="hidden" name="request_id" value="<?php echo escAttr( (string) $purchase->get_id() ); ?>">
+						<button type="submit" class="smliser-btn smliser-btn-glass"><i class="ti ti-circle-check"></i> <?php smliser_esc_html_e( 'Verify payment and issue the license' ); ?></button>
+					</form>
+					</div>
+					</section>
+				<?php elseif ( 'provider' === $purchase->get_purchase_method() && $purchase->can_confirm_provider_payment() && ! $can_provider_attest ) : ?>
+					<p class="smliser-review-help"><?php smliser_esc_html_e( 'This provider does not support authoritative server-side verification for administrator review. Wait for its verified webhook or reconcile the payment with the provider; this record cannot issue a license.' ); ?></p>
+				<?php endif; ?>
+
+				<?php if ( 'provider' === $purchase->get_purchase_method() && $purchase->can_confirm_provider_payment() && $can_provider_attest ) : ?>
+					<section id="provider-payment-attestation" class="smliser-panel smliser-app-overview_panel">
+					<header class="smliser-app-overview_panel-head"><h2><?php smliser_esc_html_e( 'Confirm payment and issue the license' ); ?></h2></header>
+					<div class="smliser-purchase-overview_body">
+					<p class="smliser-review-help"><?php smliser_esc_html_e( 'Use this separate action only after independently confirming settlement with the payment provider. This records your attestation; it is not provider verification. The system uses the saved checkout data and requires no transaction IDs. Add an audit note explaining how you confirmed the payment.' ); ?></p>
+					<form class="smliser-review-form" method="post" action="<?php echo escUrl( $actions['provider_attest'] ); ?>" data-smliser-form
+						data-confirm="<?php smliser_esc_attr_e( 'You are attesting that this payment has settled. The license will be issued and your evidence will be recorded.' ); ?>">
+						<div class="notice" data-smliser-form-message hidden></div>
+						<input type="hidden" name="request_id" value="<?php echo escAttr( (string) $purchase->get_id() ); ?>">
+						<?php if ( '' === trim( $purchase->get_buyer_email() ) ) : ?>
+							<label>
+								<span><?php smliser_esc_html_e( 'Buyer email for license delivery (required)' ); ?></span>
+								<input type="email" name="buyer_email" required maxlength="254" autocomplete="email">
+							</label>
+						<?php endif; ?>
+						<label>
+							<span><?php smliser_esc_html_e( 'Payment confirmation evidence (required)' ); ?></span>
+							<textarea name="evidence" rows="4" minlength="12" maxlength="2000" required placeholder="<?php smliser_esc_attr_e( 'Describe how and where you confirmed settlement.' ); ?>"></textarea>
+						</label>
+						<button type="submit" class="smliser-btn smliser-btn-glass"><i class="ti ti-circle-check"></i> <?php smliser_esc_html_e( 'Confirm payment and issue the license' ); ?></button>
+					</form>
+					</div>
+					</section>
+				<?php endif; ?>
+
 				<?php if ( $purchase->can_approve() ) : ?>
 					<section id="purchase-decision" class="smliser-panel smliser-app-overview_panel">
 					<header class="smliser-app-overview_panel-head"><h2><?php smliser_esc_html_e( 'Approve and issue the license' ); ?></h2></header>
@@ -229,6 +291,7 @@ if ( $purchase && $purchase->can_approve() ) {
 						<?php foreach ( $events as $event ) : ?>
 							<li class="smliser-review-note">
 								<p class="smliser-review-note__meta"><strong><?php echo escHtml( $event->get_label() ); ?></strong> · <?php echo escHtml( $purchase::status_label( $event->get_status(), $purchase->get_purchase_method() ) ); ?> · <?php echo escHtml( \smliser_format_datetime( $event->get_created_at(), null, '' ) ); ?><?php if ( $event->get_author_id() ) : ?> · <?php echo escHtml( $authors[ $event->get_author_id() ] ?? smliser__( 'Unknown' ) ); ?><?php endif; ?></p>
+								<?php if ( '' !== $event->get_body() ) : ?><p><?php echo nl2br( escHtml( $event->get_body() ) ); ?></p><?php endif; ?>
 							</li>
 						<?php endforeach; ?>
 					</ol>

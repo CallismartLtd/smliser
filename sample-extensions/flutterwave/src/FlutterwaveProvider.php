@@ -18,10 +18,6 @@ use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\Monetization\PricingTier;
 use SmartLicenseServer\Monetization\Purchase;
-use SmartLicenseServer\Monetization\Providers\AdminPurchaseAttestationInterface;
-use SmartLicenseServer\Monetization\Providers\AdminPurchaseVerificationInterface;
-use SmartLicenseServer\Monetization\Providers\RecoverableInlineCheckoutProviderInterface;
-use SmartLicenseServer\Monetization\Providers\WebhookProviderInterface;
 use SmartLicenseServer\Monetization\Sales\CheckoutRequest;
 use SmartLicenseServer\Monetization\Sales\CheckoutStatusEvent;
 use SmartLicenseServer\Monetization\Sales\CheckoutSession;
@@ -33,7 +29,7 @@ use Throwable;
 /**
  * Sells one-time and recurring license tiers through Flutterwave.
  */
-final class FlutterwaveProvider implements AdminPurchaseAttestationInterface, AdminPurchaseVerificationInterface, RecoverableInlineCheckoutProviderInterface, WebhookProviderInterface {
+final class FlutterwaveProvider extends MonetizationContracts {
 
 	private const API_URL = 'https://api.flutterwave.com/v3';
 	private const REQUEST_TIMEOUT = 15;

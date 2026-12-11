@@ -9,7 +9,6 @@ declare( strict_types = 1 );
 namespace SmartLicenseServer\Email;
 
 use Callismart\Mail\Exceptions\EmailTransportException;
-use Callismart\Mail\Mailer;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Email\Templates\System\TestEmail;
@@ -61,6 +60,7 @@ class RequestController {
 
 			$sender_name  = $request->get( EmailProvidersRegistry::DEFAULT_SENDER_NAME_KEY, '' );
 			$sender_email = $request->get( EmailProvidersRegistry::DEFAULT_SENDER_EMAIL_KEY, '' );
+			$reply_to     = $request->get( EmailProvidersRegistry::DEFAULT_REPLY_TO_KEY, null );
 
 			if ( empty( $sender_name ) ) {
 				throw new RequestException(
@@ -76,9 +76,17 @@ class RequestController {
 				);
 			}
 
+			if ( null !== $reply_to && ( ! is_string( $reply_to )
+				|| ( '' !== trim( $reply_to ) && false === filter_var( trim( $reply_to ), FILTER_VALIDATE_EMAIL ) ) ) ) {
+				throw new RequestException( 'invalid_email', smliser__( 'Enter a valid email address.' ) );
+			}
+
 			EmailProvidersRegistry::set_default_provider( $provider_id );
 			$registry->set_default_sender_name( $sender_name );
 			$registry->set_default_sender_email( $sender_email );
+			if ( null !== $reply_to ) {
+				$registry->set_default_reply_to( $reply_to );
+			}
 
 			$response_data = [
 				'success' => true,
@@ -269,7 +277,7 @@ class RequestController {
 			$message = ( new TestEmail( $recipient, $provider->get_name() ) )
 				->to_message();
 
-			$mailer         = Mailer::with_provider( $provider );
+			$mailer         = new ApplicationMailer( $provider, $registry );
 			$email_response = $mailer->send( $message );
 
 			$response_data = [

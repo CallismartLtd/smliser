@@ -4813,5 +4813,7 @@ return [
 		'🚫 Your license has been suspended and is currently inactive. Please contact support to resolve this.' => '🚫 您的许可证已被暂停，目前处于非活动状态。请联系支持解决此问题。',
 		'🚫 Your membership in %s has been ended. You no longer have access to this organization\'s resources.' => '🚫 您在 %s 的成员资格已终止。您已无法访问该组织的资源。',
 		'🛑 401 - Authentication Required' => '🛑 401 - 需要身份验证',
+		'Default Reply-To Address' => '默认回复地址',
+		'Replies are sent here. Leave blank to use the sender address.' => '回复将发送到此处。留空以使用发件人地址。',
 	],
 ];

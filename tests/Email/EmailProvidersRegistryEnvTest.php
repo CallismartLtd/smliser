@@ -9,8 +9,20 @@ namespace SmartLicenseServer\Tests\Email;
 
 use PHPUnit\Framework\TestCase;
 use Callismart\Cache\Cache;
+use Callismart\Mail\EmailMessage;
+use Callismart\Mail\EmailResponse;
+use Callismart\Mail\Mime\MimeWriter;
+use Callismart\Mail\Providers\EmailProviderInterface;
+use SmartLicenseServer\Admin\ContentHandlers\OptionsPage;
+use SmartLicenseServer\Core\Request;
+use SmartLicenseServer\Email\ApplicationMailer;
 use SmartLicenseServer\Email\EmailProvidersRegistry;
+use SmartLicenseServer\Email\RequestController;
 use SmartLicenseServer\RuntimeConfig;
+use SmartLicenseServer\Security\Actors\User;
+use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\Security\Context\Principal;
+use SmartLicenseServer\Security\Permission\Role;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Tests\Environment\TestHost;
 
@@ -85,6 +97,63 @@ final class EmailProvidersRegistryEnvTest extends TestCase {
 	 */
 	private function stored( string $provider_id ) : array {
 		return (array) ( $this->settings->get( EmailProvidersRegistry::SETTINGS_KEY, [] )[ $provider_id ] ?? [] );
+	}
+
+	public function test_default_reply_to_applies_without_overriding_messages_and_falls_back_to_sender() : void {
+		$sent = [];
+		$provider = $this->createMock( EmailProviderInterface::class );
+		$provider->expects( $this->exactly( 4 ) )->method( 'send' )->willReturnCallback(
+			static function ( EmailMessage $message ) use ( &$sent ) : EmailResponse {
+				$sent[] = $message;
+				return EmailResponse::ok( 'test' );
+			}
+		);
+		$mailer = new ApplicationMailer( $provider, $this->registry );
+		$this->registry->set_default_reply_to( 'support@example.test' );
+		$original = new EmailMessage( [ 'to' => 'buyer@example.test', 'subject' => 'Test', 'body' => 'Body' ] );
+		$mailer->send( $original );
+		$this->assertFalse( $original->has( 'reply_to' ), 'Applying the default does not mutate reusable messages.' );
+		$this->assertSame( 'support@example.test', $sent[0]->get( 'reply_to' )['email'] );
+
+		$mailer->to( 'buyer@example.test' )->subject( 'Test' )->body( 'Body' )->reply_to( 'custom@example.test' )->send();
+		$this->assertSame( 'custom@example.test', $sent[1]->get( 'reply_to' )['email'] );
+		$mailer->to( 'buyer@example.test' )->subject( 'Test' )->body( 'Body' )->send();
+		$this->assertSame( 'support@example.test', $sent[2]->get( 'reply_to' )['email'] );
+
+		$this->registry->set_default_reply_to( '' );
+		$mailer->send( $original );
+		$this->assertFalse( $sent[3]->has( 'reply_to' ) );
+		$mime = implode( '', iterator_to_array( ( new MimeWriter() )->write( $sent[3], [ 'email' => 'provider@example.test', 'name' => '' ], 'test@example.test' ), false ) );
+		$this->assertStringContainsString( 'From: provider@example.test', $mime );
+		$this->assertStringNotContainsString( 'Reply-To:', $mime );
+	}
+
+	public function test_default_reply_to_setting_is_visible_validated_and_can_be_cleared() : void {
+		$guard = new Guard();
+		$guard->set_principal( new Principal( ( new User() )->set_id( 1 ), ( new Role() )->set_slug( 'system_admin' ) ) );
+		$controller = new RequestController( $this->registry, $guard );
+		$values = [
+			EmailProvidersRegistry::DEFAULT_PROVIDER_KEY => 'php_mail',
+			EmailProvidersRegistry::DEFAULT_SENDER_NAME_KEY => 'Sender',
+			EmailProvidersRegistry::DEFAULT_SENDER_EMAIL_KEY => 'sender@example.test',
+			EmailProvidersRegistry::DEFAULT_REPLY_TO_KEY => ' support@example.test ',
+		];
+		$this->assertTrue( $controller->save_default_email_options( new Request( $values ) )->get_body()['success'] );
+		$this->assertSame( 'support@example.test', $this->registry->get_default_reply_to() );
+		$reflection = new \ReflectionClass( OptionsPage::class );
+		$page = $reflection->newInstanceWithoutConstructor();
+		$reflection->getProperty( 'email_providers_registry' )->setValue( $page, $this->registry );
+		$fields = $reflection->getMethod( 'email_settings_fields' )->invoke( $page );
+		$reply_fields = array_values( array_filter( $fields, static fn ( array $field ) : bool => ( $field['input']['name'] ?? '' ) === EmailProvidersRegistry::DEFAULT_REPLY_TO_KEY ) );
+		$this->assertCount( 1, $reply_fields );
+		$this->assertSame( 'support@example.test', $reply_fields[0]['input']['value'] );
+
+		$values[ EmailProvidersRegistry::DEFAULT_REPLY_TO_KEY ] = 'not-an-address';
+		$this->assertNotSame( 200, $controller->save_default_email_options( new Request( $values ) )->get_status_code() );
+		$this->assertSame( 'support@example.test', $this->registry->get_default_reply_to() );
+		$values[ EmailProvidersRegistry::DEFAULT_REPLY_TO_KEY ] = '';
+		$this->assertTrue( $controller->save_default_email_options( new Request( $values ) )->get_body()['success'] );
+		$this->assertSame( '', $this->registry->get_default_reply_to() );
 	}
 
 	public function test_secrets_are_written_to_env_and_the_rest_to_the_database() : void {

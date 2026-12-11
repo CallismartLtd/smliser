@@ -407,6 +407,19 @@ class OptionsPage implements AdminPageInterface {
 					],
 				],
 			],
+			[
+				'label' => smliser__( 'Default Reply-To Address' ),
+				'help'  => smliser__( 'Replies are sent here. Leave blank to use the sender address.' ),
+				'input' => [
+					'type'  => 'email',
+					'name'  => EmailProvidersRegistry::DEFAULT_REPLY_TO_KEY,
+					'value' => $this->email_providers_registry->get_default_reply_to(),
+					'attr'  => [
+						'autocomplete' => 'off',
+						'spellcheck'   => 'off',
+					],
+				],
+			],
 		];
 	}
 

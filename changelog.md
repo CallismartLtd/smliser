@@ -14,6 +14,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Added
 
+- Administrators can set a default reply-to address for outgoing email; otherwise replies go to the sender.
 - Extensions can contribute content to named page slots as those locations are introduced.
 - Flutterwave 1.1.7 requires Smart License Server 0.6.2 or later.
 - A shared purchase ledger records provider checkout attempts and manual purchases for buyers, app owners and administrators.

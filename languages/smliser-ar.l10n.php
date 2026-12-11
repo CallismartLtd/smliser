@@ -4813,5 +4813,7 @@ return [
 		'🚫 Your license has been suspended and is currently inactive. Please contact support to resolve this.' => '🚫 تم تعليق ترخيصك وهو غير نشط حاليًا. يرجى التواصل مع الدعم لحل المشكلة.',
 		'🚫 Your membership in %s has been ended. You no longer have access to this organization\'s resources.' => '🚫 انتهت عضويتك في %s. لم يعد لديك وصول إلى موارد هذه المؤسسة.',
 		'🛑 401 - Authentication Required' => '🛑 401 - المصادقة مطلوبة',
+		'Default Reply-To Address' => 'عنوان الرد الافتراضي',
+		'Replies are sent here. Leave blank to use the sender address.' => 'تُرسل الردود إلى هنا. اتركه فارغًا لاستخدام عنوان المرسل.',
 	],
 ];

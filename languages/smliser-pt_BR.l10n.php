@@ -4813,5 +4813,7 @@ return [
 		'🚫 Your license has been suspended and is currently inactive. Please contact support to resolve this.' => '🚫 Sua licença foi suspensa e está inativa no momento. Fale com o suporte para resolver isso.',
 		'🚫 Your membership in %s has been ended. You no longer have access to this organization\'s resources.' => '🚫 Sua participação em %s foi encerrada. Você não tem mais acesso aos recursos desta organização.',
 		'🛑 401 - Authentication Required' => '🛑 401 - Autenticação necessária',
+		'Default Reply-To Address' => 'Endereço de resposta padrão',
+		'Replies are sent here. Leave blank to use the sender address.' => 'As respostas são enviadas para cá. Deixe em branco para usar o endereço do remetente.',
 	],
 ];

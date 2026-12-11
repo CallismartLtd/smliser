@@ -430,7 +430,7 @@ abstract class Environment {
 			Mailer::class,
 			function ( Container $c ) : Mailer {
 				$registry = $c->get( EmailProvidersRegistry::class );
-				return new Mailer( $registry->get_provider() );
+				return new \SmartLicenseServer\Email\ApplicationMailer( $registry->get_provider(), $registry );
 			}
 		);
 

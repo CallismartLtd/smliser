@@ -96,6 +96,7 @@ class EmailProvidersRegistry  extends AbstractRegistry {
 	const SETTINGS_KEY             = 'email_providers_options';
 	const DEFAULT_SENDER_NAME_KEY  = 'email_from_name';
 	const DEFAULT_SENDER_EMAIL_KEY = 'email_from_address';
+	const DEFAULT_REPLY_TO_KEY     = 'email_reply_to_address';
 
 	/**
 	 * Class constructor.
@@ -630,6 +631,14 @@ class EmailProvidersRegistry  extends AbstractRegistry {
 		$default = static::sender_for_host( (string) $this->urlmanager->url()->get_host() );
 
 		return (string) $this->settings->get( static::DEFAULT_SENDER_EMAIL_KEY, $default );
+	}
+
+	public function get_default_reply_to() : string {
+		return trim( (string) $this->settings->get( static::DEFAULT_REPLY_TO_KEY, '' ) );
+	}
+
+	public function set_default_reply_to( string $email ) : bool {
+		return $this->settings->set( static::DEFAULT_REPLY_TO_KEY, trim( $email ) );
 	}
 
 	/**

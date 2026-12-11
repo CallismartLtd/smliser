@@ -148,40 +148,97 @@ class ConsoleOutput implements OutputInterface {
 	/**
 	 * {@inheritdoc}
 	 */
-	public function table( array $headers, array $rows ) : void {
-		if ( $this->verbosity < static::VERBOSITY_NORMAL ) {
+public function table( array $headers, array $rows, bool $unicode = true ) : void {
+		if ( $this->verbosity < static::VERBOSITY_NORMAL || [] === $headers ) {
 			return;
 		}
 
-		$widths = array_map( 'strlen', $headers );
-
+		$normalizedRows = [];
 		foreach ( $rows as $row ) {
-			foreach ( array_values( $row ) as $i => $cell ) {
-				$widths[ $i ] = max( $widths[ $i ] ?? 0, strlen( (string) $cell ) );
+			$rowCells = [];
+			foreach ( array_values( $row ) as $cell ) {
+				$rowCells[] = (string) $cell;
+			}
+			$normalizedRows[] = $rowCells;
+		}
+
+		$columnCount = count( $headers );
+		foreach ( $normalizedRows as $rowCells ) {
+			$columnCount = max( $columnCount, count( $rowCells ) );
+		}
+
+		$widths = [];
+		for ( $i = 0; $i < $columnCount; $i++ ) {
+			$headerText  = (string) ( $headers[ $i ] ?? '' );
+			$widths[ $i ] = $this->displayLength( $headerText );
+
+			foreach ( $normalizedRows as $rowCells ) {
+				$cellText     = $rowCells[ $i ] ?? '';
+				$widths[ $i ] = max( $widths[ $i ], $this->displayLength( $cellText ) );
 			}
 		}
 
-		$separator = '+' . implode( '+', array_map( fn( $w ) => str_repeat( '-', $w + 2 ), $widths ) ) . '+';
+		[ $top, $mid, $bot, $v, $h ] = $unicode
+			? [
+				[ '┌', '┬', '┐' ],
+				[ '├', '┼', '┤' ],
+				[ '└', '┴', '┘' ],
+				'│',
+				'─',
+			]
+			: [
+				[ '+', '+', '+' ],
+				[ '+', '+', '+' ],
+				[ '+', '+', '+' ],
+				'|',
+				'-',
+			];
 
-		$this->write( $separator, true );
+		$buildBorder = static fn( array $chars ) : string => $chars[0]
+			. implode( $chars[1], array_map( static fn( int $w ) : string => str_repeat( $h, $w + 2 ), $widths ) )
+			. $chars[2];
 
-		$this->write( '|' );
-		foreach ( $headers as $i => $header ) {
-			$this->write( ' ' . $this->colorize( static::ANSI_BOLD, str_pad( $header, $widths[ $i ] ) ) . ' |' );
+		$this->write( $buildBorder( $top ), true );
+
+		$this->write( $v );
+		for ( $i = 0; $i < $columnCount; $i++ ) {
+			$headerText = (string) ( $headers[ $i ] ?? '' );
+			$padded     = $this->padDisplay( $headerText, $widths[ $i ] );
+			$this->write( ' ' . $this->colorize( static::ANSI_BOLD, $padded ) . ' ' . $v );
 		}
 		$this->write( '', true );
 
-		$this->write( $separator, true );
+		$this->write( $buildBorder( $mid ), true );
 
-		foreach ( $rows as $row ) {
-			$this->write( '|' );
-			foreach ( array_values( $row ) as $i => $cell ) {
-				$this->write( ' ' . str_pad( (string) $cell, $widths[ $i ] ) . ' |' );
+		foreach ( $normalizedRows as $rowCells ) {
+			$this->write( $v );
+			for ( $i = 0; $i < $columnCount; $i++ ) {
+				$cellText = $rowCells[ $i ] ?? '';
+				$padded   = $this->padDisplay( $cellText, $widths[ $i ] );
+				$this->write( ' ' . $padded . ' ' . $v );
 			}
 			$this->write( '', true );
 		}
 
-		$this->write( $separator, true );
+		$this->write( $buildBorder( $bot ), true );
+	}
+
+	private function displayLength( string $text ) : int {
+		$stripped = preg_replace( '/\e\[[0-9;]*m/', '', $text ) ?? $text;
+		// Remove zero-width characters and Unicode combining marks for width calculation.
+		$measurable = preg_replace( '/[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2066}-\x{2069}\p{Mn}]/u', '', $stripped ) ?? $stripped;
+
+		return function_exists( 'mb_strwidth' )
+			? mb_strwidth( $measurable, 'UTF-8' )
+			: ( function_exists( 'mb_strlen' ) ? mb_strlen( $measurable, 'UTF-8' ) : strlen( $measurable ) );
+	}
+
+	private function padDisplay( string $text, int $targetWidth, string $align = 'left', string $padChar = ' ' ) : string {
+		$currentWidth = $this->displayLength( $text );
+		$padNeeded    = max( 0, $targetWidth - $currentWidth );
+		$padding      = str_repeat( $padChar, $padNeeded );
+
+		return 'right' === $align ? $padding . $text : $text . $padding;
 	}
 
 	/*

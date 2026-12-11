@@ -352,7 +352,7 @@ class InteractiveShell extends AbstractCommandRouter implements RunnerInterface 
 		} finally {
 			$this->terminal->set_window_title( SMLISER_APP_NAME . ' Console' );
 
-			if ( 0 !== $exit_code && ( $command || $subcommand ) ) {
+			if ( 0 !== $exit_code && 1 > $exit_code && ( $command || $subcommand ) ) {
 				$this->print_error(
 					sprintf(
 						'The command %s executed with exit code: %d',

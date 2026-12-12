@@ -31,6 +31,9 @@ use SmartLicenseServer\Monetization\Monetization;
  *                                       The first tier turns monetization on for the app.
  *   POST apps/monetization/status       monetization_status: "app_type", "app_id", "enabled" (1 or 0).
  *   POST apps/monetization/tier-delete  pricing_delete: "app_type", "app_id", "tier_id".
+ *   POST apps/monetization/app-settings payment_settings: "app_type", "app_id", "provider_id",
+ *                                       "settings[<field>]": a way to pay's settings for every
+ *                                       tier of the app (manual payment's instructions).
  *
  * Tiers are sold through the providers the platform's administrators set
  * up (MonetizationRegistry); an owner ticks the ones to offer and fills in
@@ -73,6 +76,26 @@ final class MonetizationActions {
 		}
 
 		return $this->relay( $this->monetization->save_monetization( $request ), $this->page_url( $app ), smliser__( 'The pricing tier is saved.' ) );
+	}
+
+	/**
+	 * Save a way to pay's settings for the app.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function app_settings( Request $request ) : Response {
+		$app = $this->owned_app( $request );
+
+		if ( null === $app ) {
+			return $this->not_found();
+		}
+
+		if ( ! $this->scope->can( 'payment_settings' ) ) {
+			return $this->forbidden();
+		}
+
+		return $this->relay( $this->monetization->save_app_provider_settings( $request ), $this->page_url( $app ), smliser__( 'The payment settings are saved.' ) );
 	}
 
 	/**

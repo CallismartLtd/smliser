@@ -34,6 +34,10 @@ class AppMonetization implements MonetizationHandlerInterface, LicenseHandlerInt
 		return $this->controller->save_monetization( $request );
 	}
 
+	public function handle_app_provider_settings_request( Request $request ) : Response {
+		return $this->controller->save_app_provider_settings( $request );
+	}
+
 	public function handle_save_provider_options_request( Request $request ) : Response {
 		return $this->controller->save_provider_options( $request );
 	}

@@ -90,12 +90,20 @@ There are two kinds, by where the buyer pays.
 On-site providers come from [extensions](extensions.md), except
 **Manual payment** (`local`), which is built in: the buyer pays outside any
 system (a bank transfer), uploads a receipt, and an administrator confirms
-it.
+it. Its payment instructions come from three places, the first one given
+winning: the tier's own (the offer's "Use different payment instructions
+for this tier" box), the app's (given once in the app's payment settings),
+then the site-wide default in **Settings → Monetization**.
 
 There is exactly one remote provider, **Remote store** (`remote`), built in.
 A remote store needs no code on this server: it authenticates with a service
-account and calls the Licensing API. Each service account is a separate
-seller, so a remote offer's provider ID is `remote:<service account ID>`.
+account and calls the Licensing API. A service account acts for a person or
+an organization; it is not a provider by itself. The tier editors list the
+remote store once, and its offer has a required `service_account` field:
+an active service account of the app's owner that may work on the app
+(`ServiceAccount::may_work_on_app()`). The offer is saved as
+`remote:<service account ID>`, and only that account issues licenses from the
+tier. A tier has at most one remote offer.
 
 Issuing a license by hand from a dashboard is not a sale and involves no
 provider.
@@ -282,7 +290,7 @@ public function verify_payment( PaymentRequest $request, array $hint = [] ) : Pa
 
 | Method | What to do |
 |---|---|
-| `get_settings_schema()` | Describe the provider-wide settings. Each field: `type` (`text`, `password`, `number`, `url`, `email`, `textarea`, `select`, `checkbox`), `label`, `default`, `description`, `required`; a `select` also has `options` (value ⇒ label). |
+| `get_settings_schema()` | Describe the provider-wide settings. Each field: `type` (`text`, `password`, `number`, `url`, `email`, `textarea`, `select`, `checkbox`), `label`, `default`, `description`, `required`; a `select` also has `options` (value ⇒ label). A field can have `depends_on`, the key of a `checkbox` field in the same schema: the editors show it only while that box is ticked. |
 | `set_settings()` | Receives the saved settings before every use. |
 | `get_offer_schema()` / `prepare_offer_data()` | Fields the seller fills for each tier this provider sells, such as a plan ID; same field shape. Validate and normalize them; on error return an `Exception` with `status` 400 and `field_id`. Return `[]` / `[]` when the provider needs nothing per tier: the price comes from the tier. |
 | `get_icon()` | The provider's icon, shown next to its name at checkout, in the tier editors and in **Settings → Monetization**. Ship it in the extension's `assets/` folder and return `URLManager::extensions_url( '<slug>/icon.svg' )`. SVG or PNG, square, readable at 24px. A URL to an image, never markup. `null` shows the generic payment icon. |
@@ -311,6 +319,25 @@ generic message and can try again; the error is logged.
 | `return_url` | Where a redirect provider sends the buyer back: the purchase page. |
 | `payment_reference`, `subscription_reference` | What the server saved so far (empty at start). |
 | `renews_license_id` | Set when the buyer is renewing a license by hand; the provider needs nothing special. |
+| `app_settings` | The app's settings for this provider (see below); `[]` unless it implements `AppSettingsProviderInterface`. |
+
+### Settings per app
+
+Some settings belong to the seller, not to the site or to one tier: payment
+instructions, an account number. A provider asks for them once per app by
+also implementing `Monetization\Providers\AppSettingsProviderInterface`:
+
+```php
+public function get_app_settings_schema( HostedAppsInterface $app ) : array;  // same field shape
+public function prepare_app_settings( array $input, HostedAppsInterface $app ) : array|Exception;
+```
+
+The admin and client monetization pages then show a settings form for the
+provider. The values are saved in the app's meta (`ProviderAppSettings`)
+and passed to the provider as `PaymentRequest::$app_settings`. So a
+provider has up to three levels of settings: site-wide (`set_settings()`),
+per app (`$request->app_settings`) and per tier (`$request->offer`).
+Manual payment uses all three for its instructions.
 
 ### Widgets
 
@@ -384,7 +411,8 @@ own price, then issues the license here.
 
 1. Create a service account for the app's owner (Admin → Accounts → Service
    accounts) and give its key to the store.
-2. On the tier, add a **Remote store** offer for that service account, with
+   The account must be allowed to work on the app.
+2. On the tier, tick **Remote store**, choose that service account, and give
    the store's product link and the price as the store shows it (both only
    for display on the checkout page).
 3. When the store confirms a sale, it calls the Licensing API:
@@ -472,6 +500,14 @@ dashboard's save action:
 | `recurring` | `1` to renew automatically through providers that support it. Ignored for free and lifetime tiers. |
 | `offers[<provider ID>][enabled]` | `1` to sell through that provider. On-site offers on a free tier are ignored. |
 | `offers[<provider ID>][<field>]` | The provider's offer fields (`get_offer_schema()`). |
+| `offers[remote][service_account]` | The remote store's service account; the offer is saved as `remote:<that ID>`. |
+| `offers[local][custom_instructions]`, `offers[local][payment_instructions]` | `1` and the text to give the tier its own payment instructions; `0` to use the app's. |
+
+The app's provider settings post separately: `provider_id` and
+`settings[<field>]`, with the app's `app_type` and `app_id` (admin action
+`save-monetization-app-settings`, client action
+`json/apps/monetization/app-settings`). They need `monetization.create` or
+`monetization.update` on the app.
 
 An invalid field is refused with status 400 and its `field_id`, so the form
 can point at it.
@@ -500,7 +536,10 @@ the new version.
 Updating to 0.6.2: `WebhookProviderInterface` is renamed
 `PaymentWebhookInterface`, and every on-site provider must implement
 `get_icon()` and `get_description()`. Flutterwave 2.1.0 and Example Pay
-1.1.0 do.
+1.1.0 do. A remote store's service account must be allowed to work on the
+app. Manual payment instructions saved on a tier stay as that tier's own;
+give the app's instructions once in its payment settings and untick the
+tier's box to use them.
 
 ## Reference
 
@@ -516,6 +555,8 @@ Updating to 0.6.2: `WebhookProviderInterface` is renamed
 | `Monetization\Providers\MonetizationProviderInterface` | Identity, settings and offer fields: every provider. |
 | `Monetization\Providers\OnsiteProviderInterface` | On-site providers. |
 | `Monetization\Providers\PaymentWebhookInterface` | Optional: webhooks. |
+| `Monetization\Providers\AppSettingsProviderInterface` | Optional: settings the seller gives once per app. |
+| `Monetization\ProviderAppSettings` | Reads and saves an app's provider settings. |
 | `Monetization\Providers\SubscriptionProviderInterface` | Optional: buyers can stop automatic renewal. |
 | `Monetization\Providers\ManualPaymentProvider` | Built in: manual payment with receipt review (`local`). |
 | `Monetization\Providers\RemoteProvider` | Built in: remote stores (`remote:<service account>`). |

@@ -1411,117 +1411,512 @@
 
 		/** @type {HTMLFormElement|null} */
 		const tierForm = document.querySelector( '#tier-form' );
+		const editor   = document.querySelector( '#smliser-tier-editor' );
 
-		const highlightErrorField = ( fieldId, message ) => {
-			const field = tierForm?.querySelector( `#${ CSS.escape( fieldId ) }` );
+		/** @type {SmliserModal|null} */
+		let tierModal = null;
 
-			if ( field ) {
-				flagInvalid( field, message );
-				field.reportValidity();
-				field.scrollIntoView( { block: 'center' } );
+		/** @type {?{ setValue: Function, clear: Function }} */
+		let datePicker = null;
+
+		const highlightErrorField = ( form, fieldId, message ) => {
+			const field = form?.querySelector( `#${ CSS.escape( fieldId ) }` );
+
+			if ( ! field ) {
+				return;
+			}
+
+			// Show the field first: it may sit in a closed way to pay.
+			const offer = field.closest( '[data-offer]' );
+			const box   = offer?.querySelector( '[data-offer-toggle]' );
+
+			if ( box && ! box.checked ) {
+				box.checked = true;
+				syncOffer( offer );
+			}
+
+			flagInvalid( field, message );
+			field.reportValidity();
+			field.scrollIntoView( { block: 'center' } );
+		};
+
+		/*
+		| Tier editor form state.
+		*/
+
+		const priceRows     = tierForm?.querySelector( '[data-price-rows]' );
+		const priceTemplate = tierForm?.querySelector( 'template[data-price-row]' );
+		let priceIndex      = 0;
+
+		/**
+		 * Add a price row.
+		 *
+		 * @param {string} currency
+		 * @param {string} amount
+		 */
+		const addPriceRow = ( currency = '', amount = '' ) => {
+			const row   = priceTemplate.content.firstElementChild.cloneNode( true );
+			const index = priceIndex++;
+
+			row.querySelectorAll( '[data-price]' ).forEach( ( input ) => {
+				input.name  = `prices[${ index }][${ input.dataset.price }]`;
+				input.value = 'currency' === input.dataset.price ? currency : amount;
+			} );
+
+			row.querySelector( '[data-price="currency"]' ).id = `prices_${ index }`;
+			priceRows.appendChild( row );
+
+			return row;
+		};
+
+		/**
+		 * Show a dependent field only when the box it depends on is ticked;
+		 * hidden fields are disabled, so they are not posted.
+		 *
+		 * @param {ParentNode} scope
+		 */
+		const syncDependents = ( scope ) => {
+			scope.querySelectorAll( '[data-depends-on]' ).forEach( ( wrapper ) => {
+				const box   = scope.querySelector( `#${ CSS.escape( wrapper.dataset.dependsOn ) }` );
+				const shown = ! box || box.checked;
+
+				wrapper.hidden = ! shown;
+				wrapper.querySelectorAll( 'input, select, textarea' ).forEach( ( field ) => {
+					field.disabled = ! shown || !! field.closest( '[data-offer-fields][hidden]' );
+				} );
+			} );
+		};
+
+		/**
+		 * Show a way to pay's fields only while it is ticked.
+		 *
+		 * @param {HTMLElement} offer
+		 */
+		const syncOffer = ( offer ) => {
+			const box    = offer.querySelector( '[data-offer-toggle]' );
+			const fields = offer.querySelector( '[data-offer-fields]' );
+
+			if ( ! fields ) {
+				return;
+			}
+
+			fields.hidden = ! box.checked;
+			fields.querySelectorAll( 'input, select, textarea' ).forEach( ( field ) => {
+				field.disabled = ! box.checked;
+				field.required = box.checked && '1' === field.dataset.required;
+			} );
+			syncDependents( fields );
+		};
+
+		/**
+		 * Free tiers: no prices, no recurring billing, and only remote stores
+		 * besides the free claim.
+		 */
+		const syncPricing = () => {
+			const free = 'free' === tierForm.querySelector( '[data-tier-pricing]:checked' )?.value;
+			const paid = tierForm.querySelector( '[data-tier-paid]' );
+
+			paid.hidden = free;
+			paid.querySelectorAll( 'input' ).forEach( ( input ) => {
+				input.disabled = free;
+			} );
+
+			tierForm.querySelector( '[data-free-note]' ).hidden = ! free;
+			tierForm.querySelectorAll( '[data-offer][data-kind="onsite"]' ).forEach( ( offer ) => {
+				offer.hidden = free;
+			} );
+
+			syncTerm();
+		};
+
+		/** Lifetime licenses have no length and never renew. */
+		const syncTerm = () => {
+			const lifetime  = 'lifetime' === tierForm.querySelector( '#term_unit' ).value;
+			const recurring = tierForm.querySelector( '[data-tier-recurring]' );
+
+			tierForm.querySelector( '[data-term-length]' ).hidden = lifetime;
+			recurring.hidden = lifetime;
+			recurring.querySelectorAll( 'input' ).forEach( ( input ) => {
+				input.disabled = lifetime || 'free' === tierForm.querySelector( '[data-tier-pricing]:checked' )?.value;
+			} );
+		};
+
+		/**
+		 * Fill the editor with a tier's values, or a new tier's defaults.
+		 *
+		 * @param {Object|null} values TierEditor::form_values().
+		 */
+		const fillTierForm = ( values ) => {
+			tierForm.reset();
+			tierForm.querySelectorAll( '.smliser-invalid, [aria-invalid]' ).forEach( ( field ) => {
+				field.classList.remove( 'smliser-invalid' );
+				field.removeAttribute( 'aria-invalid' );
+				field.setCustomValidity?.( '' );
+			} );
+
+			const v = values || {};
+
+			tierForm.elements.tier_id.value     = v.id ? String( v.id ) : '';
+			tierForm.elements.tier_name.value   = v.name || '';
+			tierForm.elements.term_unit.value   = v.term_unit || tierForm.elements.term_unit.dataset.default;
+			tierForm.elements.term_length.value = String( v.term_length || 1 );
+			tierForm.elements.max_sites.value   = v.max_sites || '';
+			tierForm.elements.features.value    = v.features || '';
+
+			const startsAt = tierForm.elements.starts_at;
+
+			startsAt.value = v.starts_at || '';
+
+			if ( datePicker ) {
+				v.starts_at ? datePicker.setValue( v.starts_at ) : datePicker.clear();
+			}
+
+			tierForm.querySelectorAll( '[data-tier-pricing]' ).forEach( ( radio ) => {
+				radio.checked = radio.value === ( v.pricing || 'paid' );
+			} );
+
+			tierForm.querySelector( 'input[type="checkbox"][name="recurring"]' ).checked = !! v.recurring;
+
+			priceRows.replaceChildren();
+			priceIndex = 0;
+
+			const prices = ( v.prices || [] ).filter( ( price ) => price.currency || price.amount );
+
+			( prices.length ? prices : [ { currency: '', amount: '' } ] ).forEach( ( price ) => addPriceRow( price.currency, price.amount ) );
+
+			const offers = v.offers || {};
+
+			tierForm.querySelectorAll( '[data-offer]' ).forEach( ( offer ) => {
+				const id    = offer.dataset.offer;
+				const saved = Object.hasOwn( offers, id ) ? offers[ id ] : null;
+				const box   = offer.querySelector( '[data-offer-toggle]' );
+
+				box.checked = null !== saved && ! box.disabled;
+
+				offer.querySelectorAll( '[data-offer-fields] [name]' ).forEach( ( field ) => {
+					const key = field.name.match( /\[([^\]]+)\]$/ )?.[ 1 ];
+
+					if ( ! key || 'hidden' === field.type ) {
+						return;
+					}
+
+					const value = saved && Object.hasOwn( saved, key ) ? String( saved[ key ] ?? '' ) : ( field.dataset.default ?? '' );
+
+					if ( 'checkbox' === field.type ) {
+						field.checked = '' !== value && '0' !== value;
+					} else {
+						field.value = value;
+					}
+				} );
+
+				syncOffer( offer );
+			} );
+
+			syncPricing();
+		};
+
+		const openTierEditor = ( tier ) => {
+			if ( ! tierForm ) {
+				return;
+			}
+
+			if ( ! tierModal ) {
+				const saveBtn = el( 'button', {
+					type: 'submit',
+					className: 'smliser-btn smliser-btn-primary',
+					innerHTML: '<i class="ti ti-device-floppy" aria-hidden="true"></i> ' + smliserI18n.esc( smliserI18n.__( 'Save tier' ) ),
+				} );
+
+				saveBtn.setAttribute( 'form', tierForm.id );
+				editor.hidden = false;
+
+				tierModal = new SmliserModal( {
+					title: smliserI18n.__( 'Add pricing tier' ),
+					body: editor,
+					footer: saveBtn,
+					width: '760px',
+					customClass: 'smliser-tier-modal',
+				} );
+
+				if ( 'undefined' !== typeof CallismartDatePicker ) {
+					datePicker = new CallismartDatePicker( tierForm.elements.starts_at );
+				}
+			}
+
+			fillTierForm( tier?.form || null );
+			tierModal.setTitle( tier
+				? smliserI18n.sprintf( smliserI18n.__( 'Edit "%s"' ), tier.name )
+				: smliserI18n.__( 'Add pricing tier' ) );
+			tierModal.open();
+		};
+
+		if ( tierForm ) {
+			tierForm.querySelector( '[data-add-price]' ).addEventListener( 'click', () => {
+				addPriceRow().querySelector( 'input' ).focus();
+			} );
+
+			priceRows.addEventListener( 'click', ( e ) => {
+				const remove = e.target.closest( '[data-remove-price]' );
+
+				if ( ! remove ) {
+					return;
+				}
+
+				remove.closest( '.smliser-tier-price-row' ).remove();
+
+				if ( ! priceRows.children.length ) {
+					addPriceRow();
+				}
+			} );
+
+			tierForm.addEventListener( 'change', ( e ) => {
+				if ( e.target.matches( '[data-offer-toggle]' ) ) {
+					syncOffer( e.target.closest( '[data-offer]' ) );
+				} else if ( e.target.matches( '[data-tier-pricing]' ) ) {
+					syncPricing();
+				} else if ( e.target.matches( '#term_unit' ) ) {
+					syncTerm();
+				} else if ( e.target.matches( 'input[type="checkbox"]' ) ) {
+					syncDependents( tierForm );
+				}
+			} );
+
+			tierForm.addEventListener( 'submit', async ( e ) => {
+				e.preventDefault();
+
+				if ( ! tierForm.reportValidity() ) {
+					return;
+				}
+
+				const payLoad = new FormData( tierForm );
+				const saveBtn = tierModal?.query( 'footer', 'button[type="submit"]' );
+
+				payLoad.set( 'security', smliser_var.csrf_token );
+
+				if ( saveBtn ) {
+					saveBtn.disabled = true;
+				}
+
+				try {
+					const response = await smliserFetchJSON( smliserAjaxUrl( 'save-monetization' ), { method: 'POST', body: payLoad } );
+
+					if ( response.success ) {
+						SmliserToast.show( response.data?.message || smliserI18n.__( 'Saved' ), 3000 );
+
+						const next = new URL( window.location.href );
+
+						next.searchParams.delete( 'tier_id' );
+						setTimeout( () => window.location.assign( next.toString() ), 800 );
+						return;
+					}
+
+					const message = response.data?.message || smliserI18n.__( 'An unknown error occurred.' );
+
+					if ( response.data?.field_id ) {
+						highlightErrorField( tierForm, response.data.field_id, message );
+					}
+
+					SmliserToast.show( message, 6000 );
+				} catch ( error ) {
+					if ( error.field ) {
+						highlightErrorField( tierForm, error.field, error.message );
+					}
+
+					SmliserToast.show( error.message || smliserI18n.__( 'An unexpected error occurred' ), 6000 );
+				} finally {
+					if ( saveBtn ) {
+						saveBtn.disabled = false;
+					}
+				}
+			} );
+		}
+
+		/*
+		| Payment settings given once for the app (one dialog per provider).
+		*/
+
+		/** @type {Map<string, SmliserModal>} */
+		const settingsModals = new Map();
+
+		const openAppSettings = ( providerId ) => {
+			const form = ui.querySelector( `form.smliser-monetization_settings-form[data-provider="${ CSS.escape( providerId ) }"]` );
+
+			if ( ! form ) {
+				return;
+			}
+
+			let modal = settingsModals.get( providerId );
+
+			if ( ! modal ) {
+				const panel   = form.closest( '.smliser-monetization_settings' );
+				const saveBtn = el( 'button', {
+					type: 'button',
+					className: 'smliser-btn smliser-btn-primary',
+					innerHTML: '<i class="ti ti-device-floppy" aria-hidden="true"></i> ' + smliserI18n.esc( smliserI18n.__( 'Save' ) ),
+				} );
+
+				form.hidden = false;
+				form.classList.add( 'smliser-tier-form' );
+
+				modal = new SmliserModal( {
+					title: panel?.querySelector( 'h2' )?.textContent.trim() || smliserI18n.__( 'Payment settings' ),
+					body: form,
+					footer: saveBtn,
+					width: '640px',
+				} );
+
+				form.addEventListener( 'change', () => syncDependents( form ) );
+				form.addEventListener( 'submit', ( e ) => e.preventDefault() );
+
+				saveBtn.addEventListener( 'click', async () => {
+					if ( ! form.reportValidity() ) {
+						return;
+					}
+
+					const payLoad = new FormData( form );
+
+					payLoad.set( 'security', smliser_var.csrf_token );
+					saveBtn.disabled = true;
+
+					try {
+						const response = await smliserFetchJSON( smliserAjaxUrl( 'save-monetization-app-settings' ), { method: 'POST', body: payLoad } );
+
+						if ( response.success ) {
+							SmliserToast.show( response.data?.message || smliserI18n.__( 'Saved' ), 3000 );
+							setTimeout( () => window.location.reload(), 800 );
+							return;
+						}
+
+						const message = response.data?.message || smliserI18n.__( 'An unknown error occurred.' );
+
+						if ( response.data?.field_id ) {
+							highlightErrorField( form, response.data.field_id, message );
+						}
+
+						SmliserToast.show( message, 6000 );
+					} catch ( error ) {
+						if ( error.field ) {
+							highlightErrorField( form, error.field, error.message );
+						}
+
+						SmliserToast.show( error.message || smliserI18n.__( 'An unexpected error occurred' ), 6000 );
+					} finally {
+						saveBtn.disabled = false;
+					}
+				} );
+
+				settingsModals.set( providerId, modal );
+			}
+
+			syncDependents( form );
+			modal.open();
+		};
+
+		/*
+		| Tier cards and the sale switch.
+		*/
+
+		const deleteTier = async ( card ) => {
+			const tier = StringUtils.JSONparse( card?.dataset.json );
+
+			if ( ! tier ) {
+				return;
+			}
+
+			const confirmed = await SmliserModal.confirm( smliserI18n.sprintf( smliserI18n.__( 'Are you sure you want to delete tier "%s"?' ), tier.name ) );
+
+			if ( ! confirmed ) {
+				return;
+			}
+
+			const payLoad = new FormData();
+
+			payLoad.set( 'security', smliser_var.csrf_token );
+			payLoad.set( 'monetization_id', tier.monetization_id );
+			payLoad.set( 'tier_id', tier.id );
+
+			try {
+				const response = await smliserFetchJSON( smliserAjaxUrl( 'pricing-tier' ), { method: 'DELETE', body: payLoad } );
+
+				if ( ! response.success ) {
+					SmliserToast.show( response.data?.message || smliserI18n.__( 'Delete failed' ), 6000 );
+					return;
+				}
+
+				SmliserToast.show( response.data?.message || smliserI18n.__( 'Tier deleted' ), 4000 );
+
+				// A tier that licenses were issued from is archived, not deleted.
+				if ( response.data?.archived ) {
+					setTimeout( () => window.location.reload(), 1500 );
+					return;
+				}
+
+				fadeOutAndRemove( card, () => {
+					if ( ! ui.querySelector( '.smliser-tier-card' ) ) {
+						window.location.reload();
+					}
+				} );
+			} catch ( error ) {
+				SmliserToast.show( error.message || smliserI18n.__( 'Delete failed' ), 6000 );
 			}
 		};
 
-		// Free tiers have no prices: hide and disable the price fields, so they are not posted.
-		const pricing = tierForm?.querySelector( '[data-tier-pricing]' );
-		const paid    = tierForm?.querySelector( '[data-tier-paid]' );
+		/**
+		 * @param {HTMLInputElement} input - The sale switch.
+		 */
+		const toggleMonetization = async ( input ) => {
+			const payLoad = new FormData();
 
-		pricing?.addEventListener( 'change', () => {
-			const isPaid = 'paid' === pricing.value;
+			payLoad.set( 'security', smliser_var.csrf_token );
+			payLoad.set( 'monetization_id', input.dataset.monetizationId );
+			payLoad.set( 'enabled', input.checked ? '1' : '0' );
 
-			paid.hidden   = ! isPaid;
-			paid.disabled = ! isPaid;
-		} );
+			try {
+				const response = await smliserFetchJSON( smliserAjaxUrl( 'toggle-monetization-status' ), {
+					method: 'POST',
+					body: payLoad,
+				} );
 
-		const actions = {
-			async deleteTier( json ) {
-				const tier = StringUtils.JSONparse( json );
-
-				if ( ! tier ) {
-					return;
+				if ( ! response.success ) {
+					throw new Error( response.data?.message || smliserI18n.__( 'Update failed' ) );
 				}
 
-				const confirmed = await SmliserModal.confirm( smliserI18n.sprintf( smliserI18n.__( 'Are you sure you want to delete tier "%s"?' ), tier.name ) );
-
-				if ( ! confirmed ) {
-					return;
-				}
-
-				const payLoad = new FormData();
-
-				payLoad.set( 'security', smliser_var.csrf_token );
-				payLoad.set( 'monetization_id', tier.monetization_id );
-				payLoad.set( 'tier_id', tier.id );
-
-				try {
-					const response = await smliserFetchJSON( smliserAjaxUrl( 'pricing-tier' ), { method: 'DELETE', body: payLoad } );
-
-					if ( ! response.success ) {
-						SmliserToast.show( response.data?.message || smliserI18n.__( 'Delete failed' ), 6000 );
-						return;
-					}
-
-					SmliserToast.show( response.data?.message || smliserI18n.__( 'Tier deleted' ), 6000 );
-
-					// A tier that licenses were issued from is archived, not deleted.
-					if ( response.data?.archived ) {
-						setTimeout( () => window.location.reload(), 3000 );
-						return;
-					}
-
-					const table = document.querySelector( 'table.tier-list' );
-
-					fadeOutAndRemove( table?.querySelector( `tr.tier-row-${ CSS.escape( String( tier.id ) ) }` ), () => {
-						if ( ! table.querySelectorAll( 'tr' ).length ) {
-							table.innerHTML = '<tr><td>' + smliserI18n.esc( smliserI18n.__( 'No pricing tiers has been set' ) ) + '</td></tr>';
-						}
-					} );
-				} catch ( error ) {
-					SmliserToast.show( error.message || smliserI18n.__( 'Delete failed' ), 6000 );
-				}
-			},
-
-			/**
-			 * @param {HTMLInputElement} input - The toggle switch.
-			 */
-			async toggleMonetization( input ) {
-				const payLoad = new FormData();
-
-				payLoad.set( 'action', 'smliser_toggle_monetization' );
-				payLoad.set( 'security', smliser_var.csrf_token );
-				payLoad.set( 'monetization_id', input.dataset.monetizationId );
-				payLoad.set( 'enabled', input.checked ? '1' : '0' );
-
-				try {
-					const response = await smliserFetchJSON( smliserAjaxUrl( 'toggle-monetization-status' ), {
-						method: 'POST',
-						body: payLoad,
-					} );
-
-					if ( ! response.success ) {
-						throw new Error( response.data?.message || smliserI18n.__( 'Update failed' ) );
-					}
-
-					SmliserToast.show( response.data?.message || smliserI18n.__( 'Monetization updated' ), 3000 );
-				} catch ( error ) {
-					SmliserToast.show( error.message || smliserI18n.__( 'An unexpected error occurred' ), 6000 );
-					input.checked = ! input.checked;
-				}
-			},
-		};
-
-		const run = ( name, ...args ) => {
-			if ( name && Object.hasOwn( actions, name ) ) {
-				actions[ name ]( ...args );
+				SmliserToast.show( response.data?.message || smliserI18n.__( 'Monetization updated' ), 3000 );
+			} catch ( error ) {
+				SmliserToast.show( error.message || smliserI18n.__( 'An unexpected error occurred' ), 6000 );
+				input.checked = ! input.checked;
 			}
 		};
 
 		ui.addEventListener( 'click', ( e ) => {
-			const tierBtn = e.target.closest( '.smliser-tier-delete' );
+			const command = e.target.closest( '[data-command]' );
 
-			if ( tierBtn ) {
+			if ( command ) {
 				e.preventDefault();
-				run( tierBtn.dataset.action, tierBtn.closest( '.smliser-pricing-tier-info' )?.dataset.json );
+
+				if ( 'addTier' === command.dataset.command ) {
+					openTierEditor( null );
+				} else if ( 'editAppSettings' === command.dataset.command ) {
+					openAppSettings( command.dataset.provider );
+				}
+
+				return;
+			}
+
+			const action = e.target.closest( '.smliser-tier-card [data-action]' );
+
+			if ( ! action ) {
+				return;
+			}
+
+			e.preventDefault();
+
+			const card = action.closest( '.smliser-tier-card' );
+
+			if ( 'editTier' === action.dataset.action ) {
+				openTierEditor( StringUtils.JSONparse( card.dataset.json ) );
+			} else if ( 'deleteTier' === action.dataset.action ) {
+				deleteTier( card );
 			}
 		} );
 
@@ -1529,56 +1924,20 @@
 			const input = e.target.closest( '.smliser_toggle-switch-input' );
 
 			if ( 'toggleMonetization' === input?.dataset.action ) {
-				actions.toggleMonetization( input );
+				toggleMonetization( input );
 			}
 		} );
 
-		tierForm?.addEventListener( 'submit', async ( e ) => {
-			e.preventDefault();
+		// ?tier_id= opens that tier.
+		const editId = ui.dataset.editTier;
 
-			if ( ! tierForm.reportValidity() ) {
-				return;
+		if ( editId && '0' !== editId ) {
+			const card = ui.querySelector( `.tier-row-${ CSS.escape( editId ) }` );
+
+			if ( card ) {
+				openTierEditor( StringUtils.JSONparse( card.dataset.json ) );
 			}
-
-			const payLoad = new FormData( tierForm );
-			const spinner = showSpinner( '.smliser-spinner', true );
-
-			payLoad.set( 'security', smliser_var.csrf_token );
-
-			try {
-				const response = await smliserFetchJSON( smliserAjaxUrl( 'save-monetization' ), { method: 'POST', body: payLoad } );
-
-				if ( response.success ) {
-					SmliserToast.show( response.data?.message || smliserI18n.__( 'Operation successful' ), 3000 );
-
-					// Show the saved tier's form, with its new price row.
-					const next = new URL( window.location.href );
-
-					if ( response.data?.tier_id ) {
-						next.searchParams.set( 'tier_id', String( response.data.tier_id ) );
-					}
-
-					setTimeout( () => window.location.assign( next.toString() ), 1500 );
-					return;
-				}
-
-				const message = response.data?.message || smliserI18n.__( 'An unknown error occurred.' );
-
-				if ( response.data?.field_id ) {
-					highlightErrorField( response.data.field_id, message );
-				}
-
-				SmliserToast.show( message, 6000 );
-			} catch ( error ) {
-				if ( error.field ) {
-					highlightErrorField( error.field, error.message );
-				}
-
-				SmliserToast.show( error.message || smliserI18n.__( 'An unexpected error occurred' ), 6000 );
-			} finally {
-				removeSpinner( spinner );
-			}
-		} );
+		}
 	}
 
 	/*

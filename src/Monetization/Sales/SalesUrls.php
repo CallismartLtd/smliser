@@ -27,6 +27,7 @@ use SmartLicenseServer\RESTAPI\RESTProviderInterface;
  *   webhook_url( $provider_id )  POST /smliser/v1/monetization/webhooks/<provider ID>: receives
  *                                     the provider's webhooks (PaymentWebhookInterface).
  *   provider_icon_url( $provider )    The provider's icon, or the generic payment icon.
+ *   icon_url( $path )                 A core icon under assets/ (the remote store's).
  *
  * Give the webhook URL to the payment platform (show it on the provider's
  * settings, for example).
@@ -89,6 +90,16 @@ final class SalesUrls {
 			self::WEBHOOK_ROUTE,
 			MonetizationRegistry::parse_provider_id( $provider_id )['provider']
 		) );
+	}
+
+	/**
+	 * A core icon under assets/.
+	 *
+	 * @param string $path Relative to assets/, such as "images/payment-providers/payment.svg".
+	 * @return string
+	 */
+	public function icon_url( string $path ) : string {
+		return $this->urlmanager->assets_url( $path )->url();
 	}
 
 	/**

@@ -14,6 +14,8 @@ use InvalidArgumentException;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
+use SmartLicenseServer\Monetization\Providers\AppSettingsProviderInterface;
+use SmartLicenseServer\Monetization\Providers\ManualPaymentProvider;
 use SmartLicenseServer\Monetization\Providers\OnsiteProviderInterface;
 use SmartLicenseServer\Monetization\Providers\RemoteProvider;
 use SmartLicenseServer\Monetization\Sales\SalesUrls;
@@ -35,11 +37,16 @@ use SmartLicenseServer\Monetization\Sales\SalesUrls;
  *   prices[<n>][currency]           ISO 4217 code (paid tiers; at least one).
  *   prices[<n>][amount]             Decimal amount, such as "49.00".
  *   recurring                       "1" to bill every term where the provider can.
- *   offers[<provider ID>][enabled]  "1" to sell through that provider; remote stores
- *                                   use "remote:<service account ID>".
- *   offers[<provider ID>][<field>]  The provider's offer fields (get_offer_schema()).
+ *   offers[<provider ID>][enabled]  "1" to sell through that provider.
+ *   offers[<provider ID>][<field>]  The provider's offer fields (get_offer_schema()). The
+ *                                   remote store's "service_account" picks the account
+ *                                   the store uses; its offer is saved as
+ *                                   "remote:<service account ID>".
  */
 class TierEditor {
+
+	/** The remote store's icon, under assets/. */
+	public const REMOTE_ICON = 'images/payment-providers/remote-store.svg';
 
 	/**
 	 * @param MonetizationRegistry $providers
@@ -51,32 +58,32 @@ class TierEditor {
 	) {}
 
 	/**
-	 * The providers an app's tiers can be offered through, for the editor.
+	 * The providers an app's tiers can be offered through, for the editor:
+	 * one entry per provider. The remote store's offer names the service
+	 * account the store uses (its "service_account" field).
 	 *
 	 * @param HostedAppsInterface $app
-	 * @return list<array{provider_id: string, name: string, description: string, icon: string, kind: string, ready: bool, currencies: list<string>, recurring: bool, schema: array<string, array<string, mixed>>}>
-	 *         kind is "onsite" or "remote". Remote entries are one per service account,
-	 *         with no description or icon ("").
+	 * @return list<array{provider_id: string, name: string, description: string, icon: string, kind: string, ready: bool, note: string, currencies: list<string>, recurring: bool, schema: array<string, array<string, mixed>>}>
+	 *         kind is "onsite" or "remote". note says why a provider that is not ready cannot sell yet.
 	 */
 	public function offer_choices( HostedAppsInterface $app ) : array {
 		$choices = [];
 
 		foreach ( $this->providers->get_providers() as $provider ) {
 			if ( $provider instanceof RemoteProvider ) {
-				foreach ( $provider->get_channels( $app ) as $identifier => $account ) {
-					$choices[] = [
-						'provider_id' => RemoteProvider::provider_id_for( (string) $identifier ),
-						/* translators: %s: service account name. */
-						'name'        => sprintf( smliser__( 'Store: %s' ), $account->get_display_name() ),
-						'description' => '',
-						'icon'        => '',
-						'kind'        => 'remote',
-						'ready'       => true,
-						'currencies'  => [],
-						'recurring'   => false,
-						'schema'      => $provider->get_offer_schema( $app ),
-					];
-				}
+				$ready     = [] !== $provider->get_channels( $app );
+				$choices[] = [
+					'provider_id' => RemoteProvider::get_id(),
+					'name'        => RemoteProvider::get_name(),
+					'description' => $provider->get_description(),
+					'icon'        => $this->sales_urls->icon_url( self::REMOTE_ICON ),
+					'kind'        => 'remote',
+					'ready'       => $ready,
+					'note'        => $ready ? '' : smliser__( 'Needs an active service account that can work on this app.' ),
+					'currencies'  => [],
+					'recurring'   => false,
+					'schema'      => $provider->get_offer_schema( $app ),
+				];
 
 				continue;
 			}
@@ -85,16 +92,45 @@ class TierEditor {
 				continue;
 			}
 
+			$ready     = $provider->is_ready();
 			$choices[] = [
 				'provider_id' => $provider::get_id(),
 				'name'        => $provider::get_name(),
 				'description' => $provider->get_description(),
 				'icon'        => $this->sales_urls->provider_icon_url( $provider ),
 				'kind'        => 'onsite',
-				'ready'       => $provider->is_ready(),
+				'ready'       => $ready,
+				'note'        => $ready ? '' : smliser__( 'Not set up yet: hidden from buyers until an administrator sets it up.' ),
 				'currencies'  => array_values( $provider->get_currencies() ),
 				'recurring'   => $provider->supports_recurring(),
 				'schema'      => $provider->get_offer_schema( $app ),
+			];
+		}
+
+		return $choices;
+	}
+
+	/**
+	 * The providers with settings the app's seller gives once for every
+	 * tier (AppSettingsProviderInterface), with the app's saved values.
+	 *
+	 * @param HostedAppsInterface $app
+	 * @return list<array{provider_id: string, name: string, icon: string, schema: array<string, array<string, mixed>>, values: array<string, mixed>}>
+	 */
+	public function app_settings_choices( HostedAppsInterface $app ) : array {
+		$choices = [];
+
+		foreach ( $this->providers->get_providers() as $provider ) {
+			if ( ! $provider instanceof AppSettingsProviderInterface ) {
+				continue;
+			}
+
+			$choices[] = [
+				'provider_id' => $provider::get_id(),
+				'name'        => $provider::get_name(),
+				'icon'        => $provider instanceof OnsiteProviderInterface ? $this->sales_urls->provider_icon_url( $provider ) : '',
+				'schema'      => $provider->get_app_settings_schema( $app ),
+				'values'      => ProviderAppSettings::get( $app, $provider::get_id() ),
 			];
 		}
 
@@ -107,21 +143,32 @@ class TierEditor {
 	 * @param PricingTier                      $tier
 	 * @param list<array<string, mixed>>       $choices offer_choices() of the tier's app.
 	 * @param string                           $checkout_url The tier's checkout page.
-	 * @return array{id: int, name: string, term: string, sites: string, features: list<string>, price: string, recurring: bool, starts_at: string, offered_by: list<string>, for_sale: bool, archived: bool, checkout_url: string}
+	 * @return array{id: int, name: string, term: string, sites: string, features: list<string>, price: string, recurring: bool, starts_at: string, offered_by: list<string>, ways: list<array{name: string, icon: string}>, for_sale: bool, archived: bool, checkout_url: string, form: array<string, mixed>}
+	 *         form is form_values() of the tier, for the editor.
 	 */
 	public function tier_summary( PricingTier $tier, array $choices, string $checkout_url ) : array {
-		$names = array_column( $choices, 'name', 'provider_id' );
-		$by    = [];
+		$by_id = array_column( $choices, null, 'provider_id' );
+		$ways  = [];
 
 		foreach ( $tier->get_offers() as $offer ) {
-			$by[] = (string) ( $names[ $offer->get_provider_id() ] ?? $offer->get_provider_id() );
+			$choice = $by_id[ $offer->get_provider_type() ] ?? null;
+			$name   = (string) ( $choice['name'] ?? $offer->get_provider_id() );
+
+			if ( RemoteProvider::get_id() === $offer->get_provider_type() ) {
+				$accounts = (array) ( $choice['schema']['service_account']['options'] ?? [] );
+				$account  = (string) ( $accounts[ $offer->get_channel() ] ?? $offer->get_channel() );
+				/* translators: 1: "Remote store", 2: service account name. */
+				$name     = sprintf( smliser__( '%1$s (%2$s)' ), $name, $account );
+			}
+
+			$ways[] = [ 'name' => $name, 'icon' => (string) ( $choice['icon'] ?? '' ) ];
 		}
 
 		$sites = $tier->get_max_sites();
 
 		// Signed-in buyers claim a free tier on its checkout page; any offers are listed after.
 		if ( $tier->is_free() ) {
-			array_unshift( $by, smliser__( 'Free for signed-in buyers' ) );
+			array_unshift( $ways, [ 'name' => smliser__( 'Free for signed-in buyers' ), 'icon' => '' ] );
 		}
 
 		return [
@@ -133,10 +180,12 @@ class TierEditor {
 			'price'        => $tier->is_free() ? smliser__( 'Free' ) : implode( ' / ', array_map( static fn ( Price $price ) : string => $price->format(), array_values( $tier->get_prices() ) ) ),
 			'recurring'    => $tier->is_recurring(),
 			'starts_at'    => (string) $tier->get_starts_at()?->format( 'Y-m-d' ),
-			'offered_by'   => $by,
-			'for_sale'     => $tier->is_for_sale() && [] !== $by,
+			'offered_by'   => array_column( $ways, 'name' ),
+			'ways'         => $ways,
+			'for_sale'     => $tier->is_for_sale() && [] !== $ways,
 			'archived'     => PricingTier::STATUS_ARCHIVED === $tier->get_status(),
 			'checkout_url' => $checkout_url,
+			'form'         => $this->form_values( $tier ),
 		];
 	}
 
@@ -156,7 +205,19 @@ class TierEditor {
 		}
 
 		foreach ( $tier?->get_offers() ?? [] as $offer ) {
-			$offers[ $offer->get_provider_id() ] = $offer->get_data();
+			$data = $offer->get_data();
+
+			if ( RemoteProvider::get_id() === $offer->get_provider_type() ) {
+				// One remote offer per tier; the form names its service account.
+				$offers[ RemoteProvider::get_id() ] = [ 'service_account' => $offer->get_channel() ] + $data;
+				continue;
+			}
+
+			if ( ManualPaymentProvider::get_id() === $offer->get_provider_id() ) {
+				$data = ManualPaymentProvider::offer_form_values( $data );
+			}
+
+			$offers[ $offer->get_provider_id() ] = $data;
 		}
 
 		$prices[] = [ 'currency' => '', 'amount' => '' ];
@@ -318,7 +379,15 @@ class TierEditor {
 				return $this->refuse( sprintf( 'offers_%s_%s', $choice['provider_id'], $field ), $data->get_error_message() );
 			}
 
-			$offers[] = new TierOffer( $choice['provider_id'], $data, (int) $tier->get_id() );
+			$provider_id = $choice['provider_id'];
+
+			if ( 'remote' === $choice['kind'] ) {
+				// Saved per service account: only that account issues the tier's licenses.
+				$provider_id = RemoteProvider::provider_id_for( (string) $data['service_account'] );
+				unset( $data['service_account'] );
+			}
+
+			$offers[] = new TierOffer( $provider_id, $data, (int) $tier->get_id() );
 		}
 
 		return $offers;

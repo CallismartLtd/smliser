@@ -115,9 +115,10 @@ final class AppMonetizationPage {
 	 *   list<array<string, mixed>> $tiers   TierEditor::tier_summary() plus edit_url.
 	 *   array<string, mixed>       $form    TierEditor::form_values(): the tier edited, or a new one.
 	 *   list<array<string, mixed>> $choices TierEditor::offer_choices(): the ways to pay a tier can list.
+	 *   list<array<string, mixed>> $app_settings TierEditor::app_settings_choices(): given once for the app.
 	 *   array<string, string> $term_units Unit => label.
-	 *   array{status: bool, save: bool, delete: bool} $can
-	 *   array{save: string, status: string, delete: string} $actions
+	 *   array{status: bool, save: bool, delete: bool, settings: bool} $can
+	 *   array{save: string, status: string, delete: string, settings: string} $actions
 	 *   string $back_url The app's page.
 	 *
 	 * @param Request $request
@@ -183,16 +184,19 @@ final class AppMonetizationPage {
 				'tiers'        => $tiers,
 				'form'         => $this->editor->form_values( $editing ),
 				'choices'      => $choices,
+				'app_settings' => $this->editor->app_settings_choices( $app ),
 				'term_units'   => PricingTier::term_unit_labels(),
 				'can'          => [
-					'status' => $this->scope->can( 'monetization_status' ),
-					'save'   => $this->scope->can( 'pricing_save' ),
-					'delete' => $this->scope->can( 'pricing_delete' ),
+					'status'   => $this->scope->can( 'monetization_status' ),
+					'save'     => $this->scope->can( 'pricing_save' ),
+					'delete'   => $this->scope->can( 'pricing_delete' ),
+					'settings' => $this->scope->can( 'payment_settings' ),
 				],
 				'actions'      => [
-					'save'   => $this->urlmanager->client_dashboard_url( 'json/apps/monetization/save' )->url(),
-					'status' => $this->urlmanager->client_dashboard_url( 'json/apps/monetization/status' )->url(),
-					'delete' => $this->urlmanager->client_dashboard_url( 'json/apps/monetization/tier-delete' )->url(),
+					'save'     => $this->urlmanager->client_dashboard_url( 'json/apps/monetization/save' )->url(),
+					'status'   => $this->urlmanager->client_dashboard_url( 'json/apps/monetization/status' )->url(),
+					'delete'   => $this->urlmanager->client_dashboard_url( 'json/apps/monetization/tier-delete' )->url(),
+					'settings' => $this->urlmanager->client_dashboard_url( 'json/apps/monetization/app-settings' )->url(),
 				],
 				'new_url'      => $this->page_url( $app ),
 				'back_url'     => $app_url,

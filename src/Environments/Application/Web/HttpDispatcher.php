@@ -391,6 +391,12 @@ final class HttpDispatcher {
 						middleware: []
 					);
 
+					$this->router->post(
+						pattern: 'save-monetization-app-settings',
+						handler: [AppMonetization::class, 'handle_app_provider_settings_request'],
+						middleware: []
+					);
+
 					$this->router->delete(
 						pattern: 'pricing-tier',
 						handler: [AppMonetization::class, 'handle_monetization_tier_deletion_request'],
@@ -945,6 +951,11 @@ final class HttpDispatcher {
 					$this->router->post(
 						pattern: 'apps/monetization/save',
 						handler: [MonetizationActions::class, 'save']
+					);
+
+					$this->router->post(
+						pattern: 'apps/monetization/app-settings',
+						handler: [MonetizationActions::class, 'app_settings']
 					);
 
 					$this->router->post(

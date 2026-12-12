@@ -20,11 +20,12 @@ use SmartLicenseServer\Security\Actors\ServiceAccount;
  * own price, and issue licenses here through the Licensing API.
  *
  * A store needs no code on this server: it authenticates with a service
- * account. Each service account is a seller of its own, so a remote offer's
- * provider ID is "remote:<service account ID>" (its channel), and only that
- * account can issue licenses from the tier. A tier can be offered only
- * through service accounts of the app's owner (any active account, for an
- * app without an owner).
+ * account. A service account is not a provider by itself: it acts for its
+ * owner, and the seller picks the one the store uses on the tier's remote
+ * offer. The offer is saved as "remote:<service account ID>" (its channel),
+ * and only that account can issue licenses from the tier. The account must
+ * be active, belong to the app's owner (any owner, for an app without one)
+ * and be allowed to work on the app.
  *
  * The offer's price and link are only shown on the checkout page: the
  * store charges its own price.
@@ -60,8 +61,27 @@ class RemoteProvider implements MonetizationProviderInterface {
 
 	public function set_settings( array $settings ) : void {}
 
+	/**
+	 * What the tier editor says about the remote store.
+	 *
+	 * @return string
+	 */
+	public function get_description() : string {
+		return smliser__( 'Sell on your own store; it issues licenses here with a service account' );
+	}
+
 	public function get_offer_schema( HostedAppsInterface $app ) : array {
+		$accounts = array_map( static fn ( ServiceAccount $account ) : string => $account->get_display_name(), $this->get_channels( $app ) );
+
 		return [
+			'service_account' => [
+				'type'        => 'select',
+				'label'       => smliser__( 'Service account' ),
+				'default'     => 1 === count( $accounts ) ? (string) array_key_first( $accounts ) : '',
+				'options'     => $accounts,
+				'description' => smliser__( 'The account the store signs in with to issue this tier\'s licenses.' ),
+				'required'    => true,
+			],
 			'price' => [
 				'type'        => 'text',
 				'label'       => smliser__( 'Price shown' ),
@@ -80,6 +100,12 @@ class RemoteProvider implements MonetizationProviderInterface {
 	}
 
 	public function prepare_offer_data( array $input, HostedAppsInterface $app ) : array|Exception {
+		$account = trim( (string) ( $input['service_account'] ?? '' ) );
+
+		if ( '' === $account || ! array_key_exists( $account, $this->get_channels( $app ) ) ) {
+			return new Exception( 'invalid_service_account', smliser__( 'Choose the service account the store uses.' ), [ 'status' => 400, 'field_id' => 'service_account' ] );
+		}
+
 		$price        = trim( strip_tags( (string) ( $input['price'] ?? '' ) ) );
 		$checkout_url = trim( (string) ( $input['checkout_url'] ?? '' ) );
 
@@ -88,13 +114,15 @@ class RemoteProvider implements MonetizationProviderInterface {
 		}
 
 		return [
+			'service_account' => $account,
 			'price'        => mb_substr( $price, 0, 100 ),
 			'checkout_url' => $checkout_url,
 		];
 	}
 
 	/**
-	 * The service accounts that can sell an app's tiers.
+	 * The service accounts that can sell an app's tiers: active, the app
+	 * owner's, and allowed to work on the app.
 	 *
 	 * @param HostedAppsInterface $app
 	 * @return array<string, ServiceAccount> Identifier => account.
@@ -104,7 +132,9 @@ class RemoteProvider implements MonetizationProviderInterface {
 		$accounts = [];
 
 		foreach ( ServiceAccount::get_active( $owner_id ?: null ) as $account ) {
-			$accounts[ $account->get_identifier() ] = $account;
+			if ( $account->may_work_on_app( (int) $app->get_id() ) ) {
+				$accounts[ $account->get_identifier() ] = $account;
+			}
 		}
 
 		return $accounts;

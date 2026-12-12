@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-12 10:09+0000\n"
+"POT-Creation-Date: 2026-12-12 10:59+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -124,7 +124,7 @@ msgid "\"%s\" is not a date."
 msgstr "“%s”不是日期。"
 
 #. translators: %s: what the seller typed, such as "USD 49".
-#: src/Monetization/TierEditor.php:264
+#: src/Monetization/TierEditor.php:325
 #, php-format
 msgid "\"%s\" is not a price. Give a currency code such as USD and an amount above zero, such as 49.00."
 msgstr "“%s”不是有效价格。请填写货币代码（如 USD）和大于零的金额（如 49.00）。"
@@ -205,6 +205,12 @@ msgstr "%1$d / %2$d"
 msgid "%1$d of %2$d item"
 msgid_plural "%1$d of %2$d items"
 msgstr[0] "显示 %1$d 项，共 %2$d 项"
+
+#. translators: 1: "Remote store", 2: service account name.
+#: src/Monetization/TierEditor.php:161
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr "%1$s（%2$s）"
 
 #. translators: 1: opening <a> tag, 2: closing <a> tag
 #: src/Email/Templates/Accounts/OrganizationInviteEmail.php:79
@@ -498,6 +504,13 @@ msgstr "%d / 不限"
 msgid "%d page(s) rendered."
 msgstr "已渲染 %d 页。"
 
+#. translators: %d: number of pricing tiers.
+#: templates/admin/contents/repository/monetization.php:110
+#, php-format
+msgid "%d pricing tier"
+msgid_plural "%d pricing tiers"
+msgstr[0] "%d 个价格方案"
+
 #: themes/default/templates/pages/client/security.php:183
 #, php-format
 msgid "%d recovery codes remain."
@@ -608,7 +621,7 @@ msgstr "%s 请在此域名上重新激活许可证以获取新的。"
 msgid "%s Assets"
 msgstr "%s 资源"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:769
+#: src/Admin/ContentHandlers/RepositoryPage.php:771
 #, php-format
 msgid "%s Distributable Artifacts"
 msgstr "%s 可分发构件"
@@ -858,7 +871,7 @@ msgstr "%s 可读可写。"
 msgid "%s is removed."
 msgstr "%s 已移除。"
 
-#: assets/js/admin/core.js:2185
+#: assets/js/admin/core.js:2544
 #, javascript-format
 msgid "%s is required."
 msgstr "%s 为必填项。"
@@ -1145,7 +1158,7 @@ msgid "%s, custom"
 msgstr "%s，自定义"
 
 #. translators: %s: license term, such as "1 year".
-#: templates/admin/contents/repository/monetization.php:103 themes/default/templates/pages/client/app-monetization.php:118
+#: templates/admin/contents/repository/monetization.php:179 themes/default/templates/pages/client/app-monetization.php:132
 #, php-format
 msgid "%s, renews automatically"
 msgstr "%s，自动续订"
@@ -1155,21 +1168,9 @@ msgstr "%s，自动续订"
 msgid "(%s additional check(s) were still running when this report was generated.)"
 msgstr "（生成此报告时仍有 %s 项附加检查正在运行。）"
 
-#: templates/admin/contents/repository/monetization.php:95
-msgid "(Archived)"
-msgstr "（已归档）"
-
 #: src/Environments/Application/Auth/FolderOwnership.php:136
 msgid "(Get-Acl -LiteralPath '"
 msgstr "(Get-Acl -LiteralPath '"
-
-#: templates/admin/contents/repository/monetization.php:97
-msgid "(Not for sale)"
-msgstr "（未在售）"
-
-#: templates/admin/contents/repository/monetization.php:214 themes/default/templates/pages/client/app-monetization.php:265
-msgid "(not set up yet: hidden from buyers)"
-msgstr "（尚未设置：对买家隐藏）"
 
 #: themes/default/templates/pages/client/app-new.php:47 themes/default/templates/pages/client/app.php:143 themes/default/templates/pages/client/app.php:149 themes/default/templates/pages/client/app.php:158
 #: themes/default/templates/pages/client/app.php:287
@@ -1196,7 +1197,7 @@ msgstr "，计划任务和排队的任务将等待"
 msgid ", which accepts only packages signed by the keys you give it:"
 msgstr "，它只接受由您提供的密钥签名的软件包："
 
-#: templates/admin/contents/repository/monetization.php:230
+#: templates/admin/contents/repository/monetization.php:59
 msgid "-- Choose --"
 msgstr "-- 请选择 --"
 
@@ -1314,7 +1315,7 @@ msgid "A download token could not be issued; try again later."
 msgstr "无法签发下载令牌，请稍后重试。"
 
 #. translators: %s: size limit, e.g. 2 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1221
+#: src/Environments/Application/Web/HttpDispatcher.php:1232
 #, php-format
 msgid "A file is too large: this server accepts files up to %s. Upload a smaller file, or ask the site's administrators to raise the limit (upload_max_filesize)."
 msgstr "文件过大：此服务器接受的文件最大为 %s。请上传更小的文件，或请网站管理员提高限制（upload_max_filesize）。"
@@ -1419,9 +1420,9 @@ msgstr "个人（通过电子邮件地址）"
 msgid "A previous update is not finished. Finish it or roll it back first."
 msgstr "之前的更新尚未完成。请先完成或回滚它。"
 
-#: templates/admin/contents/repository/monetization.php:140
-msgid "A pricing tier is a license template with a price. Buyers pick a tier and one of the ways to pay you list for it."
-msgstr "定价层级是带有价格的许可证模板。买家选择一个层级，以及您为其提供的一种付款方式。"
+#: templates/admin/contents/repository/monetization.php:155
+msgid "A pricing tier is a license (term, sites, features) with a price. Add one to start selling this app."
+msgstr "价格方案是带价格的许可证（期限、站点数、功能）。添加一个即可开始销售此应用。"
 
 #: src/Monetization/LicensingService.php:77
 msgid "A provider reference needs a provider ID."
@@ -1546,7 +1547,7 @@ msgstr "API 文档：%s"
 msgid "API Key"
 msgstr "API 密钥"
 
-#: assets/js/admin/core.js:1804
+#: assets/js/admin/core.js:2163
 msgid "API Key Generated"
 msgstr "API 密钥已生成"
 
@@ -1662,7 +1663,7 @@ msgstr "访问截止"
 msgid "Access application package files"
 msgstr "访问应用程序包文件"
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:151
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:152
 msgid "Access denied"
 msgstr "拒绝访问"
 
@@ -1862,7 +1863,7 @@ msgstr "添加 %s"
 msgid "Add Artifact"
 msgstr "添加构件"
 
-#: src/Admin/ContentHandlers/LicensePage.php:575 src/Admin/ContentHandlers/RepositoryPage.php:768 src/Admin/ContentHandlers/RepositoryPage.php:859 templates/admin/contents/license/index.php:27
+#: src/Admin/ContentHandlers/LicensePage.php:575 src/Admin/ContentHandlers/RepositoryPage.php:770 src/Admin/ContentHandlers/RepositoryPage.php:861 templates/admin/contents/license/index.php:27
 #: templates/admin/contents/license/search.php:26
 msgid "Add New"
 msgstr "新增"
@@ -1875,6 +1876,10 @@ msgstr "添加新构件"
 msgid "Add New License"
 msgstr "添加新许可证"
 
+#: templates/admin/contents/repository/monetization.php:359 themes/default/templates/pages/client/app-monetization.php:311
+msgid "Add a currency"
+msgstr "添加货币"
+
 #: templates/admin/contents/license/purchase.php:245
 msgid "Add a note"
 msgstr "添加备注"
@@ -1883,11 +1888,11 @@ msgstr "添加备注"
 msgid "Add a passkey"
 msgstr "添加通行密钥"
 
-#: templates/admin/contents/repository/monetization.php:137 themes/default/templates/pages/client/app-monetization.php:168
+#: themes/default/templates/pages/client/app-monetization.php:231
 msgid "Add a pricing tier"
 msgstr "添加价格层级"
 
-#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:98
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:121 templates/admin/contents/repository/monetization.php:126
 msgid "Add a pricing tier first."
 msgstr "请先添加一个价格层级。"
 
@@ -1937,6 +1942,10 @@ msgstr "添加组织"
 msgid "Add owner"
 msgstr "添加所有者"
 
+#: templates/admin/contents/repository/monetization.php:131 templates/admin/contents/repository/monetization.php:156 assets/js/admin/core.js:1634 assets/js/admin/core.js:1649
+msgid "Add pricing tier"
+msgstr "添加价格方案"
+
 #: src/Admin/ContentHandlers/AccessControlPage.php:837 templates/admin/contents/accounts/index.php:110 templates/admin/contents/accounts/index.php:164 templates/admin/contents/accounts/principals.php:61
 msgid "Add service account"
 msgstr "添加服务账户"
@@ -1950,7 +1959,7 @@ msgstr "添加 %s 中“服务器 cron 与队列工作进程”下显示的调�
 msgid "Add the scheduler cron job shown in Tools > Background Processing, or use the combined `smliser cron` command."
 msgstr "添加“工具 > 后台处理”中显示的调度器 cron 任务，或使用组合命令 `smliser cron`。"
 
-#: templates/admin/contents/repository/monetization.php:253 themes/default/templates/pages/client/app-monetization.php:288
+#: themes/default/templates/pages/client/app-monetization.php:377
 msgid "Add tier"
 msgstr "添加层级"
 
@@ -2141,8 +2150,8 @@ msgstr "同时将此备注通过邮件发送给买家（%s）"
 msgid "Amazon SES"
 msgstr "Amazon SES"
 
-#: src/Email/Templates/Monetization/PaymentFailedEmail.php:103 src/Email/Templates/Monetization/PaymentFailedEmail.php:231 src/Email/Templates/Monetization/PaymentReceivedEmail.php:213 templates/admin/contents/repository/monetization.php:182
-#: themes/default/templates/pages/client/app-monetization.php:229
+#: src/Email/Templates/Monetization/PaymentFailedEmail.php:103 src/Email/Templates/Monetization/PaymentFailedEmail.php:231 src/Email/Templates/Monetization/PaymentReceivedEmail.php:213 templates/admin/contents/repository/monetization.php:370
+#: themes/default/templates/pages/client/app-monetization.php:293 themes/default/templates/pages/client/app-monetization.php:306
 msgid "Amount"
 msgstr "金额"
 
@@ -2263,7 +2272,8 @@ msgstr "组织是代表一个团体、企业或其他实体的账户，可在其
 msgid "An organization, by its slug"
 msgstr "组织（通过 slug）"
 
-#: assets/js/admin/core.js:1124 assets/js/admin/core.js:1507 assets/js/admin/core.js:1577 assets/js/globals.js:334
+#: assets/js/admin/core.js:1124 assets/js/admin/core.js:1725 assets/js/admin/core.js:1802 assets/js/admin/core.js:1886
+#: assets/js/globals.js:334
 msgid "An unexpected error occurred"
 msgstr "发生意外错误"
 
@@ -2287,7 +2297,7 @@ msgstr "处理过程中发生意外或未定义的文件错误。"
 msgid "An unexpected server error occurred while processing the request."
 msgstr "处理请求时发生意外的服务器错误。"
 
-#: assets/js/admin/core.js:1565 assets/js/admin/core.js:1721
+#: assets/js/admin/core.js:1713 assets/js/admin/core.js:1790 assets/js/admin/core.js:2080
 msgid "An unknown error occurred."
 msgstr "发生未知错误。"
 
@@ -2381,10 +2391,6 @@ msgstr "应用元数据"
 msgid "App Name"
 msgstr "应用名称"
 
-#: templates/admin/contents/repository/monetization.php:43
-msgid "App Name:"
-msgstr "应用名称："
-
 #: src/Exceptions/FileRequestException.php:139
 msgid "App Not Found"
 msgstr "未找到应用"
@@ -2393,7 +2399,7 @@ msgstr "未找到应用"
 msgid "App Slug Conflict"
 msgstr "应用别名冲突"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:471 src/Admin/ContentHandlers/RepositoryPage.php:871
+#: src/Admin/ContentHandlers/RepositoryPage.php:471 src/Admin/ContentHandlers/RepositoryPage.php:873
 msgid "App Storage"
 msgstr "应用存储"
 
@@ -2425,10 +2431,6 @@ msgstr "应用转让"
 msgid "App Type"
 msgstr "应用类型"
 
-#: templates/admin/contents/repository/monetization.php:48
-msgid "App Type:"
-msgstr "应用类型："
-
 #: src/HostedApps/HostingController.php:96
 #, php-format
 msgid "App class for type \"%s\" not found."
@@ -2450,7 +2452,7 @@ msgstr "应用信息请求"
 msgid "App licenses"
 msgstr "应用许可证"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:818
+#: src/Admin/ContentHandlers/RepositoryPage.php:820
 msgid "App monetization"
 msgstr "应用变现"
 
@@ -2458,7 +2460,7 @@ msgstr "应用变现"
 msgid "App no longer available"
 msgstr "应用已不可用"
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:139 src/ClientDashboard/ContentHandlers/AppsPage.php:313
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:140 src/ClientDashboard/ContentHandlers/AppsPage.php:313
 msgid "App not found"
 msgstr "未找到应用"
 
@@ -2495,10 +2497,6 @@ msgstr "App.json 文件"
 #: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:183
 msgid "Application"
 msgstr "应用"
-
-#: templates/admin/contents/repository/monetization.php:40
-msgid "Application Details"
-msgstr "应用详情"
 
 #: src/Email/Templates/Apps/AppPublishedEmail.php:69 src/Email/Templates/Apps/AppPublishedEmail.php:191 src/Email/Templates/Apps/AppUpdatedEmail.php:73 src/Email/Templates/Apps/AppUpdatedEmail.php:194
 msgid "Application Name"
@@ -2545,7 +2543,7 @@ msgstr "应用更新"
 msgid "Apply these settings? Earlier bypass links stop working; this browser keeps access."
 msgstr "应用这些设置？之前的绕行链接将失效；此浏览器保留访问权限。"
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:149 src/ClientDashboard/ContentHandlers/AppsPage.php:104 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:30
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:150 src/ClientDashboard/ContentHandlers/AppsPage.php:104 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:30
 #: templates/admin/contents/broadcasts/index.php:53 templates/admin/contents/broadcasts/search.php:40 templates/admin/contents/options/email/templates.php:60
 msgid "Apps"
 msgstr "应用"
@@ -2570,7 +2568,7 @@ msgstr "只认识旧密钥的应用会拒绝使用新密钥签名的软件包。
 msgid "Apps that trust only the current key refuse every package signed with a new one. Publish the new public key first, give developers time to ship app updates that trust both keys, and only then switch."
 msgstr "只信任当前密钥的应用会拒绝所有使用新密钥签名的软件包。请先发布新的公钥，给开发者时间发布同时信任两个密钥的应用更新，然后再切换。"
 
-#: assets/js/admin/core.js:1874
+#: assets/js/admin/core.js:2233
 #, javascript-format
 msgid "Apps that use the key of \"%s\" will no longer be able to sign in. You can generate a new key later."
 msgstr "使用“%s”密钥的应用将无法再登录。您可以稍后生成新密钥。"
@@ -2579,7 +2577,7 @@ msgstr "使用“%s”密钥的应用将无法再登录。您可以稍后生成�
 msgid "Apps uploaded for this account appear here."
 msgstr "为此账户上传的应用将显示在此处。"
 
-#: themes/default/templates/pages/client/app-monetization.php:110
+#: templates/admin/contents/repository/monetization.php:186 themes/default/templates/pages/client/app-monetization.php:124
 msgid "Archived"
 msgstr "已归档"
 
@@ -2597,7 +2595,7 @@ msgstr "确定要删除  %s 吗？"
 msgid "Are you sure you want to delete %s? This action cannot be reversed."
 msgstr "确定要删除 %s 吗？此操作无法撤消。"
 
-#: assets/js/admin/core.js:1444
+#: assets/js/admin/core.js:1826
 #, javascript-format
 msgid "Are you sure you want to delete tier \"%s\"?"
 msgstr "确定要删除层级“%s”吗？"
@@ -2606,7 +2604,7 @@ msgstr "确定要删除层级“%s”吗？"
 msgid "Are you sure you want to logout?"
 msgstr "确定要退出登录吗？"
 
-#: assets/js/admin/core.js:1997
+#: assets/js/admin/core.js:2356
 msgid "Are you sure you want to remove the selected member from this organization?"
 msgstr "确定要从此组织中移除所选成员吗？"
 
@@ -2614,7 +2612,7 @@ msgstr "确定要从此组织中移除所选成员吗？"
 msgid "Are you sure you want to remove this domain?"
 msgstr "确定要移除此域名吗？"
 
-#: assets/js/admin/core.js:2207
+#: assets/js/admin/core.js:2566
 msgid "Are you sure you want to reset the cache adapter to default settings?"
 msgstr "确定要将缓存适配器重置为默认设置吗？"
 
@@ -2653,6 +2651,10 @@ msgstr "申请新链接"
 #: templates/admin/contents/license/purchase.php:174
 msgid "Ask the payment provider about this purchase. When it reports the payment, the license is issued and emailed."
 msgstr "向付款服务商查询此购买。服务商报告付款后，许可证将被签发并通过邮件发送。"
+
+#: themes/default/templates/pages/client/app-monetization.php:359
+msgid "Ask the site administrator to create one."
+msgstr "请站点管理员创建一个。"
 
 #: templates/admin/contents/system/maintenance.php:146
 msgid "Ask visitors to retry after (seconds)"
@@ -2814,21 +2816,17 @@ msgstr "身份验证器或恢复码"
 msgid "Author"
 msgstr "作者"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:634
+#: src/Admin/ContentHandlers/RepositoryPage.php:636
 msgid "Author Name"
 msgstr "作者名称"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:648
+#: src/Admin/ContentHandlers/RepositoryPage.php:650
 msgid "Author Profile URL"
 msgstr "作者主页 URL"
 
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:367 themes/default/templates/pages/client/app-new.php:47
 msgid "Author profile URL"
 msgstr "作者主页 URL"
-
-#: templates/admin/contents/repository/monetization.php:61
-msgid "Author:"
-msgstr "作者："
 
 #: templates/admin/contents/license/index.php:87
 msgid "Auto Calc"
@@ -2854,7 +2852,7 @@ msgstr "自动计算"
 msgid "Automatic Updates"
 msgstr "自动更新"
 
-#: src/Monetization/Sales/SalesService.php:712
+#: src/Monetization/Sales/SalesService.php:714
 msgid "Automatic renewal could not be stopped. Please try again later."
 msgstr "无法停止自动续订。请稍后再试。"
 
@@ -3151,7 +3149,7 @@ msgid "Buy"
 msgstr "购买"
 
 #. translators: %s: app name.
-#: src/Monetization/ActionHandlers/CheckoutActions.php:109 themes/default/templates/pages/checkout.php:65
+#: src/Monetization/ActionHandlers/CheckoutActions.php:110 themes/default/templates/pages/checkout.php:65
 #, php-format
 msgid "Buy %s"
 msgstr "购买 %s"
@@ -3180,13 +3178,17 @@ msgstr "买家电子邮箱"
 msgid "Buyer's note"
 msgstr "买家备注"
 
-#: themes/default/templates/pages/client/app-monetization.php:78
+#: themes/default/templates/pages/client/app-monetization.php:92
 msgid "Buyers can buy a license for any tier below."
 msgstr "买家可以为下方任一层级购买许可证。"
 
-#: themes/default/templates/pages/client/app-monetization.php:78
+#: themes/default/templates/pages/client/app-monetization.php:92
 msgid "Buyers cannot buy this app now."
 msgstr "买家目前无法购买此应用。"
+
+#: templates/admin/contents/repository/monetization.php:148
+msgid "Buyers pick a tier, then one of its ways to pay."
+msgstr "买家先选择方案，再选择其中一种付款方式。"
 
 #: themes/default/templates/pages/repository/app.php:43
 msgid "By"
@@ -3258,9 +3260,9 @@ msgstr "缓存条目"
 msgid "Callismart"
 msgstr "Callismart"
 
-#: templates/admin/contents/repository/monetization.php:255 themes/default/templates/pages/client/app-monetization.php:290 assets/js/admin/json-editor.js:951 assets/js/admin/json-editor.js:1469
-#: assets/js/admin/json-editor.js:1682 assets/js/admin/json-editor.js:1864 assets/js/admin/modules.js:245 assets/js/admin/repository-browser.js:800
-#: assets/js/modal.js:886 assets/js/modal.js:1111 assets/js/passkeys.js:281
+#: themes/default/templates/pages/client/app-monetization.php:379 assets/js/admin/json-editor.js:951 assets/js/admin/json-editor.js:1469 assets/js/admin/json-editor.js:1682
+#: assets/js/admin/json-editor.js:1864 assets/js/admin/modules.js:245 assets/js/admin/repository-browser.js:800 assets/js/modal.js:886
+#: assets/js/modal.js:1111 assets/js/passkeys.js:281
 msgid "Cancel"
 msgstr "取消"
 
@@ -3389,7 +3391,7 @@ msgid "Character set"
 msgstr "字符集"
 
 #. translators: %s: currency codes, such as "USD, NGN".
-#: themes/default/templates/pages/client/app-monetization.php:276
+#: themes/default/templates/pages/client/app-monetization.php:351
 #, php-format
 msgid "Charges %s."
 msgstr "收费 %s。"
@@ -3500,7 +3502,7 @@ msgstr "结账 ID"
 msgid "Checkout attempts and completed sales for this app will appear here."
 msgstr "此应用的结账尝试和已完成销售将显示在这里。"
 
-#: templates/admin/contents/repository/monetization.php:116 themes/default/templates/pages/client/app-monetization.php:147
+#: templates/admin/contents/repository/monetization.php:223 themes/default/templates/pages/client/app-monetization.php:174
 msgid "Checkout page"
 msgstr "结账页面"
 
@@ -3596,7 +3598,7 @@ msgstr "选择您的登录方式以及账户的保护方式。每种方式在启
 msgid "Choose it if your host gave you a PostgreSQL database."
 msgstr "如果您的主机提供的是 PostgreSQL 数据库，请选择此项。"
 
-#: src/Monetization/Sales/SalesService.php:219
+#: src/Monetization/Sales/SalesService.php:221
 msgid "Choose one of the currencies offered."
 msgstr "请选择提供的货币之一。"
 
@@ -3621,7 +3623,7 @@ msgstr "选择要上传的扩展包（.zip）。"
 msgid "Choose the language of the installation. It is also saved as the site language and your account's language."
 msgstr "选择安装语言。它也会保存为站点语言和您账户的语言。"
 
-#: src/Monetization/TierEditor.php:198
+#: src/Monetization/TierEditor.php:259
 msgid "Choose the license term"
 msgstr "选择许可证期限"
 
@@ -3632,6 +3634,10 @@ msgstr "选择您要接收的可选电子邮件。有关账户安全、购买、
 #: src/Admin/ActionHandlers/PurchaseReview.php:192
 msgid "Choose the purchases to delete."
 msgstr "请选择要删除的购买。"
+
+#: src/Monetization/Providers/RemoteProvider.php:106
+msgid "Choose the service account the store uses."
+msgstr "请选择商店使用的服务账户。"
 
 #: src/Admin/ActionHandlers/ThemeManagement.php:108
 msgid "Choose the theme package (.zip) to upload."
@@ -3645,7 +3651,7 @@ msgstr "请选择要对许可证执行的操作。"
 msgid "Choose whether automatic updates are enabled."
 msgstr "选择是否启用自动更新。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:693
+#: src/Admin/ContentHandlers/RepositoryPage.php:695
 msgid "Choose whether this app appears on public repository pages."
 msgstr "选择是否在公共仓库页面显示此应用。"
 
@@ -3660,6 +3666,10 @@ msgstr "请选择将应用转让给个人还是组织。"
 #: src/ClientDashboard/ActionHandlers/ContextSwitch.php:59
 msgid "Choose who to act for."
 msgstr "选择代表谁操作。"
+
+#: themes/default/templates/pages/client/app-monetization.php:64
+msgid "Choose…"
+msgstr "请选择…"
 
 #: src/Background/Schedule/CoreSchedules.php:104
 msgid "Clean Expired Download Tokens"
@@ -3880,7 +3890,7 @@ msgstr "配置"
 msgid "Configuration Set Name"
 msgstr "配置集名称"
 
-#: templates/admin/contents/options/cache/index.php:70 templates/admin/contents/options/email/index.php:89 templates/admin/contents/options/monetization/monetization-providers.php:58
+#: templates/admin/contents/options/cache/index.php:70 templates/admin/contents/options/email/index.php:89 templates/admin/contents/options/monetization/monetization-providers.php:58 templates/admin/contents/repository/monetization.php:257
 msgid "Configure"
 msgstr "配置"
 
@@ -3908,7 +3918,7 @@ msgstr "确认"
 msgid "Confirm Action"
 msgstr "确认操作"
 
-#: assets/js/admin/core.js:1998
+#: assets/js/admin/core.js:2357
 msgid "Confirm Member Removal"
 msgstr "确认移除成员"
 
@@ -4031,7 +4041,7 @@ msgstr "继续"
 msgid "Continue to payment"
 msgstr "继续付款"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:707
+#: src/Admin/ContentHandlers/RepositoryPage.php:709
 msgid "Control public REST app details and listings; release and update checks remain available."
 msgstr "控制应用在公共 REST API 中的详情和列表显示；版本发布和更新检查仍可使用。"
 
@@ -4105,7 +4115,7 @@ msgstr "复制密钥"
 msgid "Copy license key"
 msgstr "复制许可证密钥"
 
-#: assets/js/page-forms.js:199
+#: assets/js/page-forms.js:250
 msgid "Copy recovery codes"
 msgstr "复制恢复代码"
 
@@ -4129,7 +4139,7 @@ msgstr "请立即复制此令牌。出于安全考虑，它不会再次显示。
 msgid "Copy to Clipboard"
 msgstr "复制到剪贴板"
 
-#: assets/js/page-forms.js:234
+#: assets/js/page-forms.js:285
 msgid "Copying failed. Select the codes and copy them yourself."
 msgstr "复制失败。请选中代码并手动复制。"
 
@@ -4501,7 +4511,7 @@ msgstr "Cron（smliser cron）"
 msgid "Cron URL (external service)"
 msgstr "Cron URL（外部服务）"
 
-#: templates/admin/contents/repository/monetization.php:181 themes/default/templates/pages/checkout.php:181 themes/default/templates/pages/client/app-monetization.php:225
+#: templates/admin/contents/repository/monetization.php:369 themes/default/templates/pages/checkout.php:181 themes/default/templates/pages/client/app-monetization.php:289 themes/default/templates/pages/client/app-monetization.php:302
 msgid "Currency"
 msgstr "货币"
 
@@ -4771,7 +4781,7 @@ msgstr "每个许可证密钥默认允许的激活次数。"
 msgid "Default number of days a newly generated license remains valid when no expiration date is specified."
 msgstr "未指定到期日期时，新生成的许可证默认保持有效的天数。"
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:59
+#: src/Monetization/Providers/ManualPaymentProvider.php:63
 msgid "Default payment instructions"
 msgstr "默认付款说明"
 
@@ -4814,8 +4824,8 @@ msgid "Defines whether this repository operates in production, staging, or devel
 msgstr "定义此存储库以生产、预发布还是开发模式运行。"
 
 #: templates/admin/contents/accounts/access-control-form.php:220 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:91 templates/admin/contents/license/purchase.php:264
-#: templates/admin/contents/license/purchase.php:268 templates/admin/contents/license/purchases.php:65 templates/admin/contents/repository/monetization.php:119 templates/admin/contents/repository/uploader.php:101
-#: themes/default/templates/pages/client/app-license.php:202 themes/default/templates/pages/client/app-monetization.php:155 themes/default/templates/pages/client/app.php:188 themes/default/templates/pages/client/app.php:191
+#: templates/admin/contents/license/purchase.php:268 templates/admin/contents/license/purchases.php:65 templates/admin/contents/repository/monetization.php:225 templates/admin/contents/repository/uploader.php:101
+#: themes/default/templates/pages/client/app-license.php:202 themes/default/templates/pages/client/app-monetization.php:182 themes/default/templates/pages/client/app.php:188 themes/default/templates/pages/client/app.php:191
 #: themes/default/templates/pages/client/app.php:245 themes/default/templates/pages/client/app.php:248 themes/default/templates/pages/client/organization.php:179 assets/js/admin/apps-uploader.js:1232
 #: assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
 msgid "Delete"
@@ -4864,7 +4874,7 @@ msgstr "删除构件"
 msgid "Delete backup"
 msgstr "删除备份"
 
-#: assets/js/admin/core.js:1460 assets/js/admin/core.js:1480
+#: assets/js/admin/core.js:1842 assets/js/admin/core.js:1860
 msgid "Delete failed"
 msgstr "删除失败"
 
@@ -4948,7 +4958,7 @@ msgid "Delete the payment receipts of decided purchases after the receipt retent
 msgstr "在凭证保留期过后，删除已处理购买的付款凭证，以及未被任何购买引用的凭证文件。"
 
 #. translators: %s: tier name.
-#: themes/default/templates/pages/client/app-monetization.php:151
+#: themes/default/templates/pages/client/app-monetization.php:178
 #, php-format
 msgid "Delete the pricing tier \"%s\"? Licenses already sold from it keep working."
 msgstr "删除价格层级“%s”？已售出的许可证将继续有效。"
@@ -4969,7 +4979,7 @@ msgstr "删除此项目？"
 msgid "Delete this license and its activity? This cannot be undone."
 msgstr "删除此许可证及其活动记录？此操作无法撤销。"
 
-#: themes/default/templates/pages/client/app-monetization.php:152
+#: themes/default/templates/pages/client/app-monetization.php:179
 msgid "Delete tier"
 msgstr "删除层级"
 
@@ -5055,15 +5065,11 @@ msgstr "已弃用"
 msgid "Description"
 msgstr "描述"
 
-#: templates/admin/contents/repository/monetization.php:57
-msgid "Description:"
-msgstr "描述："
-
 #: src/Admin/ContentHandlers/OptionsPage.php:527
 msgid "Designated contact email for server, infrastructure, or application hosting-related issues and notifications."
 msgstr "用于服务器、基础设施或应用托管相关问题和通知的指定联系邮箱。"
 
-#: assets/js/admin/core.js:2241
+#: assets/js/admin/core.js:2600
 msgid "Detail"
 msgstr "详情"
 
@@ -5107,7 +5113,7 @@ msgid "Directory traversal sequences are not allowed."
 msgstr "不允许使用目录遍历序列。"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:265 src/Admin/ContentHandlers/ModulesPage.php:501 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139
-#: assets/js/admin/core.js:2109 assets/js/admin/email-editor.js:985
+#: assets/js/admin/core.js:2468 assets/js/admin/email-editor.js:985
 msgid "Disable"
 msgstr "禁用"
 
@@ -5143,12 +5149,12 @@ msgstr "禁用损坏的扩展“%s”？"
 msgid "Disable the extension \"%s\" before removing it."
 msgstr "请先停用扩展“%s”再移除。"
 
-#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2110
+#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2469
 msgid "Disable this template"
 msgstr "禁用此模板"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:479 templates/admin/contents/accounts/index.php:36 templates/admin/contents/accounts/principals.php:71 templates/admin/contents/options/email/editor.php:93
-#: templates/admin/contents/options/email/templates.php:125 assets/js/admin/core.js:2113 assets/js/admin/email-editor.js:993
+#: templates/admin/contents/options/email/templates.php:125 assets/js/admin/core.js:2472 assets/js/admin/email-editor.js:993
 msgid "Disabled"
 msgstr "已禁用"
 
@@ -5196,12 +5202,12 @@ msgstr "文档 URL"
 msgid "Domain value was not found"
 msgstr "未找到域名值"
 
-#: assets/js/admin/maintenance.js:127 assets/js/page-forms.js:200
+#: assets/js/admin/maintenance.js:127 assets/js/page-forms.js:251
 msgid "Done"
 msgstr "完成"
 
 #: src/ClientDashboard/ActionHandlers/AppActions.php:376 assets/js/admin/background.js:93 assets/js/admin/maintenance.js:96 assets/js/admin/maintenance.js:113
-#: assets/js/admin/modules.js:160 assets/js/admin/modules.js:354 assets/js/admin/modules.js:934 assets/js/page-forms.js:140
+#: assets/js/admin/modules.js:160 assets/js/admin/modules.js:354 assets/js/admin/modules.js:934 assets/js/page-forms.js:191
 msgid "Done."
 msgstr "完成。"
 
@@ -5233,7 +5239,7 @@ msgstr "下载 .txt"
 msgid "Download Growth"
 msgstr "下载增长"
 
-#: assets/js/admin/core.js:1782
+#: assets/js/admin/core.js:2141
 msgid "Download Key"
 msgstr "下载密钥"
 
@@ -5304,7 +5310,7 @@ msgstr "下载我的数据"
 msgid "Download package"
 msgstr "下载软件包"
 
-#: assets/js/page-forms.js:198
+#: assets/js/page-forms.js:249
 msgid "Download recovery codes"
 msgstr "下载恢复代码"
 
@@ -5476,7 +5482,7 @@ msgstr "每个应用的主软件包在上传时都会签名，且签名中包含
 msgid "Each call runs as a web request, so jobs are processed for up to 25 seconds per call. If your hosting offers cron jobs, the hosting panel option is more reliable."
 msgstr "每次调用都作为一个 Web 请求运行，因此每次调用最多处理 25 秒的任务。如果您的主机提供 cron 任务，主机面板选项更可靠。"
 
-#: assets/js/page-forms.js:186
+#: assets/js/page-forms.js:237
 msgid "Each code works once. They will not be shown again."
 msgstr "每个代码只能使用一次。它们不会再次显示。"
 
@@ -5484,29 +5490,29 @@ msgstr "每个代码只能使用一次。它们不会再次显示。"
 msgid "Each runner records its last run. This list refreshes every 30 seconds while the page is open."
 msgstr "每个运行器都会记录其上次运行。页面打开时此列表每 30 秒刷新一次。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:793 templates/admin/contents/accounts/access-control-form.php:212 templates/admin/contents/accounts/index.php:262 templates/admin/contents/accounts/principals.php:305
-#: templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54 templates/admin/contents/license/view.php:231 templates/admin/contents/repository/monetization.php:113
-#: templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155 themes/default/templates/pages/client/app-monetization.php:144 assets/js/admin/apps-uploader.js:1226
+#: src/Admin/ContentHandlers/RepositoryPage.php:795 templates/admin/contents/accounts/access-control-form.php:212 templates/admin/contents/accounts/index.php:262 templates/admin/contents/accounts/principals.php:305
+#: templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54 templates/admin/contents/license/view.php:231 templates/admin/contents/repository/monetization.php:220
+#: templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155 themes/default/templates/pages/client/app-monetization.php:171 assets/js/admin/apps-uploader.js:1226
 msgid "Edit"
 msgstr "编辑"
 
 #. translators: %s: tier name.
-#: templates/admin/contents/repository/monetization.php:136 themes/default/templates/pages/client/app-monetization.php:168
-#, php-format
+#: themes/default/templates/pages/client/app-monetization.php:231 assets/js/admin/core.js:1648
+#, php-format, javascript-format
 msgid "Edit \"%s\""
 msgstr "编辑“%s”"
 
 #. translators: 1: app type, e.g. Software. 2: app name.
-#: src/Admin/ContentHandlers/RepositoryPage.php:766 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:15
+#: src/Admin/ContentHandlers/RepositoryPage.php:768 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:15
 #, php-format
 msgid "Edit %s: %s"
 msgstr "编辑 %s：%s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:792 src/Admin/ContentHandlers/RepositoryPage.php:877
+#: src/Admin/ContentHandlers/RepositoryPage.php:794 src/Admin/ContentHandlers/RepositoryPage.php:879
 msgid "Edit App"
 msgstr "编辑应用"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:895
+#: src/Admin/ContentHandlers/RepositoryPage.php:897
 msgid "Edit App Artifacts"
 msgstr "编辑应用构件"
 
@@ -5587,7 +5593,7 @@ msgstr "编辑值"
 msgid "Edit your application's JSON file (app.json). File contents will be served in the REST API response."
 msgstr "编辑您的应用 JSON 文件（app.json）。文件内容将在 REST API 响应中提供。"
 
-#: themes/default/templates/pages/client/app-monetization.php:108
+#: themes/default/templates/pages/client/app-monetization.php:122
 msgid "Editing"
 msgstr "正在编辑"
 
@@ -5724,7 +5730,7 @@ msgstr "在应用所有权转让被提出、接受、拒绝、取消或过期时
 msgid "Emails the site administration address when an update is available, installed automatically, or failed."
 msgstr "当有可用更新、自动安装更新或更新失败时，向站点管理邮箱发送电子邮件。"
 
-#: src/Admin/ContentHandlers/ModulesPage.php:505 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139 assets/js/admin/core.js:2109
+#: src/Admin/ContentHandlers/ModulesPage.php:505 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139 assets/js/admin/core.js:2468
 #: assets/js/admin/email-editor.js:985
 msgid "Enable"
 msgstr "启用"
@@ -5755,12 +5761,12 @@ msgstr "请先启用扩展“%s”：“%s”需要它。"
 msgid "Enable this extension after installing? It loads from the next request on."
 msgstr "安装后启用此扩展？它将从下一个请求开始加载。"
 
-#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2110
+#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2469
 msgid "Enable this template"
 msgstr "启用此模板"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:477 templates/admin/contents/options/email/editor.php:93 templates/admin/contents/options/email/templates.php:125 themes/default/templates/pages/client/security.php:97
-#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:2113 assets/js/admin/email-editor.js:993
+#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:2472 assets/js/admin/email-editor.js:993
 msgid "Enabled"
 msgstr "已启用"
 
@@ -5808,7 +5814,7 @@ msgstr "请输入有效的电子邮件地址，例如 you@example.com。"
 msgid "Enter a valid email address."
 msgstr "请输入有效的电子邮件地址。"
 
-#: src/Monetization/Sales/SalesService.php:1120
+#: src/Monetization/Sales/SalesService.php:1122
 msgid "Enter a valid email address; the license is sent there."
 msgstr "请输入有效的电子邮件地址；许可证将发送到该地址。"
 
@@ -5881,12 +5887,12 @@ msgstr "输入角色名称"
 msgid "Enter role slug"
 msgstr "输入角色别名"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:678
+#: src/Admin/ContentHandlers/RepositoryPage.php:680
 #, php-format
 msgid "Enter the %s status"
 msgstr "输入%s状态"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:649
+#: src/Admin/ContentHandlers/RepositoryPage.php:651
 #, php-format
 msgid "Enter the URL of the %s author profile."
 msgstr "输入%s作者主页的 URL。"
@@ -5901,12 +5907,12 @@ msgstr "输入发送到 %s 的验证码。"
 msgid "Enter the maximum number of domains allowed to install this license."
 msgstr "输入允许安装此许可证的最大域名数。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:635
+#: src/Admin/ContentHandlers/RepositoryPage.php:637
 #, php-format
 msgid "Enter the name of the %s author."
 msgstr "输入%s作者的名称。"
 
-#: src/Monetization/Sales/SalesService.php:1116
+#: src/Monetization/Sales/SalesService.php:1118
 msgid "Enter the name the license is issued to."
 msgstr "输入许可证签发对象的名称。"
 
@@ -5949,7 +5955,7 @@ msgstr "环境模式"
 msgid "Error"
 msgstr "错误"
 
-#: assets/js/admin/core.js:2118
+#: assets/js/admin/core.js:2477
 msgid "Error Occurred"
 msgstr "发生错误"
 
@@ -6226,7 +6232,7 @@ msgstr "复制到剪贴板失败"
 msgid "Failed to delete entity. Transaction rolled back."
 msgstr "删除实体失败。事务已回滚。"
 
-#: src/Monetization/Controller.php:164
+#: src/Monetization/Controller.php:217
 msgid "Failed to delete the pricing tier, please try again."
 msgstr "删除定价层级失败，请重试。"
 
@@ -6278,14 +6284,10 @@ msgstr "一般"
 msgid "Fatal Error"
 msgstr "致命错误"
 
-#: src/Admin/ContentHandlers/LicensePage.php:545 themes/default/templates/pages/client/app-license.php:165 themes/default/templates/pages/client/app-monetization.php:136 themes/default/templates/pages/client/app-monetization.php:202
-#: themes/default/templates/pages/client/license.php:95
+#: src/Admin/ContentHandlers/LicensePage.php:545 templates/admin/contents/repository/monetization.php:200 templates/admin/contents/repository/monetization.php:340 themes/default/templates/pages/client/app-license.php:165
+#: themes/default/templates/pages/client/app-monetization.php:163 themes/default/templates/pages/client/app-monetization.php:265 themes/default/templates/pages/client/license.php:95
 msgid "Features"
 msgstr "功能"
-
-#: templates/admin/contents/repository/monetization.php:105 templates/admin/contents/repository/monetization.php:163
-msgid "Features:"
-msgstr "功能："
 
 #: assets/js/admin/json-editor.js:1753
 msgid "Fetching…"
@@ -6499,7 +6501,7 @@ msgstr "适用于 VPS 或独立服务器。cron 每分钟运行计划任务，�
 msgid "For hosting without cron. A free service such as cron-job.org requests this site's cron URL every 5 to 10 minutes; each request runs what is due. Visits to the site never run it."
 msgstr "适用于没有 cron 的主机。cron-job.org 等免费服务每 5 到 10 分钟请求一次此站点的 cron URL；每次请求都会运行到期的任务。站点访问永远不会运行它。"
 
-#: themes/default/templates/pages/client/app-monetization-list.php:27 themes/default/templates/pages/client/app-monetization.php:80
+#: templates/admin/contents/repository/monetization.php:117 themes/default/templates/pages/client/app-monetization-list.php:27 themes/default/templates/pages/client/app-monetization.php:94
 msgid "For sale"
 msgstr "在售"
 
@@ -6507,7 +6509,7 @@ msgstr "在售"
 msgid "For shared hosting with a \"Cron Jobs\" page (cPanel, Plesk, DirectAdmin). One cron job runs the due tasks and then the queued jobs, every minute or every 5 minutes."
 msgstr "适用于带有“Cron 作业”页面的共享主机（cPanel、Plesk、DirectAdmin）。一个 cron 作业每分钟或每 5 分钟先运行到期任务，再运行排队的任务。"
 
-#: assets/js/admin/core.js:1781
+#: assets/js/admin/core.js:2140
 #, javascript-format
 msgid "For: %s"
 msgstr "用于：%s"
@@ -6540,7 +6542,7 @@ msgstr "格式化 JSON"
 msgid "Format JSON (prettify)"
 msgstr "格式化 JSON（美化）"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:404 src/ClientDashboard/ContentHandlers/PurchasesPage.php:93 src/HostedApps/ContentHandlers/RepositoryPages.php:408 src/Monetization/TierEditor.php:133
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:404 src/ClientDashboard/ContentHandlers/PurchasesPage.php:93 src/HostedApps/ContentHandlers/RepositoryPages.php:408 src/Monetization/TierEditor.php:180
 #: templates/admin/contents/license/purchase.php:80 themes/default/templates/pages/checkout.php:75 assets/js/admin/modules.js:1135
 msgid "Free"
 msgstr "免费"
@@ -6555,7 +6557,7 @@ msgstr "释放 %s？在许可证重新在其上激活之前，它将无法使用
 msgid "Free a site to let the license be activated somewhere else. The site loses its download access at once."
 msgstr "释放一个站点，即可在其他地方激活该许可证。该站点会立即失去下载权限。"
 
-#: src/Monetization/TierEditor.php:124
+#: src/Monetization/TierEditor.php:171
 msgid "Free for signed-in buyers"
 msgstr "已登录买家免费"
 
@@ -6563,7 +6565,11 @@ msgstr "已登录买家免费"
 msgid "Free site"
 msgstr "释放站点"
 
-#: templates/admin/contents/repository/monetization.php:174 themes/default/templates/pages/client/app-monetization.php:218
+#: templates/admin/contents/repository/monetization.php:378
+msgid "Free tiers are claimed on the checkout page; only a remote store can be listed besides."
+msgstr "免费方案在结账页面领取；此外只能列出外部商店。"
+
+#: templates/admin/contents/repository/monetization.php:354 themes/default/templates/pages/client/app-monetization.php:281
 msgid "Free: signed-in buyers get a license at no cost"
 msgstr "免费：已登录的买家可免费获得许可证"
 
@@ -6671,11 +6677,11 @@ msgstr "生成令牌"
 msgid "Generate a key, then replace the value of %s in the .env file with it:"
 msgstr "生成一个密钥，然后用它替换 .env 文件中 %s 的值："
 
-#: assets/js/admin/core.js:1871
+#: assets/js/admin/core.js:2230
 msgid "Generate a new API key"
 msgstr "生成新的 API 密钥"
 
-#: assets/js/admin/core.js:1878
+#: assets/js/admin/core.js:2237
 msgid "Generate key"
 msgstr "生成密钥"
 
@@ -6713,7 +6719,7 @@ msgstr "Ghostscript 未写入任何页面。"
 msgid "Give a file path with --output=<file>."
 msgstr "请使用 --output=<file> 指定文件路径。"
 
-#: src/Monetization/TierEditor.php:212
+#: src/Monetization/TierEditor.php:273
 msgid "Give a paid tier at least one price."
 msgstr "付费层级至少需要设置一个价格。"
 
@@ -6724,6 +6730,18 @@ msgstr "在销售之外手动向他人发放许可证：评测者、合作伙伴
 #: src/RESTAPI/Handlers/Licensing.php:203
 msgid "Give the external_ref of the sale."
 msgstr "请提供该笔销售的 external_ref。"
+
+#: src/Monetization/Providers/ManualPaymentProvider.php:126
+msgid "Give this tier's payment instructions, or untick \"Use different payment instructions for this tier\"."
+msgstr "请填写此方案的付款说明，或取消勾选“为此方案使用不同的付款说明”。"
+
+#: themes/default/templates/pages/client/app-monetization.php:196
+msgid "Given once for every tier of this app. A tier can still have its own."
+msgstr "为此应用的所有方案统一填写一次。单个方案仍可使用自己的说明。"
+
+#: templates/admin/contents/repository/monetization.php:265
+msgid "Given once for every tier. A tier can still have its own."
+msgstr "为所有方案统一填写一次。单个方案仍可使用自己的说明。"
 
 #: templates/admin/contents/options/email/index.php:33
 msgid "Global Email Configuration"
@@ -6906,7 +6924,7 @@ msgstr "主页 URL"
 msgid "Hosted Application"
 msgstr "托管应用"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:910
+#: src/Admin/ContentHandlers/RepositoryPage.php:912
 msgid "Hosted apps"
 msgstr "托管应用"
 
@@ -6926,9 +6944,9 @@ msgstr "主机面板 cron 任务"
 msgid "Hostname sent in the EHLO command. Must be an FQDN or IP literal like [1.2.3.4]. Leave blank to auto-detect."
 msgstr "在 EHLO 命令中发送的主机名。必须是 FQDN 或类似 [1.2.3.4] 的 IP 字面量。留空则自动检测。"
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:61
-msgid "How buyers pay: bank details, the reference to quote. Used when a tier gives no instructions of its own."
-msgstr "买家的付款方式：银行信息、需填写的参考号。当层级没有自己的说明时使用。"
+#: src/Monetization/Providers/ManualPaymentProvider.php:81
+msgid "How buyers pay you: bank details, the reference to quote. Every tier uses these unless it has its own."
+msgstr "买家如何向您付款：银行信息、需注明的参考号。除非方案有自己的说明，否则所有方案都使用这些说明。"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:498
 msgid "How dates are written. Pick one, or write your own with PHP date() characters."
@@ -7015,7 +7033,7 @@ msgstr "图标"
 msgid "Identifier"
 msgstr "标识符"
 
-#: assets/js/admin/core.js:1778
+#: assets/js/admin/core.js:2137
 msgid "Identifier: "
 msgstr "标识符： "
 
@@ -7291,7 +7309,7 @@ msgstr "如果您因无法访问身份验证器应用或恢复码而申请此重
 msgid "If your hosting offers cron jobs, use the hosting panel cron job in %s instead; on a VPS, use cron with a queue worker."
 msgstr "如果您的主机提供 cron 任务，请改用 %s 中的主机面板 cron 任务；在 VPS 上，请使用 cron 加队列工作进程。"
 
-#: themes/default/templates/pages/client/app-monetization.php:191
+#: themes/default/templates/pages/client/app-monetization.php:254
 msgid "Ignored for a lifetime license."
 msgstr "终身许可证会忽略此项。"
 
@@ -7717,7 +7735,7 @@ msgstr "尚未验证。"
 msgid "It is verified."
 msgstr "已验证。"
 
-#: src/Monetization/Controller.php:54
+#: src/Monetization/Controller.php:55
 msgid "Item type is required"
 msgstr "项目类型为必填项"
 
@@ -7980,11 +7998,7 @@ msgstr "留空表示终身许可证。"
 msgid "Leave empty for the standard port ("
 msgstr "留空则使用标准端口（"
 
-#: templates/admin/contents/repository/monetization.php:161
-msgid "Leave empty for unlimited"
-msgstr "留空表示不限"
-
-#: themes/default/templates/pages/client/app-monetization.php:198
+#: themes/default/templates/pages/client/app-monetization.php:261
 msgid "Leave empty for unlimited sites."
 msgstr "留空表示站点数不限。"
 
@@ -8005,7 +8019,7 @@ msgstr "离开安装程序"
 msgid "Legal pages"
 msgstr "法律页面"
 
-#: themes/default/templates/pages/client/app-monetization.php:189
+#: themes/default/templates/pages/client/app-monetization.php:252
 msgid "Length"
 msgstr "时长"
 
@@ -8022,7 +8036,7 @@ msgid "Let several providers sell each pricing tier at its own prices"
 msgstr "允许多个服务商以各自的价格销售每个定价层级"
 
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:402 templates/admin/contents/license/logs.php:59 templates/admin/contents/license/purchase.php:108 templates/admin/contents/options/email/templates.php:57
-#: templates/admin/contents/repository/view.php:466 themes/default/templates/pages/repository/app.php:129
+#: templates/admin/contents/repository/monetization.php:316 templates/admin/contents/repository/view.php:466 themes/default/templates/pages/repository/app.php:129
 msgid "License"
 msgstr "许可证"
 
@@ -8038,7 +8052,7 @@ msgstr "许可证 #%d"
 msgid "License #%d does not exist or was deleted."
 msgstr "许可证 #%d 不存在或已被删除。"
 
-#: src/Monetization/Controller.php:315
+#: src/Monetization/Controller.php:368
 #, php-format
 msgid "License %s successfully."
 msgstr "许可证已成功%s。"
@@ -8100,7 +8114,7 @@ msgstr "许可证到期提醒 - 7 天"
 msgid "License ID"
 msgstr "许可证 ID"
 
-#: src/Monetization/Controller.php:429 src/Monetization/Controller.php:480
+#: src/Monetization/Controller.php:482 src/Monetization/Controller.php:533
 msgid "License ID is required."
 msgstr "许可证 ID 为必填项。"
 
@@ -8135,10 +8149,6 @@ msgstr "许可证已续订"
 #: src/Email/Templates/Licenses/LicenseSuspendedEmail.php:122 src/Exceptions/RequestException.php:117
 msgid "License Suspended"
 msgstr "许可证已暂停"
-
-#: templates/admin/contents/repository/monetization.php:150
-msgid "License Term:"
-msgstr "许可证期限："
 
 #: src/FileSystem/WPPluginRepository.php:245
 msgid "License URI:"
@@ -8224,7 +8234,7 @@ msgstr "需要许可证"
 msgid "License starts"
 msgstr "许可证开始日期"
 
-#: themes/default/templates/pages/checkout.php:91 themes/default/templates/pages/client/app-monetization.php:181
+#: templates/admin/contents/repository/monetization.php:323 themes/default/templates/pages/checkout.php:91 themes/default/templates/pages/client/app-monetization.php:244
 msgid "License term"
 msgstr "许可证期限"
 
@@ -8237,11 +8247,11 @@ msgstr "许可证期限：%s"
 msgid "License validity test result is ready."
 msgstr "许可证有效性测试结果已就绪。"
 
-#: src/Monetization/Controller.php:547
+#: src/Monetization/Controller.php:600
 msgid "License was deleted"
 msgstr "许可证已被删除"
 
-#: src/Monetization/Controller.php:534
+#: src/Monetization/Controller.php:587
 msgid "License was not found"
 msgstr "未找到许可证"
 
@@ -8306,6 +8316,10 @@ msgstr "许可证与销售"
 msgid "Licenses issued"
 msgstr "已签发许可证"
 
+#: templates/admin/contents/repository/monetization.php:346
+msgid "Licenses issued before this date start on it, for a launch date or a trial that begins later. Leave empty to start each license when it is issued."
+msgstr "在此日期之前签发的许可证从该日开始，适用于发布日期或稍后开始的试用。留空则每个许可证在签发时开始。"
+
 #: themes/default/templates/pages/client/app-licenses.php:28
 msgid "Licenses issued for the apps you host here, for whoever you act for."
 msgstr "为您在此托管的应用颁发的许可证，按您当前代表的身份显示。"
@@ -8318,15 +8332,15 @@ msgstr "颁发给您的许可证。在您激活的每个站点上使用密钥和
 msgid "Licenses sold or issued for your apps appear here."
 msgstr "为您的应用售出或颁发的许可证会显示在这里。"
 
-#: themes/default/templates/pages/client/app-monetization.php:130 themes/default/templates/pages/client/app-monetization.php:207
+#: templates/admin/contents/repository/monetization.php:197 themes/default/templates/pages/client/app-monetization.php:157 themes/default/templates/pages/client/app-monetization.php:270
 msgid "Licenses start"
 msgstr "许可证开始日期"
 
-#: templates/admin/contents/repository/monetization.php:107 templates/admin/contents/repository/monetization.php:166
-msgid "Licenses start:"
-msgstr "许可证开始日期："
+#: templates/admin/contents/repository/monetization.php:344
+msgid "Licenses start (optional)"
+msgstr "许可证开始日期（可选）"
 
-#: src/Monetization/Controller.php:156
+#: src/Monetization/Controller.php:209
 msgid "Licenses were issued from this pricing tier, so it was archived instead: it issues no new licenses."
 msgstr "已从此定价层级签发过许可证，因此改为将其归档：它不再签发新许可证。"
 
@@ -8559,7 +8573,7 @@ msgstr "手动"
 msgid "Manual cache expiry flush is not supported by this driver."
 msgstr "此驱动不支持手动清除过期项。"
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:52
+#: src/Monetization/Providers/ManualPaymentProvider.php:56
 msgid "Manual payment"
 msgstr "手动付款"
 
@@ -8600,10 +8614,6 @@ msgstr "最大上传大小："
 msgid "Maximum Domains"
 msgstr "最大域名数"
 
-#: templates/admin/contents/repository/monetization.php:160
-msgid "Maximum Websites:"
-msgstr "最大网站数："
-
 #: src/Monetization/License.php:1721 src/RESTAPI/Handlers/Licenses.php:681
 msgid "Maximum allowed domains has been reached."
 msgstr "已达到允许的最大域名数。"
@@ -8627,6 +8637,10 @@ msgstr "每页最大应用数。"
 #: src/Cache/CacheClientTranslations.php:85
 msgid "Maximum size of the cache file. When it is reached, expired and replaced entries are removed first, then the oldest entries."
 msgstr "缓存文件的最大大小。达到上限后，先删除已过期和已替换的条目，再删除最旧的条目。"
+
+#: templates/admin/contents/repository/monetization.php:335
+msgid "Maximum websites"
+msgstr "最大网站数"
 
 #: templates/admin/contents/repository/view.php:224
 msgid "Measure"
@@ -8696,7 +8710,7 @@ msgstr "消息 ID"
 msgid "Message Stream"
 msgstr "消息流"
 
-#: assets/js/admin/core.js:1691
+#: assets/js/admin/core.js:2050
 msgid "Message body cannot be empty."
 msgstr "消息正文不能为空。"
 
@@ -8712,11 +8726,11 @@ msgstr "消息已发布。"
 msgid "Message has been updated."
 msgstr "消息已更新。"
 
-#: assets/js/admin/core.js:1724
+#: assets/js/admin/core.js:2083
 msgid "Message saved successfully"
 msgstr "消息保存成功"
 
-#: assets/js/admin/core.js:1686
+#: assets/js/admin/core.js:2045
 msgid "Message subject is required."
 msgstr "消息主题为必填项。"
 
@@ -8831,13 +8845,13 @@ msgstr "模块"
 msgid "Monday"
 msgstr "星期一"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:1001 src/Admin/ContentHandlers/RepositoryPage.php:819 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:106 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:135
+#: src/Admin/ContentHandlers/OptionsPage.php:1001 src/Admin/ContentHandlers/RepositoryPage.php:821 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:106 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:136
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:121 src/ClientDashboard/ContentHandlers/AppsPage.php:404 src/Schema/Definitions/MonetizationSchema.php:30 templates/admin/contents/options/email/templates.php:61
 #: templates/admin/contents/repository/view.php:386 themes/default/templates/pages/client/app.php:302
 msgid "Monetization"
 msgstr "变现"
 
-#: src/Monetization/Controller.php:134
+#: src/Monetization/Controller.php:187
 msgid "Monetization ID is required."
 msgstr "变现 ID 为必填项。"
 
@@ -8845,19 +8859,15 @@ msgstr "变现 ID 为必填项。"
 msgid "Monetization Providers"
 msgstr "变现提供商"
 
-#: templates/admin/contents/repository/monetization.php:65
-msgid "Monetization Status:"
-msgstr "变现状态："
-
-#: src/Monetization/Controller.php:206
+#: src/Monetization/Controller.php:259
 msgid "Monetization disabled successfully."
 msgstr "变现已成功禁用。"
 
-#: src/Monetization/Controller.php:206
+#: src/Monetization/Controller.php:259
 msgid "Monetization enabled successfully."
 msgstr "变现已成功启用。"
 
-#: src/Monetization/Controller.php:144 src/Monetization/Controller.php:198
+#: src/Monetization/Controller.php:197 src/Monetization/Controller.php:251
 msgid "Monetization not found."
 msgstr "未找到变现。"
 
@@ -8865,11 +8875,11 @@ msgstr "未找到变现。"
 msgid "Monetization providers"
 msgstr "变现服务商"
 
-#: assets/js/admin/core.js:1505
+#: assets/js/admin/core.js:1884
 msgid "Monetization updated"
 msgstr "变现已更新"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:889
+#: src/Admin/ContentHandlers/RepositoryPage.php:891
 msgid "Monetize App"
 msgstr "应用变现"
 
@@ -8941,8 +8951,8 @@ msgstr "我的购买"
 msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "通过同一个抽象层支持 MySQL、MariaDB、PostgreSQL 和 SQLite。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:604 src/ClientDashboard/ContentHandlers/AppsPage.php:365 templates/admin/contents/accounts/index.php:171 templates/admin/contents/accounts/index.php:235
-#: templates/admin/contents/accounts/principals.php:225 templates/admin/contents/license/view.php:463 themes/default/templates/pages/client/app-monetization.php:175 themes/default/templates/pages/client/app-new.php:30
+#: src/Admin/ContentHandlers/RepositoryPage.php:606 src/ClientDashboard/ContentHandlers/AppsPage.php:365 templates/admin/contents/accounts/index.php:171 templates/admin/contents/accounts/index.php:235
+#: templates/admin/contents/accounts/principals.php:225 templates/admin/contents/license/view.php:463 themes/default/templates/pages/client/app-monetization.php:238 themes/default/templates/pages/client/app-new.php:30
 #: themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
 msgid "Name"
 msgstr "名称"
@@ -9010,6 +9020,10 @@ msgstr "名称："
 #, php-format
 msgid "Needs %s enabled"
 msgstr "需要启用 %s"
+
+#: src/Monetization/TierEditor.php:82
+msgid "Needs an active service account that can work on this app."
+msgstr "需要一个可处理此应用的有效服务账户。"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:422 src/Admin/ContentHandlers/ModulesPage.php:483
 #, php-format
@@ -9157,7 +9171,7 @@ msgstr "下个月"
 msgid "Next page"
 msgstr "下一页"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:701 src/Admin/ContentHandlers/RepositoryPage.php:715 src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:1996
+#: src/Admin/ContentHandlers/RepositoryPage.php:703 src/Admin/ContentHandlers/RepositoryPage.php:717 src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:2355
 msgid "No"
 msgstr "否"
 
@@ -9440,7 +9454,7 @@ msgstr "未找到消息。"
 msgid "No migration was pending: the database already has every registered migration."
 msgstr "没有待处理的迁移：数据库已包含所有已注册的迁移。"
 
-#: templates/admin/contents/repository/monetization.php:197
+#: templates/admin/contents/repository/monetization.php:283 templates/admin/contents/repository/monetization.php:380
 msgid "No monetization provider found"
 msgstr "未找到变现提供商"
 
@@ -9484,11 +9498,11 @@ msgstr "未使用通行密钥：请求已取消或已超时，或此设备没有
 msgid "No passkeys are registered yet."
 msgstr "尚未注册任何通行密钥。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:472
+#: src/Monetization/ActionHandlers/CheckoutActions.php:475
 msgid "No payment was found yet. If you paid, check again in a moment."
 msgstr "尚未找到付款。如果您已付款，请稍后再检查。"
 
-#: templates/admin/contents/repository/monetization.php:102 themes/default/templates/pages/client/app-monetization.php:105
+#: templates/admin/contents/repository/monetization.php:174 themes/default/templates/pages/client/app-monetization.php:119
 msgid "No price"
 msgstr "无价格"
 
@@ -9496,11 +9510,11 @@ msgstr "无价格"
 msgid "No pricing tier with this ID is sold by your store."
 msgstr "您的商店不销售此 ID 的定价层级。"
 
-#: templates/admin/contents/repository/monetization.php:86 assets/js/admin/core.js:1476
-msgid "No pricing tiers has been set"
-msgstr "尚未设置定价层级"
+#: templates/admin/contents/repository/monetization.php:154
+msgid "No pricing tiers yet"
+msgstr "暂无价格方案"
 
-#: themes/default/templates/pages/client/app-monetization.php:97
+#: themes/default/templates/pages/client/app-monetization.php:111
 msgid "No pricing tiers yet. Add the first one below, then start selling."
 msgstr "还没有价格层级。请在下方添加第一个，然后开始销售。"
 
@@ -9663,18 +9677,18 @@ msgstr "无法从“%s”生成有效的别名。"
 msgid "No verification in the log"
 msgstr "日志中没有验证记录"
 
+#: templates/admin/contents/repository/monetization.php:206
+msgid "No way to pay yet: only an administrator can issue its licenses."
+msgstr "暂无付款方式：只有管理员可以签发其许可证。"
+
 #: assets/js/admin/apps-uploader.js:1602
 msgid "No, Cancel"
 msgstr "不，取消"
 
-#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/license/view.php:496 templates/admin/contents/repository/monetization.php:105
-#: templates/admin/contents/repository/view.php:453 themes/default/templates/pages/client/app-monetization.php:126
+#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/license/view.php:496 templates/admin/contents/repository/view.php:453
+#: themes/default/templates/pages/client/app-monetization.php:142
 msgid "None"
 msgstr "无"
-
-#: templates/admin/contents/repository/monetization.php:109
-msgid "None (issued by an administrator)"
-msgstr "无（由管理员签发）"
 
 #: templates/admin/contents/license/purchase.php:82
 msgid "None given"
@@ -9696,7 +9710,7 @@ msgstr "暂无。"
 msgid "None. Every app type can be uploaded without a key."
 msgstr "无。所有应用类型都可以在没有密钥的情况下上传。"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1330
+#: src/Environments/Application/Web/HttpDispatcher.php:1341
 msgid "Not Allowed"
 msgstr "不允许"
 
@@ -9716,7 +9730,7 @@ msgstr "不支持"
 msgid "Not an app file"
 msgstr "不是应用文件"
 
-#: src/Environments/Application/Health/SystemHealth.php:792 src/Monetization/ActionHandlers/CheckoutActions.php:595 themes/default/templates/pages/checkout.php:48
+#: src/Environments/Application/Health/SystemHealth.php:792 src/Monetization/ActionHandlers/CheckoutActions.php:598 themes/default/templates/pages/checkout.php:48
 msgid "Not available"
 msgstr "不可用"
 
@@ -9738,11 +9752,11 @@ msgstr "不从命令行检查；请在浏览器中打开“站点健康”"
 msgid "Not enabled"
 msgstr "未启用"
 
-#: themes/default/templates/pages/client/app-monetization-list.php:27 themes/default/templates/pages/client/app-monetization.php:80 themes/default/templates/pages/client/app-monetization.php:112
+#: templates/admin/contents/repository/monetization.php:190 themes/default/templates/pages/client/app-monetization-list.php:27 themes/default/templates/pages/client/app-monetization.php:94 themes/default/templates/pages/client/app-monetization.php:126
 msgid "Not for sale"
 msgstr "未在售"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1331 themes/default/templates/pages/client/not-found.php:14
+#: src/Environments/Application/Web/HttpDispatcher.php:1342 themes/default/templates/pages/client/not-found.php:14
 msgid "Not found"
 msgstr "未找到"
 
@@ -9753,6 +9767,10 @@ msgstr "未签发给应用"
 #: src/Admin/ContentHandlers/ModulesPage.php:477
 msgid "Not loading"
 msgstr "未加载"
+
+#: templates/admin/contents/repository/monetization.php:300
+msgid "Not ready"
+msgstr "未就绪"
 
 #: src/Background/BackgroundSetup.php:251
 msgid "Not recommended"
@@ -9773,6 +9791,14 @@ msgstr "未设置"
 #: src/Background/BackgroundSetup.php:161 templates/admin/contents/repository/view.php:399
 msgid "Not set up"
 msgstr "未设置"
+
+#: templates/admin/contents/repository/monetization.php:263
+msgid "Not set up for this app yet. Buyers see the site's default, if any."
+msgstr "尚未为此应用设置。买家将看到站点的默认说明（如有）。"
+
+#: src/Monetization/TierEditor.php:103
+msgid "Not set up yet: hidden from buyers until an administrator sets it up."
+msgstr "尚未设置：在管理员完成设置前对买家隐藏。"
 
 #: templates/admin/contents/options/cache/index.php:76
 msgid "Not supported"
@@ -9955,6 +9981,10 @@ msgstr "开启"
 msgid "On any computer with PHP, generate a key:"
 msgstr "在任何装有 PHP 的计算机上生成密钥："
 
+#: templates/admin/contents/repository/monetization.php:188
+msgid "On sale"
+msgstr "在售"
+
 #: templates/admin/contents/system/background.php:154
 msgid "Once it is set up, its first run shows under Live status, usually within a few minutes."
 msgstr "设置完成后，其首次运行通常会在几分钟内显示在“实时状态”下。"
@@ -9971,13 +10001,13 @@ msgstr "一个或多个严重检查失败。在解决这些问题之前，应用
 msgid "One or more required parameters are missing or invalid."
 msgstr "一个或多个必填参数缺失或无效。"
 
-#: templates/admin/contents/repository/monetization.php:164 themes/default/templates/pages/client/app-license.php:166 themes/default/templates/pages/client/app-monetization.php:203
+#: templates/admin/contents/repository/monetization.php:341 themes/default/templates/pages/client/app-license.php:166 themes/default/templates/pages/client/app-monetization.php:266
 msgid "One per line"
 msgstr "每行一个"
 
-#: templates/admin/contents/repository/monetization.php:185 themes/default/templates/pages/client/app-monetization.php:234
-msgid "One price per currency. Save to add another row. Clear a row to remove that price."
-msgstr "每种货币一个价格。保存后可添加新行。清空一行即可删除该价格。"
+#: themes/default/templates/pages/client/app-monetization.php:312
+msgid "One price per currency. Clear a row to remove that price."
+msgstr "每种货币一个价格。清空某行即可删除该价格。"
 
 #: src/Environments/Application/Update/UpdateService.php:227
 #, php-format
@@ -10012,7 +10042,7 @@ msgstr "只有系统管理员可以暂停应用。"
 msgid "Only an app in the trash can be deleted for good. Move it to the trash first."
 msgstr "只有回收站中的应用才能被永久删除。请先将其移到回收站。"
 
-#: src/Monetization/Sales/SalesService.php:813
+#: src/Monetization/Sales/SalesService.php:815
 msgid "Only an open purchase can be rejected."
 msgstr "只能拒绝未完成的购买。"
 
@@ -10118,10 +10148,6 @@ msgstr "打开上传的软件包、主题、扩展和更新。"
 msgid "Operation failed"
 msgstr "操作失败"
 
-#: assets/js/admin/core.js:1552
-msgid "Operation successful"
-msgstr "操作成功"
-
 #: src/Email/MailClientTranslations.php:89
 msgid "Optional SES configuration set for tracking and event publishing."
 msgstr "用于跟踪和事件发布的可选 SES 配置集。"
@@ -10174,7 +10200,7 @@ msgstr "可选，如适用请提供应用的支持 URL。"
 msgid "Optional, provide the application documentation URL."
 msgstr "可选，提供应用文档 URL。"
 
-#: templates/admin/contents/repository/monetization.php:168 themes/default/templates/pages/client/app-monetization.php:209
+#: themes/default/templates/pages/client/app-monetization.php:272
 msgid "Optional. Licenses issued before this date start on it, for a launch date or a trial that begins later. Leave empty to start each license when it is issued."
 msgstr "可选。在此日期之前签发的许可证将从该日期开始生效，适用于发布日期或稍后开始的试用。留空则每个许可证在签发时开始生效。"
 
@@ -10265,7 +10291,7 @@ msgstr "覆盖"
 msgid "Owned by %s."
 msgstr "所有者：%s。"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:902 src/Admin/ContentHandlers/RepositoryPage.php:662 templates/admin/contents/accounts/principals.php:227 templates/admin/contents/accounts/principals.php:273
+#: src/Admin/ContentHandlers/AccessControlPage.php:902 src/Admin/ContentHandlers/RepositoryPage.php:664 templates/admin/contents/accounts/principals.php:227 templates/admin/contents/accounts/principals.php:273
 #: templates/admin/contents/repository/view.php:452
 msgid "Owner"
 msgstr "所有者"
@@ -10444,7 +10470,7 @@ msgstr "用于分页的页码。"
 msgid "Pages"
 msgstr "页面"
 
-#: templates/admin/contents/repository/monetization.php:173 themes/default/templates/pages/client/app-monetization.php:217 assets/js/admin/modules.js:678
+#: templates/admin/contents/repository/monetization.php:353 themes/default/templates/pages/client/app-monetization.php:280 assets/js/admin/modules.js:678
 msgid "Paid"
 msgstr "付费"
 
@@ -10611,7 +10637,7 @@ msgstr "本服务器上一个 PEM 文件的路径，其中包含签发 SMTP 服�
 msgid "Paused until maintenance ends."
 msgstr "已暂停，直至维护结束。"
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:98
+#: src/Monetization/Providers/ManualPaymentProvider.php:154
 msgid "Pay by bank transfer, then upload your receipt for review"
 msgstr "通过银行转账付款，然后上传凭证以供审核"
 
@@ -10667,7 +10693,7 @@ msgstr "付款已确认"
 msgid "Payment confirmed by a reviewer"
 msgstr "付款已由审核人确认"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:469
+#: src/Monetization/ActionHandlers/CheckoutActions.php:472
 msgid "Payment confirmed. Your license is ready."
 msgstr "付款已确认。您的许可证已就绪。"
 
@@ -10675,9 +10701,13 @@ msgstr "付款已确认。您的许可证已就绪。"
 msgid "Payment failed"
 msgstr "付款失败"
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:75
+#: src/Monetization/Providers/ManualPaymentProvider.php:79
 msgid "Payment instructions"
 msgstr "付款说明"
+
+#: src/Monetization/Providers/ManualPaymentProvider.php:108
+msgid "Payment instructions for this tier"
+msgstr "此方案的付款说明"
 
 #: templates/admin/contents/license/purchase.php:79 templates/admin/contents/license/purchases.php:81 themes/default/templates/pages/checkout.php:87 themes/default/templates/pages/client/purchases.php:53
 msgid "Payment method"
@@ -10698,6 +10728,10 @@ msgstr "付款参考号"
 #: themes/default/templates/pages/checkout.php:284
 msgid "Payment reference (optional)"
 msgstr "付款参考号（可选）"
+
+#: themes/default/templates/pages/client/app-monetization.php:195 assets/js/admin/core.js:1762
+msgid "Payment settings"
+msgstr "付款设置"
 
 #: src/Monetization/PurchaseEvent.php:140
 msgid "Payment started"
@@ -10858,7 +10892,7 @@ msgstr "请至少选择一张图片。"
 msgid "Please select or drop a JSON file."
 msgstr "请选择或拖放一个 JSON 文件。"
 
-#: assets/js/page-forms.js:125 assets/js/passkeys.js:404
+#: assets/js/page-forms.js:176 assets/js/passkeys.js:404
 msgid "Please try again."
 msgstr "请重试。"
 
@@ -10980,24 +11014,16 @@ msgid "Previous page"
 msgstr "上一页"
 
 #: src/Email/Templates/Purchases/AdminPurchaseRequestEmail.php:88 src/Email/Templates/Purchases/PurchaseRequestReceivedEmail.php:64 templates/admin/contents/license/purchase.php:80 templates/admin/contents/license/purchases.php:82
-#: themes/default/templates/pages/checkout.php:72 themes/default/templates/pages/checkout.php:83 themes/default/templates/pages/client/app-monetization.php:213 themes/default/templates/pages/client/app-sales.php:54
-#: themes/default/templates/pages/client/purchases.php:49
+#: templates/admin/contents/repository/monetization.php:351 themes/default/templates/pages/checkout.php:72 themes/default/templates/pages/checkout.php:83 themes/default/templates/pages/client/app-monetization.php:276
+#: themes/default/templates/pages/client/app-sales.php:54 themes/default/templates/pages/client/purchases.php:49
 msgid "Price"
 msgstr "价格"
 
-#: src/Monetization/Providers/RemoteProvider.php:67
+#: src/Monetization/Providers/RemoteProvider.php:87
 msgid "Price shown"
 msgstr "显示价格"
 
-#: templates/admin/contents/repository/monetization.php:102
-msgid "Price:"
-msgstr "价格："
-
-#: templates/admin/contents/repository/monetization.php:178
-msgid "Prices"
-msgstr "价格"
-
-#: themes/default/templates/pages/client/app-monetization.php:215 themes/default/templates/partials/repository/pricing.php:16
+#: templates/admin/contents/repository/monetization.php:352 themes/default/templates/pages/client/app-monetization.php:278 themes/default/templates/partials/repository/pricing.php:16
 msgid "Pricing"
 msgstr "定价"
 
@@ -11005,17 +11031,13 @@ msgstr "定价"
 msgid "Pricing Tiers"
 msgstr "定价层级"
 
-#: src/Monetization/Controller.php:166
+#: src/Monetization/Controller.php:219
 msgid "Pricing tier deleted successfully."
 msgstr "定价层级删除成功。"
 
-#: templates/admin/contents/repository/view.php:404 themes/default/templates/pages/client/app-monetization-list.php:31 themes/default/templates/pages/client/app-monetization.php:94
+#: templates/admin/contents/repository/monetization.php:147 templates/admin/contents/repository/view.php:404 themes/default/templates/pages/client/app-monetization-list.php:31 themes/default/templates/pages/client/app-monetization.php:108
 msgid "Pricing tiers"
 msgstr "价格层级"
-
-#: templates/admin/contents/repository/monetization.php:171
-msgid "Pricing:"
-msgstr "定价："
 
 #: templates/admin/menu.php:24
 msgid "Primary"
@@ -11114,7 +11136,7 @@ msgstr "属性名称已存在"
 msgid "Property name is required"
 msgstr "属性名称为必填项"
 
-#: src/Monetization/Controller.php:433 src/Monetization/LicensingService.php:255
+#: src/Monetization/Controller.php:486 src/Monetization/LicensingService.php:255
 msgid "Provide the domain to uninstall."
 msgstr "请提供要卸载的域名。"
 
@@ -11220,7 +11242,7 @@ msgstr "购买请求"
 msgid "Purchases"
 msgstr "购买记录"
 
-#: src/Monetization/Sales/SalesService.php:893 src/Monetization/Sales/SalesService.php:898
+#: src/Monetization/Sales/SalesService.php:895 src/Monetization/Sales/SalesService.php:900
 msgid "Purchases that were paid, are awaiting a decision or issued a license are kept."
 msgstr "已付款、等待处理或已签发许可证的购买将被保留。"
 
@@ -11328,6 +11350,10 @@ msgstr "只读。上传应用的新版本即可更改这些内容。"
 msgid "Readable: %s, Writable: %s, Size: %s"
 msgstr "可读：%s，可写：%s，大小：%s"
 
+#: templates/admin/contents/repository/monetization.php:298
+msgid "Ready"
+msgstr "就绪"
+
 #: src/Environments/Application/Installation/InstallerPage.php:405
 msgid "Ready to go"
 msgstr "准备就绪"
@@ -11434,11 +11460,11 @@ msgstr "记录结账尝试、服务商销售和手动付款审核。"
 msgid "Recoverable Error"
 msgstr "可恢复错误"
 
-#: assets/js/page-forms.js:208
+#: assets/js/page-forms.js:259
 msgid "Recovery codes"
 msgstr "恢复代码"
 
-#: assets/js/page-forms.js:232
+#: assets/js/page-forms.js:283
 msgid "Recovery codes copied."
 msgstr "恢复代码已复制。"
 
@@ -11562,7 +11588,7 @@ msgstr "已将 %d 个卡住的任务放回队列。"
 msgid "Reminders before a license expires, and a notice when it has expired."
 msgstr "许可证到期前的提醒，以及到期后的通知。"
 
-#: src/Monetization/Providers/RemoteProvider.php:39
+#: src/Monetization/Providers/RemoteProvider.php:40
 msgid "Remote store"
 msgstr "远程存储"
 
@@ -11626,6 +11652,10 @@ msgstr "删除损坏的主题“%s”及其文件？"
 msgid "Remove this file"
 msgstr "删除此文件"
 
+#: templates/admin/contents/repository/monetization.php:371
+msgid "Remove this price"
+msgstr "删除此价格"
+
 #: src/Background/Jobs/Analytics/PruneLicenseActivityLogsJob.php:90
 msgid "Removes license activity log entries older than the configured retention window."
 msgstr "删除早于所配置保留期的许可证活动日志条目。"
@@ -11679,7 +11709,7 @@ msgstr "将 PDF 付款凭证的页面渲染为图片，使审核人员在任何�
 msgid "Renew"
 msgstr "续期"
 
-#: templates/admin/contents/repository/monetization.php:189 themes/default/templates/pages/client/app-monetization.php:238
+#: templates/admin/contents/repository/monetization.php:364 themes/default/templates/pages/client/app-monetization.php:316
 msgid "Renew automatically every term where the payment method supports it"
 msgstr "在付款方式支持时，每个周期自动续订"
 
@@ -11772,7 +11802,7 @@ msgid "Report generated. Press Ctrl+C (Cmd+C) to copy the selected text."
 msgstr "报告已生成。按 Ctrl+C（Cmd+C）复制所选文本。"
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:90 src/Admin/ContentHandlers/RepositoryPage.php:151 src/Admin/ContentHandlers/RepositoryPage.php:152 src/Admin/ContentHandlers/RepositoryPage.php:195
-#: src/Admin/ContentHandlers/RepositoryPage.php:196 src/Admin/ContentHandlers/RepositoryPage.php:466 src/Admin/ContentHandlers/RepositoryPage.php:776 src/Admin/ContentHandlers/RepositoryPage.php:909
+#: src/Admin/ContentHandlers/RepositoryPage.php:196 src/Admin/ContentHandlers/RepositoryPage.php:466 src/Admin/ContentHandlers/RepositoryPage.php:778 src/Admin/ContentHandlers/RepositoryPage.php:911
 #: src/HostedApps/ContentHandlers/RepositoryPages.php:114 templates/admin/contents/repository/index.php:28 templates/admin/contents/repository/index.php:29 templates/admin/contents/repository/upload.php:20
 #: themes/default/templates/pages/repository/app.php:30 themes/default/templates/pages/repository/downloads.php:25 themes/default/templates/partials/header.php:12
 msgid "Repository"
@@ -11818,7 +11848,7 @@ msgstr "请求超时"
 msgid "Request failed"
 msgstr "请求失败"
 
-#: assets/js/admin/core.js:1902 assets/js/admin/core.js:1956
+#: assets/js/admin/core.js:2261 assets/js/admin/core.js:2315
 msgid "Request failed."
 msgstr "请求失败。"
 
@@ -11837,7 +11867,7 @@ msgstr "请求来源 IP：%1$s 设备：%2$s"
 msgid "Request to the update server %s timed out after %d seconds (%s). Automatic updates will fail until the server can reach it."
 msgstr "对更新服务器 %s 的请求在 %d 秒后超时（%s）。在服务器能够访问它之前，自动更新将会失败。"
 
-#: assets/js/admin/core.js:1959
+#: assets/js/admin/core.js:2318
 msgid "Request was successful, but no response message."
 msgstr "请求成功，但没有响应消息。"
 
@@ -11912,7 +11942,7 @@ msgstr "重置您的密码"
 msgid "Reset failed"
 msgstr "重置失败"
 
-#: assets/js/admin/core.js:2220
+#: assets/js/admin/core.js:2579
 msgid "Reset successful"
 msgstr "重置成功"
 
@@ -12040,11 +12070,11 @@ msgstr "已审核"
 msgid "Revoke"
 msgstr "撤销"
 
-#: assets/js/admin/core.js:1871
+#: assets/js/admin/core.js:2230
 msgid "Revoke API key"
 msgstr "撤销 API 密钥"
 
-#: templates/admin/contents/accounts/access-control-form.php:287 assets/js/admin/core.js:1878
+#: templates/admin/contents/accounts/access-control-form.php:287 assets/js/admin/core.js:2237
 msgid "Revoke key"
 msgstr "撤销密钥"
 
@@ -12352,7 +12382,7 @@ msgid "SSL: encrypted from the start, usually port 465. STARTTLS: upgrades a pla
 msgstr "SSL：从一开始即加密，通常为 465 端口。STARTTLS：将普通连接升级为加密连接，通常为 587 或 25 端口。TLS：465 端口使用 SSL，其他端口使用 STARTTLS。"
 
 #. translators: %s: app name.
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:252
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:256
 #, php-format
 msgid "Sales for %s"
 msgstr "%s 的销售"
@@ -12366,7 +12396,8 @@ msgid "Saturday"
 msgstr "星期六"
 
 #: templates/admin/contents/accounts/access-control-form.php:364 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:49
-#: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/json-editor.js:956
+#: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/core.js:1755
+#: assets/js/admin/json-editor.js:956
 msgid "Save"
 msgstr "保存"
 
@@ -12411,6 +12442,10 @@ msgstr "保存语言"
 msgid "Save license"
 msgstr "保存许可证"
 
+#: themes/default/templates/pages/client/app-monetization.php:220
+msgid "Save payment settings"
+msgstr "保存付款设置"
+
 #: themes/default/templates/pages/client/account.php:34
 msgid "Save profile"
 msgstr "保存个人资料"
@@ -12431,15 +12466,15 @@ msgstr "保存站点地址"
 msgid "Save these credentials securely for future updates"
 msgstr "安全保存这些凭据以供今后更新使用"
 
-#: assets/js/page-forms.js:183
+#: assets/js/page-forms.js:234
 msgid "Save these one-time recovery codes now."
 msgstr "请立即保存这些一次性恢复代码。"
 
-#: assets/js/admin/core.js:1777
+#: assets/js/admin/core.js:2136
 msgid "Save this key now. For security, it will not be shown to you again."
 msgstr "请立即保存此密钥。出于安全考虑，它将不再显示。"
 
-#: templates/admin/contents/repository/monetization.php:253 themes/default/templates/pages/client/app-monetization.php:288
+#: themes/default/templates/pages/client/app-monetization.php:377 assets/js/admin/core.js:1627
 msgid "Save tier"
 msgstr "保存层级"
 
@@ -12459,8 +12494,9 @@ msgstr "保存后将使用此网站图标。"
 msgid "Save to use this logo."
 msgstr "保存后将使用此徽标。"
 
-#: src/Monetization/Controller.php:108 src/Monetization/Controller.php:309 src/Monetization/Controller.php:405 assets/js/admin/apps-uploader.js:541
-#: assets/js/admin/core.js:362 assets/js/admin/core.js:1910 assets/js/admin/email-editor.js:901
+#: src/Monetization/Controller.php:109 src/Monetization/Controller.php:165 src/Monetization/Controller.php:362 src/Monetization/Controller.php:458
+#: assets/js/admin/apps-uploader.js:541 assets/js/admin/core.js:362 assets/js/admin/core.js:1704 assets/js/admin/core.js:1785
+#: assets/js/admin/core.js:2269 assets/js/admin/email-editor.js:901
 msgid "Saved"
 msgstr "已保存"
 
@@ -12567,7 +12603,7 @@ msgstr "搜索许可证"
 msgid "Search Messages"
 msgstr "搜索消息"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:155 src/Admin/ContentHandlers/RepositoryPage.php:865 templates/admin/contents/repository/index.php:87
+#: src/Admin/ContentHandlers/RepositoryPage.php:155 src/Admin/ContentHandlers/RepositoryPage.php:867 templates/admin/contents/repository/index.php:87
 msgid "Search Repository"
 msgstr "搜索存储库"
 
@@ -12745,6 +12781,10 @@ msgstr "选择要测试的提供商。"
 msgid "Selected file"
 msgstr "所选文件"
 
+#: src/Monetization/Providers/RemoteProvider.php:70
+msgid "Sell on your own store; it issues licenses here with a service account"
+msgstr "在您自己的商店销售；商店通过服务账户在此签发许可证"
+
 #: themes/default/templates/pages/client/app.php:303
 msgid "Sell this app: its pricing tiers, the provider that sells each one, and whether it is for sale."
 msgstr "销售此应用：它的价格层级、销售每个层级的提供商，以及是否在售。"
@@ -12758,7 +12798,7 @@ msgid "Selling"
 msgstr "销售"
 
 #. translators: %s: app name.
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:201
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:205
 #, php-format
 msgid "Selling %s"
 msgstr "销售 %s"
@@ -13127,7 +13167,7 @@ msgstr "服务 ID"
 msgid "Service Unavailable"
 msgstr "服务不可用"
 
-#: src/HostedApps/AppActivityLog.php:232
+#: src/HostedApps/AppActivityLog.php:232 src/Monetization/Providers/RemoteProvider.php:79
 msgid "Service account"
 msgstr "服务账户"
 
@@ -13142,6 +13182,10 @@ msgstr "服务账户未激活"
 #: src/Security/Actors/ServiceAccount.php:882 src/Security/RequestController.php:217
 msgid "Service account not found."
 msgstr "未找到服务账户。"
+
+#: templates/admin/contents/repository/monetization.php:398
+msgid "Service accounts"
+msgstr "服务账户"
 
 #: templates/admin/contents/accounts/index.php:341
 msgid "Service accounts without an owner"
@@ -13243,11 +13287,11 @@ msgstr "应改进"
 msgid "Show block"
 msgstr "显示区块"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:706
+#: src/Admin/ContentHandlers/RepositoryPage.php:708
 msgid "Show in the public REST API"
 msgstr "在公共 REST API 中显示"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:692
+#: src/Admin/ContentHandlers/RepositoryPage.php:694
 msgid "Show on public repository pages"
 msgstr "在公共仓库页面显示"
 
@@ -13271,9 +13315,9 @@ msgstr "显示此帮助信息。"
 msgid "Show toolbar"
 msgstr "显示工具栏"
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:77
-msgid "Shown to buyers before they upload their receipt. Leave empty to use the default instructions."
-msgstr "在买家上传凭证前显示。留空则使用默认说明。"
+#: src/Monetization/Providers/ManualPaymentProvider.php:110
+msgid "Shown instead of the app's payment instructions."
+msgstr "代替应用的付款说明显示。"
 
 #: src/Environments/Application/Installation/InstallerPage.php:364
 msgid "Shown to other users of the dashboard."
@@ -13292,7 +13336,7 @@ msgstr "登录或创建账户以获取此许可证。"
 msgid "Sign in to continue."
 msgstr "登录以继续。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:259
+#: src/Monetization/ActionHandlers/CheckoutActions.php:262
 msgid "Sign in to get this license."
 msgstr "登录以获取此许可证。"
 
@@ -13398,7 +13442,7 @@ msgstr "注册时间"
 msgid "Since last restart"
 msgstr "自上次重启以来"
 
-#: themes/default/templates/pages/client/app-monetization.php:176
+#: themes/default/templates/pages/client/app-monetization.php:239
 msgid "Single site"
 msgstr "单个站点"
 
@@ -13444,8 +13488,9 @@ msgstr "站点地图"
 msgid "Sitemaps"
 msgstr "站点地图"
 
-#: themes/default/templates/pages/checkout.php:111 themes/default/templates/pages/client/app-license.php:64 themes/default/templates/pages/client/app-license.php:148 themes/default/templates/pages/client/app-licenses.php:90
-#: themes/default/templates/pages/client/app-licenses.php:135 themes/default/templates/pages/client/app-monetization.php:121 themes/default/templates/pages/client/license.php:69 themes/default/templates/pages/client/licenses.php:114
+#: templates/admin/contents/repository/monetization.php:195 themes/default/templates/pages/checkout.php:111 themes/default/templates/pages/client/app-license.php:64 themes/default/templates/pages/client/app-license.php:148
+#: themes/default/templates/pages/client/app-licenses.php:90 themes/default/templates/pages/client/app-licenses.php:135 themes/default/templates/pages/client/app-monetization.php:135 themes/default/templates/pages/client/license.php:69
+#: themes/default/templates/pages/client/licenses.php:114
 msgid "Sites"
 msgstr "站点"
 
@@ -13461,13 +13506,9 @@ msgstr "在其许可证上激活的站点"
 msgid "Sites allowed"
 msgstr "允许的站点数"
 
-#: themes/default/templates/pages/client/app-monetization.php:196
+#: themes/default/templates/pages/client/app-monetization.php:259
 msgid "Sites per license"
 msgstr "每个许可证的站点数"
-
-#: templates/admin/contents/repository/monetization.php:104
-msgid "Sites:"
-msgstr "站点："
 
 #: templates/admin/contents/repository/view.php:309
 msgid "Size"
@@ -13525,11 +13566,11 @@ msgstr "部分输入字段未通过验证检查。"
 msgid "Something went wrong"
 msgstr "出错了"
 
-#: src/Monetization/Controller.php:111
+#: src/Monetization/Controller.php:112 src/Monetization/Controller.php:162
 msgid "Something went wrong during data persistence."
 msgstr "保存数据时出错。"
 
-#: assets/js/admin/core.js:2196 assets/js/admin/core.js:2218
+#: assets/js/admin/core.js:2555 assets/js/admin/core.js:2577
 msgid "Something went wrong!"
 msgstr "出错了！"
 
@@ -13608,7 +13649,7 @@ msgstr "开始新的购买"
 msgid "Start installation"
 msgstr "开始安装"
 
-#: themes/default/templates/pages/client/app-monetization.php:88
+#: themes/default/templates/pages/client/app-monetization.php:102
 msgid "Start selling"
 msgstr "开始销售"
 
@@ -13633,7 +13674,7 @@ msgid "State"
 msgstr "状态"
 
 #: src/Admin/ContentHandlers/AccessControlPage.php:361 src/Admin/ContentHandlers/AccessControlPage.php:492 src/Admin/ContentHandlers/AccessControlPage.php:631 src/Admin/ContentHandlers/AccessControlPage.php:791
-#: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:495 src/Admin/ContentHandlers/RepositoryPage.php:677 templates/admin/contents/accounts/index.php:236
+#: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:495 src/Admin/ContentHandlers/RepositoryPage.php:679 templates/admin/contents/accounts/index.php:236
 #: templates/admin/contents/accounts/index.php:254 templates/admin/contents/accounts/principals.php:157 templates/admin/contents/accounts/principals.php:233 templates/admin/contents/accounts/principals.php:295
 #: templates/admin/contents/license/index.php:108 templates/admin/contents/license/purchases.php:83 templates/admin/contents/license/search.php:59 templates/admin/contents/license/view.php:505
 #: templates/admin/contents/options/email/templates.php:100 templates/admin/contents/repository/index.php:98 templates/admin/contents/repository/index.php:177 templates/admin/contents/repository/search.php:50
@@ -13664,7 +13705,7 @@ msgstr "停止自动续订"
 msgid "Stop automatic renewal? The license keeps working until it ends, and you can buy it again later."
 msgstr "停止自动续订？许可证在到期前仍然有效，您以后可以再次购买。"
 
-#: themes/default/templates/pages/client/app-monetization.php:88
+#: themes/default/templates/pages/client/app-monetization.php:102
 msgid "Stop selling"
 msgstr "停止销售"
 
@@ -13672,19 +13713,13 @@ msgstr "停止销售"
 msgid "Stopped"
 msgstr "已停止"
 
-#: src/Monetization/Providers/RemoteProvider.php:74
+#: src/Monetization/Providers/RemoteProvider.php:94
 msgid "Store link"
 msgstr "商店链接"
 
 #: src/Schema/Migrations/FlattenThemeAuthors.php:24
 msgid "Store theme authors as a name and a profile URL"
 msgstr "以名称和个人资料 URL 的形式存储主题作者"
-
-#. translators: %s: service account name.
-#: src/Monetization/TierEditor.php:70
-#, php-format
-msgid "Store: %s"
-msgstr "商店：%s"
 
 #: templates/admin/contents/repository/view.php:297
 msgid "Stored in all"
@@ -13846,7 +13881,7 @@ msgstr "订阅"
 msgid "Subscription Cancelled"
 msgstr "订阅已取消"
 
-#: templates/admin/contents/options/email/editor.php:381 assets/js/admin/core.js:362 assets/js/admin/core.js:1041 assets/js/admin/core.js:2100
+#: templates/admin/contents/options/email/editor.php:381 assets/js/admin/core.js:362 assets/js/admin/core.js:1041 assets/js/admin/core.js:2459
 #: assets/js/globals.js:900
 msgid "Success"
 msgstr "成功"
@@ -14017,17 +14052,13 @@ msgstr "模板状态已更新。"
 msgid "Temporary download links could not be created."
 msgstr "无法创建临时下载链接。"
 
-#: themes/default/templates/pages/client/app-monetization.php:117
+#: themes/default/templates/pages/client/app-monetization.php:131
 msgid "Term"
 msgstr "期限"
 
-#: templates/admin/contents/repository/monetization.php:157
-msgid "Term Length:"
-msgstr "期限长度："
-
-#: templates/admin/contents/repository/monetization.php:103
-msgid "Term:"
-msgstr "期限："
+#: templates/admin/contents/repository/monetization.php:331
+msgid "Term length"
+msgstr "期限"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:600
 msgid "Terms URL"
@@ -14054,7 +14085,7 @@ msgstr "测试连接并继续"
 msgid "Test email sent successfully to %s via %s."
 msgstr "测试邮件已通过 %2$s 成功发送至 %1$s。"
 
-#: assets/js/admin/core.js:2198
+#: assets/js/admin/core.js:2557
 msgid "Test passed"
 msgstr "测试通过"
 
@@ -14240,7 +14271,7 @@ msgstr "无法将%s“%s”移至回收站。"
 msgid "The %s \"%s\" could not be renamed to \"%s\"."
 msgstr "无法将%s“%s”重命名为“%s”。"
 
-#: src/FileSystem/Repository.php:831 src/FileSystem/Repository.php:903 src/Monetization/Controller.php:274
+#: src/FileSystem/Repository.php:831 src/FileSystem/Repository.php:903 src/Monetization/Controller.php:327
 #, php-format
 msgid "The %s \"%s\" does not exist."
 msgstr "%s“%s”不存在。"
@@ -14551,6 +14582,10 @@ msgstr "无法创建账户。"
 msgid "The account for this link no longer exists."
 msgstr "此链接对应的账户已不存在。"
 
+#: src/Monetization/Providers/RemoteProvider.php:82
+msgid "The account the store signs in with to issue this tier's licenses."
+msgstr "商店登录时使用的账户，用于签发此方案的许可证。"
+
 #: src/Monetization/License.php:1733
 msgid "The activation could not be saved."
 msgstr "无法保存激活。"
@@ -14608,7 +14643,7 @@ msgstr "应用没有版本。请在 app.json 编辑器中设置；无需新软�
 msgid "The app has no version: its package does not state one. Upload a package that does."
 msgstr "应用没有版本：其软件包未声明版本。请上传声明了版本的软件包。"
 
-#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:108
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:131
 msgid "The app is for sale."
 msgstr "该应用已在售。"
 
@@ -14616,7 +14651,7 @@ msgstr "该应用已在售。"
 msgid "The app is in the trash, so its files were not checked. Restore it to check them."
 msgstr "应用位于回收站中，因此未检查其文件。恢复后即可检查。"
 
-#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:108
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:131
 msgid "The app is no longer for sale. Its licenses keep working."
 msgstr "该应用已停止销售。其许可证继续有效。"
 
@@ -14916,15 +14951,15 @@ msgstr "缓存文件探测写入失败。"
 msgid "The canonical filename for this artifact is required."
 msgstr "此制品的规范文件名为必填项。"
 
-#: src/Monetization/Sales/SalesService.php:1124
+#: src/Monetization/Sales/SalesService.php:1126
 msgid "The checkout could not be started. Please reload the page and try again."
 msgstr "无法开始结账。请刷新页面后重试。"
 
-#: src/Monetization/Sales/SalesService.php:253 src/Monetization/Sales/SalesService.php:304
+#: src/Monetization/Sales/SalesService.php:255 src/Monetization/Sales/SalesService.php:306
 msgid "The checkout could not be started. Please try again."
 msgstr "无法开始结账。请重试。"
 
-#: templates/admin/contents/repository/monetization.php:195 themes/default/templates/pages/client/app-monetization.php:245
+#: themes/default/templates/pages/client/app-monetization.php:323
 msgid "The checkout lists every way you choose here, and the buyer picks one. Stores sell at their own price; free tiers list stores only."
 msgstr "结账页面会列出您在此选择的所有方式，由买家选择其一。商店按自己的价格销售；免费层级只列出商店。"
 
@@ -14967,7 +15002,7 @@ msgstr "连接正常；更新服务器可能已宕机或正在拒绝请求。请
 msgid "The corresponding file could not be located on the server."
 msgstr "在服务器上找不到对应的文件。"
 
-#: assets/js/admin/core.js:1875
+#: assets/js/admin/core.js:2234
 #, javascript-format
 msgid "The current key of \"%s\" stops working at once. The new key is shown only once."
 msgstr "“%s”的当前密钥将立即失效。新密钥只显示一次。"
@@ -15044,12 +15079,12 @@ msgstr "默认主题随应用一起提供；它随应用更新，无法在此安
 msgid "The details could not be read: %s"
 msgstr "无法读取详情：%s"
 
-#: src/Monetization/Controller.php:457
+#: src/Monetization/Controller.php:510
 #, php-format
 msgid "The domain \"%s\" has been uninstalled"
 msgstr "域名“%s”已卸载"
 
-#: src/Monetization/Controller.php:454
+#: src/Monetization/Controller.php:507
 msgid "The domain provided does not exist in this license."
 msgstr "此许可证中不存在所提供的域名。"
 
@@ -15464,7 +15499,7 @@ msgstr "最近一次排队的%s（%s）失败。"
 msgid "The library %1$s of the extension \"%2$s\" is outside its vendor folder."
 msgstr "扩展“%2$s”的库 %1$s 位于其 vendor 文件夹之外。"
 
-#: src/Monetization/Sales/SalesService.php:977
+#: src/Monetization/Sales/SalesService.php:979
 msgid "The license being renewed no longer exists."
 msgstr "要续期的许可证已不存在。"
 
@@ -15473,7 +15508,7 @@ msgstr "要续期的许可证已不存在。"
 msgid "The license could not be found. The license key or service ID may be incorrect."
 msgstr "找不到许可证。许可证密钥或服务 ID 可能不正确。"
 
-#: src/Monetization/Sales/SalesService.php:1018
+#: src/Monetization/Sales/SalesService.php:1020
 msgid "The license could not be issued. Please try again."
 msgstr "无法签发许可证。请重试。"
 
@@ -15487,7 +15522,7 @@ msgstr "许可证接收邮箱与此购买记录不匹配。"
 
 #: src/Background/Jobs/Monetization/SendSaleLicenseEmailJob.php:38 src/Monetization/License.php:1697 src/Monetization/License.php:1710 src/Monetization/LicensingService.php:152
 #: src/Monetization/LicensingService.php:177 src/Monetization/LicensingService.php:200 src/Monetization/LicensingService.php:249 src/Monetization/LicensingService.php:292
-#: src/Monetization/Sales/SalesService.php:1139
+#: src/Monetization/Sales/SalesService.php:1141
 msgid "The license does not exist."
 msgstr "许可证不存在。"
 
@@ -15615,7 +15650,7 @@ msgstr "签发此下载令牌的许可证已不存在。"
 msgid "The license uninstalled for the domain \"%s\" successfully."
 msgstr "已成功为域名“%s”卸载许可证。"
 
-#: src/Monetization/Controller.php:269 src/Monetization/LicensingService.php:109
+#: src/Monetization/Controller.php:322 src/Monetization/LicensingService.php:109
 msgid "The licensee email is required."
 msgstr "被许可人邮箱为必填项。"
 
@@ -15801,7 +15836,7 @@ msgstr "模块版本并非来自 release()。"
 msgid "The name can be at most %d characters long."
 msgstr "名称最多 %d 个字符。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:605
+#: src/Admin/ContentHandlers/RepositoryPage.php:607
 msgid "The name of the application"
 msgstr "应用名称"
 
@@ -15859,7 +15894,7 @@ msgstr "新版本需要 PHP %s；此服务器运行的是 %s。"
 msgid "The new version needs these PHP extensions: %s."
 msgstr "新版本需要以下 PHP 扩展：%s。"
 
-#: src/Monetization/Sales/SalesService.php:849
+#: src/Monetization/Sales/SalesService.php:851
 msgid "The note could not be saved. Please try again."
 msgstr "无法保存备注，请重试。"
 
@@ -16075,15 +16110,15 @@ msgstr "该数据库用户的密码。它存储在 <code>.env</code> 文件中�
 msgid "The password you entered is incorrect."
 msgstr "您输入的密码不正确。"
 
-#: src/Monetization/Sales/SalesService.php:394
+#: src/Monetization/Sales/SalesService.php:396
 msgid "The payment cannot be checked at the moment. Please try again later."
 msgstr "目前无法检查付款。请稍后再试。"
 
-#: src/Monetization/Sales/SalesService.php:405
+#: src/Monetization/Sales/SalesService.php:407
 msgid "The payment could not be checked. Please try again in a moment."
 msgstr "无法检查付款。请稍后再试。"
 
-#: src/Monetization/Sales/SalesService.php:288 src/Monetization/Sales/SalesService.php:296
+#: src/Monetization/Sales/SalesService.php:290 src/Monetization/Sales/SalesService.php:298
 msgid "The payment could not be started. Please try again."
 msgstr "无法开始付款。请重试。"
 
@@ -16091,7 +16126,7 @@ msgstr "无法开始付款。请重试。"
 msgid "The payment did not go through."
 msgstr "付款未成功。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:471
+#: src/Monetization/ActionHandlers/CheckoutActions.php:474
 msgid "The payment did not go through. You can try again."
 msgstr "付款未成功。您可以重试。"
 
@@ -16099,13 +16134,17 @@ msgstr "付款未成功。您可以重试。"
 msgid "The payment for this purchase was not accepted."
 msgstr "此购买的付款未被接受。"
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:87
+#: src/Monetization/Providers/ManualPaymentProvider.php:233
 msgid "The payment instructions must be 5,000 characters or fewer."
 msgstr "付款说明不得超过 5,000 个字符。"
 
 #: templates/admin/contents/options/monetization/monetization-providers.php:23
 msgid "The payment providers licenses can be sold through, and their settings."
 msgstr "可用于销售许可证的支付服务商及其设置。"
+
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:98
+msgid "The payment settings are saved."
+msgstr "付款设置已保存。"
 
 #: assets/js/checkout.js:166 assets/js/checkout.js:183
 msgid "The payment window could not be opened. Please try again."
@@ -16150,15 +16189,15 @@ msgstr "定价层级“%s”已归档，不再签发新许可证。"
 msgid "The pricing tier does not exist."
 msgstr "定价层级不存在。"
 
-#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:137
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:160
 msgid "The pricing tier is deleted."
 msgstr "价格层级已删除。"
 
-#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:75
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:78
 msgid "The pricing tier is saved."
 msgstr "价格层级已保存。"
 
-#: src/Monetization/Sales/SalesService.php:967
+#: src/Monetization/Sales/SalesService.php:969
 msgid "The pricing tier of this purchase no longer exists."
 msgstr "此购买的定价层级已不存在。"
 
@@ -16211,7 +16250,7 @@ msgstr "为此应用提供的 slug 不可用。"
 msgid "The provided slug is not available."
 msgstr "提供的 slug 不可用。"
 
-#: src/Monetization/Controller.php:391
+#: src/Monetization/Controller.php:444
 #, php-format
 msgid "The provider \"%s\" is not supported."
 msgstr "不支持提供商“%s”。"
@@ -16241,23 +16280,23 @@ msgstr "应用用于检查从此站点下载的软件包是否真实的公钥。
 msgid "The published assets in public/%s could not be removed: %s"
 msgstr "无法删除 public/%s 中已发布的资源：%s"
 
-#: src/Monetization/Sales/SalesService.php:881
+#: src/Monetization/Sales/SalesService.php:883
 msgid "The purchase could not be cancelled. Please try again."
 msgstr "无法取消购买。请重试。"
 
-#: src/Monetization/Sales/SalesService.php:901
+#: src/Monetization/Sales/SalesService.php:903
 msgid "The purchase could not be deleted. Please try again."
 msgstr "无法删除购买。请重试。"
 
-#: src/Monetization/Sales/SalesService.php:458 src/Monetization/Sales/SalesService.php:822 src/Monetization/Sales/SalesService.php:1053
+#: src/Monetization/Sales/SalesService.php:460 src/Monetization/Sales/SalesService.php:824 src/Monetization/Sales/SalesService.php:1055
 msgid "The purchase could not be updated. Please try again."
 msgstr "无法更新购买。请重试。"
 
-#: src/Background/Jobs/Purchases/PurchaseEmailJob.php:60 src/Background/Jobs/Purchases/RasterizeReceiptJob.php:41 src/Monetization/Sales/SalesService.php:936
+#: src/Background/Jobs/Purchases/PurchaseEmailJob.php:60 src/Background/Jobs/Purchases/RasterizeReceiptJob.php:41 src/Monetization/Sales/SalesService.php:938
 msgid "The purchase does not exist."
 msgstr "该购买不存在。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:384
+#: src/Monetization/ActionHandlers/CheckoutActions.php:387
 msgid "The purchase was cancelled. This does not cancel or refund any payment you made."
 msgstr "购买已取消。这不会取消或退还您已支付的任何款项。"
 
@@ -16387,7 +16426,7 @@ msgstr "该请求并非来自此站点。请重新加载页面后重试。"
 msgid "The request failed."
 msgstr "请求失败。"
 
-#: assets/js/checkout.js:240 assets/js/checkout.js:251 assets/js/page-forms.js:126 assets/js/page-forms.js:136
+#: assets/js/checkout.js:240 assets/js/checkout.js:251 assets/js/page-forms.js:177 assets/js/page-forms.js:187
 msgid "The request failed. Please try again."
 msgstr "请求失败，请重试。"
 
@@ -16395,7 +16434,7 @@ msgstr "请求失败，请重试。"
 msgid "The request format or parameters provided are improperly structured."
 msgstr "请求格式或参数结构不正确。"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1325
+#: src/Environments/Application/Web/HttpDispatcher.php:1336
 msgid "The request method is not allowed on this server."
 msgstr "此服务器不允许该请求方法。"
 
@@ -16451,7 +16490,7 @@ msgstr "请求的扩展尚未安装。"
 msgid "The requested range cannot be satisfied."
 msgstr "无法满足请求的范围。"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1326 themes/default/templates/pages/errors/404.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1337 themes/default/templates/pages/errors/404.php:15
 msgid "The requested resource could not be found."
 msgstr "找不到请求的资源。"
 
@@ -16564,7 +16603,7 @@ msgstr "服务器返回了意外的响应。"
 msgid "The server timed out waiting for the request to complete."
 msgstr "服务器在等待请求完成时超时。"
 
-#: assets/js/page-forms.js:125 assets/js/passkeys.js:415
+#: assets/js/page-forms.js:176 assets/js/passkeys.js:415
 msgid "The server took too long to answer."
 msgstr "服务器响应时间过长。"
 
@@ -16739,7 +16778,7 @@ msgstr "{{app_name}} 的状态已从 {{old_status}} 更改为 {{new_status}}。"
 msgid "The status provided is not allowed."
 msgstr "不允许所提供的状态。"
 
-#: src/Monetization/Providers/RemoteProvider.php:87
+#: src/Monetization/Providers/RemoteProvider.php:113
 msgid "The store link must be an http or https URL."
 msgstr "商店链接必须是 http 或 https URL。"
 
@@ -16747,7 +16786,7 @@ msgstr "商店链接必须是 http 或 https URL。"
 msgid "The store sells the license at its own price and sends it to you."
 msgstr "商店按自己的价格销售许可证并发送给您。"
 
-#: src/Monetization/Providers/RemoteProvider.php:69
+#: src/Monetization/Providers/RemoteProvider.php:89
 msgid "The store's price as buyers read it, e.g. \"$49 / year\". Shown on the checkout page only."
 msgstr "买家看到的商店价格，例如“$49 / 年”。仅在结账页面显示。"
 
@@ -16832,7 +16871,7 @@ msgid "The theme zip file must contain a style.css file"
 msgstr "主题 zip 文件必须包含 style.css 文件"
 
 #. translators: %s: currency code.
-#: src/Monetization/TierEditor.php:269
+#: src/Monetization/TierEditor.php:330
 #, php-format
 msgid "The tier has two prices in %s. Give one price per currency."
 msgstr "该层级有两个 %s 价格。每种货币只能设置一个价格。"
@@ -16994,7 +17033,7 @@ msgid "The upload is incomplete or damaged. Upload the release again (FTP client
 msgstr "上传不完整或已损坏。请重新上传该版本（FTP 客户端应使用二进制模式）。"
 
 #. translators: %s: size limit, e.g. 8 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1216
+#: src/Environments/Application/Web/HttpDispatcher.php:1227
 #, php-format
 msgid "The upload is too large: this server accepts up to %s per request. Upload a smaller file, or ask the site's administrators to raise the limit (post_max_size)."
 msgstr "上传内容过大：此服务器每个请求最多接受 %s。请上传更小的文件，或请网站管理员提高限制（post_max_size）。"
@@ -17048,7 +17087,7 @@ msgstr "验证码无效或已过期。"
 msgid "The version of \"%s\" changes only with a new package. Upload the ZIP of version %s to change it from %s."
 msgstr "“%s”的版本只会随新软件包而改变。请上传版本 %s 的 ZIP 以将其从 %s 更改。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:739 themes/default/templates/pages/client/app-new.php:38
+#: src/Admin/ContentHandlers/RepositoryPage.php:741 themes/default/templates/pages/client/app-new.php:38
 msgid "The version of the package you are uploading, e.g. 1.0.0. Later versions come with new packages."
 msgstr "要上传的软件包的版本，例如 1.0.0。之后的版本随新软件包发布。"
 
@@ -17242,17 +17281,17 @@ msgstr "此账户未激活。请联系站点管理员。"
 msgid "This app already has a pending transfer. Cancel it before offering the app to someone else."
 msgstr "此应用已有待处理的转让。请先取消，再将应用提供给其他人。"
 
-#: templates/admin/contents/repository/monetization.php:30
+#: templates/admin/contents/repository/monetization.php:84
 #, php-format
 msgid "This app does not exist in the repository <a href=\"%s\">Back</a>"
 msgstr "存储库中不存在此应用 <a href=\"%s\">返回</a>"
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:133 src/ClientDashboard/ContentHandlers/AppsPage.php:307
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:134 src/ClientDashboard/ContentHandlers/AppsPage.php:307
 msgid "This app does not exist, or it belongs to someone else. Switch to its owner to manage it."
 msgstr "此应用不存在，或属于其他人。请切换到其所有者以管理它。"
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:403 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/ClientDashboard/ActionHandlers/MonetizationActions.php:196 src/HostedApps/HostingController.php:1008
-#: src/HostedApps/HostingController.php:1105 src/HostedApps/Transfers/AppTransferService.php:579
+#: src/ClientDashboard/ActionHandlers/AppActions.php:403 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/ClientDashboard/ActionHandlers/MonetizationActions.php:219 src/HostedApps/HostingController.php:1008
+#: src/HostedApps/HostingController.php:1105 src/HostedApps/Transfers/AppTransferService.php:579 src/Monetization/Controller.php:135
 msgid "This app does not exist."
 msgstr "此应用不存在。"
 
@@ -17264,7 +17303,7 @@ msgstr "此应用尚无描述。"
 msgid "This app has no files to download yet."
 msgstr "此应用暂无可下载的文件。"
 
-#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:132 src/Monetization/Controller.php:80 src/Monetization/Controller.php:150
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:155 src/Monetization/Controller.php:81 src/Monetization/Controller.php:203
 msgid "This app has no such pricing tier."
 msgstr "此应用没有该定价层级。"
 
@@ -17275,6 +17314,10 @@ msgstr "此应用在回收站中。除非您恢复它，否则一段时间后将
 #: src/HostedApps/Transfers/AppTransferService.php:131
 msgid "This app is in the trash. Restore it before transferring it."
 msgstr "此应用在回收站中，请先恢复再转让。"
+
+#: templates/admin/contents/repository/monetization.php:139
+msgid "This app is not for sale: buyers cannot open its checkout pages. Turn on \"For sale\" when its tiers are ready."
+msgstr "此应用未在售：买家无法打开其结账页面。方案准备好后请开启“在售”。"
 
 #: themes/default/templates/pages/client/app.php:97
 msgid "This app is suspended by the site's administrators, so it is not offered. Contact them to have the suspension lifted."
@@ -17454,11 +17497,11 @@ msgstr "这是一封从 %s 发送的自动测试邮件，用于验证您的邮�
 msgid "This is an automated test email sent from {{app_name}} to verify that your email provider is set up and working correctly. No action is required."
 msgstr "这是一封从 {{app_name}} 发送的自动测试邮件，用于验证您的邮件提供商已正确设置并正常工作。无需任何操作。"
 
-#: src/Monetization/Sales/SalesService.php:1151
+#: src/Monetization/Sales/SalesService.php:1153
 msgid "This license already renews automatically."
 msgstr "此许可证已设置自动续订。"
 
-#: src/Monetization/Sales/SalesService.php:1143
+#: src/Monetization/Sales/SalesService.php:1145
 msgid "This license cannot be renewed with this option."
 msgstr "无法通过此选项续期此许可证。"
 
@@ -17470,12 +17513,12 @@ msgstr "此许可证无法暂停。"
 msgid "This license does not exist, or it is not linked to your account."
 msgstr "此许可证不存在，或未关联到您的账户。"
 
-#: src/ClientDashboard/ActionHandlers/LicenseActions.php:75 src/ClientDashboard/ActionHandlers/LicenseActions.php:107 src/ClientDashboard/AppOwnerScope.php:189 src/Monetization/Controller.php:249
-#: src/Monetization/Controller.php:439 src/Monetization/Controller.php:486 src/Monetization/LicenseAppAccess.php:53
+#: src/ClientDashboard/ActionHandlers/LicenseActions.php:75 src/ClientDashboard/ActionHandlers/LicenseActions.php:107 src/ClientDashboard/AppOwnerScope.php:189 src/Monetization/Controller.php:302
+#: src/Monetization/Controller.php:492 src/Monetization/Controller.php:539 src/Monetization/LicenseAppAccess.php:53
 msgid "This license does not exist."
 msgstr "此许可证不存在。"
 
-#: src/Monetization/Sales/SalesService.php:694 src/Monetization/Sales/SalesService.php:701
+#: src/Monetization/Sales/SalesService.php:696 src/Monetization/Sales/SalesService.php:703
 msgid "This license does not renew automatically."
 msgstr "此许可证未设置自动续订。"
 
@@ -17503,7 +17546,7 @@ msgstr "此许可证已停用，因此在所有站点上都会被拒绝。只有
 msgid "This license is not issued to an app, so it cannot be activated."
 msgstr "此许可证未签发给任何应用，因此无法激活。"
 
-#: src/Monetization/Sales/SalesService.php:1147
+#: src/Monetization/Sales/SalesService.php:1149
 msgid "This license is suspended or revoked. Contact the seller."
 msgstr "此许可证已被暂停或撤销。请联系卖家。"
 
@@ -17544,7 +17587,7 @@ msgstr "此机器无法在 %s 上监听。"
 msgid "This member does not exist."
 msgstr "此成员不存在。"
 
-#: src/Monetization/Controller.php:192
+#: src/Monetization/Controller.php:245
 msgid "This monetization does not exist yet, please add a pricing tier first."
 msgstr "此变现方案尚不存在，请先添加定价层级。"
 
@@ -17552,19 +17595,19 @@ msgstr "此变现方案尚不存在，请先添加定价层级。"
 msgid "This operation is restricted under current system settings."
 msgstr "当前系统设置限制了此操作。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:89
+#: src/Monetization/ActionHandlers/CheckoutActions.php:90
 msgid "This option cannot be bought at the moment."
 msgstr "此选项目前无法购买。"
 
-#: src/Monetization/Sales/SalesService.php:118
+#: src/Monetization/Sales/SalesService.php:120
 msgid "This option has no price yet and cannot be bought here."
 msgstr "此选项尚无价格，无法在此购买。"
 
-#: src/Monetization/Sales/SalesService.php:107
+#: src/Monetization/Sales/SalesService.php:109
 msgid "This option is no longer sold."
 msgstr "此选项已不再销售。"
 
-#: src/Monetization/Sales/SalesService.php:746
+#: src/Monetization/Sales/SalesService.php:748
 msgid "This option is not free."
 msgstr "此选项不是免费的。"
 
@@ -17585,11 +17628,11 @@ msgstr "此通行密钥目前无法使用。"
 msgid "This process runs version %s, not the new %s. Run the finish step again in a new process."
 msgstr "此进程运行的是版本 %s，而不是新版本 %s。请在新进程中再次运行完成步骤。"
 
-#: src/Monetization/Sales/SalesService.php:114
+#: src/Monetization/Sales/SalesService.php:116
 msgid "This product is not for sale at the moment."
 msgstr "此产品目前不出售。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:227 src/Monetization/ActionHandlers/CheckoutActions.php:264 src/Monetization/Sales/SalesService.php:103
+#: src/Monetization/ActionHandlers/CheckoutActions.php:230 src/Monetization/ActionHandlers/CheckoutActions.php:267 src/Monetization/Sales/SalesService.php:105
 msgid "This product is not sold here."
 msgstr "此处不销售此产品。"
 
@@ -17597,27 +17640,27 @@ msgstr "此处不销售此产品。"
 msgid "This provided security entity is not supported."
 msgstr "不支持所提供的安全实体。"
 
-#: src/Monetization/Sales/SalesService.php:872
+#: src/Monetization/Sales/SalesService.php:874
 msgid "This purchase can no longer be cancelled. Contact the seller about any payment."
 msgstr "此购买已无法取消。如有付款问题，请联系卖家。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:122
+#: src/Monetization/ActionHandlers/CheckoutActions.php:123
 msgid "This purchase does not exist, or it was started in another browser. Sign in to see your purchases."
 msgstr "此购买不存在，或是在其他浏览器中开始的。请登录查看您的购买。"
 
-#: src/Admin/ActionHandlers/PurchaseReview.php:170 src/Admin/ActionHandlers/PurchaseReview.php:229 src/Monetization/ActionHandlers/CheckoutActions.php:603
+#: src/Admin/ActionHandlers/PurchaseReview.php:170 src/Admin/ActionHandlers/PurchaseReview.php:229 src/Monetization/ActionHandlers/CheckoutActions.php:606
 msgid "This purchase does not exist."
 msgstr "此购买不存在。"
 
-#: src/Monetization/Sales/SalesService.php:789
+#: src/Monetization/Sales/SalesService.php:791
 msgid "This purchase is already completed."
 msgstr "此购买已完成。"
 
-#: src/Monetization/Sales/SalesService.php:270
+#: src/Monetization/Sales/SalesService.php:272
 msgid "This purchase is not waiting for a payment."
 msgstr "此购买不在等待付款。"
 
-#: src/Monetization/Sales/SalesService.php:322 src/Monetization/Sales/SalesService.php:347
+#: src/Monetization/Sales/SalesService.php:324 src/Monetization/Sales/SalesService.php:349
 msgid "This purchase is not waiting for a receipt."
 msgstr "此购买不在等待凭证。"
 
@@ -17681,7 +17724,7 @@ msgstr "此站点不对其软件包签名"
 msgid "This site has never checked for updates."
 msgstr "此站点从未检查过更新。"
 
-#: themes/default/templates/pages/client/app-monetization.php:247
+#: themes/default/templates/pages/client/app-monetization.php:325
 msgid "This site has no payment method yet. Ask its administrator to set one up."
 msgstr "本站尚未设置付款方式。请联系管理员进行设置。"
 
@@ -17741,13 +17784,17 @@ msgstr "此验证请求已过期。请重新开始。"
 msgid "This wasn't me — secure my account"
 msgstr "这不是我本人 — 保护我的账户"
 
-#: src/Monetization/Sales/SalesService.php:277
+#: src/Monetization/Sales/SalesService.php:279
 msgid "This way of paying is not available at the moment. Please try again later."
 msgstr "此付款方式目前不可用。请稍后再试。"
 
-#: src/Monetization/Sales/SalesService.php:212
+#: src/Monetization/Sales/SalesService.php:214
 msgid "This way of paying is not available for this option."
 msgstr "此付款方式不适用于此选项。"
+
+#: src/Monetization/Controller.php:146
+msgid "This way to pay has no settings for an app."
+msgstr "此付款方式没有应用级设置。"
 
 #: assets/js/admin/email-editor.js:924
 msgid "This will permanently remove your custom template and restore the system default. Are you sure?"
@@ -17767,29 +17814,25 @@ msgstr "套餐"
 msgid "Tier #%d was deleted, so this purchase can no longer issue a license."
 msgstr "层级 #%d 已被删除，因此此购买无法再签发许可证。"
 
-#: src/Monetization/Controller.php:138
+#: src/Monetization/Controller.php:191
 msgid "Tier ID is required."
 msgstr "层级 ID 为必填项。"
 
-#: templates/admin/contents/repository/monetization.php:147
-msgid "Tier Name:"
-msgstr "层级名称："
-
-#: assets/js/admin/core.js:1464
+#: assets/js/admin/core.js:1846
 msgid "Tier deleted"
 msgstr "层级已删除"
 
-#: src/Monetization/TierEditor.php:192
+#: templates/admin/contents/repository/monetization.php:318
+msgid "Tier name"
+msgstr "方案名称"
+
+#: src/Monetization/TierEditor.php:253
 msgid "Tier name is required"
 msgstr "层级名称为必填项"
 
 #: src/Schema/Definitions/TierOffersSchema.php:26
 msgid "Tier offers"
 msgstr "层级报价"
-
-#: templates/admin/contents/repository/monetization.php:82
-msgid "Tiers"
-msgstr "层级"
 
 #: src/Email/Templates/Security/SecurityEmailTemplate.php:214 templates/admin/contents/index.php:183 assets/js/datetime-picker.js:677
 msgid "Time"
@@ -17899,7 +17942,7 @@ msgstr "尝试次数过多。请稍候重试。"
 msgid "Too many license requests. Please wait and try again."
 msgstr "许可证请求过多。请稍候重试。"
 
-#: src/Monetization/Sales/SalesService.php:326
+#: src/Monetization/Sales/SalesService.php:328
 msgid "Too many payments from your network are awaiting review. Please wait until they are reviewed."
 msgstr "来自您网络的待审核付款过多。请等待审核完成。"
 
@@ -18132,7 +18175,7 @@ msgstr "无法删除"
 msgid "Unable to delete %s."
 msgstr "无法删除 %s。"
 
-#: src/Monetization/Controller.php:547 assets/js/admin/core.js:828
+#: src/Monetization/Controller.php:600 assets/js/admin/core.js:828
 msgid "Unable to delete license"
 msgstr "无法删除许可证"
 
@@ -18164,7 +18207,7 @@ msgstr "目前无法处理此请求。"
 msgid "Unable to read uploaded app.json file."
 msgstr "无法读取上传的 app.json 文件。"
 
-#: assets/js/admin/core.js:2018
+#: assets/js/admin/core.js:2377
 msgid "Unable to remove member"
 msgstr "无法移除成员"
 
@@ -18201,7 +18244,7 @@ msgstr "无法保存 API 密钥。"
 msgid "Unable to save the apps of the service account."
 msgstr "无法保存服务账户的应用。"
 
-#: src/Monetization/Controller.php:302
+#: src/Monetization/Controller.php:355
 msgid "Unable to save the license"
 msgstr "无法保存许可证"
 
@@ -18225,7 +18268,7 @@ msgstr "无法设置新密码"
 msgid "Unable to start download. Headers already sent."
 msgstr "无法开始下载。响应头已发送。"
 
-#: src/Monetization/Controller.php:457 src/Monetization/LicensingService.php:265
+#: src/Monetization/Controller.php:510 src/Monetization/LicensingService.php:265
 #, php-format
 msgid "Unable to uninstall \"%s\""
 msgstr "无法卸载“%s”"
@@ -18395,8 +18438,8 @@ msgstr "未知类型"
 msgid "Unknown: no PHP command-line binary was found to check"
 msgstr "未知：未找到可用于检查的 PHP 命令行程序"
 
-#: src/Monetization/TierEditor.php:131 templates/admin/contents/license/view.php:518 themes/default/templates/pages/checkout.php:112 themes/default/templates/pages/client/app-license.php:149
-#: themes/default/templates/pages/client/app-licenses.php:136 themes/default/templates/pages/client/app-monetization.php:197
+#: src/Monetization/TierEditor.php:178 templates/admin/contents/license/view.php:518 templates/admin/contents/repository/monetization.php:336 themes/default/templates/pages/checkout.php:112
+#: themes/default/templates/pages/client/app-license.php:149 themes/default/templates/pages/client/app-licenses.php:136 themes/default/templates/pages/client/app-monetization.php:260
 msgid "Unlimited"
 msgstr "无限制"
 
@@ -18502,7 +18545,7 @@ msgstr "更新主题和扩展"
 msgid "Update app monetization"
 msgstr "修改应用变现"
 
-#: assets/js/admin/core.js:1502
+#: assets/js/admin/core.js:1881
 msgid "Update failed"
 msgstr "更新失败"
 
@@ -18687,7 +18730,7 @@ msgid "Upload and install"
 msgstr "上传并安装"
 
 #. translators: %s: app type in the plural, e.g. "Desktop Apps".
-#: src/Admin/ContentHandlers/RepositoryPage.php:570
+#: src/Admin/ContentHandlers/RepositoryPage.php:572
 #, php-format
 msgid "Upload and manage %s."
 msgstr "上传并管理%s。"
@@ -18800,7 +18843,7 @@ msgstr "上传了版本 %1$s（之前为 %2$s）。"
 msgid "Uptime"
 msgstr "运行时间"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:620
+#: src/Admin/ContentHandlers/RepositoryPage.php:622
 #, php-format
 msgid "Use %s file to edit %s version"
 msgstr "使用 %s 文件编辑 %s 版本"
@@ -18828,6 +18871,10 @@ msgstr "使用 %s 占位符或完整 URL。"
 #: themes/default/templates/pages/client/security.php:141
 msgid "Use an app such as 1Password, Google Authenticator, or Microsoft Authenticator."
 msgstr "使用 1Password、Google Authenticator 或 Microsoft Authenticator 等应用。"
+
+#: src/Monetization/Providers/ManualPaymentProvider.php:101
+msgid "Use different payment instructions for this tier"
+msgstr "为此方案使用不同的付款说明"
 
 #: src/Console/Commands/CompletionCommand.php:352
 msgid "Use letters, digits, \".\", \"_\", \"-\" and \"/\" in --name."
@@ -18877,6 +18924,10 @@ msgstr "使用主题的 style.css 文件编辑安装此主题所需的最低 PHP
 #: templates/admin/contents/repository/edit-wptheme.php:30
 msgid "Use theme style.css file to edit the minimum WordPress version required to install this theme."
 msgstr "使用主题的 style.css 文件编辑安装此主题所需的最低 WordPress 版本。"
+
+#: src/Monetization/Providers/ManualPaymentProvider.php:65
+msgid "Used for apps whose seller has not given payment instructions."
+msgstr "用于卖家未填写付款说明的应用。"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:541
 msgid "Used when a license is created without its own values."
@@ -19033,7 +19084,7 @@ msgstr "启用邮件验证码前，请先验证您的邮箱地址。"
 msgid "Verify your email address before enabling email sign-in codes."
 msgstr "启用邮件登录验证码前，请先验证您的邮箱地址。"
 
-#: src/Monetization/Sales/SalesService.php:750 themes/default/templates/pages/checkout.php:141
+#: src/Monetization/Sales/SalesService.php:752 themes/default/templates/pages/checkout.php:141
 msgid "Verify your email address to get this license."
 msgstr "请验证您的电子邮件地址以获取此许可证。"
 
@@ -19046,7 +19097,7 @@ msgstr "请验证您的邮箱地址，%s。验证后，使用该邮箱购买的�
 msgid "Verify your sign-in"
 msgstr "验证您的登录"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:619 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/license/view.php:476
+#: src/Admin/ContentHandlers/RepositoryPage.php:621 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/license/view.php:476
 #: templates/admin/contents/repository/index.php:175 templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app-new.php:36 themes/default/templates/pages/client/app.php:57
 #: themes/default/templates/pages/repository/app.php:118
 msgid "Version"
@@ -19170,11 +19221,7 @@ msgstr "版本 {{new_version}} 是安全版本。请尽快安装。"
 msgid "Version {{new_version}} of {{product_name}} is available."
 msgstr "{{product_name}} 的版本 {{new_version}} 已可用。"
 
-#: templates/admin/contents/repository/monetization.php:53
-msgid "Version:"
-msgstr "版本："
-
-#: src/Admin/ContentHandlers/RepositoryPage.php:806 templates/admin/contents/system/queues.php:194 templates/admin/contents/system/queues.php:222 themes/default/templates/pages/client/overview.php:53
+#: src/Admin/ContentHandlers/RepositoryPage.php:808 templates/admin/contents/system/queues.php:194 templates/admin/contents/system/queues.php:222 themes/default/templates/pages/client/overview.php:53
 #: assets/js/admin/repository-browser.js:726
 msgid "View"
 msgstr "查看"
@@ -19189,7 +19236,7 @@ msgid "View Activity Logs"
 msgstr "查看活动日志"
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:239 src/Admin/ContentHandlers/RepositoryPage.php:240 src/Admin/ContentHandlers/RepositoryPage.php:293 src/Admin/ContentHandlers/RepositoryPage.php:294
-#: src/Admin/ContentHandlers/RepositoryPage.php:805 src/Admin/ContentHandlers/RepositoryPage.php:883
+#: src/Admin/ContentHandlers/RepositoryPage.php:807 src/Admin/ContentHandlers/RepositoryPage.php:885
 msgid "View App"
 msgstr "查看应用"
 
@@ -19252,7 +19299,7 @@ msgstr "查看凭证"
 msgid "View repository contents"
 msgstr "查看存储库内容"
 
-#: themes/default/templates/pages/client/app-monetization.php:82
+#: themes/default/templates/pages/client/app-monetization.php:96
 msgid "View sales"
 msgstr "查看销售"
 
@@ -19308,13 +19355,9 @@ msgstr "警告"
 msgid "Wasn't you? Someone else may have access to your account. Secure it now by resetting your password, then review your sign-in methods."
 msgstr "不是您本人？可能有其他人能访问您的账户。请立即重置密码以保护账户，然后检查您的登录方式。"
 
-#: templates/admin/contents/repository/monetization.php:194 themes/default/templates/pages/client/app-monetization.php:125 themes/default/templates/pages/client/app-monetization.php:244
+#: templates/admin/contents/repository/monetization.php:280 templates/admin/contents/repository/monetization.php:377 themes/default/templates/pages/client/app-monetization.php:139 themes/default/templates/pages/client/app-monetization.php:322
 msgid "Ways to pay"
 msgstr "付款方式"
-
-#: templates/admin/contents/repository/monetization.php:109
-msgid "Ways to pay:"
-msgstr "付款方式："
 
 #: src/Environments/Application/Boot/BootModeResolver.php:228
 #, php-format
@@ -19444,7 +19487,7 @@ msgstr "许可证的开始时间（日期，按无时区的 UTC 解析）。留�
 msgid "When you sign in with your password, you also confirm with one of these. Passkey sign-in does not ask for it."
 msgstr "使用密码登录时，您还需要通过其中一种方式确认。使用通行密钥登录则不需要。"
 
-#: src/Monetization/Providers/RemoteProvider.php:76
+#: src/Monetization/Providers/RemoteProvider.php:96
 msgid "Where buyers buy this tier on the store."
 msgstr "买家在商店中购买此层级的地方。"
 
@@ -19552,15 +19595,15 @@ msgstr "处理所有所有者的应用、变现和许可证"
 msgid "Works anywhere"
 msgstr "随处可用"
 
-#: src/Monetization/Sales/SalesService.php:785
+#: src/Monetization/Sales/SalesService.php:787
 msgid "Write how you confirmed the payment."
 msgstr "请填写您如何确认这笔付款。"
 
-#: src/Monetization/Sales/SalesService.php:843
+#: src/Monetization/Sales/SalesService.php:845
 msgid "Write the note."
 msgstr "请填写备注。"
 
-#: src/Monetization/Sales/SalesService.php:805
+#: src/Monetization/Sales/SalesService.php:807
 msgid "Write the reason; it is emailed to the buyer."
 msgstr "请填写原因；它将通过邮件发送给买家。"
 
@@ -19584,7 +19627,7 @@ msgstr "每年"
 msgid "Years"
 msgstr "年"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:700 src/Admin/ContentHandlers/RepositoryPage.php:714 src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:1995
+#: src/Admin/ContentHandlers/RepositoryPage.php:702 src/Admin/ContentHandlers/RepositoryPage.php:716 src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:2354
 msgid "Yes"
 msgstr "是"
 
@@ -19606,7 +19649,7 @@ msgstr "您已不再是 %s 的所有者"
 msgid "You act for it"
 msgstr "您代表它操作"
 
-#: src/Monetization/Sales/SalesService.php:756
+#: src/Monetization/Sales/SalesService.php:758
 msgid "You already have a license from this option. Find it in My licenses."
 msgstr "您已通过此选项获得过许可证。请在“我的许可证”中查看。"
 
@@ -20036,7 +20079,7 @@ msgstr "您的许可证已被暂停。请联系支持了解更多信息。"
 msgid "Your license has expired. Renew now to restore access."
 msgstr "您的许可证已过期。请立即续订以恢复访问。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:273
+#: src/Monetization/ActionHandlers/CheckoutActions.php:276
 msgid "Your license is ready. It was also sent to your email address."
 msgstr "您的许可证已就绪。它也已发送到您的电子邮件地址。"
 
@@ -20093,7 +20136,7 @@ msgstr "您的密码已成功更改。如果这不是您本人操作，请立即
 msgid "Your password was changed. You were signed out on every other device."
 msgstr "您的密码已更改。您已在其他所有设备上退出登录。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:470 themes/default/templates/pages/checkout.php:307
+#: src/Monetization/ActionHandlers/CheckoutActions.php:473 themes/default/templates/pages/checkout.php:307
 msgid "Your payment is still being processed. We will email your license once it is confirmed."
 msgstr "您的付款仍在处理中。确认后我们将通过邮件发送您的许可证。"
 
@@ -20125,7 +20168,7 @@ msgstr "您的个人资料已保存。"
 msgid "Your profile, the emails you receive, and your data."
 msgstr "您的个人资料、您接收的电子邮件以及您的数据。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:184
+#: src/Monetization/ActionHandlers/CheckoutActions.php:187
 msgid "Your purchase"
 msgstr "您的购买"
 
@@ -20146,7 +20189,7 @@ msgstr "您的购买和结账记录会显示在这里。"
 msgid "Your purchases and checkouts appear here. Verify your email address to see purchases made with it before you signed in."
 msgstr "您的购买和结账记录会显示在这里。验证您的电子邮件地址后，可查看登录前使用该地址进行的购买。"
 
-#: src/Monetization/Sales/Receipts.php:130 src/Monetization/Sales/SalesService.php:359
+#: src/Monetization/Sales/Receipts.php:130 src/Monetization/Sales/SalesService.php:361
 msgid "Your receipt could not be saved. Please try again."
 msgstr "无法保存您的凭证。请重试。"
 
@@ -20154,7 +20197,7 @@ msgstr "无法保存您的凭证。请重试。"
 msgid "Your receipt is waiting for review. We will email you once it is decided."
 msgstr "您的凭证正在等待审核。处理完成后我们会通过邮件通知您。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:358
+#: src/Monetization/ActionHandlers/CheckoutActions.php:361
 msgid "Your receipt was sent. We will email you once the payment is reviewed."
 msgstr "您的凭证已提交。付款审核完成后我们会通过邮件通知您。"
 
@@ -20174,11 +20217,11 @@ msgstr "您的角色"
 msgid "Your role does not allow managing the licenses of this app."
 msgstr "您的角色无权管理此应用的许可证。"
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:147
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:148
 msgid "Your role does not allow viewing sales for this app."
 msgstr "您的角色不允许查看此应用的销售记录。"
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:412 src/ClientDashboard/ActionHandlers/AppLicenseActions.php:152 src/ClientDashboard/ActionHandlers/MonetizationActions.php:200 src/HostedApps/Transfers/AppTransferService.php:587
+#: src/ClientDashboard/ActionHandlers/AppActions.php:412 src/ClientDashboard/ActionHandlers/AppLicenseActions.php:152 src/ClientDashboard/ActionHandlers/MonetizationActions.php:223 src/HostedApps/Transfers/AppTransferService.php:587
 msgid "Your role here does not allow this."
 msgstr "您在此处的角色不允许执行此操作。"
 
@@ -20376,6 +20419,10 @@ msgstr "默认："
 #: src/HostedApps/Storage/DirectoryAppStorage.php:921
 msgid "does not exist"
 msgstr "不存在"
+
+#: templates/admin/contents/repository/monetization.php:319
+msgid "e.g. Single site"
+msgstr "例如：单个站点"
 
 #: templates/admin/contents/license/index.php:123 templates/admin/contents/license/search.php:75 templates/admin/contents/repository/index.php:188 templates/admin/contents/repository/search.php:78
 msgid "edit"
@@ -20657,7 +20704,7 @@ msgid "uses an unsupported type declaration"
 msgstr "使用了不受支持的类型声明"
 
 #. translators: %s: app version, such as 1.4.2.
-#: templates/admin/contents/repository/view.php:112
+#: templates/admin/contents/repository/monetization.php:107 templates/admin/contents/repository/view.php:112
 #, php-format
 msgid "v%s"
 msgstr "v%s"

@@ -25,7 +25,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - Administrators review purchases in **Licenses → Purchases**: check a payment with the provider, confirm it with a note on how it was verified, reject it with a reason emailed to the buyer, add notes, and delete records that never reached a payment. App owners see their apps' sales from **Apps → Monetization**.
 - Licenses from sales are emailed to the buyer with a license document and temporary download links; small locally stored app ZIPs are attached. Delivery needs a running background worker.
 - Guest buyers can create an account after their license is issued.
-- A tier can list remote stores (service accounts) on its checkout page, with the store's link and price.
+- A tier can be sold through a remote store: tick **Remote store** and choose the service account the store signs in with (an active account of the app's owner that may work on the app). The checkout page shows the store's link and price.
+- Payment instructions for manual payment are given once per app, in the app's new **Payment settings** (admin and client dashboards). A tier that needs different instructions ticks "Use different payment instructions for this tier". Apps without instructions use the site-wide default from **Settings → Monetization**.
+- For extension developers: a payment provider can ask for settings once per app (`AppSettingsProviderInterface`); offer fields can depend on a checkbox (`depends_on`).
 - Payment providers receive webhooks at `/smliser/v1/monetization/webhooks/<provider>`. A webhook delivered twice changes the license once, and a refund revokes the license.
 - Flutterwave sample extension 2.0.0: pay in an inline Flutterwave window, one-time and recurring tiers (through Flutterwave payment plans), renewals, refunds and cancellations through webhooks, and stopping automatic renewal.
 - Installed themes and extensions can now be managed from their module cards, including automatic updates and securely saved premium marketplace credentials.
@@ -38,6 +40,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - The admin queue monitor now paginates queued and completed jobs, so older records beyond the first 25 can be reviewed.
 - Administrators can choose how many days of completed jobs to keep when manually purging the queue.
 - Tier features entered on separate lines are saved as separate features.
+- The admin app monetization page was cramped and its tier form was cut off. It now lists tiers as cards and edits them in a dialog, with ways to pay, the app's payment settings and a "For sale" switch beside them.
+- Form errors from the server now point at the field they are about.
 - The queue worker (`smliser queue work`) now notices when an extension is enabled, disabled, installed over or removed, or another theme is activated or replaced. It exits with code 75 so systemd or supervisord starts it again on the new code; before, it kept running the old code until restarted by hand.
 
 ### Changed
@@ -47,6 +51,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - Manual payment uses the same checkout page as other providers; existing `/purchase/<tier>` links redirect to `/checkout/<tier>`.
 - The admin repository, license and purchase listings now share consistent filter controls, and purchase details use the same overview layout as apps and licenses.
 - License keys are no longer shown in email bodies or on the checkout page; they are in the attached license document.
+- The tier editors list ways to pay by provider only. Service accounts are no longer listed as providers; a provider that is not set up yet says why.
+- In the client dashboard tier form, **Add a currency** adds price rows without saving first, and a way to pay's fields show only while it is ticked.
 
 ### Security
 

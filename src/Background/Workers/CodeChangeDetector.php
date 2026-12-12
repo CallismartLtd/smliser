@@ -28,8 +28,10 @@ use SmartLicenseServer\Environments\Application\Boot\MaintenanceFlag;
  * So a daemon (the `queue work` worker) asks this class between jobs:
  *
  *  - REASON_CHANGED:  the code on disk is no longer this process's: an
- *    update swapped its files in (it may still be finishing), or
- *    state.json records another application version. Exit, so the
+ *    update swapped its files in (it may still be finishing), state.json
+ *    records another application version, or the modules changed (an
+ *    extension enabled, disabled, installed over or removed, another
+ *    theme activated or replaced; see ModulesFingerprint). Exit, so the
  *    process supervisor starts it again on the new code; that new
  *    process also finishes an update still waiting to be finished.
  *  - REASON_UPDATING: an update is swapping files (maintenance flag
@@ -58,18 +60,28 @@ final class CodeChangeDetector implements PauseSignalInterface {
 	private string $running_version;
 
 	/**
+	 * The modules fingerprint this process started with; null when modules are not watched.
+	 *
+	 * @var string|null
+	 */
+	private ?string $running_modules;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param InstallationState $state           The installation state (records the installed version).
 	 * @param MaintenanceFlag   $flag            The maintenance flag (marks an update, or paused maintenance).
 	 * @param string|null       $running_version The version this process loaded; defaults to SMLISER_VER.
+	 * @param ModulesFingerprint|null $modules   The module code on disk; null to watch the application version only.
 	 */
 	public function __construct(
 		private InstallationState $state,
 		private MaintenanceFlag $flag,
-		?string $running_version = null
+		?string $running_version = null,
+		private ?ModulesFingerprint $modules = null
 	) {
 		$this->running_version = $running_version ?? \SMLISER_VER;
+		$this->running_modules = $modules?->compute();
 	}
 
 	/**
@@ -90,10 +102,7 @@ final class CodeChangeDetector implements PauseSignalInterface {
 				: self::REASON_UPDATING;
 		}
 
-		$installed = $this->installed_version();
-
-		// An unreadable state file is not evidence of an update; carry on.
-		if ( null !== $installed && $installed !== $this->running_version ) {
+		if ( $this->version_changed() || $this->modules_changed() ) {
 			return self::REASON_CHANGED;
 		}
 
@@ -112,6 +121,28 @@ final class CodeChangeDetector implements PauseSignalInterface {
 	 */
 	public function running_version() : string {
 		return $this->running_version;
+	}
+
+	/**
+	 * Whether state.json records another application version than this process's.
+	 *
+	 * An unreadable state file is not evidence of an update: false.
+	 *
+	 * @return bool
+	 */
+	public function version_changed() : bool {
+		$installed = $this->installed_version();
+
+		return null !== $installed && $installed !== $this->running_version;
+	}
+
+	/**
+	 * Whether the module code on disk is no longer what this process started with.
+	 *
+	 * @return bool
+	 */
+	public function modules_changed() : bool {
+		return null !== $this->modules && $this->modules->compute() !== $this->running_modules;
 	}
 
 	/**

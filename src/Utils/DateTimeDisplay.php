@@ -157,6 +157,56 @@ final class DateTimeDisplay {
 	}
 
 	/**
+	 * A moment's calendar day in a timezone, for a date-only form field.
+	 *
+	 * @param DateTimeInterface|null $moment
+	 * @param DateTimeZone           $zone
+	 * @return string "Y-m-d", or "" for no date.
+	 */
+	public static function local_date( ?DateTimeInterface $moment, DateTimeZone $zone ) : string {
+		return null === $moment ? '' : DateTimeImmutable::createFromInterface( $moment )->setTimezone( $zone )->format( 'Y-m-d' );
+	}
+
+	/**
+	 * Read a date-only form value ("Y-m-d") as a day in a timezone.
+	 *
+	 * A date field shows a moment's day without its time, so saving the
+	 * form must not lose the time:
+	 *
+	 *  - the same day as $current gives $current back, unchanged;
+	 *  - another day keeps $current's time of day (in $zone);
+	 *  - with no $current, the day starts at midnight in $zone.
+	 *
+	 * @param string                 $value   The submitted value.
+	 * @param DateTimeZone           $zone    The timezone the form shows days in (the site's).
+	 * @param DateTimeInterface|null $current The moment the field showed; null for none.
+	 * @return DateTimeImmutable|null The moment in UTC; null when $value is not a valid "Y-m-d" date.
+	 */
+	public static function from_local_date( string $value, DateTimeZone $zone, ?DateTimeInterface $current = null ) : ?DateTimeImmutable {
+		$value = trim( $value );
+
+		if ( 1 !== preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m ) || ! checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ) {
+			return null;
+		}
+
+		$time = '00:00:00';
+
+		if ( null !== $current ) {
+			$local = DateTimeImmutable::createFromInterface( $current )->setTimezone( $zone );
+
+			if ( $local->format( 'Y-m-d' ) === $value ) {
+				return DateTimeImmutable::createFromInterface( $current )->setTimezone( new DateTimeZone( 'UTC' ) );
+			}
+
+			$time = $local->format( 'H:i:s' );
+		}
+
+		$local = DateTimeImmutable::createFromFormat( '!Y-m-d H:i:s', $value . ' ' . $time, $zone );
+
+		return false === $local ? null : $local->setTimezone( new DateTimeZone( 'UTC' ) );
+	}
+
+	/**
 	 * Every timezone as a select option, labelled with its current offset.
 	 *
 	 * @param DateTimeInterface|null $at Moment the offsets are taken at; now when null.

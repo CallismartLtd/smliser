@@ -386,6 +386,7 @@ return [
 		'Redo' => '重做',
 		'Redo (Ctrl+Y)' => '重做（Ctrl+Y）',
 		'Remove' => '删除',
+		'Remove "%s"' => '删除“%s”',
 		'Remove block' => '删除区块',
 		'Remove this file' => '删除此文件',
 		'Rename' => '重命名',

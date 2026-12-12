@@ -41,11 +41,15 @@ class TierEditorTest extends TestCase {
 
 	private RemoteProvider $remote;
 
+	/** The site's timezone setting. */
+	private string $timezone = 'UTC';
+
 	protected function setUp() : void {
 		defined( 'APP_DEBUG' ) || define( 'APP_DEBUG', false );
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/formating-functions.php';
 
 		$storage = $this->createStub( SettingsStorageInterface::class );
-		$storage->method( 'get' )->willReturnCallback( static fn ( string $key, mixed $default = null ) => $default );
+		$storage->method( 'get' )->willReturnCallback( fn ( string $key, mixed $default = null ) => Settings::TIMEZONE === $key ? $this->timezone : $default );
 
 		// The remote store's service accounts, set by each test.
 		$remote = $this->remote = new class() extends RemoteProvider {
@@ -219,5 +223,19 @@ class TierEditorTest extends TestCase {
 		$this->assertSame( [ ManualPaymentProvider::get_id() ], array_keys( $settings ) );
 		$this->assertArrayHasKey( 'instructions', $settings['local']['schema'] );
 		$this->assertSame( [ 'instructions' => 'Pay Acme' ], $settings['local']['values'] );
+	}
+
+	public function test_a_tier_starts_at_midnight_in_the_sites_timezone() : void {
+		$this->timezone = 'Africa/Lagos';
+
+		$tier = $this->apply( [
+			'starts_at' => '2027-03-01',
+			'prices'    => [ [ 'currency' => 'USD', 'amount' => '49' ] ],
+		] );
+
+		$this->assertInstanceOf( PricingTier::class, $tier );
+		$this->assertSame( '2027-02-28 23:00:00', $tier->get_starts_at()?->setTimezone( new \DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' ) );
+		$this->assertSame( '2027-03-01', $this->editor->form_values( $tier )['starts_at'] );
+		$this->assertStringContainsString( '2027', $this->editor->tier_summary( $tier, [], '/checkout/1' )['starts_at'] );
 	}
 }

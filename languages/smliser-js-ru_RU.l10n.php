@@ -386,6 +386,7 @@ return [
 		'Redo' => 'Повторить',
 		'Redo (Ctrl+Y)' => 'Повторить (Ctrl+Y)',
 		'Remove' => 'Удалить',
+		'Remove "%s"' => 'Удалить «%s»',
 		'Remove block' => 'Удалить блок',
 		'Remove this file' => 'Удалить этот файл',
 		'Rename' => 'Переименовать',

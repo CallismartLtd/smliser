@@ -263,7 +263,8 @@ $provider_field = static function ( string $name_prefix, string $id_prefix, stri
 
 			<label class="field">
 				<span class="field-label"><?php smliser_esc_html_e( 'Features' ); ?></span>
-				<textarea name="features" rows="3" placeholder="<?php smliser_esc_attr_e( 'One per line' ); ?>"><?php echo escHtml( $form['features'] ); ?></textarea>
+				<textarea name="features" rows="3" placeholder="<?php smliser_esc_attr_e( 'One per line' ); ?>" data-list-input="<?php smliser_esc_attr_e( 'Add a feature, then press Enter' ); ?>"><?php echo escHtml( $form['features'] ); ?></textarea>
+				<span class="field-hint"><?php smliser_esc_html_e( 'Each feature is its own item: press Enter or type a comma to add it.' ); ?></span>
 			</label>
 
 			<label class="field">

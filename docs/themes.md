@@ -148,6 +148,7 @@ contract any theme follows (documented in `assets/js/page-forms.js`):
 | `select[data-fieldset-switch]` + `fieldset[data-fieldset-for="<select name>"][data-fieldset-value="<value>"]` | Shows only the fieldsets of the selected value; the others are disabled, so not posted. |
 | `fieldset[data-shown-by="<checkbox id>"]` | Shown, and posted, only while that checkbox is ticked. |
 | `button[data-add-row="<name>"]` + `template#<name>` + `[data-rows="<name>"][data-next-index]` | Adds a row from the template; `__i__` in it becomes the next index. |
+| `textarea[data-list-input="Placeholder"]` | Shows one-per-line values (features) as chips: Enter or a comma adds one. The textarea stays in the form, hidden, and posts one value per line (`SmliserListInput` in `assets/js/globals.js`). |
 | `input[data-password-meter]` + `[data-password-strength]` | A password strength meter. |
 | `input[type=file][data-smliser-uploader]` | The file uploader. |
 

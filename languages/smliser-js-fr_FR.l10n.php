@@ -386,6 +386,7 @@ return [
 		'Redo' => 'Rétablir',
 		'Redo (Ctrl+Y)' => 'Rétablir (Ctrl+Y)',
 		'Remove' => 'Supprimer',
+		'Remove "%s"' => 'Retirer « %s »',
 		'Remove block' => 'Supprimer le bloc',
 		'Remove this file' => 'Supprimer ce fichier',
 		'Rename' => 'Renommer',

@@ -10,6 +10,7 @@
 
 namespace SmartLicenseServer\Monetization;
 
+use SmartLicenseServer\Utils\DateTimeDisplay;
 use SmartLicenseServer\Core\Dates\DateDuration;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
@@ -347,9 +348,10 @@ class Controller {
 			$license->set_licensee_fullname( $request->get( 'licensee_fullname', '' ) )
 				->set_status( $status )
 				->set_max_allowed_domains( $max_allowed_domains )
-				->set_start_date( $request->get( 'start_date', '' ) )
-				->set_end_date( $request->get( 'end_date', '' ) )
-				->set_features( preg_split( '/[,\r\n]+/', (string) $request->get( 'features', '' ) ) ?: [] );
+				->set_start_date( $this->form_date( (string) $request->get( 'start_date', '' ), $license->get_start_date() ) )
+				->set_end_date( $this->form_date( (string) $request->get( 'end_date', '' ), $license->get_end_date() ) )
+				// Raw, so line breaks survive; set_features() sanitizes each feature.
+				->set_features( preg_split( '/[,\r\n]+/', (string) $request->get( 'features', '', false ) ) ?: [] );
 
 			if ( ! $license->save() ) {
 				throw new RequestException( 'license_error', smliser__( 'Unable to save the license' ) );
@@ -630,5 +632,22 @@ class Controller {
 				]
 			] );
 		}
+	}
+
+	/**
+	 * A license date from a form.
+	 *
+	 * A date-only value ("Y-m-d", e.g. the client dashboard's date fields)
+	 * is a day in the site's timezone: the same day as before keeps the
+	 * saved moment, another day keeps its time of day
+	 * (DateTimeDisplay::from_local_date()). Anything else, such as the
+	 * admin form's date and time, is read as before.
+	 *
+	 * @param string                 $value   The submitted value; "" for none.
+	 * @param DateTimeImmutable|null $current The license's date before this save.
+	 * @return DateTimeImmutable|string
+	 */
+	private function form_date( string $value, ?\DateTimeImmutable $current ) : \DateTimeImmutable|string {
+		return DateTimeDisplay::from_local_date( $value, \smliser_display_timezone(), $current ) ?? $value;
 	}
 }

@@ -908,6 +908,177 @@
 	}
 
 	/*
+	|----------
+	|List input
+	|----------
+	*/
+
+	/**
+	 * Turn a textarea of one-per-line values (features) into a list of chips.
+	 *
+	 * Markup: `<textarea name="features" data-list-input="Placeholder">`. The
+	 * textarea stays in the form, hidden, and is posted as before: one value
+	 * per line. Each value shows as a chip with a remove button; typing a
+	 * comma or pressing Enter adds the text as a chip, and pasted lines or
+	 * comma-separated text become one chip each, so it is always clear
+	 * where one value ends. Backspace in the empty entry removes the last
+	 * chip. Set the textarea's value from a script, then dispatch `change`
+	 * on it to show the new values.
+	 */
+	const SmliserListInput = {
+		/**
+		 * Enhance every list textarea inside a root.
+		 *
+		 * @param {ParentNode} [root=document]
+		 */
+		mountAll( root = document ) {
+			root.querySelectorAll( 'textarea[data-list-input]:not([data-list-input-mounted])' ).forEach( ( textarea ) => SmliserListInput.mount( textarea ) );
+		},
+
+		/**
+		 * The values in a text: split on new lines and commas, trimmed, without empties or repeats.
+		 *
+		 * @param {string} text
+		 * @return {string[]}
+		 */
+		split( text ) {
+			return [ ...new Set( String( text ).split( /[,\r\n]+/ ).map( ( v ) => v.trim() ).filter( Boolean ) ) ];
+		},
+
+		/**
+		 * Enhance one textarea.
+		 *
+		 * @param {HTMLTextAreaElement} textarea
+		 */
+		mount( textarea ) {
+			textarea.setAttribute( 'data-list-input-mounted', '' );
+
+			const wrapper = document.createElement( 'div' );
+			const list    = document.createElement( 'ul' );
+			const entry   = document.createElement( 'input' );
+
+			wrapper.className = 'smliser-list-input';
+			list.className    = 'smliser-list-input_items';
+			entry.className   = 'smliser-list-input_entry';
+			entry.type        = 'text';
+			entry.placeholder = textarea.dataset.listInput || textarea.placeholder || '';
+			entry.setAttribute( 'autocomplete', 'off' );
+
+			// Labels point at the entry, where typing happens.
+			if ( textarea.id ) {
+				entry.id    = textarea.id;
+				textarea.id = '';
+			}
+
+			if ( textarea.getAttribute( 'aria-label' ) ) {
+				entry.setAttribute( 'aria-label', textarea.getAttribute( 'aria-label' ) );
+				list.setAttribute( 'aria-label', textarea.getAttribute( 'aria-label' ) );
+			}
+
+			wrapper.append( list, entry );
+			textarea.after( wrapper );
+			textarea.hidden = true;
+
+			let values = SmliserListInput.split( textarea.value );
+
+			const write = () => {
+				textarea.value = values.join( '\n' );
+				textarea.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+			};
+
+			const render = () => {
+				list.replaceChildren( ...values.map( ( value, index ) => {
+					const item   = document.createElement( 'li' );
+					const text   = document.createElement( 'span' );
+					const remove = document.createElement( 'button' );
+
+					item.className   = 'smliser-list-input_item';
+					text.textContent = value;
+					remove.type      = 'button';
+					remove.className = 'smliser-list-input_remove';
+					remove.innerHTML = '&times;';
+					remove.setAttribute( 'aria-label', smliserI18n.sprintf( smliserI18n.__( 'Remove "%s"' ), value ) );
+					remove.addEventListener( 'click', () => {
+						values.splice( index, 1 );
+						write();
+						render();
+						entry.focus();
+					} );
+
+					item.append( text, remove );
+					return item;
+				} ) );
+
+				list.hidden = 0 === values.length;
+			};
+
+			// Add the entry's text; keep an unfinished last part when asked.
+			const commit = ( keepLast = false ) => {
+				let text = entry.value;
+				let rest = '';
+
+				if ( keepLast ) {
+					const parts = text.split( /[,\r\n]/ );
+					rest        = parts.pop();
+					text        = parts.join( ',' );
+				}
+
+				const added = SmliserListInput.split( text ).filter( ( v ) => ! values.includes( v ) );
+
+				entry.value = rest;
+
+				if ( added.length ) {
+					values = [ ...values, ...added ];
+					write();
+					render();
+				}
+			};
+
+			entry.addEventListener( 'keydown', ( e ) => {
+				if ( 'Enter' === e.key || ',' === e.key ) {
+					e.preventDefault();
+					commit();
+				} else if ( 'Backspace' === e.key && '' === entry.value && values.length ) {
+					values.pop();
+					write();
+					render();
+				}
+			} );
+
+			entry.addEventListener( 'input', () => {
+				if ( /[,\r\n]/.test( entry.value ) ) {
+					commit( true );
+				}
+			} );
+
+			entry.addEventListener( 'blur', () => commit() );
+			wrapper.addEventListener( 'click', ( e ) => e.target === wrapper && entry.focus() );
+
+			// Text typed but not added yet is saved too.
+			textarea.form?.addEventListener( 'submit', () => commit(), true );
+			textarea.form?.addEventListener( 'reset', () => setTimeout( () => {
+				values = SmliserListInput.split( textarea.value );
+				render();
+			} ) );
+
+			// A script set the value.
+			textarea.addEventListener( 'change', () => {
+				values = SmliserListInput.split( textarea.value );
+				entry.value = '';
+				render();
+			} );
+
+			render();
+		},
+	};
+
+	if ( 'loading' === document.readyState ) {
+		document.addEventListener( 'DOMContentLoaded', () => SmliserListInput.mountAll() );
+	} else {
+		SmliserListInput.mountAll();
+	}
+
+	/*
 	|-------
 	|Publish
 	|-------
@@ -931,5 +1102,6 @@
 		smliserSearchSecurityEntities,
 		smliserHelpToolTip,
 		smliserActionBtns,
+		SmliserListInput,
 	} );
 } )();

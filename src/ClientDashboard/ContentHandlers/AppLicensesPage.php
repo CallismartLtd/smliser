@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\ClientDashboard\ContentHandlers;
 
+use SmartLicenseServer\Utils\DateTimeDisplay;
 use SmartLicenseServer\Analytics\RepositoryAnalytics;
 use SmartLicenseServer\ClientDashboard\AppOwnerScope;
 use SmartLicenseServer\ClientDashboard\Contracts\ClientPageInterface;
@@ -264,8 +265,9 @@ final class AppLicensesPage implements ClientPageInterface {
 					'licensee_fullname'   => (string) $license->get_licensee_fullname(),
 					'licensee_email'      => $license->get_licensee_email(),
 					'max_allowed_domains' => (int) $license->get_max_allowed_domains( 'save' ) < 0 ? '' : (string) $license->get_max_allowed_domains( 'save' ),
-					'start_date'          => $license->get_start_date()?->format( 'Y-m-d' ) ?? '',
-					'end_date'            => $license->get_end_date()?->format( 'Y-m-d' ) ?? '',
+					// Days in the site's timezone; saving keeps each date's time (MonetizationController).
+					'start_date'          => DateTimeDisplay::local_date( $license->get_start_date(), \smliser_display_timezone() ),
+					'end_date'            => DateTimeDisplay::local_date( $license->get_end_date(), \smliser_display_timezone() ),
 					'features'            => implode( "\n", $license->get_features() ),
 				],
 				'actions'            => [

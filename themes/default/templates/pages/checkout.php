@@ -56,7 +56,8 @@ if ( 'unavailable' === $view ) {
 	return;
 }
 
-$date = static fn ( ?DateTimeImmutable $at ) : string => $at ? $at->format( 'Y-m-d' ) : '';
+// Days as the site shows them, in its timezone.
+$date = static fn ( ?DateTimeImmutable $at ) : string => smliser_format_date( $at );
 ?>
 <div class="panel panel-wide" data-smliser-checkout>
 	<h1 class="panel-heading">

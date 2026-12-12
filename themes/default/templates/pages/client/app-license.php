@@ -163,7 +163,8 @@ $status_form = function ( string $action, string $label, string $question = '' )
 
 			<label class="field">
 				<span class="field-label"><?php smliser_esc_html_e( 'Features' ); ?></span>
-				<textarea name="features" rows="3" placeholder="<?php smliser_esc_attr_e( 'One per line' ); ?>"><?php echo escHtml( $form['features'] ); ?></textarea>
+				<textarea name="features" rows="3" placeholder="<?php smliser_esc_attr_e( 'One per line' ); ?>" data-list-input="<?php smliser_esc_attr_e( 'Add a feature, then press Enter' ); ?>"><?php echo escHtml( $form['features'] ); ?></textarea>
+				<span class="field-hint"><?php smliser_esc_html_e( 'Each feature is its own item: press Enter or type a comma to add it.' ); ?></span>
 			</label>
 
 			<button type="submit" class="btn btn-accent"><?php smliser_esc_html_e( 'Save license' ); ?></button>

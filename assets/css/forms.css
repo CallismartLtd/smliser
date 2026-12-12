@@ -1799,3 +1799,83 @@ li.smliser-org-member .smliser-org-member_header img {
 	color: var(--dashboard-text-muted);
 	font-size: 0.85em;
 }
+
+/* A list of values (features) shown as chips; see SmliserListInput in globals.js. */
+.smliser-list-input {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	min-height: var(--dashboard-control-height);
+	padding: 4px 6px;
+	border: 1px solid var(--dashboard-border-strong);
+	border-radius: var(--dashboard-radius-sm);
+	background: var(--dashboard-surface);
+	cursor: text;
+	box-sizing: border-box;
+}
+
+.smliser-list-input:focus-within {
+	border-color: var(--dashboard-accent);
+	box-shadow: var(--dashboard-focus-ring);
+}
+
+.smliser-list-input_items {
+	display: contents;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.smliser-list-input_item {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	max-width: 100%;
+	padding: 2px 4px 2px 10px;
+	border: 1px solid var(--dashboard-border);
+	border-radius: 999px;
+	background: var(--dashboard-hover-bg);
+	color: var(--dashboard-text);
+	font-size: var(--dashboard-font-size-sm);
+	line-height: 1.6;
+}
+
+.smliser-list-input_item span {
+	overflow-wrap: anywhere;
+}
+
+.smliser-list-input_remove {
+	display: inline-grid;
+	place-items: center;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--dashboard-text-muted);
+	font-size: 14px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.smliser-list-input_remove:hover,
+.smliser-list-input_remove:focus-visible {
+	background: var(--dashboard-border-strong);
+	color: var(--dashboard-text);
+}
+
+/* As specific as the dashboard's global input rule, which would otherwise draw a box around the entry. */
+.smliser-list-input input.smliser-list-input_entry:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+.smliser-list-input input.smliser-list-input_entry:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):focus {
+	flex: 1 1 140px;
+	min-width: 120px;
+	height: auto;
+	padding: 4px;
+	border: 0;
+	outline: 0;
+	box-shadow: none;
+	background: transparent;
+}

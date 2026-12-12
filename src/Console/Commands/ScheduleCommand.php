@@ -172,6 +172,10 @@ class ScheduleCommand extends AbstractCommand {
 	 * @return string
 	 */
 	private function skip_message( string $reason, string $then ) : string {
+		if ( CodeChangeDetector::REASON_CHANGED === $reason && ! $this->code_changes->version_changed() && $this->code_changes->modules_changed() ) {
+			return sprintf( 'The extensions or the theme changed during this run. %s', $then );
+		}
+
 		return match ( $reason ) {
 			CodeChangeDetector::REASON_UPDATING => sprintf( 'The application is being updated. %s', $then ),
 			CodeChangeDetector::REASON_PAUSED   => sprintf( 'Background work is paused for maintenance. %s', $then ),

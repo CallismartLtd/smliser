@@ -21,6 +21,7 @@ use Callismart\Background\Queue\JobQueue;
 use Callismart\Background\Schedule\Scheduler;
 use Callismart\Background\Workers\QueueWorker;
 use SmartLicenseServer\Background\Workers\CodeChangeDetector;
+use SmartLicenseServer\Background\Workers\ModulesFingerprint;
 use Callismart\Cache\Cache;
 use SmartLicenseServer\Contracts\URLManagerInterface;
 use SmartLicenseServer\Environments\Application\Boot\BootManager;
@@ -248,7 +249,8 @@ class ApplicationEnvironment extends Environment {
 			fn ( Container $c ) : CodeChangeDetector => new CodeChangeDetector(
 				$c->get( InstallationState::class ),
 				$c->get( MaintenanceFlag::class ),
-				SMLISER_VER
+				SMLISER_VER,
+				new ModulesFingerprint( $c->get( FileSystem::class ), $c->get( ExtensionManager::class ), $c->get( ThemeManager::class ) )
 			)
 		);
 

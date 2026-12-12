@@ -38,6 +38,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - The admin queue monitor now paginates queued and completed jobs, so older records beyond the first 25 can be reviewed.
 - Administrators can choose how many days of completed jobs to keep when manually purging the queue.
 - Tier features entered on separate lines are saved as separate features.
+- The queue worker (`smliser queue work`) now notices when an extension is enabled, disabled, installed over or removed, or another theme is activated or replaced. It exits with code 75 so systemd or supervisord starts it again on the new code; before, it kept running the old code until restarted by hand.
 
 ### Changed
 

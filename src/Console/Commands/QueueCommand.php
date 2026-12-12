@@ -123,8 +123,8 @@ class QueueCommand extends AbstractCommand {
 			'  --timeout=<sec>   Maximum execution time budget in seconds.',
 			'',
 			'  The worker stops taking jobs while the application is being updated, and',
-			'  exits with code ' . self::EXIT_CODE_UPDATED . ' once a new version is installed, so the',
-			'  process supervisor starts it again on the new code.',
+			'  exits with code ' . self::EXIT_CODE_UPDATED . ' once a new version is installed or the extensions',
+			'  or theme change, so the process supervisor starts it again on the new code.',
 			'',
 			'Options for list:',
 			'  --page=<n>        Page number (1-indexed). Default: 1.',
@@ -199,6 +199,8 @@ class QueueCommand extends AbstractCommand {
 	 *  - while an update swaps files, it takes no jobs and waits;
 	 *  - once state.json records a new version, it exits with
 	 *    EXIT_CODE_UPDATED and the supervisor starts it on the new code;
+	 *  - so it does when the extensions or the theme change (enabled,
+	 *    disabled, installed over, removed; see ModulesFingerprint);
 	 *  - an update that ended without a new version (failed, rolled
 	 *    back) lets it carry on.
 	 *
@@ -368,6 +370,17 @@ class QueueCommand extends AbstractCommand {
 	 * @return int
 	 */
 	private function exit_for_update() : int {
+		if ( ! $this->code_changes->version_changed() && $this->code_changes->modules_changed() ) {
+			$this->log(
+				sprintf(
+					'The extensions or the theme changed (enabled, disabled, installed, updated or removed). Exiting with code %d so the process supervisor starts the worker on the new code.',
+					self::EXIT_CODE_UPDATED
+				)
+			);
+
+			return self::EXIT_CODE_UPDATED;
+		}
+
 		$this->log(
 			sprintf(
 				'The application was updated from %s to %s. Exiting with code %d so the process supervisor starts the worker on the new code.',

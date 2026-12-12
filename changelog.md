@@ -42,6 +42,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - Tier features entered on separate lines are saved as separate features.
 - The admin app monetization page was cramped and its tier form was cut off. It now lists tiers as cards and edits them in a dialog, with ways to pay, the app's payment settings and a "For sale" switch beside them.
 - Form errors from the server now point at the field they are about.
+- The tier editor's "Licenses start" field showed two date boxes on sites serving the minified or a cached stylesheet; it shows one.
 
 ### Changed
 

@@ -1563,9 +1563,7 @@
 			tierForm.elements.max_sites.value   = v.max_sites || '';
 			tierForm.elements.features.value    = v.features || '';
 
-			const startsAt = tierForm.elements.starts_at;
-
-			startsAt.value = v.starts_at || '';
+			tierForm.querySelector( '[data-tier-date]' ).value = v.starts_at || '';
 
 			if ( datePicker ) {
 				v.starts_at ? datePicker.setValue( v.starts_at ) : datePicker.clear();
@@ -1639,7 +1637,13 @@
 				} );
 
 				if ( 'undefined' !== typeof CallismartDatePicker ) {
-					datePicker = new CallismartDatePicker( tierForm.elements.starts_at );
+					// The picker shows its own box and copies the id to it; the
+					// original input only carries the value. Hide it here, not
+					// only in CSS, so a stale stylesheet never shows two dates.
+					const startsAt = tierForm.querySelector( '[data-tier-date]' );
+
+					datePicker      = new CallismartDatePicker( startsAt );
+					startsAt.hidden = true;
 				}
 			}
 

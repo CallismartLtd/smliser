@@ -2444,6 +2444,8 @@ return [
 		'Pasted from clipboard' => 'Collé depuis le presse-papiers',
 		'Path on this server to a PEM file with the CA that signed the SMTP server certificate, for servers that use a private CA. Leave blank to use the system CA store.' => 'Chemin, sur ce serveur, d’un fichier PEM contenant l’AC qui a signé le certificat du serveur SMTP, pour les serveurs qui utilisent une AC privée. Laissez vide pour utiliser le magasin d’AC du système.',
 		'Paused until maintenance ends.' => 'En pause jusqu’à la fin de la maintenance.',
+		'Pay by bank transfer, then upload your receipt for review' => 'Payez par virement bancaire, puis envoyez votre justificatif pour vérification',
+		'Pay one term at a time; renew from My licenses' => 'Payez une période à la fois ; renouvelez depuis Mes licences',
 		'Pay with' => 'Payer avec',
 		'Payload Too Large' => 'Charge utile trop volumineuse',
 		'Payment' => 'Paiement',

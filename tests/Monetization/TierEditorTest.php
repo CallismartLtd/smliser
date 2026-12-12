@@ -20,6 +20,11 @@ use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Monetization\PricingTier;
 use SmartLicenseServer\Monetization\Providers\RemoteProvider;
 use SmartLicenseServer\Monetization\TierEditor;
+use SmartLicenseServer\Monetization\Providers\ManualPaymentProvider;
+use SmartLicenseServer\Monetization\Sales\SalesUrls;
+use SmartLicenseServer\Contracts\URLManagerInterface;
+use SmartLicenseServer\Core\URL;
+use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\SettingsAPI\Providers\SettingsStorageInterface;
 use SmartLicenseServer\SettingsAPI\Settings;
 
@@ -43,7 +48,12 @@ class TierEditorTest extends TestCase {
 		$container = new Container();
 		$container->set( Settings::class, Settings::instance( $storage ) );
 		$container->set( RemoteProvider::class, $remote );
-		$this->editor = new TierEditor( MonetizationRegistry::instance( $container ) );
+		$urls = $this->createStub( URLManagerInterface::class );
+		$urls->method( 'assets_url' )->willReturnCallback( static fn ( string $path = '' ) : URL => new URL( 'https://example.test/assets/' . ltrim( $path, '/' ) ) );
+		$urlmanager = new URLManager( $urls );
+		$container->set( URLManager::class, $urlmanager );
+
+		$this->editor = new TierEditor( MonetizationRegistry::instance( $container ), new SalesUrls( $urlmanager ) );
 	}
 
 	/**
@@ -59,6 +69,15 @@ class TierEditorTest extends TestCase {
 		];
 
 		return $this->editor->apply( new PricingTier(), new Request( $params, [], 'POST' ), $this->createStub( AbstractHostedApp::class ) );
+	}
+
+	public function test_on_site_choices_carry_the_providers_icon_and_description() : void {
+		$choices = array_column( $this->editor->offer_choices( $this->createStub( AbstractHostedApp::class ) ), null, 'provider_id' );
+		$manual  = $choices[ ManualPaymentProvider::get_id() ] ?? null;
+
+		$this->assertNotNull( $manual );
+		$this->assertSame( 'https://example.test/assets/images/payment-providers/manual-payment.svg', $manual['icon'] );
+		$this->assertNotSame( '', $manual['description'] );
 	}
 
 	public function test_features_are_split_on_lines_and_commas() : void {

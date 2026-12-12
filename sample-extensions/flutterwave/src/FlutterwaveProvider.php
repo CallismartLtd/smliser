@@ -9,13 +9,14 @@ namespace SmliserFlutterwave;
 
 use Callismart\Http\HttpClient;
 use SmartLicenseServer\Core\Request;
+use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Monetization\Price;
 use SmartLicenseServer\Monetization\Providers\SubscriptionProviderInterface;
-use SmartLicenseServer\Monetization\Providers\WebhookProviderInterface;
+use SmartLicenseServer\Monetization\Providers\PaymentWebhookInterface;
 use SmartLicenseServer\Monetization\Sales\PaymentEvent;
 use SmartLicenseServer\Monetization\Sales\PaymentRequest;
 use SmartLicenseServer\Monetization\Sales\PaymentResult;
@@ -26,7 +27,8 @@ use Throwable;
 /**
  * Takes payments on the checkout page with Flutterwave's inline modal.
  *
- * - start_payment() answers a widget step: the extension's checkout.js opens
+ * - start_payment() answers a widget step: the extension's checkout.js
+ *   (published from assets/ with the extension's other files) opens
  *   the modal with the tier's price in the chosen currency. Recurring
  *   purchases use a Flutterwave payment plan for that amount, currency and
  *   interval; the provider creates the plan the first time it is needed.
@@ -38,9 +40,12 @@ use Throwable;
  *   cancelled subscriptions as PaymentEvents.
  * - cancel_subscription() stops a buyer's payment plan.
  */
-final class FlutterwaveProvider implements WebhookProviderInterface, SubscriptionProviderInterface {
+final class FlutterwaveProvider implements PaymentWebhookInterface, SubscriptionProviderInterface {
 
 	private const API_URL = 'https://api.flutterwave.com/v3';
+
+	/** The extension's version; busts browser caches of its published assets. */
+	private const VERSION = '2.1.0';
 
 	private const REQUEST_TIMEOUT = 15;
 
@@ -73,6 +78,17 @@ final class FlutterwaveProvider implements WebhookProviderInterface, Subscriptio
 
 	public static function get_name() : string {
 		return 'Flutterwave';
+	}
+
+	/**
+	 * Published from assets/ to the public extensions folder.
+	 */
+	public function get_icon() : ?URL {
+		return $this->urlmanager->extensions_url( 'flutterwave/icon.svg', [ 'version' => self::VERSION ] );
+	}
+
+	public function get_description() : string {
+		return smliser__( 'Cards, bank transfer and mobile money' );
 	}
 
 	/*
@@ -188,7 +204,7 @@ final class FlutterwaveProvider implements WebhookProviderInterface, Subscriptio
 			$config['meta']['smliser_recurring'] = 1;
 		}
 
-		return PaymentStep::widget( $this->urlmanager->url( 'flutterwave/checkout.js' )->url(), $config, $tx_ref );
+		return PaymentStep::widget( $this->urlmanager->extensions_url( 'flutterwave/checkout.js', [ 'version' => self::VERSION ] )->url(), $config, $tx_ref );
 	}
 
 	public function verify_payment( PaymentRequest $request, array $hint = [] ) : PaymentResult|Exception {

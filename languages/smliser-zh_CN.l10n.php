@@ -2444,6 +2444,8 @@ return [
 		'Pasted from clipboard' => '已从剪贴板粘贴',
 		'Path on this server to a PEM file with the CA that signed the SMTP server certificate, for servers that use a private CA. Leave blank to use the system CA store.' => '本服务器上一个 PEM 文件的路径，其中包含签发 SMTP 服务器证书的 CA，适用于使用私有 CA 的服务器。留空则使用系统 CA 存储。',
 		'Paused until maintenance ends.' => '已暂停，直至维护结束。',
+		'Pay by bank transfer, then upload your receipt for review' => '通过银行转账付款，然后上传凭证以供审核',
+		'Pay one term at a time; renew from My licenses' => '每次支付一个周期；在“我的许可证”中续期',
 		'Pay with' => '使用以下方式付款',
 		'Payload Too Large' => '载荷过大',
 		'Payment' => '付款',

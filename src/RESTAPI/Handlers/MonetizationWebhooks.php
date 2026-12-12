@@ -14,14 +14,14 @@ use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
-use SmartLicenseServer\Monetization\Providers\WebhookProviderInterface;
+use SmartLicenseServer\Monetization\Providers\PaymentWebhookInterface;
 use SmartLicenseServer\Monetization\Sales\SalesService;
 
 /**
  * POST /smliser/v1/monetization/webhooks/{provider}: a payment platform reports payments.
  *
  * Public: the provider verifies the request itself
- * (WebhookProviderInterface::handle_webhook(), usually a signature) and turns
+ * (PaymentWebhookInterface::handle_webhook(), usually a signature) and turns
  * it into PaymentEvent objects; SalesService::apply_events() applies them to
  * the purchases they name.
  *
@@ -62,7 +62,7 @@ class MonetizationWebhooks {
 		$provider_id = (string) $request->route_param( 'provider', '' );
 		$provider    = $this->providers->get_provider( $provider_id );
 
-		if ( ! $provider instanceof WebhookProviderInterface || $provider::get_id() !== $provider_id ) {
+		if ( ! $provider instanceof PaymentWebhookInterface || $provider::get_id() !== $provider_id ) {
 			return $this->error( 'provider_not_found', smliser__( 'No monetization provider receives webhooks here.' ), 404 );
 		}
 

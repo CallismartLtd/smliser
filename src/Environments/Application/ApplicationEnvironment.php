@@ -171,6 +171,7 @@ class ApplicationEnvironment extends Environment {
 				admin_base_url: url(),
 				assets_url: url( '/assets/' ),
 				themes_url: url( '/themes/' ),
+				extensions_url: url( '/extensions/' ),
 			)
 		);
 

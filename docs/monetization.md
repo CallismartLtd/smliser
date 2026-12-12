@@ -191,6 +191,10 @@ at a time. Before or after the license ends, the buyer chooses **Renew** in
 same license by one term from its end (or from the payment date if it has
 already ended) instead of issuing a new one.
 
+On a recurring tier's checkout page, each way to pay says which of the two
+it is: "Renews automatically", or "Pay one term at a time; renew from My
+licenses".
+
 A refund revokes the license. An administrator can reinstate it.
 
 ## Free tiers and trials
@@ -264,6 +268,10 @@ public function set_settings( array $settings ) : void;
 public function get_offer_schema( HostedAppsInterface $app ) : array;  // per-tier fields, [] for none
 public function prepare_offer_data( array $input, HostedAppsInterface $app ) : array|Exception;
 
+// How buyers and sellers see it
+public function get_icon() : ?URL;              // an image URL, or null for the generic icon
+public function get_description() : string;     // "Cards, bank transfer and mobile money"; "" for none
+
 // Selling
 public function is_ready() : bool;              // configured and able to take payments
 public function get_currencies() : array;       // ISO codes it can charge; [] for any
@@ -277,6 +285,8 @@ public function verify_payment( PaymentRequest $request, array $hint = [] ) : Pa
 | `get_settings_schema()` | Describe the provider-wide settings. Each field: `type` (`text`, `password`, `number`, `url`, `email`, `textarea`, `select`, `checkbox`), `label`, `default`, `description`, `required`; a `select` also has `options` (value ⇒ label). |
 | `set_settings()` | Receives the saved settings before every use. |
 | `get_offer_schema()` / `prepare_offer_data()` | Fields the seller fills for each tier this provider sells, such as a plan ID; same field shape. Validate and normalize them; on error return an `Exception` with `status` 400 and `field_id`. Return `[]` / `[]` when the provider needs nothing per tier: the price comes from the tier. |
+| `get_icon()` | The provider's icon, shown next to its name at checkout, in the tier editors and in **Settings → Monetization**. Ship it in the extension's `assets/` folder and return `URLManager::extensions_url( '<slug>/icon.svg' )`. SVG or PNG, square, readable at 24px. A URL to an image, never markup. `null` shows the generic payment icon. |
+| `get_description()` | One short, translated line of plain text under the name (what the buyer can pay with). It may depend on the settings. Return `""` for none. |
 | `is_ready()` | `false` until the provider is configured. A provider that is not ready is not offered at checkout. |
 | `get_currencies()` | The currencies the provider can charge. The checkout page offers it only for the tier's prices in those currencies. |
 | `supports_recurring()` | `true` if the provider can charge the buyer every term by itself. |
@@ -305,7 +315,10 @@ generic message and can try again; the error is logged.
 ### Widgets
 
 For `PaymentStep::widget()`, the server loads `$script_url` on the checkout
-page and calls the handler the script registers under the provider's ID:
+page and calls the handler the script registers under the provider's ID.
+Ship the script in the extension's `assets/` folder: the server publishes it
+with the extension, and `URLManager::extensions_url( 'acme-pay/checkout.js',
+[ 'version' => '1.0.0' ] )` is its URL. Don't add a route to serve it.
 
 ```js
 window.smliserCheckout.register( 'acme-pay', ( config, checkout ) => {
@@ -323,7 +336,9 @@ the buyer they can try again. The script never calls an endpoint of its own.
 
 ### Webhooks
 
-`Monetization\Providers\WebhookProviderInterface` (optional):
+`Monetization\Providers\PaymentWebhookInterface` (optional) is for payment
+notifications only. An extension that receives other webhooks, without
+selling anything, registers its own route with `Router::post()` instead.
 
 ```php
 public function handle_webhook( Request $request ) : array|Exception; // list<PaymentEvent>
@@ -482,6 +497,11 @@ Provider extensions written for the earlier contract must be updated to
 1.x subscriptions keep their licenses but are not renewed automatically by
 the new version.
 
+Updating to 0.6.2: `WebhookProviderInterface` is renamed
+`PaymentWebhookInterface`, and every on-site provider must implement
+`get_icon()` and `get_description()`. Flutterwave 2.1.0 and Example Pay
+1.1.0 do.
+
 ## Reference
 
 | Class | Purpose |
@@ -495,7 +515,7 @@ the new version.
 | `Monetization\MonetizationRegistry` | Registers providers. |
 | `Monetization\Providers\MonetizationProviderInterface` | Identity, settings and offer fields: every provider. |
 | `Monetization\Providers\OnsiteProviderInterface` | On-site providers. |
-| `Monetization\Providers\WebhookProviderInterface` | Optional: webhooks. |
+| `Monetization\Providers\PaymentWebhookInterface` | Optional: webhooks. |
 | `Monetization\Providers\SubscriptionProviderInterface` | Optional: buyers can stop automatic renewal. |
 | `Monetization\Providers\ManualPaymentProvider` | Built in: manual payment with receipt review (`local`). |
 | `Monetization\Providers\RemoteProvider` | Built in: remote stores (`remote:<service account>`). |

@@ -4,13 +4,17 @@ An example on-site monetization provider: a starting point for a real one,
 not a payment method. It shows the provider contracts an extension uses to
 take payments on the server's checkout page:
 
-- `OnsiteProviderInterface` (through `WebhookProviderInterface`): the buyer
+- `OnsiteProviderInterface` (through `PaymentWebhookInterface`): the buyer
   picks "Example Pay" on `/checkout/<tier ID>`. The server quotes the tier's
   price, saves the purchase and calls `start_payment()`, which sends the
   buyer to the platform's payment page (a redirect step). When the buyer
   returns, or presses "Check payment", the server calls `verify_payment()`,
-  which looks the payment up through the platform's API.
-- `WebhookProviderInterface`: the platform's signed webhooks, posted to
+  which looks the payment up through the platform's API. `get_icon()` and
+  `get_description()` label the option at checkout: the icon is
+  `assets/icon.svg`, which the server publishes with the extension, so
+  `URLManager::extensions_url( 'example-pay/icon.svg' )` serves it without a
+  route.
+- `PaymentWebhookInterface`: the platform's signed webhooks, posted to
   `/smliser/v1/monetization/webhooks/example-pay`, become `PaymentEvent`s.
   The server checks the amount against the quote and issues, renews or
   revokes the license, once per payment.

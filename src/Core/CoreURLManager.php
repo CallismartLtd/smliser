@@ -22,7 +22,8 @@ class CoreURLManager implements URLManagerInterface {
 		protected URL $app_url,
 		protected URL $admin_base_url,
 		protected URL $assets_url,
-		protected URL $themes_url
+		protected URL $themes_url,
+		protected ?URL $extensions_url = null
 	) {}
 
 	/*
@@ -62,6 +63,20 @@ class CoreURLManager implements URLManagerInterface {
 	 */
 	public function themes_url( string $path = '', array $query = [] ) : URL {
 		return $this->themes_url->append_path( $path )->add_query_params( $query );
+	}
+
+	/**
+	 * Get the base URL to the published extension assets.
+	 *
+	 * Defaults to <app url>/extensions/, where PublicAssets publishes them.
+	 *
+	 * @param string $path  Optional path to append.
+	 * @param array $query  Optional query params.
+	 */
+	public function extensions_url( string $path = '', array $query = [] ) : URL {
+		$base = $this->extensions_url ?? $this->app_url->append_path( 'extensions', true );
+
+		return $base->append_path( $path )->add_query_params( $query );
 	}
 
 	/*

@@ -16,6 +16,7 @@ use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\Monetization\Providers\OnsiteProviderInterface;
 use SmartLicenseServer\Monetization\Providers\RemoteProvider;
+use SmartLicenseServer\Monetization\Sales\SalesUrls;
 
 /**
  * Applies the tier form to a pricing tier, for the admin and the client
@@ -42,17 +43,20 @@ class TierEditor {
 
 	/**
 	 * @param MonetizationRegistry $providers
+	 * @param SalesUrls            $sales_urls For the providers' icons.
 	 */
 	public function __construct(
-		private MonetizationRegistry $providers
+		private MonetizationRegistry $providers,
+		private SalesUrls $sales_urls
 	) {}
 
 	/**
 	 * The providers an app's tiers can be offered through, for the editor.
 	 *
 	 * @param HostedAppsInterface $app
-	 * @return list<array{provider_id: string, name: string, kind: string, ready: bool, currencies: list<string>, recurring: bool, schema: array<string, array<string, mixed>>}>
-	 *         kind is "onsite" or "remote". Remote entries are one per service account.
+	 * @return list<array{provider_id: string, name: string, description: string, icon: string, kind: string, ready: bool, currencies: list<string>, recurring: bool, schema: array<string, array<string, mixed>>}>
+	 *         kind is "onsite" or "remote". Remote entries are one per service account,
+	 *         with no description or icon ("").
 	 */
 	public function offer_choices( HostedAppsInterface $app ) : array {
 		$choices = [];
@@ -64,6 +68,8 @@ class TierEditor {
 						'provider_id' => RemoteProvider::provider_id_for( (string) $identifier ),
 						/* translators: %s: service account name. */
 						'name'        => sprintf( smliser__( 'Store: %s' ), $account->get_display_name() ),
+						'description' => '',
+						'icon'        => '',
 						'kind'        => 'remote',
 						'ready'       => true,
 						'currencies'  => [],
@@ -82,6 +88,8 @@ class TierEditor {
 			$choices[] = [
 				'provider_id' => $provider::get_id(),
 				'name'        => $provider::get_name(),
+				'description' => $provider->get_description(),
+				'icon'        => $this->sales_urls->provider_icon_url( $provider ),
 				'kind'        => 'onsite',
 				'ready'       => $provider->is_ready(),
 				'currencies'  => array_values( $provider->get_currencies() ),

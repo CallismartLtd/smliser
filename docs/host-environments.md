@@ -54,7 +54,7 @@ without them.
 
 | Binding | Contract | Standalone implementation |
 |---|---|---|
-| `Contracts\URLManagerInterface` | Every URL the application prints (site, admin, client dashboard, assets, themes, downloads, repository, uploads). Wrapped by `Core\URLManager`. | `Core\CoreURLManager` |
+| `Contracts\URLManagerInterface` | Every URL the application prints (site, admin, client dashboard, assets, themes, extension assets, downloads, repository, uploads). Wrapped by `Core\URLManager`. | `Core\CoreURLManager` |
 | `Security\Authentication\IdentityProviders\PasswordIdentityProviderInterface` | Sign-in, sign-up, password reset, sign-out (`authenticate()`, `logon()`, `signup()`, `reset_password()`, `logout()`, `logout_everywhere()`). | `Environments\Application\Auth\IdentityService` |
 | `RESTAPI\RESTProviderInterface` | The REST versions and namespaces `HttpDispatcher` registers (`registerProvider()`). | `Environments\Application\Web\RestAPIProvider` |
 

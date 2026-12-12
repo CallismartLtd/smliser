@@ -129,7 +129,7 @@ class SalesService {
 	 * displayed price and link.
 	 *
 	 * @param PricingTier $tier
-	 * @return array{onsite: list<array{provider_id: string, name: string, currencies: list<string>, recurring: bool}>, remote: list<array{provider_id: string, name: string, price: string, url: string}>}
+	 * @return array{onsite: list<array{provider_id: string, name: string, description: string, icon: string, currencies: list<string>, recurring: bool}>, remote: list<array{provider_id: string, name: string, price: string, url: string}>}
 	 */
 	public function get_payment_options( PricingTier $tier ) : array {
 		$onsite = [];
@@ -163,6 +163,8 @@ class SalesService {
 				$onsite[] = [
 					'provider_id' => $offer->get_provider_id(),
 					'name'        => $provider::get_name(),
+					'description' => $provider->get_description(),
+					'icon'        => $this->urls->provider_icon_url( $provider ),
 					'currencies'  => $currencies,
 					'recurring'   => $tier->is_recurring() && $provider->supports_recurring(),
 				];

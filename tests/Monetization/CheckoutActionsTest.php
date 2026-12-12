@@ -10,7 +10,22 @@ namespace SmartLicenseServer\Tests\Monetization;
 use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
+use SmartLicenseServer\Assets\AssetsManager;
+use SmartLicenseServer\Contracts\URLManagerInterface;
+use SmartLicenseServer\Core\Request;
+use SmartLicenseServer\Core\URL;
+use SmartLicenseServer\Core\URLManager;
+use SmartLicenseServer\Environments\Application\Theming\View;
+use SmartLicenseServer\HostedApps\AbstractHostedApp;
+use SmartLicenseServer\Monetization\ActionHandlers\CheckoutActions;
+use SmartLicenseServer\Monetization\MonetizationRegistry;
+use SmartLicenseServer\Monetization\PricingTier;
+use SmartLicenseServer\Monetization\Sales\LicenseDelivery;
+use SmartLicenseServer\Monetization\Sales\SalesService;
+use SmartLicenseServer\Monetization\Sales\SalesUrls;
 use SmartLicenseServer\Security\Authentication\Session\SessionManager;
+use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\CSRF\CSRF;
 
 final class CheckoutActionsTest extends TestCase {
@@ -53,8 +68,8 @@ final class CheckoutActionsTest extends TestCase {
 				'view'           => 'checkout',
 				'free'           => false,
 				'onsite'         => [
-					[ 'provider_id' => 'local', 'name' => 'Manual payment', 'currencies' => [ 'USD', 'NGN' ], 'recurring' => false ],
-					[ 'provider_id' => 'acme', 'name' => 'Acme "Pay"', 'currencies' => [ 'USD' ], 'recurring' => false ],
+					[ 'provider_id' => 'local', 'name' => 'Manual payment', 'description' => 'Bank transfer', 'icon' => 'https://example.test/assets/bank.svg', 'currencies' => [ 'USD', 'NGN' ], 'recurring' => false ],
+					[ 'provider_id' => 'acme', 'name' => 'Acme "Pay"', 'description' => 'Cards <b>& wallets</b>', 'icon' => 'javascript:alert(1)', 'currencies' => [ 'USD' ], 'recurring' => false ],
 				],
 				'remote'         => [],
 				'signed_in'      => false,
@@ -140,6 +155,15 @@ final class CheckoutActionsTest extends TestCase {
 		$this->assertStringContainsString( 'data-currencies="USD"', $html );
 		$this->assertStringContainsString( 'Acme &quot;Pay&quot;', $html );
 		$this->assertStringNotContainsString( 'Get it free', $html );
+	}
+
+	public function test_each_way_to_pay_shows_its_icon_and_escaped_description() : void {
+		$html = $this->render( $this->checkout() );
+
+		$this->assertStringContainsString( '<img class="choice-icon" src="https://example.test/assets/bank.svg" alt=""', $html );
+		$this->assertStringContainsString( 'Bank transfer', $html );
+		$this->assertStringContainsString( 'Cards &lt;b&gt;&amp; wallets&lt;/b&gt;', $html );
+		$this->assertStringNotContainsString( 'javascript:', $html, 'an icon URL is escaped like any URL' );
 	}
 
 	public function test_signed_in_buyer_is_not_asked_for_details_and_renewal_is_carried() : void {
@@ -240,6 +264,103 @@ final class CheckoutActionsTest extends TestCase {
 
 		$this->assertStringContainsString( 'Wrong &lt;amount&gt;', $html );
 		$this->assertStringContainsString( 'href="https://example.test/checkout/7"', $html );
+	}
+
+	public function test_each_way_to_pay_says_whether_it_renews_automatically() : void {
+		$data              = $this->checkout();
+		$data['tier']['recurring'] = true;
+		$data['onsite'][1]['recurring'] = true;
+		$html = $this->render( $data );
+
+		$this->assertMatchesRegularExpression( '/value="local".*?data-smliser-renewal="manual">\s*Pay one term at a time; renew from My licenses/s', $html );
+		$this->assertMatchesRegularExpression( '/value="acme".*?data-smliser-renewal="automatic">\s*Renews automatically/s', $html );
+		$this->assertStringNotContainsString( '(renews automatically)', $html, 'not every way to pay renews' );
+	}
+
+	public function test_the_term_renews_automatically_when_every_way_to_pay_does() : void {
+		$data              = $this->checkout();
+		$data['tier']['recurring'] = true;
+		$data['onsite'][0]['recurring'] = true;
+		$data['onsite'][1]['recurring'] = true;
+
+		$this->assertStringContainsString( '(renews automatically)', $this->render( $data ) );
+	}
+
+	public function test_a_tier_without_renewal_shows_no_renewal_notes() : void {
+		$html = $this->render( $this->checkout() );
+
+		$this->assertStringNotContainsString( 'data-smliser-renewal', $html );
+		$this->assertStringNotContainsString( '(renews automatically)', $html );
+	}
+
+	public function test_a_purchase_shows_renewal_from_what_was_bought() : void {
+		$data              = $this->purchase( [] );
+		$data['tier']['recurring'] = true;
+
+		$this->assertStringContainsString( '(renews automatically)', $this->render( $data ) );
+	}
+
+	/**
+	 * A bare asset manager with the checkout's scripts registered, bound to View.
+	 */
+	private function bind_assets() : AssetsManager {
+		$assets = ( new ReflectionClass( AssetsManager::class ) )->newInstanceWithoutConstructor();
+
+		foreach ( [ 'checkout', View::FORMS_SCRIPT, View::UPLOADER_ASSET ] as $handle ) {
+			$assets->register_script( $handle, new URL( 'https://example.test/' . $handle . '.js' ) );
+		}
+
+		View::use_assets( static fn () : AssetsManager => $assets );
+
+		return $assets;
+	}
+
+	#[RunInSeparateProcess]
+	public function test_checkout_pages_load_the_script_that_sends_the_csrf_token() : void {
+		$assets  = $this->bind_assets();
+		$actions = ( new ReflectionClass( CheckoutActions::class ) )->newInstanceWithoutConstructor();
+		$view    = $actions->page( [ 'view' => 'purchase' ] );
+
+		// Without page-forms.js the claim, receipt and cancel forms post without the token and are refused.
+		$this->assertSame( [ 'checkout', View::FORMS_SCRIPT ], $assets->get_enqueued_scripts() );
+		$this->assertSame( 'no-store', $view->get_headers()['Cache-Control'] ?? null );
+	}
+
+	#[RunInSeparateProcess]
+	public function test_a_free_tier_page_loads_the_script_its_claim_form_needs() : void {
+		$assets = $this->bind_assets();
+
+		$tier = new PricingTier();
+		$tier->set_id( 9 )->set_name( 'Trial' )->set_term( 'month', 1 )->set_pricing( PricingTier::PRICING_FREE, [] );
+		$app  = $this->createStub( AbstractHostedApp::class );
+		$app->method( 'get_name' )->willReturn( 'Premium App' );
+
+		$sales = $this->createStub( SalesService::class );
+		$sales->method( 'get_sellable_tier' )->willReturn( [ 'tier' => $tier, 'app' => $app ] );
+		$sales->method( 'get_payment_options' )->willReturn( [ 'onsite' => [], 'remote' => [] ] );
+
+		$adapter = $this->createStub( URLManagerInterface::class );
+		$adapter->method( 'url' )->willReturn( new URL( 'https://example.test/' ) );
+		$adapter->method( 'login_url' )->willReturn( new URL( 'https://example.test/login' ) );
+		$urls     = new URLManager( $adapter );
+		$sessions = new SessionManager( 'test-secret', 'test-salt', 'test-session', secure: false );
+		$bare     = static fn ( string $class ) : object => ( new ReflectionClass( $class ) )->newInstanceWithoutConstructor();
+
+		$actions = new CheckoutActions(
+			$sales,
+			new SalesUrls( $urls ),
+			$bare( MonetizationRegistry::class ),
+			$bare( LicenseDelivery::class ),
+			$urls,
+			$bare( Guard::class ),
+			new CSRF( 'test-secret', 'test-salt', $sessions, false, 'test-csrf' )
+		);
+
+		$view = $actions->checkout_page( new Request( [], [], 'GET', '/checkout/9' ) );
+
+		$this->assertSame( 'checkout', $view->get( 'view' ) );
+		$this->assertTrue( $view->get( 'free' ) );
+		$this->assertContains( View::FORMS_SCRIPT, $assets->get_enqueued_scripts() );
 	}
 
 	#[RunInSeparateProcess]

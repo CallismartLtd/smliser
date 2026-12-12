@@ -205,12 +205,18 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
                                 <label class="smliser-check">
                                     <input type="hidden" name="offers[<?php echo escAttr( $pid ); ?>][enabled]" value="0">
                                     <input type="checkbox" name="offers[<?php echo escAttr( $pid ); ?>][enabled]" value="1"<?php echo null !== $saved ? ' checked' : ''; ?>>
+                                    <?php if ( '' !== $choice['icon'] ) : ?>
+                                        <img class="smliser-provider-icon" src="<?php echo escUrl( $choice['icon'] ); ?>" alt="" width="20" height="20">
+                                    <?php endif; ?>
                                     <strong><?php echo escHtml( $choice['name'] ); ?></strong>
                                     <code><?php echo escHtml( $pid ); ?></code>
                                     <?php if ( ! $choice['ready'] ) : ?>
                                         <em><?php smliser_esc_html_e( '(not set up yet: hidden from buyers)' ); ?></em>
                                     <?php endif; ?>
                                 </label>
+                                <?php if ( '' !== $choice['description'] ) : ?>
+                                    <p class="description"><?php echo escHtml( $choice['description'] ); ?></p>
+                                <?php endif; ?>
                                 <?php foreach ( $choice['schema'] as $key => $field ) :
                                 	$field_id = sprintf( 'offers_%s_%s', $pid, $key );
                                 	$name     = sprintf( 'offers[%s][%s]', $pid, $key );

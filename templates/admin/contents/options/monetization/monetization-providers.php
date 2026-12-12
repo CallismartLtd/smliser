@@ -6,6 +6,8 @@
  * @package SmartLicenseServer\templates
  * @var \SmartLicenseServer\Core\Request $request
  * @var array<int|string, \SmartLicenseServer\Monetization\Providers\MonetizationProviderInterface> $providers
+ * @var array<int|string, string> $icons        On-site providers' icon URLs, by provider ID.
+ * @var array<int|string, string> $descriptions On-site providers' descriptions, by provider ID.
  * @var \SmartLicenseServer\Admin\ContentHandlers\OptionsPage $page_handler
  * @var \SmartLicenseServer\Core\URLManager $urlmanager
  */
@@ -34,7 +36,17 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
                 <?php foreach( $providers as $id => $provider ) : ?>
                     <tr>
                         <td><?php echo escHtml( $id ); ?></td>
-                        <td><?php echo escHtml( $provider::get_name() ); ?></td>
+                        <td>
+                            <span class="smliser-check">
+                                <?php if ( isset( $icons[ $id ] ) ) : ?>
+                                    <img class="smliser-provider-icon" src="<?php echo escUrl( $icons[ $id ] ); ?>" alt="" width="20" height="20">
+                                <?php endif; ?>
+                                <strong><?php echo escHtml( $provider::get_name() ); ?></strong>
+                            </span>
+                            <?php if ( '' !== ( $descriptions[ $id ] ?? '' ) ) : ?>
+                                <p class="description"><?php echo escHtml( $descriptions[ $id ] ); ?></p>
+                            <?php endif; ?>
+                        </td>
                         <td>
                             <?php if ( empty( $provider->get_settings_schema() ) ) : ?>
                                 <span><?php smliser_esc_html_e( 'No settings' ); ?></span>

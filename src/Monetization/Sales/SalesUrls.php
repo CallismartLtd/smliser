@@ -14,6 +14,7 @@ use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Monetization\PricingTier;
+use SmartLicenseServer\Monetization\Providers\OnsiteProviderInterface;
 use SmartLicenseServer\Monetization\Purchase;
 use SmartLicenseServer\RESTAPI\RESTProviderInterface;
 
@@ -24,7 +25,8 @@ use SmartLicenseServer\RESTAPI\RESTProviderInterface;
  *   purchase_url( $purchase )    GET  /checkout/purchase/<checkout ID>: one purchase's page, where
  *                                     redirect providers send the buyer back.
  *   webhook_url( $provider_id )  POST /smliser/v1/monetization/webhooks/<provider ID>: receives
- *                                     the provider's webhooks (WebhookProviderInterface).
+ *                                     the provider's webhooks (PaymentWebhookInterface).
+ *   provider_icon_url( $provider )    The provider's icon, or the generic payment icon.
  *
  * Give the webhook URL to the payment platform (show it on the provider's
  * settings, for example).
@@ -40,6 +42,11 @@ final class SalesUrls {
 	 * Route of the webhooks, inside the REST API version.
 	 */
 	public const WEBHOOK_ROUTE = 'monetization/webhooks';
+
+	/**
+	 * The icon of a provider that has none, inside the core assets.
+	 */
+	public const GENERIC_ICON = 'images/payment-providers/payment.svg';
 
 	/**
 	 * @param URLManager $urlmanager The application's URLs.
@@ -82,5 +89,15 @@ final class SalesUrls {
 			self::WEBHOOK_ROUTE,
 			MonetizationRegistry::parse_provider_id( $provider_id )['provider']
 		) );
+	}
+
+	/**
+	 * A provider's icon for the checkout and the dashboards.
+	 *
+	 * @param OnsiteProviderInterface $provider
+	 * @return string An image URL: the provider's (OnsiteProviderInterface::get_icon()), or the generic payment icon.
+	 */
+	public function provider_icon_url( OnsiteProviderInterface $provider ) : string {
+		return ( $provider->get_icon() ?? $this->urlmanager->assets_url( self::GENERIC_ICON ) )->url();
 	}
 }

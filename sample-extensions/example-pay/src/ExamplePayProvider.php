@@ -10,10 +10,12 @@ namespace ExamplePay;
 use Callismart\Http\HttpClient;
 use DateTimeImmutable;
 use SmartLicenseServer\Core\Request;
+use SmartLicenseServer\Core\URL;
+use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\Monetization\Providers\SubscriptionProviderInterface;
-use SmartLicenseServer\Monetization\Providers\WebhookProviderInterface;
+use SmartLicenseServer\Monetization\Providers\PaymentWebhookInterface;
 use SmartLicenseServer\Monetization\Sales\PaymentEvent;
 use SmartLicenseServer\Monetization\Sales\PaymentRequest;
 use SmartLicenseServer\Monetization\Sales\PaymentResult;
@@ -37,7 +39,7 @@ use SmartLicenseServer\Monetization\Sales\SalesUrls;
  * (subscription, payment, amount_minor, currency, paid_until),
  * payment.refunded (payment), subscription.cancelled (subscription).
  */
-final class ExamplePayProvider implements WebhookProviderInterface, SubscriptionProviderInterface {
+final class ExamplePayProvider implements PaymentWebhookInterface, SubscriptionProviderInterface {
 
 	private const API = 'https://api.example.com/v1/';
 
@@ -45,7 +47,7 @@ final class ExamplePayProvider implements WebhookProviderInterface, Subscription
 	private string $base_url = '';
 	private string $api_key  = '';
 
-	public function __construct( private SalesUrls $urls, private HttpClient $http ) {}
+	public function __construct( private SalesUrls $urls, private HttpClient $http, private URLManager $urlmanager ) {}
 
 	public static function get_id() : string {
 		return 'example-pay';
@@ -53,6 +55,22 @@ final class ExamplePayProvider implements WebhookProviderInterface, Subscription
 
 	public static function get_name() : string {
 		return 'Example Pay';
+	}
+
+	/**
+	 * The icon in assets/, which the server publishes to the public
+	 * extensions folder. Returning null shows the generic payment icon.
+	 */
+	public function get_icon() : ?URL {
+		return $this->urlmanager->extensions_url( 'example-pay/icon.svg', [ 'version' => '1.1.0' ] );
+	}
+
+	/**
+	 * One short line under the name at checkout. Translate it in a real
+	 * provider.
+	 */
+	public function get_description() : string {
+		return 'Pay on Example Pay’s secure payment page';
 	}
 
 	public function get_settings_schema() : array {

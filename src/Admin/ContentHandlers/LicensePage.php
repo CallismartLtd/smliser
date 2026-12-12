@@ -546,10 +546,11 @@ class LicensePage implements AdminPageInterface {
 				'input' => [
 					'type'  => 'textarea',
 					'name'  => 'features',
-					'value' => implode( ', ', $license?->get_features() ?? [] ),
+					'value' => implode( "\n", $license?->get_features() ?? [] ),
 					'attr'  => [
-						'aria-label'  => smliser__( 'License features' ),
-						'placeholder' => smliser__( 'example: feature1, feature2, feature3' ),
+						'aria-label'      => smliser__( 'License features' ),
+						'placeholder'     => smliser__( 'One per line' ),
+						'data-list-input' => smliser__( 'Add a feature, then press Enter' ),
 					]
 				]
 			],

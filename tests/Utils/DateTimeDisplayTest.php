@@ -80,4 +80,42 @@ final class DateTimeDisplayTest extends TestCase {
 		$this->assertFalse( DateTimeDisplay::is_format( [ 'Y' ] ) );
 		$this->assertTrue( DateTimeDisplay::is_format( str_repeat( 'Y', DateTimeDisplay::MAX_FORMAT_LENGTH ) ) );
 	}
+
+	public function test_a_date_field_shows_the_day_in_the_site_timezone() : void {
+		$late = new DateTimeImmutable( '2027-12-12 23:30:00', new DateTimeZone( 'UTC' ) );
+
+		$this->assertSame( '2027-12-13', DateTimeDisplay::local_date( $late, new DateTimeZone( 'Africa/Lagos' ) ) );
+		$this->assertSame( '2027-12-12', DateTimeDisplay::local_date( $late, new DateTimeZone( 'UTC' ) ) );
+		$this->assertSame( '', DateTimeDisplay::local_date( null, new DateTimeZone( 'UTC' ) ) );
+	}
+
+	public function test_saving_the_same_day_keeps_the_moment() : void {
+		$zone    = new DateTimeZone( 'Africa/Lagos' );
+		$current = new DateTimeImmutable( '2027-12-12 13:05:42', new DateTimeZone( 'UTC' ) );
+
+		$kept = DateTimeDisplay::from_local_date( DateTimeDisplay::local_date( $current, $zone ), $zone, $current );
+
+		$this->assertSame( '2027-12-12 13:05:42', $kept?->format( 'Y-m-d H:i:s' ) );
+		$this->assertSame( 'UTC', $kept?->getTimezone()->getName() );
+	}
+
+	public function test_another_day_keeps_the_time_of_day() : void {
+		$zone    = new DateTimeZone( 'Africa/Lagos' );
+		$current = new DateTimeImmutable( '2027-12-12 13:05:00', new DateTimeZone( 'UTC' ) );
+
+		$this->assertSame( '2027-12-20 13:05:00', DateTimeDisplay::from_local_date( '2027-12-20', $zone, $current )?->format( 'Y-m-d H:i:s' ) );
+	}
+
+	public function test_a_new_day_starts_at_midnight_in_the_site_timezone() : void {
+		$this->assertSame( '2027-02-28 23:00:00', DateTimeDisplay::from_local_date( '2027-03-01', new DateTimeZone( 'Africa/Lagos' ) )?->format( 'Y-m-d H:i:s' ) );
+		$this->assertSame( '2027-03-01 06:00:00', DateTimeDisplay::from_local_date( '2027-03-01', new DateTimeZone( 'America/Chicago' ) )?->format( 'Y-m-d H:i:s' ) );
+	}
+
+	public function test_only_valid_dates_are_read() : void {
+		$zone = new DateTimeZone( 'UTC' );
+
+		$this->assertNull( DateTimeDisplay::from_local_date( '2027-02-30', $zone ) );
+		$this->assertNull( DateTimeDisplay::from_local_date( '2027-03-01 10:00', $zone ) );
+		$this->assertNull( DateTimeDisplay::from_local_date( '', $zone ) );
+	}
 }

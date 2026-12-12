@@ -1561,7 +1561,12 @@
 			tierForm.elements.term_unit.value   = v.term_unit || tierForm.elements.term_unit.dataset.default;
 			tierForm.elements.term_length.value = String( v.term_length || 1 );
 			tierForm.elements.max_sites.value   = v.max_sites || '';
-			tierForm.elements.features.value    = v.features || '';
+
+			// By name: the list input gives its entry box the id "features".
+			const features = tierForm.querySelector( 'textarea[name="features"]' );
+
+			features.value = v.features || '';
+			features.dispatchEvent( new Event( 'change' ) );
 
 			const startsAt = tierForm.elements.starts_at;
 

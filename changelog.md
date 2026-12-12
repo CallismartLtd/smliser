@@ -42,6 +42,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - Tier features entered on separate lines are saved as separate features.
 - The admin app monetization page was cramped and its tier form was cut off. It now lists tiers as cards and edits them in a dialog, with ways to pay, the app's payment settings and a "For sale" switch beside them.
 - Form errors from the server now point at the field they are about.
+- Saving a license from the client dashboard no longer moves its start and end to midnight UTC: a date left unchanged keeps its exact time, and a new date keeps the time of day. The date fields show days in the site's timezone.
+- A tier's "Licenses start" date begins at midnight in the site's timezone, not midnight UTC, so licenses bought before a launch start on the launch day wherever the site is.
+- License features entered on separate lines in the client dashboard are saved as separate features.
 - The queue worker (`smliser queue work`) now notices when an extension is enabled, disabled, installed over or removed, or another theme is activated or replaced. It exits with code 75 so systemd or supervisord starts it again on the new code; before, it kept running the old code until restarted by hand.
 
 ### Changed
@@ -52,6 +55,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - The admin repository, license and purchase listings now share consistent filter controls, and purchase details use the same overview layout as apps and licenses.
 - License keys are no longer shown in email bodies or on the checkout page; they are in the attached license document.
 - The tier editors list ways to pay by provider only. Service accounts are no longer listed as providers; a provider that is not set up yet says why.
+- Features (on tiers and licenses, in both dashboards) are edited as a list of chips: press Enter or type a comma to add one, so it is always clear where one feature ends. The admin license form no longer shows them comma-separated.
 - In the client dashboard tier form, **Add a currency** adds price rows without saving first, and a way to pay's fields show only while it is ticked.
 
 ### Security

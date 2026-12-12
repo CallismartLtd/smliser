@@ -386,6 +386,7 @@ return [
 		'Redo' => 'Ripeti',
 		'Redo (Ctrl+Y)' => 'Ripeti (Ctrl+Y)',
 		'Remove' => 'Rimuovi',
+		'Remove "%s"' => 'Rimuovi «%s»',
 		'Remove block' => 'Rimuovi blocco',
 		'Remove this file' => 'Rimuovi questo file',
 		'Rename' => 'Rinomina',

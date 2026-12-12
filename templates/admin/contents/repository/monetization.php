@@ -194,7 +194,7 @@ $render_field = static function ( string $name_prefix, string $id_prefix, string
 										<dl class="smliser-tier-card_facts">
 											<div><dt><?php smliser_esc_html_e( 'Sites' ); ?></dt><dd><?php echo escHtml( $tier['sites'] ); ?></dd></div>
 											<?php if ( '' !== $tier['starts_at'] ) : ?>
-												<div><dt><?php smliser_esc_html_e( 'Licenses start' ); ?></dt><dd><?php echo escHtml( smliser_format_date( $tier['starts_at'] ) ); ?></dd></div>
+												<div><dt><?php smliser_esc_html_e( 'Licenses start' ); ?></dt><dd><?php echo escHtml( $tier['starts_at'] ); ?></dd></div>
 											<?php endif; ?>
 											<?php if ( [] !== $tier['features'] ) : ?>
 												<div class="smliser-tier-card_wide"><dt><?php smliser_esc_html_e( 'Features' ); ?></dt><dd><?php echo escHtml( implode( ', ', $tier['features'] ) ); ?></dd></div>
@@ -338,7 +338,8 @@ $render_field = static function ( string $name_prefix, string $id_prefix, string
 						</div>
 						<label class="smliser-monetization_field" for="features">
 							<span class="smliser-monetization_label"><?php smliser_esc_html_e( 'Features' ); ?></span>
-							<textarea name="features" id="features" rows="3" placeholder="<?php smliser_esc_attr_e( 'One per line' ); ?>"></textarea>
+							<textarea name="features" id="features" rows="3" placeholder="<?php smliser_esc_attr_e( 'One per line' ); ?>" data-list-input="<?php smliser_esc_attr_e( 'Add a feature, then press Enter' ); ?>"></textarea>
+							<small><?php smliser_esc_html_e( 'Each feature is its own item: press Enter or type a comma to add it.' ); ?></small>
 						</label>
 						<label class="smliser-monetization_field" for="starts_at">
 							<span class="smliser-monetization_label"><?php smliser_esc_html_e( 'Licenses start (optional)' ); ?></span>

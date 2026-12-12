@@ -10,6 +10,8 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Monetization;
 
+use DateTimeImmutable;
+use SmartLicenseServer\Utils\DateTimeDisplay;
 use InvalidArgumentException;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Exceptions\Exception;
@@ -144,7 +146,7 @@ class TierEditor {
 	 * @param list<array<string, mixed>>       $choices offer_choices() of the tier's app.
 	 * @param string                           $checkout_url The tier's checkout page.
 	 * @return array{id: int, name: string, term: string, sites: string, features: list<string>, price: string, recurring: bool, starts_at: string, offered_by: list<string>, ways: list<array{name: string, icon: string}>, for_sale: bool, archived: bool, checkout_url: string, form: array<string, mixed>}
-	 *         form is form_values() of the tier, for the editor.
+	 *         starts_at is the start day as the site shows dates ("" for none); form is form_values() of the tier, for the editor.
 	 */
 	public function tier_summary( PricingTier $tier, array $choices, string $checkout_url ) : array {
 		$by_id = array_column( $choices, null, 'provider_id' );
@@ -179,7 +181,7 @@ class TierEditor {
 			'features'     => $tier->get_features(),
 			'price'        => $tier->is_free() ? smliser__( 'Free' ) : implode( ' / ', array_map( static fn ( Price $price ) : string => $price->format(), array_values( $tier->get_prices() ) ) ),
 			'recurring'    => $tier->is_recurring(),
-			'starts_at'    => (string) $tier->get_starts_at()?->format( 'Y-m-d' ),
+			'starts_at'    => \smliser_format_date( $tier->get_starts_at() ),
 			'offered_by'   => array_column( $ways, 'name' ),
 			'ways'         => $ways,
 			'for_sale'     => $tier->is_for_sale() && [] !== $ways,
@@ -230,7 +232,7 @@ class TierEditor {
 			'term_length' => $tier?->get_term_length() ?? 1,
 			'max_sites'   => PricingTier::UNLIMITED_SITES === $max ? '' : (string) $max,
 			'features'    => implode( "\n", $tier?->get_features() ?? [] ),
-			'starts_at'   => (string) $tier?->get_starts_at()?->format( 'Y-m-d' ),
+			'starts_at'   => DateTimeDisplay::local_date( $tier?->get_starts_at(), \smliser_display_timezone() ),
 			'pricing'     => $tier?->get_pricing() ?? PricingTier::PRICING_PAID,
 			'prices'      => $prices,
 			'recurring'   => (bool) $tier?->is_recurring(),
@@ -280,7 +282,7 @@ class TierEditor {
 				->set_max_sites( '' === $max_sites ? PricingTier::UNLIMITED_SITES : (int) $max_sites )
 				->set_features( $features )
 				->set_pricing( $pricing, $prices )
-				->set_starts_at( trim( (string) $request->get( 'starts_at', '' ) ) ?: null );
+				->set_starts_at( $this->read_starts_at( $request ) );
 
 			$tier->set_recurring( PricingTier::PRICING_PAID === $pricing && ! $tier->is_lifetime() && (bool) $request->getTyped( 'recurring', 'boolean', false ) );
 		} catch ( InvalidArgumentException $e ) {
@@ -391,6 +393,22 @@ class TierEditor {
 		}
 
 		return $offers;
+	}
+
+	/**
+	 * The tier's start date: the day starts at midnight in the site's timezone.
+	 *
+	 * @param Request $request
+	 * @return DateTimeImmutable|string|null Null for none; other text as given, for the tier to read.
+	 */
+	private function read_starts_at( Request $request ) : DateTimeImmutable|string|null {
+		$value = trim( (string) $request->get( 'starts_at', '' ) );
+
+		if ( '' === $value ) {
+			return null;
+		}
+
+		return DateTimeDisplay::from_local_date( $value, \smliser_display_timezone() ) ?? $value;
 	}
 
 	/**

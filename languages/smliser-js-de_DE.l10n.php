@@ -386,6 +386,7 @@ return [
 		'Redo' => 'Wiederholen',
 		'Redo (Ctrl+Y)' => 'Wiederholen (Strg+Y)',
 		'Remove' => 'Entfernen',
+		'Remove "%s"' => '„%s“ entfernen',
 		'Remove block' => 'Block entfernen',
 		'Remove this file' => 'Diese Datei entfernen',
 		'Rename' => 'Umbenennen',

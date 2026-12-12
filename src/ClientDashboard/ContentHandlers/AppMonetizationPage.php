@@ -18,11 +18,11 @@ use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\HostedApps\OwnerAppScope;
 use SmartLicenseServer\Monetization\Monetization;
-use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Monetization\Purchase;
 use SmartLicenseServer\Monetization\PurchaseEvent;
 use SmartLicenseServer\Monetization\PricingTier;
-use Throwable;
+use SmartLicenseServer\Monetization\Sales\SalesUrls;
+use SmartLicenseServer\Monetization\TierEditor;
 
 /**
  * Apps > Monetization in the client dashboard: selling the current owner's
@@ -32,10 +32,12 @@ use Throwable;
  * sale. With ?type=&app=, that app's pricing tiers: turn selling on or
  * off, add, edit and delete tiers, each shown only to a role that may do it.
  *
- * Tiers are sold by the providers the platform's administrators set up
- * (MonetizationRegistry); the owner picks one and fills in the fields that
- * provider asks for (MonetizationProviderInterface::get_tier_schema()), never
- * its settings or keys. The forms post to ClientDashboard\ActionHandlers\MonetizationActions.
+ * A tier is a license template with a price (or free). The owner chooses
+ * which ways to pay the checkout lists for it: the on-site providers the
+ * platform's administrators set up, and their own stores (service accounts),
+ * each with the offer fields it asks for (MonetizationProviderInterface::
+ * get_offer_schema()), never its settings or keys. See Monetization\TierEditor.
+ * The forms post to ClientDashboard\ActionHandlers\MonetizationActions.
  */
 final class AppMonetizationPage {
 
@@ -47,12 +49,14 @@ final class AppMonetizationPage {
 	/**
 	 * @param OwnerAppScope        $scope      The current owner's apps.
 	 * @param URLManager           $urlmanager URLs.
-	 * @param MonetizationRegistry $registry   The providers tiers are sold by.
+	 * @param TierEditor           $editor     The tier form.
+	 * @param SalesUrls            $sales_urls Checkout links.
 	 */
 	public function __construct(
 		private OwnerAppScope $scope,
 		private URLManager $urlmanager,
-		private MonetizationRegistry $registry
+		private TierEditor $editor,
+		private SalesUrls $sales_urls
 	) {}
 
 	/**
@@ -108,11 +112,9 @@ final class AppMonetizationPage {
 	 * View data (template client.app-monetization):
 	 *   array{name: string, type: string, id: int, url: string} $app
 	 *   array{exists: bool, enabled: bool} $monetization
-	 *   list<array{id: int, name: string, term: string, sites: string, features: list<string>,
-	 *       provider: string, price: string, checkout_url: string, edit_url: string}> $tiers
-	 *   array{id: int, name: string, term_unit: string, term_length: int, max_sites: string,
-	 *       features: string, provider: string, provider_data: array<string, mixed>} $form The tier edited, or a new one.
-	 *   array<string, array{name: string, fields: array<string, array<string, mixed>>}> $providers
+	 *   list<array<string, mixed>> $tiers   TierEditor::tier_summary() plus edit_url.
+	 *   array<string, mixed>       $form    TierEditor::form_values(): the tier edited, or a new one.
+	 *   list<array<string, mixed>> $choices TierEditor::offer_choices(): the ways to pay a tier can list.
 	 *   array<string, string> $term_units Unit => label.
 	 *   array{status: bool, save: bool, delete: bool} $can
 	 *   array{save: string, status: string, delete: string} $actions
@@ -153,11 +155,13 @@ final class AppMonetizationPage {
 		}
 
 		$monetization = Monetization::get_by_app( $app->get_type(), $app->get_id() );
-		$providers    = $this->providers( $app );
+		$choices      = $this->editor->offer_choices( $app );
 		$tiers        = [];
 
 		foreach ( null === $monetization ? [] : $monetization->get_tiers() as $tier ) {
-			$tiers[] = $this->tier_row( $tier, $app, $providers );
+			$tiers[] = $this->editor->tier_summary( $tier, $choices, $this->sales_urls->checkout_url( $tier )->url() ) + [
+				'edit_url' => $this->page_url( $app, (int) $tier->get_id() ),
+			];
 		}
 
 		$editing = null !== $monetization && $request->hasValue( 'tier' ) ? $monetization->get_tier( (int) $request->get( 'tier', 0 ) ) : null;
@@ -177,9 +181,9 @@ final class AppMonetizationPage {
 					'enabled' => null !== $monetization && $monetization->is_enabled(),
 				],
 				'tiers'        => $tiers,
-				'form'         => $this->form( $editing ),
-				'providers'    => $providers,
-				'term_units'   => self::term_units(),
+				'form'         => $this->editor->form_values( $editing ),
+				'choices'      => $choices,
+				'term_units'   => PricingTier::term_unit_labels(),
 				'can'          => [
 					'status' => $this->scope->can( 'monetization_status' ),
 					'save'   => $this->scope->can( 'pricing_save' ),
@@ -216,13 +220,13 @@ final class AppMonetizationPage {
 				'currency'         => $purchase->get_currency(),
 				'provider'         => $purchase->get_provider_id(),
 				'reference'        => $purchase->get_provider_reference(),
-				'status'       => Purchase::status_label( $purchase->get_status(), $purchase->get_purchase_method() ),
-				'status_key'   => $purchase->get_status(),
+				'status'           => Purchase::status_label( $purchase->get_status() ),
+				'status_key'       => $purchase->get_status(),
 				'created_at'       => \smliser_format_datetime( $purchase->get_created_at() ),
 				'events'           => array_map(
 					static fn ( PurchaseEvent $event ) : array => [
 						'type'       => $event->get_label(),
-						'status'     => Purchase::status_label( $event->get_status(), $purchase->get_purchase_method() ),
+						'status'     => '' !== $event->get_status() ? Purchase::status_label( $event->get_status() ) : '',
 						'created_at' => \smliser_format_datetime( $event->get_created_at() ),
 					],
 					PurchaseEvent::get_for_purchase( $purchase->get_id() )
@@ -263,129 +267,6 @@ final class AppMonetizationPage {
 	| HELPERS
 	|---------
 	*/
-
-	/**
-	 * Each provider the platform offers, with the tier fields it asks for on this app.
-	 *
-	 * @param AbstractHostedApp $app
-	 * @return array<string, array{name: string, fields: array<string, array<string, mixed>>}>
-	 */
-	private function providers( AbstractHostedApp $app ) : array {
-		$providers = [];
-
-		foreach ( array_keys( $this->registry->all() ) as $id ) {
-			$provider = $this->registry->get_provider( (string) $id );
-
-			if ( null === $provider ) {
-				continue;
-			}
-
-			try {
-				$fields = $provider->get_tier_schema( $app );
-			} catch ( Throwable ) {
-				$fields = [];
-			}
-
-			$providers[ (string) $id ] = [ 'name' => $provider::get_name(), 'fields' => $fields ];
-		}
-
-		return $providers;
-	}
-
-	/**
-	 * What the tiers table shows of a tier, with the offer its provider makes buyers.
-	 *
-	 * @param PricingTier                                                    $tier
-	 * @param AbstractHostedApp                                              $app
-	 * @param array<string, array{name: string, fields: array<string, mixed>}> $providers
-	 * @return array<string, mixed>
-	 */
-	private function tier_row( PricingTier $tier, AbstractHostedApp $app, array $providers ) : array {
-		$parts    = MonetizationRegistry::parse_provider_id( $tier->get_provider_id() );
-		$provider = '' === $parts['provider'] ? null : $this->registry->get_provider( $tier->get_provider_id() );
-		$offer    = [ 'price' => '', 'checkout_url' => '' ];
-
-		if ( null !== $provider ) {
-			try {
-				$offer = $provider->get_offer( $tier ) + $offer;
-			} catch ( Throwable ) {
-				// An offer the provider cannot make now is shown as no price.
-			}
-		}
-
-		$sites = $tier->get_max_sites();
-
-		return [
-			'id'           => $tier->get_id(),
-			'name'         => $tier->get_name(),
-			'term'         => self::term_label( $tier ),
-			'sites'        => PricingTier::UNLIMITED_SITES === $sites ? smliser__( 'Unlimited' ) : (string) $sites,
-			'features'     => $tier->get_features(),
-			'provider'     => '' === $parts['provider'] ? smliser__( 'None' ) : ( $providers[ $parts['provider'] ]['name'] ?? $parts['provider'] ),
-			'price'        => (string) $offer['price'],
-			'checkout_url' => (string) $offer['checkout_url'],
-			'edit_url'     => $this->page_url( $app, $tier->get_id() ),
-		];
-	}
-
-	/**
-	 * The tier form's values: the tier edited, or a new one.
-	 *
-	 * @param PricingTier|null $tier
-	 * @return array<string, mixed>
-	 */
-	private function form( ?PricingTier $tier ) : array {
-		if ( null === $tier ) {
-			return [ 'id' => 0, 'name' => '', 'term_unit' => PricingTier::TERM_YEAR, 'term_length' => 1, 'max_sites' => '', 'features' => '', 'provider' => '', 'provider_data' => [] ];
-		}
-
-		$sites = $tier->get_max_sites();
-
-		return [
-			'id'            => $tier->get_id(),
-			'name'          => $tier->get_name(),
-			'term_unit'     => $tier->get_term_unit(),
-			'term_length'   => max( 1, $tier->get_term_length() ),
-			'max_sites'     => PricingTier::UNLIMITED_SITES === $sites ? '' : (string) $sites,
-			'features'      => implode( "\n", $tier->get_features() ),
-			'provider'      => MonetizationRegistry::parse_provider_id( $tier->get_provider_id() )['provider'],
-			'provider_data' => $tier->get_provider_data(),
-		];
-	}
-
-	/**
-	 * The license terms a tier can have, as people read them.
-	 *
-	 * @return array<string, string>
-	 */
-	public static function term_units() : array {
-		return [
-			PricingTier::TERM_YEAR     => smliser__( 'Years' ),
-			PricingTier::TERM_MONTH    => smliser__( 'Months' ),
-			PricingTier::TERM_DAY      => smliser__( 'Days' ),
-			PricingTier::TERM_LIFETIME => smliser__( 'Lifetime' ),
-		];
-	}
-
-	/**
-	 * A tier's term, translated: "Lifetime", "1 year", "3 months".
-	 *
-	 * @param PricingTier $tier
-	 * @return string
-	 */
-	public static function term_label( PricingTier $tier ) : string {
-		$length = $tier->get_term_length();
-
-		return match ( $tier->get_term_unit() ) {
-			/* translators: %d: number of years. */
-			PricingTier::TERM_YEAR  => sprintf( smliser_n( '%d year', '%d years', $length ), $length ),
-			/* translators: %d: number of months. */
-			PricingTier::TERM_MONTH => sprintf( smliser_n( '%d month', '%d months', $length ), $length ),
-			/* translators: %d: number of days. */
-			PricingTier::TERM_DAY   => sprintf( smliser_n( '%d day', '%d days', $length ), $length ),
-			default                 => smliser__( 'Lifetime' ),
-		};
-	}
 
 	/**
 	 * An app's monetization page; with a tier, that tier's edit form.

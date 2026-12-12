@@ -43,7 +43,7 @@ use Throwable;
  *   belongs to the purchase it came from; it keeps its licensee name and
  *   email, its activations keep working, and it is linked again if an
  *   account verifies that email address later (License::link_to_user()).
- * - Purchase requests are unlinked the same way; the buyer's name and
+ * - Purchases are unlinked the same way; the buyer's name and
  *   email stay on the record, as the seller's bookkeeping.
  * - The user's own records go: preferences (user options), second
  *   factors and recovery codes, passkeys, pending sign-in challenges and
@@ -154,7 +154,7 @@ class AccountDeletion {
 				};
 
 				// Kept, unlinked: they belong to the purchases they came from.
-				foreach ( [ TableName::LICENSES, TableName::PURCHASE_REQUESTS ] as $table ) {
+				foreach ( [ TableName::LICENSES, TableName::PURCHASES ] as $table ) {
 					$ok( $db->update( $table->table(), [ 'user_id' => null ], [ 'user_id' => $id ] ), $table );
 				}
 

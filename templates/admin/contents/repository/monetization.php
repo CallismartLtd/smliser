@@ -9,12 +9,14 @@
  * @var SmartLicenseServer\Core\URL $url
  * @var SmartLicenseServer\Core\Request $request
  * @var \SmartLicenseServer\Monetization\Monetization|null $monetization
- * @var array<int|string, class-string<\SmartLicenseServer\Monetization\Providers\MonetizationProviderInterface>|\SmartLicenseServer\Monetization\Providers\MonetizationProviderInterface> $providers
  * @var \SmartLicenseServer\HostedApps\AbstractHostedApp|null $app
  * @var \SmartLicenseServer\Admin\ContentHandlers\RepositoryPage $repo_page
  * @var \SmartLicenseServer\Core\URLManager $urlmanager
- * @var array<string, array{name: string, fields: array<string, array<string, mixed>>}> $provider_fields
- *      Each provider's tier fields for this app, keyed by provider ID.
+ * @var list<array<string, mixed>> $tiers   TierEditor::tier_summary(), plus edit_url and monetization_id.
+ * @var list<array<string, mixed>> $choices TierEditor::offer_choices(): the ways to pay a tier can list.
+ * @var array<string, mixed>       $form    TierEditor::form_values(): the tier edited (?tier_id=), or a new one.
+ * @var string                     $new_url The page without a tier being edited.
+ * @var array<string, string>      $term_units
  */
 
 defined( 'SMLISER_ROOT' ) || exit; ?>
@@ -79,53 +81,40 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
                 <div class="smliser-monetization-ui__software-tiers">
                     <h2><?php smliser_esc_html_e( 'Tiers' ); ?></h2>
                     <table class="tier-list widefat striped">
-                        <?php if ( empty( $monetization->get_tiers() ) ) : ?>
+                        <?php if ( [] === $tiers ) : ?>
                             <tr>
                                 <td><?php smliser_esc_html_e( 'No pricing tiers has been set' ); ?></td>
                             </tr>
-                        <?php else: ?>
-                            <?php foreach ( $monetization->get_tiers() as $tier ) : ?>
-                                <?php
-    							$features_str = implode( ', ', $tier->get_features() );
-                            	$max_sites    = $tier->get_max_sites();
-
-                            	// Encode the tier into JSON for JS handling
-                            	$tier_json = smliser_safe_json_encode( [
-                            		'id'              => $tier->get_id(),
-                            		'name'            => $tier->get_name(),
-                            		'term_unit'       => $tier->get_term_unit(),
-                            		'term_length'     => $tier->get_term_length(),
-                            		'max_sites'       => $max_sites,
-                            		'features'        => $tier->get_features(),
-                            		'provider_id'     => \SmartLicenseServer\Monetization\MonetizationRegistry::parse_provider_id( $tier->get_provider_id() )['provider'],
-                            		'provider_data'   => $tier->get_provider_data(),
-                            		'status'          => $tier->get_status(),
-                            		'monetization_id' => $tier->get_monetization_id(),
-                            	] );
-                            	?>
-                                <tr class="tier-row-<?php echo escAttr( $tier->get_id() ) ?>">
+                        <?php else : ?>
+                            <?php foreach ( $tiers as $tier ) : ?>
+                                <?php $tier_json = smliser_safe_json_encode( [ 'id' => $tier['id'], 'name' => $tier['name'], 'monetization_id' => $tier['monetization_id'] ] ); ?>
+                                <tr class="tier-row-<?php echo escAttr( (string) $tier['id'] ); ?>">
                                     <th>
-                                        <?php echo escHtml( $tier->get_name() ); ?>
-                                        <?php if ( ! $tier->is_active() ) : ?>
+                                        <?php echo escHtml( $tier['name'] ); ?>
+                                        <?php if ( $tier['archived'] ) : ?>
                                             <br><small><?php smliser_esc_html_e( '(Archived)' ); ?></small>
+                                        <?php elseif ( ! $tier['for_sale'] ) : ?>
+                                            <br><small><?php smliser_esc_html_e( '(Not for sale)' ); ?></small>
                                         <?php endif; ?>
                                     </th>
                                     <td>
-                                        <div class="smliser-pricing-tier-info" data-json='<?php echo escAttr( $tier_json ); ?>'>
-                                            <p><strong><?php smliser_esc_html_e( 'Term:' ); ?></strong> <?php echo escHtml( $tier->get_term_label() ); ?></p>
-                                            <p><strong><?php smliser_esc_html_e( 'Sites:' ); ?></strong> <?php echo escHtml( \SmartLicenseServer\Monetization\PricingTier::UNLIMITED_SITES === $max_sites ? 'Unlimited' : (string) $max_sites ); ?></p>
-                                            <p><strong><?php smliser_esc_html_e( 'Features:' ); ?></strong> <?php echo escHtml( $features_str ?: 'None' ); ?></p>
-                                            <?php
-                            				$source   = \SmartLicenseServer\Monetization\MonetizationRegistry::parse_provider_id( $tier->get_provider_id() );
-                            	$provider = $provider_fields[ $source['provider'] ]['name'] ?? $source['provider'];
-                            	?>
-                                            <p><strong><?php smliser_esc_html_e( 'Provider:' ); ?></strong> <?php echo escHtml( '' === $source['provider'] ? smliser__( 'None (issued by an administrator)' ) : $provider . ( '' !== $source['channel'] ? ' » ' . $source['channel'] : '' ) ); ?></p>
+                                        <div class="smliser-pricing-tier-info" data-json='<?php echo escAttr( (string) $tier_json ); ?>'>
+                                            <p><strong><?php smliser_esc_html_e( 'Price:' ); ?></strong> <?php echo escHtml( '' !== $tier['price'] ? $tier['price'] : smliser__( 'No price' ) ); ?></p>
+                                            <p><strong><?php smliser_esc_html_e( 'Term:' ); ?></strong> <?php echo escHtml( $tier['recurring'] ? sprintf( /* translators: %s: license term, such as "1 year". */ smliser__( '%s, renews automatically' ), $tier['term'] ) : $tier['term'] ); ?></p>
+                                            <p><strong><?php smliser_esc_html_e( 'Sites:' ); ?></strong> <?php echo escHtml( $tier['sites'] ); ?></p>
+                                            <p><strong><?php smliser_esc_html_e( 'Features:' ); ?></strong> <?php echo escHtml( [] !== $tier['features'] ? implode( ', ', $tier['features'] ) : smliser__( 'None' ) ); ?></p>
+                                            <?php if ( '' !== $tier['starts_at'] ) : ?>
+                                                <p><strong><?php smliser_esc_html_e( 'Licenses start:' ); ?></strong> <?php echo escHtml( $tier['starts_at'] ); ?></p>
+                                            <?php endif; ?>
+                                            <p><strong><?php smliser_esc_html_e( 'Ways to pay:' ); ?></strong> <?php echo escHtml( [] !== $tier['offered_by'] ? implode( ', ', $tier['offered_by'] ) : smliser__( 'None (issued by an administrator)' ) ); ?></p>
 
                                             <div class="smliser-pricing-tier-actions">
-                                                <button type="button" class="button smliser-tier-edit smliser-nav-btn" data-action="editTier">
+                                                <a class="button smliser-nav-btn" href="<?php echo escUrl( $tier['edit_url'] ); ?>#tier-form">
                                                     <span class="ti ti-edit"></span> <?php smliser_esc_html_e( 'Edit' ); ?>
-                                                </button>
-
+                                                </a>
+                                                <a class="button smliser-nav-btn" href="<?php echo escUrl( $tier['checkout_url'] ); ?>" target="_blank" rel="noopener noreferrer">
+                                                    <span class="ti ti-external-link"></span> <?php smliser_esc_html_e( 'Checkout page' ); ?>
+                                                </a>
                                                 <button type="button" class="button smliser-tier-delete smliser-nav-btn" data-action="deleteTier">
                                                     <span class="ti ti-trash"></span> <?php smliser_esc_html_e( 'Delete' ); ?>
                                                 </button>
@@ -134,95 +123,132 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
-
                         <?php endif; ?>
                     </table>
-
                 </div>
             </div>
 
             <div class="smliser-monetization-ui__monetization-providers">
-                <div class="smliser-monetization-ui__providiers-list">
-                    <div class="monetization-providers_header">
-                        <h2><?php smliser_esc_html_e( 'Monetization Providers' ); ?></h2>
-                        <button type="button" class="button action smliser-nav-btn" id="add-pricing-tier" data-command="addNewTier"><span class="ti ti-plus"></span> <?php smliser_esc_html_e( 'Pricing Tier' ); ?></button>
-                    </div>
-                    <?php if ( empty( $providers ) ) : ?>
-                        <?php echo smliser_not_found_container( smliser__( 'No monetization provider found' ) ); ?>
-                    <?php else: ?>
-                        <?php foreach( $provider_fields as $provider_id => $provider ): ?>
-                            <div class="smliser-monetization-ui__monetization-provider">
-                                <p><?php smliser_esc_html_e( 'Name:' ); ?> <strong><?php echo escHtml( $provider['name'] ); ?></strong></p>
-                                <p><?php smliser_esc_html_e( 'ID:' ); ?> <code><?php echo escHtml( $provider_id ); ?></code></p>
-                            </div>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
+                <h2>
+                    <?php
+    				echo escHtml( $form['id'] > 0
+    					/* translators: %s: tier name. */
+    					? sprintf( smliser__( 'Edit "%s"' ), $form['name'] )
+    					: smliser__( 'Add a pricing tier' ) );
+?>
+                </h2>
+                <em><?php smliser_esc_html_e( 'A pricing tier is a license template with a price. Buyers pick a tier and one of the ways to pay you list for it.' ); ?></em>
 
-                </div>
-            </div>
-
-            <div id="smliser-app-monetization-editor" class="smliser-hide">
-                <em><?php smliser_esc_html_e( 'A pricing tier represents a specific license option for a hosted application.' ); ?></em>
                 <form id="tier-form" class="smliser-admin-modal_content-form">
-                    <input type="hidden" name="action" value="">
-                    <input type="hidden" name="monetization_id" value="<?php echo intval( $monetization->get_id() ); ?>">
                     <input type="hidden" name="app_id" value="<?php echo intval( $app->get_id() ); ?>">
-                    <input type="hidden" name="app_type" value="<?php echo escAttr( $monetization->get_app_type() ); ?>">
-                    <input type="hidden" name="tier_id">
+                    <input type="hidden" name="app_type" value="<?php echo escAttr( $app->get_type() ); ?>">
+                    <input type="hidden" name="tier_id" value="<?php echo escAttr( (string) $form['id'] ); ?>">
+
                     <label for="tier_name"><?php smliser_esc_html_e( 'Tier Name:' ); ?>
-                        <input type="text" name="tier_name" id="tier_name" field-name="Tier Name">
+                        <input type="text" name="tier_name" id="tier_name" value="<?php echo escAttr( $form['name'] ); ?>" required>
                     </label>
                     <label for="term_unit"><?php smliser_esc_html_e( 'License Term:' ); ?>
-                        <select name="term_unit" id="term_unit" field-name="License Term">
-                            <?php foreach ( \SmartLicenseServer\Monetization\PricingTier::get_term_units() as $unit ) : ?>
-                                <option value="<?php echo escAttr( $unit ); ?>"><?php echo escHtml( \SmartLicenseServer\Monetization\PricingTier::TERM_LIFETIME === $unit ? 'Lifetime' : ucfirst( $unit ) . '(s)' ); ?></option>
+                        <select name="term_unit" id="term_unit">
+                            <?php foreach ( $term_units as $unit => $label ) : ?>
+                                <option value="<?php echo escAttr( $unit ); ?>"<?php echo $unit === $form['term_unit'] ? ' selected' : ''; ?>><?php echo escHtml( $label ); ?></option>
                             <?php endforeach; ?>
                         </select>
                     </label>
                     <label for="term_length"><?php smliser_esc_html_e( 'Term Length:' ); ?>
-                        <input type="number" name="term_length" id="term_length" min="1" value="1" placeholder="<?php smliser_esc_attr_e( 'Number of days, months or years' ); ?>">
+                        <input type="number" name="term_length" id="term_length" min="1" value="<?php echo escAttr( (string) $form['term_length'] ); ?>">
                     </label>
                     <label for="max_sites"><?php smliser_esc_html_e( 'Maximum Websites:' ); ?>
-                        <input type="number" name="max_sites" id="max_sites" min="1" placeholder="<?php smliser_esc_attr_e( 'Leave empty for unlimited' ); ?>">
+                        <input type="number" name="max_sites" id="max_sites" min="1" value="<?php echo escAttr( $form['max_sites'] ); ?>" placeholder="<?php smliser_esc_attr_e( 'Leave empty for unlimited' ); ?>">
                     </label>
                     <label for="features"><?php smliser_esc_html_e( 'Features:' ); ?>
-                        <textarea name="features" id="features" placeholder="<?php smliser_esc_attr_e( 'example: feature1, feature2, feature3' ); ?>"></textarea>
+                        <textarea name="features" id="features" placeholder="<?php smliser_esc_attr_e( 'One per line' ); ?>"><?php echo escHtml( $form['features'] ); ?></textarea>
                     </label>
-                    <label for="provider_id"><?php smliser_esc_html_e( 'Monetization Provider:' ); ?>
-                        <select name="provider_id" id="provider_id">
-                            <option value=""><?php smliser_esc_html_e( 'None (licenses issued by an administrator)' ); ?></option>
-                            <?php foreach( $provider_fields as $provider_id => $provider ) : ?>
-                                <option value="<?php echo escAttr( $provider_id ) ?>"><?php echo escHtml( $provider['name'] ); ?></option>
-                            <?php endforeach; ?>
+                    <label for="starts_at"><?php smliser_esc_html_e( 'Licenses start:' ); ?>
+                        <input type="date" name="starts_at" id="starts_at" value="<?php echo escAttr( $form['starts_at'] ); ?>">
+                        <small><?php smliser_esc_html_e( 'Optional. Licenses issued before this date start on it, for a launch date or a trial that begins later. Leave empty to start each license when it is issued.' ); ?></small>
+                    </label>
+
+                    <label for="pricing"><?php smliser_esc_html_e( 'Pricing:' ); ?>
+                        <select name="pricing" id="pricing" data-tier-pricing>
+                            <option value="paid"<?php echo 'paid' === $form['pricing'] ? ' selected' : ''; ?>><?php smliser_esc_html_e( 'Paid' ); ?></option>
+                            <option value="free"<?php echo 'free' === $form['pricing'] ? ' selected' : ''; ?>><?php smliser_esc_html_e( 'Free: signed-in buyers get a license at no cost' ); ?></option>
                         </select>
                     </label>
-                    <?php foreach ( $provider_fields as $provider_id => $provider ) : ?>
-                        <div class="smliser-tier-provider-fields smliser-hide" data-provider="<?php echo escAttr( $provider_id ); ?>">
-                            <?php foreach ( $provider['fields'] as $key => $field ) :
-                            	$field_id = sprintf( 'provider_%s_%s', $provider_id, $key );
-                            	$name     = sprintf( 'provider_data[%s][%s]', $provider_id, $key );
-                            	$required = ! empty( $field['required'] ) ? ' data-required="1"' : '';
-                            	?>
-                                <label for="<?php echo escAttr( $field_id ); ?>"><?php echo escHtml( $field['label'] ?? $key ); ?>:
-                                    <?php if ( 'select' === ( $field['type'] ?? 'text' ) ) : ?>
-                                        <select name="<?php echo escAttr( $name ); ?>" id="<?php echo escAttr( $field_id ); ?>" data-key="<?php echo escAttr( $key ); ?>" field-name="<?php echo escAttr( $field['label'] ?? $key ); ?>"<?php echo $required; ?>>
-                                            <option value=""><?php smliser_esc_html_e( '-- Choose --' ); ?></option>
-                                            <?php foreach ( (array) ( $field['options'] ?? [] ) as $value => $label ) : ?>
-                                                <option value="<?php echo escAttr( (string) $value ); ?>"><?php echo escHtml( (string) $label ); ?></option>
-                                            <?php endforeach; ?>
-                                        </select>
-                                    <?php elseif ( 'textarea' === ( $field['type'] ?? 'text' ) ) : ?>
-                                        <textarea name="<?php echo escAttr( $name ); ?>" id="<?php echo escAttr( $field_id ); ?>" data-key="<?php echo escAttr( $key ); ?>" field-name="<?php echo escAttr( $field['label'] ?? $key ); ?>" rows="5"<?php echo $required; ?>></textarea>
-                                    <?php else : ?>
-                                        <input type="<?php echo escAttr( $field['type'] ?? 'text' ); ?>" name="<?php echo escAttr( $name ); ?>" id="<?php echo escAttr( $field_id ); ?>" data-key="<?php echo escAttr( $key ); ?>" field-name="<?php echo escAttr( $field['label'] ?? $key ); ?>"<?php echo $required; ?>>
-                                    <?php endif; ?>
-                                    <?php if ( ! empty( $field['description'] ) ) : ?>
-                                        <small><?php echo escHtml( $field['description'] ); ?></small>
+                    <fieldset class="smliser-tier-prices" data-tier-paid<?php echo 'paid' === $form['pricing'] ? '' : ' disabled hidden'; ?>>
+                        <legend><?php smliser_esc_html_e( 'Prices' ); ?></legend>
+                        <?php foreach ( $form['prices'] as $index => $price ) : ?>
+                            <div class="smliser-tier-price-row">
+                                <input type="text" id="prices_<?php echo escAttr( (string) $index ); ?>" name="prices[<?php echo escAttr( (string) $index ); ?>][currency]" value="<?php echo escAttr( $price['currency'] ); ?>" maxlength="3" pattern="[A-Za-z]{3}" placeholder="USD" aria-label="<?php smliser_esc_attr_e( 'Currency' ); ?>">
+                                <input type="text" inputmode="decimal" name="prices[<?php echo escAttr( (string) $index ); ?>][amount]" value="<?php echo escAttr( $price['amount'] ); ?>" placeholder="49.00" aria-label="<?php smliser_esc_attr_e( 'Amount' ); ?>">
+                            </div>
+                        <?php endforeach; ?>
+                        <small><?php smliser_esc_html_e( 'One price per currency. Save to add another row. Clear a row to remove that price.' ); ?></small>
+                        <label class="smliser-check">
+                            <input type="hidden" name="recurring" value="0">
+                            <input type="checkbox" name="recurring" value="1"<?php echo $form['recurring'] ? ' checked' : ''; ?>>
+                            <?php smliser_esc_html_e( 'Renew automatically every term where the payment method supports it' ); ?>
+                        </label>
+                    </fieldset>
+
+                    <fieldset class="smliser-tier-offers">
+                        <legend><?php smliser_esc_html_e( 'Ways to pay' ); ?></legend>
+                        <small><?php smliser_esc_html_e( 'The checkout lists every way you choose here, and the buyer picks one. Stores sell at their own price; free tiers list stores only.' ); ?></small>
+                        <?php if ( [] === $choices ) : ?>
+                            <?php echo smliser_not_found_container( smliser__( 'No monetization provider found' ) ); ?>
+                        <?php endif; ?>
+                        <?php foreach ( $choices as $choice ) : ?>
+                            <?php
+		$pid   = $choice['provider_id'];
+                        	$saved = $form['offers'][ $pid ] ?? null;
+                        	?>
+                            <div class="smliser-tier-offer">
+                                <label class="smliser-check">
+                                    <input type="hidden" name="offers[<?php echo escAttr( $pid ); ?>][enabled]" value="0">
+                                    <input type="checkbox" name="offers[<?php echo escAttr( $pid ); ?>][enabled]" value="1"<?php echo null !== $saved ? ' checked' : ''; ?>>
+                                    <strong><?php echo escHtml( $choice['name'] ); ?></strong>
+                                    <code><?php echo escHtml( $pid ); ?></code>
+                                    <?php if ( ! $choice['ready'] ) : ?>
+                                        <em><?php smliser_esc_html_e( '(not set up yet: hidden from buyers)' ); ?></em>
                                     <?php endif; ?>
                                 </label>
-                            <?php endforeach; ?>
-                        </div>
-                    <?php endforeach; ?>
+                                <?php foreach ( $choice['schema'] as $key => $field ) :
+                                	$field_id = sprintf( 'offers_%s_%s', $pid, $key );
+                                	$name     = sprintf( 'offers[%s][%s]', $pid, $key );
+                                	$type     = (string) ( $field['type'] ?? 'text' );
+                                	$value    = $saved[ $key ] ?? $field['default'] ?? '';
+                                	$value    = is_scalar( $value ) ? (string) $value : '';
+                                	?>
+                                    <label for="<?php echo escAttr( $field_id ); ?>"><?php echo escHtml( (string) ( $field['label'] ?? $key ) ); ?>:
+                                        <?php if ( 'select' === $type ) : ?>
+                                            <select name="<?php echo escAttr( $name ); ?>" id="<?php echo escAttr( $field_id ); ?>">
+                                                <option value=""><?php smliser_esc_html_e( '-- Choose --' ); ?></option>
+                                                <?php foreach ( (array) ( $field['options'] ?? [] ) as $option => $label ) : ?>
+                                                    <option value="<?php echo escAttr( (string) $option ); ?>"<?php echo (string) $option === $value ? ' selected' : ''; ?>><?php echo escHtml( (string) $label ); ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                        <?php elseif ( 'textarea' === $type ) : ?>
+                                            <textarea name="<?php echo escAttr( $name ); ?>" id="<?php echo escAttr( $field_id ); ?>" rows="4"><?php echo escHtml( $value ); ?></textarea>
+                                        <?php elseif ( 'checkbox' === $type ) : ?>
+                                            <input type="hidden" name="<?php echo escAttr( $name ); ?>" value="0">
+                                            <input type="checkbox" name="<?php echo escAttr( $name ); ?>" id="<?php echo escAttr( $field_id ); ?>" value="1"<?php echo '' !== $value && '0' !== $value ? ' checked' : ''; ?>>
+                                        <?php else : ?>
+                                            <input type="<?php echo escAttr( in_array( $type, [ 'number', 'url', 'email' ], true ) ? $type : 'text' ); ?>" name="<?php echo escAttr( $name ); ?>" id="<?php echo escAttr( $field_id ); ?>" value="<?php echo escAttr( $value ); ?>">
+                                        <?php endif; ?>
+                                        <?php if ( ! empty( $field['description'] ) ) : ?>
+                                            <small><?php echo escHtml( (string) $field['description'] ); ?></small>
+                                        <?php endif; ?>
+                                    </label>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endforeach; ?>
+                    </fieldset>
+
+                    <p>
+                        <button type="submit" class="button smliser-nav-btn"><span class="ti ti-cloud"></span> <?php echo escHtml( $form['id'] > 0 ? smliser__( 'Save tier' ) : smliser__( 'Add tier' ) ); ?></button>
+                        <?php if ( $form['id'] > 0 ) : ?>
+                            <a class="button smliser-nav-btn" href="<?php echo escUrl( $new_url ); ?>"><?php smliser_esc_html_e( 'Cancel' ); ?></a>
+                        <?php endif; ?>
+                    </p>
                 </form>
                 <div class="smliser-spinner"></div>
             </div>

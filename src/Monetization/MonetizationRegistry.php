@@ -14,7 +14,8 @@ use SmartLicenseServer\Contracts\AbstractRegistry;
 use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Exceptions\EnvironmentBootstrapException;
 use SmartLicenseServer\Monetization\Providers\MonetizationProviderInterface;
-use SmartLicenseServer\Monetization\Providers\LocalProvider;
+use SmartLicenseServer\Monetization\Providers\ManualPaymentProvider;
+use SmartLicenseServer\Monetization\Providers\OnsiteProviderInterface;
 use SmartLicenseServer\Monetization\Providers\RemoteProvider;
 use SmartLicenseServer\SettingsAPI\Settings;
 
@@ -35,7 +36,7 @@ final class MonetizationRegistry extends AbstractRegistry {
 	 * @var class-string<MonetizationProviderInterface>[]
 	 */
 	private array $core_providers = [
-		LocalProvider::class,
+		ManualPaymentProvider::class,
 		RemoteProvider::class,
 	];
 
@@ -186,6 +187,11 @@ final class MonetizationRegistry extends AbstractRegistry {
 		
 		/** @var MonetizationProviderInterface $provider */
 		$provider = $this->container->get( $class_string );
+
+		if ( ! $provider instanceof MonetizationProviderInterface ) {
+			return null;
+		}
+
 		$settings = [];
 
 		foreach ( $provider->get_settings_schema() as $key => $_ ) {
@@ -196,5 +202,36 @@ final class MonetizationRegistry extends AbstractRegistry {
 		
 
 		return $provider;
+	}
+
+	/**
+	 * An on-site provider, configured.
+	 *
+	 * @param string $provider_id
+	 * @return OnsiteProviderInterface|null Null when it is not registered or is not on-site.
+	 */
+	public function get_onsite_provider( string $provider_id ) : ?OnsiteProviderInterface {
+		$provider = $this->get_provider( $provider_id );
+
+		return $provider instanceof OnsiteProviderInterface ? $provider : null;
+	}
+
+	/**
+	 * Every registered provider, configured, keyed by ID: the built-in ones first.
+	 *
+	 * @return array<string, MonetizationProviderInterface>
+	 */
+	public function get_providers() : array {
+		$providers = [];
+
+		foreach ( array_keys( $this->all() ) as $id ) {
+			$provider = $this->get_provider( (string) $id );
+
+			if ( $provider ) {
+				$providers[ (string) $id ] = $provider;
+			}
+		}
+
+		return $providers;
 	}
 }

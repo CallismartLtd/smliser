@@ -12,11 +12,11 @@ namespace SmartLicenseServer\Background\Jobs\Purchases;
 
 use Callismart\Background\Jobs\JobHandlerInterface;
 use SmartLicenseServer\Exceptions\Exception;
-use SmartLicenseServer\Monetization\PurchaseRequest;
-use SmartLicenseServer\Monetization\PurchaseRequestService;
+use SmartLicenseServer\Monetization\Purchase;
+use SmartLicenseServer\Monetization\Sales\Receipts;
 
 /**
- * Draws the pages of a PDF receipt as images (PurchaseRequestService::render_receipt_pages()).
+ * Draws the pages of a PDF receipt as images (Receipts::render_receipt_pages()).
  *
  * Queued when a buyer submits a PDF receipt, so the buyer never waits for
  * it. When it fails or cannot run, reviewers see the PDF in the browser's
@@ -25,24 +25,23 @@ use SmartLicenseServer\Monetization\PurchaseRequestService;
 class RasterizeReceiptJob implements JobHandlerInterface {
 
 	public function __construct(
-		protected PurchaseRequestService $requests
+		protected Receipts $receipts
 	) {}
 
 	/**
 	 * {@inheritdoc}
 	 *
-	 * @param array{request_id?: int, ledger_ids?: bool} $payload
+	 * @param array{purchase_id?: int, request_id?: int} $payload "request_id" is read for jobs queued before 0.6.2.
 	 * @return mixed
 	 */
 	public function handle( array $payload = [] ) : mixed {
-		$request_id = (int) ( $payload['request_id'] ?? 0 );
-		$request = ! empty( $payload['ledger_ids'] ) ? PurchaseRequest::get_by_id( $request_id ) : PurchaseRequest::get_by_legacy_id( $request_id );
+		$purchase = Purchase::get_by_id( (int) ( $payload['purchase_id'] ?? $payload['request_id'] ?? 0 ) );
 
-		if ( ! $request ) {
-			return [ 'success' => false, 'message' => smliser__( 'The purchase request does not exist.' ) ];
+		if ( ! $purchase ) {
+			return [ 'success' => false, 'message' => smliser__( 'The purchase does not exist.' ) ];
 		}
 
-		$pages = $this->requests->render_receipt_pages( $request );
+		$pages = $this->receipts->render_receipt_pages( $purchase );
 
 		if ( $pages instanceof Exception ) {
 			return [ 'success' => false, 'message' => $pages->get_error_message() ];

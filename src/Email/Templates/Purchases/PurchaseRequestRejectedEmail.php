@@ -1,6 +1,6 @@
 <?php
 /**
- * Purchase request rejected email template.
+ * Purchase rejected email template.
  *
  * @author Callistus Nwachukwu
  * @package SmartLicenseServer\Email\Templates
@@ -11,7 +11,7 @@ declare( strict_types=1 );
 namespace SmartLicenseServer\Email\Templates\Purchases;
 
 /**
- * Sent to a buyer when their purchase request is rejected, with the reason.
+ * Sent to a buyer when their purchase is rejected, with the reason.
  *
  * Tokens, besides PurchaseRequestEmail's:
  *   {{reason}} Why the request was rejected.
@@ -23,11 +23,11 @@ class PurchaseRequestRejectedEmail extends PurchaseRequestEmail {
 	}
 
 	protected function subject() : string {
-		return sprintf( smliser__( 'Your purchase request #%d was not approved' ), $this->request->get_id() );
+		return sprintf( smliser__( 'Your purchase #%d was not approved' ), $this->request->get_id() );
 	}
 
 	protected function preheader() : string {
-		return smliser__( 'We could not confirm the payment for your purchase request.' );
+		return smliser__( 'We could not confirm the payment for your purchase.' );
 	}
 
 	protected function request_variables() : array {
@@ -35,11 +35,11 @@ class PurchaseRequestRejectedEmail extends PurchaseRequestEmail {
 	}
 
 	public function label() : string {
-		return smliser__( 'Purchase Request Rejected' );
+		return smliser__( 'Purchase Rejected' );
 	}
 
 	public function description() : string {
-		return smliser__( 'Sent to a buyer when their purchase request is rejected, with the reviewer\'s reason.' );
+		return smliser__( 'Sent to a buyer when their purchase is rejected, with the reviewer\'s reason.' );
 	}
 
 	public static function preview() : static {
@@ -62,7 +62,7 @@ class PurchaseRequestRejectedEmail extends PurchaseRequestEmail {
 			[
 				'id'        => 'intro',
 				'type'      => 'text',
-				'content'   => smliser__( 'We reviewed your purchase request #{{request_id}} for {{product}} and could not approve it. The reason:' ),
+				'content'   => smliser__( 'We reviewed your purchase #{{request_id}} for {{product}} and could not approve it. The reason:' ),
 				'editable'  => true,
 				'removable' => false,
 			],
@@ -77,7 +77,7 @@ class PurchaseRequestRejectedEmail extends PurchaseRequestEmail {
 			[
 				'id'        => 'closing',
 				'type'      => 'closing',
-				'content'   => smliser__( 'If you believe this is a mistake, contact us at {{support_email}} and mention request #{{request_id}}.' ),
+				'content'   => smliser__( 'If you believe this is a mistake, contact us at {{support_email}} and mention purchase #{{request_id}}.' ),
 				'editable'  => true,
 				'removable' => false,
 			],

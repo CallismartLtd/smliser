@@ -12,42 +12,44 @@ namespace SmartLicenseServer\Events\Monetization;
 
 use SmartLicenseServer\Events\AbstractEvent;
 use SmartLicenseServer\Monetization\License;
-use SmartLicenseServer\Monetization\Sales\SaleEvent;
+use SmartLicenseServer\Monetization\Purchase;
 
 /**
- * A provider's sale event changed a license.
+ * A sale changed a license.
  *
- * Fired by SaleFulfillment after the license is saved, once per change:
- * not for a repeated purchase or an event already applied. Listen to it to
- * email the buyer, notify the seller, or sync another system:
+ * Fired after the license is saved, once per change: not for a repeated
+ * confirmation or a notification already applied. Fired for on-site sales
+ * (SalesService), free claims and remote stores (the Licensing API).
  *
- *   smliser_events()->listen( SaleProcessed::class, function ( SaleProcessed $event ) {
+ *   smliser_events()->listen( SaleProcessed::class, function ( SaleProcessed $event ) : void {
  *       if ( SaleProcessed::ISSUED === $event->outcome ) { ... $event->license ... }
  *   } );
  */
 final class SaleProcessed extends AbstractEvent {
 
-	/** A license was issued for a new sale. */
+	/** A license was issued. */
 	public const ISSUED = 'issued';
 
-	/** The license's end moved. */
+	/** The license's end moved (a renewal). */
 	public const RENEWED = 'renewed';
 
-	/** The license was revoked. */
+	/** The license was revoked (a refund). */
 	public const REVOKED = 'revoked';
 
-	/** The sale will not renew; the license runs to its end. */
+	/** The subscription will not renew; the license runs to its end. */
 	public const CANCELLED = 'cancelled';
 
 	/**
-	 * @param SaleEvent $sale    The provider's event.
-	 * @param License   $license The license as saved.
-	 * @param string    $outcome What changed: one of the constants.
+	 * @param string        $outcome     What changed: one of the constants.
+	 * @param License       $license     The license as saved.
+	 * @param string        $provider_id Who sold it: an on-site provider, "remote:<service account ID>", or "free".
+	 * @param Purchase|null $purchase    The on-site purchase; null for remote sales and free claims.
 	 */
 	public function __construct(
-		public readonly SaleEvent $sale,
+		public readonly string $outcome,
 		public readonly License $license,
-		public readonly string $outcome
+		public readonly string $provider_id,
+		public readonly ?Purchase $purchase = null
 	) {
 		parent::__construct();
 	}

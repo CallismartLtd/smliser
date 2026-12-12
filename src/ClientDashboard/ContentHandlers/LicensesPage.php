@@ -25,6 +25,8 @@ use SmartLicenseServer\Monetization\LicenseActivation;
 use SmartLicenseServer\Monetization\Monetization;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Monetization\PricingTier;
+use SmartLicenseServer\Monetization\Sales\SalesService;
+use SmartLicenseServer\Monetization\Sales\SalesUrls;
 use SmartLicenseServer\Security\Context\Guard;
 
 /**
@@ -80,7 +82,7 @@ final class LicensesPage implements PersonalOnlyPageInterface {
 	 * @param URLManager          $urlmanager URL API.
 	 * @param RepositoryAnalytics $analytics  License activity logs.
 	 */
-	public function __construct( Guard $guard, URLManager $urlmanager, private RepositoryAnalytics $analytics ) {
+	public function __construct( Guard $guard, URLManager $urlmanager, private RepositoryAnalytics $analytics, private SalesService $sales, private SalesUrls $sales_urls ) {
 		$this->guard      = $guard;
 		$this->urlmanager = $urlmanager;
 	}
@@ -195,6 +197,7 @@ final class LicensesPage implements PersonalOnlyPageInterface {
 	 *   array{page: int, total_pages: int, total: int, previous_url: string, next_url: string} $history_pagination
 	 *   string $list_url The list.
 	 *   string $deactivate_url Where the deactivation form posts.
+	 *   string $stop_renewal_url Where the stop-automatic-renewal form posts.
 	 *
 	 * @param Request $request
 	 * @return View
@@ -267,6 +270,7 @@ final class LicensesPage implements PersonalOnlyPageInterface {
 				],
 				'list_url'           => $this->urlmanager->client_dashboard_url( 'licenses' )->url(),
 				'deactivate_url'     => $this->urlmanager->client_dashboard_url( 'json/licenses/deactivate' )->url(),
+				'stop_renewal_url'   => $this->urlmanager->client_dashboard_url( 'json/licenses/stop-renewal' )->url(),
 			]
 		)->set_title( '' !== $data['tier'] ? sprintf( '%s — %s', $data['app'], $data['tier'] ) : $data['app'] );
 	}
@@ -285,7 +289,7 @@ final class LicensesPage implements PersonalOnlyPageInterface {
 	 *     expires: string, sites: string, site_list: list<array{host: string, activated: string}>,
 	 *     key: string, partial_key: string, service_id: string, deactivated: bool,
 	 *     url: string, document_url: string, app_download_url: string,
-	 *     renew: array{url: string, label: string, external: bool}|null}
+	 *     renew: array{url: string, label: string, external: bool, automatic: bool, can_stop: bool}|null}
 	 */
 	private function summary( License $license ) : array {
 		$app    = $license->get_app();
@@ -336,20 +340,27 @@ final class LicensesPage implements PersonalOnlyPageInterface {
 	}
 
 	/**
-	 * A way to buy the license's plan again, for a license that has expired
-	 * or ends soon; null when there is none.
+	 * How the license is renewed, for a license that has expired or ends
+	 * soon; null when there is nothing to show.
 	 *
-	 * Buying again goes through the purchase flow the app already sells
-	 * with: its tier's checkout (the purchase page for manual payment, the
-	 * store's page for a remote provider), or the app's pricing when the
-	 * tier is no longer sold. It issues a new license; it does not extend
-	 * this one.
+	 *  - It renews automatically (a subscription): say so, with "Stop
+	 *    automatic renewal" where the provider can stop it.
+	 *  - Its tier is sold on this site: "Renew" opens the tier's checkout,
+	 *    which extends this license by one term instead of issuing another.
+	 *  - Its tier is sold by a store only: "Buy again" opens the store.
+	 *  - Otherwise the app's pricing.
 	 *
 	 * @param License                $license
 	 * @param AbstractHostedApp|null $app
-	 * @return array{url: string, label: string, external: bool}|null
+	 * @return array{url: string, label: string, external: bool, automatic: bool, can_stop: bool}|null
 	 */
 	private function renewal( License $license, ?AbstractHostedApp $app ) : ?array {
+		$state = $this->sales->get_renewal_state( $license );
+
+		if ( $state['automatic'] ) {
+			return [ 'url' => '', 'label' => '', 'external' => false, 'automatic' => true, 'can_stop' => $state['can_stop'] ];
+		}
+
 		$end    = $license->get_end_date();
 		$status = $license->get_status();
 		$soon   = null !== $end && License::STATUS_ACTIVE === $status
@@ -365,14 +376,24 @@ final class LicensesPage implements PersonalOnlyPageInterface {
 			return null;
 		}
 
-		$tier = $license->get_tier_id() > 0 ? $monetization->get_tier( $license->get_tier_id() ) : null;
-		$url  = $tier instanceof PricingTier && $tier->is_active() ? (string) ( $tier->to_public_array()['offer']['checkout_url'] ?? '' ) : '';
+		$tier    = $license->get_tier_id() > 0 ? $monetization->get_tier( $license->get_tier_id() ) : null;
+		$options = $tier instanceof PricingTier && $tier->is_for_sale() && ! $tier->is_free() ? $this->sales->get_payment_options( $tier ) : [ 'onsite' => [], 'remote' => [] ];
 
-		if ( $this->is_http_url( $url ) ) {
-			return [ 'url' => $url, 'label' => smliser__( 'Buy again' ), 'external' => ! str_starts_with( $url, $this->urlmanager->url( '/' )->get_origin() ) ];
+		if ( [] !== $options['onsite'] && ! $tier->is_lifetime() ) {
+			return [
+				'url'       => $this->sales_urls->checkout_url( $tier )->add_query_param( 'renew', (string) $license->get_id() )->url(),
+				'label'     => smliser__( 'Renew' ),
+				'external'  => false,
+				'automatic' => false,
+				'can_stop'  => false,
+			];
 		}
 
-		return $monetization->is_active() ? [ 'url' => $app->get_url()->url(), 'label' => smliser__( 'See pricing' ), 'external' => false ] : null;
+		if ( [] !== $options['remote'] && $this->is_http_url( $options['remote'][0]['url'] ) ) {
+			return [ 'url' => $options['remote'][0]['url'], 'label' => smliser__( 'Buy again' ), 'external' => true, 'automatic' => false, 'can_stop' => false ];
+		}
+
+		return $monetization->is_active() ? [ 'url' => $app->get_url()->url(), 'label' => smliser__( 'See pricing' ), 'external' => false, 'automatic' => false, 'can_stop' => false ] : null;
 	}
 
 	/**

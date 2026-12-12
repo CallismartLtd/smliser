@@ -42,8 +42,6 @@
 
 	/** How long a form post may take before the visitor is told and can try again. */
 	const REQUEST_TIMEOUT_MS = 30000;
-	const manualInFlight = new WeakSet();
-	const manualCompleted = new WeakSet();
 
 	document.addEventListener( 'DOMContentLoaded', () => {
 		document.querySelectorAll( 'form[data-smliser-form]' ).forEach( ( form ) => {
@@ -92,23 +90,7 @@
 	 * @return {Promise<void>}
 	 */
 	async function submit( form ) {
-		const manual = form.matches( '[data-smliser-manual-checkout]' );
-		if ( manual && ( manualInFlight.has( form ) || manualCompleted.has( form ) ) ) {
-			return;
-		}
-		const nativeSubmit = manual ? form.submit : null;
-		const unlockManual = () => {
-			if ( manual ) {
-				manualInFlight.delete( form );
-				form.submit = nativeSubmit;
-			}
-		};
-		if ( manual ) {
-			manualInFlight.add( form );
-			form.submit = () => {};
-		}
 		if ( form.dataset.confirm && ! await confirmed( form ) ) {
-			unlockManual();
 			return;
 		}
 
@@ -136,7 +118,6 @@
 				signal: controller.signal,
 			} );
 		} catch ( error ) {
-			unlockManual();
 			busy( button, false );
 			say(
 				form,
@@ -151,21 +132,15 @@
 		}
 
 		if ( ! response?.success ) {
-			unlockManual();
 			busy( button, false );
 			say( form, response?.message || response?.data?.message || smliserI18n.__( 'The request failed. Please try again.' ), 'error' );
 			return;
 		}
 
 		say( form, response.message || response.data?.message || smliserI18n.__( 'Done.' ), 'success' );
-		if ( manual ) {
-			manualInFlight.delete( form );
-			manualCompleted.add( form );
-			form.querySelectorAll( 'input, select, textarea, button' ).forEach( field => { field.disabled = true; } );
-		}
 
 		const handled = ! form.dispatchEvent( new CustomEvent( 'smliser:form-success', { bubbles: true, cancelable: true, detail: response } ) );
-		if ( handled || manual ) {
+		if ( handled ) {
 			return;
 		}
 

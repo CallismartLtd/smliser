@@ -51,7 +51,9 @@ final class LicenseDelivery {
 	 */
 	public function prepare( License $license ) : array|Exception {
 		try {
-			if ( ! Purchase::license_buyer_matches( $license ) ) {
+			$purchase = Purchase::get_by_license_id( (int) $license->get_id() );
+
+			if ( $purchase && 0 !== strcasecmp( trim( $purchase->get_buyer_email() ), trim( $license->get_licensee_email() ) ) ) {
 				return new Exception( 'license_delivery_mismatch', smliser__( 'The license delivery email does not match this purchase.' ), [ 'status' => 409 ] );
 			}
 		} catch ( DatabaseException $e ) {

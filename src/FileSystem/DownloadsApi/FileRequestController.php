@@ -24,8 +24,8 @@ use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\HostedApps\OwnerAppScope;
 use SmartLicenseServer\HostedApps\Storage\AppFile;
 use SmartLicenseServer\Monetization\License;
-use SmartLicenseServer\Monetization\PurchaseRequest;
-use SmartLicenseServer\Monetization\PurchaseRequestService;
+use SmartLicenseServer\Monetization\Purchase;
+use SmartLicenseServer\Monetization\Sales\Receipts;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\SecurityAwareTrait;
 use SmartLicenseServer\SettingsAPI\Settings;
@@ -40,7 +40,7 @@ class FileRequestController {
 	public function __construct(
 		protected AppsAnalytics $apps_analytics,
 		protected Settings $settings,
-		protected PurchaseRequestService $purchase_requests,
+		protected Receipts $receipts,
 		Guard $guard
 	) {
 		$this->guard = $guard;
@@ -491,19 +491,20 @@ class FileRequestController {
 				throw new FileRequestException( 401 );
 			}
 
-			if ( ! $principal->can( 'monetization.license.issue' ) ) {
+			// The reviewers of purchases: those who may issue licenses for every owner (as the purchase page).
+			if ( ! $principal->can( 'monetization.license.issue' ) || ! $principal->acts_for_every_owner() ) {
 				throw new FileRequestException( 403 );
 			}
 
-			$purchase = PurchaseRequest::get_by_id( (int) $request->get( 'request_id' ) );
-			$path     = $purchase ? $this->purchase_requests->get_receipt_path( $purchase ) : null;
+			$purchase = Purchase::get_by_id( (int) $request->get( 'purchase_id' ) );
+			$path     = $purchase ? $this->receipts->get_receipt_path( $purchase ) : null;
 
 			if ( null === $path ) {
 				throw new FileRequestException( 'file_not_found' );
 			}
 
-			// Named after the request; the stored name is random.
-			$name = sprintf( 'purchase-request-%d-receipt.%s', $purchase->get_id(), pathinfo( $path, PATHINFO_EXTENSION ) );
+			// Named after the purchase; the stored name is random.
+			$name = sprintf( 'purchase-%d-receipt.%s', $purchase->get_id(), pathinfo( $path, PATHINFO_EXTENSION ) );
 
 			return ( new FileResponse( $path, $request, [ 'name' => $name, 'content_type' => $purchase->get_receipt_mime() ] ) )
 				->set_header( 'Content-Disposition', sprintf( 'inline; filename="%s"', $name ) )
@@ -518,7 +519,7 @@ class FileRequestController {
 	}
 
 	/**
-	 * Serve one page image of a PDF receipt (PurchaseRequestService::render_receipt_pages()) to a reviewer.
+	 * Serve one page image of a PDF receipt (Receipts::render_receipt_pages()) to a reviewer.
 	 *
 	 * Same access as the receipt itself (get_purchase_receipt()).
 	 *
@@ -533,12 +534,13 @@ class FileRequestController {
 				throw new FileRequestException( 401 );
 			}
 
-			if ( ! $principal->can( 'monetization.license.issue' ) ) {
+			// The reviewers of purchases: those who may issue licenses for every owner (as the purchase page).
+			if ( ! $principal->can( 'monetization.license.issue' ) || ! $principal->acts_for_every_owner() ) {
 				throw new FileRequestException( 403 );
 			}
 
-			$purchase = PurchaseRequest::get_by_id( (int) $request->get( 'request_id' ) );
-			$pages    = $purchase ? $this->purchase_requests->get_receipt_pages( $purchase ) : [];
+			$purchase = Purchase::get_by_id( (int) $request->get( 'purchase_id' ) );
+			$pages    = $purchase ? $this->receipts->get_receipt_pages( $purchase ) : [];
 			$path     = $pages[ (int) $request->get( 'page' ) - 1 ] ?? null;
 
 			if ( null === $path ) {

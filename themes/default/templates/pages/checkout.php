@@ -1,36 +1,52 @@
 <?php
 /**
- * The themed checkout page shared by payment providers.
+ * The checkout: a tier's page, a purchase's page, or why neither can be shown.
+ *
+ * Every view:
+ * @var string $view          "checkout", "purchase" or "unavailable".
+ *
+ * "unavailable":
+ * @var string $message       Why there is nothing to buy or see.
+ *
+ * "checkout" and "purchase":
+ * @var string $app_name      The app being bought.
+ * @var array{id: int, name: string, term: string, max_sites: int, features: string[], prices: list<array{currency: string, formatted: string}>, recurring: bool, starts_at: ?DateTimeImmutable} $tier
+ *
+ * "checkout":
+ * @var bool   $free          Whether the tier is free.
+ * @var list<array{provider_id: string, name: string, currencies: string[], recurring: bool}> $onsite
+ * @var list<array{provider_id: string, name: string, price: string, url: string}>            $remote
+ * @var bool   $signed_in
+ * @var bool   $email_verified
+ * @var string $buyer_name
+ * @var string $buyer_email
+ * @var ?array{id: int, end_date: ?DateTimeImmutable} $renew The license being renewed.
+ * @var string $start_url
+ * @var string $claim_url
+ * @var string $login_url
+ * @var string $signup_url
+ *
+ * "purchase":
+ * @var array<string, mixed> $purchase     See CheckoutActions::purchase_page().
+ * @var array<string, string> $urls        pay, verify, receipt, cancel, checkout, licenses.
+ * @var string $instructions               How to pay a manual payment.
+ * @var string $accept                     Accepted receipt types.
+ * @var int    $max_bytes                  Largest receipt.
+ * @var ?array{license_document_url: string, app_download_url: string, account_signup_url: string, expires_at: string} $delivery
+ * @var ?DateTimeImmutable $license_end    The license's end date after a completed purchase.
  *
  * @author Callistus Nwachukwu
- * @var string   $unavailable   Why the checkout cannot start; empty when ready.
- * @var string   $app_name      The app being purchased.
- * @var string   $tier_name     The pricing tier.
- * @var string   $term          The license term.
- * @var int      $max_sites     Sites per license; -1 for unlimited.
- * @var string[] $features      Features included in the tier.
- * @var string   $price         The price buyers pay.
- * @var string   $buyer_name    The signed-in buyer's name; empty for a guest.
- * @var string   $buyer_email   The signed-in buyer's email; empty for a guest.
- * @var string   $provider_name The payment provider.
- * @var array    $provider_fields Provider-specific fields for the buyer form.
- * @var bool     $manual_payment Whether this provider needs a payment receipt.
- * @var string   $instructions  Manual-payment instructions.
- * @var string   $action        Manual-payment form URL.
- * @var string   $accept        Accepted receipt MIME types.
- * @var int      $max_bytes     Largest receipt in bytes.
- * @var string   $downloads_url The purchased app's downloads page.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
 
-if ( '' !== $unavailable ) {
+if ( 'unavailable' === $view ) {
 	$this->partial(
 		'status',
 		[
 			'tone'    => 'neutral',
 			'diagram' => 'missing',
 			'heading' => smliser__( 'Not available' ),
-			'message' => $unavailable,
+			'message' => $message,
 			'actions' => [
 				[ 'label' => smliser__( 'Browse the repository' ), 'url' => $this->urls()->repository_url()->url(), 'accent' => true ],
 				[ 'label' => smliser__( 'Return to home' ), 'url' => $this->url( '/' )->url() ],
@@ -40,228 +56,273 @@ if ( '' !== $unavailable ) {
 	return;
 }
 
+$date = static fn ( ?DateTimeImmutable $at ) : string => $at ? $at->format( 'Y-m-d' ) : '';
 ?>
-<div class="panel panel-wide">
-	<h1 class="panel-heading"><?php smliser_esc_html_e( 'Buy' ); ?> <?php echo escHtml( $app_name ); ?></h1>
-	<p class="panel-lead"><?php echo escHtml( $tier_name ); ?></p>
+<div class="panel panel-wide" data-smliser-checkout>
+	<h1 class="panel-heading">
+		<?php
+		/* translators: %s: app name. */
+		echo escHtml( sprintf( smliser__( 'Buy %s' ), $app_name ) );
+?>
+	</h1>
+	<p class="panel-lead"><?php echo escHtml( $tier['name'] ); ?></p>
 
-	<?php if ( empty( $manual_recovery_only ) ) : ?>
 	<dl class="purchase-summary">
-		<dt><?php smliser_esc_html_e( 'Price' ); ?></dt>
-		<dd><?php echo escHtml( $price ); ?></dd>
-		<dt><?php smliser_esc_html_e( 'License term' ); ?></dt>
-		<dd><?php echo escHtml( $term ); ?></dd>
-		<dt><?php smliser_esc_html_e( 'Sites' ); ?></dt>
-		<dd><?php echo escHtml( -1 === $max_sites ? smliser__( 'Unlimited' ) : (string) $max_sites ); ?></dd>
-		<?php if ( [] !== $features ) : ?>
+		<?php if ( 'checkout' === $view ) : ?>
+			<dt><?php smliser_esc_html_e( 'Price' ); ?></dt>
+			<dd>
+				<?php if ( $free ) : ?>
+					<?php smliser_esc_html_e( 'Free' ); ?>
+				<?php elseif ( [] !== $tier['prices'] ) : ?>
+					<?php echo escHtml( implode( ' / ', array_column( $tier['prices'], 'formatted' ) ) ); ?>
+				<?php else : ?>
+					<?php smliser_esc_html_e( 'Set by the store' ); ?>
+				<?php endif; ?>
+			</dd>
+		<?php else : ?>
+			<dt><?php smliser_esc_html_e( 'Price' ); ?></dt>
+			<dd><?php echo escHtml( (string) $purchase['price'] ); ?></dd>
+			<dt><?php smliser_esc_html_e( 'Status' ); ?></dt>
+			<dd data-smliser-purchase-status><?php echo escHtml( (string) $purchase['status_label'] ); ?></dd>
+			<dt><?php smliser_esc_html_e( 'Payment method' ); ?></dt>
+			<dd><?php echo escHtml( (string) $purchase['provider_name'] ); ?></dd>
+		<?php endif; ?>
+		<?php if ( '' !== $tier['term'] ) : ?>
+			<dt><?php smliser_esc_html_e( 'License term' ); ?></dt>
+			<dd>
+				<?php echo escHtml( $tier['term'] ); ?>
+				<?php if ( $tier['recurring'] ) : ?>
+					<?php smliser_esc_html_e( '(renews automatically)' ); ?>
+				<?php endif; ?>
+			</dd>
+		<?php endif; ?>
+		<?php if ( $tier['starts_at'] && $tier['starts_at'] > new DateTimeImmutable() ) : ?>
+			<dt><?php smliser_esc_html_e( 'License starts' ); ?></dt>
+			<dd><?php echo escHtml( $date( $tier['starts_at'] ) ); ?></dd>
+		<?php endif; ?>
+		<?php if ( 0 !== $tier['max_sites'] ) : ?>
+			<dt><?php smliser_esc_html_e( 'Sites' ); ?></dt>
+			<dd><?php echo escHtml( -1 === $tier['max_sites'] ? smliser__( 'Unlimited' ) : (string) $tier['max_sites'] ); ?></dd>
+		<?php endif; ?>
+		<?php if ( [] !== $tier['features'] ) : ?>
 			<dt><?php smliser_esc_html_e( 'Includes' ); ?></dt>
-			<dd><?php echo escHtml( implode( ', ', $features ) ); ?></dd>
+			<dd><?php echo escHtml( implode( ', ', $tier['features'] ) ); ?></dd>
 		<?php endif; ?>
 	</dl>
-	<?php endif; ?>
 
-	<?php if ( '' !== $provider_name ) : ?>
-		<p class="field-hint"><?php echo escHtml( $provider_name ); ?></p>
-	<?php endif; ?>
+	<?php if ( 'checkout' === $view ) : ?>
 
-	<?php if ( ! empty( $manual_recovery ) ) : ?>
-		<section class="record-message" data-smliser-manual-recovery>
-			<strong><?php smliser_esc_html_e( 'Request' ); ?> #<?php echo escHtml( (string) $manual_recovery['id'] ); ?></strong>
-			<p><?php smliser_esc_html_e( 'Status' ); ?>: <?php echo escHtml( $manual_recovery['status'] ); ?></p>
-			<p><?php smliser_esc_html_e( 'This status describes the request, not the payment. Contact the seller about any payment.' ); ?></p>
-			<?php if ( ! empty( $manual_recovery['withdraw_url'] ) ) : ?>
-				<form method="post" action="<?php echo escUrl( $manual_recovery['withdraw_url'] ); ?>" data-smliser-form data-confirm="<?php smliser_esc_attr_e( 'Withdraw this review request? This does not cancel or refund any payment.' ); ?>" data-confirm-label="<?php smliser_esc_attr_e( 'Withdraw request' ); ?>">
-					<input type="hidden" name="_token" value="<?php echo escAttr( $manual_recovery['withdraw_token'] ); ?>">
-					<input type="hidden" name="purchase_id" value="<?php echo escAttr( (string) $manual_recovery['id'] ); ?>">
-					<button type="submit" class="btn btn-small"><?php smliser_esc_html_e( 'Withdraw request' ); ?></button>
-					<p data-smliser-form-message hidden></p>
+		<?php if ( null !== $renew ) : ?>
+			<p class="notice">
+				<?php
+		echo escHtml( $renew['end_date']
+			/* translators: %s: the license's current end date. */
+			? sprintf( smliser__( 'This purchase renews your license. It now ends on %s.' ), $date( $renew['end_date'] ) )
+			: smliser__( 'This purchase renews your license.' ) );
+			?>
+			</p>
+		<?php endif; ?>
+
+		<?php if ( $free ) : ?>
+			<?php if ( ! $signed_in ) : ?>
+				<p><?php smliser_esc_html_e( 'Sign in or create an account to get this license.' ); ?></p>
+				<p class="smliser-choice-buttons">
+					<a class="btn btn-accent" href="<?php echo escUrl( $login_url ); ?>"><?php smliser_esc_html_e( 'Sign in' ); ?></a>
+					<a class="btn" href="<?php echo escUrl( $signup_url ); ?>"><?php smliser_esc_html_e( 'Create an account' ); ?></a>
+				</p>
+			<?php elseif ( ! $email_verified ) : ?>
+				<p class="notice"><?php smliser_esc_html_e( 'Verify your email address to get this license.' ); ?></p>
+			<?php else : ?>
+				<form method="post" action="<?php echo escUrl( $claim_url ); ?>" data-smliser-form>
+					<div class="notice" data-smliser-form-message hidden></div>
+					<button type="submit" class="btn btn-accent btn-block"><?php smliser_esc_html_e( 'Get it free' ); ?></button>
 				</form>
 			<?php endif; ?>
-		</section>
-		<?php if ( ! empty( $manual_recovery_blocked ) ) : ?>
-			<p><?php smliser_esc_html_e( 'An earlier purchase for this option is unresolved. Contact the seller before trying to pay again.' ); ?></p>
-			</div>
-			<?php return; ?>
-		<?php endif; ?>
-		<?php if ( ! empty( $manual_recovery_only ) ) : ?>
-			</div>
-			<?php return; ?>
-		<?php endif; ?>
-	<?php endif; ?>
-
-	<?php if ( ! empty( $start_url ) ) : ?>
-		<div data-checkout-recovery data-tier="<?php echo escAttr( (string) ( $recovery_tier ?? 0 ) ); ?>" data-token="<?php echo escAttr( $start_token ); ?>" data-error="<?php smliser_esc_attr_e( 'The checkout could not be started. Please contact us for help.' ); ?>"<?php if ( ! empty( $hosted_checkout_id ) ) : ?> data-hosted-id="<?php echo escAttr( $hosted_checkout_id ); ?>" data-hosted-url="<?php echo escUrl( $hosted_verify_url ); ?>" data-hosted-auto="<?php echo ! empty( $hosted_auto_verify ) ? '1' : '0'; ?>"<?php if ( ! empty( $hosted_verify_payload ) ) : ?> data-hosted-payload="<?php echo escAttr( (string) smliser_safe_json_encode( $hosted_verify_payload ) ); ?>"<?php endif; ?><?php endif; ?>>
-		<p data-checkout-recovery-status hidden></p>
-		<button type="button" class="btn btn-block" data-checkout-recovery-verify hidden><?php smliser_esc_html_e( 'Verify payment' ); ?></button>
-		<a class="btn btn-block" data-checkout-recovery-resume hidden><?php smliser_esc_html_e( 'Continue' ); ?></a>
-		<?php if ( ! empty( $checkout_blocked ) ) : ?>
-			<p><?php smliser_esc_html_e( 'An earlier purchase for this option is unresolved. Contact the seller before trying to pay again.' ); ?></p>
 		<?php else : ?>
-		<p><?php smliser_esc_html_e( 'Continue to payment. If you have an earlier payment in progress, contact the seller before trying again.' ); ?></p>
-		<form method="post" action="<?php echo escUrl( $start_url ); ?>" data-checkout-recovery-start>
-			<input type="hidden" name="_token" value="<?php echo escAttr( $start_token ); ?>">
-			<?php if ( ! empty( $collect_hosted_buyer ) ) : ?>
-				<label class="field">
-					<span class="field-label"><?php smliser_esc_html_e( 'Name on the license' ); ?></span>
-					<input type="text" name="buyer_name" autocomplete="name" maxlength="191" required>
-				</label>
-				<label class="field">
-					<span class="field-label"><?php smliser_esc_html_e( 'Email address' ); ?></span>
-					<input type="email" name="buyer_email" autocomplete="email" maxlength="254" required>
-					<span class="field-hint"><?php smliser_esc_html_e( 'The license is sent here.' ); ?></span>
-				</label>
-			<?php endif; ?>
-			<button type="submit" class="btn btn-accent btn-block"><?php smliser_esc_html_e( 'Continue' ); ?></button>
-		</form>
-		<?php endif; ?>
-		<section data-smliser-checkout-result data-title="<?php smliser_esc_attr_e( 'Purchase successful' ); ?>" data-downloads-url="<?php echo escUrl( $downloads_url ?? '' ); ?>" hidden>
-			<p><?php smliser_esc_html_e( 'Your purchase was successful. Your license details will be sent to your email address.' ); ?></p>
-			<p data-smliser-download-expiry hidden><?php smliser_esc_html_e( 'Download links expire on:' ); ?> <time></time></p>
-			<p data-smliser-create-account-message hidden><?php smliser_esc_html_e( 'Create an account to find this license in your dashboard. Verify this email address after signing up.' ); ?></p>
-			<p><a class="btn btn-block" data-smliser-create-account hidden><?php smliser_esc_html_e( 'Create my account' ); ?></a></p>
-			<div class="smliser-dialog-buttons smliser-choice-buttons" data-smliser-checkout-footer>
-				<a class="btn" data-smliser-license-document hidden><?php smliser_esc_html_e( 'Download license document' ); ?></a>
-				<a class="btn btn-accent" data-smliser-app-download hidden><?php smliser_esc_html_e( 'Download app' ); ?></a>
-			</div>
-		</section>
-		</div>
-		</div>
-		<?php return; ?>
-	<?php endif; ?>
 
-	<?php if ( $manual_payment ) : ?>
-		<h2 class="field-label"><?php smliser_esc_html_e( 'How to pay' ); ?></h2>
-		<div class="payment-instructions"><?php echo escHtml( $instructions ); ?></div>
-	<?php endif; ?>
+			<?php if ( [] !== $onsite ) : ?>
+				<form method="post" action="<?php echo escUrl( $start_url ); ?>" data-smliser-checkout-start>
+					<div class="notice" data-smliser-checkout-message role="status" aria-live="polite" hidden></div>
+					<?php if ( null !== $renew ) : ?>
+						<input type="hidden" name="renew" value="<?php echo escAttr( (string) $renew['id'] ); ?>">
+					<?php endif; ?>
 
-	<form
-		<?php if ( $manual_payment ) : ?>
-			method="post" action="<?php echo escUrl( $action ); ?>" enctype="multipart/form-data" data-smliser-form data-smliser-manual-checkout
-		<?php else : ?>
-			data-smliser-inline-checkout
-		<?php endif; ?>
-	>
-		<?php if ( $manual_payment ) : ?>
-			<div class="notice" data-smliser-form-message hidden></div>
-		<?php endif; ?>
-		<label class="field">
-			<span class="field-label"><?php smliser_esc_html_e( 'Name on the license' ); ?></span>
-			<input <?php if ( ! $manual_payment ) : ?>id="smliser-checkout-name"<?php endif; ?>
-				type="text" name="<?php echo escAttr( $manual_payment ? 'buyer_name' : 'licensee_name' ); ?>"
-				autocomplete="name" value="<?php echo escAttr( $buyer_name ); ?>" required>
-		</label>
-		<label class="field">
-			<span class="field-label"><?php smliser_esc_html_e( 'Email address' ); ?></span>
-			<input <?php if ( ! $manual_payment ) : ?>id="smliser-checkout-email"<?php endif; ?>
-				type="email" name="<?php echo escAttr( $manual_payment ? 'buyer_email' : 'licensee_email' ); ?>"
-				autocomplete="email" required value="<?php echo escAttr( $buyer_email ); ?>">
-			<span class="field-hint"><?php smliser_esc_html_e( 'The license is sent here.' ); ?></span>
-		</label>
-		<?php foreach ( $provider_fields as $field ) :
-			if ( ! is_array( $field ) ) {
-				continue;
-			}
+					<?php if ( ! $signed_in ) : ?>
+						<label class="field">
+							<span class="field-label"><?php smliser_esc_html_e( 'Name on the license' ); ?></span>
+							<input type="text" name="buyer_name" autocomplete="name" maxlength="191" required>
+						</label>
+						<label class="field">
+							<span class="field-label"><?php smliser_esc_html_e( 'Email address' ); ?></span>
+							<input type="email" name="buyer_email" autocomplete="email" maxlength="254" required>
+							<span class="field-hint"><?php smliser_esc_html_e( 'The license is sent here.' ); ?></span>
+						</label>
+						<p class="field-hint">
+							<a href="<?php echo escUrl( $login_url ); ?>"><?php smliser_esc_html_e( 'Have an account? Sign in to find the license in your dashboard.' ); ?></a>
+						</p>
+					<?php else : ?>
+						<p class="field-hint">
+							<?php
+						/* translators: 1: buyer name, 2: buyer email. */
+						echo escHtml( sprintf( smliser__( 'The license is issued to %1$s (%2$s).' ), $buyer_name, $buyer_email ) );
+						?>
+						</p>
+					<?php endif; ?>
 
-			$field_id = $field['id'] ?? '';
-			$type     = $field['type'] ?? 'text';
-			$label    = $field['label'] ?? '';
+					<?php if ( count( $tier['prices'] ) > 1 ) : ?>
+						<label class="field">
+							<span class="field-label"><?php smliser_esc_html_e( 'Currency' ); ?></span>
+							<select name="currency" required>
+								<?php foreach ( $tier['prices'] as $price ) : ?>
+									<option value="<?php echo escAttr( $price['currency'] ); ?>"><?php echo escHtml( $price['formatted'] ); ?></option>
+								<?php endforeach; ?>
+							</select>
+						</label>
+					<?php elseif ( [] !== $tier['prices'] ) : ?>
+						<input type="hidden" name="currency" value="<?php echo escAttr( $tier['prices'][0]['currency'] ); ?>">
+					<?php endif; ?>
 
-			if (
-				! is_string( $field_id ) ||
-				1 !== preg_match( '/^[a-z][a-z0-9_-]*$/', $field_id ) ||
-				! is_string( $type ) ||
-				! in_array( $type, [ 'text', 'email', 'number', 'url', 'textarea', 'select', 'checkbox' ], true ) ||
-				! is_string( $label ) ||
-				'' === trim( $label )
-			) {
-				continue;
-			}
-
-			$name        = sprintf( 'provider_fields[%s]', $field_id );
-			$input_id    = sprintf( 'smliser-provider-field-%s', $field_id );
-			$value       = is_scalar( $field['value'] ?? null ) ? (string) $field['value'] : '';
-			$placeholder = is_string( $field['placeholder'] ?? null ) ? $field['placeholder'] : '';
-			$description = is_string( $field['description'] ?? null ) ? $field['description'] : '';
-			$required    = ! empty( $field['required'] );
-			?>
-			<label class="field" for="<?php echo escAttr( $input_id ); ?>">
-				<span class="field-label"><?php echo escHtml( $label ); ?></span>
-				<?php if ( 'textarea' === $type ) : ?>
-					<textarea id="<?php echo escAttr( $input_id ); ?>" name="<?php echo escAttr( $name ); ?>" rows="3"
-						<?php if ( '' !== $placeholder ) : ?>placeholder="<?php echo escAttr( $placeholder ); ?>"<?php endif; ?>
-						<?php if ( $required ) : ?>required<?php endif; ?>><?php echo escHtml( $value ); ?></textarea>
-				<?php elseif ( 'select' === $type ) : ?>
-					<select id="<?php echo escAttr( $input_id ); ?>" name="<?php echo escAttr( $name ); ?>" <?php if ( $required ) : ?>required<?php endif; ?>>
-						<?php foreach ( (array) ( $field['options'] ?? [] ) as $option_value => $option_label ) :
-							if ( ! is_scalar( $option_value ) || ! is_string( $option_label ) ) {
-								continue;
-							}
-							?>
-							<option value="<?php echo escAttr( (string) $option_value ); ?>" <?php if ( $value === (string) $option_value ) : ?>selected<?php endif; ?>>
-								<?php echo escHtml( $option_label ); ?>
-							</option>
+					<fieldset class="field">
+						<legend class="field-label"><?php smliser_esc_html_e( 'Pay with' ); ?></legend>
+						<?php foreach ( $onsite as $index => $option ) : ?>
+							<label class="choice" data-currencies="<?php echo escAttr( implode( ',', $option['currencies'] ) ); ?>">
+								<input type="radio" name="provider_id" value="<?php echo escAttr( $option['provider_id'] ); ?>" <?php echo 0 === $index ? 'checked' : ''; ?> required>
+								<span><?php echo escHtml( $option['name'] ); ?></span>
+							</label>
 						<?php endforeach; ?>
-					</select>
-				<?php elseif ( 'checkbox' === $type ) : ?>
-					<input id="<?php echo escAttr( $input_id ); ?>" type="checkbox" name="<?php echo escAttr( $name ); ?>"
-						value="<?php echo escAttr( '' !== $value ? $value : '1' ); ?>"
-						<?php if ( ! empty( $field['checked'] ) ) : ?>checked<?php endif; ?>
-						<?php if ( $required ) : ?>required<?php endif; ?>>
-				<?php else : ?>
-					<input id="<?php echo escAttr( $input_id ); ?>" type="<?php echo escAttr( $type ); ?>"
-						name="<?php echo escAttr( $name ); ?>" value="<?php echo escAttr( $value ); ?>"
-						<?php if ( '' !== $placeholder ) : ?>placeholder="<?php echo escAttr( $placeholder ); ?>"<?php endif; ?>
-						<?php if ( $required ) : ?>required<?php endif; ?>>
-				<?php endif; ?>
-				<?php if ( '' !== $description ) : ?>
-					<span class="field-hint"><?php echo escHtml( $description ); ?></span>
-				<?php endif; ?>
-			</label>
-		<?php endforeach; ?>
-		<?php if ( $manual_payment ) : ?>
-			<label class="field">
-				<span class="field-label"><?php smliser_esc_html_e( 'Payment reference (optional)' ); ?></span>
-				<input type="text" name="payment_reference" maxlength="255">
-			</label>
-			<div class="field">
-				<span class="field-label" id="receipt-label"><?php smliser_esc_html_e( 'Payment receipt' ); ?></span>
-				<input type="file" name="receipt" accept="<?php echo escAttr( $accept ); ?>" required aria-labelledby="receipt-label"
-					data-smliser-uploader data-max-size="<?php echo escAttr( (string) $max_bytes ); ?>" data-label="<?php smliser_esc_attr_e( 'Drop your receipt here or click to choose' ); ?>">
-			</div>
-			<label class="field">
-				<span class="field-label"><?php smliser_esc_html_e( 'Note (optional)' ); ?></span>
-				<textarea name="note" rows="3"></textarea>
-			</label>
-			<button type="submit" class="btn btn-accent btn-block"><?php smliser_esc_html_e( 'Send for review' ); ?></button>
-		<?php else : ?>
-			<p
-				data-smliser-checkout-status
-				data-verifying-message="<?php smliser_esc_attr_e( 'Checking the payment status with the provider...' ); ?>"
-				data-verifying-title="<?php smliser_esc_attr_e( 'Verify payment' ); ?>"
-				class="notice"
-				role="status"
-				aria-live="polite"
-				hidden
-			></p>
-			<button type="button" class="btn btn-block" data-smliser-checkout-verify hidden><?php smliser_esc_html_e( 'Retry verification' ); ?></button>
-			<button type="submit" class="btn btn-accent btn-block"><?php smliser_esc_html_e( 'Continue' ); ?></button>
-		<?php endif; ?>
-	</form>
+					</fieldset>
 
-	<?php if ( $manual_payment ) : ?>
-	<section data-smliser-manual-result data-title="<?php smliser_esc_attr_e( 'Purchase request received' ); ?>" data-downloads-url="<?php echo escUrl( $downloads_url ); ?>" hidden>
-		<p data-smliser-manual-message></p>
-	</section>
-	<?php else : ?>
-	<section data-smliser-checkout-result data-title="<?php smliser_esc_attr_e( 'Purchase successful' ); ?>" data-downloads-url="<?php echo escUrl( $downloads_url ); ?>" hidden>
-		<p><?php smliser_esc_html_e( 'Your purchase was successful. Your license details will be sent to your email address.' ); ?></p>
-		<p data-smliser-download-expiry hidden><?php smliser_esc_html_e( 'Download links expire on:' ); ?> <time></time></p>
-		<p data-smliser-create-account-message hidden><?php smliser_esc_html_e( 'Create an account to find this license in your dashboard. Verify this email address after signing up.' ); ?></p>
-		<p><a class="btn btn-block" data-smliser-create-account hidden><?php smliser_esc_html_e( 'Create my account' ); ?></a></p>
-		<div class="smliser-dialog-buttons smliser-choice-buttons" data-smliser-checkout-footer>
-			<a class="btn" data-smliser-license-document hidden><?php smliser_esc_html_e( 'Download license document' ); ?></a>
-			<a class="btn btn-accent" data-smliser-app-download hidden><?php smliser_esc_html_e( 'Download app' ); ?></a>
-		</div>
-	</section>
+					<button type="submit" class="btn btn-accent btn-block"><?php smliser_esc_html_e( 'Continue to payment' ); ?></button>
+				</form>
+			<?php endif; ?>
+
+			<?php if ( [] !== $remote ) : ?>
+				<section class="record-message">
+					<h2 class="field-label"><?php echo escHtml( [] !== $onsite ? smliser__( 'Or buy from a store' ) : smliser__( 'Buy from a store' ) ); ?></h2>
+					<ul class="plain-list">
+						<?php foreach ( $remote as $store ) : ?>
+							<li>
+								<a class="btn btn-block" href="<?php echo escUrl( $store['url'] ); ?>" rel="noopener" target="_blank">
+									<?php echo escHtml( '' !== $store['price'] ? sprintf( '%s: %s', $store['name'], $store['price'] ) : $store['name'] ); ?>
+								</a>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+					<p class="field-hint"><?php smliser_esc_html_e( 'The store sells the license at its own price and sends it to you.' ); ?></p>
+				</section>
+			<?php endif; ?>
+		<?php endif; ?>
+
+	<?php else : /* purchase */ ?>
+
+		<?php if ( 'completed' === $purchase['status'] ) : ?>
+			<section class="record-message">
+				<?php if ( $purchase['renewal'] ) : ?>
+					<p>
+						<?php
+						echo escHtml( $license_end
+						/* translators: %s: the license's new end date. */
+						? sprintf( smliser__( 'Your license was renewed. It now ends on %s.' ), $date( $license_end ) )
+						: smliser__( 'Your license was renewed.' ) );
+					?>
+					</p>
+				<?php else : ?>
+					<p><?php smliser_esc_html_e( 'Your purchase was successful. Your license details were sent to your email address.' ); ?></p>
+				<?php endif; ?>
+				<?php if ( $delivery ) : ?>
+					<?php if ( '' !== $delivery['expires_at'] ) : ?>
+						<p class="field-hint">
+							<?php
+						/* translators: %s: date and time the download links expire. */
+						echo escHtml( sprintf( smliser__( 'Download links expire on %s.' ), $delivery['expires_at'] ) );
+						?>
+						</p>
+					<?php endif; ?>
+					<p class="smliser-choice-buttons">
+						<a class="btn" href="<?php echo escUrl( $delivery['license_document_url'] ); ?>"><?php smliser_esc_html_e( 'Download license document' ); ?></a>
+						<?php if ( '' !== $delivery['app_download_url'] ) : ?>
+							<a class="btn btn-accent" href="<?php echo escUrl( $delivery['app_download_url'] ); ?>"><?php smliser_esc_html_e( 'Download app' ); ?></a>
+						<?php endif; ?>
+					</p>
+					<?php if ( '' !== $delivery['account_signup_url'] ) : ?>
+						<p>
+							<?php smliser_esc_html_e( 'Create an account to find this license in your dashboard. Verify this email address after signing up.' ); ?>
+							<a href="<?php echo escUrl( $delivery['account_signup_url'] ); ?>"><?php smliser_esc_html_e( 'Create my account' ); ?></a>
+						</p>
+					<?php endif; ?>
+				<?php endif; ?>
+				<?php if ( ! empty( $signed_in ) ) : ?>
+					<p><a href="<?php echo escUrl( $urls['licenses'] ); ?>"><?php smliser_esc_html_e( 'Go to my licenses' ); ?></a></p>
+				<?php endif; ?>
+			</section>
+
+		<?php elseif ( 'started' === $purchase['status'] && $purchase['manual'] ) : ?>
+			<h2 class="field-label"><?php smliser_esc_html_e( 'How to pay' ); ?></h2>
+			<div class="payment-instructions"><?php echo nl2br( escHtml( $instructions ) ); ?></div>
+
+			<form method="post" action="<?php echo escUrl( $urls['receipt'] ); ?>" enctype="multipart/form-data" data-smliser-form>
+				<div class="notice" data-smliser-form-message hidden></div>
+				<label class="field">
+					<span class="field-label"><?php smliser_esc_html_e( 'Payment reference (optional)' ); ?></span>
+					<input type="text" name="payment_reference" maxlength="255">
+				</label>
+				<div class="field">
+					<span class="field-label" id="receipt-label"><?php smliser_esc_html_e( 'Payment receipt' ); ?></span>
+					<input type="file" name="receipt" accept="<?php echo escAttr( $accept ); ?>" required aria-labelledby="receipt-label"
+						data-smliser-uploader data-max-size="<?php echo escAttr( (string) $max_bytes ); ?>" data-label="<?php smliser_esc_attr_e( 'Drop your receipt here or click to choose' ); ?>">
+				</div>
+				<label class="field">
+					<span class="field-label"><?php smliser_esc_html_e( 'Note (optional)' ); ?></span>
+					<textarea name="note" rows="3" maxlength="2000"></textarea>
+				</label>
+				<button type="submit" class="btn btn-accent btn-block"><?php smliser_esc_html_e( 'Send for review' ); ?></button>
+			</form>
+
+		<?php elseif ( $purchase['awaits_review'] ) : ?>
+			<p class="notice"><?php smliser_esc_html_e( 'Your receipt is waiting for review. We will email you once it is decided.' ); ?></p>
+
+		<?php elseif ( 'started' === $purchase['status'] ) : ?>
+			<p><?php smliser_esc_html_e( 'Your payment was not completed yet. Continue to payment, or check again if you already paid.' ); ?></p>
+			<button type="button" class="btn btn-accent btn-block" data-smliser-checkout-pay data-url="<?php echo escUrl( $urls['pay'] ); ?>"><?php smliser_esc_html_e( 'Continue to payment' ); ?></button>
+
+		<?php elseif ( 'pending' === $purchase['status'] ) : ?>
+			<p class="notice"><?php smliser_esc_html_e( 'Your payment is still being processed. We will email your license once it is confirmed.' ); ?></p>
+
+		<?php elseif ( 'rejected' === $purchase['status'] ) : ?>
+			<p class="notice"><?php smliser_esc_html_e( 'The payment for this purchase was not accepted.' ); ?></p>
+			<?php if ( '' !== $purchase['review_note'] ) : ?>
+				<blockquote><?php echo nl2br( escHtml( (string) $purchase['review_note'] ) ); ?></blockquote>
+			<?php endif; ?>
+
+		<?php elseif ( 'failed' === $purchase['status'] ) : ?>
+			<p class="notice"><?php smliser_esc_html_e( 'The payment did not go through.' ); ?></p>
+
+		<?php elseif ( 'refunded' === $purchase['status'] ) : ?>
+			<p class="notice"><?php smliser_esc_html_e( 'This purchase was refunded and its license was revoked.' ); ?></p>
+
+		<?php else : ?>
+			<p class="notice"><?php smliser_esc_html_e( 'This purchase was cancelled.' ); ?></p>
+		<?php endif; ?>
+
+		<?php if ( $purchase['checkable'] ) : ?>
+			<div data-smliser-checkout-verify data-url="<?php echo escUrl( $urls['verify'] ); ?>" data-auto="<?php echo in_array( $purchase['status'], [ 'started', 'pending' ], true ) ? '1' : '0'; ?>">
+				<p class="notice" data-smliser-checkout-message role="status" aria-live="polite" hidden></p>
+				<button type="button" class="btn btn-block"><?php smliser_esc_html_e( 'Check payment' ); ?></button>
+			</div>
+		<?php endif; ?>
+
+		<?php if ( $purchase['cancellable'] ) : ?>
+			<form method="post" action="<?php echo escUrl( $urls['cancel'] ); ?>" data-smliser-form
+				data-confirm="<?php smliser_esc_attr_e( 'Cancel this purchase? This does not cancel or refund any payment you made.' ); ?>"
+				data-confirm-label="<?php smliser_esc_attr_e( 'Cancel purchase' ); ?>" data-confirm-danger>
+				<div class="notice" data-smliser-form-message hidden></div>
+				<button type="submit" class="btn btn-small"><?php smliser_esc_html_e( 'Cancel purchase' ); ?></button>
+			</form>
+		<?php endif; ?>
+
+		<?php if ( in_array( $purchase['status'], [ 'failed', 'cancelled', 'rejected' ], true ) ) : ?>
+			<p><a class="btn btn-block" href="<?php echo escUrl( $urls['checkout'] ); ?>"><?php smliser_esc_html_e( 'Start a new purchase' ); ?></a></p>
+		<?php endif; ?>
+
 	<?php endif; ?>
 </div>

@@ -17,11 +17,9 @@ use SmartLicenseServer\Email\Templates\Licenses\LicenseExpiryReminderEmail;
 use SmartLicenseServer\Email\Templates\Licenses\LicenseIssuedEmail;
 use SmartLicenseServer\Email\Templates\Licenses\LicenseRenewedEmail;
 use SmartLicenseServer\Email\Templates\Licenses\LicenseSuspendedEmail;
-use SmartLicenseServer\Email\Templates\Purchases\PurchaseRequestApprovedEmail;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\Monetization\License;
-use SmartLicenseServer\Monetization\PurchaseRequest;
 use SmartLicenseServer\SettingsAPI\Providers\SettingsStorageInterface;
 use SmartLicenseServer\SettingsAPI\Settings;
 
@@ -87,7 +85,7 @@ final class LicenseIssuedEmailTest extends TestCase {
 		}
 	}
 
-	public function test_sale_and_approval_messages_keep_delivery_without_credentials_in_bodies() : void {
+	public function test_sale_messages_keep_delivery_without_credentials_in_bodies() : void {
 		$license = ( new class extends License {
 			public function is_issued() : bool {
 				return false;
@@ -105,7 +103,6 @@ final class LicenseIssuedEmailTest extends TestCase {
 			'app_download_url'     => 'https://example.test/premium.zip',
 			'account_signup_url'   => 'https://example.test/signup',
 		];
-		$request = PurchaseRequest::from_array( [ 'id' => 42, 'buyer_name' => 'Ada Buyer', 'review_note' => 'Thank you' ] );
 		$sale = new class( $license, 'buyer@example.test', $delivery ) extends LicenseIssuedEmail {
 			public ?string $custom = null;
 			public function is_enabled() : bool {
@@ -115,17 +112,7 @@ final class LicenseIssuedEmailTest extends TestCase {
 				return $this->custom;
 			}
 		};
-		$approval = new class( $request, 'buyer@example.test', 'Example product', $license, $delivery['account_signup_url'], $delivery ) extends PurchaseRequestApprovedEmail {
-			public ?string $custom = null;
-			public function is_enabled() : bool {
-				return true;
-			}
-			protected function resolve_custom_template() : ?string {
-				return $this->custom;
-			}
-		};
-
-		foreach ( [ $sale, $approval ] as $email ) {
+		foreach ( [ $sale ] as $email ) {
 			$message = $email->to_message();
 			$this->assertNotNull( $message );
 			$blocks = json_encode( $email->get_blocks(), JSON_THROW_ON_ERROR );
@@ -161,10 +148,8 @@ final class LicenseIssuedEmailTest extends TestCase {
 			'mime' => 'text/plain',
 		] ];
 		$sale_class = $sale::class;
-		$approval_class = $approval::class;
 		$sale = new $sale_class( $license, 'buyer@example.test', [ 'attachments' => $attachments ] );
-		$approval = new $approval_class( $request, 'buyer@example.test', 'Example product', $license, '', [ 'attachments' => $attachments ] );
-		foreach ( [ $sale, $approval ] as $email ) {
+		foreach ( [ $sale ] as $email ) {
 			$message = $email->to_message();
 			$this->assertNotNull( $message );
 			$this->assertSame( $attachments, $message->get( 'attachments' ) );

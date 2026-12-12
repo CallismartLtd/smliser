@@ -14,7 +14,21 @@ use SmartLicenseServer\Schema\DatabaseSchemaInterface;
 use SmartLicenseServer\Schema\TableName;
 
 /**
- * A common checkout and sale record for every monetization provider.
+ * One row per on-site checkout: one buyer buying one tier through one
+ * provider (Monetization\Purchase).
+ *
+ * The quote (`amount_minor`, `currency`, `recurring`) and the license
+ * template (`terms`, JSON) are saved when the checkout starts.
+ * `provider_reference` is the provider's ID of the payment (unique per
+ * provider), `subscription_reference` its ID of the subscription, for
+ * recurring purchases. `payment_reference`, `note` and `receipt_*` are what
+ * a buyer paying by manual payment sends for review. `renews_license_id` is
+ * the license a renewal checkout extends; `license_id` the license a
+ * purchase issued. `browser_hash` binds a guest's purchase to the browser
+ * that started it.
+ *
+ * `legacy_request_id`, `purchase_method` and `create_account` are kept from
+ * the purchase requests migrated in 0.2.11; new purchases leave them empty.
  */
 final class PurchasesSchema implements DatabaseSchemaInterface {
 
@@ -60,6 +74,11 @@ final class PurchasesSchema implements DatabaseSchemaInterface {
 			Column::make( 'reviewed_by' )->type( ColumnType::BIG_INT )->unsigned(),
 			Column::make( 'reviewed_at' )->type( ColumnType::DATETIME ),
 			Column::make( 'license_id' )->type( ColumnType::BIG_INT )->unsigned(),
+			Column::make( 'subscription_reference' )->type( ColumnType::VARCHAR )->size( 191 ),
+			Column::make( 'recurring' )->type( ColumnType::BOOLEAN )->default( 0 )->required(),
+			Column::make( 'renews_license_id' )->type( ColumnType::BIG_INT )->unsigned(),
+			Column::make( 'terms' )->type( ColumnType::TEXT ),
+			Column::make( 'browser_hash' )->type( ColumnType::VARCHAR )->size( 64 ),
 			Column::make( 'created_at' )->type( ColumnType::DATETIME )->required(),
 			Column::make( 'updated_at' )->type( ColumnType::DATETIME )->required(),
 		];
@@ -78,6 +97,8 @@ final class PurchasesSchema implements DatabaseSchemaInterface {
 			Constraint::index( "{$prefix}user_id_index" )->on( 'user_id' ),
 			Constraint::index( "{$prefix}app_status_index" )->on( 'app_id', 'status' ),
 			Constraint::index( "{$prefix}tier_id_index" )->on( 'tier_id' ),
+			Constraint::index( "{$prefix}subscription_index" )->on( 'provider_id', 'subscription_reference' ),
+			Constraint::index( "{$prefix}renews_license_index" )->on( 'renews_license_id' ),
 		];
 	}
 }

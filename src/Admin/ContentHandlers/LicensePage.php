@@ -23,16 +23,11 @@ use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\Monetization;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
-use SmartLicenseServer\Monetization\Providers\AdminPurchaseAttestationInterface;
-use SmartLicenseServer\Monetization\Providers\AdminPurchaseVerificationInterface;
-use SmartLicenseServer\Monetization\Providers\InlineCheckoutProviderInterface;
-use SmartLicenseServer\Monetization\Providers\RecoverableHostedCheckoutProviderInterface;
-use SmartLicenseServer\Monetization\PurchaseDeletion;
 use SmartLicenseServer\Monetization\Purchase;
-use SmartLicenseServer\Monetization\PurchaseRequest;
 use SmartLicenseServer\Monetization\PurchaseEvent;
-use SmartLicenseServer\Monetization\PurchaseRequestNote;
-use SmartLicenseServer\Monetization\PurchaseRequestService;
+use SmartLicenseServer\Monetization\Providers\ManualPaymentProvider;
+use SmartLicenseServer\Monetization\Providers\OnsiteProviderInterface;
+use SmartLicenseServer\Monetization\Sales\Receipts;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateLocator;
 use SmartLicenseServer\Utils\Format;
@@ -50,12 +45,12 @@ class LicensePage implements AdminPageInterface {
 		protected RepositoryAnalytics $repository_analytics,
 		protected URLManager $urlmanager,
 		protected Settings $settings,
-		protected PurchaseRequestService $purchase_requests,
+		protected Receipts $receipts,
 		protected AssetsManager $assets_manager,
 		protected FileSystem $fs,
 		protected Guard $guard
 	) {
-		// The purchase request review page: its forms post through page-forms.js; purchase-review.js shows receipts.
+		// The purchase page: its forms post through page-forms.js; purchase-review.js shows receipts.
 		$this->assets_manager->set_script_category( View::FORMS_SCRIPT, AssetsManager::CATEGORY_ADMIN_DASHBOARD );
 		$this->assets_manager->set_script_category( 'purchase-review', AssetsManager::CATEGORY_ADMIN_DASHBOARD );
 	}
@@ -279,71 +274,61 @@ class LicensePage implements AdminPageInterface {
 	}
 
 	/**
-	 * Purchase requests: buyers' receipts for tiers sold by manual payment.
-	 *
-	 * All requests are listed by default, newest first; ?status= shows one
-	 * status. The reviewer opens one to check the receipt.
+	 * The purchases: every checkout buyers started, newest first, filtered by
+	 * status. "Awaiting review" lists manual payments with a receipt.
 	 *
 	 * @param Request $request
 	 */
-	public function purchase_requests_page( Request $request ) : void {
-		$method = (string) $request->get( 'method', 'all' );
-		$method = in_array( $method, [ 'manual', 'provider', 'all' ], true ) ? $method : 'all';
-		$data   = PurchaseRequest::get_all( (int) $request->get( 'paged', 1 ), (int) $request->get( 'limit', 20 ), '', $method );
+	public function purchases_page( Request $request ) : void {
+		$status   = (string) $request->get( 'status', '' );
+		$status   = in_array( $status, Purchase::get_statuses(), true ) ? $status : '';
+		$app_ids  = $this->owned_app_ids();
+		$data     = Purchase::get_all( max( 1, (int) $request->get( 'paged', 1 ) ), max( 1, min( 100, (int) $request->get( 'limit', 20 ) ) ), $status, $app_ids );
 
-		$purchase_requests = $data['items'];
-		$pagination        = $data['pagination'];
-		$method_counts     = PurchaseRequest::count_by_method();
-		$delete_url        = $this->urlmanager->admin_url( 'admin/json/purchase-request-delete' )->url();
-		$bulk_url          = $this->urlmanager->admin_url( 'admin/json/purchase-request-bulk' )->url();
-		$status_url        = $this->urlmanager->admin_url( 'admin/json/purchase-request-status' )->url();
-		$principal         = $this->guard->get_principal();
-		$can_reconcile     = $principal?->acts_for_every_owner()
-			&& AdminAreas::allows( $principal, 'admin.licenses' )
-			&& AdminAreas::allows( $principal, 'monetization.license.issue' );
-		$guard_page        = max( 1, min( 100000, (int) $request->get( 'guard_page', 1 ) ) );
-		$show_retry_guards = $can_reconcile && '1' === (string) $request->get( 'retry_blocks', '' );
-		$retry_guards      = $show_retry_guards ? PurchaseDeletion::retry_guards( $guard_page, 20 ) : [ 'items' => [], 'has_more' => false ];
-		$reconcile_url     = $this->urlmanager->admin_url( 'admin/json/purchase-request-reconcile-retry' )->url();
-		$page_handler      = $this;
-		$urlmanager        = $this->urlmanager;
-		$vars              = compact( 'request', 'method', 'purchase_requests', 'pagination', 'method_counts', 'delete_url', 'bulk_url', 'status_url', 'page_handler', 'urlmanager', 'can_reconcile', 'show_retry_guards', 'guard_page', 'retry_guards', 'reconcile_url' );
+		$purchases     = $data['items'];
+		$pagination    = $data['pagination'];
+		$status_counts = null === $app_ids ? Purchase::count_by_status() : array_fill_keys( Purchase::get_statuses(), 0 );
+		$awaiting      = null === $app_ids ? Purchase::count_awaiting_review() : 0;
+		$delete_url    = $this->urlmanager->admin_url( 'admin/json/purchase-delete' )->url();
+		$page_handler  = $this;
+		$urlmanager    = $this->urlmanager;
+		$vars          = compact( 'request', 'status', 'purchases', 'pagination', 'status_counts', 'awaiting', 'delete_url', 'page_handler', 'urlmanager' );
 
-		$this->locator->render( 'admin.contents.license.purchase-requests', $vars );
+		$this->locator->render( 'admin.contents.license.purchases', $vars );
 	}
 
 	/**
-	 * One purchase request, with its receipt.
+	 * One purchase: what was bought, its payment, receipt, history and the reviewer's actions.
 	 *
 	 * @param Request $request
 	 */
-	public function purchase_request_page( Request $request ) : void {
-		$request_id = (int) $request->get( 'id', 0 );
-		$purchase   = PurchaseRequest::get_by_id( $request_id );
-		$provider_purchase = $purchase && 'provider' === $purchase->get_purchase_method()
-			? Purchase::get_by_id( $request_id )
-			: null;
-		$tier       = $purchase?->get_tier();
-		$app        = $tier ? Monetization::get_by_id( $tier->get_monetization_id() )?->get_app() : null;
-		$receipt    = $purchase ? $this->purchase_requests->get_receipt_path( $purchase ) : null;
+	public function purchase_page( Request $request ) : void {
+		$purchase_id = (int) $request->get( 'id', 0 );
+		$purchase    = Purchase::get_by_id( $purchase_id );
+		$tier        = $purchase?->get_tier();
+		$app         = $tier ? Monetization::get_by_id( $tier->get_monetization_id() )?->get_app() : null;
 
-		$receipt_url   = null !== $receipt ? $this->urlmanager->admin_downloads_url( sprintf( 'purchase-receipt-%d', $request_id ) )->url() : '';
+		// Purchases are every owner's records: reviewers who act for every owner only (fail closed).
+		if ( ! $this->guard->get_principal()?->acts_for_every_owner() ) {
+			$purchase = null;
+		}
+
+		$receipt       = $purchase ? $this->receipts->get_receipt_path( $purchase ) : null;
+		$receipt_url   = null !== $receipt ? $this->urlmanager->admin_downloads_url( sprintf( 'purchase-receipt-%d', $purchase_id ) )->url() : '';
 		$receipt_size  = null !== $receipt ? (int) $this->fs->filesize( $receipt ) : 0;
-		$page_count    = $purchase ? count( $this->purchase_requests->get_receipt_pages( $purchase ) ) : 0;
+		$page_count    = $purchase ? count( $this->receipts->get_receipt_pages( $purchase ) ) : 0;
 		$receipt_pages = array_map(
-			fn ( int $page ) : string => $this->urlmanager->admin_downloads_url( sprintf( 'purchase-receipt-%d/page-%d', $request_id, $page ) )->url(),
+			fn ( int $page ) : string => $this->urlmanager->admin_downloads_url( sprintf( 'purchase-receipt-%d/page-%d', $purchase_id, $page ) )->url(),
 			$page_count ? range( 1, $page_count ) : []
 		);
 
-		$notes = $purchase ? PurchaseRequestNote::get_for_request( $purchase->get_id() ) : [];
 		$events = $purchase ? PurchaseEvent::get_for_purchase( $purchase->get_id() ) : [];
 
-		// When a decided request's receipt is deleted (CleanPurchaseReceiptsJob); 0 keeps it.
+		// When a decided purchase's receipt is deleted (CleanPurchaseReceiptsJob); 0 keeps it.
 		$receipt_retention = max( 0, (int) $this->settings->get( Settings::RECEIPT_RETENTION_DAYS, CleanPurchaseReceiptsJob::DEFAULT_RETENTION_DAYS ) );
 
-		// Reviewers' names, for the notes and the decision.
+		// Reviewers' names, for the history and the decision.
 		$author_ids = array_unique( array_filter( array_merge(
-			array_map( static fn ( PurchaseRequestNote $note ) : int => $note->get_author_id(), $notes ),
 			array_map( static fn ( PurchaseEvent $event ) : int => $event->get_author_id(), $events ),
 			[ (int) $purchase?->get_reviewed_by() ]
 		) ) );
@@ -353,46 +338,40 @@ class LicensePage implements AdminPageInterface {
 			$authors[ $author_id ] = (string) User::get_by_id( $author_id )?->get_display_name() ?: sprintf( 'User #%d', $author_id );
 		}
 
-		// The review forms post to PurchaseReview through page-forms.js.
-		$provider = $purchase && 'provider' === $purchase->get_purchase_method()
-			? MonetizationRegistry::instance()->get_provider( $purchase->get_provider_id() )
-			: null;
-		$can_provider_verify = false;
-		if ( $provider_purchase && $provider_purchase->can_confirm_provider_payment() ) {
-			$can_provider_verify = $provider instanceof AdminPurchaseVerificationInterface;
-			if ( ! $can_provider_verify && $provider instanceof RecoverableHostedCheckoutProviderInterface
-				&& ! $provider instanceof InlineCheckoutProviderInterface
-				&& '' !== $provider_purchase->get_provider_reference() ) {
-				try {
-					$can_provider_verify = null !== $provider_purchase->hosted_checkout_expected_payment();
-				} catch ( \Throwable $e ) {
-					$can_provider_verify = false;
-				}
-			}
-		}
-		$can_provider_attest = false;
-		if ( $provider_purchase && $provider_purchase->can_confirm_provider_payment() && $provider instanceof AdminPurchaseAttestationInterface ) {
-			try {
-				$can_provider_attest = $provider->can_attest_admin_purchase( $provider_purchase );
-			} catch ( \Throwable $e ) {
-				$can_provider_attest = false;
-			}
-		}
+		$provider      = $purchase ? MonetizationRegistry::instance()->get_provider( $purchase->get_provider_id() ) : null;
+		$provider_name = $provider ? $provider::get_name() : (string) $purchase?->get_provider_id();
+		$can_check     = $purchase && $provider instanceof OnsiteProviderInterface
+			&& ! $provider instanceof ManualPaymentProvider
+			&& ! in_array( $purchase->get_status(), [ Purchase::STATUS_COMPLETED, Purchase::STATUS_REFUNDED ], true );
+		$can_confirm   = $purchase && ! in_array( $purchase->get_status(), [ Purchase::STATUS_COMPLETED, Purchase::STATUS_REFUNDED ], true )
+			&& 'free' !== $purchase->get_provider_id();
+
+		// The forms post to PurchaseReview through page-forms.js.
 		$actions = [
-			'note'    => $this->urlmanager->admin_url( 'admin/json/purchase-request-note' )->url(),
-			'approve' => $this->urlmanager->admin_url( 'admin/json/purchase-request-approve' )->url(),
-			'provider_confirm' => $this->urlmanager->admin_url( 'admin/json/purchase-request-provider-confirm' )->url(),
-			'provider_attest' => $this->urlmanager->admin_url( 'admin/json/purchase-request-provider-attest' )->url(),
-			'reject'  => $this->urlmanager->admin_url( 'admin/json/purchase-request-reject' )->url(),
-			'status'  => $this->urlmanager->admin_url( 'admin/json/purchase-request-status' )->url(),
-			'delete'  => $this->urlmanager->admin_url( 'admin/json/purchase-request-delete' )->url(),
+			'note'           => $this->urlmanager->admin_url( 'admin/json/purchase-note' )->url(),
+			'confirm'        => $this->urlmanager->admin_url( 'admin/json/purchase-confirm' )->url(),
+			'check'          => $this->urlmanager->admin_url( 'admin/json/purchase-check' )->url(),
+			'reject'         => $this->urlmanager->admin_url( 'admin/json/purchase-reject' )->url(),
+			'remove_receipt' => $this->urlmanager->admin_url( 'admin/json/purchase-remove-receipt' )->url(),
+			'delete'         => $this->urlmanager->admin_url( 'admin/json/purchase-delete' )->url(),
 		];
 
 		$page_handler = $this;
 		$urlmanager   = $this->urlmanager;
-		$vars         = compact( 'request', 'request_id', 'purchase', 'tier', 'app', 'receipt_url', 'receipt_size', 'receipt_pages', 'receipt_retention', 'notes', 'events', 'authors', 'actions', 'can_provider_verify', 'can_provider_attest', 'page_handler', 'urlmanager' );
+		$vars         = compact( 'request', 'purchase_id', 'purchase', 'tier', 'app', 'provider_name', 'receipt_url', 'receipt_size', 'receipt_pages', 'receipt_retention', 'events', 'authors', 'actions', 'can_check', 'can_confirm', 'page_handler', 'urlmanager' );
 
-		$this->locator->render( 'admin.contents.license.purchase-request', $vars );
+		$this->locator->render( 'admin.contents.license.purchase', $vars );
+	}
+
+	/**
+	 * The apps whose purchases the current reviewer sees: null for every app
+	 * (a reviewer who acts for every owner), otherwise none (fail closed).
+	 * App owners see their own sales in the client dashboard.
+	 *
+	 * @return list<int>|null
+	 */
+	private function owned_app_ids() : ?array {
+		return $this->guard->get_principal()?->acts_for_every_owner() ? null : [];
 	}
 
 	/**
@@ -409,8 +388,8 @@ class LicensePage implements AdminPageInterface {
 			'edit'              => smliser__( 'Edit license' ),
 			'view'              => smliser__( 'License Details' ),
 			'search'            => smliser__( 'Search Licenses' ),
-			'purchase-requests' => smliser__( 'Purchase Requests' ),
-			'purchase-request'  => smliser__( 'Purchase Request' ),
+			'purchases', 'purchase-requests' => smliser__( 'Purchases' ),
+			'purchase', 'purchase-request'   => smliser__( 'Purchase' ),
 			default             => smliser__( 'Licenses' )
 		};
 
@@ -611,15 +590,28 @@ class LicensePage implements AdminPageInterface {
 				'visibility' => true,
 			],
 			[
-				'title'      => smliser__( 'Purchase Requests' ),
-				'slug'       => 'purchase-requests',
-				'callback'   => [$this, 'purchase_requests_page'],
+				'title'      => smliser__( 'Purchases' ),
+				'slug'       => 'purchases',
+				'callback'   => [$this, 'purchases_page'],
 				'visibility' => true,
 			],
 			[
-				'title'      => smliser__( 'Purchase Request' ),
+				'title'      => smliser__( 'Purchase' ),
+				'slug'       => 'purchase',
+				'callback'   => [$this, 'purchase_page'],
+				'visibility' => false
+			],
+			// Links in emails sent before 0.2.12.
+			[
+				'title'      => smliser__( 'Purchases' ),
+				'slug'       => 'purchase-requests',
+				'callback'   => [$this, 'purchases_page'],
+				'visibility' => false
+			],
+			[
+				'title'      => smliser__( 'Purchase' ),
 				'slug'       => 'purchase-request',
-				'callback'   => [$this, 'purchase_request_page'],
+				'callback'   => [$this, 'purchase_page'],
 				'visibility' => false
 			],
 			[

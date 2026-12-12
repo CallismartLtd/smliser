@@ -24,7 +24,7 @@ define( 'SMLISER_VER', '0.6.2' );
  *
  * @var string
  */
-define( 'SMLISER_DB_VER', '0.2.11' );
+define( 'SMLISER_DB_VER', '0.2.12' );
 
 /*
 |---------------------------------------

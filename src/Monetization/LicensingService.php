@@ -28,8 +28,10 @@ use SmartLicenseServer\Security\Actors\User;
  * Rules:
  *  - A license is issued from an active pricing tier, whose terms are
  *    copied onto it (PricingTier::to_license_contract()).
- *  - A provider can only issue from a tier it sells. An empty provider ID
- *    means an administrator issues the license; any active tier can be used.
+ *  - Which providers may sell a tier is the caller's check (its offers:
+ *    PricingTier::get_offer()). An empty provider ID means a person issued
+ *    the license from a dashboard.
+ *  - A license issued before the tier's start date starts on it.
  *  - A provider and its reference for the sale identify one license:
  *    issuing again with the same pair returns the license already issued,
  *    so a repeated request never issues twice.
@@ -57,7 +59,8 @@ class LicensingService {
 	 * @param string                  $provider_id    The provider that sold it; empty when an administrator issues it.
 	 * @param string                  $external_ref   The provider's reference for the sale; empty for none.
 	 * @param string                  $service_id     The ID a client activates with; generated when empty.
-	 * @param DateTimeImmutable|null  $starts_at      When the license starts; now when null.
+	 * @param DateTimeImmutable|null  $starts_at      When the license starts; when null, now or the
+	 *                                                tier's start date, whichever is later.
 	 * @return License|Exception The license (the one already issued, for a repeated
 	 *                           provider reference), or why it was not issued.
 	 */
@@ -88,10 +91,6 @@ class LicensingService {
 			return new Exception( 'tier_archived', sprintf( smliser__( 'The pricing tier "%s" is archived and issues no new licenses.' ), $tier->get_name() ), [ 'status' => 409 ] );
 		}
 
-		if ( '' !== $provider_id && $provider_id !== $tier->get_provider_id() ) {
-			return new Exception( 'tier_not_sold_by_provider', sprintf( smliser__( 'The pricing tier "%s" is not sold by the provider "%s".' ), $tier->get_name(), $provider_id ), [ 'status' => 403 ] );
-		}
-
 		$app = Monetization::get_by_id( $tier->get_monetization_id() )?->get_app();
 
 		if ( ! ( $app instanceof AbstractHostedApp ) ) {
@@ -110,7 +109,7 @@ class LicensingService {
 			return new Exception( 'missing_email', smliser__( 'The licensee email is required.' ), [ 'status' => 400 ] );
 		}
 
-		$contract = $tier->to_license_contract( $starts_at ?? new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) ) );
+		$contract = $tier->to_license_contract( $starts_at ?? $tier->license_start( new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) ) ) );
 
 		// A verified account owns its address, so the license is theirs from the start.
 		$owner = User::get_by_email( $license->get_licensee_email() );
@@ -160,6 +159,29 @@ class LicensingService {
 		}
 
 		return $this->save( $license );
+	}
+
+	/**
+	 * Extend a license by one term of a tier: from its end, or from now when
+	 * it has already ended.
+	 *
+	 * A lifetime term leaves the license as it is.
+	 *
+	 * @param License           $license
+	 * @param PricingTier       $tier The tier whose term to add (with the purchase's terms: PricingTier::with_terms()).
+	 * @param DateTimeImmutable|null $until An end the provider gives instead; null to add one term.
+	 * @return true|Exception
+	 */
+	public function renew( License $license, PricingTier $tier, ?DateTimeImmutable $until = null ) : true|Exception {
+		if ( null === $until && $tier->is_lifetime() ) {
+			return $license->exists() ? true : new Exception( 'license_not_found', smliser__( 'The license does not exist.' ), [ 'status' => 404 ] );
+		}
+
+		$now  = new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) );
+		$end  = $license->get_end_date();
+		$from = $end instanceof DateTimeImmutable && $end > $now ? $end : $now;
+
+		return $this->extend( $license, $until ?? $tier->calculate_end_date( $from ) );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 <?php
 /**
- * New purchase request (admin) email template.
+ * New purchase (admin) email template.
  *
  * @author Callistus Nwachukwu
  * @package SmartLicenseServer\Email\Templates
@@ -10,10 +10,10 @@ declare( strict_types=1 );
 
 namespace SmartLicenseServer\Email\Templates\Purchases;
 
-use SmartLicenseServer\Monetization\PurchaseRequest;
+use SmartLicenseServer\Monetization\Purchase;
 
 /**
- * Sent to the admin email address when a buyer submits a purchase request.
+ * Sent to the admin email address when a buyer sends a payment receipt.
  *
  * Tokens, besides PurchaseRequestEmail's:
  *   {{buyer_email}}       The buyer's email address.
@@ -23,13 +23,13 @@ use SmartLicenseServer\Monetization\PurchaseRequest;
 class AdminPurchaseRequestEmail extends PurchaseRequestEmail {
 
 	/**
-	 * @param PurchaseRequest $request    The purchase request.
+	 * @param Purchase $request    The purchase.
 	 * @param string          $to         Recipient email address.
 	 * @param string          $product    What was bought.
 	 * @param string          $review_url The request's review page.
 	 */
 	public function __construct(
-		PurchaseRequest $request,
+		Purchase $request,
 		string $to,
 		string $product,
 		private readonly string $review_url
@@ -42,7 +42,7 @@ class AdminPurchaseRequestEmail extends PurchaseRequestEmail {
 	}
 
 	protected function subject() : string {
-		return sprintf( smliser__( 'New purchase request #%d to review' ), $this->request->get_id() );
+		return sprintf( smliser__( 'New payment receipt to review (purchase #%d)' ), $this->request->get_id() );
 	}
 
 	protected function preheader() : string {
@@ -58,15 +58,15 @@ class AdminPurchaseRequestEmail extends PurchaseRequestEmail {
 	}
 
 	public function label() : string {
-		return smliser__( 'New Purchase Request (Admin)' );
+		return smliser__( 'New Payment Receipt (Admin)' );
 	}
 
 	public function description() : string {
-		return smliser__( 'Sent to the admin email address when a buyer submits a purchase request with a payment receipt.' );
+		return smliser__( 'Sent to the admin email address when a buyer sends a payment receipt.' );
 	}
 
 	public static function preview() : static {
-		return new static( static::preview_request(), 'admin@example.com', smliser__( 'Demo Plugin — Yearly' ), 'https://example.com/admin/licenses/purchase-request?id=1024' );
+		return new static( static::preview_request(), 'admin@example.com', smliser__( 'Demo Plugin — Yearly' ), 'https://example.com/admin/licenses/purchase?id=1024' );
 	}
 
 	public function get_blocks() : array {
@@ -74,7 +74,7 @@ class AdminPurchaseRequestEmail extends PurchaseRequestEmail {
 			[
 				'id'        => 'intro',
 				'type'      => 'text',
-				'content'   => smliser__( 'A buyer sent a payment receipt. Check the payment, then approve the request to issue the license, or reject it.' ),
+				'content'   => smliser__( 'A buyer sent a payment receipt. Check the payment, then confirm it to issue the license, or reject it.' ),
 				'editable'  => true,
 				'removable' => false,
 			],
@@ -82,7 +82,7 @@ class AdminPurchaseRequestEmail extends PurchaseRequestEmail {
 				'id'        => 'details',
 				'type'      => 'detail_card',
 				'rows'      => [
-					[ 'label' => smliser__( 'Request' ), 'value' => '#{{request_id}}' ],
+					[ 'label' => smliser__( 'Purchase' ), 'value' => '#{{request_id}}' ],
 					[ 'label' => smliser__( 'Buyer' ), 'value' => '{{buyer_name}} ({{buyer_email}})' ],
 					[ 'label' => smliser__( 'Product' ), 'value' => '{{product}}' ],
 					[ 'label' => smliser__( 'Price' ), 'value' => '{{price}}' ],
@@ -94,7 +94,7 @@ class AdminPurchaseRequestEmail extends PurchaseRequestEmail {
 			[
 				'id'        => 'button',
 				'type'      => 'button',
-				'label'     => smliser__( 'Review the request' ),
+				'label'     => smliser__( 'Review the purchase' ),
 				'url'       => '{{review_url}}',
 				'editable'  => true,
 				'removable' => false,

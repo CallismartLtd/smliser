@@ -1,5 +1,5 @@
 /**
- * Purchase request review: the receipt viewer.
+ * Admin purchase page: the receipt viewer.
  *
  * The receipt is shown only when the reviewer asks, in a SmliserModal, never
  * in a new tab. Markup contract:
@@ -26,7 +26,7 @@
 	'use strict';
 
 	/**
-	 * Receipt types shown in the viewer, as stored by PurchaseRequestService.
+	 * Receipt types shown in the viewer, as stored by Monetization\Sales\Receipts.
 	 *
 	 * @type {string[]}
 	 */

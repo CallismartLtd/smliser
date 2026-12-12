@@ -19,7 +19,7 @@ use SmartLicenseServer\Environments\Application\Theming\View;
 use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\HostedApps\OwnerAppScope;
 use SmartLicenseServer\Monetization\License;
-use SmartLicenseServer\Monetization\PurchaseRequest;
+use SmartLicenseServer\Monetization\Purchase;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Guard;
 
@@ -186,7 +186,7 @@ final class OverviewPage implements ClientPageInterface {
 
 		return match ( $key ) {
 			'licenses'     => $user && $user->is_email_verified() ? (int) License::search_for_user( (int) $user->get_id(), [ 'limit' => 1 ] )['pagination']['total'] : 0,
-			'purchases'    => $user ? (int) PurchaseRequest::get_for_buyer( $user, 1, 1 )['pagination']['total'] : 0,
+			'purchases'    => $user ? (int) Purchase::get_for_buyer( $user, 1, 1 )['pagination']['total'] : 0,
 			'apps'         => HostedApplicationService::count_apps_for_owner( (int) $this->apps->owner_id() ),
 			'app-licenses' => $this->count_app_licenses(),
 			default        => 0,

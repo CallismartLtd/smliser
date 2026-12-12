@@ -1,6 +1,6 @@
 <?php
 /**
- * Base of the purchase request email templates.
+ * Base of the purchase email templates.
  *
  * @author Callistus Nwachukwu
  * @package SmartLicenseServer\Email\Templates
@@ -11,10 +11,10 @@ declare( strict_types=1 );
 namespace SmartLicenseServer\Email\Templates\Purchases;
 
 use SmartLicenseServer\Email\Templates\EmailTemplate;
-use SmartLicenseServer\Monetization\PurchaseRequest;
+use SmartLicenseServer\Monetization\Purchase;
 
 /**
- * An email about a purchase request (manual payment, LocalProvider).
+ * An email about a purchase (Monetization\Purchase).
  *
  * The body is rendered from the template's own blocks (get_blocks()), the
  * same blocks the email editor starts from, so the default email and an
@@ -27,19 +27,19 @@ use SmartLicenseServer\Monetization\PurchaseRequest;
  *
  * Tokens:
  *   {{buyer_name}}  The buyer's name.
- *   {{request_id}}  The purchase request number.
+ *   {{request_id}}  The purchase number.
  *   {{product}}     What was bought: "<app> — <tier>".
  *   {{price}}       The price the buyer was shown.
  */
 abstract class PurchaseRequestEmail extends EmailTemplate {
 
 	/**
-	 * @param PurchaseRequest $request The purchase request.
+	 * @param Purchase $request The purchase.
 	 * @param string          $to      Recipient email address.
 	 * @param string          $product What was bought: "<app> — <tier>".
 	 */
 	public function __construct(
-		protected readonly PurchaseRequest $request,
+		protected readonly Purchase $request,
 		protected readonly string $to,
 		protected readonly string $product
 	) {}
@@ -101,22 +101,25 @@ abstract class PurchaseRequestEmail extends EmailTemplate {
 	}
 
 	/**
-	 * A purchase request for previews.
+	 * A purchase for previews.
 	 *
 	 * @param array<string, mixed> $data Fields to change.
-	 * @return PurchaseRequest
+	 * @return Purchase
 	 */
-	protected static function preview_request( array $data = [] ) : PurchaseRequest {
-		return PurchaseRequest::from_array(
+	protected static function preview_request( array $data = [] ) : Purchase {
+		return Purchase::from_array(
 			array_merge(
 				[
 					'id'                => 1024,
 					'tier_id'           => 1,
-					'price'             => '₦25,000 / year',
+					'app_name'          => smliser__( 'Demo Plugin' ),
+					'tier_name'         => smliser__( 'Yearly' ),
+					'amount_minor'      => 2500000,
+					'currency'          => 'NGN',
 					'buyer_name'        => smliser__( 'Jane Doe' ),
 					'buyer_email'       => 'jane@example.com',
 					'payment_reference' => 'TRF-0042',
-					'status'            => PurchaseRequest::STATUS_PENDING,
+					'status'            => Purchase::STATUS_PENDING,
 				],
 				$data
 			)

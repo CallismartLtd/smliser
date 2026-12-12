@@ -9,7 +9,7 @@
  *     expires: string, sites: string, site_list: list<array{host: string, activated: string}>,
  *     key: string, partial_key: string, service_id: string, deactivated: bool,
  *     url: string, document_url: string, app_download_url: string,
- *     renew: array{url: string, label: string, external: bool}|null}> $licenses
+ *     renew: array{url: string, label: string, external: bool, automatic: bool, can_stop: bool}|null}> $licenses
  * @var array{page: int, total_pages: int, total: int, previous_url: string, next_url: string} $pagination
  * @var bool $verified Whether the user's email address is verified.
  * @var array{action: string, status: string, app: string, search: string, active: bool,
@@ -155,7 +155,9 @@ $inline_sites = 3;
 							</span>
 						</a>
 					<?php endif; ?>
-					<?php if ( null !== $license['renew'] ) : ?>
+					<?php if ( null !== $license['renew'] && $license['renew']['automatic'] ) : ?>
+						<span class="badge" data-tone="success"><?php smliser_esc_html_e( 'Renews automatically' ); ?></span>
+					<?php elseif ( null !== $license['renew'] ) : ?>
 						<a class="btn btn-small btn-accent" href="<?php echo escUrl( $license['renew']['url'] ); ?>"<?php echo $license['renew']['external'] ? ' target="_blank" rel="noopener"' : ''; ?>>
 							<i class="ti ti-refresh" aria-hidden="true"></i>
 							<span><?php echo escHtml( $license['renew']['label'] ); ?></span>

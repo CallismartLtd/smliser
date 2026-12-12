@@ -1,6 +1,6 @@
 <?php
 /**
- * Purchase request message email template.
+ * Purchase message email template.
  *
  * @author Callistus Nwachukwu
  * @package SmartLicenseServer\Email\Templates
@@ -10,7 +10,7 @@ declare( strict_types=1 );
 
 namespace SmartLicenseServer\Email\Templates\Purchases;
 
-use SmartLicenseServer\Monetization\PurchaseRequest;
+use SmartLicenseServer\Monetization\Purchase;
 
 /**
  * Sent to a buyer when a reviewer emails them a note about their request.
@@ -21,13 +21,13 @@ use SmartLicenseServer\Monetization\PurchaseRequest;
 class PurchaseRequestMessageEmail extends PurchaseRequestEmail {
 
 	/**
-	 * @param PurchaseRequest $request The purchase request.
+	 * @param Purchase $request The purchase.
 	 * @param string          $to      Recipient email address.
 	 * @param string          $product What was bought.
 	 * @param string          $message The reviewer's note; plain text.
 	 */
 	public function __construct(
-		PurchaseRequest $request,
+		Purchase $request,
 		string $to,
 		string $product,
 		private readonly string $message
@@ -40,11 +40,11 @@ class PurchaseRequestMessageEmail extends PurchaseRequestEmail {
 	}
 
 	protected function subject() : string {
-		return sprintf( smliser__( 'About your purchase request #%d' ), $this->request->get_id() );
+		return sprintf( smliser__( 'About your purchase #%d' ), $this->request->get_id() );
 	}
 
 	protected function preheader() : string {
-		return smliser__( 'A message about your purchase request.' );
+		return smliser__( 'A message about your purchase.' );
 	}
 
 	protected function request_variables() : array {
@@ -52,11 +52,11 @@ class PurchaseRequestMessageEmail extends PurchaseRequestEmail {
 	}
 
 	public function label() : string {
-		return smliser__( 'Purchase Request Message' );
+		return smliser__( 'Purchase Message' );
 	}
 
 	public function description() : string {
-		return smliser__( 'Sent to a buyer when a reviewer emails them a note while processing their purchase request.' );
+		return smliser__( 'Sent to a buyer when a reviewer emails them a note while processing their purchase.' );
 	}
 
 	public static function preview() : static {
@@ -75,7 +75,7 @@ class PurchaseRequestMessageEmail extends PurchaseRequestEmail {
 			[
 				'id'        => 'intro',
 				'type'      => 'text',
-				'content'   => smliser__( 'We have a message about your purchase request #{{request_id}} for {{product}}:' ),
+				'content'   => smliser__( 'We have a message about your purchase #{{request_id}} for {{product}}:' ),
 				'editable'  => true,
 				'removable' => false,
 			],
@@ -83,7 +83,7 @@ class PurchaseRequestMessageEmail extends PurchaseRequestEmail {
 			[
 				'id'        => 'closing',
 				'type'      => 'closing',
-				'content'   => smliser__( 'To answer, contact us at {{support_email}} and mention request #{{request_id}}.' ),
+				'content'   => smliser__( 'To answer, contact us at {{support_email}} and mention purchase #{{request_id}}.' ),
 				'editable'  => true,
 				'removable' => false,
 			],

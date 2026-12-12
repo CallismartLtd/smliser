@@ -35,7 +35,6 @@ use SmartLicenseServer\ClientDashboard\ActionHandlers\MonetizationActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\AppLicenseActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\OrganizationActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\PreferenceManagement;
-use SmartLicenseServer\ClientDashboard\ActionHandlers\PurchaseActions as ClientPurchaseActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\AccountManagement;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\SecurityManagement;
 use SmartLicenseServer\ClientDashboard\Page\Dispatcher as ClientDashboardDispatcher;
@@ -64,10 +63,7 @@ use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\FileSystem\DownloadsApi\FileRequestController;
 use SmartLicenseServer\HostedApps\ContentHandlers\RepositoryPages;
 use SmartLicenseServer\Monetization\ActionHandlers\CheckoutActions;
-use SmartLicenseServer\Monetization\ActionHandlers\HostedCheckoutActions;
-use SmartLicenseServer\Monetization\ActionHandlers\PurchaseActions;
 use SmartLicenseServer\Monetization\Sales\SalesUrls;
-use SmartLicenseServer\Monetization\Providers\LocalProvider;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\RESTAPI\RESTProviderInterface;
 use SmartLicenseServer\Routing\DispatchStatus;
@@ -429,51 +425,13 @@ final class HttpDispatcher {
 						handler: [AppMonetization::class, 'handle_license_delete_request']
 					);
 
-					// Purchase request review (PurchaseReview).
-					$this->router->post(
-						pattern: 'purchase-request-note',
-						handler: [PurchaseReview::class, 'handle_note']
-					);
-
-					$this->router->post(
-						pattern: 'purchase-request-approve',
-						handler: [PurchaseReview::class, 'handle_approve']
-					);
-
-					$this->router->post(
-						pattern: 'purchase-request-provider-confirm',
-						handler: [PurchaseReview::class, 'handle_provider_confirm']
-					);
-
-					$this->router->post(
-						pattern: 'purchase-request-provider-attest',
-						handler: [PurchaseReview::class, 'handle_provider_attest']
-					);
-
-					$this->router->post(
-						pattern: 'purchase-request-reject',
-						handler: [PurchaseReview::class, 'handle_reject']
-					);
-
-					$this->router->post(
-						pattern: 'purchase-request-status',
-						handler: [PurchaseReview::class, 'handle_status']
-					);
-
-					$this->router->post(
-						pattern: 'purchase-request-delete',
-						handler: [PurchaseReview::class, 'handle_delete']
-					);
-
-					$this->router->post(
-						pattern: 'purchase-request-bulk',
-						handler: [PurchaseReview::class, 'handle_bulk']
-					);
-
-					$this->router->post(
-						pattern: 'purchase-request-reconcile-retry',
-						handler: [PurchaseReview::class, 'handle_retry_reconcile']
-					);
+					// Purchase review (PurchaseReview).
+					$this->router->post( 'purchase-note', [PurchaseReview::class, 'handle_note'] );
+					$this->router->post( 'purchase-confirm', [PurchaseReview::class, 'handle_confirm'] );
+					$this->router->post( 'purchase-check', [PurchaseReview::class, 'handle_check'] );
+					$this->router->post( 'purchase-reject', [PurchaseReview::class, 'handle_reject'] );
+					$this->router->post( 'purchase-remove-receipt', [PurchaseReview::class, 'handle_remove_receipt'] );
+					$this->router->post( 'purchase-delete', [PurchaseReview::class, 'handle_delete'] );
 
 					$this->router->post(
 						pattern: 'broadcast-save',
@@ -782,7 +740,6 @@ final class HttpDispatcher {
 				|-------------------------------------------------------------
 				*/
 				$this->router->group( 'json', function () {
-					$this->router->post( 'purchases/cancel', [ ClientPurchaseActions::class, 'cancel' ] );
 					$this->router->post(
 						pattern: 'preferences',
 						handler: [PreferenceManagement::class, 'save']
@@ -952,6 +909,12 @@ final class HttpDispatcher {
 						handler: [LicenseActions::class, 'deactivate']
 					);
 
+					// Stop a license's automatic renewal at its payment provider.
+					$this->router->post(
+						pattern: 'licenses/stop-renewal',
+						handler: [LicenseActions::class, 'stop_renewal']
+					);
+
 					// The licenses of the current owner's apps (AppLicenseActions).
 					$this->router->post(
 						pattern: 'app-licenses/free-site',
@@ -1015,61 +978,31 @@ final class HttpDispatcher {
 		);
 
 		/*
-		|------------------------------------------------------------
-		| Legacy manual purchase URLs, served by the shared checkout.
-		|------------------------------------------------------------
+		|-----------------------------------------------------------------
+		| Legacy purchase URLs (/purchase/{tier_id}) move to the checkout.
+		|-----------------------------------------------------------------
 		*/
-		$this->router->group( LocalProvider::PURCHASE_PATH,
-			function() {
-				$this->pages->get(
-					'{tier_id:int}',
-					[CheckoutActions::class, 'unavailable_page'],
-					[ [CheckoutActions::class, 'redirect'] ]
-				);
-
-				$this->router->post(
-					pattern: '{tier_id:int}/submit',
-					handler: [PurchaseActions::class, 'submit']
-				);
-			},
-			middleware: [
-				CSRFMiddleware::class
-			]
+		$this->pages->get(
+			'purchase/{tier_id:int}',
+			[CheckoutActions::class, 'checkout_page'],
+			[ [CheckoutActions::class, 'legacy_redirect'] ]
 		);
 
 		/*
-		|------------------------------------------------------------------------
-		| Checkout of tiers sold through a checkout provider.
-		|------------------------------------------------------------------------
+		|------------------------------------------------------------------
+		| Checkout: a tier's page, a purchase's page, and the buyer actions.
+		|------------------------------------------------------------------
 		*/
-		$this->pages->get(
-			SalesUrls::CHECKOUT_PATH . '/{tier_id:int}',
-			[CheckoutActions::class, 'unavailable_page'],
-			[ [CheckoutActions::class, 'redirect'] ]
-		);
+		$this->pages->get( SalesUrls::CHECKOUT_PATH . '/{tier_id:int}', [CheckoutActions::class, 'checkout_page'] );
+		$this->pages->get( SalesUrls::CHECKOUT_PATH . '/purchase/{checkout_id}', [CheckoutActions::class, 'purchase_page'] );
 		$this->router->group( SalesUrls::CHECKOUT_PATH,
 			function() {
-				$this->router->post(
-					pattern: '{tier_id:int}/start',
-					handler: new PageHandler( [CheckoutActions::class, 'unavailable_page'] ),
-					middleware: [ [CheckoutActions::class, 'redirect'] ]
-				);
-				$this->router->post(
-					pattern: '{tier_id:int}/verify',
-					handler: [HostedCheckoutActions::class, 'verify']
-				);
-				$this->router->post(
-					pattern: '{tier_id:int}/buyer-details',
-					handler: [CheckoutActions::class, 'save_buyer_details']
-				);
-				$this->router->post(
-					pattern: '{tier_id:int}/submit',
-					handler: [PurchaseActions::class, 'submit']
-				);
-				$this->router->post(
-					pattern: '{tier_id:int}/withdraw',
-					handler: [PurchaseActions::class, 'withdraw']
-				);
+				$this->router->post( '{tier_id:int}/start', [CheckoutActions::class, 'start'] );
+				$this->router->post( '{tier_id:int}/claim', [CheckoutActions::class, 'claim'] );
+				$this->router->post( 'purchase/{checkout_id}/pay', [CheckoutActions::class, 'pay'] );
+				$this->router->post( 'purchase/{checkout_id}/verify', [CheckoutActions::class, 'verify'] );
+				$this->router->post( 'purchase/{checkout_id}/receipt', [CheckoutActions::class, 'receipt'] );
+				$this->router->post( 'purchase/{checkout_id}/cancel', [CheckoutActions::class, 'cancel'] );
 			},
 			middleware: [ CSRFMiddleware::class ]
 		);
@@ -1140,15 +1073,15 @@ final class HttpDispatcher {
 					handler: [FileRequestController::class, 'get_admin_license_document']
 				);
 
-				// A purchase request's receipt (reviewers only).
+				// A purchase's receipt (reviewers only).
 				$this->router->get(
-					pattern: 'purchase-receipt-{request_id:int}',
+					pattern: 'purchase-receipt-{purchase_id:int}',
 					handler: [FileRequestController::class, 'get_purchase_receipt']
 				);
 
-				// A page image of a purchase request's PDF receipt (reviewers only).
+				// A page image of a purchase's PDF receipt (reviewers only).
 				$this->router->get(
-					pattern: 'purchase-receipt-{request_id:int}/page-{page:int}',
+					pattern: 'purchase-receipt-{purchase_id:int}/page-{page:int}',
 					handler: [FileRequestController::class, 'get_purchase_receipt_page']
 				);
 

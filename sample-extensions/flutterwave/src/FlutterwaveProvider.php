@@ -84,7 +84,7 @@ final class FlutterwaveProvider implements PaymentWebhookInterface, Subscription
 	 * Published from assets/ to the public extensions folder.
 	 */
 	public function get_icon() : ?URL {
-		return $this->urlmanager->extensions_url( 'flutterwave/icon.svg', [ 'version' => self::VERSION ] );
+		return $this->urlmanager->extensions_url( 'flutterwave/icon.png', [ 'version' => self::VERSION ] );
 	}
 
 	public function get_description() : string {

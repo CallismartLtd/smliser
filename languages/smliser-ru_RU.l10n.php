@@ -2444,6 +2444,7 @@ return [
 		'Pasted from clipboard' => 'Вставлено из буфера обмена',
 		'Path on this server to a PEM file with the CA that signed the SMTP server certificate, for servers that use a private CA. Leave blank to use the system CA store.' => 'Путь на этом сервере к PEM-файлу с ЦС, подписавшим сертификат SMTP-сервера, для серверов с частным ЦС. Оставьте пустым, чтобы использовать системное хранилище ЦС.',
 		'Paused until maintenance ends.' => 'Приостановлено до окончания обслуживания.',
+		'Pay one term at a time; renew from My licenses' => 'Оплата за один срок; продлевайте в разделе «Мои лицензии»',
 		'Pay with' => 'Оплатить через',
 		'Payload Too Large' => 'Слишком большой объём данных',
 		'Payment' => 'Оплата',

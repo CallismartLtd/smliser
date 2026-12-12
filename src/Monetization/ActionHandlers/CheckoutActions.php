@@ -89,7 +89,7 @@ class CheckoutActions {
 			return $this->unavailable( new Exception( 'no_options', smliser__( 'This option cannot be bought at the moment.' ), [ 'status' => 410 ] ) );
 		}
 
-		return View::make( 'checkout', [
+		return $this->page( [
 			'view'          => 'checkout',
 			'app_name'      => $app->get_name(),
 			'tier'          => $this->tier_summary( $tier ),
@@ -106,11 +106,7 @@ class CheckoutActions {
 			'login_url'     => $this->urlmanager->login_url()->url(),
 			'signup_url'    => $this->urlmanager->login_url( 'signup' )->url(),
 		] )
-			->set_title( sprintf( /* translators: %s: app name. */ smliser__( 'Buy %s' ), $app->get_name() ) )
-			->set_header( 'Cache-Control', 'no-store' )
-			->add_script( 'checkout' )
-			// The free claim form posts through page-forms.js, which sends the CSRF token.
-			->add_script( View::FORMS_SCRIPT );
+			->set_title( sprintf( /* translators: %s: app name. */ smliser__( 'Buy %s' ), $app->get_name() ) );
 	}
 
 	/**
@@ -184,13 +180,9 @@ class CheckoutActions {
 			$data['license_end'] = $license?->get_end_date();
 		}
 
-		$view = View::make( 'checkout', $data )
+		$view = $this->page( $data )
 			->set_title( smliser__( 'Your purchase' ) )
-			->set_header( 'Cache-Control', 'no-store' )
-			->set_header( 'Referrer-Policy', 'no-referrer' )
-			->add_script( 'checkout' )
-			// The receipt and cancel forms post through page-forms.js, which sends the CSRF token.
-			->add_script( View::FORMS_SCRIPT );
+			->set_header( 'Referrer-Policy', 'no-referrer' );
 
 		if ( $data['purchase']['manual'] && Purchase::STATUS_STARTED === $purchase->get_status() ) {
 			$view->add_script( View::UPLOADER_ASSET )
@@ -573,6 +565,23 @@ class CheckoutActions {
 	 */
 	private function browser_hash() : string {
 		return hash( 'sha256', $this->csrf->token( 'checkout-browser' ) );
+	}
+
+	/**
+	 * A checkout or purchase page, with the scripts its forms need.
+	 *
+	 * checkout.js drives the checkout; page-forms.js posts the other forms
+	 * (free claim, receipt, cancel) and sends the CSRF token with them.
+	 * Without it those forms post natively and are refused.
+	 *
+	 * @param array<string, mixed> $data The template's data; "view" is "checkout" or "purchase".
+	 * @return View
+	 */
+	public function page( array $data ) : View {
+		return View::make( 'checkout', $data )
+			->set_header( 'Cache-Control', 'no-store' )
+			->add_script( 'checkout' )
+			->add_script( View::FORMS_SCRIPT );
 	}
 
 	/**

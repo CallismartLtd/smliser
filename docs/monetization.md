@@ -191,6 +191,10 @@ at a time. Before or after the license ends, the buyer chooses **Renew** in
 same license by one term from its end (or from the payment date if it has
 already ended) instead of issuing a new one.
 
+On a recurring tier's checkout page, each way to pay says which of the two
+it is: "Renews automatically", or "Pay one term at a time; renew from My
+licenses".
+
 A refund revokes the license. An administrator can reinstate it.
 
 ## Free tiers and trials

@@ -91,7 +91,14 @@ $date = static fn ( ?DateTimeImmutable $at ) : string => $at ? $at->format( 'Y-m
 			<dt><?php smliser_esc_html_e( 'License term' ); ?></dt>
 			<dd>
 				<?php echo escHtml( $tier['term'] ); ?>
-				<?php if ( $tier['recurring'] ) : ?>
+				<?php
+				// On a tier's page the buyer has not chosen yet: claim automatic renewal
+				// only when every way to pay renews; otherwise each option says so.
+				$renews = 'checkout' === $view
+					? $tier['recurring'] && [] !== $onsite && [] === array_filter( $onsite, static fn ( array $option ) : bool => ! $option['recurring'] )
+					: $tier['recurring'];
+			?>
+				<?php if ( $renews ) : ?>
 					<?php smliser_esc_html_e( '(renews automatically)' ); ?>
 				<?php endif; ?>
 			</dd>
@@ -188,6 +195,11 @@ $date = static fn ( ?DateTimeImmutable $at ) : string => $at ? $at->format( 'Y-m
 							<label class="choice" data-currencies="<?php echo escAttr( implode( ',', $option['currencies'] ) ); ?>">
 								<input type="radio" name="provider_id" value="<?php echo escAttr( $option['provider_id'] ); ?>" <?php echo 0 === $index ? 'checked' : ''; ?> required>
 								<span><?php echo escHtml( $option['name'] ); ?></span>
+								<?php if ( $tier['recurring'] ) : ?>
+									<small class="field-hint" data-smliser-renewal="<?php echo $option['recurring'] ? 'automatic' : 'manual'; ?>">
+										<?php echo escHtml( $option['recurring'] ? smliser__( 'Renews automatically' ) : smliser__( 'Pay one term at a time; renew from My licenses' ) ); ?>
+									</small>
+								<?php endif; ?>
 							</label>
 						<?php endforeach; ?>
 					</fieldset>

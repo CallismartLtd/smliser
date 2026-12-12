@@ -2444,6 +2444,7 @@ return [
 		'Pasted from clipboard' => 'Aus der Zwischenablage eingefügt',
 		'Path on this server to a PEM file with the CA that signed the SMTP server certificate, for servers that use a private CA. Leave blank to use the system CA store.' => 'Pfad auf diesem Server zu einer PEM-Datei mit der CA, die das Zertifikat des SMTP-Servers signiert hat, für Server mit einer privaten CA. Leer lassen, um den CA-Speicher des Systems zu verwenden.',
 		'Paused until maintenance ends.' => 'Pausiert bis zum Ende der Wartung.',
+		'Pay one term at a time; renew from My licenses' => 'Zahlen Sie jeweils eine Laufzeit; verlängern Sie unter „Meine Lizenzen“',
 		'Pay with' => 'Bezahlen mit',
 		'Payload Too Large' => 'Nutzdaten zu groß',
 		'Payment' => 'Zahlung',

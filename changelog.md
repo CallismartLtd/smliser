@@ -40,6 +40,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 ### Changed
 
 - The price and license terms a buyer sees when checkout starts are kept for that purchase, even if the tier changes before the payment is confirmed.
+- On a recurring tier's checkout page, each way to pay says whether it renews automatically or is paid one term at a time; the license term says "renews automatically" only when every way to pay does.
 - Manual payment uses the same checkout page as other providers; existing `/purchase/<tier>` links redirect to `/checkout/<tier>`.
 - The admin repository, license and purchase listings now share consistent filter controls, and purchase details use the same overview layout as apps and licenses.
 - License keys are no longer shown in email bodies or on the checkout page; they are in the attached license document.

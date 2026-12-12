@@ -38,6 +38,9 @@ keeps working to its end date.
   `start_payment()`, which returns a widget step: the URL of this
   extension's `checkout.js` and the modal's configuration. The transaction
   reference is `<checkout ID>-<random>`, so every attempt has its own.
+  The script and the payment method's icon live in `assets/`; the server
+  publishes that folder with the extension, so the extension adds no routes
+  (`URLManager::extensions_url( 'flutterwave/checkout.js' )`).
 - **Pay.** `checkout.js` loads Flutterwave's SDK and opens the modal. When
   Flutterwave reports back, the script hands the transaction ID to the
   checkout, which asks the server to verify it.
@@ -54,6 +57,13 @@ keeps working to its end date.
 
 The extension holds no funds and keeps no tables of its own: the server
 stores each purchase's payment and subscription references.
+
+## Upgrading to 2.1
+
+Version 2.1 loads `checkout.js` from the published extension assets
+(`/extensions/flutterwave/checkout.js`) instead of the `/flutterwave/checkout.js`
+route, and shows an icon and a short description on the checkout page. It
+needs Smart License Server 0.6.2 or later.
 
 ## Upgrading from 1.x
 

@@ -27,6 +27,8 @@ use SmartLicenseServer\Email\EmailProvidersRegistry;
 use SmartLicenseServer\Email\Templates\EmailTemplateRegistry;
 use Callismart\I18n\I18n;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
+use SmartLicenseServer\Monetization\Providers\OnsiteProviderInterface;
+use SmartLicenseServer\Monetization\Sales\SalesUrls;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateLocator;
 use DateTimeImmutable;
@@ -105,10 +107,22 @@ class OptionsPage implements AdminPageInterface {
 		}
 		
 		$providers    = $this->monetization_registry->all( true, true );
+		$sales_urls   = new SalesUrls( $this->urlmanager );
+		$icons        = [];
+		$descriptions = [];
+
+		// On-site providers show their icon and how buyers pay; the remote provider has neither.
+		foreach ( $providers as $id => $provider ) {
+			if ( $provider instanceof OnsiteProviderInterface ) {
+				$icons[ $id ]        = $sales_urls->provider_icon_url( $provider );
+				$descriptions[ $id ] = $provider->get_description();
+			}
+		}
+
 		$page_handler = $this;
 		$urlmanager   = $this->urlmanager;
 		$vars         = compact(
-			'request', 'urlmanager', 'page_handler', 'providers',
+			'request', 'urlmanager', 'page_handler', 'providers', 'icons', 'descriptions',
 		);
 
 		$this->locator->render( 'admin.contents.options.monetization.monetization-providers', $vars );

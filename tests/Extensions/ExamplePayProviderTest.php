@@ -29,7 +29,9 @@ final class ExamplePayProviderTest extends TestCase {
 	private function provider() : ExamplePayProvider {
 		$urls = $this->createStub( URLManagerInterface::class );
 		$urls->method( 'url' )->willReturnCallback( static fn ( string $path = '' ) : URL => new URL( 'https://example.test/' . ltrim( $path, '/' ) ) );
-		$provider = new ExamplePayProvider( new SalesUrls( new URLManager( $urls ) ), new HttpClient( $this->createStub( HttpAdapterInterface::class ) ) );
+		$urls->method( 'extensions_url' )->willReturnCallback( static fn ( string $path = '', array $query = [] ) : URL => ( new URL( 'https://example.test/extensions/' ) )->append_path( $path )->add_query_params( $query ) );
+		$urlmanager = new URLManager( $urls );
+		$provider   = new ExamplePayProvider( new SalesUrls( $urlmanager ), new HttpClient( $this->createStub( HttpAdapterInterface::class ) ), $urlmanager );
 		$provider->set_settings( [ 'checkout_base_url' => 'https://pay.example.com/checkout', 'api_key' => 'key', 'webhook_secret' => 's3cret' ] );
 
 		return $provider;
@@ -40,6 +42,12 @@ final class ExamplePayProviderTest extends TestCase {
 		( new ReflectionProperty( Request::class, 'raw_content' ) )->setValue( $request, $body );
 
 		return $request;
+	}
+
+	public function test_its_icon_is_a_published_asset() : void {
+		$this->assertSame( 'https://example.test/extensions/example-pay/icon.svg?version=1.1.0', $this->provider()->get_icon()?->url() );
+		$this->assertFileExists( dirname( __DIR__, 2 ) . '/sample-extensions/example-pay/assets/icon.svg' );
+		$this->assertNotSame( '', $this->provider()->get_description() );
 	}
 
 	public function test_start_redirects_with_the_quoted_amount() : void {

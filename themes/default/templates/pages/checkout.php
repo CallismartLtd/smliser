@@ -14,7 +14,7 @@
  *
  * "checkout":
  * @var bool   $free          Whether the tier is free.
- * @var list<array{provider_id: string, name: string, currencies: string[], recurring: bool}> $onsite
+ * @var list<array{provider_id: string, name: string, description: string, icon: string, currencies: string[], recurring: bool}> $onsite
  * @var list<array{provider_id: string, name: string, price: string, url: string}>            $remote
  * @var bool   $signed_in
  * @var bool   $email_verified
@@ -194,12 +194,18 @@ $date = static fn ( ?DateTimeImmutable $at ) : string => $at ? $at->format( 'Y-m
 						<?php foreach ( $onsite as $index => $option ) : ?>
 							<label class="choice" data-currencies="<?php echo escAttr( implode( ',', $option['currencies'] ) ); ?>">
 								<input type="radio" name="provider_id" value="<?php echo escAttr( $option['provider_id'] ); ?>" <?php echo 0 === $index ? 'checked' : ''; ?> required>
-								<span><?php echo escHtml( $option['name'] ); ?></span>
-								<?php if ( $tier['recurring'] ) : ?>
-									<small class="field-hint" data-smliser-renewal="<?php echo $option['recurring'] ? 'automatic' : 'manual'; ?>">
-										<?php echo escHtml( $option['recurring'] ? smliser__( 'Renews automatically' ) : smliser__( 'Pay one term at a time; renew from My licenses' ) ); ?>
-									</small>
-								<?php endif; ?>
+								<img class="choice-icon" src="<?php echo escUrl( $option['icon'] ); ?>" alt="" width="28" height="28" loading="lazy">
+								<span class="choice-body">
+									<span class="choice-name"><?php echo escHtml( $option['name'] ); ?></span>
+									<?php if ( '' !== $option['description'] ) : ?>
+										<small class="field-hint"><?php echo escHtml( $option['description'] ); ?></small>
+									<?php endif; ?>
+									<?php if ( $tier['recurring'] ) : ?>
+										<small class="field-hint" data-smliser-renewal="<?php echo $option['recurring'] ? 'automatic' : 'manual'; ?>">
+											<?php echo escHtml( $option['recurring'] ? smliser__( 'Renews automatically' ) : smliser__( 'Pay one term at a time; renew from My licenses' ) ); ?>
+										</small>
+									<?php endif; ?>
+								</span>
 							</label>
 						<?php endforeach; ?>
 					</fieldset>

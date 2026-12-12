@@ -77,6 +77,14 @@ final class TestPayProvider implements OnsiteProviderInterface, SubscriptionProv
 
 	public function set_settings( array $settings ) : void {}
 
+	public function get_icon() : ?URL {
+		return null;
+	}
+
+	public function get_description() : string {
+		return 'Cards & wallets';
+	}
+
 	public function get_offer_schema( HostedAppsInterface $app ) : array {
 		return [];
 	}

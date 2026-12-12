@@ -76,9 +76,9 @@ final class MonetizationTemplatesTest extends TestCase {
 				'recurring' => false, 'offers' => [ 'local' => [ 'note' => '"10"' ] ],
 			],
 			'choices'      => [
-				[ 'provider_id' => 'local', 'name' => 'Manual payment', 'kind' => 'onsite', 'ready' => true, 'currencies' => [], 'recurring' => false,
+				[ 'provider_id' => 'local', 'name' => 'Manual payment', 'description' => 'Bank <b>transfer</b>', 'icon' => 'https://example.test/bank.svg', 'kind' => 'onsite', 'ready' => true, 'currencies' => [], 'recurring' => false,
 					'schema' => [ 'note' => [ 'label' => 'Note', 'type' => 'text', 'required' => true ] ] ],
-				[ 'provider_id' => 'other', 'name' => 'Other', 'kind' => 'onsite', 'ready' => false, 'currencies' => [ 'USD' ], 'recurring' => true,
+				[ 'provider_id' => 'other', 'name' => 'Other', 'description' => '', 'icon' => '', 'kind' => 'onsite', 'ready' => false, 'currencies' => [ 'USD' ], 'recurring' => true,
 					'schema' => [ 'product' => [ 'label' => 'Product', 'type' => 'select', 'options' => [ 'a' => 'A', 'b' => 'B' ], 'default' => 'b', 'required' => true ] ] ],
 			],
 			'term_units'   => [ 'year' => 'Years', 'lifetime' => 'Lifetime' ],
@@ -119,6 +119,11 @@ final class MonetizationTemplatesTest extends TestCase {
 		$this->assertStringContainsString( 'id="offers_other_product"', $html );
 		$this->assertStringNotContainsString( 'id="offers_other_product" name="offers[other][product]" required', $html );
 		$this->assertStringContainsString( 'not set up yet', $html );
+
+		// Each way to pay shows its icon and description, escaped; none when empty.
+		$this->assertStringContainsString( '<img class="choice-icon" src="https://example.test/bank.svg"', $html );
+		$this->assertStringContainsString( 'Bank &lt;b&gt;transfer&lt;/b&gt;', $html );
+		$this->assertSame( 1, substr_count( $html, 'class="choice-icon"' ) );
 
 		// Prices: the saved one and an empty row to add another.
 		$this->assertStringContainsString( 'value="10.00"', $html );

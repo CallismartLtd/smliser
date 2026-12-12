@@ -344,8 +344,18 @@ content propagate to the template renderer.
 
 Files in `assets/` are published to `public/extensions/<slug>/` when the
 extension is installed (`smliser extension publish` publishes them again),
-so they are served at `/extensions/<slug>/...`. Register them on the
-`AssetsManager` to load them on themed pages.
+so they are served at `/extensions/<slug>/...`. Build their URLs with
+`URLManager::extensions_url()`, never by hand, so a host that serves them
+elsewhere keeps working:
+
+```php
+$url = $urlmanager->extensions_url( 'acme-invoices/js/invoice.js', [ 'version' => '1.2.0' ] );
+```
+
+Register them on the `AssetsManager` to load them on themed pages, or hand
+the URL to the API that asks for one (a payment provider's widget script
+or icon, for example). Don't add a route that reads a file from `assets/`
+and returns it: the published copy is already served without PHP.
 
 ## Install, enable, update
 

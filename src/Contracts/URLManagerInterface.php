@@ -68,6 +68,19 @@ interface URLManagerInterface {
 	 */
 	public function themes_url( string $path = '', array $query = [] ) : URL;
 
+	/**
+	 * Get the base URL to the published extension assets.
+	 *
+	 * Each extension's assets/ folder is published at
+	 * <extensions url>/<extension slug>/ (public/extensions/<slug>).
+	 *
+	 * @param string $path  Optional path to append, e.g. "flutterwave/checkout.js".
+	 * @param array  $query Optional query params, e.g. [ 'version' => '2.1.0' ] to bust caches.
+	 *
+	 * @return URL
+	 */
+	public function extensions_url( string $path = '', array $query = [] ) : URL;
+
 
 	/*
 	 * -------------------------------------------------

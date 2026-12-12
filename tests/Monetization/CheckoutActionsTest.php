@@ -68,8 +68,8 @@ final class CheckoutActionsTest extends TestCase {
 				'view'           => 'checkout',
 				'free'           => false,
 				'onsite'         => [
-					[ 'provider_id' => 'local', 'name' => 'Manual payment', 'currencies' => [ 'USD', 'NGN' ], 'recurring' => false ],
-					[ 'provider_id' => 'acme', 'name' => 'Acme "Pay"', 'currencies' => [ 'USD' ], 'recurring' => false ],
+					[ 'provider_id' => 'local', 'name' => 'Manual payment', 'description' => 'Bank transfer', 'icon' => 'https://example.test/assets/bank.svg', 'currencies' => [ 'USD', 'NGN' ], 'recurring' => false ],
+					[ 'provider_id' => 'acme', 'name' => 'Acme "Pay"', 'description' => 'Cards <b>& wallets</b>', 'icon' => 'javascript:alert(1)', 'currencies' => [ 'USD' ], 'recurring' => false ],
 				],
 				'remote'         => [],
 				'signed_in'      => false,
@@ -155,6 +155,15 @@ final class CheckoutActionsTest extends TestCase {
 		$this->assertStringContainsString( 'data-currencies="USD"', $html );
 		$this->assertStringContainsString( 'Acme &quot;Pay&quot;', $html );
 		$this->assertStringNotContainsString( 'Get it free', $html );
+	}
+
+	public function test_each_way_to_pay_shows_its_icon_and_escaped_description() : void {
+		$html = $this->render( $this->checkout() );
+
+		$this->assertStringContainsString( '<img class="choice-icon" src="https://example.test/assets/bank.svg" alt=""', $html );
+		$this->assertStringContainsString( 'Bank transfer', $html );
+		$this->assertStringContainsString( 'Cards &lt;b&gt;&amp; wallets&lt;/b&gt;', $html );
+		$this->assertStringNotContainsString( 'javascript:', $html, 'an icon URL is escaped like any URL' );
 	}
 
 	public function test_signed_in_buyer_is_not_asked_for_details_and_renewal_is_carried() : void {

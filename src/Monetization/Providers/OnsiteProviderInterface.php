@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Monetization\Providers;
 
+use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Monetization\Sales\PaymentRequest;
 use SmartLicenseServer\Monetization\Sales\PaymentResult;
@@ -35,6 +36,29 @@ interface OnsiteProviderInterface extends MonetizationProviderInterface {
 	 * @return bool
 	 */
 	public function is_ready() : bool;
+
+	/**
+	 * The provider's icon, shown beside its name at checkout and in the
+	 * dashboards.
+	 *
+	 * An image the provider ships: for an extension, a file in its assets/
+	 * folder, by URLManager::extensions_url(). SVG or PNG, square, readable
+	 * at 24 pixels. Never markup: the URL is printed in an <img> tag.
+	 *
+	 * @return URL|null The image, or null for the generic payment icon.
+	 */
+	public function get_icon() : ?URL;
+
+	/**
+	 * One short line that tells buyers how they pay, shown under the name
+	 * at checkout: "Cards, bank transfer and mobile money".
+	 *
+	 * Translated and plain text: it is escaped when printed. It may depend
+	 * on the settings; "" for none.
+	 *
+	 * @return string
+	 */
+	public function get_description() : string;
 
 	/**
 	 * The currencies the provider can charge.

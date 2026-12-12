@@ -10,6 +10,8 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Monetization\Providers;
 
+use SmartLicenseServer\Core\URL;
+use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\Monetization\Sales\PaymentRequest;
@@ -31,6 +33,11 @@ class ManualPaymentProvider implements OnsiteProviderInterface {
 
 	/** @var array<string, mixed> */
 	protected array $settings = [];
+
+	/**
+	 * @param URLManager $urlmanager For the icon.
+	 */
+	public function __construct( protected URLManager $urlmanager ) {}
 
 	/**
 	 * The ID is "local" for licenses and purchases made before it was renamed.
@@ -81,6 +88,14 @@ class ManualPaymentProvider implements OnsiteProviderInterface {
 		}
 
 		return [ 'payment_instructions' => $instructions ];
+	}
+
+	public function get_icon() : ?URL {
+		return $this->urlmanager->assets_url( 'images/payment-providers/manual-payment.svg' );
+	}
+
+	public function get_description() : string {
+		return smliser__( 'Pay by bank transfer, then upload your receipt for review' );
 	}
 
 	public function is_ready() : bool {

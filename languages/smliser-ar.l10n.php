@@ -2444,6 +2444,7 @@ return [
 		'Pasted from clipboard' => 'تم اللصق من الحافظة',
 		'Path on this server to a PEM file with the CA that signed the SMTP server certificate, for servers that use a private CA. Leave blank to use the system CA store.' => 'مسار ملف PEM على هذا الخادم يحتوي على جهة الإصدار التي وقّعت شهادة خادم SMTP، للخوادم التي تستخدم جهة إصدار خاصة. اتركه فارغًا لاستخدام مخزن الشهادات في النظام.',
 		'Paused until maintenance ends.' => 'متوقف مؤقتًا حتى انتهاء الصيانة.',
+		'Pay by bank transfer, then upload your receipt for review' => 'ادفع بتحويل بنكي، ثم ارفع الإيصال للمراجعة',
 		'Pay one term at a time; renew from My licenses' => 'ادفع مدة واحدة في كل مرة؛ وجدّد من «تراخيصي»',
 		'Pay with' => 'الدفع عبر',
 		'Payload Too Large' => 'الحمولة كبيرة جدًا',

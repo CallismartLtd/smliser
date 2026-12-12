@@ -75,6 +75,7 @@ final class FlutterwaveProviderTest extends TestCase {
 		} );
 		$urls = $this->createStub( URLManagerInterface::class );
 		$urls->method( 'url' )->willReturnCallback( static fn ( string $path = '' ) : URL => new URL( 'https://example.test/' . ltrim( $path, '/' ) ) );
+		$urls->method( 'extensions_url' )->willReturnCallback( static fn ( string $path = '', array $query = [] ) : URL => ( new URL( 'https://example.test/extensions/' ) )->append_path( $path )->add_query_params( $query ) );
 		$urlmanager = new URLManager( $urls );
 
 		$provider = new FlutterwaveProvider( new HttpClient( $adapter ), $urlmanager, new SalesUrls( $urlmanager ) );
@@ -140,7 +141,7 @@ final class FlutterwaveProviderTest extends TestCase {
 
 		$this->assertInstanceOf( PaymentStep::class, $step );
 		$this->assertSame( PaymentStep::WIDGET, $step->type );
-		$this->assertSame( 'https://example.test/flutterwave/checkout.js', $step->url );
+		$this->assertSame( 'https://example.test/extensions/flutterwave/checkout.js?version=2.1.0', $step->url, 'The script is the published asset, not a route.' );
 		$this->assertSame( '25000.00', $step->config['amount'] );
 		$this->assertSame( 'NGN', $step->config['currency'] );
 		$this->assertSame( 'ada@example.test', $step->config['customer']['email'] );
@@ -149,6 +150,14 @@ final class FlutterwaveProviderTest extends TestCase {
 		$this->assertArrayNotHasKey( 'payment_plan', $step->config );
 		$this->assertArrayNotHasKey( 'secret_key', $step->config );
 		$this->assertSame( [], $this->sent, 'A one-time payment needs no API call.' );
+	}
+
+	public function test_its_icon_is_a_published_asset_and_it_has_a_description() : void {
+		$provider = $this->provider();
+
+		$this->assertSame( 'https://example.test/extensions/flutterwave/icon.svg?version=2.1.0', $provider->get_icon()?->url() );
+		$this->assertFileExists( dirname( __DIR__, 2 ) . '/sample-extensions/flutterwave/assets/icon.svg' );
+		$this->assertNotSame( '', $provider->get_description() );
 	}
 
 	public function test_recurring_purchases_get_a_payment_plan_created_once() : void {

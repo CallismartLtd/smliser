@@ -13,7 +13,7 @@ namespace SmartLicenseServer\Monetization\Sales;
 use DateTimeImmutable;
 
 /**
- * Something a provider's webhook reports (WebhookProviderInterface).
+ * Something a provider's webhook reports (PaymentWebhookInterface).
  *
  *   paid( $checkout_id, $reference, $amount_minor, $currency, $subscription_reference, $event_id )
  *       The purchase was paid: handled exactly like PaymentResult::paid().

@@ -256,6 +256,9 @@ $provider_field = static function ( string $provider, string $key, array $field,
 						<label class="check">
 							<input type="hidden" name="offers[<?php echo escAttr( $pid ); ?>][enabled]" value="0">
 							<input type="checkbox" name="offers[<?php echo escAttr( $pid ); ?>][enabled]" value="1"<?php echo $enabled ? ' checked' : ''; ?>>
+							<?php if ( '' !== $choice['icon'] ) : ?>
+								<img class="choice-icon" src="<?php echo escUrl( $choice['icon'] ); ?>" alt="" width="20" height="20">
+							<?php endif; ?>
 							<span>
 								<?php echo escHtml( $choice['name'] ); ?>
 								<?php if ( ! $choice['ready'] ) : ?>
@@ -263,6 +266,9 @@ $provider_field = static function ( string $provider, string $key, array $field,
 								<?php endif; ?>
 							</span>
 						</label>
+						<?php if ( '' !== $choice['description'] ) : ?>
+							<span class="field-hint"><?php echo escHtml( $choice['description'] ); ?></span>
+						<?php endif; ?>
 						<?php if ( [] !== $choice['currencies'] ) : ?>
 							<span class="field-hint">
 								<?php

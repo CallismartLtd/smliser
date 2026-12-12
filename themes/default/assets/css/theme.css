@@ -675,9 +675,60 @@ code {
 	font-size: 12.5px;
 }
 
-/* A note under one choice, such as whether a way to pay renews automatically. */
+/* A way to pay at checkout: radio, provider icon, name and notes. */
+.choice {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	margin-top: 10px;
+	padding: 12px 14px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: var(--bg);
+	cursor: pointer;
+}
+
+.choice:has(input:checked) {
+	border-color: var(--accent);
+	background: var(--accent-bg);
+}
+
+.choice:has(input:focus-visible) {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.choice input {
+	margin-top: 6px;
+	accent-color: var(--accent);
+}
+
+.choice-icon {
+	flex: none;
+	width: 28px;
+	height: 28px;
+	object-fit: contain;
+}
+
+.choice-body {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.choice-name {
+	font-weight: 600;
+}
+
 .choice .field-hint {
-	margin: 2px 0 10px 24px;
+	margin-top: 2px;
+}
+
+/* A provider's icon beside a checkbox (the tier editor's ways to pay). */
+.check .choice-icon {
+	width: 20px;
+	height: 20px;
+	margin-top: 1px;
 }
 
 .check {

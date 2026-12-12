@@ -30,6 +30,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - Flutterwave sample extension 2.0.0: pay in an inline Flutterwave window, one-time and recurring tiers (through Flutterwave payment plans), renewals, refunds and cancellations through webhooks, and stopping automatic renewal.
 - Installed themes and extensions can now be managed from their module cards, including automatic updates and securely saved premium marketplace credentials.
 - Administrators can independently hide an app from public repository pages and the public REST API (details and listings) without interrupting its release/update API.
+- Ways to pay show their icon and a short description on the checkout page, in both tier editors and in **Settings → Monetization**.
+- For extension developers: `URLManager::extensions_url()` gives the public URL of an extension's published `assets/` files.
 
 ### Fixed
 
@@ -58,6 +60,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
   - 0.2.11 adds the purchase ledger and moves manual purchase requests and their notes into it.
   - 0.2.12 moves pricing tiers to the new model: each tier's provider becomes one of its ways to pay, and its price is read from the old provider settings. **A tier whose price cannot be read is not for sale until a price is added: check every tier after updating.**
 - Payment provider extensions must be updated to the new provider contract, described in `docs/monetization.md`.
+- On-site payment provider extensions must now implement `get_icon()` and `get_description()`, and `WebhookProviderInterface` is renamed `PaymentWebhookInterface` (it is for payment notifications only; other webhooks use their own route). Example Pay 1.1.0 is updated.
+- Flutterwave 2.1.0 loads its checkout script from its published assets (`/extensions/flutterwave/checkout.js`) instead of the `/flutterwave/checkout.js` route.
 - Flutterwave extension 2.0.0 requires Smart License Server 0.6.2. Set its public key, secret key and webhook hash in **Admin → Settings → Monetization → Flutterwave**, and point the Flutterwave webhook at `/smliser/v1/monetization/webhooks/flutterwave`. Subscriptions started with Flutterwave 1.x are not renewed automatically; those buyers renew by hand.
 
 ## [0.6.1] - 2026-12-07

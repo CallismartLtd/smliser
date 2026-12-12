@@ -78,11 +78,11 @@ templates are the reference: copy the one you want to change from
 | `layout.php` | Every page's document. Gets `$content` (the page's HTML) and `$view`. |
 | `pages/home.php` | `/` |
 | `pages/repository/index.php`, `type.php`, `app.php`, `downloads.php` | The repository: all apps, one type, one app, its downloads. |
-| `pages/purchase.php` | A tier's purchase page (manual payment), and "not available" for checkouts. |
+| `pages/checkout.php` | Checkout: a tier's page (`view` `checkout`), a purchase's page (`purchase`) and "not available" (`unavailable`). See [monetization.md](monetization.md#checkout-endpoints-for-themes) for the endpoints its script calls. |
 | `pages/documentation.php`, `pages/signing-key.php` | API documentation, the package signing key. |
 | `pages/auth/*.php` | Sign in, sign up, two-step sign-in, password reset, email verification, signed out. |
 | `frames/client-dashboard.php` | The client dashboard's chrome (menus) around its pages. |
-| `pages/client/*.php` | Client dashboard pages: overview, licenses, purchases, apps, app licenses, monetization, organizations, account, security, settings. |
+| `pages/client/*.php` | Client dashboard pages: overview, licenses, purchases, apps, app licenses, monetization, app sales, organizations, account, security, settings. |
 | `pages/errors/404.php`, `405.php` | Errors. |
 | `partials/header.php`, `footer.php` | Site header and footer. |
 | `partials/status.php` | A status message with a diagram and actions (used for empty and error states). |

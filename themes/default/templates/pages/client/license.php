@@ -11,13 +11,14 @@
  *     expires: string, sites: string, site_list: list<array{host: string, activated: string}>,
  *     key: string, partial_key: string, service_id: string, deactivated: bool,
  *     url: string, document_url: string, app_download_url: string,
- *     renew: array{url: string, label: string, external: bool}|null,
+ *     renew: array{url: string, label: string, external: bool, automatic: bool, can_stop: bool}|null,
  *     features: list<string>, start: string, created: string, source: string, reference: string,
  *     app_url: string, can_deactivate: bool} $license
  * @var list<array{event: string, event_type: string, site: string, date: string}> $history
  * @var array{page: int, total_pages: int, total: int, previous_url: string, next_url: string} $history_pagination
  * @var string $list_url
  * @var string $deactivate_url
+ * @var string $stop_renewal_url Where the stop-automatic-renewal form posts.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
 
@@ -125,7 +126,7 @@ $tones = [
 				<span><?php smliser_esc_html_e( 'App page' ); ?></span>
 			</a>
 		<?php endif; ?>
-		<?php if ( null !== $license['renew'] ) : ?>
+		<?php if ( null !== $license['renew'] && ! $license['renew']['automatic'] ) : ?>
 			<a class="btn btn-small btn-accent" href="<?php echo escUrl( $license['renew']['url'] ); ?>"<?php echo $license['renew']['external'] ? ' target="_blank" rel="noopener"' : ''; ?>>
 				<i class="ti ti-refresh" aria-hidden="true"></i>
 				<span><?php echo escHtml( $license['renew']['label'] ); ?></span>
@@ -133,6 +134,23 @@ $tones = [
 		<?php endif; ?>
 	</div>
 </div>
+
+<?php if ( null !== $license['renew'] && $license['renew']['automatic'] ) : ?>
+	<div class="notice" role="status">
+		<p><?php smliser_esc_html_e( 'This license renews automatically: you are charged again at the end of each term.' ); ?></p>
+		<?php if ( $license['renew']['can_stop'] ) : ?>
+			<form method="post" action="<?php echo escUrl( $stop_renewal_url ); ?>" data-smliser-form
+				data-confirm="<?php smliser_esc_attr_e( 'Stop automatic renewal? The license keeps working until it ends, and you can buy it again later.' ); ?>"
+				data-confirm-label="<?php smliser_esc_attr_e( 'Stop automatic renewal' ); ?>">
+				<input type="hidden" name="license_id" value="<?php echo escAttr( (string) $license['id'] ); ?>">
+				<div class="notice" data-smliser-form-message hidden></div>
+				<button type="submit" class="btn btn-small"><?php smliser_esc_html_e( 'Stop automatic renewal' ); ?></button>
+			</form>
+		<?php else : ?>
+			<p class="muted"><?php smliser_esc_html_e( 'To stop it, cancel the subscription with the payment provider.' ); ?></p>
+		<?php endif; ?>
+	</div>
+<?php endif; ?>
 
 <?php if ( $license['deactivated'] ) : ?>
 	<div class="notice" data-state="error" role="status"><?php smliser_esc_html_e( 'This license is deactivated, so it is refused on every site. Only the app\'s owner or an administrator can reactivate it: contact them if it was deactivated by mistake or once the key is safe again.' ); ?></div>

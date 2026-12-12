@@ -16,58 +16,48 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 - Administrators can set a default reply-to address for outgoing email; otherwise replies go to the sender.
 - Extensions can contribute content to named page slots as those locations are introduced.
-- Flutterwave 1.1.7 requires Smart License Server 0.6.2 or later.
-- A shared purchase ledger records provider checkout attempts and manual purchases for buyers, app owners and administrators.
-- Checkout providers can optionally use the themed checkout page for inline payments, collecting guest details and verifying browser callbacks server-side while existing hosted redirects continue to work.
-- Inline checkout providers can add their own translated fields to the shared buyer form.
-- New licenses issued after provider sales are emailed to the buyer using the License Issued template; delivery is queued and requires a running background worker.
-- Confirmed sales now share license delivery: emails include a license document and temporary download links; suitably small locally stored app ZIPs are attached too.
-- The Flutterwave extension can sell one-time and recurring license tiers through an inline payment modal, with server-side transaction verification before issuing a license.
-- Buyers can return to a Flutterwave checkout in the same browser to verify an existing payment. Guests can withdraw pending manual requests in that browser, and signed-in buyers can withdraw them from My purchases.
-- Hosted payment providers can opt into server-verified checkout recovery and the shared purchase result dialog.
-- Administrators can update the local status of provider checkout attempts and delete purchase records without deleting their licenses. These actions do not cancel or refund provider payments.
-- Administrators can request authoritative server-side verification of supported provider checkouts before issuing a license; ambiguous payments remain unissued until reconciled with the provider.
-- Administrators can separately attest to independently confirmed, eligible provider payments and issue their licenses with an audited evidence note; Flutterwave limits this to one-time checkouts that can be correlated with later provider events.
-- After reconciling deleted purchases with their payment providers, authorized administrators can record evidence and clear the retained retry blocks. Purchase and payment references are retained for this purpose.
+- Pricing tiers are no longer tied to one payment provider. A tier holds the license it issues (term, sites, features) and its prices, one per currency; its checkout page lists every way to pay the seller offers, and the buyer chooses a provider and a currency.
+- Free tiers: signed-in buyers with a verified email address get a license at no cost, once per account. A free tier with a short term works as a trial.
+- Tiers can have a start date: licenses issued before it start on that date, for launches and pre-sales.
+- Recurring tiers renew automatically through providers that support subscriptions. Buyers can stop automatic renewal from **My licenses**; the license then runs to its end.
+- Buyers can renew a license by hand from **My licenses**: once paid, the same license is extended by one term.
+- Every purchase has its own page that buyers can return to, to check a pending payment, send a receipt, or download their license. Signed-in buyers find their purchases in **My purchases**; a guest's purchase opens only in the browser that started it.
+- Administrators review purchases in **Licenses → Purchases**: check a payment with the provider, confirm it with a note on how it was verified, reject it with a reason emailed to the buyer, add notes, and delete records that never reached a payment. App owners see their apps' sales from **Apps → Monetization**.
+- Licenses from sales are emailed to the buyer with a license document and temporary download links; small locally stored app ZIPs are attached. Delivery needs a running background worker.
+- Guest buyers can create an account after their license is issued.
+- A tier can list remote stores (service accounts) on its checkout page, with the store's link and price.
+- Payment providers receive webhooks at `/smliser/v1/monetization/webhooks/<provider>`. A webhook delivered twice changes the license once, and a refund revokes the license.
+- Flutterwave sample extension 2.0.0: pay in an inline Flutterwave window, one-time and recurring tiers (through Flutterwave payment plans), renewals, refunds and cancellations through webhooks, and stopping automatic renewal.
 - Installed themes and extensions can now be managed from their module cards, including automatic updates and securely saved premium marketplace credentials.
 - Administrators can independently hide an app from public repository pages and the public REST API (details and listings) without interrupting its release/update API.
 
 ### Fixed
 
-- License delivery and account ownership now use the purchase's buyer details rather than a payment provider's customer details. Existing mismatched licenses are blocked from automatic delivery until reconciled.
-- Inline checkout and provider-configuration errors now use the active theme; a missing provider shows contact guidance instead of a misleading 404.
-- The Flutterwave checkout now reads its configuration from the core-generated JavaScript constant, so submitting the themed form opens the payment modal instead of reloading the page.
-- Successful Flutterwave callbacks now close the modal before server verification; the checkout shows progress and lets buyers retry verification without paying again.
-- Sale webhook retries remain deduplicated after a license has processed more than 20 distinct events.
-- Later provider lifecycle events using a retained sale-reference alias continue to update the linked license after its purchase record is deleted.
-- Guest buyer details are now saved to the bound checkout before Flutterwave opens; administrators can enter a delivery email when attesting older purchases that lack one.
-- Provider sale references already assigned to another checkout cannot be reused to issue or link a second license.
-- The purchase review page now renders provider verification and attestation controls from the provider-specific purchase record.
 - The admin queue monitor now paginates queued and completed jobs, so older records beyond the first 25 can be reviewed.
 - Administrators can choose how many days of completed jobs to keep when manually purging the queue.
+- Tier features entered on separate lines are saved as separate features.
 
 ### Changed
 
-- Buyers can verify interrupted Flutterwave payments and resume supported hosted checkouts from My purchases, including on another device. Local cancellations do not cancel or refund provider payments.
-- Checkout shows a purchase confirmation with download actions and the links' actual expiry time. Flutterwave payment checks open in a dedicated dialog.
-- Administrators can apply bulk actions to purchase records and find deleted purchase reconciliation in the purchase page header.
+- The price and license terms a buyer sees when checkout starts are kept for that purchase, even if the tier changes before the payment is confirmed.
+- Manual payment uses the same checkout page as other providers; existing `/purchase/<tier>` links redirect to `/checkout/<tier>`.
 - The admin repository, license and purchase listings now share consistent filter controls, and purchase details use the same overview layout as apps and licenses.
-- License credentials are no longer displayed in email bodies or the Flutterwave checkout result; they remain in the attached license document.
-- After Flutterwave verifies a purchase, a dedicated result dialog offers downloads and eligible guest account creation before returning to the app's downloads page.
-- Manual checkout confirms submitted requests in a result dialog; closing it returns the buyer to the app's downloads page.
-- Manual-payment purchases now use the same themed `/checkout/<tier>` page as payment providers; existing `/purchase/<tier>` links continue to work.
-- Guest buyers can choose to create an account after a license is issued; they remain anonymous unless they follow the sign-up link and verify their email.
+- License keys are no longer shown in email bodies or on the checkout page; they are in the attached license document.
+
+### Security
+
+- A payment issues a license only after the provider confirms it server to server (or through a signed webhook); what the browser sends is only used to find the payment.
+- The amount and currency paid must match the price quoted at checkout; a payment that does not match stays pending for an administrator.
+- A payment reference can issue only one license, and each purchase issues at most one.
 
 ### Upgrade notes
 
-- Database version 0.2.11 migrates manual purchase requests and notes into the shared purchase ledger and imports provider-issued licenses. Back up the database before upgrading.
-- Database version 0.2.10 adds public-listing visibility controls to hosted apps. Existing apps remain listed on both surfaces after upgrading.
-- Flutterwave extension 1.1.0 adds inline checkout and requires its public key in **Admin → Settings → Monetization → Flutterwave**. Keep the existing secret key and webhook hash configured.
-- Flutterwave extension 1.1.1 fixes the post-payment verification flow; update the extension to apply the fix and refresh its checkout script.
-- Flutterwave extension 1.1.2 displays the service ID, temporary download buttons and optional account sign-up after payment verification.
-- Flutterwave extension 1.1.3 replaces the exposed credentials with a result dialog and secure document download; update the extension to use it.
-- Flutterwave extension 1.1.4 adds interrupted-payment verification from My purchases; update the extension alongside the server.
-- Flutterwave extension 1.1.7 requires Smart License Server 0.6.2 and adds bounded-date administrator verification, safe one-time payment attestation and pre-payment guest detail persistence; update both to enable these review actions.
+- Database versions 0.2.10 to 0.2.12 run on update. Back up the database first.
+  - 0.2.10 adds public-listing visibility to hosted apps; existing apps stay listed.
+  - 0.2.11 adds the purchase ledger and moves manual purchase requests and their notes into it.
+  - 0.2.12 moves pricing tiers to the new model: each tier's provider becomes one of its ways to pay, and its price is read from the old provider settings. **A tier whose price cannot be read is not for sale until a price is added: check every tier after updating.**
+- Payment provider extensions must be updated to the new provider contract, described in `docs/monetization.md`.
+- Flutterwave extension 2.0.0 requires Smart License Server 0.6.2. Set its public key, secret key and webhook hash in **Admin → Settings → Monetization → Flutterwave**, and point the Flutterwave webhook at `/smliser/v1/monetization/webhooks/flutterwave`. Subscriptions started with Flutterwave 1.x are not renewed automatically; those buyers renew by hand.
 
 ## [0.6.1] - 2026-12-07
 

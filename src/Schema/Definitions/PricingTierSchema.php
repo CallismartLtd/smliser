@@ -13,13 +13,14 @@ use Callismart\DBPrism\Utils\Constraint;
 use Callismart\DBPrism\Utils\ColumnType;
 
 /**
- * Stores pricing tiers: the templates licenses are issued from.
+ * Stores pricing tiers: what an app sells.
  *
- * A tier defines what a new license grants (term, number of sites,
- * features) and names the one provider that sells it, with that provider's
- * own data for it (`provider_data`). Its terms are copied onto each license
- * at issue; changing a tier never changes licenses already issued. A tier
- * that licenses were issued from is archived, not deleted.
+ * A tier holds the license template (term, number of sites, features,
+ * start date) and its pricing: free, or a price list (`prices`, JSON: a
+ * list of {amount_minor, currency}). The providers that sell it are its
+ * offers (TierOffersSchema). The template is copied onto each license at
+ * issue; changing a tier never changes licenses already issued. A tier that
+ * licenses were issued from is archived, not deleted.
  */
 class PricingTierSchema implements DatabaseSchemaInterface {
 
@@ -68,12 +69,22 @@ class PricingTierSchema implements DatabaseSchemaInterface {
 			Column::make( 'features' )
 				->type( ColumnType::TEXT ),
 
-			Column::make( 'provider_id' )
+			Column::make( 'pricing' )
 				->type( ColumnType::VARCHAR )
-				->size( 100 ),
+				->size( 10 )
+				->default( 'paid' )
+				->required(),
 
-			Column::make( 'provider_data' )
+			Column::make( 'prices' )
 				->type( ColumnType::TEXT ),
+
+			Column::make( 'recurring' )
+				->type( ColumnType::BOOLEAN )
+				->default( 0 )
+				->required(),
+
+			Column::make( 'starts_at' )
+				->type( ColumnType::DATETIME ),
 
 			Column::make( 'status' )
 				->type( ColumnType::VARCHAR )
@@ -95,7 +106,6 @@ class PricingTierSchema implements DatabaseSchemaInterface {
 		return [
 			Constraint::primary( "{$prefx}primary" )->on( 'id' ),
 			Constraint::index( "{$prefx}monetization_id_index" )->on( 'monetization_id' ),
-			Constraint::index( "{$prefx}provider_index" )->on( 'provider_id' ),
 			Constraint::foreign_key( "{$prefx}monetization_fk" )
 				->on( 'monetization_id' )
 				->references( TableName::MONETIZATION->table(), 'id' )

@@ -14,7 +14,7 @@ use SmartLicenseServer\Contracts\AbstractRegistry;
 use SmartLicenseServer\Schema\Definitions\{
 	LicenseSchema, LicenseMetaSchema, LicenseActivationsSchema, PurchasesSchema, PurchaseEventsSchema, AppsSchema, AppMetaSchema, AppTransfersSchema,
 	AnalyticsLogsSchema, AnalyticsDailySchema, AppDownloadTokenSchema,
-	MonetizationSchema, PricingTierSchema, BulkMessagesSchema,
+	MonetizationSchema, PricingTierSchema, TierOffersSchema, BulkMessagesSchema,
 	BulkMessagesAppsSchema, OptionsSchema, OwnersSchema, UsersSchema,
 	UserOptionsSchema, UserSecuritySchema, UserPasskeysSchema, AuthChallengesSchema,
 	ServiceAccountsSchema, ServiceAccountAppsSchema, RolesSchema,
@@ -290,6 +290,7 @@ class SchemaRegistry extends AbstractRegistry {
 			AppDownloadTokenSchema::class,
 			MonetizationSchema::class,
 			PricingTierSchema::class,
+			TierOffersSchema::class,
 			PurchasesSchema::class,
 			PurchaseEventsSchema::class,
 			BulkMessagesSchema::class,

@@ -14,630 +14,600 @@ use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Environments\Application\Theming\View;
-use SmartLicenseServer\Exceptions\DatabaseException;
 use SmartLicenseServer\Exceptions\Exception;
-use SmartLicenseServer\HostedApps\AbstractHostedApp;
-use SmartLicenseServer\Monetization\Monetization;
+use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
-use SmartLicenseServer\Monetization\Purchase;
-use SmartLicenseServer\Monetization\PurchaseDeletion;
 use SmartLicenseServer\Monetization\PricingTier;
-use SmartLicenseServer\Monetization\Providers\CheckoutProviderInterface;
-use SmartLicenseServer\Monetization\Providers\InlineCheckoutProviderInterface;
-use SmartLicenseServer\Monetization\Providers\RecoverableHostedCheckoutProviderInterface;
-use SmartLicenseServer\Monetization\Providers\RecoverableInlineCheckoutProviderInterface;
-use SmartLicenseServer\Monetization\Providers\LocalProvider;
-use SmartLicenseServer\Monetization\PurchaseEvent;
-use SmartLicenseServer\Monetization\PurchaseRequestService;
-use SmartLicenseServer\Monetization\Sales\CheckoutRequest;
-use SmartLicenseServer\Monetization\Sales\CheckoutSession;
-use SmartLicenseServer\Monetization\Sales\PurchaseLedger;
+use SmartLicenseServer\Monetization\Providers\ManualPaymentProvider;
+use SmartLicenseServer\Monetization\Purchase;
+use SmartLicenseServer\Monetization\Sales\LicenseDelivery;
+use SmartLicenseServer\Monetization\Sales\PaymentStep;
+use SmartLicenseServer\Monetization\Sales\Receipts;
+use SmartLicenseServer\Monetization\Sales\SalesService;
+use SmartLicenseServer\Monetization\Sales\SalesUrls;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\CSRF\CSRF;
 
 /**
- * GET /checkout/{tier_id}: start the checkout of a tier's provider.
+ * The checkout: the pages buyers see and the actions they take.
  *
- * The tier must be active and its app on sale and active. A signed-in buyer's
- * email and name are passed to the provider. Each provider checkout gets a
- * core-generated ID and a purchase-ledger record before it is initialized.
+ * Pages (themed, template "checkout"):
+ *   GET  /checkout/{tier_id}                         The tier, its price and the ways to pay.
+ *   GET  /checkout/purchase/{checkout_id}            One purchase: its status and what to do next.
  *
- * The route redirects to hosted checkouts or renders the shared checkout
- * page for inline and manual-payment providers.
+ * Actions (POST, CSRF, JSON):
+ *   /checkout/{tier_id}/start                        Start a checkout with a provider.
+ *   /checkout/{tier_id}/claim                        Get a free tier's license.
+ *   /checkout/purchase/{checkout_id}/pay             Continue paying a started purchase.
+ *   /checkout/purchase/{checkout_id}/verify          Ask the provider about the payment.
+ *   /checkout/purchase/{checkout_id}/receipt         Send a manual payment's receipt.
+ *   /checkout/purchase/{checkout_id}/cancel          Give up an unpaid purchase.
+ *
+ * A purchase is shown only to its buyer: the signed-in user who started it
+ * (or whose verified email matches it), or the browser that started it for
+ * a guest. Anyone else gets 404.
  */
 class CheckoutActions {
 
-	/**
-	 * @param MonetizationRegistry $providers  The monetization providers.
-	 * @param URLManager           $urlmanager The application's URLs.
-	 * @param Guard                $guard      The signed-in buyer, if any.
-	 */
 	public function __construct(
+		private SalesService $sales,
+		private SalesUrls $sales_urls,
 		private MonetizationRegistry $providers,
+		private LicenseDelivery $delivery,
 		private URLManager $urlmanager,
 		private Guard $guard,
-		private PurchaseLedger $purchases,
 		private CSRF $csrf
 	) {}
 
-	/**
-	 * Route attribute holding the themed checkout error.
-	 */
-	private const ERROR_ATTRIBUTE = '_smliser_checkout_error';
+	/*
+	|-------
+	| PAGES
+	|-------
+	*/
 
 	/**
-	 * Middleware of GET /checkout/{tier_id}: start the provider's checkout.
-	 *
-	 * @param Request  $request
-	 * @param callable $next    The page, which shows why the checkout could not start.
-	 * @return mixed A redirect, the themed checkout page, or the unavailable page.
-	 */
-	public function redirect( Request $request, callable $next ) : mixed {
-		$checkout = $this->begin( $request );
-
-		if ( $checkout instanceof View ) {
-			return $checkout;
-		}
-
-		if ( $checkout instanceof CheckoutSession ) {
-			return Response::redirect( $checkout->url, 303 )->set_header( 'Cache-Control', 'no-store' );
-		}
-
-		$request->set( self::ERROR_ATTRIBUTE, $checkout );
-
-		return $next( $request );
-	}
-
-	/**
-	 * Page of GET /checkout/{tier_id} when the checkout could not start.
+	 * GET /checkout/{tier_id}
 	 *
 	 * @param Request $request
 	 * @return View
 	 */
-	public function unavailable_page( Request $request ) : View {
-		$error = $request->get( self::ERROR_ATTRIBUTE, null, false );
-		$error = is_array( $error )
-			? $error
-			: [
-				'message' => smliser__( 'This product is not sold here.' ),
-				'status'  => 404,
-				'data'    => [],
-			];
-		$data  = is_array( $error['data'] ?? null ) ? $error['data'] : [];
+	public function checkout_page( Request $request ) : View {
+		$sellable = $this->sales->get_sellable_tier( (int) $request->route_param( 'tier_id', 0 ) );
 
-		return View::make(
-			'checkout',
-			[
-				'unavailable'  => (string) ( $error['message'] ?? smliser__( 'This product is not sold here.' ) ),
-				'app_name'     => (string) ( $data['app_name'] ?? '' ),
-				'tier_name'    => (string) ( $data['tier_name'] ?? '' ),
-				'term'         => (string) ( $data['term'] ?? '' ),
-				'max_sites'    => (int) ( $data['max_sites'] ?? 0 ),
-				'features'     => is_array( $data['features'] ?? null ) ? $data['features'] : [],
-				'price'        => (string) ( $data['price'] ?? '' ),
-				'buyer_name'   => (string) ( $data['buyer_name'] ?? '' ),
-				'buyer_email'  => (string) ( $data['buyer_email'] ?? '' ),
-				'provider_name' => (string) ( $data['provider_name'] ?? '' ),
+		if ( $sellable instanceof Exception ) {
+			return $this->unavailable( $sellable );
+		}
+
+		$tier    = $sellable['tier'];
+		$app     = $sellable['app'];
+		$user    = $this->user();
+		$options = $this->sales->get_payment_options( $tier );
+		$renew   = $this->renewable_license( (int) $request->query( 'renew', 0 ), $tier, $user );
+
+		if ( ! $tier->is_free() && [] === $options['onsite'] && [] === $options['remote'] ) {
+			return $this->unavailable( new Exception( 'no_options', smliser__( 'This option cannot be bought at the moment.' ), [ 'status' => 410 ] ) );
+		}
+
+		return View::make( 'checkout', [
+			'view'          => 'checkout',
+			'app_name'      => $app->get_name(),
+			'tier'          => $this->tier_summary( $tier ),
+			'free'          => $tier->is_free(),
+			'onsite'        => $options['onsite'],
+			'remote'        => $options['remote'],
+			'signed_in'     => null !== $user,
+			'email_verified' => (bool) $user?->is_email_verified(),
+			'buyer_name'    => (string) $user?->get_display_name(),
+			'buyer_email'   => (string) $user?->get_email(),
+			'renew'         => $renew ? [ 'id' => (int) $renew->get_id(), 'end_date' => $renew->get_end_date() ] : null,
+			'start_url'     => $this->urlmanager->url( sprintf( '%s/%d/start', SalesUrls::CHECKOUT_PATH, $tier->get_id() ) )->url(),
+			'claim_url'     => $this->urlmanager->url( sprintf( '%s/%d/claim', SalesUrls::CHECKOUT_PATH, $tier->get_id() ) )->url(),
+			'login_url'     => $this->urlmanager->login_url()->url(),
+			'signup_url'    => $this->urlmanager->login_url( 'signup' )->url(),
+		] )
+			->set_title( sprintf( /* translators: %s: app name. */ smliser__( 'Buy %s' ), $app->get_name() ) )
+			->set_header( 'Cache-Control', 'no-store' )
+			->add_script( 'checkout' )
+			// The free claim form posts through page-forms.js, which sends the CSRF token.
+			->add_script( View::FORMS_SCRIPT );
+	}
+
+	/**
+	 * GET /checkout/purchase/{checkout_id}
+	 *
+	 * @param Request $request
+	 * @return View
+	 */
+	public function purchase_page( Request $request ) : View {
+		$purchase = $this->authorized_purchase( $request );
+
+		if ( null === $purchase ) {
+			return $this->unavailable( new Exception( 'purchase_not_found', smliser__( 'This purchase does not exist, or it was started in another browser. Sign in to see your purchases.' ), [ 'status' => 404 ] ) );
+		}
+
+		$data = [
+			'view'          => 'purchase',
+			'signed_in'     => null !== $this->user(),
+			'app_name'      => $purchase->get_app_name(),
+			'tier'          => $this->terms_summary( $purchase ),
+			'purchase'      => [
+				'checkout_id'   => $purchase->get_checkout_id(),
+				'status'        => $purchase->get_status(),
+				'status_label'  => Purchase::status_label( $purchase->get_status() ),
+				'price'         => $purchase->get_price(),
+				'provider_name' => $this->provider_name( $purchase->get_provider_id() ),
+				'recurring'     => $purchase->is_recurring(),
+				'renewal'       => $purchase->get_renews_license_id() > 0,
+				'review_note'   => Purchase::STATUS_REJECTED === $purchase->get_status() ? $purchase->get_review_note() : '',
+				'awaits_review' => $purchase->awaits_review(),
+				'manual'        => ManualPaymentProvider::get_id() === $purchase->get_provider_id(),
+				'cancellable'   => Purchase::STATUS_STARTED === $purchase->get_status() || $purchase->awaits_review(),
+				'checkable'     => ManualPaymentProvider::get_id() !== $purchase->get_provider_id()
+					&& ! in_array( $purchase->get_status(), [ Purchase::STATUS_COMPLETED, Purchase::STATUS_REFUNDED, Purchase::STATUS_CANCELLED ], true ),
 			],
-			(int) ( $error['status'] ?? 404 )
-		)
-			->set_title( smliser__( 'Payment' ) )
+			'urls'          => [
+				'pay'      => $this->purchase_action_url( $purchase, 'pay' ),
+				'verify'   => $this->purchase_action_url( $purchase, 'verify' ),
+				'receipt'  => $this->purchase_action_url( $purchase, 'receipt' ),
+				'cancel'   => $this->purchase_action_url( $purchase, 'cancel' ),
+				'checkout' => $this->urlmanager->url( sprintf( '%s/%d', SalesUrls::CHECKOUT_PATH, $purchase->get_tier_id() ) )->url(),
+				'licenses' => $this->urlmanager->client_dashboard_url( 'licenses' )->url(),
+			],
+			'instructions'  => '',
+			'accept'        => implode( ',', array_keys( Receipts::RECEIPT_TYPES ) ),
+			'max_bytes'     => Receipts::MAX_RECEIPT_BYTES,
+			'delivery'      => null,
+			'license_end'   => null,
+		];
+
+		if ( $data['purchase']['manual'] && Purchase::STATUS_STARTED === $purchase->get_status() ) {
+			$provider = $this->providers->get_provider( ManualPaymentProvider::get_id() );
+			$offer    = $purchase->get_tier()?->get_offer( ManualPaymentProvider::get_id() );
+
+			$data['instructions'] = $provider instanceof ManualPaymentProvider ? $provider->instructions( $offer?->get_data() ?? [] ) : '';
+		}
+
+		if ( Purchase::STATUS_COMPLETED === $purchase->get_status() ) {
+			$license = License::get_by_id( $purchase->get_license_id() ?: $purchase->get_renews_license_id() );
+
+			if ( $license && $purchase->get_license_id() > 0 ) {
+				$delivery = $this->delivery->prepare( $license );
+				$data['delivery'] = is_array( $delivery ) ? [
+					'license_document_url' => $delivery['license_document_url'],
+					'app_download_url'     => $delivery['app_download_url'],
+					'account_signup_url'   => null === $this->user() ? $delivery['account_signup_url'] : '',
+					'expires_at'           => $delivery['expires_at'],
+				] : null;
+			}
+
+			$data['license_end'] = $license?->get_end_date();
+		}
+
+		$view = View::make( 'checkout', $data )
+			->set_title( smliser__( 'Your purchase' ) )
+			->set_header( 'Cache-Control', 'no-store' )
+			->set_header( 'Referrer-Policy', 'no-referrer' )
+			->add_script( 'checkout' )
+			// The receipt and cancel forms post through page-forms.js, which sends the CSRF token.
+			->add_script( View::FORMS_SCRIPT );
+
+		if ( $data['purchase']['manual'] && Purchase::STATUS_STARTED === $purchase->get_status() ) {
+			$view->add_script( View::UPLOADER_ASSET )
+				->add_style( View::UPLOADER_ASSET );
+		}
+
+		return $view;
+	}
+
+	/**
+	 * Middleware of GET /purchase/{tier_id}, the old manual-payment URL: send
+	 * the browser to the tier's checkout.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function legacy_redirect( Request $request ) : Response {
+		return Response::redirect(
+			$this->urlmanager->url( sprintf( '%s/%d', SalesUrls::CHECKOUT_PATH, (int) $request->route_param( 'tier_id', 0 ) ) )->url(),
+			301
+		);
+	}
+
+	/*
+	|---------
+	| ACTIONS
+	|---------
+	*/
+
+	/**
+	 * POST /checkout/{tier_id}/start
+	 *
+	 * Body: provider_id, currency, buyer_name, buyer_email (guests), renew (a license ID).
+	 *
+	 * @param Request $request
+	 * @return Response {success, purchase_url, step: {type, url?, script_url?, provider?, config?}}
+	 */
+	public function start( Request $request ) : Response {
+		$tier = PricingTier::get_by_id( (int) $request->route_param( 'tier_id', 0 ) );
+
+		if ( null === $tier ) {
+			return $this->error( new Exception( 'tier_not_found', smliser__( 'This product is not sold here.' ), [ 'status' => 404 ] ) );
+		}
+
+		$user   = $this->user();
+		$result = $this->sales->start(
+			$tier,
+			$this->input_string( $request, 'provider_id' ),
+			$this->input_string( $request, 'currency' ),
+			$user,
+			$this->input_string( $request, 'buyer_name' ),
+			$this->input_string( $request, 'buyer_email' ),
+			$user ? '' : $this->browser_hash(),
+			(int) $this->input_string( $request, 'renew' )
+		);
+
+		if ( $result instanceof Exception ) {
+			return $this->error( $result );
+		}
+
+		return $this->step_response( $result['purchase'], $result['step'] );
+	}
+
+	/**
+	 * POST /checkout/{tier_id}/claim
+	 *
+	 * @param Request $request
+	 * @return Response {success, message, redirect}
+	 */
+	public function claim( Request $request ) : Response {
+		$user = $this->user();
+
+		if ( null === $user ) {
+			return $this->error( new Exception( 'sign_in_required', smliser__( 'Sign in to get this license.' ), [ 'status' => 401 ] ) );
+		}
+
+		$tier    = PricingTier::get_by_id( (int) $request->route_param( 'tier_id', 0 ) );
+		$license = null === $tier
+			? new Exception( 'tier_not_found', smliser__( 'This product is not sold here.' ), [ 'status' => 404 ] )
+			: $this->sales->claim_free( $tier, $user );
+
+		if ( $license instanceof Exception ) {
+			return $this->error( $license );
+		}
+
+		return Response::json( [
+			'success'  => true,
+			'message'  => smliser__( 'Your license is ready. It was also sent to your email address.' ),
+			'redirect' => $this->urlmanager->client_dashboard_url( 'licenses' )->url(),
+		] );
+	}
+
+	/**
+	 * POST /checkout/purchase/{checkout_id}/pay
+	 *
+	 * @param Request $request
+	 * @return Response Like start().
+	 */
+	public function pay( Request $request ) : Response {
+		$purchase = $this->authorized_purchase( $request );
+
+		if ( null === $purchase ) {
+			return $this->not_found();
+		}
+
+		$step = $this->sales->pay( $purchase );
+
+		return $step instanceof Exception ? $this->error( $step ) : $this->step_response( $purchase, $step );
+	}
+
+	/**
+	 * POST /checkout/purchase/{checkout_id}/verify
+	 *
+	 * Body: hint (an object the provider's widget gave; only used to find the payment).
+	 *
+	 * @param Request $request
+	 * @return Response {success, status, status_label, completed}
+	 */
+	public function verify( Request $request ) : Response {
+		$purchase = $this->authorized_purchase( $request );
+
+		if ( null === $purchase ) {
+			return $this->not_found();
+		}
+
+		$hint = $request->json( 'hint', [] );
+		$hint = is_array( $hint ) ? array_filter( $hint, static fn ( $value, $key ) : bool => is_string( $key ) && strlen( $key ) <= 64 && is_scalar( $value ) && strlen( (string) $value ) <= 255, ARRAY_FILTER_USE_BOTH ) : [];
+
+		$result = $this->sales->verify( $purchase, array_slice( $hint, 0, 10, true ) );
+
+		if ( $result instanceof Exception ) {
+			return $this->error( $result );
+		}
+
+		return Response::json( [
+			'success'      => true,
+			'status'       => $result->get_status(),
+			'status_label' => Purchase::status_label( $result->get_status() ),
+			'completed'    => Purchase::STATUS_COMPLETED === $result->get_status(),
+			'message'      => $this->status_message( $result ),
+		] )->set_header( 'Cache-Control', 'no-store' );
+	}
+
+	/**
+	 * POST /checkout/purchase/{checkout_id}/receipt (multipart)
+	 *
+	 * Fields: receipt (file), payment_reference, note.
+	 *
+	 * @param Request $request
+	 * @return Response {success, message, redirect}
+	 */
+	public function receipt( Request $request ) : Response {
+		$purchase = $this->authorized_purchase( $request );
+
+		if ( null === $purchase ) {
+			return $this->not_found();
+		}
+
+		$result = $this->sales->submit_receipt(
+			$purchase,
+			$request->get_file( 'receipt' ),
+			(string) $request->post( 'payment_reference', '' ),
+			(string) $request->post( 'note', '' ),
+			$request->ip()
+		);
+
+		if ( $result instanceof Exception ) {
+			return $this->error( $result );
+		}
+
+		return Response::json( [
+			'success'  => true,
+			'message'  => smliser__( 'Your receipt was sent. We will email you once the payment is reviewed.' ),
+			'redirect' => $this->sales_urls->purchase_url( $result )->url(),
+		] );
+	}
+
+	/**
+	 * POST /checkout/purchase/{checkout_id}/cancel
+	 *
+	 * @param Request $request
+	 * @return Response {success, message, redirect}
+	 */
+	public function cancel( Request $request ) : Response {
+		$purchase = $this->authorized_purchase( $request );
+
+		if ( null === $purchase ) {
+			return $this->not_found();
+		}
+
+		$result = $this->sales->cancel( $purchase );
+
+		if ( $result instanceof Exception ) {
+			return $this->error( $result );
+		}
+
+		return Response::json( [
+			'success'  => true,
+			'message'  => smliser__( 'The purchase was cancelled. This does not cancel or refund any payment you made.' ),
+			'redirect' => $this->sales_urls->purchase_url( $result )->url(),
+		] );
+	}
+
+	/*
+	|---------
+	| HELPERS
+	|---------
+	*/
+
+	/**
+	 * The purchase in the URL, when the requester is its buyer.
+	 *
+	 * @param Request $request
+	 * @return Purchase|null
+	 */
+	private function authorized_purchase( Request $request ) : ?Purchase {
+		$purchase = Purchase::get_by_checkout_id( (string) $request->route_param( 'checkout_id', '' ) );
+
+		if ( null === $purchase ) {
+			return null;
+		}
+
+		$user = $this->user();
+
+		if ( $user && $purchase->belongs_to_buyer( $user ) ) {
+			return $purchase;
+		}
+
+		return $purchase->is_bound_to_browser( $this->browser_hash() ) ? $purchase : null;
+	}
+
+	/**
+	 * The license the signed-in buyer asked to renew through a tier, if they may.
+	 *
+	 * @param int         $license_id
+	 * @param PricingTier $tier
+	 * @param User|null   $user
+	 * @return License|null
+	 */
+	private function renewable_license( int $license_id, PricingTier $tier, ?User $user ) : ?License {
+		if ( $license_id <= 0 || null === $user || $tier->is_free() || $tier->is_lifetime() ) {
+			return null;
+		}
+
+		$license = License::get_by_id( $license_id );
+
+		return $license && (int) $license->get_user_id() === $user->get_id() && $license->get_tier_id() === $tier->get_id() ? $license : null;
+	}
+
+	/**
+	 * The answer to start() and pay().
+	 *
+	 * @param Purchase    $purchase
+	 * @param PaymentStep $step
+	 * @return Response
+	 */
+	private function step_response( Purchase $purchase, PaymentStep $step ) : Response {
+		$data = [ 'type' => $step->type ];
+
+		if ( PaymentStep::REDIRECT === $step->type ) {
+			$data['url'] = $step->url;
+		} elseif ( PaymentStep::WIDGET === $step->type ) {
+			$data['script_url'] = $step->url;
+			$data['provider']   = $purchase->get_provider_id();
+			$data['config']     = $step->config;
+			$data['verify_url'] = $this->purchase_action_url( $purchase, 'verify' );
+		}
+
+		return Response::json( [
+			'success'      => true,
+			'purchase_url' => $this->sales_urls->purchase_url( $purchase )->url(),
+			'step'         => $data,
+		] )->set_header( 'Cache-Control', 'no-store' );
+	}
+
+	/**
+	 * What the buyer reads about a purchase's status.
+	 *
+	 * @param Purchase $purchase
+	 * @return string
+	 */
+	private function status_message( Purchase $purchase ) : string {
+		return match ( $purchase->get_status() ) {
+			Purchase::STATUS_COMPLETED => smliser__( 'Payment confirmed. Your license is ready.' ),
+			Purchase::STATUS_PENDING   => smliser__( 'Your payment is still being processed. We will email your license once it is confirmed.' ),
+			Purchase::STATUS_FAILED    => smliser__( 'The payment did not go through. You can try again.' ),
+			Purchase::STATUS_STARTED   => smliser__( 'No payment was found yet. If you paid, check again in a moment.' ),
+			default                    => Purchase::status_label( $purchase->get_status() ),
+		};
+	}
+
+	/**
+	 * The tier as the checkout page shows it.
+	 *
+	 * @param PricingTier $tier
+	 * @return array<string, mixed>
+	 */
+	private function tier_summary( PricingTier $tier ) : array {
+		return [
+			'id'        => $tier->get_id(),
+			'name'      => $tier->get_name(),
+			'term'      => $tier->get_term_label(),
+			'max_sites' => $tier->get_max_sites(),
+			'features'  => $tier->get_features(),
+			'prices'    => array_map( static fn ( $price ) : array => [ 'currency' => $price->currency, 'formatted' => $price->format() ], array_values( $tier->get_prices() ) ),
+			'recurring' => $tier->is_recurring(),
+			'starts_at' => $tier->get_starts_at(),
+		];
+	}
+
+	/**
+	 * The template a purchase was quoted with, as the purchase page shows it.
+	 *
+	 * @param Purchase $purchase
+	 * @return array<string, mixed>
+	 */
+	private function terms_summary( Purchase $purchase ) : array {
+		$tier  = $purchase->get_tier();
+		$terms = $tier ? $tier->with_terms( $purchase->get_terms() ) : null;
+
+		return [
+			'id'        => $purchase->get_tier_id(),
+			'name'      => $purchase->get_tier_name(),
+			'term'      => $terms?->get_term_label() ?? '',
+			'max_sites' => $terms?->get_max_sites() ?? 0,
+			'features'  => $terms?->get_features() ?? [],
+			'prices'    => [],
+			'recurring' => $purchase->is_recurring(),
+			'starts_at' => $terms?->get_starts_at(),
+		];
+	}
+
+	/**
+	 * @param string $provider_id
+	 * @return string
+	 */
+	private function provider_name( string $provider_id ) : string {
+		$provider = $this->providers->get_provider( $provider_id );
+
+		return $provider ? $provider::get_name() : $provider_id;
+	}
+
+	/**
+	 * @param Purchase $purchase
+	 * @param string   $action
+	 * @return string
+	 */
+	private function purchase_action_url( Purchase $purchase, string $action ) : string {
+		return $this->sales_urls->purchase_url( $purchase )->append_path( $action )->url();
+	}
+
+	/**
+	 * A string from the JSON or form body.
+	 *
+	 * @param Request $request
+	 * @param string  $key
+	 * @return string
+	 */
+	private function input_string( Request $request, string $key ) : string {
+		$value = $request->isJson() ? $request->json( $key, '' ) : $request->post( $key, '' );
+
+		return is_scalar( $value ) ? trim( (string) $value ) : '';
+	}
+
+	/**
+	 * The signed-in user, if any.
+	 *
+	 * @return User|null
+	 */
+	private function user() : ?User {
+		$actor = $this->guard->get_principal()?->get_actor();
+
+		return $actor instanceof User ? $actor : null;
+	}
+
+	/**
+	 * The guest browser's checkout binding: a hash of its own CSRF token.
+	 *
+	 * @return string
+	 */
+	private function browser_hash() : string {
+		return hash( 'sha256', $this->csrf->token( 'checkout-browser' ) );
+	}
+
+	/**
+	 * The page shown when there is nothing to buy or see.
+	 *
+	 * @param Exception $error
+	 * @return View
+	 */
+	private function unavailable( Exception $error ) : View {
+		return View::make( 'checkout', [ 'view' => 'unavailable', 'message' => $error->get_error_message() ], (int) ( $error->get_error_data()['status'] ?? 404 ) )
+			->set_title( smliser__( 'Not available' ) )
 			->set_header( 'Cache-Control', 'no-store' );
 	}
 
 	/**
-	 * Persist inline-checkout buyer details before the payment provider opens.
-	 * Guest checkouts are authorized by the browser binding recorded at start.
+	 * @return Response
 	 */
-	public function save_buyer_details( Request $request ) : Response {
-		$tier_id = (int) $request->route_param( 'tier_id', 0 );
-		$checkout_id = $request->json( 'checkout_id' );
-		$name = $request->json( 'licensee_name' );
-		$email = $request->json( 'licensee_email' );
-		$failure = smliser__( 'The checkout details could not be saved. Please try again.' );
-
-		if ( ! is_string( $checkout_id ) || 1 !== preg_match( '/^[a-f0-9]{32}$/', $checkout_id )
-			|| ! is_string( $name ) || ! is_string( $email ) ) {
-			return Response::json( [ 'success' => false, 'message' => $failure ], 400 );
-		}
-
-		$name = trim( $name );
-		$email = trim( $email );
-		if ( '' === $name || strlen( $name ) > 191 || strlen( $email ) > 254
-			|| false === filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
-			return Response::json( [ 'success' => false, 'message' => $failure ], 422 );
-		}
-
-		try {
-			$purchase = Purchase::get_by_checkout_id( $checkout_id );
-			$tier = PricingTier::get_by_id( $tier_id );
-			$provider = $purchase ? $this->providers->get_provider( $purchase->get_provider_id() ) : null;
-			if ( ! $purchase || $purchase->get_tier_id() !== $tier_id
-				|| ! $tier || $purchase->get_provider_id() !== $tier->get_provider_id()
-				|| 'provider' !== $purchase->get_purchase_method()
-				|| ! $provider instanceof InlineCheckoutProviderInterface ) {
-				return Response::json( [ 'success' => false, 'message' => $failure ], 404 );
-			}
-
-			$browser_hash = hash( 'sha256', $this->csrf->token( 'checkout-browser' ) );
-			$principal = $this->guard->get_principal();
-			$user = $principal?->get_actor();
-			if ( $purchase->get_user_id() > 0 ) {
-				if ( ! $user instanceof User || $user->get_id() !== $purchase->get_user_id()
-					|| 0 !== strcasecmp( $purchase->get_buyer_email(), $email ) ) {
-					return Response::json( [ 'success' => false, 'message' => $failure ], 404 );
-				}
-			} elseif ( ! $purchase->is_bound_to_browser( $browser_hash ) ) {
-				return Response::json( [ 'success' => false, 'message' => $failure ], 404 );
-			}
-
-			$updated = $this->purchases->update_buyer_details( $purchase, $browser_hash, $name, $email );
-			if ( $updated instanceof Exception ) {
-				return Response::json( [ 'success' => false, 'message' => $failure ], $this->provider_error_status( $updated, 500 ) );
-			}
-		} catch ( \Throwable $e ) {
-			return Response::json( [ 'success' => false, 'message' => $failure ], 500 );
-		}
-
-		return Response::json( [ 'success' => true ] );
+	private function not_found() : Response {
+		return $this->error( new Exception( 'purchase_not_found', smliser__( 'This purchase does not exist.' ), [ 'status' => 404 ] ) );
 	}
 
 	/**
-	 * Start the checkout of the tier in the URL.
-	 *
-	 * @param Request $request
-	 * @return CheckoutSession|View|array{message: string, status: int, data?: array<string, mixed>} The session/page, or why there is none.
-	 */
-	public function begin( Request $request ) : CheckoutSession|View|array {
-		$tier_id = (int) $request->route_param( 'tier_id', 0 );
-		$tier = PricingTier::get_by_id( $tier_id );
-
-		if ( null === $tier ) {
-			return $this->unavailable_hosted_recovery( $request, $tier_id ) ?? $this->unavailable_manual_recovery( $tier_id ) ?? $this->failure( smliser__( 'This product is not sold here.' ), 404 );
-		}
-
-		if ( ! $tier->is_active() ) {
-			$app = Monetization::get_by_id( $tier->get_monetization_id() )?->get_app();
-			return $this->unavailable_hosted_recovery( $request, $tier_id, $app instanceof AbstractHostedApp ? $app : null ) ?? $this->unavailable_manual_recovery( $tier_id ) ?? $this->failure( smliser__( 'This option is no longer sold.' ), 410 );
-		}
-
-		$monetization = Monetization::get_by_id( $tier->get_monetization_id() );
-		$app          = $monetization?->get_app();
-
-		if ( ! $monetization || ! $monetization->is_enabled() || ! ( $app instanceof AbstractHostedApp ) || ! $app->is_active() ) {
-			return $this->unavailable_hosted_recovery( $request, $tier_id, $app instanceof AbstractHostedApp ? $app : null ) ?? $this->unavailable_manual_recovery( $tier_id ) ?? $this->failure( smliser__( 'This product is not for sale at the moment.' ), 410 );
-		}
-
-		$user = $this->guard->get_principal()?->get_actor();
-		$user = $user instanceof User ? $user : null;
-
-		$data = [
-			'unavailable'   => '',
-			'app_name'      => $app->get_name(),
-			'tier_name'     => $tier->get_name(),
-			'term'          => $tier->get_term_label(),
-			'max_sites'     => $tier->get_max_sites(),
-			'features'      => $tier->get_features(),
-			'price'         => '',
-			'buyer_name'    => (string) $user?->get_display_name(),
-			'buyer_email'   => (string) $user?->get_email(),
-			'provider_name' => '',
-			'provider_fields' => [],
-			'manual_payment' => false,
-			'instructions'   => '',
-			'action'         => '',
-			'accept'         => '',
-			'max_bytes'      => 0,
-			'downloads_url'  => $this->urlmanager->downloads_url( $app->get_type() )->append_path( $app->get_slug() )->url(),
-		];
-
-		$provider = $this->providers->get_provider( $tier->get_provider_id() );
-
-		if ( $provider instanceof LocalProvider ) {
-			$browser_hash = $user ? '' : hash( 'sha256', $this->csrf->token( 'checkout-browser' ) );
-			try {
-				$unresolved = $user
-					? Purchase::unresolved_for_user( $tier->get_id(), $user->get_id(), $user->is_email_verified() ? $user->get_email() : '' )
-					: Purchase::unresolved_for_browser( $tier->get_id(), $browser_hash );
-				$blocked = null !== $unresolved || PurchaseDeletion::buyer_retry_blocked( $tier->get_id(), $user?->get_id() ?? 0, $user?->is_email_verified() ? $user->get_email() : '', $browser_hash );
-				$manual = $user ? null : Purchase::latest_manual_for_browser( $tier->get_id(), $browser_hash );
-				if ( $blocked && null === $manual ) {
-					return $this->failure( smliser__( 'An earlier purchase for this option is unresolved. Contact the seller before trying to pay again.' ), 409, $data );
-				}
-			} catch ( DatabaseException $e ) {
-				return $this->failure( smliser__( 'The checkout could not be started. Please contact us for help.' ), 500, $data );
-			}
-			$offer                 = $provider->get_offer( $tier );
-			$data['price']         = (string) ( $offer['price'] ?? '' );
-			$data['provider_name'] = $provider::get_name();
-			$data['manual_payment'] = true;
-			if ( null !== $manual ) {
-				$data['manual_recovery'] = $this->manual_recovery_data( $manual, $tier->get_id() );
-				$data['manual_recovery_blocked'] = $blocked;
-			}
-			$data['instructions']  = $provider->get_payment_instructions( $tier );
-			$data['action']        = $provider->get_checkout_submit_url( $tier )->url();
-			$data['accept']        = implode( ',', array_keys( PurchaseRequestService::RECEIPT_TYPES ) );
-			$data['max_bytes']     = PurchaseRequestService::MAX_RECEIPT_BYTES;
-
-			if ( $blocked ) {
-				return $this->checkout_view( $data )->set_status_code( 409 )
-					->add_script( View::FORMS_SCRIPT )
-					->add_script( 'modal' )
-					->add_style( 'modal' );
-			}
-			return $this->checkout_view( $data )
-				->add_script( View::FORMS_SCRIPT )
-				->add_script( View::UPLOADER_ASSET )
-				->add_style( View::UPLOADER_ASSET )
-				->add_script( 'modal' )
-				->add_style( 'modal' )
-				->add_script( 'checkout-result', $this->urlmanager->assets_url( 'js/checkout-result.js' ), [ 'modal' ] )
-				->add_script( 'manual-checkout-result', $this->urlmanager->assets_url( 'js/manual-checkout-result.js' ), [ 'checkout-result', View::FORMS_SCRIPT ] );
-		}
-
-		if ( ! $provider instanceof CheckoutProviderInterface ) {
-			return $this->failure(
-				smliser__( 'The checkout could not be started. Please contact us for help.' ),
-				503,
-				$data
-			);
-		}
-
-		$offer                = $provider->get_offer( $tier );
-		$data['price']        = (string) ( $offer['price'] ?? '' );
-		$data['provider_name'] = $provider::get_name();
-		$browser_hash = $user ? '' : hash( 'sha256', $this->csrf->token( 'checkout-browser' ) );
-
-		if ( Request::POST !== $request->method() ) {
-			try {
-				$unresolved = $user
-					? Purchase::unresolved_for_user( $tier->get_id(), $user->get_id(), $user->is_email_verified() ? $user->get_email() : '' )
-					: Purchase::unresolved_for_browser( $tier->get_id(), $browser_hash );
-				$blocked = null !== $unresolved || PurchaseDeletion::buyer_retry_blocked( $tier->get_id(), $user?->get_id() ?? 0, $user?->is_email_verified() ? $user->get_email() : '', $browser_hash );
-			} catch ( DatabaseException $e ) {
-				return $this->failure( smliser__( 'The checkout could not be started. Please contact us for help.' ), 500, $data );
-			}
-
-			$data['start_url'] = $this->urlmanager->url( sprintf( '%s/%d/start', \SmartLicenseServer\Monetization\Sales\SalesUrls::CHECKOUT_PATH, $tier->get_id() ) )->url();
-			$data['start_token'] = $this->csrf->token();
-			$data['recovery_tier'] = $tier->get_id();
-			$data['checkout_blocked'] = $blocked;
-			$data['collect_hosted_buyer'] = ! $user && ! $provider instanceof InlineCheckoutProviderInterface;
-			if ( $provider instanceof RecoverableHostedCheckoutProviderInterface && ! $provider instanceof InlineCheckoutProviderInterface ) {
-				$checkout_id = $request->query( 'checkout_id' );
-				try {
-					$recovery = is_string( $checkout_id ) && 1 === preg_match( '/^[a-f0-9]{32}$/', $checkout_id )
-						? Purchase::get_by_checkout_id( $checkout_id )
-						: ( $unresolved ?? Purchase::latest_completed_provider_for_browser( $tier->get_id(), $tier->get_provider_id(), hash( 'sha256', $this->csrf->token( 'checkout-browser' ) ) ) );
-					if ( $recovery && $recovery->get_tier_id() === $tier->get_id()
-						&& $recovery->get_provider_id() === $tier->get_provider_id()
-						&& 'provider' === $recovery->get_purchase_method()
-						&& ( $user ? $recovery->belongs_to_buyer( $user ) : $recovery->is_bound_to_browser( hash( 'sha256', $this->csrf->token( 'checkout-browser' ) ) ) ) ) {
-						$data['hosted_checkout_id'] = $recovery->get_checkout_id();
-						$data['hosted_verify_url'] = $this->urlmanager->url( sprintf( '%s/%d/verify', \SmartLicenseServer\Monetization\Sales\SalesUrls::CHECKOUT_PATH, $tier->get_id() ) )->url();
-						$data['hosted_auto_verify'] = is_string( $checkout_id ) && $checkout_id === $recovery->get_checkout_id();
-						$data['checkout_blocked'] = $blocked || $data['hosted_auto_verify'];
-					}
-				} catch ( DatabaseException $e ) {
-					return $this->failure( smliser__( 'The checkout could not be started. Please contact us for help.' ), 500, $data );
-				}
-			}
-			if ( $provider instanceof RecoverableInlineCheckoutProviderInterface ) {
-				try {
-					$requested_id = $request->query( 'checkout_id' );
-					$recovery = is_string( $requested_id ) && 1 === preg_match( '/^[a-f0-9]{32}$/', $requested_id )
-						? Purchase::get_by_checkout_id( $requested_id ) : $unresolved;
-					if ( $recovery && $recovery->get_tier_id() === $tier->get_id()
-						&& $recovery->get_provider_id() === $tier->get_provider_id()
-						&& 'provider' === $recovery->get_purchase_method()
-						&& '' !== $recovery->get_provider_reference()
-						&& ( $user ? $recovery->belongs_to_buyer( $user ) : $recovery->is_bound_to_browser( hash( 'sha256', $this->csrf->token( 'checkout-browser' ) ) ) ) ) {
-						$recovery_data = $provider->checkout_recovery( $recovery );
-						$data['hosted_checkout_id'] = $recovery->get_checkout_id();
-						$data['hosted_verify_url'] = $recovery_data['url'];
-						$data['hosted_verify_payload'] = $recovery_data['payload'];
-						$data['hosted_auto_verify'] = is_string( $requested_id ) && $requested_id === $recovery->get_checkout_id();
-						$data['checkout_blocked'] = true;
-					}
-				} catch ( DatabaseException $e ) {
-					return $this->failure( smliser__( 'The checkout could not be started. Please contact us for help.' ), 500, $data );
-				}
-			}
-
-			return $this->checkout_view( $data )
-				->add_script( 'modal' )
-				->add_style( 'modal' )
-				->add_script( 'checkout-result', $this->urlmanager->assets_url( 'js/checkout-result.js' ), [ 'modal' ] )
-				->add_script( 'checkout-recovery', $this->urlmanager->assets_url( 'js/checkout-recovery.js' ), [ 'checkout-result' ] );
-		}
-
-		if ( ! $user && ! $provider instanceof InlineCheckoutProviderInterface ) {
-			$name = $request->post( 'buyer_name' );
-			$email = $request->post( 'buyer_email' );
-			if ( ! is_string( $name ) || ! is_string( $email )
-				|| '' === trim( $name ) || strlen( trim( $name ) ) > 191
-				|| strlen( trim( $email ) ) > 254 || false === filter_var( trim( $email ), FILTER_VALIDATE_EMAIL ) ) {
-				return $this->failure( smliser__( 'The checkout details could not be saved. Please try again.' ), 422, $data );
-			}
-			$data['buyer_name'] = trim( $name );
-			$data['buyer_email'] = trim( $email );
-		}
-
-		$checkout_id = bin2hex( random_bytes( 16 ) );
-		$recoverable_hosted = $provider instanceof RecoverableHostedCheckoutProviderInterface && ! $provider instanceof InlineCheckoutProviderInterface;
-		$expected_payment = null;
-		if ( $recoverable_hosted ) {
-			$expected_payment = $provider->expected_hosted_payment( $tier );
-			if ( $expected_payment instanceof Exception || ! is_array( $expected_payment )
-				|| ! is_int( $expected_payment['amount_minor'] ?? null ) || $expected_payment['amount_minor'] < 0
-				|| ! is_string( $expected_payment['currency'] ?? null ) || 1 !== preg_match( '/^[A-Z]{3}$/', $expected_payment['currency'] ) ) {
-				return $this->failure( smliser__( 'The checkout could not be started. Please contact us for help.' ), 503, $data );
-			}
-		}
-		$return_url = $recoverable_hosted
-			? $this->urlmanager->url( sprintf( '%s/%d', \SmartLicenseServer\Monetization\Sales\SalesUrls::CHECKOUT_PATH, $tier->get_id() ) )->add_query_param( 'checkout_id', $checkout_id )->url()
-			: '';
-		$checkout_request = new CheckoutRequest(
-			$tier,
-			$app,
-			$tier->get_provider_id(),
-			$data['buyer_email'],
-			$data['buyer_name'],
-			$recoverable_hosted ? $return_url : $this->urlmanager->client_dashboard_url( 'licenses' )->url(),
-			$recoverable_hosted ? $return_url : $this->urlmanager->app_repository_url( $app->get_type(), $app->get_slug() )->url(),
-			$checkout_id,
-			$user?->get_id() ?? 0,
-			$data['price'],
-			(bool) $user?->is_email_verified(),
-			$browser_hash
-		);
-
-		$purchase = $this->purchases->start_checkout( $checkout_request );
-
-		if ( $purchase instanceof Exception ) {
-			\smliser_log_error( sprintf( 'Could not record checkout of tier %d with "%s": %s', $tier->get_id(), $tier->get_provider_id(), $purchase->get_error_message() ) );
-
-			return $this->failure( $purchase->get_error_message(), $this->provider_error_status( $purchase, 500 ), $data );
-		}
-		if ( $recoverable_hosted ) {
-			try {
-				Purchase::transactional( function () use ( $purchase, $expected_payment, $user ) : void {
-					$current = Purchase::get_by_id_for_update( $purchase->get_id() );
-					if ( ! $current || $current->get_checkout_id() !== $purchase->get_checkout_id() ) {
-						throw new \RuntimeException( 'The checkout was removed.' );
-					}
-					PurchaseEvent::record( $current, 'hosted_checkout_expected_payment', body: $expected_payment['amount_minor'] . '|' . $expected_payment['currency'] );
-					if ( $user ) {
-						PurchaseEvent::record( $current, 'checkout_browser_binding', body: hash( 'sha256', $this->csrf->token( 'checkout-browser' ) ) );
-					}
-				} );
-			} catch ( \Throwable $e ) {
-				return $this->failure( smliser__( 'The checkout could not be recorded.' ), 500, $data );
-			}
-		}
-
-		if ( $provider instanceof InlineCheckoutProviderInterface ) {
-			$view  = $this->checkout_view( $data )
-				->add_script( 'modal' )
-				->add_style( 'modal' )
-				->add_script( 'checkout-result', $this->urlmanager->assets_url( 'js/checkout-result.js' ), [ 'modal' ] );
-			$error = $provider->prepare_inline_checkout( $checkout_request, $view );
-
-			if ( $error instanceof Exception ) {
-				\smliser_log_error( sprintf( 'Checkout of tier %d with "%s" failed: %s', $tier->get_id(), $tier->get_provider_id(), $error->get_error_message() ) );
-				$recorded = $this->purchases->update_checkout( $purchase, Purchase::STATUS_PROCESSING, 'checkout_initialization_uncertain' );
-
-				if ( $recorded instanceof Exception ) {
-					\smliser_log_error( sprintf( 'Could not record failed checkout %s: %s', $checkout_request->checkout_id, $recorded->get_error_message() ) );
-				}
-
-				return $this->failure(
-					smliser__( 'We could not confirm whether checkout started. Contact the seller before trying to pay again.' ),
-					$this->provider_error_status( $error, 503 ),
-					$data
-				);
-			}
-
-			$provider_reference = $view->get( 'provider_reference', '' );
-			$updated = $this->purchases->update_checkout(
-				$purchase,
-				Purchase::STATUS_PENDING,
-				'inline_checkout_ready',
-				is_string( $provider_reference ) ? $provider_reference : ''
-			);
-
-			if ( $updated instanceof Exception ) {
-				\smliser_log_error( sprintf( 'Could not update checkout %s before rendering payment: %s', $checkout_request->checkout_id, $updated->get_error_message() ) );
-
-				return $this->failure(
-					smliser__( 'We could not confirm whether checkout started. Contact the seller before trying to pay again.' ),
-					500,
-					$data
-				);
-			}
-
-			return $view;
-		}
-
-		$session = $provider->create_checkout( $checkout_request );
-
-		if ( $session instanceof Exception ) {
-			\smliser_log_error( sprintf( 'Checkout of tier %d with "%s" failed: %s', $tier->get_id(), $tier->get_provider_id(), $session->get_error_message() ) );
-			$recorded = $this->purchases->update_checkout( $purchase, Purchase::STATUS_PROCESSING, 'checkout_initialization_uncertain' );
-
-			if ( $recorded instanceof Exception ) {
-				\smliser_log_error( sprintf( 'Could not record failed checkout %s: %s', $checkout_request->checkout_id, $recorded->get_error_message() ) );
-			}
-			return $this->failure(
-				smliser__( 'We could not confirm whether checkout started. Contact the seller before trying to pay again.' ),
-				$this->provider_error_status( $session, 502 ),
-				$data
-			);
-		}
-
-		if ( $recoverable_hosted && '' === $session->reference ) {
-			$this->purchases->update_checkout( $purchase, Purchase::STATUS_PROCESSING, 'checkout_initialization_uncertain' );
-			return $this->failure( smliser__( 'We could not confirm whether checkout started. Contact the seller before trying to pay again.' ), 502, $data );
-		}
-
-		$updated = $this->purchases->update_checkout(
-			$purchase,
-			Purchase::STATUS_PENDING,
-			'hosted_checkout_ready',
-			$session->reference
-		);
-
-		if ( $updated instanceof Exception ) {
-			\smliser_log_error( sprintf( 'Could not update checkout %s after provider initialization: %s', $checkout_request->checkout_id, $updated->get_error_message() ) );
-
-			return $this->failure(
-				smliser__( 'We could not confirm whether checkout started. Contact the seller before trying to pay again.' ),
-				500,
-				$data
-			);
-		}
-
-		return $session;
-	}
-
-	/**
-	 * Build the base page the active theme renders for an inline provider.
-	 *
-	 * @param array<string, mixed> $data
-	 * @return View
-	 */
-	private function checkout_view( array $data ) : View {
-		return View::make( 'checkout', $data )
-			->set_title( smliser__( 'Payment' ) )
-			->set_header( 'Cache-Control', 'no-store' )
-			->set_header( 'Referrer-Policy', 'no-referrer' );
-	}
-
-	/**
-	 * Allow an existing checkout to be verified even after it stops being sold.
-	 */
-	private function unavailable_hosted_recovery( Request $request, int $tier_id, ?AbstractHostedApp $app = null ) : ?View {
-		if ( Request::GET !== $request->method() || $tier_id <= 0 ) {
-			return null;
-		}
-		try {
-			$user = $this->guard->get_principal()?->get_actor();
-			$user = $user instanceof User ? $user : null;
-			$hash = hash( 'sha256', $this->csrf->token( 'checkout-browser' ) );
-			$id = $request->query( 'checkout_id' );
-			$purchase = is_string( $id ) && 1 === preg_match( '/^[a-f0-9]{32}$/', $id )
-				? Purchase::get_by_checkout_id( $id )
-				: ( $user ? Purchase::unresolved_for_user( $tier_id, $user->get_id(), $user->is_email_verified() ? $user->get_email() : '' ) : Purchase::unresolved_for_browser( $tier_id, $hash ) );
-			$purchase ??= Purchase::latest_completed_provider_for_browser( $tier_id, '', $hash );
-			if ( ! $purchase || $purchase->get_tier_id() !== $tier_id || 'provider' !== $purchase->get_purchase_method()
-				|| ! ( $user ? $purchase->belongs_to_buyer( $user ) : $purchase->is_bound_to_browser( $hash ) ) ) {
-				return null;
-			}
-			$provider = $this->providers->get_provider( $purchase->get_provider_id() );
-			$inline = $provider instanceof RecoverableInlineCheckoutProviderInterface;
-			if ( ! $inline && ( ! $provider instanceof RecoverableHostedCheckoutProviderInterface || $provider instanceof InlineCheckoutProviderInterface ) ) {
-				return null;
-			}
-			$path = sprintf( '%s/%d', \SmartLicenseServer\Monetization\Sales\SalesUrls::CHECKOUT_PATH, $tier_id );
-			$recovery_data = $inline ? $provider->checkout_recovery( $purchase ) : null;
-			return $this->checkout_view( [
-				'unavailable' => '',
-				'app_name' => $purchase->get_app_name(),
-				'tier_name' => $purchase->get_tier_name(),
-				'term' => '',
-				'max_sites' => 0,
-				'features' => [],
-				'price' => $purchase->get_price(),
-				'provider_name' => $provider::get_name(),
-				'start_url' => $this->urlmanager->url( $path . '/start' )->url(),
-				'start_token' => $this->csrf->token(),
-				'recovery_tier' => $tier_id,
-				'checkout_blocked' => true,
-				'hosted_checkout_id' => $purchase->get_checkout_id(),
-				'hosted_verify_url' => $inline ? $recovery_data['url'] : $this->urlmanager->url( $path . '/verify' )->url(),
-				'hosted_verify_payload' => $inline ? $recovery_data['payload'] : [],
-				'hosted_auto_verify' => is_string( $id ) && $id === $purchase->get_checkout_id(),
-				'downloads_url' => $app
-					? $this->urlmanager->downloads_url( $app->get_type() )->append_path( $app->get_slug() )->url()
-					: $this->urlmanager->repository_url()->url(),
-			] )->add_script( 'modal' )->add_style( 'modal' )
-				->add_script( 'checkout-result', $this->urlmanager->assets_url( 'js/checkout-result.js' ), [ 'modal' ] )
-				->add_script( 'checkout-recovery', $this->urlmanager->assets_url( 'js/checkout-recovery.js' ), [ 'checkout-result' ] );
-		} catch ( \Throwable $e ) {
-			return null;
-		}
-	}
-
-	/**
-	 * Keep withdrawal available after the product or tier stops being sold.
-	 */
-	private function unavailable_manual_recovery( int $tier_id ) : ?View {
-		if ( $tier_id <= 0 || $this->guard->has_principal() ) {
-			return null;
-		}
-		try {
-			$manual = Purchase::latest_manual_for_browser( $tier_id, hash( 'sha256', $this->csrf->token( 'checkout-browser' ) ) );
-		} catch ( DatabaseException $e ) {
-			return null;
-		}
-		if ( null === $manual || ! in_array( $manual->get_status(), [ Purchase::STATUS_PENDING, Purchase::STATUS_CANCELLED, Purchase::STATUS_REJECTED ], true ) ) {
-			return null;
-		}
-		return $this->checkout_view( [
-			'unavailable' => '',
-			'app_name' => $manual->get_app_name(),
-			'tier_name' => $manual->get_tier_name(),
-			'provider_name' => '',
-			'manual_recovery_only' => true,
-			'manual_recovery' => $this->manual_recovery_data( $manual, $tier_id ),
-			'manual_recovery_blocked' => Purchase::STATUS_CANCELLED !== $manual->get_status(),
-		] )->set_status_code( 409 )
-			->add_script( View::FORMS_SCRIPT )
-			->add_script( 'modal' )
-			->add_style( 'modal' );
-	}
-
-	/**
-	 * @return array{id:int,status:string,withdraw_url:string,withdraw_token:string}
-	 */
-	private function manual_recovery_data( Purchase $manual, int $tier_id ) : array {
-		return [
-			'id' => $manual->get_id(),
-			'status' => Purchase::STATUS_CANCELLED === $manual->get_status()
-				? smliser__( 'Request withdrawn' )
-				: Purchase::status_label( $manual->get_status(), 'manual' ),
-			'withdraw_url' => $manual->is_pending()
-				? $this->urlmanager->url( sprintf( '%s/%d/withdraw', \SmartLicenseServer\Monetization\Sales\SalesUrls::CHECKOUT_PATH, $tier_id ) )->url()
-				: '',
-			'withdraw_token' => $manual->is_pending() ? $this->csrf->token() : '',
-		];
-	}
-
-	/**
-	 * An error to show through the themed checkout page.
-	 *
-	 * @param string               $message
-	 * @param int                  $status
-	 * @param array<string, mixed> $data
-	 * @return array{message: string, status: int, data: array<string, mixed>}
-	 */
-	private function failure( string $message, int $status, array $data = [] ) : array {
-		return [ 'message' => $message, 'status' => $status, 'data' => $data ];
-	}
-
-	/**
-	 * Use a provider's HTTP status only when it is a valid error status.
+	 * A JSON error.
 	 *
 	 * @param Exception $error
-	 * @param int       $default
-	 * @return int
+	 * @return Response
 	 */
-	private function provider_error_status( Exception $error, int $default ) : int {
-		$status = filter_var( $error->get_error_data()['status'] ?? null, FILTER_VALIDATE_INT );
+	private function error( Exception $error ) : Response {
+		$data = $error->get_error_data();
+		$data = is_array( $data ) ? $data : [];
 
-		return is_int( $status ) && 400 <= $status && 599 >= $status ? $status : $default;
+		return Response::json( [
+			'success'  => false,
+			'message'  => $error->get_error_message(),
+			'field_id' => (string) ( $data['field_id'] ?? '' ),
+		], (int) ( $data['status'] ?? 400 ) )->set_header( 'Cache-Control', 'no-store' );
 	}
-
 }

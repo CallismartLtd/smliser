@@ -1,97 +1,77 @@
 <?php
 /**
- * Remote Provider class file
+ * Remote provider class file.
  *
  * @author Callistus Nwachukwu
- * @package SmartLicenseServer
- * @subpackage Monetization
+ * @package SmartLicenseServer\Monetization\Providers
  */
+
+declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Monetization\Providers;
 
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
-use SmartLicenseServer\Monetization\PricingTier;
+use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Security\Actors\ServiceAccount;
 
 /**
- * Sells through a store that runs elsewhere and has no extension here.
+ * Stores that sell elsewhere (a WooCommerce site, a marketplace) at their
+ * own price, and issue licenses here through the Licensing API.
  *
- * The store (a WooCommerce site, Smart Woo, any shop) authenticates with a
- * service account and calls the REST Licensing API when it confirms a sale.
- * Each tier this provider sells is bound to one service account: that
- * account is the tier's channel, and only it can issue licenses from the
- * tier. Its licenses carry the provider ID "remote:<service account ID>".
+ * A store needs no code on this server: it authenticates with a service
+ * account. Each service account is a seller of its own, so a remote offer's
+ * provider ID is "remote:<service account ID>" (its channel), and only that
+ * account can issue licenses from the tier. A tier can be offered only
+ * through service accounts of the app's owner (any active account, for an
+ * app without an owner).
  *
- * A tier can be bound only to a service account of the app's owner; an
- * app without an owner can be bound to any service account. Only accounts
- * that can authenticate are offered.
+ * The offer's price and link are only shown on the checkout page: the
+ * store charges its own price.
  */
 class RemoteProvider implements MonetizationProviderInterface {
 
-	/**
-	 * {@inheritdoc}
-	 */
 	public static function get_id() : string {
 		return 'remote';
 	}
 
-	/**
-	 * {@inheritdoc}
-	 */
 	public static function get_name() : string {
 		return smliser__( 'Remote store' );
 	}
 
 	/**
-	 * {@inheritdoc}
+	 * The full provider ID of a store's offers.
 	 *
-	 * The remote provider has no provider-wide settings.
+	 * @param string $service_account_id The service account's identifier.
+	 * @return string "remote:<service account ID>"
+	 */
+	public static function provider_id_for( string $service_account_id ) : string {
+		return MonetizationRegistry::make_provider_id( static::get_id(), $service_account_id );
+	}
+
+	/**
+	 * No provider-wide settings.
+	 *
+	 * @return array{}
 	 */
 	public function get_settings_schema() : array {
 		return [];
 	}
 
-	/**
-	 * {@inheritdoc}
-	 */
 	public function set_settings( array $settings ) : void {}
 
-	/**
-	 * {@inheritdoc}
-	 */
-	public function get_tier_schema( HostedAppsInterface $app ) : array {
-		$options = [];
-
-		foreach ( $this->bindable_accounts( $app ) as $account ) {
-			$options[ $account->get_identifier() ] = $account->get_display_name();
-		}
-
-		$description = empty( $options )
-			? ( $app->get_owner_id()
-				? smliser__( 'This app\'s owner has no active service account. Create one for the owner under Accounts → Service Accounts, then reload this page.' )
-				: smliser__( 'There is no active service account. Create one under Accounts → Service Accounts, then reload this page.' ) )
-			: smliser__( 'The service account the store uses. Only it can issue licenses from this tier.' );
-
+	public function get_offer_schema( HostedAppsInterface $app ) : array {
 		return [
-			'service_account' => [
-				'type'        => 'select',
-				'label'       => smliser__( 'Store service account' ),
-				'default'     => '',
-				'description' => $description,
-				'required'    => true,
-				'options'     => $options,
-			],
 			'price' => [
 				'type'        => 'text',
-				'label'       => smliser__( 'Price' ),
+				'label'       => smliser__( 'Price shown' ),
 				'default'     => '',
-				'description' => smliser__( 'The price as buyers read it, e.g. "$49 / year". Shown as is.' ),
+				'description' => smliser__( 'The store\'s price as buyers read it, e.g. "$49 / year". Shown on the checkout page only.' ),
 				'required'    => false,
 			],
 			'checkout_url' => [
 				'type'        => 'url',
-				'label'       => smliser__( 'Checkout URL' ),
+				'label'       => smliser__( 'Store link' ),
 				'default'     => '',
 				'description' => smliser__( 'Where buyers buy this tier on the store.' ),
 				'required'    => false,
@@ -99,57 +79,27 @@ class RemoteProvider implements MonetizationProviderInterface {
 		];
 	}
 
-	/**
-	 * {@inheritdoc}
-	 */
-	public function prepare_tier_data( array $input, HostedAppsInterface $app ) : array|Exception {
-		$identifier   = trim( (string) ( $input['service_account'] ?? '' ) );
+	public function prepare_offer_data( array $input, HostedAppsInterface $app ) : array|Exception {
 		$price        = trim( strip_tags( (string) ( $input['price'] ?? '' ) ) );
 		$checkout_url = trim( (string) ( $input['checkout_url'] ?? '' ) );
 
-		if ( ! isset( $this->bindable_accounts( $app )[ $identifier ] ) ) {
-			return new Exception( 'invalid_service_account', smliser__( 'Choose an active service account of this app\'s owner.' ), [ 'status' => 400, 'field_id' => 'service_account' ] );
-		}
-
 		if ( '' !== $checkout_url && ! static::is_http_url( $checkout_url ) ) {
-			return new Exception( 'invalid_checkout_url', smliser__( 'The checkout URL must be an http or https URL.' ), [ 'status' => 400, 'field_id' => 'checkout_url' ] );
+			return new Exception( 'invalid_checkout_url', smliser__( 'The store link must be an http or https URL.' ), [ 'status' => 400, 'field_id' => 'checkout_url' ] );
 		}
 
 		return [
-			'service_account' => $identifier,
-			'price'           => $price,
-			'checkout_url'    => $checkout_url,
+			'price'        => mb_substr( $price, 0, 100 ),
+			'checkout_url' => $checkout_url,
 		];
 	}
 
 	/**
-	 * {@inheritdoc}
-	 *
-	 * The channel is the service account ID.
-	 */
-	public function get_channel( array $data ) : string {
-		return (string) ( $data['service_account'] ?? '' );
-	}
-
-	/**
-	 * {@inheritdoc}
-	 */
-	public function get_offer( PricingTier $tier ) : array {
-		$data = $tier->get_provider_data();
-
-		return [
-			'price'        => (string) ( $data['price'] ?? '' ),
-			'checkout_url' => (string) ( $data['checkout_url'] ?? '' ),
-		];
-	}
-
-	/**
-	 * The service accounts a tier of the app can be bound to, keyed by identifier.
+	 * The service accounts that can sell an app's tiers.
 	 *
 	 * @param HostedAppsInterface $app
-	 * @return array<string, ServiceAccount>
+	 * @return array<string, ServiceAccount> Identifier => account.
 	 */
-	protected function bindable_accounts( HostedAppsInterface $app ) : array {
+	public function get_channels( HostedAppsInterface $app ) : array {
 		$owner_id = (int) $app->get_owner_id();
 		$accounts = [];
 

@@ -17,6 +17,7 @@ use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Monetization\License;
+use SmartLicenseServer\Monetization\Sales\SalesService;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Guard;
 
@@ -28,6 +29,9 @@ use SmartLicenseServer\Security\Context\Guard;
  *                             compromised. It is deactivated, so it is refused on
  *                             every site, and the event is logged as the REST API's
  *                             license deactivation is. No site is freed.
+ *   POST licenses/stop-renewal "license_id": stop the license's automatic renewal at its
+ *                             payment provider (SalesService::stop_renewal()). The
+ *                             license keeps working to its end.
  *
  * There is deliberately no action that frees a site (remove, uninstall,
  * reset or transfer an activation) or reactivates a license: those belong
@@ -48,8 +52,40 @@ final class LicenseActions {
 	public function __construct(
 		private Guard $guard,
 		private RepositoryAnalytics $analytics,
-		private URLManager $urlmanager
+		private URLManager $urlmanager,
+		private SalesService $sales
 	) {}
+
+	/**
+	 * Stop the user's license from renewing automatically.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function stop_renewal( Request $request ) : Response {
+		$denied = ( new ClientContext( $this->guard ) )->deny_outside_personal();
+
+		if ( null !== $denied ) {
+			return $this->failure( $denied->get_error_message(), 403 );
+		}
+
+		$license = LicenseHolderPolicy::find( (int) $request->get( 'license_id', 0 ), $this->current_user() );
+
+		if ( null === $license ) {
+			return $this->failure( smliser__( 'This license does not exist.' ), 404 );
+		}
+
+		$stopped = $this->sales->stop_renewal( $license );
+
+		if ( $stopped instanceof \SmartLicenseServer\Exceptions\Exception ) {
+			return $this->failure( $stopped->get_error_message(), (int) ( $stopped->get_error_data()['status'] ?? 500 ) );
+		}
+
+		return $this->success(
+			smliser__( 'Automatic renewal is stopped. The license keeps working until it ends.' ),
+			$this->urlmanager->client_dashboard_url( 'licenses', [ 'license' => $license->get_id() ] )->url()
+		);
+	}
 
 	/**
 	 * Deactivate the user's license (report it as compromised).

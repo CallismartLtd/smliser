@@ -107,7 +107,7 @@ final class LicenseHolderPolicyTest extends TestCase {
 		}
 	}
 
-	public function test_license_actions_offer_deactivation_only() : void {
+	public function test_license_actions_offer_deactivation_and_stopping_renewal_only() : void {
 		$methods = array_map(
 			static fn ( \ReflectionMethod $method ) : string => $method->getName(),
 			( new \ReflectionClass( LicenseActions::class ) )->getMethods( \ReflectionMethod::IS_PUBLIC )
@@ -115,7 +115,8 @@ final class LicenseHolderPolicyTest extends TestCase {
 
 		sort( $methods );
 
-		$this->assertSame( [ '__construct', 'deactivate' ], $methods );
+		// Stopping automatic renewal is billing: the license keeps working to its end.
+		$this->assertSame( [ '__construct', 'deactivate', 'stop_renewal' ], $methods );
 	}
 
 	public function test_no_client_route_frees_sites_or_reactivates() : void {
@@ -131,7 +132,7 @@ final class LicenseHolderPolicyTest extends TestCase {
 
 		$license_routes = array_values( array_filter( $matches[1], static fn ( string $route ) : bool => str_starts_with( $route, 'licenses' ) ) );
 
-		$this->assertSame( [ 'licenses/deactivate' ], $license_routes );
+		$this->assertSame( [ 'licenses/deactivate', 'licenses/stop-renewal' ], $license_routes );
 		$this->assertSame( 0, preg_match( '/uninstall|remove|reset|reactivat|transfer|release/i', implode( ' ', $license_routes ) ) );
 		$this->assertStringNotContainsString( 'remove_activated_domain', (string) file_get_contents( dirname( __DIR__, 2 ) . '/src/ClientDashboard/ActionHandlers/LicenseActions.php' ) );
 	}

@@ -12,6 +12,8 @@ use DateTimeImmutable;
 use DateTimeZone;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
+use SmartLicenseServer\Events\EventDispatcher;
+use SmartLicenseServer\Events\Monetization\SaleProcessed;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
@@ -31,7 +33,7 @@ use SmartLicenseServer\Security\Context\Principal;
  * A store sells on its own site; when it confirms a sale, it calls this API
  * with a service account. The store sells through the remote provider, and
  * its channel is its service account: it sees and issues from the tiers
- * bound to its account only, and sees and changes the licenses it issued
+ * that list its channel as an offer only, and sees and changes the licenses it issued
  * only ("remote:<service account ID>"). Anything outside its channel is
  * not found (404), never forbidden, so other stores' data is not revealed.
  *
@@ -96,7 +98,10 @@ class Licensing {
 	*/
 
 	/**
-	 * GET licensing/tiers: the tiers bound to the calling store.
+	 * GET licensing/tiers: the tiers that offer the calling store as a way to buy.
+	 *
+	 * Each tier is a license template; the store sells it at its own price
+	 * (the "offer" shows what the app owner wrote there).
 	 *
 	 * @param Request $request
 	 * @return Response
@@ -104,8 +109,11 @@ class Licensing {
 	public function tiers_response( Request $request ) : Response {
 		$tiers = [];
 
-		foreach ( PricingTier::get_by_provider( $this->channel() ) as $tier ) {
-			$app = Monetization::get_by_id( $tier->get_monetization_id() )?->get_app();
+		$channel = $this->channel();
+
+		foreach ( PricingTier::get_by_provider( $channel ) as $tier ) {
+			$app   = Monetization::get_by_id( $tier->get_monetization_id() )?->get_app();
+			$offer = $tier->get_offer( $channel );
 
 			$tiers[] = [
 				'id'          => $tier->get_id(),
@@ -116,6 +124,11 @@ class Licensing {
 				'term_label'  => $tier->get_term_label(),
 				'max_sites'   => $tier->get_max_sites(),
 				'features'    => $tier->get_features(),
+				'starts_at'   => $tier->get_starts_at()?->format( DATE_ATOM ),
+				'offer'       => [
+					'price'        => (string) $offer?->get( 'price', '' ),
+					'checkout_url' => (string) $offer?->get( 'checkout_url', '' ),
+				],
 				'app'         => $app ? [ 'type' => $app->get_type(), 'slug' => $app->get_slug(), 'name' => $app->get_name() ] : null,
 			];
 		}
@@ -145,7 +158,7 @@ class Licensing {
 			return $this->error( 'missing_external_ref', smliser__( 'external_ref, your reference for the sale, is required.' ), 400 );
 		}
 
-		if ( ! $tier || $tier->get_provider_id() !== $channel ) {
+		if ( ! $tier || null === $tier->get_offer( $channel ) ) {
 			return $this->error( 'tier_not_found', smliser__( 'No pricing tier with this ID is sold by your store.' ), 404 );
 		}
 
@@ -168,6 +181,10 @@ class Licensing {
 
 		if ( $license instanceof Exception ) {
 			return Response::error( $license, (int) ( $license->get_error_data()['status'] ?? 400 ) );
+		}
+
+		if ( ! $existing ) {
+			$this->announce( $license, $channel );
 		}
 
 		return Response::json( [ 'license' => $this->license_to_array( $license ), 'created' => ! $existing ], $existing ? 200 : 201 );
@@ -303,6 +320,20 @@ class Licensing {
 		}
 
 		return $principal->can_any( $capabilities ) ? true : new RequestException( 'unauthorized_scope' );
+	}
+
+	/**
+	 * Tell listeners a store sold a license (SaleProcessed, outcome "issued").
+	 *
+	 * @param License $license
+	 * @param string  $channel
+	 */
+	protected function announce( License $license, string $channel ) : void {
+		try {
+			EventDispatcher::instance()->dispatch( new SaleProcessed( SaleProcessed::ISSUED, $license, $channel ) );
+		} catch ( \Throwable $e ) {
+			// A listener's failure never undoes a sale.
+		}
 	}
 
 	/**

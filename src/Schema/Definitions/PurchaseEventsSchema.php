@@ -14,7 +14,11 @@ use SmartLicenseServer\Schema\DatabaseSchemaInterface;
 use SmartLicenseServer\Schema\TableName;
 
 /**
- * Append-only provider and reviewer activity for a purchase.
+ * The history of a purchase: what the provider reported and what reviewers
+ * did, oldest first. `provider_event_id` is the provider's ID of a
+ * notification, unique per provider, so a notification delivered twice is
+ * applied once. `reference` is the payment reference of a renewal, so a
+ * refund of that payment finds its license.
  */
 final class PurchaseEventsSchema implements DatabaseSchemaInterface {
 
@@ -37,6 +41,7 @@ final class PurchaseEventsSchema implements DatabaseSchemaInterface {
 			Column::make( 'legacy_note_id' )->type( ColumnType::BIG_INT )->unsigned(),
 			Column::make( 'provider_id' )->type( ColumnType::VARCHAR )->size( 100 ),
 			Column::make( 'provider_event_id' )->type( ColumnType::VARCHAR )->size( 191 ),
+			Column::make( 'reference' )->type( ColumnType::VARCHAR )->size( 191 ),
 			Column::make( 'event_type' )->type( ColumnType::VARCHAR )->size( 40 )->required(),
 			Column::make( 'status' )->type( ColumnType::VARCHAR )->size( 30 ),
 			Column::make( 'author_id' )->type( ColumnType::BIG_INT )->unsigned(),
@@ -55,6 +60,7 @@ final class PurchaseEventsSchema implements DatabaseSchemaInterface {
 			Constraint::unique( "{$prefix}legacy_note_unique" )->on( 'legacy_note_id' ),
 			Constraint::unique( "{$prefix}provider_event_unique" )->on( 'provider_id', 'provider_event_id' ),
 			Constraint::index( "{$prefix}purchase_id_index" )->on( 'purchase_id' ),
+			Constraint::index( "{$prefix}reference_index" )->on( 'provider_id', 'reference' ),
 			Constraint::index( "{$prefix}status_index" )->on( 'status' ),
 		];
 	}

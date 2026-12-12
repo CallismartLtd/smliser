@@ -19,6 +19,7 @@ use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\Monetization\Monetization;
+use SmartLicenseServer\Monetization\PricingTier;
 use SmartLicenseServer\Utils\Format;
 use SmartLicenseServer\RESTAPI\RESTProviderInterface;
 
@@ -372,9 +373,9 @@ final class RepositoryPages {
 	 * What buyers can buy for an app: its active pricing tiers as buyers see them.
 	 *
 	 * Empty when the app is not monetized or its monetization is disabled.
-	 * Each tier carries its provider's offer; a tier whose offer has no
-	 * checkout URL (e.g. licenses only an admin issues) is listed without a
-	 * way to buy it here.
+	 * A tier with no way to pay listed (e.g. licenses only an admin issues)
+	 * is shown without a checkout link; a tier sold by stores only links to
+	 * its checkout page, which lists the stores.
 	 *
 	 * @param AbstractHostedApp $app
 	 * @return list<array{
@@ -403,8 +404,10 @@ final class RepositoryPages {
 				'term_label'   => (string) $tier['term_label'],
 				'max_sites'    => (int) $tier['max_sites'],
 				'features'     => array_values( array_map( 'strval', (array) $tier['features'] ) ),
-				'price'        => (string) ( $tier['offer']['price'] ?? '' ),
-				'checkout_url' => $this->http_url( (string) ( $tier['offer']['checkout_url'] ?? '' ) ),
+				'price'        => PricingTier::PRICING_FREE === $tier['pricing']
+					? smliser__( 'Free' )
+					: implode( ' / ', array_column( (array) $tier['prices'], 'formatted' ) ),
+				'checkout_url' => $this->http_url( (string) $tier['checkout_url'] ),
 			];
 		}
 

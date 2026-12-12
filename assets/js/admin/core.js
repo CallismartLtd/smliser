@@ -1409,121 +1409,31 @@
 			return;
 		}
 
-		const editor = document.querySelector( '#smliser-app-monetization-editor' );
-
-		/** @type {HTMLFormElement} */
+		/** @type {HTMLFormElement|null} */
 		const tierForm = document.querySelector( '#tier-form' );
 
-		/** @type {SmliserModal|null} */
-		let editorModal = null;
-
-		const requireField = ( field ) => {
-			if ( ! field.value.trim() ) {
-				flagInvalid( field, `${ field.getAttribute( 'field-name' ) || smliserI18n.__( 'This field' ) } is required.` );
-			}
-		};
-
 		const highlightErrorField = ( fieldId, message ) => {
-			const field = tierForm.querySelector( `#${ CSS.escape( fieldId ) }` );
+			const field = tierForm?.querySelector( `#${ CSS.escape( fieldId ) }` );
 
 			if ( field ) {
 				flagInvalid( field, message );
 				field.reportValidity();
+				field.scrollIntoView( { block: 'center' } );
 			}
 		};
 
-		/**
-		 * Show the selected provider's tier fields; the others are hidden and
-		 * disabled, so they are neither required nor submitted.
-		 *
-		 * @param {string} providerId - The selected provider ID; empty for none.
-		 */
-		const showProviderFields = ( providerId ) => {
-			tierForm.querySelectorAll( '.smliser-tier-provider-fields' ).forEach( ( group ) => {
-				const active = group.dataset.provider === providerId;
+		// Free tiers have no prices: hide and disable the price fields, so they are not posted.
+		const pricing = tierForm?.querySelector( '[data-tier-pricing]' );
+		const paid    = tierForm?.querySelector( '[data-tier-paid]' );
 
-				group.classList.toggle( 'smliser-hide', ! active );
-				group.querySelectorAll( 'input, select, textarea' ).forEach( ( field ) => {
-					field.disabled = ! active;
-				} );
-			} );
-		};
+		pricing?.addEventListener( 'change', () => {
+			const isPaid = 'paid' === pricing.value;
 
-		tierForm.querySelector( '#provider_id' )?.addEventListener( 'change', ( e ) => showProviderFields( e.target.value ) );
-
-		const openEditor = ( isEdit = false ) => {
-			if ( ! editorModal ) {
-				const submitBtn = el( 'button', {
-					type: 'submit',
-					className: 'button smliser-nav-btn',
-					innerHTML: '<span class="ti ti-cloud"></span> ' + smliserI18n.esc( smliserI18n.__( 'Save' ) ),
-				} );
-
-				submitBtn.setAttribute( 'form', tierForm.id );
-				editor.classList.remove( 'smliser-hide' );
-
-				editorModal = new SmliserModal( {
-					title: smliserI18n.__( 'Add Pricing Tier' ),
-					body: editor,
-					footer: submitBtn,
-				} );
-			}
-
-			editorModal.setTitle( isEdit ? smliserI18n.__( 'Edit Pricing Tier' ) : smliserI18n.__( 'Add Pricing Tier' ) );
-			editorModal.open();
-		};
+			paid.hidden   = ! isPaid;
+			paid.disabled = ! isPaid;
+		} );
 
 		const actions = {
-			addNewTier() {
-				tierForm.querySelectorAll( 'input, select, textarea' ).forEach( ( input ) => {
-					if ( 'action' === input.name ) {
-						input.value = 'smliser_save_monetization_tier';
-					} else if ( 'tier_id' === input.name || 'hidden' !== input.type ) {
-						input.value = '';
-					}
-				} );
-
-				tierForm.querySelector( '#term_unit' ).value   = 'lifetime';
-				tierForm.querySelector( '#term_length' ).value = '1';
-				showProviderFields( '' );
-
-				openEditor();
-			},
-
-			editTier( json ) {
-				const tier = StringUtils.JSONparse( json );
-
-				if ( ! tier ) {
-					return;
-				}
-
-				tierForm.querySelector( 'input[name="action"]' ).value  = 'smliser_save_monetization_tier';
-				tierForm.querySelector( 'input[name="tier_id"]' ).value = tier.id ?? '';
-
-				const values = {
-					tier_name: tier.name,
-					term_unit: tier.term_unit,
-					term_length: tier.term_length || 1,
-					max_sites: -1 === tier.max_sites ? '' : tier.max_sites,
-					features: Array.isArray( tier.features ) ? tier.features.join( ', ' ) : tier.features,
-					provider_id: tier.provider_id,
-				};
-
-				for ( const [ id, value ] of Object.entries( values ) ) {
-					tierForm.querySelector( `#${ id }` ).value = value ?? '';
-				}
-
-				showProviderFields( tier.provider_id || '' );
-
-				const group = tierForm.querySelector( `.smliser-tier-provider-fields[data-provider="${ CSS.escape( tier.provider_id || '' ) }"]` );
-
-				group?.querySelectorAll( '[data-key]' ).forEach( ( field ) => {
-					field.value = tier.provider_data?.[ field.dataset.key ] ?? '';
-				} );
-
-				openEditor( true );
-			},
-
 			async deleteTier( json ) {
 				const tier = StringUtils.JSONparse( json );
 
@@ -1571,10 +1481,6 @@
 				}
 			},
 
-			closeModal() {
-				editorModal?.close();
-			},
-
 			/**
 			 * @param {HTMLInputElement} input - The toggle switch.
 			 */
@@ -1611,15 +1517,7 @@
 		};
 
 		ui.addEventListener( 'click', ( e ) => {
-			const command = e.target.closest( '#add-pricing-tier, .remove-modal' );
-
-			if ( command ) {
-				e.preventDefault();
-				run( command.dataset.command );
-				return;
-			}
-
-			const tierBtn = e.target.closest( '.smliser-tier-edit, .smliser-tier-delete' );
+			const tierBtn = e.target.closest( '.smliser-tier-delete' );
 
 			if ( tierBtn ) {
 				e.preventDefault();
@@ -1635,10 +1533,8 @@
 			}
 		} );
 
-		tierForm.addEventListener( 'submit', async ( e ) => {
+		tierForm?.addEventListener( 'submit', async ( e ) => {
 			e.preventDefault();
-
-			tierForm.querySelectorAll( '#tier_name, #term_unit, [data-required]:not(:disabled)' ).forEach( requireField );
 
 			if ( ! tierForm.reportValidity() ) {
 				return;
@@ -1654,7 +1550,15 @@
 
 				if ( response.success ) {
 					SmliserToast.show( response.data?.message || smliserI18n.__( 'Operation successful' ), 3000 );
-					setTimeout( () => window.location.reload(), 3000 );
+
+					// Show the saved tier's form, with its new price row.
+					const next = new URL( window.location.href );
+
+					if ( response.data?.tier_id ) {
+						next.searchParams.set( 'tier_id', String( response.data.tier_id ) );
+					}
+
+					setTimeout( () => window.location.assign( next.toString() ), 1500 );
 					return;
 				}
 

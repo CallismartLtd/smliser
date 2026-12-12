@@ -18,7 +18,8 @@ use SmartLicenseServer\Events\AbstractEvent;
 use SmartLicenseServer\Events\ListenerInterface;
 
 /**
- * Queues the license email after a provider sale issues a license.
+ * Queues the license email after an on-site sale or a free claim issues a
+ * license. A remote store tells its own buyers.
  */
 final class SendSaleLicenseEmailListener implements ListenerInterface {
 	use QueueAwareTrait;
@@ -27,7 +28,7 @@ final class SendSaleLicenseEmailListener implements ListenerInterface {
 	}
 
 	public function handle( AbstractEvent $event ) : void {
-		if ( ! $event instanceof SaleProcessed || SaleProcessed::ISSUED !== $event->outcome ) {
+		if ( ! $event instanceof SaleProcessed || SaleProcessed::ISSUED !== $event->outcome || str_starts_with( $event->provider_id, 'remote:' ) ) {
 			return;
 		}
 

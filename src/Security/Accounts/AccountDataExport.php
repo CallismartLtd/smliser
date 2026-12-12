@@ -16,8 +16,8 @@ use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\LicenseActivation;
 use SmartLicenseServer\Monetization\PricingTier;
-use SmartLicenseServer\Monetization\PurchaseRequest;
-use SmartLicenseServer\Monetization\PurchaseRequestNote;
+use SmartLicenseServer\Monetization\Purchase;
+use SmartLicenseServer\Monetization\PurchaseEvent;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Authentication\AuthenticationFactorManager;
 use SmartLicenseServer\Security\Authentication\PasskeyStore;
@@ -300,19 +300,21 @@ class AccountDataExport {
 	}
 
 	/**
-	 * Purchase requests with the notes the buyer was sent; never the
-	 * stored receipt's path or the internal notes.
+	 * Purchases with the notes the buyer was sent; never the stored
+	 * receipt's path or the internal notes.
 	 *
 	 * @param User $user
 	 * @return list<array<string, mixed>>
 	 */
 	protected function purchases( User $user ) : array {
-		$items = self::all_pages( static fn ( int $page ) : array => PurchaseRequest::get_for_buyer( $user, $page, self::PAGE_SIZE ) );
+		$items = self::all_pages( static fn ( int $page ) : array => Purchase::get_for_buyer( $user, $page, self::PAGE_SIZE ) );
 
 		return array_map(
-			static fn ( PurchaseRequest $purchase ) : array => [
+			static fn ( Purchase $purchase ) : array => [
 				'id'                => $purchase->get_id(),
-				'tier'              => (string) $purchase->get_tier()?->get_name(),
+				'app'               => $purchase->get_app_name(),
+				'tier'              => $purchase->get_tier_name(),
+				'payment_method'    => $purchase->get_provider_id(),
 				'price'             => $purchase->get_price(),
 				'buyer_name'        => $purchase->get_buyer_name(),
 				'buyer_email'       => $purchase->get_buyer_email(),
@@ -321,13 +323,13 @@ class AccountDataExport {
 				'receipt_name'      => $purchase->get_receipt_name(),
 				'ip_address'        => $purchase->get_ip_address(),
 				'status'            => $purchase->get_status(),
-				'review_note'       => $purchase->is_pending() ? '' : $purchase->get_review_note(),
+				'review_note'       => Purchase::STATUS_REJECTED === $purchase->get_status() ? $purchase->get_review_note() : '',
 				'reviewed_at'       => self::date( $purchase->get_reviewed_at() ),
-				'license_id'        => $purchase->get_license_id(),
-				'submitted_at'      => self::date( $purchase->get_created_at() ),
+				'license_id'        => $purchase->get_license_id() ?: $purchase->get_renews_license_id(),
+				'started_at'        => self::date( $purchase->get_created_at() ),
 				'messages'          => array_values( array_map(
-					static fn ( PurchaseRequestNote $note ) : array => [ 'date' => self::date( $note->get_created_at() ), 'body' => $note->get_body() ],
-					array_filter( PurchaseRequestNote::get_for_request( $purchase->get_id() ), static fn ( PurchaseRequestNote $note ) : bool => $note->is_sent_to_buyer() )
+					static fn ( PurchaseEvent $note ) : array => [ 'date' => self::date( $note->get_created_at() ), 'body' => $note->get_body() ],
+					array_filter( PurchaseEvent::get_for_purchase( (int) $purchase->get_id() ), static fn ( PurchaseEvent $event ) : bool => $event->is_sent_to_buyer() && '' !== $event->get_body() )
 				) ),
 			],
 			$items

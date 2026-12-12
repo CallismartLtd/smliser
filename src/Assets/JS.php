@@ -173,6 +173,12 @@ final class JS {
 				'version'      => SMLISER_VER,
 				'footer'       => true
 			],
+			'checkout' => [
+				'url'          => $this->urlmanager->assets_url( sprintf( 'js/checkout%s.js', $suffix ) ),
+				'dependencies' => [ 'gobals' ],
+				'version'      => SMLISER_VER,
+				'footer'       => true
+			],
 			'passkeys' => [
 				'url'          => $this->urlmanager->assets_url( sprintf( 'js/passkeys%s.js', $suffix ) ),
 				'dependencies' => [ 'gobals' ],

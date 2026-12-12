@@ -79,7 +79,7 @@ final class AdminAreas {
 		'license-uninstall-domain'    => 'admin.licenses',
 		'generate-app-download-token' => 'admin.licenses',
 		'license-delete'              => 'admin.licenses',
-		'purchase-request-*'          => 'admin.licenses',
+		'purchase-*'                  => 'admin.licenses',
 
 		// Accounts.
 		'accounts-form-save'         => 'admin.accounts',

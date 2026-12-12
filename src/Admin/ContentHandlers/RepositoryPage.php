@@ -22,6 +22,8 @@ use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\HostedApps\Software;
 use SmartLicenseServer\Monetization\Monetization;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
+use SmartLicenseServer\Monetization\Sales\SalesUrls;
+use SmartLicenseServer\Monetization\TierEditor;
 use SmartLicenseServer\Templates\TemplateLocator;
 
 use function compact;
@@ -36,7 +38,9 @@ class RepositoryPage implements AdminPageInterface {
 		protected MonetizationRegistry $monetization_registry,
 		protected URLManager $urlmanager,
 		protected AppsAnalytics $apps_analytics,
-		protected AssetsManager $assets_manager
+		protected AssetsManager $assets_manager,
+		protected TierEditor $tier_editor,
+		protected SalesUrls $sales_urls
 	) {
 		$this->register_scripts();
 	}
@@ -481,44 +485,44 @@ class RepositoryPage implements AdminPageInterface {
 	}
 
 	/**
-	 * Manage plugin monetization page
+	 * An app's monetization: whether it is for sale, its pricing tiers and
+	 * the tier form (?tier_id= edits a tier). See Monetization\TierEditor.
+	 *
+	 * @param Request $request
 	 */
 	public function monetization_page( Request $request ) {
 		$url      = $this->urlmanager->admin_repo_url()->url();
-		$id       = $request->query( 'app_id' );
-		$app_type = $request->query( 'type' );
-		$is_new   = false;
+		$id       = (int) $request->query( 'app_id' );
+		$app_type = (string) $request->query( 'type' );
 
 		$monetization = Monetization::get_by_app( $app_type, $id );
-		$providers    = $this->monetization_registry->all();
 
 		if ( empty( $monetization ) ) {
-			$is_new       = true;
 			$monetization = new Monetization();
 			$monetization->set_app_id( $id )
 				->set_app_type( $app_type );
 		}
 
-		
 		$urlmanager = $this->urlmanager;
 		$repo_page  = $this;
 		$app        = $monetization->get_app();
+		$choices    = $app ? $this->tier_editor->offer_choices( $app ) : [];
+		$page_url   = static fn ( int $tier_id = 0 ) : string => $urlmanager->admin_repo_url( 'monetization', array_filter( [ 'type' => $app_type, 'app_id' => $id, 'tier_id' => $tier_id ] ) )->url();
+		$tiers      = [];
 
-		// Each provider's tier fields for this app, keyed by provider ID.
-		$provider_fields = [];
-
-		foreach ( array_keys( $providers ) as $provider_id ) {
-			$provider = $app ? $this->monetization_registry->get_provider( (string) $provider_id ) : null;
-
-			if ( $provider ) {
-				$provider_fields[ $provider_id ] = [
-					'name'   => $provider::get_name(),
-					'fields' => $provider->get_tier_schema( $app ),
-				];
-			}
+		foreach ( $monetization->get_tiers() as $tier ) {
+			$tiers[] = $this->tier_editor->tier_summary( $tier, $choices, $this->sales_urls->checkout_url( $tier )->url() ) + [
+				'edit_url'        => $page_url( (int) $tier->get_id() ),
+				'monetization_id' => (int) $tier->get_monetization_id(),
+			];
 		}
 
-		$vars = compact( 'repo_page', 'urlmanager', 'request', 'monetization', 'is_new', 'app', 'url', 'providers', 'provider_fields' );
+		$editing    = $request->query( 'tier_id' ) ? $monetization->get_tier( (int) $request->query( 'tier_id' ) ) : null;
+		$form       = $this->tier_editor->form_values( $editing );
+		$new_url    = $page_url();
+		$term_units = \SmartLicenseServer\Monetization\PricingTier::term_unit_labels();
+
+		$vars = compact( 'repo_page', 'urlmanager', 'request', 'monetization', 'app', 'url', 'tiers', 'choices', 'form', 'new_url', 'term_units' );
 		$this->locator->render( 'admin.contents.repository.monetization', $vars );
 	}
 

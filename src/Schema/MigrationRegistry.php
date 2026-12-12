@@ -61,6 +61,8 @@ final class MigrationRegistry {
 		Migrations\AddAppListingVisibility::class,
 		// Schema 0.2.11.
 		Migrations\CreatePurchaseLedger::class,
+		// Schema 0.2.12.
+		Migrations\RedesignMonetization::class,
 	];
 
 	/**

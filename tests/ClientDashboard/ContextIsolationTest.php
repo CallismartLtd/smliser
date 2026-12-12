@@ -53,7 +53,10 @@ use SmartLicenseServer\HostedApps\OwnerAppScope;
 use SmartLicenseServer\HostedApps\Transfers\AppTransferService;
 use SmartLicenseServer\HostedApps\WPPlugin;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
-use SmartLicenseServer\Monetization\PurchaseRequestService;
+use SmartLicenseServer\Monetization\Sales\Receipts;
+use SmartLicenseServer\Monetization\Sales\SalesService;
+use SmartLicenseServer\Monetization\Sales\SalesUrls;
+use SmartLicenseServer\Monetization\TierEditor;
 use SmartLicenseServer\Security\Accounts\AccountDeletion;
 use SmartLicenseServer\Security\Actors\ActorInterface;
 use SmartLicenseServer\Security\Authentication\AuthenticationFactorManager;
@@ -138,9 +141,9 @@ final class ContextIsolationTest extends TestCase {
 
 		return [
 			'overview'      => new OverviewPage( $guard, $urls, new OwnerAppScope( $guard ), new AppOwnerScope( $guard ) ),
-			'licenses'      => new LicensesPage( $guard, $urls, $this->createStub( RepositoryAnalytics::class ) ),
-			'purchases'     => new PurchasesPage( $guard, $urls, $this->createStub( PurchaseRequestService::class ), $this->bare( MonetizationRegistry::class ) ),
-			'apps'          => new AppsPage( new OwnerAppScope( $guard ), $urls, $this->bare( AppStatsSummary::class ), $this->bare( AppTransferService::class ), $guard, new AppMonetizationPage( new OwnerAppScope( $guard ), $urls, $this->bare( MonetizationRegistry::class ) ) ),
+			'licenses'      => new LicensesPage( $guard, $urls, $this->createStub( RepositoryAnalytics::class ), $this->createStub( SalesService::class ), $this->bare( SalesUrls::class ) ),
+			'purchases'     => new PurchasesPage( $guard, $urls, $this->bare( SalesUrls::class ), $this->bare( MonetizationRegistry::class ) ),
+			'apps'          => new AppsPage( new OwnerAppScope( $guard ), $urls, $this->bare( AppStatsSummary::class ), $this->bare( AppTransferService::class ), $guard, new AppMonetizationPage( new OwnerAppScope( $guard ), $urls, $this->createStub( TierEditor::class ), $this->bare( SalesUrls::class ) ) ),
 			'app-licenses'  => new AppLicensesPage( new AppOwnerScope( $guard ), $urls, $this->createStub( RepositoryAnalytics::class ) ),
 			'organizations' => new OrganizationsPage( $guard, $urls, $this->bare( OrganizationInvitations::class ), $this->createStub( AvatarManager::class ) ),
 			'account'       => new AccountPage( $guard, $urls, $this->bare( AuthenticationFactorManager::class ), $this->bare( AccountDeletion::class ) ),
@@ -351,7 +354,7 @@ final class ContextIsolationTest extends TestCase {
 	*/
 
 	private function license_actions( Guard $guard ) : LicenseActions {
-		return new LicenseActions( $guard, $this->createStub( RepositoryAnalytics::class ), $this->urls() );
+		return new LicenseActions( $guard, $this->createStub( RepositoryAnalytics::class ), $this->urls(), $this->createStub( SalesService::class ) );
 	}
 
 	public function test_license_deactivation_is_refused_in_an_organization() : void {
@@ -372,7 +375,7 @@ final class ContextIsolationTest extends TestCase {
 		return new FileRequestController(
 			$this->createStub( AppsAnalytics::class ),
 			$this->createStub( Settings::class ),
-			$this->createStub( PurchaseRequestService::class ),
+			$this->createStub( Receipts::class ),
 			$guard
 		);
 	}

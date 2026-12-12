@@ -13,12 +13,12 @@ final class MonetizationTemplatesTest extends TestCase {
 
 	private const DIR = __DIR__ . '/../../themes/default/templates/pages/client/';
 
-	public function test_purchase_recovery_and_local_cancellation_are_visible_with_warning() : void {
-		$path = self::DIR . 'purchases.php';
+	public function test_purchase_rows_link_to_the_purchase_page_and_show_sent_notes() : void {
+		$path   = self::DIR . 'purchases.php';
 		$render = function ( array $purchase ) use ( $path ) : string {
-			$purchases = [ $purchase ];
+			$purchases  = [ $purchase ];
 			$pagination = [];
-			$cancel_url = 'https://example.test/cancel';
+			$verified   = true;
 			ob_start();
 			require $path;
 			return (string) ob_get_clean();
@@ -27,22 +27,18 @@ final class MonetizationTemplatesTest extends TestCase {
 			public function partial( string $name, array $data ) : void {}
 		};
 		$purchase = [
-			'id' => 8, 'product' => 'App', 'status' => 'Pending', 'status_key' => 'pending',
-			'price' => '$10', 'submitted' => 'today', 'decided' => '', 'receipt' => '',
-			'message' => '', 'notes' => [], 'license_url' => '', 'can_cancel' => true,
-			'provider_checkout' => true, 'locally_cancelled' => false,
-			'resume_url' => 'https://example.test/checkout/1', 'resume_label' => 'Verify payment',
+			'id' => 8, 'product' => 'App <b>', 'price' => '$10', 'method' => 'Test Pay', 'status' => 'Started', 'status_key' => 'started',
+			'awaits_review' => false, 'renewal' => false, 'started' => 'today', 'reason' => '',
+			'url' => 'https://example.test/checkout/purchase/abc', 'license_url' => '',
+			'notes' => [ [ 'date' => 'today', 'body' => 'We <b>saw</b> it' ] ],
 		];
+
 		$html = $render->call( $theme, $purchase );
-		$this->assertStringContainsString( 'https://example.test/checkout/1', $html );
-		$this->assertStringContainsString( 'Verify payment', $html );
-		$this->assertStringContainsString( 'Cancel locally', $html );
-		$this->assertStringContainsString( 'does not cancel, refund or verify a provider payment', $html );
-		$purchase['can_cancel'] = false;
-		$purchase['locally_cancelled'] = true;
-		$html = $render->call( $theme, $purchase );
+
+		$this->assertStringContainsString( 'href="https://example.test/checkout/purchase/abc"', $html );
+		$this->assertStringContainsString( 'App &lt;b&gt;', $html );
+		$this->assertStringContainsString( 'We &lt;b&gt;saw&lt;/b&gt; it', $html );
 		$this->assertStringNotContainsString( '<form', $html );
-		$this->assertStringContainsString( 'does not cancel, refund or verify a provider payment', $html );
 	}
 
 	/**
@@ -63,23 +59,27 @@ final class MonetizationTemplatesTest extends TestCase {
 
 	/**
 	 * @param array{status: bool, save: bool, delete: bool} $can
-	 * @param string                                       $provider The tier being edited is sold by this provider.
 	 */
-	private function pricing( array $can, string $provider = 'manual' ) : string {
+	private function pricing( array $can ) : string {
 		return $this->render( 'app-monetization', [
 			'app'          => [ 'name' => 'Demo <b>', 'type' => 'wpplugin', 'id' => 3, 'url' => 'A' ],
 			'monetization' => [ 'exists' => true, 'enabled' => true ],
 			'tiers'        => [ [
 				'id' => 4, 'name' => 'Pro <i>', 'term' => '1 year', 'sites' => '5', 'features' => [ 'Support' ],
-				'provider' => 'Manual', 'price' => '$10', 'checkout_url' => '', 'edit_url' => 'E',
+				'price' => '$10.00', 'recurring' => false, 'starts_at' => '', 'offered_by' => [ 'Manual payment' ],
+				'for_sale' => true, 'archived' => false, 'checkout_url' => 'CHECKOUT', 'edit_url' => 'E',
 			] ],
 			'form'         => [
 				'id' => 4, 'name' => 'Pro <i>', 'term_unit' => 'year', 'term_length' => 1, 'max_sites' => '5',
-				'features' => 'Support', 'provider' => $provider, 'provider_data' => [ 'price' => '"10"' ],
+				'features' => 'Support', 'starts_at' => '', 'pricing' => 'paid',
+				'prices' => [ [ 'currency' => 'USD', 'amount' => '10.00' ], [ 'currency' => '', 'amount' => '' ] ],
+				'recurring' => false, 'offers' => [ 'local' => [ 'note' => '"10"' ] ],
 			],
-			'providers'    => [
-				'manual' => [ 'name' => 'Manual', 'fields' => [ 'price' => [ 'label' => 'Price', 'type' => 'text', 'required' => true ] ] ],
-				'other'  => [ 'name' => 'Other', 'fields' => [ 'product' => [ 'label' => 'Product', 'type' => 'select', 'options' => [ 'a' => 'A', 'b' => 'B' ], 'default' => 'b' ] ] ],
+			'choices'      => [
+				[ 'provider_id' => 'local', 'name' => 'Manual payment', 'kind' => 'onsite', 'ready' => true, 'currencies' => [], 'recurring' => false,
+					'schema' => [ 'note' => [ 'label' => 'Note', 'type' => 'text', 'required' => true ] ] ],
+				[ 'provider_id' => 'other', 'name' => 'Other', 'kind' => 'onsite', 'ready' => false, 'currencies' => [ 'USD' ], 'recurring' => true,
+					'schema' => [ 'product' => [ 'label' => 'Product', 'type' => 'select', 'options' => [ 'a' => 'A', 'b' => 'B' ], 'default' => 'b', 'required' => true ] ] ],
 			],
 			'term_units'   => [ 'year' => 'Years', 'lifetime' => 'Lifetime' ],
 			'can'          => $can,
@@ -106,17 +106,23 @@ final class MonetizationTemplatesTest extends TestCase {
 		$this->assertStringNotContainsString( 'action="SAVE"', $html );
 	}
 
-	public function test_only_the_chosen_providers_fields_are_posted() : void {
+	public function test_every_way_to_pay_is_offered_with_its_saved_fields() : void {
 		$html = $this->pricing( [ 'status' => false, 'save' => true, 'delete' => false ] );
 
-		// The edited tier's provider: its saved value, escaped, and enabled.
-		$this->assertStringContainsString( 'name="provider_data[manual][price]" value="&quot;10&quot;" required', $html );
-		$this->assertMatchesRegularExpression( '/data-fieldset-value="manual">/', $html );
+		// The tier's offer: ticked, with its saved value, escaped.
+		$this->assertMatchesRegularExpression( '/name="offers\[local\]\[enabled\]" value="1" checked>/', $html );
+		$this->assertStringContainsString( 'name="offers[local][note]" value="&quot;10&quot;" aria-required="true"', $html );
 
-		// Another provider: its default, and disabled so it is not posted.
-		$this->assertMatchesRegularExpression( '/data-fieldset-value="other" disabled hidden>/', $html );
+		// Another way to pay: unticked, with its default; its required field does not block saving.
+		$this->assertMatchesRegularExpression( '/name="offers\[other\]\[enabled\]" value="1">/', $html );
 		$this->assertStringContainsString( '<option value="b" selected>B</option>', $html );
-		$this->assertStringContainsString( 'id="provider_other_product"', $html );
+		$this->assertStringContainsString( 'id="offers_other_product"', $html );
+		$this->assertStringNotContainsString( 'id="offers_other_product" name="offers[other][product]" required', $html );
+		$this->assertStringContainsString( 'not set up yet', $html );
+
+		// Prices: the saved one and an empty row to add another.
+		$this->assertStringContainsString( 'value="10.00"', $html );
+		$this->assertStringContainsString( 'data-fieldset-switch', $html );
 	}
 
 	/**

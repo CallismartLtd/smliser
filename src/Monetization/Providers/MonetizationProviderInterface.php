@@ -1,106 +1,76 @@
 <?php
 /**
- * Smart License Server Monetization Provider Interface.
+ * Monetization provider interface file.
  *
- * @package Smart_License_Server
- * @subpackage Monetization
- * @since 0.2.0
+ * @author Callistus Nwachukwu
+ * @package SmartLicenseServer\Monetization\Providers
  */
+
+declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Monetization\Providers;
 
 use SmartLicenseServer\Contracts\ServiceProviderInterface;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
-use SmartLicenseServer\Monetization\PricingTier;
 
 /**
- * Monetization Provider Interface
+ * Who takes the payment for a sale and has the final say on whether it
+ * happened.
  *
- * A provider is how licenses are sold. Smart License Server never collects
- * money and never manages orders or subscriptions: the provider sells, and
- * when a sale is confirmed it asks the Licensing API (LicensingService, or
- * the REST Licensing API) to issue the license from the pricing tier it sold.
+ * A provider reports facts (this checkout was paid, this subscription
+ * renewed, this payment was refunded); the server decides what each means
+ * for the license. A provider never creates or changes licenses itself.
  *
- * Each pricing tier is sold by one provider, which keeps its own data on the
- * tier (a price, a product reference, the store that sells it; its choice).
- * This contract lets the admin edit that data and lets buyers see the offer.
+ * Every provider has an identity, provider-wide settings (edited by the
+ * system administrator) and per-tier offer fields (edited by the app's
+ * owner). There are two kinds:
  *
- * Channels: one provider may sell through several separate sellers, e.g.
- * the remote provider sells through each store's service account. A tier's
- * provider ID is then "<provider ID>:<channel>"; licenses issued from it
- * carry that full ID, so each channel's sale references are its own.
+ *  - On-site providers (OnsiteProviderInterface) take the payment on this
+ *    server's checkout page: Manual payment (built in) and extensions.
+ *  - The remote provider (RemoteProvider, built in) stands for stores
+ *    elsewhere that sell at their own price and issue licenses through the
+ *    Licensing API with a service account.
  *
- * The core ships the remote provider; every other provider is registered
- * by an extension (MonetizationRegistry).
+ * Register a provider with MonetizationRegistry::instance()->add( Class::class )
+ * when an extension boots. The container builds it, so its constructor can
+ * ask for services. See docs/monetization.md.
  */
 interface MonetizationProviderInterface extends ServiceProviderInterface {
 
 	/**
-	 * Get provider-wide settings schema, edited on the provider's settings page.
+	 * The provider-wide settings, edited by the system administrator
+	 * (Admin → Settings → Monetization): API keys, webhook secrets.
 	 *
-	 * @return array<string, array{
-	 *  type: string,
-	 *  label: string,
-	 *  default: mixed,
-	 *  description: string,
-	 *  required: bool
-	 * }>
+	 * @return array<string, array{type: string, label: string, default?: mixed, description?: string, required?: bool, options?: array<string, string>}>
+	 *         Field ID => field. Types: text, password, number, url, email, textarea, select, checkbox.
 	 */
 	public function get_settings_schema() : array;
 
 	/**
-	 * Set provider configuration.
+	 * Receive the saved settings. Called before every use.
 	 *
-	 * @param array<string, mixed> $settings
+	 * @param array<string, mixed> $settings Field ID => value, for every field of the schema.
 	 * @return void
 	 */
 	public function set_settings( array $settings ) : void;
 
 	/**
-	 * Get the fields this provider keeps on a pricing tier, edited with the tier.
-	 *
-	 * Same shape as get_settings_schema(); a "select" field also has
-	 * "options" (value => label).
+	 * The fields the seller fills for each tier this provider sells (a plan
+	 * ID, a store link). Same shape as get_settings_schema(); [] for none.
 	 *
 	 * @param HostedAppsInterface $app The app the tier belongs to.
-	 * @return array<string, array{
-	 *  type: string,
-	 *  label: string,
-	 *  default: mixed,
-	 *  description: string,
-	 *  required: bool,
-	 *  options?: array<string, string>
-	 * }>
+	 * @return array<string, array<string, mixed>>
 	 */
-	public function get_tier_schema( HostedAppsInterface $app ) : array;
+	public function get_offer_schema( HostedAppsInterface $app ) : array;
 
 	/**
-	 * Validate and normalize the tier fields an admin submitted.
+	 * Validate and normalize the offer fields the seller sent.
 	 *
-	 * @param array<string, mixed> $input The submitted fields, keyed as in get_tier_schema().
+	 * @param array<string, mixed> $input The submitted fields.
 	 * @param HostedAppsInterface  $app   The app the tier belongs to.
-	 * @return array<string, mixed>|Exception The data to store on the tier, or why it is invalid
-	 *                                        (with a "status" and, when it applies, a "field_id").
+	 * @return array<string, mixed>|Exception The fields to save, or why they are refused
+	 *                                        (status 400, and a "field_id").
 	 */
-	public function prepare_tier_data( array $input, HostedAppsInterface $app ) : array|Exception;
-
-	/**
-	 * The channel a tier with this data is sold through.
-	 *
-	 * @param array<string, mixed> $data The tier's provider data (from prepare_tier_data()).
-	 * @return string The channel; empty when the provider has no channels.
-	 */
-	public function get_channel( array $data ) : string;
-
-	/**
-	 * What buyers see of a tier this provider sells.
-	 *
-	 * Only this is ever shown publicly; the tier's provider data is not.
-	 *
-	 * @param PricingTier $tier The tier.
-	 * @return array{price: string, checkout_url: string} A price as people read it ("$49 / year")
-	 *                                                    and where to buy; each may be empty.
-	 */
-	public function get_offer( PricingTier $tier ) : array;
+	public function prepare_offer_data( array $input, HostedAppsInterface $app ) : array|Exception;
 }

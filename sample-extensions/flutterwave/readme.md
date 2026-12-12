@@ -1,84 +1,74 @@
 # Flutterwave
 
-An installable monetization provider extension for Smart License Server. It
-opens Flutterwave's inline payment modal and reports server-verified payments
-to the core licensing API.
+An on-site monetization provider for Smart License Server. Buyers pay on the
+server's checkout page through Flutterwave's inline modal; the server issues
+the license once Flutterwave's API confirms the payment.
 
-## Set up the provider
+Requires Smart License Server 0.6.2 or later (the on-site provider contract
+in [docs/monetization.md](../../docs/monetization.md)).
+
+## Set up
 
 1. Install and enable the extension.
-2. In **Admin → Settings → Monetization → Flutterwave**, enter the Flutterwave
-   public key, secret key and webhook secret hash.
-3. Configure Flutterwave to send webhooks to the URL shown in those settings
-   and enable webhook retries.
-4. In an app's monetization tiers, set the amount and currency and choose a
-   one-time payment or recurring payment plan.
+2. In **Admin → Settings → Monetization → Flutterwave**, enter the public key,
+   secret key and webhook secret hash from your Flutterwave dashboard.
+3. In Flutterwave, send webhooks to the URL shown under the secret hash field
+   and turn on webhook retries.
+4. On a pricing tier, give it a price in a currency Flutterwave charges (for
+   example NGN or USD) and tick **Flutterwave** under **Ways to pay**. The
+   offer has no fields of its own: Flutterwave charges the tier's price.
 
-For a recurring tier, create an active payment plan in Flutterwave first. Its
-amount and currency must match the tier. Enter its plan ID on the tier. The
-license term must match the plan interval (daily, weekly, monthly, quarterly
-or yearly). Flutterwave payment plans charge cards only.
+## Recurring tiers
 
-Flutterwave requires a customer email, so the checkout page asks guest buyers
-for one; signing in is not required. After a successful modal payment, the
-extension verifies the transaction with Flutterwave's API before issuing the
-license. The result dialog offers document downloads and the core queues
-the License Issued email. A background worker must be running to send queued
-emails. Payments are deposited to the merchant account configured by the site
-administrator. Connected seller accounts are not included.
+When a tier has **Renews automatically** ticked and the buyer pays with
+Flutterwave, the extension bills them with a Flutterwave payment plan for the
+tier's amount, currency and term. It creates the plan through the API the
+first time it is needed and remembers it. The license term must be one
+Flutterwave can bill: 1 day, 7 days, 1, 3 or 6 months, or 1 year. Other terms
+are charged once and renewed by hand. Payment plans charge cards only.
+
+Every later charge arrives as a `charge.completed` webhook; the server
+extends the license by one term. Buyers can stop automatic renewal from
+**My licenses**, which cancels the subscription at Flutterwave; the license
+keeps working to its end date.
 
 ## How it works
 
-The checkout uses the active site theme's standard checkout page. The
-extension adds its modal script and public configuration through the theme
-asset API; it does not build a standalone HTML document. It creates a unique
-Flutterwave transaction reference and sends the tier ID and payment type as
-transaction metadata. The browser callback
-only identifies the transaction; the server verifies its status, reference,
-tier, amount, currency and customer with Flutterwave before reporting it to
-the core. Subscription IDs are stored in an extension-owned table so multiple
-subscriptions for the same customer and plan remain distinct.
+- **Start.** The server saves the purchase with the quoted price and calls
+  `start_payment()`, which returns a widget step: the URL of this
+  extension's `checkout.js` and the modal's configuration. The transaction
+  reference is `<checkout ID>-<random>`, so every attempt has its own.
+- **Pay.** `checkout.js` loads Flutterwave's SDK and opens the modal. When
+  Flutterwave reports back, the script hands the transaction ID to the
+  checkout, which asks the server to verify it.
+- **Verify.** `verify_payment()` reads the transaction from Flutterwave's API
+  (by the reported ID, or by the reference when the buyer returns later),
+  checks it belongs to this checkout, and reports the amount paid. The server
+  compares it with the quote; a different amount is kept for review instead
+  of issuing a license.
+- **Webhooks.** Each webhook must carry the `verif-hash`. Charges are read
+  back from the API before they count. A charge for a checkout completes it;
+  a payment plan's later charge renews its license; a full refund revokes the
+  license (partial refunds do not); a cancelled subscription stops automatic
+  renewal.
 
-Buyers can verify an interrupted payment from checkout or My purchases.
-Verification uses the existing reference and does not reopen an abandoned
-Flutterwave modal or create another payment. If the result is still uncertain,
-the buyer should contact the seller rather than pay again.
+The extension holds no funds and keeps no tables of its own: the server
+stores each purchase's payment and subscription references.
 
-Administrators can also ask Flutterwave to verify an unresolved checkout from
-its saved reference; no transaction ID is entered. The extension paginates the
-provider's transaction listing, verifies every matching transaction directly,
-and only returns a purchase when exactly one successful payment matches the
-checkout, tier, amount and currency. The listing uses a bounded date range
-around the saved purchase date, as required by Flutterwave. Missing dates,
-pages or multiple successful transactions fail closed.
+## Upgrading from 1.x
 
-For eligible one-time checkouts, administrators may instead use the separate
-attestation action after independently confirming settlement. It does not ask
-for provider transaction IDs, records the reviewer's evidence, and is not
-provider verification. Recurring purchases are excluded because their saved
-checkout record alone cannot establish the stable subscription mapping.
-
-The Flutterwave webhook is public and authenticated with the configured
-`verif-hash`. The extension also re-verifies completed transactions through
-the API. Webhooks are still needed for renewals, cancellations and refunds. A
-browser callback can confirm an initial payment on a local development
-installation, but Flutterwave cannot deliver webhooks to a private `.local`
-host; use a public endpoint or a secure tunnel to test webhook events.
-Cancellation notifications are reconciled against Flutterwave's subscription
-list. Full refunds revoke the license; partial refunds do not.
-
-The extension does not process orders from other providers, hold funds,
-split settlements or manage Flutterwave accounts. Flutterwave handles
-recurring charges and retries.
+Version 2 uses the server's purchase ledger and no longer reads the
+`flutterwave_subscriptions` table (it is dropped when the extension is
+uninstalled). Tiers keep selling: the 0.2.12 database migration moves each
+tier's Flutterwave amount and currency into the tier's price list and lists
+Flutterwave under its ways to pay. Subscriptions started with 1.x are not
+linked to a purchase, so their later charges do not renew licenses
+automatically; renew those licenses from the admin license page, or ask the
+buyers to buy again.
 
 ## Testing
 
-Build an installable package with:
-
-```sh
-sample-extensions/build
-```
-
-Test with Flutterwave's test keys and a test payment plan before using live
-credentials. Webhook verification and transaction verification require
-outbound HTTPS access to `api.flutterwave.com`.
+Build an installable package with `sample-extensions/build`. Test with
+Flutterwave's test keys first. Verification needs outbound HTTPS to
+`api.flutterwave.com`. Flutterwave cannot deliver webhooks to a private host:
+use a public endpoint or a tunnel to test renewals and refunds.

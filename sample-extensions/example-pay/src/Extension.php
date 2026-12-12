@@ -23,16 +23,16 @@ final class Extension implements ExtensionInterface {
 	}
 
 	public function boot( Container $container ) : void {
-		// The admin and app owners can now choose "Example Pay" for a pricing tier.
+		// Tier owners can now list "Example Pay" among a tier's ways to pay.
 		MonetizationRegistry::instance()->add( ExamplePayProvider::class );
 
 		// Optional: react to the licenses the core issued, renewed or revoked for our sales.
 		EventDispatcher::instance()->listen( SaleProcessed::class, static function ( SaleProcessed $event ) : void {
-			if ( ExamplePayProvider::get_id() !== MonetizationRegistry::parse_provider_id( $event->sale->provider_id )['provider'] ) {
+			if ( ExamplePayProvider::get_id() !== $event->provider_id ) {
 				return;
 			}
 
-			\smliser_log_error( sprintf( 'Example Pay: license %d %s for sale %s.', $event->license->get_id(), $event->outcome, $event->sale->reference ), true );
+			\smliser_log_error( sprintf( 'Example Pay: license %d %s for checkout %s.', $event->license->get_id(), $event->outcome, $event->purchase?->get_checkout_id() ?? '' ), true );
 		} );
 	}
 }

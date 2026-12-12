@@ -26,14 +26,15 @@ use SmartLicenseServer\Monetization\Monetization;
  *
  *   POST apps/monetization/save         pricing_save: "app_type", "app_id", optional "tier_id",
  *                                       "tier_name", "term_unit", "term_length", "max_sites",
- *                                       "features", "provider_id", "provider_data[<provider>][…]".
+ *                                       "features", "starts_at", "pricing", "prices[n][currency|amount]",
+ *                                       "recurring", "offers[<provider>][enabled|<field>]" (see TierEditor).
  *                                       The first tier turns monetization on for the app.
  *   POST apps/monetization/status       monetization_status: "app_type", "app_id", "enabled" (1 or 0).
  *   POST apps/monetization/tier-delete  pricing_delete: "app_type", "app_id", "tier_id".
  *
  * Tiers are sold through the providers the platform's administrators set
- * up (MonetizationRegistry); an owner picks one and fills in the fields it
- * asks for, never the provider's own settings or keys.
+ * up (MonetizationRegistry); an owner ticks the ones to offer and fills in
+ * the fields each asks for, never the provider's own settings or keys.
  *
  * The app is the current owner's (OwnerAppScope) or it is not found; its
  * monetization is looked up from the app, never taken from the request.

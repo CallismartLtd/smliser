@@ -28,6 +28,8 @@ use SmartLicenseServer\Monetization\PricingTier;
 use SmartLicenseServer\Monetization\Providers\ManualPaymentProvider;
 use SmartLicenseServer\Monetization\Providers\OnsiteProviderInterface;
 use SmartLicenseServer\Monetization\Providers\RemoteProvider;
+use SmartLicenseServer\Monetization\Providers\AppSettingsProviderInterface;
+use SmartLicenseServer\Monetization\ProviderAppSettings;
 use SmartLicenseServer\Monetization\Providers\SubscriptionProviderInterface;
 use SmartLicenseServer\Monetization\Purchase;
 use SmartLicenseServer\Monetization\PurchaseEvent;
@@ -1176,7 +1178,23 @@ class SalesService {
 	 * @return PaymentRequest
 	 */
 	protected function payment_request( Purchase $purchase, PricingTier $tier ) : PaymentRequest {
-		return PaymentRequest::from_purchase( $purchase, $tier->get_offer( $purchase->get_provider_id() ), $this->urls->purchase_url( $purchase )->url() );
+		$provider_id = $purchase->get_provider_id();
+		$settings    = $this->providers->get_provider( $provider_id ) instanceof AppSettingsProviderInterface
+			? $this->app_settings( $tier, $provider_id )
+			: [];
+
+		return PaymentRequest::from_purchase( $purchase, $tier->get_offer( $provider_id ), $this->urls->purchase_url( $purchase )->url(), $settings );
+	}
+
+	/**
+	 * The settings the tier's app gives a provider.
+	 *
+	 * @param PricingTier $tier
+	 * @param string      $provider_id
+	 * @return array<string, mixed>
+	 */
+	protected function app_settings( PricingTier $tier, string $provider_id ) : array {
+		return ProviderAppSettings::for_tier( $tier, $provider_id );
 	}
 
 	/**

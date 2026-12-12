@@ -246,68 +246,184 @@ button.smliser-upload-btn {
     }
 }
 
-.smliser-monetization-ui {
-    background-color: var(--dashboard-surface);
+/* App monetization (admin): tier cards, payment settings, tier editor dialog. */
+.smliser-monetization-page .smliser-monetization-ui {
     display: flex;
-    flex-direction: row;
-    gap: 15px;
-    padding: 10px;
-    border-radius: 8px;
-    flex-wrap: wrap;
-    margin: 20px;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.smliser-monetization-ui table {
-    border-color: var(--dashboard-border);
-}
-
-.smliser-monetization-ui__software-info {
-    flex: 1 1 400px;
-    width: 70%;
-    background-color: var(--dashboard-bg);
-    padding: 10px;
-
-}
-
-.smliser-monetization-ui__monetization-providers {
-    flex: 1 1 320px;
-    border: 1px var(--dashboard-border) solid;
-    padding: 10px;
-    border-radius: 6px;
-}
-
-#tier-form fieldset {
-    border: 1px var(--dashboard-border) solid;
-    border-radius: 6px;
-    margin: 10px 0;
-    padding: 8px 10px;
-}
-
-#tier-form fieldset[hidden] {
-    display: none;
-}
-
-.smliser-tier-price-row {
-    display: flex;
+.smliser-monetization_sale-toggle {
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
-    margin-bottom: 6px;
+    padding: 4px 12px;
+    border: 1px solid var(--dashboard-border);
+    border-radius: var(--dashboard-radius);
+    background: var(--dashboard-surface);
+    font-weight: 500;
 }
 
-.smliser-tier-price-row input:first-child {
-    flex: 0 0 6em;
+.smliser-monetization-page .smliser-empty-state {
+    padding: 32px 16px;
 }
 
-.smliser-tier-offer {
-    border-top: 1px var(--dashboard-border) dashed;
-    padding-top: 8px;
-    margin-top: 8px;
+.smliser-tier-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 16px;
+    list-style: none;
 }
 
-.smliser-check {
+.smliser-tier-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--dashboard-border);
+    border-radius: var(--dashboard-radius-lg, 10px);
+    background: var(--dashboard-bg);
+}
+
+.smliser-tier-card_head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.smliser-tier-card_head h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.smliser-monetization_notice {
     display: flex;
     align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: var(--dashboard-radius);
+    background: var(--dashboard-warning-bg);
+    color: var(--dashboard-warning-text);
+}
+
+.smliser-tier-card_price {
+    display: flex;
+    flex-direction: column;
+    margin: 4px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.smliser-tier-card_price .smliser-app-overview_muted {
+    font-size: var(--dashboard-font-size-sm);
+    font-weight: 400;
+}
+
+.smliser-tier-card_facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+}
+
+.smliser-tier-card_facts div {
+    min-width: 0;
+}
+
+.smliser-tier-card_facts .smliser-tier-card_wide {
+    grid-column: 1 / -1;
+}
+
+.smliser-tier-card_facts dt {
+    color: var(--dashboard-text-muted);
+    font-size: var(--dashboard-font-size-sm);
+}
+
+.smliser-tier-card_facts dd {
+    margin: 2px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.smliser-tier-card_ways {
+    display: flex;
     flex-wrap: wrap;
     gap: 6px;
+}
+
+.smliser-tier-card_way {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px 3px 6px;
+    border: 1px solid var(--dashboard-border);
+    border-radius: 999px;
+    background: var(--dashboard-surface);
+    font-size: var(--dashboard-font-size-sm);
+}
+
+.smliser-tier-card_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.smliser-monetization_settings .smliser-app-overview_panel-head {
+    align-items: center;
+}
+
+.smliser-monetization_settings .smliser-app-overview_panel-head h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.smliser-monetization_settings > p,
+.smliser-monetization_providers {
+    margin: 0;
+    padding: 12px 16px 0;
+}
+
+.smliser-monetization_settings > p:last-of-type {
+    padding-bottom: 14px;
+}
+
+.smliser-monetization_preview {
+    max-height: 9em;
+    overflow: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.smliser-monetization_providers {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 14px;
+    list-style: none;
+}
+
+.smliser-monetization_providers li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 10px;
+    margin: 0;
+}
+
+.smliser-monetization_providers li > span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
 }
 
 .smliser-provider-icon {
@@ -317,24 +433,164 @@ button.smliser-upload-btn {
     object-fit: contain;
 }
 
-.smliser-monetization-ui__providiers-list {
-    border: 1px var(--dashboard-border) solid;
-    position: sticky;
-    top: 50px;
-    padding: 10px;
-    border-radius: 4px;
-}
-
-.monetization-providers_header {
+/* The tier editor, inside the dialog. */
+.smliser-tier-form {
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
 }
 
-.smliser-monetization-ui__monetization-provider {
-    background-color: var(--dashboard-bg);
-    padding: 10px;
+.smliser-tier-form fieldset[hidden],
+.smliser-tier-form [hidden] {
+    display: none !important;
+}
+
+.smliser-tier-form_section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 14px 14px;
+    border: 1px solid var(--dashboard-border);
+    border-radius: var(--dashboard-radius);
+}
+
+.smliser-tier-form_section legend {
+    padding: 0 6px;
+    font-weight: 600;
+}
+
+.smliser-tier-form_row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.smliser-monetization_field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.smliser-monetization_label {
+    font-weight: 500;
+}
+
+.smliser-monetization_field small,
+.smliser-tier-offer_name small {
+    color: var(--dashboard-text-muted);
+    font-size: var(--dashboard-font-size-sm);
+    font-weight: 400;
+}
+
+.smliser-tier-form_pricing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+[data-tier-paid] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.smliser-tier-prices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.smliser-tier-price-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.smliser-tier-price-row input[data-price="currency"] {
+    flex: 0 0 6em;
+    text-transform: uppercase;
+}
+
+.smliser-tier-price-row input[data-price="amount"] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.smliser-tier-offer {
+    border: 1px solid var(--dashboard-border);
+    border-radius: var(--dashboard-radius);
+    background: var(--dashboard-surface);
+}
+
+.smliser-tier-offer:has([data-offer-toggle]:checked) {
+    border-color: var(--dashboard-accent);
+}
+
+.smliser-tier-offer:has([data-offer-toggle]:disabled) {
+    opacity: .75;
+}
+
+.smliser-tier-offer_head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+}
+
+.smliser-tier-offer_head input[type="checkbox"] {
+    margin-top: 4px;
+}
+
+.smliser-tier-offer_name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.smliser-tier-offer_note {
+    color: var(--dashboard-warning-text) !important;
+}
+
+.smliser-tier-offer_fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 12px 12px 46px;
+}
+
+.smliser-check {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.smliser-tier-form .smliser-check {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    text-align: start;
+}
+
+.smliser-tier-form .smliser-check input {
+    flex: none;
+    width: auto;
+    margin-top: 3px;
+}
+
+@media (max-width: 600px) {
+    .smliser-tier-offer_fields {
+        padding-left: 12px;
+    }
+
+    .smliser-tier-cards {
+        padding: 12px;
+    }
 }
 
 .smliser-admin-modal {
@@ -346,31 +602,6 @@ button.smliser-upload-btn {
     transform: translate(-50%, -50%);
     background-color: var(--dashboard-scrim);
     z-index: 9999;
-}
-
-.smliser-pricing-tier-info {
-    border: solid 1px var(--dashboard-border);
-    display: flex;
-    flex-direction: column;
-    padding: 5px;
-    width: 80%;
-    justify-self: flex-end;
-}
-
-.smliser-pricing-tier-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.smliser-pricing-tier-info p {
-    display: flex;
-    flex-direction: row;
-    gap: 15px;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding-right: 20px;
-    overflow-wrap: anywhere;
 }
 
 .smliser-admin-modal_content {

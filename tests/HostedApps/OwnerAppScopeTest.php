@@ -139,6 +139,9 @@ final class OwnerAppScopeTest extends TestCase {
 		yield 'pricing page needs a selling cap'    => [ 'monetization', [ 'hosted_apps.update' ], false ];
 		yield 'saving a tier with pricing.create'   => [ 'pricing_save', [ 'monetization.pricing.create' ], true ];
 		yield 'deleting a tier needs pricing.delete' => [ 'pricing_delete', [ 'monetization.pricing.update' ], false ];
+		yield 'payment settings with update'        => [ 'payment_settings', [ 'monetization.update' ], true ];
+		yield 'payment settings with create'        => [ 'payment_settings', [ 'monetization.create' ], true ];
+		yield 'payment settings need a selling cap' => [ 'payment_settings', [ 'monetization.pricing.update' ], false ];
 		yield 'selling on and off needs change_status' => [ 'monetization_status', [ 'monetization.pricing.update' ], false ];
 		yield 'selling on and off with change_status'  => [ 'monetization_status', [ 'monetization.change_status' ], true ];
 	}

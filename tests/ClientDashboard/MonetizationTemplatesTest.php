@@ -58,15 +58,18 @@ final class MonetizationTemplatesTest extends TestCase {
 	}
 
 	/**
-	 * @param array{status: bool, save: bool, delete: bool} $can
+	 * @param array{status: bool, save: bool, delete: bool, settings?: bool} $can
 	 */
 	private function pricing( array $can ) : string {
+		$can += [ 'settings' => false ];
+
 		return $this->render( 'app-monetization', [
 			'app'          => [ 'name' => 'Demo <b>', 'type' => 'wpplugin', 'id' => 3, 'url' => 'A' ],
 			'monetization' => [ 'exists' => true, 'enabled' => true ],
 			'tiers'        => [ [
 				'id' => 4, 'name' => 'Pro <i>', 'term' => '1 year', 'sites' => '5', 'features' => [ 'Support' ],
 				'price' => '$10.00', 'recurring' => false, 'starts_at' => '', 'offered_by' => [ 'Manual payment' ],
+				'ways' => [ [ 'name' => 'Manual payment', 'icon' => 'https://example.test/bank.svg' ] ],
 				'for_sale' => true, 'archived' => false, 'checkout_url' => 'CHECKOUT', 'edit_url' => 'E',
 			] ],
 			'form'         => [
@@ -76,14 +79,21 @@ final class MonetizationTemplatesTest extends TestCase {
 				'recurring' => false, 'offers' => [ 'local' => [ 'note' => '"10"' ] ],
 			],
 			'choices'      => [
-				[ 'provider_id' => 'local', 'name' => 'Manual payment', 'description' => 'Bank <b>transfer</b>', 'icon' => 'https://example.test/bank.svg', 'kind' => 'onsite', 'ready' => true, 'currencies' => [], 'recurring' => false,
+				[ 'provider_id' => 'local', 'name' => 'Manual payment', 'description' => 'Bank <b>transfer</b>', 'icon' => 'https://example.test/bank.svg', 'kind' => 'onsite', 'ready' => true, 'note' => '', 'currencies' => [], 'recurring' => false,
 					'schema' => [ 'note' => [ 'label' => 'Note', 'type' => 'text', 'required' => true ] ] ],
-				[ 'provider_id' => 'other', 'name' => 'Other', 'description' => '', 'icon' => '', 'kind' => 'onsite', 'ready' => false, 'currencies' => [ 'USD' ], 'recurring' => true,
+				[ 'provider_id' => 'other', 'name' => 'Other', 'description' => '', 'icon' => '', 'kind' => 'onsite', 'ready' => false, 'note' => 'Not set up yet', 'currencies' => [ 'USD' ], 'recurring' => true,
 					'schema' => [ 'product' => [ 'label' => 'Product', 'type' => 'select', 'options' => [ 'a' => 'A', 'b' => 'B' ], 'default' => 'b', 'required' => true ] ] ],
+				[ 'provider_id' => 'remote', 'name' => 'Remote store', 'description' => '', 'icon' => '', 'kind' => 'remote', 'ready' => false, 'note' => 'Needs a service account', 'currencies' => [], 'recurring' => false,
+					'schema' => [ 'service_account' => [ 'label' => 'Service account', 'type' => 'select', 'options' => [], 'required' => true ] ] ],
 			],
+			'app_settings' => [ [
+				'provider_id' => 'local', 'name' => 'Manual payment', 'icon' => '',
+				'schema' => [ 'instructions' => [ 'label' => 'Payment instructions', 'type' => 'textarea' ] ],
+				'values' => [ 'instructions' => 'Pay <Acme>' ],
+			] ],
 			'term_units'   => [ 'year' => 'Years', 'lifetime' => 'Lifetime' ],
 			'can'          => $can,
-			'actions'      => [ 'save' => 'SAVE', 'status' => 'STATUS', 'delete' => 'DELETE' ],
+			'actions'      => [ 'save' => 'SAVE', 'status' => 'STATUS', 'delete' => 'DELETE', 'settings' => 'SETTINGS' ],
 			'new_url'      => 'NEW',
 			'back_url'     => 'BACK',
 			'sales_url'    => 'SALES',
@@ -118,16 +128,37 @@ final class MonetizationTemplatesTest extends TestCase {
 		$this->assertStringContainsString( '<option value="b" selected>B</option>', $html );
 		$this->assertStringContainsString( 'id="offers_other_product"', $html );
 		$this->assertStringNotContainsString( 'id="offers_other_product" name="offers[other][product]" required', $html );
-		$this->assertStringContainsString( 'not set up yet', $html );
+		$this->assertStringContainsString( 'Not set up yet', $html );
+
+		// The remote store cannot be ticked without a service account.
+		$this->assertMatchesRegularExpression( '/name="offers\[remote\]\[enabled\]" value="1" disabled>/', $html );
+		$this->assertStringContainsString( 'Needs a service account', $html );
 
 		// Each way to pay shows its icon and description, escaped; none when empty.
 		$this->assertStringContainsString( '<img class="choice-icon" src="https://example.test/bank.svg"', $html );
 		$this->assertStringContainsString( 'Bank &lt;b&gt;transfer&lt;/b&gt;', $html );
-		$this->assertSame( 1, substr_count( $html, 'class="choice-icon"' ) );
+		$form = substr( $html, (int) strpos( $html, 'action="SAVE"' ) );
+		$this->assertSame( 1, substr_count( $form, 'class="choice-icon"' ) );
+
+		// Offer fields show only while their way to pay is ticked.
+		$this->assertStringContainsString( 'data-shown-by="offers_other_enabled" disabled hidden', $html );
 
 		// Prices: the saved one and an empty row to add another.
 		$this->assertStringContainsString( 'value="10.00"', $html );
 		$this->assertStringContainsString( 'data-fieldset-switch', $html );
+		$this->assertStringContainsString( 'data-add-row="price-rows"', $html );
+	}
+
+	public function test_payment_settings_are_given_once_and_follow_the_role() : void {
+		$html = $this->pricing( [ 'status' => false, 'save' => false, 'delete' => false, 'settings' => true ] );
+
+		$this->assertStringContainsString( 'action="SETTINGS"', $html );
+		$this->assertStringContainsString( 'Pay &lt;Acme&gt;', $html );
+		$this->assertStringContainsString( 'Save payment settings', $html );
+
+		$read_only = $this->pricing( [ 'status' => false, 'save' => false, 'delete' => false ] );
+
+		$this->assertStringNotContainsString( 'Save payment settings', $read_only );
 	}
 
 	/**

@@ -25,6 +25,11 @@
  *   fieldset[data-fieldset-for="…"]   data-fieldset-for names this select and whose
  *     data-fieldset-value="…"         data-fieldset-value is its value; the others are
  *                                     hidden and disabled, so they are not posted.
+ *   fieldset[data-shown-by="…"]       Shown and enabled only while the checkbox with
+ *                                     that ID is ticked (a way to pay's fields, say).
+ *   button[data-add-row="…"]          Adds a copy of template#… to the element with
+ *                                     data-rows="…" (the same name); "__i__" in the
+ *                                     copy's attributes becomes the next row number.
  *   input[data-password-meter]        A password whose strength is shown on the
  *   [data-password-strength]          element in the same form, as
  *                                     data-strength="weak|medium|strong".
@@ -59,7 +64,53 @@
 			select.addEventListener( 'change', () => switchFieldsets( select ) );
 			switchFieldsets( select );
 		} );
+
+		document.querySelectorAll( 'fieldset[data-shown-by]' ).forEach( ( fieldset ) => {
+			const box  = document.getElementById( fieldset.dataset.shownBy );
+			const sync = () => {
+				const shown = ! box || box.checked;
+
+				fieldset.hidden   = ! shown;
+				fieldset.disabled = ! shown;
+			};
+
+			box?.addEventListener( 'change', sync );
+			sync();
+		} );
+
+		document.querySelectorAll( 'button[data-add-row]' ).forEach( ( button ) => {
+			button.addEventListener( 'click', () => addRow( button.dataset.addRow ) );
+		} );
 	} );
+
+	/**
+	 * Add a row from a template to its rows.
+	 *
+	 * @param {string} name The template's ID and the rows' data-rows.
+	 */
+	function addRow( name ) {
+		const template = document.getElementById( name );
+		const rows     = document.querySelector( `[data-rows="${ CSS.escape( name ) }"]` );
+
+		if ( ! ( template instanceof HTMLTemplateElement ) || ! rows ) {
+			return;
+		}
+
+		const index = Number( rows.dataset.nextIndex || rows.children.length );
+		const row   = template.content.firstElementChild.cloneNode( true );
+
+		[ row, ...row.querySelectorAll( '*' ) ].forEach( ( element ) => {
+			for ( const attribute of element.attributes ) {
+				if ( attribute.value.includes( '__i__' ) ) {
+					attribute.value = attribute.value.replaceAll( '__i__', String( index ) );
+				}
+			}
+		} );
+
+		rows.dataset.nextIndex = String( index + 1 );
+		rows.appendChild( row );
+		row.querySelector( 'input, select, textarea' )?.focus();
+	}
 
 	/**
 	 * Show only the fieldsets that belong to a select's current value.

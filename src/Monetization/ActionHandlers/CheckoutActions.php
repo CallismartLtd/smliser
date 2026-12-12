@@ -19,6 +19,7 @@ use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Monetization\PricingTier;
 use SmartLicenseServer\Monetization\Providers\ManualPaymentProvider;
+use SmartLicenseServer\Monetization\ProviderAppSettings;
 use SmartLicenseServer\Monetization\Purchase;
 use SmartLicenseServer\Monetization\Sales\LicenseDelivery;
 use SmartLicenseServer\Monetization\Sales\PaymentStep;
@@ -159,9 +160,11 @@ class CheckoutActions {
 
 		if ( $data['purchase']['manual'] && Purchase::STATUS_STARTED === $purchase->get_status() ) {
 			$provider = $this->providers->get_provider( ManualPaymentProvider::get_id() );
-			$offer    = $purchase->get_tier()?->get_offer( ManualPaymentProvider::get_id() );
+			$tier     = $purchase->get_tier();
+			$offer    = $tier?->get_offer( ManualPaymentProvider::get_id() );
+			$settings = $tier ? ProviderAppSettings::for_tier( $tier, ManualPaymentProvider::get_id() ) : [];
 
-			$data['instructions'] = $provider instanceof ManualPaymentProvider ? $provider->instructions( $offer?->get_data() ?? [] ) : '';
+			$data['instructions'] = $provider instanceof ManualPaymentProvider ? $provider->instructions( $offer?->get_data() ?? [], $settings ) : '';
 		}
 
 		if ( Purchase::STATUS_COMPLETED === $purchase->get_status() ) {

@@ -1575,6 +1575,60 @@ code {
 	border-left: 2px solid var(--border);
 }
 
+/* A fieldset that only groups fields (to hide or disable them together). */
+.dash-plain {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.dash-plain[hidden] {
+	display: none;
+}
+
+/* One way to pay in the tier editor: ticking it shows its fields. */
+.pay-choice {
+	padding: 10px 12px 0;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+}
+
+.pay-choice:has(> .check input:checked) {
+	border-color: var(--accent);
+}
+
+.pay-choice > .check {
+	margin-bottom: 10px;
+}
+
+.pay-fields {
+	padding: 0 0 2px 28px;
+}
+
+.pay-note {
+	color: var(--failure);
+	font-weight: 500;
+}
+
+.pay-ways {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.pay-way {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.pay-ways .choice-icon,
+.pay-way .choice-icon {
+	width: 18px;
+	height: 18px;
+}
+
 .dash-form-actions {
 	display: flex;
 	flex-wrap: wrap;

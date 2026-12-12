@@ -17,6 +17,7 @@ use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\HostedApps\HostedApplicationService;
+use SmartLicenseServer\Monetization\Providers\AppSettingsProviderInterface;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\SecurityAwareTrait;
 use SmartLicenseServer\Utils\SanitizeAwareTrait;
@@ -110,6 +111,58 @@ class Controller {
 
 			throw new RequestException( 'save_failed', smliser__( 'Something went wrong during data persistence.' ), [ 'status' => 500 ] );
 
+		} catch ( RequestException $e ) {
+			return ( new Response() )
+				->set_exception( $e )
+				->set_header( 'Content-Type', 'application/json; charset=utf-8' );
+		}
+	}
+
+	/**
+	 * Save an app's settings for a provider (AppSettingsProviderInterface),
+	 * such as manual payment's instructions.
+	 *
+	 * Request fields: app_type, app_id, provider_id, settings[<field>].
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function save_app_provider_settings( Request $request ) : Response {
+		try {
+			$app = HostedApplicationService::get_app_by_id( (string) $request->get( 'app_type', '' ), (int) $request->get( 'app_id', 0 ) );
+
+			if ( ! $app ) {
+				throw new RequestException( 'app_not_found', smliser__( 'This app does not exist.' ), [ 'status' => 404 ] );
+			}
+
+			$this->check_app_ownership( $app );
+
+			$monetization = Monetization::get_by_app( $app->get_type(), $app->get_id() );
+			$this->check_permissions( $monetization ? 'monetization.update' : 'monetization.create' );
+
+			$provider = $this->registry->get_provider( (string) $request->get( 'provider_id', '' ) );
+
+			if ( ! $provider instanceof AppSettingsProviderInterface ) {
+				throw new RequestException( 'resource_not_found', smliser__( 'This way to pay has no settings for an app.' ), [ 'status' => 404 ] );
+			}
+
+			$input    = $request->get( 'settings', [], false );
+			$settings = $provider->prepare_app_settings( is_array( $input ) ? $input : [], $app );
+
+			if ( $settings instanceof Exception ) {
+				$data = $settings->get_error_data();
+
+				throw new RequestException( $settings->get_error_code(), $settings->get_error_message(), [
+					'status'   => 400,
+					'field_id' => sprintf( 'settings_%s', (string) ( is_array( $data ) ? ( $data['field_id'] ?? '' ) : '' ) ),
+				] );
+			}
+
+			if ( ! ProviderAppSettings::save( $app, $provider::get_id(), $settings ) ) {
+				throw new RequestException( 'save_failed', smliser__( 'Something went wrong during data persistence.' ), [ 'status' => 500 ] );
+			}
+
+			return Response::json( [ 'success' => true, 'data' => [ 'message' => smliser__( 'Saved' ) ] ] );
 		} catch ( RequestException $e ) {
 			return ( new Response() )
 				->set_exception( $e )

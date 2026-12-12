@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-12 10:09+0000\n"
+"POT-Creation-Date: 2026-12-12 10:59+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Русский (Россия)\n"
 "Language: ru_RU\n"
@@ -124,7 +124,7 @@ msgid "\"%s\" is not a date."
 msgstr "«%s» — не дата."
 
 #. translators: %s: what the seller typed, such as "USD 49".
-#: src/Monetization/TierEditor.php:264
+#: src/Monetization/TierEditor.php:325
 #, php-format
 msgid "\"%s\" is not a price. Give a currency code such as USD and an amount above zero, such as 49.00."
 msgstr "«%s» — это не цена. Укажите код валюты, например USD, и сумму больше нуля, например 49.00."
@@ -207,6 +207,12 @@ msgid_plural "%1$d of %2$d items"
 msgstr[0] "%1$d из %2$d элемента"
 msgstr[1] "%1$d из %2$d элементов"
 msgstr[2] "%1$d из %2$d элементов"
+
+#. translators: 1: "Remote store", 2: service account name.
+#: src/Monetization/TierEditor.php:161
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
 
 #. translators: 1: opening <a> tag, 2: closing <a> tag
 #: src/Email/Templates/Accounts/OrganizationInviteEmail.php:79
@@ -514,6 +520,15 @@ msgstr "%d из неограниченного числа"
 msgid "%d page(s) rendered."
 msgstr "Отрисовано страниц: %d."
 
+#. translators: %d: number of pricing tiers.
+#: templates/admin/contents/repository/monetization.php:110
+#, php-format
+msgid "%d pricing tier"
+msgid_plural "%d pricing tiers"
+msgstr[0] "%d тарифный план"
+msgstr[1] "%d тарифных плана"
+msgstr[2] "%d тарифных планов"
+
 #: themes/default/templates/pages/client/security.php:183
 #, php-format
 msgid "%d recovery codes remain."
@@ -628,7 +643,7 @@ msgstr "%s Активируйте лицензию на этом домене е
 msgid "%s Assets"
 msgstr "Ресурсы %s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:769
+#: src/Admin/ContentHandlers/RepositoryPage.php:771
 #, php-format
 msgid "%s Distributable Artifacts"
 msgstr "Распространяемые артефакты %s"
@@ -886,7 +901,7 @@ msgstr "%s доступен для чтения и записи."
 msgid "%s is removed."
 msgstr "%s удалён."
 
-#: assets/js/admin/core.js:2185
+#: assets/js/admin/core.js:2544
 #, javascript-format
 msgid "%s is required."
 msgstr "%s — обязательное поле."
@@ -1201,7 +1216,7 @@ msgid "%s, custom"
 msgstr "%s, свой"
 
 #. translators: %s: license term, such as "1 year".
-#: templates/admin/contents/repository/monetization.php:103 themes/default/templates/pages/client/app-monetization.php:118
+#: templates/admin/contents/repository/monetization.php:179 themes/default/templates/pages/client/app-monetization.php:132
 #, php-format
 msgid "%s, renews automatically"
 msgstr "%s, продлевается автоматически"
@@ -1211,21 +1226,9 @@ msgstr "%s, продлевается автоматически"
 msgid "(%s additional check(s) were still running when this report was generated.)"
 msgstr "(Дополнительных проверок, ещё выполнявшихся при создании отчёта: %s.)"
 
-#: templates/admin/contents/repository/monetization.php:95
-msgid "(Archived)"
-msgstr "(В архиве)"
-
 #: src/Environments/Application/Auth/FolderOwnership.php:136
 msgid "(Get-Acl -LiteralPath '"
 msgstr "(Get-Acl -LiteralPath '"
-
-#: templates/admin/contents/repository/monetization.php:97
-msgid "(Not for sale)"
-msgstr "(Не продаётся)"
-
-#: templates/admin/contents/repository/monetization.php:214 themes/default/templates/pages/client/app-monetization.php:265
-msgid "(not set up yet: hidden from buyers)"
-msgstr "(ещё не настроено: скрыто от покупателей)"
 
 #: themes/default/templates/pages/client/app-new.php:47 themes/default/templates/pages/client/app.php:143 themes/default/templates/pages/client/app.php:149 themes/default/templates/pages/client/app.php:158
 #: themes/default/templates/pages/client/app.php:287
@@ -1252,7 +1255,7 @@ msgstr ", а запланированные задачи и задания в о
 msgid ", which accepts only packages signed by the keys you give it:"
 msgstr ", который принимает только пакеты, подписанные указанными вами ключами:"
 
-#: templates/admin/contents/repository/monetization.php:230
+#: templates/admin/contents/repository/monetization.php:59
 msgid "-- Choose --"
 msgstr "-- Выберите --"
 
@@ -1370,7 +1373,7 @@ msgid "A download token could not be issued; try again later."
 msgstr "Не удалось выдать токен загрузки; повторите попытку позже."
 
 #. translators: %s: size limit, e.g. 2 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1221
+#: src/Environments/Application/Web/HttpDispatcher.php:1232
 #, php-format
 msgid "A file is too large: this server accepts files up to %s. Upload a smaller file, or ask the site's administrators to raise the limit (upload_max_filesize)."
 msgstr "Файл слишком большой: этот сервер принимает файлы до %s. Загрузите файл поменьше или попросите администраторов сайта увеличить лимит (upload_max_filesize)."
@@ -1475,9 +1478,9 @@ msgstr "Человек — по адресу электронной почты"
 msgid "A previous update is not finished. Finish it or roll it back first."
 msgstr "Предыдущее обновление не завершено. Сначала завершите или откатите его."
 
-#: templates/admin/contents/repository/monetization.php:140
-msgid "A pricing tier is a license template with a price. Buyers pick a tier and one of the ways to pay you list for it."
-msgstr "Ценовой уровень — это шаблон лицензии с ценой. Покупатели выбирают уровень и один из способов оплаты, которые вы для него предлагаете."
+#: templates/admin/contents/repository/monetization.php:155
+msgid "A pricing tier is a license (term, sites, features) with a price. Add one to start selling this app."
+msgstr "Тарифный план — это лицензия (срок, сайты, функции) с ценой. Добавьте план, чтобы начать продавать это приложение."
 
 #: src/Monetization/LicensingService.php:77
 msgid "A provider reference needs a provider ID."
@@ -1602,7 +1605,7 @@ msgstr "Документация API: %s"
 msgid "API Key"
 msgstr "API-ключ"
 
-#: assets/js/admin/core.js:1804
+#: assets/js/admin/core.js:2163
 msgid "API Key Generated"
 msgstr "API-ключ создан"
 
@@ -1718,7 +1721,7 @@ msgstr "Доступ до"
 msgid "Access application package files"
 msgstr "Доступ к файлам пакетов приложений"
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:151
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:152
 msgid "Access denied"
 msgstr "Доступ запрещён"
 
@@ -1918,7 +1921,7 @@ msgstr "Добавить %s"
 msgid "Add Artifact"
 msgstr "Добавить артефакт"
 
-#: src/Admin/ContentHandlers/LicensePage.php:575 src/Admin/ContentHandlers/RepositoryPage.php:768 src/Admin/ContentHandlers/RepositoryPage.php:859 templates/admin/contents/license/index.php:27
+#: src/Admin/ContentHandlers/LicensePage.php:575 src/Admin/ContentHandlers/RepositoryPage.php:770 src/Admin/ContentHandlers/RepositoryPage.php:861 templates/admin/contents/license/index.php:27
 #: templates/admin/contents/license/search.php:26
 msgid "Add New"
 msgstr "Добавить"
@@ -1931,6 +1934,10 @@ msgstr "Добавить новый артефакт"
 msgid "Add New License"
 msgstr "Добавить новую лицензию"
 
+#: templates/admin/contents/repository/monetization.php:359 themes/default/templates/pages/client/app-monetization.php:311
+msgid "Add a currency"
+msgstr "Добавить валюту"
+
 #: templates/admin/contents/license/purchase.php:245
 msgid "Add a note"
 msgstr "Добавить заметку"
@@ -1939,11 +1946,11 @@ msgstr "Добавить заметку"
 msgid "Add a passkey"
 msgstr "Добавить ключ доступа"
 
-#: templates/admin/contents/repository/monetization.php:137 themes/default/templates/pages/client/app-monetization.php:168
+#: themes/default/templates/pages/client/app-monetization.php:231
 msgid "Add a pricing tier"
 msgstr "Добавить тариф"
 
-#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:98
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:121 templates/admin/contents/repository/monetization.php:126
 msgid "Add a pricing tier first."
 msgstr "Сначала добавьте тариф."
 
@@ -1993,6 +2000,10 @@ msgstr "Добавить организацию"
 msgid "Add owner"
 msgstr "Добавить владельца"
 
+#: templates/admin/contents/repository/monetization.php:131 templates/admin/contents/repository/monetization.php:156 assets/js/admin/core.js:1634 assets/js/admin/core.js:1649
+msgid "Add pricing tier"
+msgstr "Добавить тарифный план"
+
 #: src/Admin/ContentHandlers/AccessControlPage.php:837 templates/admin/contents/accounts/index.php:110 templates/admin/contents/accounts/index.php:164 templates/admin/contents/accounts/principals.php:61
 msgid "Add service account"
 msgstr "Добавить сервисный аккаунт"
@@ -2006,7 +2017,7 @@ msgstr "Добавьте cron-задание планировщика, пока�
 msgid "Add the scheduler cron job shown in Tools > Background Processing, or use the combined `smliser cron` command."
 msgstr "Добавьте cron-задание планировщика, показанное в «Инструменты > Фоновая обработка», или используйте объединённую команду `smliser cron`."
 
-#: templates/admin/contents/repository/monetization.php:253 themes/default/templates/pages/client/app-monetization.php:288
+#: themes/default/templates/pages/client/app-monetization.php:377
 msgid "Add tier"
 msgstr "Добавить тариф"
 
@@ -2197,8 +2208,8 @@ msgstr "Также отправить эту заметку покупателю
 msgid "Amazon SES"
 msgstr "Amazon SES"
 
-#: src/Email/Templates/Monetization/PaymentFailedEmail.php:103 src/Email/Templates/Monetization/PaymentFailedEmail.php:231 src/Email/Templates/Monetization/PaymentReceivedEmail.php:213 templates/admin/contents/repository/monetization.php:182
-#: themes/default/templates/pages/client/app-monetization.php:229
+#: src/Email/Templates/Monetization/PaymentFailedEmail.php:103 src/Email/Templates/Monetization/PaymentFailedEmail.php:231 src/Email/Templates/Monetization/PaymentReceivedEmail.php:213 templates/admin/contents/repository/monetization.php:370
+#: themes/default/templates/pages/client/app-monetization.php:293 themes/default/templates/pages/client/app-monetization.php:306
 msgid "Amount"
 msgstr "Сумма"
 
@@ -2319,7 +2330,8 @@ msgstr "Организация — это аккаунт, представляю
 msgid "An organization, by its slug"
 msgstr "Организация — по её slug"
 
-#: assets/js/admin/core.js:1124 assets/js/admin/core.js:1507 assets/js/admin/core.js:1577 assets/js/globals.js:334
+#: assets/js/admin/core.js:1124 assets/js/admin/core.js:1725 assets/js/admin/core.js:1802 assets/js/admin/core.js:1886
+#: assets/js/globals.js:334
 msgid "An unexpected error occurred"
 msgstr "Произошла непредвиденная ошибка"
 
@@ -2343,7 +2355,7 @@ msgstr "При обработке произошла непредвиденна�
 msgid "An unexpected server error occurred while processing the request."
 msgstr "При обработке запроса произошла непредвиденная ошибка сервера."
 
-#: assets/js/admin/core.js:1565 assets/js/admin/core.js:1721
+#: assets/js/admin/core.js:1713 assets/js/admin/core.js:1790 assets/js/admin/core.js:2080
 msgid "An unknown error occurred."
 msgstr "Произошла неизвестная ошибка."
 
@@ -2437,10 +2449,6 @@ msgstr "Метаданные приложения"
 msgid "App Name"
 msgstr "Название приложения"
 
-#: templates/admin/contents/repository/monetization.php:43
-msgid "App Name:"
-msgstr "Название приложения:"
-
 #: src/Exceptions/FileRequestException.php:139
 msgid "App Not Found"
 msgstr "Приложение не найдено"
@@ -2449,7 +2457,7 @@ msgstr "Приложение не найдено"
 msgid "App Slug Conflict"
 msgstr "Конфликт ярлыков приложения"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:471 src/Admin/ContentHandlers/RepositoryPage.php:871
+#: src/Admin/ContentHandlers/RepositoryPage.php:471 src/Admin/ContentHandlers/RepositoryPage.php:873
 msgid "App Storage"
 msgstr "Хранилище приложений"
 
@@ -2481,10 +2489,6 @@ msgstr "Передачи приложений"
 msgid "App Type"
 msgstr "Тип приложения"
 
-#: templates/admin/contents/repository/monetization.php:48
-msgid "App Type:"
-msgstr "Тип приложения:"
-
 #: src/HostedApps/HostingController.php:96
 #, php-format
 msgid "App class for type \"%s\" not found."
@@ -2506,7 +2510,7 @@ msgstr "Запросы сведений о приложении"
 msgid "App licenses"
 msgstr "Лицензии приложений"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:818
+#: src/Admin/ContentHandlers/RepositoryPage.php:820
 msgid "App monetization"
 msgstr "Монетизация приложения"
 
@@ -2514,7 +2518,7 @@ msgstr "Монетизация приложения"
 msgid "App no longer available"
 msgstr "Приложение больше не доступно"
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:139 src/ClientDashboard/ContentHandlers/AppsPage.php:313
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:140 src/ClientDashboard/ContentHandlers/AppsPage.php:313
 msgid "App not found"
 msgstr "Приложение не найдено"
 
@@ -2551,10 +2555,6 @@ msgstr "Файл app.json"
 #: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:77 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:183
 msgid "Application"
 msgstr "Приложение"
-
-#: templates/admin/contents/repository/monetization.php:40
-msgid "Application Details"
-msgstr "Сведения о приложении"
 
 #: src/Email/Templates/Apps/AppPublishedEmail.php:69 src/Email/Templates/Apps/AppPublishedEmail.php:191 src/Email/Templates/Apps/AppUpdatedEmail.php:73 src/Email/Templates/Apps/AppUpdatedEmail.php:194
 msgid "Application Name"
@@ -2601,7 +2601,7 @@ msgstr "Применить обновление"
 msgid "Apply these settings? Earlier bypass links stop working; this browser keeps access."
 msgstr "Применить эти настройки? Прежние обходные ссылки перестанут работать; у этого браузера доступ сохранится."
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:149 src/ClientDashboard/ContentHandlers/AppsPage.php:104 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:30
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:150 src/ClientDashboard/ContentHandlers/AppsPage.php:104 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:30
 #: templates/admin/contents/broadcasts/index.php:53 templates/admin/contents/broadcasts/search.php:40 templates/admin/contents/options/email/templates.php:60
 msgid "Apps"
 msgstr "Приложения"
@@ -2626,7 +2626,7 @@ msgstr "Приложения, знающие только старый ключ,
 msgid "Apps that trust only the current key refuse every package signed with a new one. Publish the new public key first, give developers time to ship app updates that trust both keys, and only then switch."
 msgstr "Приложения, доверяющие только текущему ключу, отклоняют любой пакет, подписанный новым. Сначала опубликуйте новый открытый ключ, дайте разработчикам время выпустить обновления, доверяющие обоим ключам, и только потом переключайтесь."
 
-#: assets/js/admin/core.js:1874
+#: assets/js/admin/core.js:2233
 #, javascript-format
 msgid "Apps that use the key of \"%s\" will no longer be able to sign in. You can generate a new key later."
 msgstr "Приложения, использующие ключ «%s», больше не смогут войти. Новый ключ можно создать позже."
@@ -2635,7 +2635,7 @@ msgstr "Приложения, использующие ключ «%s», боль
 msgid "Apps uploaded for this account appear here."
 msgstr "Здесь появятся приложения, загруженные для этого аккаунта."
 
-#: themes/default/templates/pages/client/app-monetization.php:110
+#: templates/admin/contents/repository/monetization.php:186 themes/default/templates/pages/client/app-monetization.php:124
 msgid "Archived"
 msgstr "В архиве"
 
@@ -2653,7 +2653,7 @@ msgstr "Вы уверены, что хотите удалить  %s?"
 msgid "Are you sure you want to delete %s? This action cannot be reversed."
 msgstr "Вы уверены, что хотите удалить %s? Это действие нельзя отменить."
 
-#: assets/js/admin/core.js:1444
+#: assets/js/admin/core.js:1826
 #, javascript-format
 msgid "Are you sure you want to delete tier \"%s\"?"
 msgstr "Вы уверены, что хотите удалить уровень «%s»?"
@@ -2662,7 +2662,7 @@ msgstr "Вы уверены, что хотите удалить уровень �
 msgid "Are you sure you want to logout?"
 msgstr "Вы уверены, что хотите выйти?"
 
-#: assets/js/admin/core.js:1997
+#: assets/js/admin/core.js:2356
 msgid "Are you sure you want to remove the selected member from this organization?"
 msgstr "Вы уверены, что хотите удалить выбранного участника из этой организации?"
 
@@ -2670,7 +2670,7 @@ msgstr "Вы уверены, что хотите удалить выбранно
 msgid "Are you sure you want to remove this domain?"
 msgstr "Вы уверены, что хотите удалить этот домен?"
 
-#: assets/js/admin/core.js:2207
+#: assets/js/admin/core.js:2566
 msgid "Are you sure you want to reset the cache adapter to default settings?"
 msgstr "Вы уверены, что хотите сбросить адаптер кэша к настройкам по умолчанию?"
 
@@ -2709,6 +2709,10 @@ msgstr "Запросить новую ссылку"
 #: templates/admin/contents/license/purchase.php:174
 msgid "Ask the payment provider about this purchase. When it reports the payment, the license is issued and emailed."
 msgstr "Запросить у платёжного провайдера сведения об этой покупке. Когда он сообщит об оплате, лицензия будет выдана и отправлена по электронной почте."
+
+#: themes/default/templates/pages/client/app-monetization.php:359
+msgid "Ask the site administrator to create one."
+msgstr "Попросите администратора сайта создать его."
 
 #: templates/admin/contents/system/maintenance.php:146
 msgid "Ask visitors to retry after (seconds)"
@@ -2870,21 +2874,17 @@ msgstr "Код аутентификатора или восстановлени�
 msgid "Author"
 msgstr "Автор"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:634
+#: src/Admin/ContentHandlers/RepositoryPage.php:636
 msgid "Author Name"
 msgstr "Имя автора"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:648
+#: src/Admin/ContentHandlers/RepositoryPage.php:650
 msgid "Author Profile URL"
 msgstr "URL профиля автора"
 
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:367 themes/default/templates/pages/client/app-new.php:47
 msgid "Author profile URL"
 msgstr "URL профиля автора"
-
-#: templates/admin/contents/repository/monetization.php:61
-msgid "Author:"
-msgstr "Автор:"
 
 #: templates/admin/contents/license/index.php:87
 msgid "Auto Calc"
@@ -2910,7 +2910,7 @@ msgstr "Автоматический подсчёт"
 msgid "Automatic Updates"
 msgstr "Автоматические обновления"
 
-#: src/Monetization/Sales/SalesService.php:712
+#: src/Monetization/Sales/SalesService.php:714
 msgid "Automatic renewal could not be stopped. Please try again later."
 msgstr "Не удалось отключить автопродление. Повторите попытку позже."
 
@@ -3207,7 +3207,7 @@ msgid "Buy"
 msgstr "Купить"
 
 #. translators: %s: app name.
-#: src/Monetization/ActionHandlers/CheckoutActions.php:109 themes/default/templates/pages/checkout.php:65
+#: src/Monetization/ActionHandlers/CheckoutActions.php:110 themes/default/templates/pages/checkout.php:65
 #, php-format
 msgid "Buy %s"
 msgstr "Купить %s"
@@ -3236,13 +3236,17 @@ msgstr "Эл. почта покупателя"
 msgid "Buyer's note"
 msgstr "Заметка покупателя"
 
-#: themes/default/templates/pages/client/app-monetization.php:78
+#: themes/default/templates/pages/client/app-monetization.php:92
 msgid "Buyers can buy a license for any tier below."
 msgstr "Покупатели могут купить лицензию по любому тарифу ниже."
 
-#: themes/default/templates/pages/client/app-monetization.php:78
+#: themes/default/templates/pages/client/app-monetization.php:92
 msgid "Buyers cannot buy this app now."
 msgstr "Сейчас покупатели не могут купить это приложение."
+
+#: templates/admin/contents/repository/monetization.php:148
+msgid "Buyers pick a tier, then one of its ways to pay."
+msgstr "Покупатели выбирают план, а затем один из его способов оплаты."
 
 #: themes/default/templates/pages/repository/app.php:43
 msgid "By"
@@ -3314,9 +3318,9 @@ msgstr "Записи в кэше"
 msgid "Callismart"
 msgstr "Callismart"
 
-#: templates/admin/contents/repository/monetization.php:255 themes/default/templates/pages/client/app-monetization.php:290 assets/js/admin/json-editor.js:951 assets/js/admin/json-editor.js:1469
-#: assets/js/admin/json-editor.js:1682 assets/js/admin/json-editor.js:1864 assets/js/admin/modules.js:245 assets/js/admin/repository-browser.js:800
-#: assets/js/modal.js:886 assets/js/modal.js:1111 assets/js/passkeys.js:281
+#: themes/default/templates/pages/client/app-monetization.php:379 assets/js/admin/json-editor.js:951 assets/js/admin/json-editor.js:1469 assets/js/admin/json-editor.js:1682
+#: assets/js/admin/json-editor.js:1864 assets/js/admin/modules.js:245 assets/js/admin/repository-browser.js:800 assets/js/modal.js:886
+#: assets/js/modal.js:1111 assets/js/passkeys.js:281
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -3445,7 +3449,7 @@ msgid "Character set"
 msgstr "Кодировка"
 
 #. translators: %s: currency codes, such as "USD, NGN".
-#: themes/default/templates/pages/client/app-monetization.php:276
+#: themes/default/templates/pages/client/app-monetization.php:351
 #, php-format
 msgid "Charges %s."
 msgstr "Списывает %s."
@@ -3556,7 +3560,7 @@ msgstr "Идентификатор оформления"
 msgid "Checkout attempts and completed sales for this app will appear here."
 msgstr "Здесь появятся попытки оплаты и завершённые продажи этого приложения."
 
-#: templates/admin/contents/repository/monetization.php:116 themes/default/templates/pages/client/app-monetization.php:147
+#: templates/admin/contents/repository/monetization.php:223 themes/default/templates/pages/client/app-monetization.php:174
 msgid "Checkout page"
 msgstr "Страница оплаты"
 
@@ -3652,7 +3656,7 @@ msgstr "Выберите, как вы входите и как защищён в
 msgid "Choose it if your host gave you a PostgreSQL database."
 msgstr "Выберите, если хостинг предоставил вам базу данных PostgreSQL."
 
-#: src/Monetization/Sales/SalesService.php:219
+#: src/Monetization/Sales/SalesService.php:221
 msgid "Choose one of the currencies offered."
 msgstr "Выберите одну из предложенных валют."
 
@@ -3677,7 +3681,7 @@ msgstr "Выберите пакет расширения (.zip) для загр�
 msgid "Choose the language of the installation. It is also saved as the site language and your account's language."
 msgstr "Выберите язык установки. Он также сохраняется как язык сайта и вашего аккаунта."
 
-#: src/Monetization/TierEditor.php:198
+#: src/Monetization/TierEditor.php:259
 msgid "Choose the license term"
 msgstr "Выберите срок лицензии"
 
@@ -3688,6 +3692,10 @@ msgstr "Выберите необязательные письма, которы
 #: src/Admin/ActionHandlers/PurchaseReview.php:192
 msgid "Choose the purchases to delete."
 msgstr "Выберите покупки для удаления."
+
+#: src/Monetization/Providers/RemoteProvider.php:106
+msgid "Choose the service account the store uses."
+msgstr "Выберите сервисный аккаунт, который использует магазин."
 
 #: src/Admin/ActionHandlers/ThemeManagement.php:108
 msgid "Choose the theme package (.zip) to upload."
@@ -3701,7 +3709,7 @@ msgstr "Выберите, что сделать с лицензией."
 msgid "Choose whether automatic updates are enabled."
 msgstr "Выберите, включать ли автоматические обновления."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:693
+#: src/Admin/ContentHandlers/RepositoryPage.php:695
 msgid "Choose whether this app appears on public repository pages."
 msgstr "Выберите, будет ли это приложение отображаться на общедоступных страницах репозитория."
 
@@ -3716,6 +3724,10 @@ msgstr "Выберите, кому передать приложение: чел
 #: src/ClientDashboard/ActionHandlers/ContextSwitch.php:59
 msgid "Choose who to act for."
 msgstr "Выберите, от чьего имени действовать."
+
+#: themes/default/templates/pages/client/app-monetization.php:64
+msgid "Choose…"
+msgstr "Выбрать…"
 
 #: src/Background/Schedule/CoreSchedules.php:104
 msgid "Clean Expired Download Tokens"
@@ -3936,7 +3948,7 @@ msgstr "Конфигурация"
 msgid "Configuration Set Name"
 msgstr "Имя набора конфигурации"
 
-#: templates/admin/contents/options/cache/index.php:70 templates/admin/contents/options/email/index.php:89 templates/admin/contents/options/monetization/monetization-providers.php:58
+#: templates/admin/contents/options/cache/index.php:70 templates/admin/contents/options/email/index.php:89 templates/admin/contents/options/monetization/monetization-providers.php:58 templates/admin/contents/repository/monetization.php:257
 msgid "Configure"
 msgstr "Настроить"
 
@@ -3964,7 +3976,7 @@ msgstr "Подтвердить"
 msgid "Confirm Action"
 msgstr "Подтвердите действие"
 
-#: assets/js/admin/core.js:1998
+#: assets/js/admin/core.js:2357
 msgid "Confirm Member Removal"
 msgstr "Подтвердите удаление участника"
 
@@ -4087,7 +4099,7 @@ msgstr "Продолжить"
 msgid "Continue to payment"
 msgstr "Перейти к оплате"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:707
+#: src/Admin/ContentHandlers/RepositoryPage.php:709
 msgid "Control public REST app details and listings; release and update checks remain available."
 msgstr "Управляет общедоступными сведениями о приложении и его списками через REST; проверки выпусков и обновлений остаются доступными."
 
@@ -4161,7 +4173,7 @@ msgstr "Копировать ключ"
 msgid "Copy license key"
 msgstr "Копировать лицензионный ключ"
 
-#: assets/js/page-forms.js:199
+#: assets/js/page-forms.js:250
 msgid "Copy recovery codes"
 msgstr "Скопировать коды восстановления"
 
@@ -4185,7 +4197,7 @@ msgstr "Скопируйте этот токен сейчас. В целях б�
 msgid "Copy to Clipboard"
 msgstr "Копировать в буфер обмена"
 
-#: assets/js/page-forms.js:234
+#: assets/js/page-forms.js:285
 msgid "Copying failed. Select the codes and copy them yourself."
 msgstr "Не удалось скопировать. Выделите коды и скопируйте их вручную."
 
@@ -4557,7 +4569,7 @@ msgstr "Cron (smliser cron)"
 msgid "Cron URL (external service)"
 msgstr "URL cron (внешний сервис)"
 
-#: templates/admin/contents/repository/monetization.php:181 themes/default/templates/pages/checkout.php:181 themes/default/templates/pages/client/app-monetization.php:225
+#: templates/admin/contents/repository/monetization.php:369 themes/default/templates/pages/checkout.php:181 themes/default/templates/pages/client/app-monetization.php:289 themes/default/templates/pages/client/app-monetization.php:302
 msgid "Currency"
 msgstr "Валюта"
 
@@ -4827,7 +4839,7 @@ msgstr "Количество активаций на один лицензион
 msgid "Default number of days a newly generated license remains valid when no expiration date is specified."
 msgstr "Сколько дней по умолчанию действует новая лицензия, если дата окончания не указана."
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:59
+#: src/Monetization/Providers/ManualPaymentProvider.php:63
 msgid "Default payment instructions"
 msgstr "Инструкции по оплате по умолчанию"
 
@@ -4870,8 +4882,8 @@ msgid "Defines whether this repository operates in production, staging, or devel
 msgstr "Определяет, работает ли этот репозиторий в режиме production, staging или разработки."
 
 #: templates/admin/contents/accounts/access-control-form.php:220 templates/admin/contents/broadcasts/index.php:36 templates/admin/contents/license/index.php:91 templates/admin/contents/license/purchase.php:264
-#: templates/admin/contents/license/purchase.php:268 templates/admin/contents/license/purchases.php:65 templates/admin/contents/repository/monetization.php:119 templates/admin/contents/repository/uploader.php:101
-#: themes/default/templates/pages/client/app-license.php:202 themes/default/templates/pages/client/app-monetization.php:155 themes/default/templates/pages/client/app.php:188 themes/default/templates/pages/client/app.php:191
+#: templates/admin/contents/license/purchase.php:268 templates/admin/contents/license/purchases.php:65 templates/admin/contents/repository/monetization.php:225 templates/admin/contents/repository/uploader.php:101
+#: themes/default/templates/pages/client/app-license.php:202 themes/default/templates/pages/client/app-monetization.php:182 themes/default/templates/pages/client/app.php:188 themes/default/templates/pages/client/app.php:191
 #: themes/default/templates/pages/client/app.php:245 themes/default/templates/pages/client/app.php:248 themes/default/templates/pages/client/organization.php:179 assets/js/admin/apps-uploader.js:1232
 #: assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
 msgid "Delete"
@@ -4920,7 +4932,7 @@ msgstr "Удалить артефакт"
 msgid "Delete backup"
 msgstr "Удалить резервную копию"
 
-#: assets/js/admin/core.js:1460 assets/js/admin/core.js:1480
+#: assets/js/admin/core.js:1842 assets/js/admin/core.js:1860
 msgid "Delete failed"
 msgstr "Не удалось удалить"
 
@@ -5004,7 +5016,7 @@ msgid "Delete the payment receipts of decided purchases after the receipt retent
 msgstr "Удаляет квитанции об оплате по решённым покупкам после окончания срока хранения, а также файлы квитанций, на которые не ссылается ни одна покупка."
 
 #. translators: %s: tier name.
-#: themes/default/templates/pages/client/app-monetization.php:151
+#: themes/default/templates/pages/client/app-monetization.php:178
 #, php-format
 msgid "Delete the pricing tier \"%s\"? Licenses already sold from it keep working."
 msgstr "Удалить тариф «%s»? Уже проданные по нему лицензии продолжат работать."
@@ -5025,7 +5037,7 @@ msgstr "Удалить этот элемент?"
 msgid "Delete this license and its activity? This cannot be undone."
 msgstr "Удалить эту лицензию и её историю? Это действие нельзя отменить."
 
-#: themes/default/templates/pages/client/app-monetization.php:152
+#: themes/default/templates/pages/client/app-monetization.php:179
 msgid "Delete tier"
 msgstr "Удалить тариф"
 
@@ -5113,15 +5125,11 @@ msgstr "Устарело"
 msgid "Description"
 msgstr "Описание"
 
-#: templates/admin/contents/repository/monetization.php:57
-msgid "Description:"
-msgstr "Описание:"
-
 #: src/Admin/ContentHandlers/OptionsPage.php:527
 msgid "Designated contact email for server, infrastructure, or application hosting-related issues and notifications."
 msgstr "Контактный адрес для вопросов и уведомлений, связанных с сервером, инфраструктурой или хостингом приложения."
 
-#: assets/js/admin/core.js:2241
+#: assets/js/admin/core.js:2600
 msgid "Detail"
 msgstr "Подробности"
 
@@ -5165,7 +5173,7 @@ msgid "Directory traversal sequences are not allowed."
 msgstr "Последовательности обхода каталогов не допускаются."
 
 #: src/Admin/ContentHandlers/ModulesPage.php:265 src/Admin/ContentHandlers/ModulesPage.php:501 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139
-#: assets/js/admin/core.js:2109 assets/js/admin/email-editor.js:985
+#: assets/js/admin/core.js:2468 assets/js/admin/email-editor.js:985
 msgid "Disable"
 msgstr "Отключить"
 
@@ -5201,12 +5209,12 @@ msgstr "Отключить неисправное расширение «%s»?"
 msgid "Disable the extension \"%s\" before removing it."
 msgstr "Отключите расширение «%s» перед удалением."
 
-#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2110
+#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2469
 msgid "Disable this template"
 msgstr "Отключить этот шаблон"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:479 templates/admin/contents/accounts/index.php:36 templates/admin/contents/accounts/principals.php:71 templates/admin/contents/options/email/editor.php:93
-#: templates/admin/contents/options/email/templates.php:125 assets/js/admin/core.js:2113 assets/js/admin/email-editor.js:993
+#: templates/admin/contents/options/email/templates.php:125 assets/js/admin/core.js:2472 assets/js/admin/email-editor.js:993
 msgid "Disabled"
 msgstr "Отключено"
 
@@ -5254,12 +5262,12 @@ msgstr "URL документации"
 msgid "Domain value was not found"
 msgstr "Значение домена не найдено"
 
-#: assets/js/admin/maintenance.js:127 assets/js/page-forms.js:200
+#: assets/js/admin/maintenance.js:127 assets/js/page-forms.js:251
 msgid "Done"
 msgstr "Готово"
 
 #: src/ClientDashboard/ActionHandlers/AppActions.php:376 assets/js/admin/background.js:93 assets/js/admin/maintenance.js:96 assets/js/admin/maintenance.js:113
-#: assets/js/admin/modules.js:160 assets/js/admin/modules.js:354 assets/js/admin/modules.js:934 assets/js/page-forms.js:140
+#: assets/js/admin/modules.js:160 assets/js/admin/modules.js:354 assets/js/admin/modules.js:934 assets/js/page-forms.js:191
 msgid "Done."
 msgstr "Готово."
 
@@ -5291,7 +5299,7 @@ msgstr "Скачать .txt"
 msgid "Download Growth"
 msgstr "Рост загрузок"
 
-#: assets/js/admin/core.js:1782
+#: assets/js/admin/core.js:2141
 msgid "Download Key"
 msgstr "Скачать ключ"
 
@@ -5362,7 +5370,7 @@ msgstr "Скачать мои данные"
 msgid "Download package"
 msgstr "Скачать пакет"
 
-#: assets/js/page-forms.js:198
+#: assets/js/page-forms.js:249
 msgid "Download recovery codes"
 msgstr "Скачать коды восстановления"
 
@@ -5534,7 +5542,7 @@ msgstr "Основной пакет каждого приложения подп
 msgid "Each call runs as a web request, so jobs are processed for up to 25 seconds per call. If your hosting offers cron jobs, the hosting panel option is more reliable."
 msgstr "Каждый вызов выполняется как веб-запрос, поэтому задания обрабатываются до 25 секунд за вызов. Если ваш хостинг предоставляет cron-задания, вариант через панель хостинга надёжнее."
 
-#: assets/js/page-forms.js:186
+#: assets/js/page-forms.js:237
 msgid "Each code works once. They will not be shown again."
 msgstr "Каждый код действует один раз. Они больше не будут показаны."
 
@@ -5542,29 +5550,29 @@ msgstr "Каждый код действует один раз. Они боль�
 msgid "Each runner records its last run. This list refreshes every 30 seconds while the page is open."
 msgstr "Каждый исполнитель записывает свой последний запуск. Список обновляется каждые 30 секунд, пока страница открыта."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:793 templates/admin/contents/accounts/access-control-form.php:212 templates/admin/contents/accounts/index.php:262 templates/admin/contents/accounts/principals.php:305
-#: templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54 templates/admin/contents/license/view.php:231 templates/admin/contents/repository/monetization.php:113
-#: templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155 themes/default/templates/pages/client/app-monetization.php:144 assets/js/admin/apps-uploader.js:1226
+#: src/Admin/ContentHandlers/RepositoryPage.php:795 templates/admin/contents/accounts/access-control-form.php:212 templates/admin/contents/accounts/index.php:262 templates/admin/contents/accounts/principals.php:305
+#: templates/admin/contents/broadcasts/index.php:64 templates/admin/contents/broadcasts/search.php:54 templates/admin/contents/license/view.php:231 templates/admin/contents/repository/monetization.php:220
+#: templates/admin/contents/repository/uploader.php:100 templates/admin/contents/repository/view.php:155 themes/default/templates/pages/client/app-monetization.php:171 assets/js/admin/apps-uploader.js:1226
 msgid "Edit"
 msgstr "Изменить"
 
 #. translators: %s: tier name.
-#: templates/admin/contents/repository/monetization.php:136 themes/default/templates/pages/client/app-monetization.php:168
-#, php-format
+#: themes/default/templates/pages/client/app-monetization.php:231 assets/js/admin/core.js:1648
+#, php-format, javascript-format
 msgid "Edit \"%s\""
 msgstr "Изменить «%s»"
 
 #. translators: 1: app type, e.g. Software. 2: app name.
-#: src/Admin/ContentHandlers/RepositoryPage.php:766 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:15
+#: src/Admin/ContentHandlers/RepositoryPage.php:768 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:15
 #, php-format
 msgid "Edit %s: %s"
 msgstr "Изменить %s: %s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:792 src/Admin/ContentHandlers/RepositoryPage.php:877
+#: src/Admin/ContentHandlers/RepositoryPage.php:794 src/Admin/ContentHandlers/RepositoryPage.php:879
 msgid "Edit App"
 msgstr "Изменить приложение"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:895
+#: src/Admin/ContentHandlers/RepositoryPage.php:897
 msgid "Edit App Artifacts"
 msgstr "Изменить артефакты приложения"
 
@@ -5645,7 +5653,7 @@ msgstr "Изменить значение"
 msgid "Edit your application's JSON file (app.json). File contents will be served in the REST API response."
 msgstr "Отредактируйте JSON-файл приложения (app.json). Содержимое файла будет отдаваться в ответе REST API."
 
-#: themes/default/templates/pages/client/app-monetization.php:108
+#: themes/default/templates/pages/client/app-monetization.php:122
 msgid "Editing"
 msgstr "Редактируется"
 
@@ -5782,7 +5790,7 @@ msgstr "Отправляет письма обеим сторонам перед
 msgid "Emails the site administration address when an update is available, installed automatically, or failed."
 msgstr "Отправляет письмо на административный адрес сайта, когда обновление доступно, установлено автоматически или завершилось ошибкой."
 
-#: src/Admin/ContentHandlers/ModulesPage.php:505 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139 assets/js/admin/core.js:2109
+#: src/Admin/ContentHandlers/ModulesPage.php:505 templates/admin/contents/options/email/editor.php:124 templates/admin/contents/options/email/templates.php:139 assets/js/admin/core.js:2468
 #: assets/js/admin/email-editor.js:985
 msgid "Enable"
 msgstr "Включить"
@@ -5813,12 +5821,12 @@ msgstr "Сначала включите расширение «%s»: оно ну
 msgid "Enable this extension after installing? It loads from the next request on."
 msgstr "Включить это расширение после установки? Оно загружается со следующего запроса."
 
-#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2110
+#: templates/admin/contents/options/email/templates.php:136 assets/js/admin/core.js:2469
 msgid "Enable this template"
 msgstr "Включить этот шаблон"
 
 #: src/Admin/ContentHandlers/ModulesPage.php:477 templates/admin/contents/options/email/editor.php:93 templates/admin/contents/options/email/templates.php:125 themes/default/templates/pages/client/security.php:97
-#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:2113 assets/js/admin/email-editor.js:993
+#: themes/default/templates/pages/client/security.php:142 assets/js/admin/core.js:2472 assets/js/admin/email-editor.js:993
 msgid "Enabled"
 msgstr "Включено"
 
@@ -5866,7 +5874,7 @@ msgstr "Введите действительный адрес электрон�
 msgid "Enter a valid email address."
 msgstr "Введите действительный адрес электронной почты."
 
-#: src/Monetization/Sales/SalesService.php:1120
+#: src/Monetization/Sales/SalesService.php:1122
 msgid "Enter a valid email address; the license is sent there."
 msgstr "Введите действительный адрес электронной почты; лицензия будет отправлена на него."
 
@@ -5939,12 +5947,12 @@ msgstr "Введите название роли"
 msgid "Enter role slug"
 msgstr "Введите ярлык роли"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:678
+#: src/Admin/ContentHandlers/RepositoryPage.php:680
 #, php-format
 msgid "Enter the %s status"
 msgstr "Введите статус %s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:649
+#: src/Admin/ContentHandlers/RepositoryPage.php:651
 #, php-format
 msgid "Enter the URL of the %s author profile."
 msgstr "Введите URL профиля автора %s."
@@ -5959,12 +5967,12 @@ msgstr "Введите код, отправленный на %s."
 msgid "Enter the maximum number of domains allowed to install this license."
 msgstr "Введите максимальное число доменов, на которые можно установить эту лицензию."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:635
+#: src/Admin/ContentHandlers/RepositoryPage.php:637
 #, php-format
 msgid "Enter the name of the %s author."
 msgstr "Введите имя автора %s."
 
-#: src/Monetization/Sales/SalesService.php:1116
+#: src/Monetization/Sales/SalesService.php:1118
 msgid "Enter the name the license is issued to."
 msgstr "Введите имя, на которое выдаётся лицензия."
 
@@ -6009,7 +6017,7 @@ msgstr "Режим окружения"
 msgid "Error"
 msgstr "Ошибка"
 
-#: assets/js/admin/core.js:2118
+#: assets/js/admin/core.js:2477
 msgid "Error Occurred"
 msgstr "Произошла ошибка"
 
@@ -6290,7 +6298,7 @@ msgstr "Не удалось скопировать в буфер обмена"
 msgid "Failed to delete entity. Transaction rolled back."
 msgstr "Не удалось удалить сущность. Транзакция отменена."
 
-#: src/Monetization/Controller.php:164
+#: src/Monetization/Controller.php:217
 msgid "Failed to delete the pricing tier, please try again."
 msgstr "Не удалось удалить ценовой уровень, попробуйте ещё раз."
 
@@ -6342,14 +6350,10 @@ msgstr "Удовлетворительно"
 msgid "Fatal Error"
 msgstr "Критическая ошибка"
 
-#: src/Admin/ContentHandlers/LicensePage.php:545 themes/default/templates/pages/client/app-license.php:165 themes/default/templates/pages/client/app-monetization.php:136 themes/default/templates/pages/client/app-monetization.php:202
-#: themes/default/templates/pages/client/license.php:95
+#: src/Admin/ContentHandlers/LicensePage.php:545 templates/admin/contents/repository/monetization.php:200 templates/admin/contents/repository/monetization.php:340 themes/default/templates/pages/client/app-license.php:165
+#: themes/default/templates/pages/client/app-monetization.php:163 themes/default/templates/pages/client/app-monetization.php:265 themes/default/templates/pages/client/license.php:95
 msgid "Features"
 msgstr "Возможности"
-
-#: templates/admin/contents/repository/monetization.php:105 templates/admin/contents/repository/monetization.php:163
-msgid "Features:"
-msgstr "Возможности:"
 
 #: assets/js/admin/json-editor.js:1753
 msgid "Fetching…"
@@ -6565,7 +6569,7 @@ msgstr "Для VPS или выделенного сервера. Cron запус
 msgid "For hosting without cron. A free service such as cron-job.org requests this site's cron URL every 5 to 10 minutes; each request runs what is due. Visits to the site never run it."
 msgstr "Для хостинга без cron. Бесплатный сервис, например cron-job.org, запрашивает URL cron этого сайта каждые 5–10 минут; каждый запрос выполняет то, что пора выполнить. Посещения сайта его никогда не запускают."
 
-#: themes/default/templates/pages/client/app-monetization-list.php:27 themes/default/templates/pages/client/app-monetization.php:80
+#: templates/admin/contents/repository/monetization.php:117 themes/default/templates/pages/client/app-monetization-list.php:27 themes/default/templates/pages/client/app-monetization.php:94
 msgid "For sale"
 msgstr "В продаже"
 
@@ -6573,7 +6577,7 @@ msgstr "В продаже"
 msgid "For shared hosting with a \"Cron Jobs\" page (cPanel, Plesk, DirectAdmin). One cron job runs the due tasks and then the queued jobs, every minute or every 5 minutes."
 msgstr "Для виртуального хостинга со страницей «Cron-задания» (cPanel, Plesk, DirectAdmin). Одно cron-задание выполняет назревшие задачи, а затем задания из очереди — каждую минуту или каждые 5 минут."
 
-#: assets/js/admin/core.js:1781
+#: assets/js/admin/core.js:2140
 #, javascript-format
 msgid "For: %s"
 msgstr "Для: %s"
@@ -6606,7 +6610,7 @@ msgstr "Форматировать JSON"
 msgid "Format JSON (prettify)"
 msgstr "Форматировать JSON (красиво)"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:404 src/ClientDashboard/ContentHandlers/PurchasesPage.php:93 src/HostedApps/ContentHandlers/RepositoryPages.php:408 src/Monetization/TierEditor.php:133
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:404 src/ClientDashboard/ContentHandlers/PurchasesPage.php:93 src/HostedApps/ContentHandlers/RepositoryPages.php:408 src/Monetization/TierEditor.php:180
 #: templates/admin/contents/license/purchase.php:80 themes/default/templates/pages/checkout.php:75 assets/js/admin/modules.js:1135
 msgid "Free"
 msgstr "Бесплатно"
@@ -6621,7 +6625,7 @@ msgstr "Освободить %s? Сайт не сможет использова
 msgid "Free a site to let the license be activated somewhere else. The site loses its download access at once."
 msgstr "Освободите сайт, чтобы лицензию можно было активировать в другом месте. Сайт сразу теряет доступ к загрузкам."
 
-#: src/Monetization/TierEditor.php:124
+#: src/Monetization/TierEditor.php:171
 msgid "Free for signed-in buyers"
 msgstr "Бесплатно для вошедших покупателей"
 
@@ -6629,7 +6633,11 @@ msgstr "Бесплатно для вошедших покупателей"
 msgid "Free site"
 msgstr "Освободить сайт"
 
-#: templates/admin/contents/repository/monetization.php:174 themes/default/templates/pages/client/app-monetization.php:218
+#: templates/admin/contents/repository/monetization.php:378
+msgid "Free tiers are claimed on the checkout page; only a remote store can be listed besides."
+msgstr "Бесплатные планы получают на странице оформления; кроме них можно указать только внешний магазин."
+
+#: templates/admin/contents/repository/monetization.php:354 themes/default/templates/pages/client/app-monetization.php:281
 msgid "Free: signed-in buyers get a license at no cost"
 msgstr "Бесплатно: вошедшие покупатели получают лицензию без оплаты"
 
@@ -6737,11 +6745,11 @@ msgstr "Создать токен"
 msgid "Generate a key, then replace the value of %s in the .env file with it:"
 msgstr "Сгенерируйте ключ, затем замените им значение %s в файле .env:"
 
-#: assets/js/admin/core.js:1871
+#: assets/js/admin/core.js:2230
 msgid "Generate a new API key"
 msgstr "Создать новый API-ключ"
 
-#: assets/js/admin/core.js:1878
+#: assets/js/admin/core.js:2237
 msgid "Generate key"
 msgstr "Создать ключ"
 
@@ -6779,7 +6787,7 @@ msgstr "Ghostscript не записал ни одной страницы."
 msgid "Give a file path with --output=<file>."
 msgstr "Укажите путь к файлу с помощью --output=<file>."
 
-#: src/Monetization/TierEditor.php:212
+#: src/Monetization/TierEditor.php:273
 msgid "Give a paid tier at least one price."
 msgstr "Укажите для платного уровня хотя бы одну цену."
 
@@ -6790,6 +6798,18 @@ msgstr "Выдайте лицензию вручную, вне продажи: �
 #: src/RESTAPI/Handlers/Licensing.php:203
 msgid "Give the external_ref of the sale."
 msgstr "Укажите external_ref продажи."
+
+#: src/Monetization/Providers/ManualPaymentProvider.php:126
+msgid "Give this tier's payment instructions, or untick \"Use different payment instructions for this tier\"."
+msgstr "Укажите инструкции по оплате для этого плана или снимите флажок «Использовать другие инструкции по оплате для этого плана»."
+
+#: themes/default/templates/pages/client/app-monetization.php:196
+msgid "Given once for every tier of this app. A tier can still have its own."
+msgstr "Указываются один раз для всех планов этого приложения. У плана могут быть свои."
+
+#: templates/admin/contents/repository/monetization.php:265
+msgid "Given once for every tier. A tier can still have its own."
+msgstr "Указываются один раз для всех планов. У плана могут быть свои."
 
 #: templates/admin/contents/options/email/index.php:33
 msgid "Global Email Configuration"
@@ -6972,7 +6992,7 @@ msgstr "URL домашней страницы"
 msgid "Hosted Application"
 msgstr "Размещённое приложение"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:910
+#: src/Admin/ContentHandlers/RepositoryPage.php:912
 msgid "Hosted apps"
 msgstr "Размещённые приложения"
 
@@ -6992,9 +7012,9 @@ msgstr "Cron-задание в панели хостинга"
 msgid "Hostname sent in the EHLO command. Must be an FQDN or IP literal like [1.2.3.4]. Leave blank to auto-detect."
 msgstr "Имя хоста, отправляемое в команде EHLO. Должно быть FQDN или IP-литералом вида [1.2.3.4]. Оставьте пустым для автоопределения."
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:61
-msgid "How buyers pay: bank details, the reference to quote. Used when a tier gives no instructions of its own."
-msgstr "Как покупатели платят: банковские реквизиты, номер для указания. Используется, если у уровня нет собственных инструкций."
+#: src/Monetization/Providers/ManualPaymentProvider.php:81
+msgid "How buyers pay you: bank details, the reference to quote. Every tier uses these unless it has its own."
+msgstr "Как покупатели платят вам: банковские реквизиты, назначение платежа. Все планы используют их, если у плана нет своих."
 
 #: src/Admin/ContentHandlers/OptionsPage.php:498
 msgid "How dates are written. Pick one, or write your own with PHP date() characters."
@@ -7081,7 +7101,7 @@ msgstr "Значки"
 msgid "Identifier"
 msgstr "Идентификатор"
 
-#: assets/js/admin/core.js:1778
+#: assets/js/admin/core.js:2137
 msgid "Identifier: "
 msgstr "Идентификатор: "
 
@@ -7357,7 +7377,7 @@ msgstr "Если вы запросили сброс из-за потери до�
 msgid "If your hosting offers cron jobs, use the hosting panel cron job in %s instead; on a VPS, use cron with a queue worker."
 msgstr "Если ваш хостинг поддерживает cron-задания, используйте вместо этого cron-задание в панели хостинга из %s; на VPS используйте cron с обработчиком очереди."
 
-#: themes/default/templates/pages/client/app-monetization.php:191
+#: themes/default/templates/pages/client/app-monetization.php:254
 msgid "Ignored for a lifetime license."
 msgstr "Не учитывается для бессрочной лицензии."
 
@@ -7783,7 +7803,7 @@ msgstr "Он ещё не подтверждён."
 msgid "It is verified."
 msgstr "Он подтверждён."
 
-#: src/Monetization/Controller.php:54
+#: src/Monetization/Controller.php:55
 msgid "Item type is required"
 msgstr "Требуется тип элемента"
 
@@ -8050,11 +8070,7 @@ msgstr "Оставьте пустым для бессрочной лицензи
 msgid "Leave empty for the standard port ("
 msgstr "Оставьте пустым для стандартного порта ("
 
-#: templates/admin/contents/repository/monetization.php:161
-msgid "Leave empty for unlimited"
-msgstr "Оставьте пустым для неограниченного"
-
-#: themes/default/templates/pages/client/app-monetization.php:198
+#: themes/default/templates/pages/client/app-monetization.php:261
 msgid "Leave empty for unlimited sites."
 msgstr "Оставьте пустым для неограниченного числа сайтов."
 
@@ -8075,7 +8091,7 @@ msgstr "Выйти из установщика"
 msgid "Legal pages"
 msgstr "Юридические страницы"
 
-#: themes/default/templates/pages/client/app-monetization.php:189
+#: themes/default/templates/pages/client/app-monetization.php:252
 msgid "Length"
 msgstr "Срок"
 
@@ -8092,7 +8108,7 @@ msgid "Let several providers sell each pricing tier at its own prices"
 msgstr "Позволяет нескольким провайдерам продавать каждый ценовой уровень по своим ценам"
 
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:402 templates/admin/contents/license/logs.php:59 templates/admin/contents/license/purchase.php:108 templates/admin/contents/options/email/templates.php:57
-#: templates/admin/contents/repository/view.php:466 themes/default/templates/pages/repository/app.php:129
+#: templates/admin/contents/repository/monetization.php:316 templates/admin/contents/repository/view.php:466 themes/default/templates/pages/repository/app.php:129
 msgid "License"
 msgstr "Лицензия"
 
@@ -8108,7 +8124,7 @@ msgstr "Лицензия №%d"
 msgid "License #%d does not exist or was deleted."
 msgstr "Лицензия #%d не существует или была удалена."
 
-#: src/Monetization/Controller.php:315
+#: src/Monetization/Controller.php:368
 #, php-format
 msgid "License %s successfully."
 msgstr "Лицензия успешно: %s."
@@ -8170,7 +8186,7 @@ msgstr "Напоминание об окончании лицензии — 7 д
 msgid "License ID"
 msgstr "ID лицензии"
 
-#: src/Monetization/Controller.php:429 src/Monetization/Controller.php:480
+#: src/Monetization/Controller.php:482 src/Monetization/Controller.php:533
 msgid "License ID is required."
 msgstr "Требуется ID лицензии."
 
@@ -8205,10 +8221,6 @@ msgstr "Лицензия продлена"
 #: src/Email/Templates/Licenses/LicenseSuspendedEmail.php:122 src/Exceptions/RequestException.php:117
 msgid "License Suspended"
 msgstr "Лицензия приостановлена"
-
-#: templates/admin/contents/repository/monetization.php:150
-msgid "License Term:"
-msgstr "Срок лицензии:"
 
 #: src/FileSystem/WPPluginRepository.php:245
 msgid "License URI:"
@@ -8294,7 +8306,7 @@ msgstr "Требуется лицензия"
 msgid "License starts"
 msgstr "Начало лицензии"
 
-#: themes/default/templates/pages/checkout.php:91 themes/default/templates/pages/client/app-monetization.php:181
+#: templates/admin/contents/repository/monetization.php:323 themes/default/templates/pages/checkout.php:91 themes/default/templates/pages/client/app-monetization.php:244
 msgid "License term"
 msgstr "Срок лицензии"
 
@@ -8307,11 +8319,11 @@ msgstr "Срок лицензии: %s"
 msgid "License validity test result is ready."
 msgstr "Результат проверки действительности лицензии готов."
 
-#: src/Monetization/Controller.php:547
+#: src/Monetization/Controller.php:600
 msgid "License was deleted"
 msgstr "Лицензия удалена"
 
-#: src/Monetization/Controller.php:534
+#: src/Monetization/Controller.php:587
 msgid "License was not found"
 msgstr "Лицензия не найдена"
 
@@ -8376,6 +8388,10 @@ msgstr "Лицензии и продажи"
 msgid "Licenses issued"
 msgstr "Выдано лицензий"
 
+#: templates/admin/contents/repository/monetization.php:346
+msgid "Licenses issued before this date start on it, for a launch date or a trial that begins later. Leave empty to start each license when it is issued."
+msgstr "Лицензии, выданные до этой даты, начинаются в этот день — для запуска или пробного периода, который начнётся позже. Оставьте пустым, чтобы каждая лицензия начиналась при выдаче."
+
 #: themes/default/templates/pages/client/app-licenses.php:28
 msgid "Licenses issued for the apps you host here, for whoever you act for."
 msgstr "Лицензии, выданные для приложений, которые вы размещаете здесь, от имени того, за кого вы действуете."
@@ -8388,15 +8404,15 @@ msgstr "Лицензии, выданные вам. Используйте клю
 msgid "Licenses sold or issued for your apps appear here."
 msgstr "Здесь появляются лицензии, проданные или выданные для ваших приложений."
 
-#: themes/default/templates/pages/client/app-monetization.php:130 themes/default/templates/pages/client/app-monetization.php:207
+#: templates/admin/contents/repository/monetization.php:197 themes/default/templates/pages/client/app-monetization.php:157 themes/default/templates/pages/client/app-monetization.php:270
 msgid "Licenses start"
 msgstr "Начало лицензий"
 
-#: templates/admin/contents/repository/monetization.php:107 templates/admin/contents/repository/monetization.php:166
-msgid "Licenses start:"
-msgstr "Начало лицензий:"
+#: templates/admin/contents/repository/monetization.php:344
+msgid "Licenses start (optional)"
+msgstr "Начало лицензий (необязательно)"
 
-#: src/Monetization/Controller.php:156
+#: src/Monetization/Controller.php:209
 msgid "Licenses were issued from this pricing tier, so it was archived instead: it issues no new licenses."
 msgstr "По этому ценовому уровню были выданы лицензии, поэтому он архивирован: новых лицензий он не выдаёт."
 
@@ -8629,7 +8645,7 @@ msgstr "Вручную"
 msgid "Manual cache expiry flush is not supported by this driver."
 msgstr "Этот драйвер не поддерживает ручную очистку устаревших записей."
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:52
+#: src/Monetization/Providers/ManualPaymentProvider.php:56
 msgid "Manual payment"
 msgstr "Ручная оплата"
 
@@ -8670,10 +8686,6 @@ msgstr "Макс. размер загрузки:"
 msgid "Maximum Domains"
 msgstr "Максимум доменов"
 
-#: templates/admin/contents/repository/monetization.php:160
-msgid "Maximum Websites:"
-msgstr "Максимум сайтов:"
-
 #: src/Monetization/License.php:1721 src/RESTAPI/Handlers/Licenses.php:681
 msgid "Maximum allowed domains has been reached."
 msgstr "Достигнуто максимальное число разрешённых доменов."
@@ -8697,6 +8709,10 @@ msgstr "Максимальное число приложений на стран
 #: src/Cache/CacheClientTranslations.php:85
 msgid "Maximum size of the cache file. When it is reached, expired and replaced entries are removed first, then the oldest entries."
 msgstr "Максимальный размер файла кэша. При его достижении сначала удаляются истёкшие и заменённые записи, затем самые старые."
+
+#: templates/admin/contents/repository/monetization.php:335
+msgid "Maximum websites"
+msgstr "Максимум сайтов"
 
 #: templates/admin/contents/repository/view.php:224
 msgid "Measure"
@@ -8766,7 +8782,7 @@ msgstr "ID сообщения"
 msgid "Message Stream"
 msgstr "Поток сообщений"
 
-#: assets/js/admin/core.js:1691
+#: assets/js/admin/core.js:2050
 msgid "Message body cannot be empty."
 msgstr "Текст сообщения не может быть пустым."
 
@@ -8782,11 +8798,11 @@ msgstr "Сообщение опубликовано."
 msgid "Message has been updated."
 msgstr "Сообщение обновлено."
 
-#: assets/js/admin/core.js:1724
+#: assets/js/admin/core.js:2083
 msgid "Message saved successfully"
 msgstr "Сообщение успешно сохранено"
 
-#: assets/js/admin/core.js:1686
+#: assets/js/admin/core.js:2045
 msgid "Message subject is required."
 msgstr "Требуется тема сообщения."
 
@@ -8901,13 +8917,13 @@ msgstr "Модули"
 msgid "Monday"
 msgstr "понедельник"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:1001 src/Admin/ContentHandlers/RepositoryPage.php:819 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:106 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:135
+#: src/Admin/ContentHandlers/OptionsPage.php:1001 src/Admin/ContentHandlers/RepositoryPage.php:821 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:106 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:136
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:121 src/ClientDashboard/ContentHandlers/AppsPage.php:404 src/Schema/Definitions/MonetizationSchema.php:30 templates/admin/contents/options/email/templates.php:61
 #: templates/admin/contents/repository/view.php:386 themes/default/templates/pages/client/app.php:302
 msgid "Monetization"
 msgstr "Монетизация"
 
-#: src/Monetization/Controller.php:134
+#: src/Monetization/Controller.php:187
 msgid "Monetization ID is required."
 msgstr "Требуется ID монетизации."
 
@@ -8915,19 +8931,15 @@ msgstr "Требуется ID монетизации."
 msgid "Monetization Providers"
 msgstr "Провайдеры монетизации"
 
-#: templates/admin/contents/repository/monetization.php:65
-msgid "Monetization Status:"
-msgstr "Статус монетизации:"
-
-#: src/Monetization/Controller.php:206
+#: src/Monetization/Controller.php:259
 msgid "Monetization disabled successfully."
 msgstr "Монетизация успешно отключена."
 
-#: src/Monetization/Controller.php:206
+#: src/Monetization/Controller.php:259
 msgid "Monetization enabled successfully."
 msgstr "Монетизация успешно включена."
 
-#: src/Monetization/Controller.php:144 src/Monetization/Controller.php:198
+#: src/Monetization/Controller.php:197 src/Monetization/Controller.php:251
 msgid "Monetization not found."
 msgstr "Монетизация не найдена."
 
@@ -8935,11 +8947,11 @@ msgstr "Монетизация не найдена."
 msgid "Monetization providers"
 msgstr "Провайдеры монетизации"
 
-#: assets/js/admin/core.js:1505
+#: assets/js/admin/core.js:1884
 msgid "Monetization updated"
 msgstr "Монетизация обновлена"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:889
+#: src/Admin/ContentHandlers/RepositoryPage.php:891
 msgid "Monetize App"
 msgstr "Монетизировать приложение"
 
@@ -9011,8 +9023,8 @@ msgstr "Мои покупки"
 msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "MySQL, MariaDB, PostgreSQL и SQLite через единый уровень абстракции."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:604 src/ClientDashboard/ContentHandlers/AppsPage.php:365 templates/admin/contents/accounts/index.php:171 templates/admin/contents/accounts/index.php:235
-#: templates/admin/contents/accounts/principals.php:225 templates/admin/contents/license/view.php:463 themes/default/templates/pages/client/app-monetization.php:175 themes/default/templates/pages/client/app-new.php:30
+#: src/Admin/ContentHandlers/RepositoryPage.php:606 src/ClientDashboard/ContentHandlers/AppsPage.php:365 templates/admin/contents/accounts/index.php:171 templates/admin/contents/accounts/index.php:235
+#: templates/admin/contents/accounts/principals.php:225 templates/admin/contents/license/view.php:463 themes/default/templates/pages/client/app-monetization.php:238 themes/default/templates/pages/client/app-new.php:30
 #: themes/default/templates/pages/client/organization.php:129 themes/default/templates/pages/client/organizations.php:107
 msgid "Name"
 msgstr "Имя"
@@ -9080,6 +9092,10 @@ msgstr "Имя:"
 #, php-format
 msgid "Needs %s enabled"
 msgstr "Требуется включённое %s"
+
+#: src/Monetization/TierEditor.php:82
+msgid "Needs an active service account that can work on this app."
+msgstr "Нужен активный сервисный аккаунт, которому разрешено работать с этим приложением."
 
 #: src/Admin/ContentHandlers/ModulesPage.php:422 src/Admin/ContentHandlers/ModulesPage.php:483
 #, php-format
@@ -9227,7 +9243,7 @@ msgstr "Следующий месяц"
 msgid "Next page"
 msgstr "Следующая страница"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:701 src/Admin/ContentHandlers/RepositoryPage.php:715 src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:1996
+#: src/Admin/ContentHandlers/RepositoryPage.php:703 src/Admin/ContentHandlers/RepositoryPage.php:717 src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:2355
 msgid "No"
 msgstr "Нет"
 
@@ -9510,7 +9526,7 @@ msgstr "Сообщения не найдены."
 msgid "No migration was pending: the database already has every registered migration."
 msgstr "Нет ожидающих миграций: в базе данных уже есть все зарегистрированные миграции."
 
-#: templates/admin/contents/repository/monetization.php:197
+#: templates/admin/contents/repository/monetization.php:283 templates/admin/contents/repository/monetization.php:380
 msgid "No monetization provider found"
 msgstr "Провайдер монетизации не найден"
 
@@ -9554,11 +9570,11 @@ msgstr "Ключ доступа не использован: запрос отм
 msgid "No passkeys are registered yet."
 msgstr "Ключи доступа пока не зарегистрированы."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:472
+#: src/Monetization/ActionHandlers/CheckoutActions.php:475
 msgid "No payment was found yet. If you paid, check again in a moment."
 msgstr "Оплата пока не найдена. Если вы уже оплатили, проверьте ещё раз чуть позже."
 
-#: templates/admin/contents/repository/monetization.php:102 themes/default/templates/pages/client/app-monetization.php:105
+#: templates/admin/contents/repository/monetization.php:174 themes/default/templates/pages/client/app-monetization.php:119
 msgid "No price"
 msgstr "Без цены"
 
@@ -9566,11 +9582,11 @@ msgstr "Без цены"
 msgid "No pricing tier with this ID is sold by your store."
 msgstr "Ваш магазин не продаёт ценовой уровень с этим ID."
 
-#: templates/admin/contents/repository/monetization.php:86 assets/js/admin/core.js:1476
-msgid "No pricing tiers has been set"
-msgstr "Ценовые уровни не заданы"
+#: templates/admin/contents/repository/monetization.php:154
+msgid "No pricing tiers yet"
+msgstr "Тарифных планов пока нет"
 
-#: themes/default/templates/pages/client/app-monetization.php:97
+#: themes/default/templates/pages/client/app-monetization.php:111
 msgid "No pricing tiers yet. Add the first one below, then start selling."
 msgstr "Тарифов пока нет. Добавьте первый ниже, затем начните продажи."
 
@@ -9733,18 +9749,18 @@ msgstr "Из «%s» нельзя получить допустимый ярлы�
 msgid "No verification in the log"
 msgstr "В журнале нет проверок"
 
+#: templates/admin/contents/repository/monetization.php:206
+msgid "No way to pay yet: only an administrator can issue its licenses."
+msgstr "Способов оплаты пока нет: выдавать лицензии может только администратор."
+
 #: assets/js/admin/apps-uploader.js:1602
 msgid "No, Cancel"
 msgstr "Нет, отмена"
 
-#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/license/view.php:496 templates/admin/contents/repository/monetization.php:105
-#: templates/admin/contents/repository/view.php:453 themes/default/templates/pages/client/app-monetization.php:126
+#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/license/view.php:496 templates/admin/contents/repository/view.php:453
+#: themes/default/templates/pages/client/app-monetization.php:142
 msgid "None"
 msgstr "Нет"
-
-#: templates/admin/contents/repository/monetization.php:109
-msgid "None (issued by an administrator)"
-msgstr "Нет (выдана администратором)"
 
 #: templates/admin/contents/license/purchase.php:82
 msgid "None given"
@@ -9766,7 +9782,7 @@ msgstr "Пока нет."
 msgid "None. Every app type can be uploaded without a key."
 msgstr "Нет. Любой тип приложения можно загружать без ключа."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1330
+#: src/Environments/Application/Web/HttpDispatcher.php:1341
 msgid "Not Allowed"
 msgstr "Не разрешено"
 
@@ -9786,7 +9802,7 @@ msgstr "Не поддерживается"
 msgid "Not an app file"
 msgstr "Не файл приложения"
 
-#: src/Environments/Application/Health/SystemHealth.php:792 src/Monetization/ActionHandlers/CheckoutActions.php:595 themes/default/templates/pages/checkout.php:48
+#: src/Environments/Application/Health/SystemHealth.php:792 src/Monetization/ActionHandlers/CheckoutActions.php:598 themes/default/templates/pages/checkout.php:48
 msgid "Not available"
 msgstr "Недоступно"
 
@@ -9808,11 +9824,11 @@ msgstr "Не проверяется из командной строки; отк
 msgid "Not enabled"
 msgstr "Не включено"
 
-#: themes/default/templates/pages/client/app-monetization-list.php:27 themes/default/templates/pages/client/app-monetization.php:80 themes/default/templates/pages/client/app-monetization.php:112
+#: templates/admin/contents/repository/monetization.php:190 themes/default/templates/pages/client/app-monetization-list.php:27 themes/default/templates/pages/client/app-monetization.php:94 themes/default/templates/pages/client/app-monetization.php:126
 msgid "Not for sale"
 msgstr "Не продаётся"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1331 themes/default/templates/pages/client/not-found.php:14
+#: src/Environments/Application/Web/HttpDispatcher.php:1342 themes/default/templates/pages/client/not-found.php:14
 msgid "Not found"
 msgstr "Не найдено"
 
@@ -9823,6 +9839,10 @@ msgstr "Не выдана для приложения"
 #: src/Admin/ContentHandlers/ModulesPage.php:477
 msgid "Not loading"
 msgstr "Не загружается"
+
+#: templates/admin/contents/repository/monetization.php:300
+msgid "Not ready"
+msgstr "Не готов"
 
 #: src/Background/BackgroundSetup.php:251
 msgid "Not recommended"
@@ -9843,6 +9863,14 @@ msgstr "Не задано"
 #: src/Background/BackgroundSetup.php:161 templates/admin/contents/repository/view.php:399
 msgid "Not set up"
 msgstr "Не настроено"
+
+#: templates/admin/contents/repository/monetization.php:263
+msgid "Not set up for this app yet. Buyers see the site's default, if any."
+msgstr "Для этого приложения ещё не настроено. Покупатели видят значение сайта по умолчанию, если оно есть."
+
+#: src/Monetization/TierEditor.php:103
+msgid "Not set up yet: hidden from buyers until an administrator sets it up."
+msgstr "Ещё не настроен: скрыт от покупателей, пока администратор его не настроит."
 
 #: templates/admin/contents/options/cache/index.php:76
 msgid "Not supported"
@@ -10027,6 +10055,10 @@ msgstr "Вкл."
 msgid "On any computer with PHP, generate a key:"
 msgstr "На любом компьютере с PHP сгенерируйте ключ:"
 
+#: templates/admin/contents/repository/monetization.php:188
+msgid "On sale"
+msgstr "В продаже"
+
 #: templates/admin/contents/system/background.php:154
 msgid "Once it is set up, its first run shows under Live status, usually within a few minutes."
 msgstr "После настройки его первый запуск появится в разделе «Текущий статус», обычно в течение нескольких минут."
@@ -10043,13 +10075,13 @@ msgstr "Одна или несколько критических проверо
 msgid "One or more required parameters are missing or invalid."
 msgstr "Один или несколько обязательных параметров отсутствуют или недопустимы."
 
-#: templates/admin/contents/repository/monetization.php:164 themes/default/templates/pages/client/app-license.php:166 themes/default/templates/pages/client/app-monetization.php:203
+#: templates/admin/contents/repository/monetization.php:341 themes/default/templates/pages/client/app-license.php:166 themes/default/templates/pages/client/app-monetization.php:266
 msgid "One per line"
 msgstr "По одной на строку"
 
-#: templates/admin/contents/repository/monetization.php:185 themes/default/templates/pages/client/app-monetization.php:234
-msgid "One price per currency. Save to add another row. Clear a row to remove that price."
-msgstr "Одна цена на валюту. Сохраните, чтобы добавить ещё одну строку. Очистите строку, чтобы удалить эту цену."
+#: themes/default/templates/pages/client/app-monetization.php:312
+msgid "One price per currency. Clear a row to remove that price."
+msgstr "Одна цена на валюту. Очистите строку, чтобы удалить эту цену."
 
 #: src/Environments/Application/Update/UpdateService.php:227
 #, php-format
@@ -10084,7 +10116,7 @@ msgstr "Только системный администратор может п
 msgid "Only an app in the trash can be deleted for good. Move it to the trash first."
 msgstr "Окончательно удалить можно только приложение из корзины. Сначала переместите его в корзину."
 
-#: src/Monetization/Sales/SalesService.php:813
+#: src/Monetization/Sales/SalesService.php:815
 msgid "Only an open purchase can be rejected."
 msgstr "Отклонить можно только открытую покупку."
 
@@ -10190,10 +10222,6 @@ msgstr "Открывает загруженные пакеты, темы, рас
 msgid "Operation failed"
 msgstr "Операция не удалась"
 
-#: assets/js/admin/core.js:1552
-msgid "Operation successful"
-msgstr "Операция выполнена"
-
 #: src/Email/MailClientTranslations.php:89
 msgid "Optional SES configuration set for tracking and event publishing."
 msgstr "Необязательный набор конфигурации SES для отслеживания и публикации событий."
@@ -10246,7 +10274,7 @@ msgstr "Необязательно; укажите URL поддержки при
 msgid "Optional, provide the application documentation URL."
 msgstr "Необязательно; укажите URL документации приложения."
 
-#: templates/admin/contents/repository/monetization.php:168 themes/default/templates/pages/client/app-monetization.php:209
+#: themes/default/templates/pages/client/app-monetization.php:272
 msgid "Optional. Licenses issued before this date start on it, for a launch date or a trial that begins later. Leave empty to start each license when it is issued."
 msgstr "Необязательно. Лицензии, выданные до этой даты, начинают действовать с неё — для запуска или пробного периода, который начнётся позже. Оставьте пустым, чтобы каждая лицензия начинала действовать при выдаче."
 
@@ -10337,7 +10365,7 @@ msgstr "Перезаписать"
 msgid "Owned by %s."
 msgstr "Владелец: %s."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:902 src/Admin/ContentHandlers/RepositoryPage.php:662 templates/admin/contents/accounts/principals.php:227 templates/admin/contents/accounts/principals.php:273
+#: src/Admin/ContentHandlers/AccessControlPage.php:902 src/Admin/ContentHandlers/RepositoryPage.php:664 templates/admin/contents/accounts/principals.php:227 templates/admin/contents/accounts/principals.php:273
 #: templates/admin/contents/repository/view.php:452
 msgid "Owner"
 msgstr "Владелец"
@@ -10516,7 +10544,7 @@ msgstr "Номер страницы для пагинации."
 msgid "Pages"
 msgstr "Страницы"
 
-#: templates/admin/contents/repository/monetization.php:173 themes/default/templates/pages/client/app-monetization.php:217 assets/js/admin/modules.js:678
+#: templates/admin/contents/repository/monetization.php:353 themes/default/templates/pages/client/app-monetization.php:280 assets/js/admin/modules.js:678
 msgid "Paid"
 msgstr "Платный"
 
@@ -10683,7 +10711,7 @@ msgstr "Путь на этом сервере к PEM-файлу с ЦС, под�
 msgid "Paused until maintenance ends."
 msgstr "Приостановлено до окончания обслуживания."
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:98
+#: src/Monetization/Providers/ManualPaymentProvider.php:154
 msgid "Pay by bank transfer, then upload your receipt for review"
 msgstr "Оплатите банковским переводом, затем загрузите квитанцию на проверку"
 
@@ -10739,7 +10767,7 @@ msgstr "Оплата подтверждена"
 msgid "Payment confirmed by a reviewer"
 msgstr "Оплата подтверждена проверяющим"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:469
+#: src/Monetization/ActionHandlers/CheckoutActions.php:472
 msgid "Payment confirmed. Your license is ready."
 msgstr "Оплата подтверждена. Ваша лицензия готова."
 
@@ -10747,9 +10775,13 @@ msgstr "Оплата подтверждена. Ваша лицензия гот�
 msgid "Payment failed"
 msgstr "Оплата не прошла"
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:75
+#: src/Monetization/Providers/ManualPaymentProvider.php:79
 msgid "Payment instructions"
 msgstr "Инструкции по оплате"
+
+#: src/Monetization/Providers/ManualPaymentProvider.php:108
+msgid "Payment instructions for this tier"
+msgstr "Инструкции по оплате для этого плана"
 
 #: templates/admin/contents/license/purchase.php:79 templates/admin/contents/license/purchases.php:81 themes/default/templates/pages/checkout.php:87 themes/default/templates/pages/client/purchases.php:53
 msgid "Payment method"
@@ -10770,6 +10802,10 @@ msgstr "Номер платежа"
 #: themes/default/templates/pages/checkout.php:284
 msgid "Payment reference (optional)"
 msgstr "Номер платежа (необязательно)"
+
+#: themes/default/templates/pages/client/app-monetization.php:195 assets/js/admin/core.js:1762
+msgid "Payment settings"
+msgstr "Настройки оплаты"
 
 #: src/Monetization/PurchaseEvent.php:140
 msgid "Payment started"
@@ -10930,7 +10966,7 @@ msgstr "Выберите хотя бы одно изображение."
 msgid "Please select or drop a JSON file."
 msgstr "Выберите или перетащите JSON-файл."
 
-#: assets/js/page-forms.js:125 assets/js/passkeys.js:404
+#: assets/js/page-forms.js:176 assets/js/passkeys.js:404
 msgid "Please try again."
 msgstr "Повторите попытку."
 
@@ -11052,24 +11088,16 @@ msgid "Previous page"
 msgstr "Предыдущая страница"
 
 #: src/Email/Templates/Purchases/AdminPurchaseRequestEmail.php:88 src/Email/Templates/Purchases/PurchaseRequestReceivedEmail.php:64 templates/admin/contents/license/purchase.php:80 templates/admin/contents/license/purchases.php:82
-#: themes/default/templates/pages/checkout.php:72 themes/default/templates/pages/checkout.php:83 themes/default/templates/pages/client/app-monetization.php:213 themes/default/templates/pages/client/app-sales.php:54
-#: themes/default/templates/pages/client/purchases.php:49
+#: templates/admin/contents/repository/monetization.php:351 themes/default/templates/pages/checkout.php:72 themes/default/templates/pages/checkout.php:83 themes/default/templates/pages/client/app-monetization.php:276
+#: themes/default/templates/pages/client/app-sales.php:54 themes/default/templates/pages/client/purchases.php:49
 msgid "Price"
 msgstr "Цена"
 
-#: src/Monetization/Providers/RemoteProvider.php:67
+#: src/Monetization/Providers/RemoteProvider.php:87
 msgid "Price shown"
 msgstr "Отображаемая цена"
 
-#: templates/admin/contents/repository/monetization.php:102
-msgid "Price:"
-msgstr "Цена:"
-
-#: templates/admin/contents/repository/monetization.php:178
-msgid "Prices"
-msgstr "Цены"
-
-#: themes/default/templates/pages/client/app-monetization.php:215 themes/default/templates/partials/repository/pricing.php:16
+#: templates/admin/contents/repository/monetization.php:352 themes/default/templates/pages/client/app-monetization.php:278 themes/default/templates/partials/repository/pricing.php:16
 msgid "Pricing"
 msgstr "Цены"
 
@@ -11077,17 +11105,13 @@ msgstr "Цены"
 msgid "Pricing Tiers"
 msgstr "Ценовые уровни"
 
-#: src/Monetization/Controller.php:166
+#: src/Monetization/Controller.php:219
 msgid "Pricing tier deleted successfully."
 msgstr "Ценовой уровень успешно удалён."
 
-#: templates/admin/contents/repository/view.php:404 themes/default/templates/pages/client/app-monetization-list.php:31 themes/default/templates/pages/client/app-monetization.php:94
+#: templates/admin/contents/repository/monetization.php:147 templates/admin/contents/repository/view.php:404 themes/default/templates/pages/client/app-monetization-list.php:31 themes/default/templates/pages/client/app-monetization.php:108
 msgid "Pricing tiers"
 msgstr "Тарифы"
-
-#: templates/admin/contents/repository/monetization.php:171
-msgid "Pricing:"
-msgstr "Ценообразование:"
 
 #: templates/admin/menu.php:24
 msgid "Primary"
@@ -11186,7 +11210,7 @@ msgstr "Свойство с таким именем уже существует"
 msgid "Property name is required"
 msgstr "Требуется имя свойства"
 
-#: src/Monetization/Controller.php:433 src/Monetization/LicensingService.php:255
+#: src/Monetization/Controller.php:486 src/Monetization/LicensingService.php:255
 msgid "Provide the domain to uninstall."
 msgstr "Укажите домен для удаления."
 
@@ -11292,7 +11316,7 @@ msgstr "Запросы на покупку"
 msgid "Purchases"
 msgstr "Покупки"
 
-#: src/Monetization/Sales/SalesService.php:893 src/Monetization/Sales/SalesService.php:898
+#: src/Monetization/Sales/SalesService.php:895 src/Monetization/Sales/SalesService.php:900
 msgid "Purchases that were paid, are awaiting a decision or issued a license are kept."
 msgstr "Оплаченные покупки, ожидающие решения или выдавшие лицензию, сохраняются."
 
@@ -11400,6 +11424,10 @@ msgstr "Только чтение. Загрузите новую версию п
 msgid "Readable: %s, Writable: %s, Size: %s"
 msgstr "Чтение: %s, запись: %s, размер: %s"
 
+#: templates/admin/contents/repository/monetization.php:298
+msgid "Ready"
+msgstr "Готов"
+
 #: src/Environments/Application/Installation/InstallerPage.php:405
 msgid "Ready to go"
 msgstr "Всё готово"
@@ -11506,11 +11534,11 @@ msgstr "Записывает попытки оплаты, продажи про�
 msgid "Recoverable Error"
 msgstr "Устранимая ошибка"
 
-#: assets/js/page-forms.js:208
+#: assets/js/page-forms.js:259
 msgid "Recovery codes"
 msgstr "Коды восстановления"
 
-#: assets/js/page-forms.js:232
+#: assets/js/page-forms.js:283
 msgid "Recovery codes copied."
 msgstr "Коды восстановления скопированы."
 
@@ -11634,7 +11662,7 @@ msgstr "Возвращено в очередь зависших заданий: 
 msgid "Reminders before a license expires, and a notice when it has expired."
 msgstr "Напоминания до истечения срока лицензии и уведомление, когда срок истёк."
 
-#: src/Monetization/Providers/RemoteProvider.php:39
+#: src/Monetization/Providers/RemoteProvider.php:40
 msgid "Remote store"
 msgstr "Удалённое хранилище"
 
@@ -11698,6 +11726,10 @@ msgstr "Удалить повреждённую тему «%s» и её файл
 msgid "Remove this file"
 msgstr "Удалить этот файл"
 
+#: templates/admin/contents/repository/monetization.php:371
+msgid "Remove this price"
+msgstr "Удалить эту цену"
+
 #: src/Background/Jobs/Analytics/PruneLicenseActivityLogsJob.php:90
 msgid "Removes license activity log entries older than the configured retention window."
 msgstr "Удаляет записи журнала активности лицензий старше настроенного срока хранения."
@@ -11751,7 +11783,7 @@ msgstr "Преобразует страницы PDF-квитанции об оп
 msgid "Renew"
 msgstr "Продлить"
 
-#: templates/admin/contents/repository/monetization.php:189 themes/default/templates/pages/client/app-monetization.php:238
+#: templates/admin/contents/repository/monetization.php:364 themes/default/templates/pages/client/app-monetization.php:316
 msgid "Renew automatically every term where the payment method supports it"
 msgstr "Продлевать автоматически каждый срок, если способ оплаты это поддерживает"
 
@@ -11844,7 +11876,7 @@ msgid "Report generated. Press Ctrl+C (Cmd+C) to copy the selected text."
 msgstr "Отчёт создан. Нажмите Ctrl+C (Cmd+C), чтобы скопировать выделенный текст."
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:90 src/Admin/ContentHandlers/RepositoryPage.php:151 src/Admin/ContentHandlers/RepositoryPage.php:152 src/Admin/ContentHandlers/RepositoryPage.php:195
-#: src/Admin/ContentHandlers/RepositoryPage.php:196 src/Admin/ContentHandlers/RepositoryPage.php:466 src/Admin/ContentHandlers/RepositoryPage.php:776 src/Admin/ContentHandlers/RepositoryPage.php:909
+#: src/Admin/ContentHandlers/RepositoryPage.php:196 src/Admin/ContentHandlers/RepositoryPage.php:466 src/Admin/ContentHandlers/RepositoryPage.php:778 src/Admin/ContentHandlers/RepositoryPage.php:911
 #: src/HostedApps/ContentHandlers/RepositoryPages.php:114 templates/admin/contents/repository/index.php:28 templates/admin/contents/repository/index.php:29 templates/admin/contents/repository/upload.php:20
 #: themes/default/templates/pages/repository/app.php:30 themes/default/templates/pages/repository/downloads.php:25 themes/default/templates/partials/header.php:12
 msgid "Repository"
@@ -11890,7 +11922,7 @@ msgstr "Тайм-аут запроса"
 msgid "Request failed"
 msgstr "Запрос не выполнен"
 
-#: assets/js/admin/core.js:1902 assets/js/admin/core.js:1956
+#: assets/js/admin/core.js:2261 assets/js/admin/core.js:2315
 msgid "Request failed."
 msgstr "Запрос не выполнен."
 
@@ -11909,7 +11941,7 @@ msgstr "Запрос с IP: %1$s Устройство: %2$s"
 msgid "Request to the update server %s timed out after %d seconds (%s). Automatic updates will fail until the server can reach it."
 msgstr "Запрос к серверу обновлений %s превысил тайм-аут через %d с (%s). Автоматические обновления не будут работать, пока сервер не сможет к нему подключиться."
 
-#: assets/js/admin/core.js:1959
+#: assets/js/admin/core.js:2318
 msgid "Request was successful, but no response message."
 msgstr "Запрос выполнен, но сообщение ответа отсутствует."
 
@@ -11984,7 +12016,7 @@ msgstr "Сбросьте пароль"
 msgid "Reset failed"
 msgstr "Не удалось сбросить"
 
-#: assets/js/admin/core.js:2220
+#: assets/js/admin/core.js:2579
 msgid "Reset successful"
 msgstr "Сброс выполнен"
 
@@ -12112,11 +12144,11 @@ msgstr "Рассмотрено"
 msgid "Revoke"
 msgstr "Отозвать"
 
-#: assets/js/admin/core.js:1871
+#: assets/js/admin/core.js:2230
 msgid "Revoke API key"
 msgstr "Отозвать API-ключ"
 
-#: templates/admin/contents/accounts/access-control-form.php:287 assets/js/admin/core.js:1878
+#: templates/admin/contents/accounts/access-control-form.php:287 assets/js/admin/core.js:2237
 msgid "Revoke key"
 msgstr "Отозвать ключ"
 
@@ -12424,7 +12456,7 @@ msgid "SSL: encrypted from the start, usually port 465. STARTTLS: upgrades a pla
 msgstr "SSL: шифрование с самого начала, обычно порт 465. STARTTLS: шифрует обычное соединение, обычно порт 587 или 25. TLS: SSL на порту 465, STARTTLS на любом другом порту."
 
 #. translators: %s: app name.
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:252
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:256
 #, php-format
 msgid "Sales for %s"
 msgstr "Продажи %s"
@@ -12438,7 +12470,8 @@ msgid "Saturday"
 msgstr "суббота"
 
 #: templates/admin/contents/accounts/access-control-form.php:364 templates/admin/contents/options/cache/form.php:116 templates/admin/contents/options/email/form.php:97 templates/admin/contents/options/email/index.php:49
-#: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/json-editor.js:956
+#: templates/admin/contents/options/monetization/monetizations.php:60 templates/admin/contents/system/updates.php:248 assets/js/admin/apps-uploader.js:1504 assets/js/admin/core.js:1755
+#: assets/js/admin/json-editor.js:956
 msgid "Save"
 msgstr "Сохранить"
 
@@ -12483,6 +12516,10 @@ msgstr "Сохранить язык"
 msgid "Save license"
 msgstr "Сохранить лицензию"
 
+#: themes/default/templates/pages/client/app-monetization.php:220
+msgid "Save payment settings"
+msgstr "Сохранить настройки оплаты"
+
 #: themes/default/templates/pages/client/account.php:34
 msgid "Save profile"
 msgstr "Сохранить профиль"
@@ -12503,15 +12540,15 @@ msgstr "Сохранить адрес сайта"
 msgid "Save these credentials securely for future updates"
 msgstr "Надёжно сохранить эти данные для будущих обновлений"
 
-#: assets/js/page-forms.js:183
+#: assets/js/page-forms.js:234
 msgid "Save these one-time recovery codes now."
 msgstr "Сохраните эти одноразовые коды восстановления сейчас."
 
-#: assets/js/admin/core.js:1777
+#: assets/js/admin/core.js:2136
 msgid "Save this key now. For security, it will not be shown to you again."
 msgstr "Сохраните этот ключ сейчас. В целях безопасности он больше не будет показан."
 
-#: templates/admin/contents/repository/monetization.php:253 themes/default/templates/pages/client/app-monetization.php:288
+#: themes/default/templates/pages/client/app-monetization.php:377 assets/js/admin/core.js:1627
 msgid "Save tier"
 msgstr "Сохранить тариф"
 
@@ -12531,8 +12568,9 @@ msgstr "Сохраните, чтобы использовать этот фав�
 msgid "Save to use this logo."
 msgstr "Сохраните, чтобы использовать этот логотип."
 
-#: src/Monetization/Controller.php:108 src/Monetization/Controller.php:309 src/Monetization/Controller.php:405 assets/js/admin/apps-uploader.js:541
-#: assets/js/admin/core.js:362 assets/js/admin/core.js:1910 assets/js/admin/email-editor.js:901
+#: src/Monetization/Controller.php:109 src/Monetization/Controller.php:165 src/Monetization/Controller.php:362 src/Monetization/Controller.php:458
+#: assets/js/admin/apps-uploader.js:541 assets/js/admin/core.js:362 assets/js/admin/core.js:1704 assets/js/admin/core.js:1785
+#: assets/js/admin/core.js:2269 assets/js/admin/email-editor.js:901
 msgid "Saved"
 msgstr "Сохранено"
 
@@ -12639,7 +12677,7 @@ msgstr "Поиск лицензий"
 msgid "Search Messages"
 msgstr "Поиск сообщений"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:155 src/Admin/ContentHandlers/RepositoryPage.php:865 templates/admin/contents/repository/index.php:87
+#: src/Admin/ContentHandlers/RepositoryPage.php:155 src/Admin/ContentHandlers/RepositoryPage.php:867 templates/admin/contents/repository/index.php:87
 msgid "Search Repository"
 msgstr "Поиск по репозиторию"
 
@@ -12817,6 +12855,10 @@ msgstr "Выберите провайдера для проверки."
 msgid "Selected file"
 msgstr "Выбранный файл"
 
+#: src/Monetization/Providers/RemoteProvider.php:70
+msgid "Sell on your own store; it issues licenses here with a service account"
+msgstr "Продавайте в своём магазине; он выдаёт лицензии здесь через сервисный аккаунт"
+
 #: themes/default/templates/pages/client/app.php:303
 msgid "Sell this app: its pricing tiers, the provider that sells each one, and whether it is for sale."
 msgstr "Продавайте это приложение: его тарифы, провайдер, продающий каждый из них, и выставлено ли оно на продажу."
@@ -12830,7 +12872,7 @@ msgid "Selling"
 msgstr "Продажа"
 
 #. translators: %s: app name.
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:201
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:205
 #, php-format
 msgid "Selling %s"
 msgstr "Продажа %s"
@@ -13199,7 +13241,7 @@ msgstr "ID сервиса"
 msgid "Service Unavailable"
 msgstr "Сервис недоступен"
 
-#: src/HostedApps/AppActivityLog.php:232
+#: src/HostedApps/AppActivityLog.php:232 src/Monetization/Providers/RemoteProvider.php:79
 msgid "Service account"
 msgstr "Сервисный аккаунт"
 
@@ -13214,6 +13256,10 @@ msgstr "Сервисный аккаунт не активен"
 #: src/Security/Actors/ServiceAccount.php:882 src/Security/RequestController.php:217
 msgid "Service account not found."
 msgstr "Сервисный аккаунт не найден."
+
+#: templates/admin/contents/repository/monetization.php:398
+msgid "Service accounts"
+msgstr "Сервисные аккаунты"
 
 #: templates/admin/contents/accounts/index.php:341
 msgid "Service accounts without an owner"
@@ -13315,11 +13361,11 @@ msgstr "Стоит улучшить"
 msgid "Show block"
 msgstr "Показать блок"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:706
+#: src/Admin/ContentHandlers/RepositoryPage.php:708
 msgid "Show in the public REST API"
 msgstr "Показывать в общедоступном API REST"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:692
+#: src/Admin/ContentHandlers/RepositoryPage.php:694
 msgid "Show on public repository pages"
 msgstr "Показывать на общедоступных страницах репозитория"
 
@@ -13343,9 +13389,9 @@ msgstr "Показать эту справку."
 msgid "Show toolbar"
 msgstr "Показать панель инструментов"
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:77
-msgid "Shown to buyers before they upload their receipt. Leave empty to use the default instructions."
-msgstr "Показывается покупателям перед загрузкой квитанции. Оставьте пустым, чтобы использовать инструкции по умолчанию."
+#: src/Monetization/Providers/ManualPaymentProvider.php:110
+msgid "Shown instead of the app's payment instructions."
+msgstr "Показываются вместо инструкций по оплате приложения."
 
 #: src/Environments/Application/Installation/InstallerPage.php:364
 msgid "Shown to other users of the dashboard."
@@ -13364,7 +13410,7 @@ msgstr "Войдите или создайте аккаунт, чтобы пол
 msgid "Sign in to continue."
 msgstr "Войдите, чтобы продолжить."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:259
+#: src/Monetization/ActionHandlers/CheckoutActions.php:262
 msgid "Sign in to get this license."
 msgstr "Войдите, чтобы получить эту лицензию."
 
@@ -13470,7 +13516,7 @@ msgstr "Время регистрации"
 msgid "Since last restart"
 msgstr "С последнего перезапуска"
 
-#: themes/default/templates/pages/client/app-monetization.php:176
+#: themes/default/templates/pages/client/app-monetization.php:239
 msgid "Single site"
 msgstr "Один сайт"
 
@@ -13516,8 +13562,9 @@ msgstr "Карта сайта"
 msgid "Sitemaps"
 msgstr "Карты сайта"
 
-#: themes/default/templates/pages/checkout.php:111 themes/default/templates/pages/client/app-license.php:64 themes/default/templates/pages/client/app-license.php:148 themes/default/templates/pages/client/app-licenses.php:90
-#: themes/default/templates/pages/client/app-licenses.php:135 themes/default/templates/pages/client/app-monetization.php:121 themes/default/templates/pages/client/license.php:69 themes/default/templates/pages/client/licenses.php:114
+#: templates/admin/contents/repository/monetization.php:195 themes/default/templates/pages/checkout.php:111 themes/default/templates/pages/client/app-license.php:64 themes/default/templates/pages/client/app-license.php:148
+#: themes/default/templates/pages/client/app-licenses.php:90 themes/default/templates/pages/client/app-licenses.php:135 themes/default/templates/pages/client/app-monetization.php:135 themes/default/templates/pages/client/license.php:69
+#: themes/default/templates/pages/client/licenses.php:114
 msgid "Sites"
 msgstr "Сайты"
 
@@ -13533,13 +13580,9 @@ msgstr "Сайты, активированные по его лицензиям"
 msgid "Sites allowed"
 msgstr "Разрешено сайтов"
 
-#: themes/default/templates/pages/client/app-monetization.php:196
+#: themes/default/templates/pages/client/app-monetization.php:259
 msgid "Sites per license"
 msgstr "Сайтов на лицензию"
-
-#: templates/admin/contents/repository/monetization.php:104
-msgid "Sites:"
-msgstr "Сайты:"
 
 #: templates/admin/contents/repository/view.php:309
 msgid "Size"
@@ -13597,11 +13640,11 @@ msgstr "Некоторые поля не прошли проверку."
 msgid "Something went wrong"
 msgstr "Что-то пошло не так"
 
-#: src/Monetization/Controller.php:111
+#: src/Monetization/Controller.php:112 src/Monetization/Controller.php:162
 msgid "Something went wrong during data persistence."
 msgstr "Что-то пошло не так при сохранении данных."
 
-#: assets/js/admin/core.js:2196 assets/js/admin/core.js:2218
+#: assets/js/admin/core.js:2555 assets/js/admin/core.js:2577
 msgid "Something went wrong!"
 msgstr "Что-то пошло не так!"
 
@@ -13680,7 +13723,7 @@ msgstr "Начать новую покупку"
 msgid "Start installation"
 msgstr "Начать установку"
 
-#: themes/default/templates/pages/client/app-monetization.php:88
+#: themes/default/templates/pages/client/app-monetization.php:102
 msgid "Start selling"
 msgstr "Начать продажи"
 
@@ -13705,7 +13748,7 @@ msgid "State"
 msgstr "Состояние"
 
 #: src/Admin/ContentHandlers/AccessControlPage.php:361 src/Admin/ContentHandlers/AccessControlPage.php:492 src/Admin/ContentHandlers/AccessControlPage.php:631 src/Admin/ContentHandlers/AccessControlPage.php:791
-#: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:495 src/Admin/ContentHandlers/RepositoryPage.php:677 templates/admin/contents/accounts/index.php:236
+#: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:495 src/Admin/ContentHandlers/RepositoryPage.php:679 templates/admin/contents/accounts/index.php:236
 #: templates/admin/contents/accounts/index.php:254 templates/admin/contents/accounts/principals.php:157 templates/admin/contents/accounts/principals.php:233 templates/admin/contents/accounts/principals.php:295
 #: templates/admin/contents/license/index.php:108 templates/admin/contents/license/purchases.php:83 templates/admin/contents/license/search.php:59 templates/admin/contents/license/view.php:505
 #: templates/admin/contents/options/email/templates.php:100 templates/admin/contents/repository/index.php:98 templates/admin/contents/repository/index.php:177 templates/admin/contents/repository/search.php:50
@@ -13736,7 +13779,7 @@ msgstr "Отключить автопродление"
 msgid "Stop automatic renewal? The license keeps working until it ends, and you can buy it again later."
 msgstr "Отключить автопродление? Лицензия будет действовать до окончания срока, и вы сможете купить её снова позже."
 
-#: themes/default/templates/pages/client/app-monetization.php:88
+#: themes/default/templates/pages/client/app-monetization.php:102
 msgid "Stop selling"
 msgstr "Остановить продажи"
 
@@ -13744,19 +13787,13 @@ msgstr "Остановить продажи"
 msgid "Stopped"
 msgstr "Остановлен"
 
-#: src/Monetization/Providers/RemoteProvider.php:74
+#: src/Monetization/Providers/RemoteProvider.php:94
 msgid "Store link"
 msgstr "Ссылка на магазин"
 
 #: src/Schema/Migrations/FlattenThemeAuthors.php:24
 msgid "Store theme authors as a name and a profile URL"
 msgstr "Хранить авторов тем как имя и URL профиля"
-
-#. translators: %s: service account name.
-#: src/Monetization/TierEditor.php:70
-#, php-format
-msgid "Store: %s"
-msgstr "Магазин: %s"
 
 #: templates/admin/contents/repository/view.php:297
 msgid "Stored in all"
@@ -13918,7 +13955,7 @@ msgstr "Подписка"
 msgid "Subscription Cancelled"
 msgstr "Подписка отменена"
 
-#: templates/admin/contents/options/email/editor.php:381 assets/js/admin/core.js:362 assets/js/admin/core.js:1041 assets/js/admin/core.js:2100
+#: templates/admin/contents/options/email/editor.php:381 assets/js/admin/core.js:362 assets/js/admin/core.js:1041 assets/js/admin/core.js:2459
 #: assets/js/globals.js:900
 msgid "Success"
 msgstr "Успешно"
@@ -14089,17 +14126,13 @@ msgstr "Статус шаблона обновлён."
 msgid "Temporary download links could not be created."
 msgstr "Не удалось создать временные ссылки для скачивания."
 
-#: themes/default/templates/pages/client/app-monetization.php:117
+#: themes/default/templates/pages/client/app-monetization.php:131
 msgid "Term"
 msgstr "Срок"
 
-#: templates/admin/contents/repository/monetization.php:157
-msgid "Term Length:"
-msgstr "Длительность срока:"
-
-#: templates/admin/contents/repository/monetization.php:103
-msgid "Term:"
-msgstr "Срок:"
+#: templates/admin/contents/repository/monetization.php:331
+msgid "Term length"
+msgstr "Срок"
 
 #: src/Admin/ContentHandlers/OptionsPage.php:600
 msgid "Terms URL"
@@ -14126,7 +14159,7 @@ msgstr "Проверить подключение и продолжить"
 msgid "Test email sent successfully to %s via %s."
 msgstr "Тестовое письмо успешно отправлено на %s через %s."
 
-#: assets/js/admin/core.js:2198
+#: assets/js/admin/core.js:2557
 msgid "Test passed"
 msgstr "Проверка пройдена"
 
@@ -14312,7 +14345,7 @@ msgstr "Не удалось переместить в корзину %s «%s»."
 msgid "The %s \"%s\" could not be renamed to \"%s\"."
 msgstr "Не удалось переименовать %s «%s» в «%s»."
 
-#: src/FileSystem/Repository.php:831 src/FileSystem/Repository.php:903 src/Monetization/Controller.php:274
+#: src/FileSystem/Repository.php:831 src/FileSystem/Repository.php:903 src/Monetization/Controller.php:327
 #, php-format
 msgid "The %s \"%s\" does not exist."
 msgstr "%s «%s» не существует."
@@ -14623,6 +14656,10 @@ msgstr "Не удалось создать аккаунт."
 msgid "The account for this link no longer exists."
 msgstr "Аккаунт для этой ссылки больше не существует."
 
+#: src/Monetization/Providers/RemoteProvider.php:82
+msgid "The account the store signs in with to issue this tier's licenses."
+msgstr "Аккаунт, с которым магазин входит, чтобы выдавать лицензии этого плана."
+
 #: src/Monetization/License.php:1733
 msgid "The activation could not be saved."
 msgstr "Не удалось сохранить активацию."
@@ -14680,7 +14717,7 @@ msgstr "У приложения нет версии. Укажите её в ре
 msgid "The app has no version: its package does not state one. Upload a package that does."
 msgstr "У приложения нет версии: его пакет её не указывает. Загрузите пакет с указанной версией."
 
-#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:108
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:131
 msgid "The app is for sale."
 msgstr "Приложение выставлено на продажу."
 
@@ -14688,7 +14725,7 @@ msgstr "Приложение выставлено на продажу."
 msgid "The app is in the trash, so its files were not checked. Restore it to check them."
 msgstr "Приложение в корзине, поэтому его файлы не проверялись. Восстановите его, чтобы проверить их."
 
-#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:108
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:131
 msgid "The app is no longer for sale. Its licenses keep working."
 msgstr "Приложение больше не продаётся. Его лицензии продолжают работать."
 
@@ -14988,15 +15025,15 @@ msgstr "Тестовая запись в файл кэша не удалась."
 msgid "The canonical filename for this artifact is required."
 msgstr "Требуется каноническое имя файла для этого артефакта."
 
-#: src/Monetization/Sales/SalesService.php:1124
+#: src/Monetization/Sales/SalesService.php:1126
 msgid "The checkout could not be started. Please reload the page and try again."
 msgstr "Не удалось начать оформление. Перезагрузите страницу и повторите попытку."
 
-#: src/Monetization/Sales/SalesService.php:253 src/Monetization/Sales/SalesService.php:304
+#: src/Monetization/Sales/SalesService.php:255 src/Monetization/Sales/SalesService.php:306
 msgid "The checkout could not be started. Please try again."
 msgstr "Не удалось начать оформление. Повторите попытку."
 
-#: templates/admin/contents/repository/monetization.php:195 themes/default/templates/pages/client/app-monetization.php:245
+#: themes/default/templates/pages/client/app-monetization.php:323
 msgid "The checkout lists every way you choose here, and the buyer picks one. Stores sell at their own price; free tiers list stores only."
 msgstr "На странице оформления перечислены все выбранные здесь способы, и покупатель выбирает один. Магазины продают по своей цене; для бесплатных уровней показываются только магазины."
 
@@ -15039,7 +15076,7 @@ msgstr "Соединение работает; сервер обновлений
 msgid "The corresponding file could not be located on the server."
 msgstr "Соответствующий файл не найден на сервере."
 
-#: assets/js/admin/core.js:1875
+#: assets/js/admin/core.js:2234
 #, javascript-format
 msgid "The current key of \"%s\" stops working at once. The new key is shown only once."
 msgstr "Текущий ключ «%s» сразу перестанет работать. Новый ключ будет показан только один раз."
@@ -15116,12 +15153,12 @@ msgstr "Тема по умолчанию поставляется с прило�
 msgid "The details could not be read: %s"
 msgstr "Не удалось прочитать сведения: %s"
 
-#: src/Monetization/Controller.php:457
+#: src/Monetization/Controller.php:510
 #, php-format
 msgid "The domain \"%s\" has been uninstalled"
 msgstr "Домен «%s» удалён"
 
-#: src/Monetization/Controller.php:454
+#: src/Monetization/Controller.php:507
 msgid "The domain provided does not exist in this license."
 msgstr "Указанный домен отсутствует в этой лицензии."
 
@@ -15536,7 +15573,7 @@ msgstr "Последнее поставленное в очередь «%s» (%s
 msgid "The library %1$s of the extension \"%2$s\" is outside its vendor folder."
 msgstr "Библиотека %1$s расширения «%2$s» находится вне его папки vendor."
 
-#: src/Monetization/Sales/SalesService.php:977
+#: src/Monetization/Sales/SalesService.php:979
 msgid "The license being renewed no longer exists."
 msgstr "Продлеваемая лицензия больше не существует."
 
@@ -15545,7 +15582,7 @@ msgstr "Продлеваемая лицензия больше не сущест
 msgid "The license could not be found. The license key or service ID may be incorrect."
 msgstr "Лицензия не найдена. Возможно, неверен лицензионный ключ или ID сервиса."
 
-#: src/Monetization/Sales/SalesService.php:1018
+#: src/Monetization/Sales/SalesService.php:1020
 msgid "The license could not be issued. Please try again."
 msgstr "Не удалось выдать лицензию. Повторите попытку."
 
@@ -15559,7 +15596,7 @@ msgstr "Адрес электронной почты для отправки л�
 
 #: src/Background/Jobs/Monetization/SendSaleLicenseEmailJob.php:38 src/Monetization/License.php:1697 src/Monetization/License.php:1710 src/Monetization/LicensingService.php:152
 #: src/Monetization/LicensingService.php:177 src/Monetization/LicensingService.php:200 src/Monetization/LicensingService.php:249 src/Monetization/LicensingService.php:292
-#: src/Monetization/Sales/SalesService.php:1139
+#: src/Monetization/Sales/SalesService.php:1141
 msgid "The license does not exist."
 msgstr "Лицензия не существует."
 
@@ -15689,7 +15726,7 @@ msgstr "Лицензия, для которой был выдан этот то�
 msgid "The license uninstalled for the domain \"%s\" successfully."
 msgstr "Лицензия успешно удалена для домена «%s»."
 
-#: src/Monetization/Controller.php:269 src/Monetization/LicensingService.php:109
+#: src/Monetization/Controller.php:322 src/Monetization/LicensingService.php:109
 msgid "The licensee email is required."
 msgstr "Требуется email лицензиата."
 
@@ -15875,7 +15912,7 @@ msgstr "Выпуск модуля получен не из release()."
 msgid "The name can be at most %d characters long."
 msgstr "Длина имени — не более %d символов."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:605
+#: src/Admin/ContentHandlers/RepositoryPage.php:607
 msgid "The name of the application"
 msgstr "Название приложения"
 
@@ -15933,7 +15970,7 @@ msgstr "Новой версии нужен PHP %s; на этом сервере 
 msgid "The new version needs these PHP extensions: %s."
 msgstr "Новой версии нужны следующие расширения PHP: %s."
 
-#: src/Monetization/Sales/SalesService.php:849
+#: src/Monetization/Sales/SalesService.php:851
 msgid "The note could not be saved. Please try again."
 msgstr "Не удалось сохранить заметку. Повторите попытку."
 
@@ -16149,15 +16186,15 @@ msgstr "Пароль этого пользователя базы данных. 
 msgid "The password you entered is incorrect."
 msgstr "Введён неверный пароль."
 
-#: src/Monetization/Sales/SalesService.php:394
+#: src/Monetization/Sales/SalesService.php:396
 msgid "The payment cannot be checked at the moment. Please try again later."
 msgstr "Сейчас не удаётся проверить оплату. Повторите попытку позже."
 
-#: src/Monetization/Sales/SalesService.php:405
+#: src/Monetization/Sales/SalesService.php:407
 msgid "The payment could not be checked. Please try again in a moment."
 msgstr "Не удалось проверить оплату. Повторите попытку чуть позже."
 
-#: src/Monetization/Sales/SalesService.php:288 src/Monetization/Sales/SalesService.php:296
+#: src/Monetization/Sales/SalesService.php:290 src/Monetization/Sales/SalesService.php:298
 msgid "The payment could not be started. Please try again."
 msgstr "Не удалось начать оплату. Повторите попытку."
 
@@ -16165,7 +16202,7 @@ msgstr "Не удалось начать оплату. Повторите поп
 msgid "The payment did not go through."
 msgstr "Оплата не прошла."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:471
+#: src/Monetization/ActionHandlers/CheckoutActions.php:474
 msgid "The payment did not go through. You can try again."
 msgstr "Оплата не прошла. Можно попробовать ещё раз."
 
@@ -16173,13 +16210,17 @@ msgstr "Оплата не прошла. Можно попробовать ещё
 msgid "The payment for this purchase was not accepted."
 msgstr "Оплата этой покупки не принята."
 
-#: src/Monetization/Providers/ManualPaymentProvider.php:87
+#: src/Monetization/Providers/ManualPaymentProvider.php:233
 msgid "The payment instructions must be 5,000 characters or fewer."
 msgstr "Инструкции по оплате должны содержать не более 5 000 символов."
 
 #: templates/admin/contents/options/monetization/monetization-providers.php:23
 msgid "The payment providers licenses can be sold through, and their settings."
 msgstr "Платёжные провайдеры, через которые можно продавать лицензии, и их настройки."
+
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:98
+msgid "The payment settings are saved."
+msgstr "Настройки оплаты сохранены."
 
 #: assets/js/checkout.js:166 assets/js/checkout.js:183
 msgid "The payment window could not be opened. Please try again."
@@ -16224,15 +16265,15 @@ msgstr "Ценовой уровень «%s» архивирован и не вы
 msgid "The pricing tier does not exist."
 msgstr "Ценовой уровень не существует."
 
-#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:137
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:160
 msgid "The pricing tier is deleted."
 msgstr "Тариф удалён."
 
-#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:75
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:78
 msgid "The pricing tier is saved."
 msgstr "Тариф сохранён."
 
-#: src/Monetization/Sales/SalesService.php:967
+#: src/Monetization/Sales/SalesService.php:969
 msgid "The pricing tier of this purchase no longer exists."
 msgstr "Ценовой уровень этой покупки больше не существует."
 
@@ -16285,7 +16326,7 @@ msgstr "Указанный slug для этого приложения недо�
 msgid "The provided slug is not available."
 msgstr "Указанный slug недоступен."
 
-#: src/Monetization/Controller.php:391
+#: src/Monetization/Controller.php:444
 #, php-format
 msgid "The provider \"%s\" is not supported."
 msgstr "Провайдер «%s» не поддерживается."
@@ -16315,23 +16356,23 @@ msgstr "Открытый ключ, которым приложения пров�
 msgid "The published assets in public/%s could not be removed: %s"
 msgstr "Не удалось удалить опубликованные ресурсы в public/%s: %s"
 
-#: src/Monetization/Sales/SalesService.php:881
+#: src/Monetization/Sales/SalesService.php:883
 msgid "The purchase could not be cancelled. Please try again."
 msgstr "Не удалось отменить покупку. Повторите попытку."
 
-#: src/Monetization/Sales/SalesService.php:901
+#: src/Monetization/Sales/SalesService.php:903
 msgid "The purchase could not be deleted. Please try again."
 msgstr "Не удалось удалить покупку. Повторите попытку."
 
-#: src/Monetization/Sales/SalesService.php:458 src/Monetization/Sales/SalesService.php:822 src/Monetization/Sales/SalesService.php:1053
+#: src/Monetization/Sales/SalesService.php:460 src/Monetization/Sales/SalesService.php:824 src/Monetization/Sales/SalesService.php:1055
 msgid "The purchase could not be updated. Please try again."
 msgstr "Не удалось обновить покупку. Повторите попытку."
 
-#: src/Background/Jobs/Purchases/PurchaseEmailJob.php:60 src/Background/Jobs/Purchases/RasterizeReceiptJob.php:41 src/Monetization/Sales/SalesService.php:936
+#: src/Background/Jobs/Purchases/PurchaseEmailJob.php:60 src/Background/Jobs/Purchases/RasterizeReceiptJob.php:41 src/Monetization/Sales/SalesService.php:938
 msgid "The purchase does not exist."
 msgstr "Покупка не существует."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:384
+#: src/Monetization/ActionHandlers/CheckoutActions.php:387
 msgid "The purchase was cancelled. This does not cancel or refund any payment you made."
 msgstr "Покупка отменена. Это не отменяет и не возвращает уже сделанный платёж."
 
@@ -16461,7 +16502,7 @@ msgstr "Запрос пришёл не с этого сайта. Перезаг�
 msgid "The request failed."
 msgstr "Запрос не выполнен."
 
-#: assets/js/checkout.js:240 assets/js/checkout.js:251 assets/js/page-forms.js:126 assets/js/page-forms.js:136
+#: assets/js/checkout.js:240 assets/js/checkout.js:251 assets/js/page-forms.js:177 assets/js/page-forms.js:187
 msgid "The request failed. Please try again."
 msgstr "Запрос не выполнен. Повторите попытку."
 
@@ -16469,7 +16510,7 @@ msgstr "Запрос не выполнен. Повторите попытку."
 msgid "The request format or parameters provided are improperly structured."
 msgstr "Формат или параметры запроса имеют неверную структуру."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1325
+#: src/Environments/Application/Web/HttpDispatcher.php:1336
 msgid "The request method is not allowed on this server."
 msgstr "Метод запроса не разрешён на этом сервере."
 
@@ -16525,7 +16566,7 @@ msgstr "Запрошенное расширение не установлено.
 msgid "The requested range cannot be satisfied."
 msgstr "Запрошенный диапазон недостижим."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1326 themes/default/templates/pages/errors/404.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1337 themes/default/templates/pages/errors/404.php:15
 msgid "The requested resource could not be found."
 msgstr "Запрошенный ресурс не найден."
 
@@ -16638,7 +16679,7 @@ msgstr "Сервер вернул неожиданный ответ."
 msgid "The server timed out waiting for the request to complete."
 msgstr "Истекло время ожидания сервером завершения запроса."
 
-#: assets/js/page-forms.js:125 assets/js/passkeys.js:415
+#: assets/js/page-forms.js:176 assets/js/passkeys.js:415
 msgid "The server took too long to answer."
 msgstr "Сервер слишком долго не отвечал."
 
@@ -16813,7 +16854,7 @@ msgstr "Статус {{app_name}} изменён с {{old_status}} на {{new_st
 msgid "The status provided is not allowed."
 msgstr "Указанный статус не разрешён."
 
-#: src/Monetization/Providers/RemoteProvider.php:87
+#: src/Monetization/Providers/RemoteProvider.php:113
 msgid "The store link must be an http or https URL."
 msgstr "Ссылка на магазин должна быть URL-адресом http или https."
 
@@ -16821,7 +16862,7 @@ msgstr "Ссылка на магазин должна быть URL-адресо�
 msgid "The store sells the license at its own price and sends it to you."
 msgstr "Магазин продаёт лицензию по своей цене и отправляет её вам."
 
-#: src/Monetization/Providers/RemoteProvider.php:69
+#: src/Monetization/Providers/RemoteProvider.php:89
 msgid "The store's price as buyers read it, e.g. \"$49 / year\". Shown on the checkout page only."
 msgstr "Цена магазина в том виде, в каком её видят покупатели, например «$49 / год». Показывается только на странице оформления."
 
@@ -16906,7 +16947,7 @@ msgid "The theme zip file must contain a style.css file"
 msgstr "ZIP-файл темы должен содержать файл style.css"
 
 #. translators: %s: currency code.
-#: src/Monetization/TierEditor.php:269
+#: src/Monetization/TierEditor.php:330
 #, php-format
 msgid "The tier has two prices in %s. Give one price per currency."
 msgstr "У уровня две цены в %s. Укажите одну цену на валюту."
@@ -17068,7 +17109,7 @@ msgid "The upload is incomplete or damaged. Upload the release again (FTP client
 msgstr "Загрузка неполная или повреждена. Загрузите выпуск снова (FTP-клиенты должны использовать двоичный режим)."
 
 #. translators: %s: size limit, e.g. 8 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1216
+#: src/Environments/Application/Web/HttpDispatcher.php:1227
 #, php-format
 msgid "The upload is too large: this server accepts up to %s per request. Upload a smaller file, or ask the site's administrators to raise the limit (post_max_size)."
 msgstr "Загрузка слишком большая: этот сервер принимает до %s за запрос. Загрузите файл поменьше или попросите администраторов сайта увеличить лимит (post_max_size)."
@@ -17122,7 +17163,7 @@ msgstr "Код подтверждения недействителен или и
 msgid "The version of \"%s\" changes only with a new package. Upload the ZIP of version %s to change it from %s."
 msgstr "Версия «%s» меняется только с новым пакетом. Загрузите ZIP версии %s, чтобы сменить её с %s."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:739 themes/default/templates/pages/client/app-new.php:38
+#: src/Admin/ContentHandlers/RepositoryPage.php:741 themes/default/templates/pages/client/app-new.php:38
 msgid "The version of the package you are uploading, e.g. 1.0.0. Later versions come with new packages."
 msgstr "Версия загружаемого пакета, например 1.0.0. Следующие версии загружаются с новыми пакетами."
 
@@ -17316,17 +17357,17 @@ msgstr "Этот аккаунт не активен. Обратитесь к а�
 msgid "This app already has a pending transfer. Cancel it before offering the app to someone else."
 msgstr "У этого приложения уже есть ожидающая передача. Отмените её, прежде чем предлагать приложение другому."
 
-#: templates/admin/contents/repository/monetization.php:30
+#: templates/admin/contents/repository/monetization.php:84
 #, php-format
 msgid "This app does not exist in the repository <a href=\"%s\">Back</a>"
 msgstr "Этого приложения нет в репозитории <a href=\"%s\">Назад</a>"
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:133 src/ClientDashboard/ContentHandlers/AppsPage.php:307
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:134 src/ClientDashboard/ContentHandlers/AppsPage.php:307
 msgid "This app does not exist, or it belongs to someone else. Switch to its owner to manage it."
 msgstr "Это приложение не существует или принадлежит другому владельцу. Переключитесь на владельца, чтобы управлять им."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:403 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/ClientDashboard/ActionHandlers/MonetizationActions.php:196 src/HostedApps/HostingController.php:1008
-#: src/HostedApps/HostingController.php:1105 src/HostedApps/Transfers/AppTransferService.php:579
+#: src/ClientDashboard/ActionHandlers/AppActions.php:403 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/ClientDashboard/ActionHandlers/MonetizationActions.php:219 src/HostedApps/HostingController.php:1008
+#: src/HostedApps/HostingController.php:1105 src/HostedApps/Transfers/AppTransferService.php:579 src/Monetization/Controller.php:135
 msgid "This app does not exist."
 msgstr "Это приложение не существует."
 
@@ -17338,7 +17379,7 @@ msgstr "У этого приложения пока нет описания."
 msgid "This app has no files to download yet."
 msgstr "У этого приложения пока нет файлов для загрузки."
 
-#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:132 src/Monetization/Controller.php:80 src/Monetization/Controller.php:150
+#: src/ClientDashboard/ActionHandlers/MonetizationActions.php:155 src/Monetization/Controller.php:81 src/Monetization/Controller.php:203
 msgid "This app has no such pricing tier."
 msgstr "У этого приложения нет такого ценового уровня."
 
@@ -17349,6 +17390,10 @@ msgstr "Это приложение в корзине. Через некотор
 #: src/HostedApps/Transfers/AppTransferService.php:131
 msgid "This app is in the trash. Restore it before transferring it."
 msgstr "Это приложение в корзине. Восстановите его перед передачей."
+
+#: templates/admin/contents/repository/monetization.php:139
+msgid "This app is not for sale: buyers cannot open its checkout pages. Turn on \"For sale\" when its tiers are ready."
+msgstr "Это приложение не продаётся: покупатели не могут открыть его страницы оформления. Включите «В продаже», когда планы будут готовы."
 
 #: themes/default/templates/pages/client/app.php:97
 msgid "This app is suspended by the site's administrators, so it is not offered. Contact them to have the suspension lifted."
@@ -17528,11 +17573,11 @@ msgstr "Это автоматическое тестовое письмо, от�
 msgid "This is an automated test email sent from {{app_name}} to verify that your email provider is set up and working correctly. No action is required."
 msgstr "Это автоматическое тестовое письмо, отправленное с {{app_name}}, чтобы проверить, что почтовый провайдер настроен и работает правильно. Никаких действий не требуется."
 
-#: src/Monetization/Sales/SalesService.php:1151
+#: src/Monetization/Sales/SalesService.php:1153
 msgid "This license already renews automatically."
 msgstr "Эта лицензия уже продлевается автоматически."
 
-#: src/Monetization/Sales/SalesService.php:1143
+#: src/Monetization/Sales/SalesService.php:1145
 msgid "This license cannot be renewed with this option."
 msgstr "Эту лицензию нельзя продлить с помощью этого варианта."
 
@@ -17544,12 +17589,12 @@ msgstr "Эту лицензию нельзя приостановить."
 msgid "This license does not exist, or it is not linked to your account."
 msgstr "Эта лицензия не существует или не привязана к вашей учётной записи."
 
-#: src/ClientDashboard/ActionHandlers/LicenseActions.php:75 src/ClientDashboard/ActionHandlers/LicenseActions.php:107 src/ClientDashboard/AppOwnerScope.php:189 src/Monetization/Controller.php:249
-#: src/Monetization/Controller.php:439 src/Monetization/Controller.php:486 src/Monetization/LicenseAppAccess.php:53
+#: src/ClientDashboard/ActionHandlers/LicenseActions.php:75 src/ClientDashboard/ActionHandlers/LicenseActions.php:107 src/ClientDashboard/AppOwnerScope.php:189 src/Monetization/Controller.php:302
+#: src/Monetization/Controller.php:492 src/Monetization/Controller.php:539 src/Monetization/LicenseAppAccess.php:53
 msgid "This license does not exist."
 msgstr "Эта лицензия не существует."
 
-#: src/Monetization/Sales/SalesService.php:694 src/Monetization/Sales/SalesService.php:701
+#: src/Monetization/Sales/SalesService.php:696 src/Monetization/Sales/SalesService.php:703
 msgid "This license does not renew automatically."
 msgstr "Эта лицензия не продлевается автоматически."
 
@@ -17577,7 +17622,7 @@ msgstr "Эта лицензия деактивирована, поэтому о�
 msgid "This license is not issued to an app, so it cannot be activated."
 msgstr "Эта лицензия не выдана для приложения, поэтому её нельзя активировать."
 
-#: src/Monetization/Sales/SalesService.php:1147
+#: src/Monetization/Sales/SalesService.php:1149
 msgid "This license is suspended or revoked. Contact the seller."
 msgstr "Эта лицензия приостановлена или отозвана. Свяжитесь с продавцом."
 
@@ -17618,7 +17663,7 @@ msgstr "Эта машина не может прослушивать %s."
 msgid "This member does not exist."
 msgstr "Этот участник не существует."
 
-#: src/Monetization/Controller.php:192
+#: src/Monetization/Controller.php:245
 msgid "This monetization does not exist yet, please add a pricing tier first."
 msgstr "Эта монетизация пока не существует; сначала добавьте ценовой уровень."
 
@@ -17626,19 +17671,19 @@ msgstr "Эта монетизация пока не существует; сна
 msgid "This operation is restricted under current system settings."
 msgstr "Эта операция ограничена текущими настройками системы."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:89
+#: src/Monetization/ActionHandlers/CheckoutActions.php:90
 msgid "This option cannot be bought at the moment."
 msgstr "Этот вариант сейчас нельзя купить."
 
-#: src/Monetization/Sales/SalesService.php:118
+#: src/Monetization/Sales/SalesService.php:120
 msgid "This option has no price yet and cannot be bought here."
 msgstr "У этого варианта ещё нет цены, и купить его здесь нельзя."
 
-#: src/Monetization/Sales/SalesService.php:107
+#: src/Monetization/Sales/SalesService.php:109
 msgid "This option is no longer sold."
 msgstr "Этот вариант больше не продаётся."
 
-#: src/Monetization/Sales/SalesService.php:746
+#: src/Monetization/Sales/SalesService.php:748
 msgid "This option is not free."
 msgstr "Этот вариант не бесплатный."
 
@@ -17659,11 +17704,11 @@ msgstr "Этот ключ доступа сейчас нельзя исполь�
 msgid "This process runs version %s, not the new %s. Run the finish step again in a new process."
 msgstr "Этот процесс работает на версии %s, а не на новой %s. Запустите шаг завершения снова в новом процессе."
 
-#: src/Monetization/Sales/SalesService.php:114
+#: src/Monetization/Sales/SalesService.php:116
 msgid "This product is not for sale at the moment."
 msgstr "Этот продукт сейчас не продаётся."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:227 src/Monetization/ActionHandlers/CheckoutActions.php:264 src/Monetization/Sales/SalesService.php:103
+#: src/Monetization/ActionHandlers/CheckoutActions.php:230 src/Monetization/ActionHandlers/CheckoutActions.php:267 src/Monetization/Sales/SalesService.php:105
 msgid "This product is not sold here."
 msgstr "Этот продукт здесь не продаётся."
 
@@ -17671,27 +17716,27 @@ msgstr "Этот продукт здесь не продаётся."
 msgid "This provided security entity is not supported."
 msgstr "Указанная сущность безопасности не поддерживается."
 
-#: src/Monetization/Sales/SalesService.php:872
+#: src/Monetization/Sales/SalesService.php:874
 msgid "This purchase can no longer be cancelled. Contact the seller about any payment."
 msgstr "Эту покупку уже нельзя отменить. По вопросам оплаты свяжитесь с продавцом."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:122
+#: src/Monetization/ActionHandlers/CheckoutActions.php:123
 msgid "This purchase does not exist, or it was started in another browser. Sign in to see your purchases."
 msgstr "Эта покупка не существует или была начата в другом браузере. Войдите, чтобы увидеть свои покупки."
 
-#: src/Admin/ActionHandlers/PurchaseReview.php:170 src/Admin/ActionHandlers/PurchaseReview.php:229 src/Monetization/ActionHandlers/CheckoutActions.php:603
+#: src/Admin/ActionHandlers/PurchaseReview.php:170 src/Admin/ActionHandlers/PurchaseReview.php:229 src/Monetization/ActionHandlers/CheckoutActions.php:606
 msgid "This purchase does not exist."
 msgstr "Эта покупка не существует."
 
-#: src/Monetization/Sales/SalesService.php:789
+#: src/Monetization/Sales/SalesService.php:791
 msgid "This purchase is already completed."
 msgstr "Эта покупка уже завершена."
 
-#: src/Monetization/Sales/SalesService.php:270
+#: src/Monetization/Sales/SalesService.php:272
 msgid "This purchase is not waiting for a payment."
 msgstr "Эта покупка не ожидает оплаты."
 
-#: src/Monetization/Sales/SalesService.php:322 src/Monetization/Sales/SalesService.php:347
+#: src/Monetization/Sales/SalesService.php:324 src/Monetization/Sales/SalesService.php:349
 msgid "This purchase is not waiting for a receipt."
 msgstr "Эта покупка не ожидает квитанции."
 
@@ -17755,7 +17800,7 @@ msgstr "Этот сайт не подписывает свои пакеты"
 msgid "This site has never checked for updates."
 msgstr "Этот сайт ещё ни разу не проверял обновления."
 
-#: themes/default/templates/pages/client/app-monetization.php:247
+#: themes/default/templates/pages/client/app-monetization.php:325
 msgid "This site has no payment method yet. Ask its administrator to set one up."
 msgstr "На этом сайте ещё нет способа оплаты. Попросите администратора настроить его."
 
@@ -17815,13 +17860,17 @@ msgstr "Срок действия запроса на подтверждение
 msgid "This wasn't me — secure my account"
 msgstr "Это был не я — защитить аккаунт"
 
-#: src/Monetization/Sales/SalesService.php:277
+#: src/Monetization/Sales/SalesService.php:279
 msgid "This way of paying is not available at the moment. Please try again later."
 msgstr "Этот способ оплаты сейчас недоступен. Повторите попытку позже."
 
-#: src/Monetization/Sales/SalesService.php:212
+#: src/Monetization/Sales/SalesService.php:214
 msgid "This way of paying is not available for this option."
 msgstr "Этот способ оплаты недоступен для этого варианта."
+
+#: src/Monetization/Controller.php:146
+msgid "This way to pay has no settings for an app."
+msgstr "У этого способа оплаты нет настроек для приложения."
 
 #: assets/js/admin/email-editor.js:924
 msgid "This will permanently remove your custom template and restore the system default. Are you sure?"
@@ -17841,29 +17890,25 @@ msgstr "Тариф"
 msgid "Tier #%d was deleted, so this purchase can no longer issue a license."
 msgstr "Уровень №%d удалён, поэтому эта покупка больше не может выдать лицензию."
 
-#: src/Monetization/Controller.php:138
+#: src/Monetization/Controller.php:191
 msgid "Tier ID is required."
 msgstr "Требуется ID уровня."
 
-#: templates/admin/contents/repository/monetization.php:147
-msgid "Tier Name:"
-msgstr "Название уровня:"
-
-#: assets/js/admin/core.js:1464
+#: assets/js/admin/core.js:1846
 msgid "Tier deleted"
 msgstr "Уровень удалён"
 
-#: src/Monetization/TierEditor.php:192
+#: templates/admin/contents/repository/monetization.php:318
+msgid "Tier name"
+msgstr "Название плана"
+
+#: src/Monetization/TierEditor.php:253
 msgid "Tier name is required"
 msgstr "Требуется название уровня"
 
 #: src/Schema/Definitions/TierOffersSchema.php:26
 msgid "Tier offers"
 msgstr "Предложения уровней"
-
-#: templates/admin/contents/repository/monetization.php:82
-msgid "Tiers"
-msgstr "Уровни"
 
 #: src/Email/Templates/Security/SecurityEmailTemplate.php:214 templates/admin/contents/index.php:183 assets/js/datetime-picker.js:677
 msgid "Time"
@@ -17973,7 +18018,7 @@ msgstr "Слишком много попыток. Подождите и повт
 msgid "Too many license requests. Please wait and try again."
 msgstr "Слишком много запросов лицензий. Подождите и повторите попытку."
 
-#: src/Monetization/Sales/SalesService.php:326
+#: src/Monetization/Sales/SalesService.php:328
 msgid "Too many payments from your network are awaiting review. Please wait until they are reviewed."
 msgstr "Слишком много платежей из вашей сети ожидают проверки. Дождитесь их проверки."
 
@@ -18206,7 +18251,7 @@ msgstr "Не удалось удалить"
 msgid "Unable to delete %s."
 msgstr "Не удалось удалить %s."
 
-#: src/Monetization/Controller.php:547 assets/js/admin/core.js:828
+#: src/Monetization/Controller.php:600 assets/js/admin/core.js:828
 msgid "Unable to delete license"
 msgstr "Не удалось удалить лицензию"
 
@@ -18238,7 +18283,7 @@ msgstr "Сейчас не удаётся обработать этот запр�
 msgid "Unable to read uploaded app.json file."
 msgstr "Не удалось прочитать загруженный файл app.json."
 
-#: assets/js/admin/core.js:2018
+#: assets/js/admin/core.js:2377
 msgid "Unable to remove member"
 msgstr "Не удалось удалить участника"
 
@@ -18275,7 +18320,7 @@ msgstr "Не удалось сохранить API-ключ."
 msgid "Unable to save the apps of the service account."
 msgstr "Не удалось сохранить приложения сервисного аккаунта."
 
-#: src/Monetization/Controller.php:302
+#: src/Monetization/Controller.php:355
 msgid "Unable to save the license"
 msgstr "Не удалось сохранить лицензию"
 
@@ -18299,7 +18344,7 @@ msgstr "Не удалось установить новый пароль"
 msgid "Unable to start download. Headers already sent."
 msgstr "Не удалось начать загрузку. Заголовки уже отправлены."
 
-#: src/Monetization/Controller.php:457 src/Monetization/LicensingService.php:265
+#: src/Monetization/Controller.php:510 src/Monetization/LicensingService.php:265
 #, php-format
 msgid "Unable to uninstall \"%s\""
 msgstr "Не удалось удалить «%s»"
@@ -18469,8 +18514,8 @@ msgstr "Неизвестный тип"
 msgid "Unknown: no PHP command-line binary was found to check"
 msgstr "Неизвестно: не найден исполняемый файл командной строки PHP для проверки"
 
-#: src/Monetization/TierEditor.php:131 templates/admin/contents/license/view.php:518 themes/default/templates/pages/checkout.php:112 themes/default/templates/pages/client/app-license.php:149
-#: themes/default/templates/pages/client/app-licenses.php:136 themes/default/templates/pages/client/app-monetization.php:197
+#: src/Monetization/TierEditor.php:178 templates/admin/contents/license/view.php:518 templates/admin/contents/repository/monetization.php:336 themes/default/templates/pages/checkout.php:112
+#: themes/default/templates/pages/client/app-license.php:149 themes/default/templates/pages/client/app-licenses.php:136 themes/default/templates/pages/client/app-monetization.php:260
 msgid "Unlimited"
 msgstr "Без ограничений"
 
@@ -18578,7 +18623,7 @@ msgstr "Обновить темы и расширения"
 msgid "Update app monetization"
 msgstr "Изменение монетизации приложений"
 
-#: assets/js/admin/core.js:1502
+#: assets/js/admin/core.js:1881
 msgid "Update failed"
 msgstr "Обновление не удалось"
 
@@ -18763,7 +18808,7 @@ msgid "Upload and install"
 msgstr "Загрузить и установить"
 
 #. translators: %s: app type in the plural, e.g. "Desktop Apps".
-#: src/Admin/ContentHandlers/RepositoryPage.php:570
+#: src/Admin/ContentHandlers/RepositoryPage.php:572
 #, php-format
 msgid "Upload and manage %s."
 msgstr "Загружайте %s и управляйте ими."
@@ -18876,7 +18921,7 @@ msgstr "Загружена версия %1$s (была %2$s)."
 msgid "Uptime"
 msgstr "Время работы"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:620
+#: src/Admin/ContentHandlers/RepositoryPage.php:622
 #, php-format
 msgid "Use %s file to edit %s version"
 msgstr "Используйте файл %s, чтобы изменить версию %s"
@@ -18904,6 +18949,10 @@ msgstr "Используйте заполнитель %s или полный URL
 #: themes/default/templates/pages/client/security.php:141
 msgid "Use an app such as 1Password, Google Authenticator, or Microsoft Authenticator."
 msgstr "Используйте приложение, например 1Password, Google Authenticator или Microsoft Authenticator."
+
+#: src/Monetization/Providers/ManualPaymentProvider.php:101
+msgid "Use different payment instructions for this tier"
+msgstr "Использовать другие инструкции по оплате для этого плана"
 
 #: src/Console/Commands/CompletionCommand.php:352
 msgid "Use letters, digits, \".\", \"_\", \"-\" and \"/\" in --name."
@@ -18953,6 +19002,10 @@ msgstr "Используйте файл style.css темы, чтобы изме�
 #: templates/admin/contents/repository/edit-wptheme.php:30
 msgid "Use theme style.css file to edit the minimum WordPress version required to install this theme."
 msgstr "Используйте файл style.css темы, чтобы изменить минимальную версию WordPress для установки этой темы."
+
+#: src/Monetization/Providers/ManualPaymentProvider.php:65
+msgid "Used for apps whose seller has not given payment instructions."
+msgstr "Используются для приложений, продавец которых не указал инструкции по оплате."
 
 #: src/Admin/ContentHandlers/OptionsPage.php:541
 msgid "Used when a license is created without its own values."
@@ -19109,7 +19162,7 @@ msgstr "Подтвердите email, прежде чем включать ко�
 msgid "Verify your email address before enabling email sign-in codes."
 msgstr "Подтвердите email, прежде чем включать коды входа по email."
 
-#: src/Monetization/Sales/SalesService.php:750 themes/default/templates/pages/checkout.php:141
+#: src/Monetization/Sales/SalesService.php:752 themes/default/templates/pages/checkout.php:141
 msgid "Verify your email address to get this license."
 msgstr "Подтвердите адрес электронной почты, чтобы получить эту лицензию."
 
@@ -19122,7 +19175,7 @@ msgstr "Подтвердите свой email, %s. Лицензии, купле�
 msgid "Verify your sign-in"
 msgstr "Подтвердите вход"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:619 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/license/view.php:476
+#: src/Admin/ContentHandlers/RepositoryPage.php:621 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/license/view.php:476
 #: templates/admin/contents/repository/index.php:175 templates/admin/contents/repository/search.php:48 themes/default/templates/pages/client/app-new.php:36 themes/default/templates/pages/client/app.php:57
 #: themes/default/templates/pages/repository/app.php:118
 msgid "Version"
@@ -19246,11 +19299,7 @@ msgstr "Версия {{new_version}} — выпуск безопасности. 
 msgid "Version {{new_version}} of {{product_name}} is available."
 msgstr "Доступна версия {{new_version}} продукта {{product_name}}."
 
-#: templates/admin/contents/repository/monetization.php:53
-msgid "Version:"
-msgstr "Версия:"
-
-#: src/Admin/ContentHandlers/RepositoryPage.php:806 templates/admin/contents/system/queues.php:194 templates/admin/contents/system/queues.php:222 themes/default/templates/pages/client/overview.php:53
+#: src/Admin/ContentHandlers/RepositoryPage.php:808 templates/admin/contents/system/queues.php:194 templates/admin/contents/system/queues.php:222 themes/default/templates/pages/client/overview.php:53
 #: assets/js/admin/repository-browser.js:726
 msgid "View"
 msgstr "Просмотр"
@@ -19265,7 +19314,7 @@ msgid "View Activity Logs"
 msgstr "Посмотреть журналы активности"
 
 #: src/Admin/ContentHandlers/RepositoryPage.php:239 src/Admin/ContentHandlers/RepositoryPage.php:240 src/Admin/ContentHandlers/RepositoryPage.php:293 src/Admin/ContentHandlers/RepositoryPage.php:294
-#: src/Admin/ContentHandlers/RepositoryPage.php:805 src/Admin/ContentHandlers/RepositoryPage.php:883
+#: src/Admin/ContentHandlers/RepositoryPage.php:807 src/Admin/ContentHandlers/RepositoryPage.php:885
 msgid "View App"
 msgstr "Посмотреть приложение"
 
@@ -19330,7 +19379,7 @@ msgstr "Посмотреть квитанцию"
 msgid "View repository contents"
 msgstr "Просмотр содержимого репозитория"
 
-#: themes/default/templates/pages/client/app-monetization.php:82
+#: themes/default/templates/pages/client/app-monetization.php:96
 msgid "View sales"
 msgstr "Просмотреть продажи"
 
@@ -19386,13 +19435,9 @@ msgstr "Предупреждения"
 msgid "Wasn't you? Someone else may have access to your account. Secure it now by resetting your password, then review your sign-in methods."
 msgstr "Это были не вы? Возможно, у кого-то ещё есть доступ к вашему аккаунту. Защитите его прямо сейчас, сбросив пароль, а затем проверьте способы входа."
 
-#: templates/admin/contents/repository/monetization.php:194 themes/default/templates/pages/client/app-monetization.php:125 themes/default/templates/pages/client/app-monetization.php:244
+#: templates/admin/contents/repository/monetization.php:280 templates/admin/contents/repository/monetization.php:377 themes/default/templates/pages/client/app-monetization.php:139 themes/default/templates/pages/client/app-monetization.php:322
 msgid "Ways to pay"
 msgstr "Способы оплаты"
-
-#: templates/admin/contents/repository/monetization.php:109
-msgid "Ways to pay:"
-msgstr "Способы оплаты:"
 
 #: src/Environments/Application/Boot/BootModeResolver.php:228
 #, php-format
@@ -19522,7 +19567,7 @@ msgstr "Дата начала лицензии (читается как UTC бе
 msgid "When you sign in with your password, you also confirm with one of these. Passkey sign-in does not ask for it."
 msgstr "При входе с паролем вы также подтверждаете вход одним из этих способов. При входе с ключом доступа это не требуется."
 
-#: src/Monetization/Providers/RemoteProvider.php:76
+#: src/Monetization/Providers/RemoteProvider.php:96
 msgid "Where buyers buy this tier on the store."
 msgstr "Где покупатели приобретают этот уровень в магазине."
 
@@ -19630,15 +19675,15 @@ msgstr "Работать с приложениями, монетизацией �
 msgid "Works anywhere"
 msgstr "Работает везде"
 
-#: src/Monetization/Sales/SalesService.php:785
+#: src/Monetization/Sales/SalesService.php:787
 msgid "Write how you confirmed the payment."
 msgstr "Напишите, как вы подтвердили оплату."
 
-#: src/Monetization/Sales/SalesService.php:843
+#: src/Monetization/Sales/SalesService.php:845
 msgid "Write the note."
 msgstr "Напишите заметку."
 
-#: src/Monetization/Sales/SalesService.php:805
+#: src/Monetization/Sales/SalesService.php:807
 msgid "Write the reason; it is emailed to the buyer."
 msgstr "Напишите причину; она будет отправлена покупателю по электронной почте."
 
@@ -19662,7 +19707,7 @@ msgstr "Ежегодно"
 msgid "Years"
 msgstr "Годы"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:700 src/Admin/ContentHandlers/RepositoryPage.php:714 src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:1995
+#: src/Admin/ContentHandlers/RepositoryPage.php:702 src/Admin/ContentHandlers/RepositoryPage.php:716 src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:2354
 msgid "Yes"
 msgstr "Да"
 
@@ -19684,7 +19729,7 @@ msgstr "Вы больше не владелец %s"
 msgid "You act for it"
 msgstr "Вы действуете от её имени"
 
-#: src/Monetization/Sales/SalesService.php:756
+#: src/Monetization/Sales/SalesService.php:758
 msgid "You already have a license from this option. Find it in My licenses."
 msgstr "У вас уже есть лицензия по этому варианту. Найдите её в разделе «Мои лицензии»."
 
@@ -20116,7 +20161,7 @@ msgstr "Ваша лицензия приостановлена. Подробно
 msgid "Your license has expired. Renew now to restore access."
 msgstr "Срок действия вашей лицензии истёк. Продлите её, чтобы восстановить доступ."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:273
+#: src/Monetization/ActionHandlers/CheckoutActions.php:276
 msgid "Your license is ready. It was also sent to your email address."
 msgstr "Ваша лицензия готова. Она также отправлена на ваш адрес электронной почты."
 
@@ -20173,7 +20218,7 @@ msgstr "Ваш пароль успешно изменён. Если это бы�
 msgid "Your password was changed. You were signed out on every other device."
 msgstr "Пароль изменён. Вы вышли на всех остальных устройствах."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:470 themes/default/templates/pages/checkout.php:307
+#: src/Monetization/ActionHandlers/CheckoutActions.php:473 themes/default/templates/pages/checkout.php:307
 msgid "Your payment is still being processed. We will email your license once it is confirmed."
 msgstr "Ваш платёж ещё обрабатывается. Мы отправим лицензию, как только он будет подтверждён."
 
@@ -20205,7 +20250,7 @@ msgstr "Профиль сохранён."
 msgid "Your profile, the emails you receive, and your data."
 msgstr "Ваш профиль, получаемые письма и ваши данные."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:184
+#: src/Monetization/ActionHandlers/CheckoutActions.php:187
 msgid "Your purchase"
 msgstr "Ваша покупка"
 
@@ -20226,7 +20271,7 @@ msgstr "Здесь появляются ваши покупки и оформл�
 msgid "Your purchases and checkouts appear here. Verify your email address to see purchases made with it before you signed in."
 msgstr "Здесь появляются ваши покупки и оформления. Подтвердите адрес электронной почты, чтобы увидеть покупки, сделанные с ним до входа."
 
-#: src/Monetization/Sales/Receipts.php:130 src/Monetization/Sales/SalesService.php:359
+#: src/Monetization/Sales/Receipts.php:130 src/Monetization/Sales/SalesService.php:361
 msgid "Your receipt could not be saved. Please try again."
 msgstr "Не удалось сохранить квитанцию. Повторите попытку."
 
@@ -20234,7 +20279,7 @@ msgstr "Не удалось сохранить квитанцию. Повтор�
 msgid "Your receipt is waiting for review. We will email you once it is decided."
 msgstr "Ваша квитанция ожидает проверки. Мы напишем вам, как только будет принято решение."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:358
+#: src/Monetization/ActionHandlers/CheckoutActions.php:361
 msgid "Your receipt was sent. We will email you once the payment is reviewed."
 msgstr "Ваша квитанция отправлена. Мы напишем вам, как только оплата будет проверена."
 
@@ -20254,11 +20299,11 @@ msgstr "Ваша роль"
 msgid "Your role does not allow managing the licenses of this app."
 msgstr "Ваша роль не позволяет управлять лицензиями этого приложения."
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:147
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:148
 msgid "Your role does not allow viewing sales for this app."
 msgstr "Ваша роль не позволяет просматривать продажи этого приложения."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:412 src/ClientDashboard/ActionHandlers/AppLicenseActions.php:152 src/ClientDashboard/ActionHandlers/MonetizationActions.php:200 src/HostedApps/Transfers/AppTransferService.php:587
+#: src/ClientDashboard/ActionHandlers/AppActions.php:412 src/ClientDashboard/ActionHandlers/AppLicenseActions.php:152 src/ClientDashboard/ActionHandlers/MonetizationActions.php:223 src/HostedApps/Transfers/AppTransferService.php:587
 msgid "Your role here does not allow this."
 msgstr "Ваша роль здесь этого не позволяет."
 
@@ -20460,6 +20505,10 @@ msgstr "по умолчанию:"
 #: src/HostedApps/Storage/DirectoryAppStorage.php:921
 msgid "does not exist"
 msgstr "не существует"
+
+#: templates/admin/contents/repository/monetization.php:319
+msgid "e.g. Single site"
+msgstr "напр. Один сайт"
 
 #: templates/admin/contents/license/index.php:123 templates/admin/contents/license/search.php:75 templates/admin/contents/repository/index.php:188 templates/admin/contents/repository/search.php:78
 msgid "edit"
@@ -20745,7 +20794,7 @@ msgid "uses an unsupported type declaration"
 msgstr "использует неподдерживаемое объявление типа"
 
 #. translators: %s: app version, such as 1.4.2.
-#: templates/admin/contents/repository/view.php:112
+#: templates/admin/contents/repository/monetization.php:107 templates/admin/contents/repository/view.php:112
 #, php-format
 msgid "v%s"
 msgstr "v%s"

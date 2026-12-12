@@ -38,6 +38,7 @@ final class PaymentRequest {
 	 * @param string               $payment_reference      The provider's payment reference saved so far; empty at start.
 	 * @param string               $subscription_reference The provider's subscription reference saved so far.
 	 * @param int                  $renews_license_id      The license being renewed by hand; 0 for a new license.
+	 * @param array<string, mixed> $app_settings           The app's settings for this provider (AppSettingsProviderInterface); [] for none.
 	 */
 	public function __construct(
 		public readonly string $checkout_id,
@@ -55,7 +56,8 @@ final class PaymentRequest {
 		public readonly string $return_url,
 		public readonly string $payment_reference = '',
 		public readonly string $subscription_reference = '',
-		public readonly int $renews_license_id = 0
+		public readonly int $renews_license_id = 0,
+		public readonly array $app_settings = []
 	) {}
 
 	/**
@@ -64,9 +66,10 @@ final class PaymentRequest {
 	 * @param Purchase       $purchase
 	 * @param TierOffer|null $offer      The provider's offer on the tier.
 	 * @param string         $return_url The purchase page.
+	 * @param array<string, mixed> $app_settings The app's settings for the provider.
 	 * @return self
 	 */
-	public static function from_purchase( Purchase $purchase, ?TierOffer $offer, string $return_url ) : self {
+	public static function from_purchase( Purchase $purchase, ?TierOffer $offer, string $return_url, array $app_settings = [] ) : self {
 		$terms = $purchase->get_terms();
 
 		return new self(
@@ -85,7 +88,8 @@ final class PaymentRequest {
 			return_url: $return_url,
 			payment_reference: $purchase->get_provider_reference(),
 			subscription_reference: $purchase->get_subscription_reference(),
-			renews_license_id: $purchase->get_renews_license_id()
+			renews_license_id: $purchase->get_renews_license_id(),
+			app_settings: $app_settings
 		);
 	}
 }

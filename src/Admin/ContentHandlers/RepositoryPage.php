@@ -485,8 +485,9 @@ class RepositoryPage implements AdminPageInterface {
 	}
 
 	/**
-	 * An app's monetization: whether it is for sale, its pricing tiers and
-	 * the tier form (?tier_id= edits a tier). See Monetization\TierEditor.
+	 * An app's monetization: whether it is for sale, its pricing tiers, the
+	 * payment settings given once for the app, and the tier editor dialog
+	 * (?tier_id= opens a tier in it). See Monetization\TierEditor.
 	 *
 	 * @param Request $request
 	 */
@@ -503,26 +504,27 @@ class RepositoryPage implements AdminPageInterface {
 				->set_app_type( $app_type );
 		}
 
-		$urlmanager = $this->urlmanager;
-		$repo_page  = $this;
-		$app        = $monetization->get_app();
-		$choices    = $app ? $this->tier_editor->offer_choices( $app ) : [];
-		$page_url   = static fn ( int $tier_id = 0 ) : string => $urlmanager->admin_repo_url( 'monetization', array_filter( [ 'type' => $app_type, 'app_id' => $id, 'tier_id' => $tier_id ] ) )->url();
-		$tiers      = [];
+		$urlmanager   = $this->urlmanager;
+		$repo_page    = $this;
+		$app          = $monetization->get_app();
+		$choices      = $app ? $this->tier_editor->offer_choices( $app ) : [];
+		$app_settings = $app ? $this->tier_editor->app_settings_choices( $app ) : [];
+		$tiers        = [];
 
 		foreach ( $monetization->get_tiers() as $tier ) {
 			$tiers[] = $this->tier_editor->tier_summary( $tier, $choices, $this->sales_urls->checkout_url( $tier )->url() ) + [
-				'edit_url'        => $page_url( (int) $tier->get_id() ),
 				'monetization_id' => (int) $tier->get_monetization_id(),
 			];
 		}
 
-		$editing    = $request->query( 'tier_id' ) ? $monetization->get_tier( (int) $request->query( 'tier_id' ) ) : null;
-		$form       = $this->tier_editor->form_values( $editing );
-		$new_url    = $page_url();
-		$term_units = \SmartLicenseServer\Monetization\PricingTier::term_unit_labels();
+		// ?tier_id= opens that tier in the editor (links from elsewhere).
+		$edit_tier    = (int) $request->query( 'tier_id' );
+		$edit_tier    = $edit_tier > 0 && null !== $monetization->get_tier( $edit_tier ) ? $edit_tier : 0;
+		$form         = $this->tier_editor->form_values( null );
+		$term_units   = \SmartLicenseServer\Monetization\PricingTier::term_unit_labels();
+		$accounts_url = $this->urlmanager->admin_accounts_page_url( 'service-accounts' )->url();
 
-		$vars = compact( 'repo_page', 'urlmanager', 'request', 'monetization', 'app', 'url', 'tiers', 'choices', 'form', 'new_url', 'term_units' );
+		$vars = compact( 'repo_page', 'urlmanager', 'request', 'monetization', 'app', 'url', 'tiers', 'choices', 'app_settings', 'form', 'edit_tier', 'term_units', 'accounts_url' );
 		$this->locator->render( 'admin.contents.repository.monetization', $vars );
 	}
 

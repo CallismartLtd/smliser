@@ -72,6 +72,7 @@ final class AdminAreas {
 		// Monetization and pricing of an app.
 		'toggle-monetization-status' => 'admin.repository',
 		'save-monetization'          => 'admin.repository',
+		'save-monetization-app-settings' => 'admin.repository',
 		'pricing-tier'               => 'admin.repository',
 
 		// Licenses and purchases.

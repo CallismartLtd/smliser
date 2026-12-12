@@ -26,10 +26,14 @@ use SmartLicenseServer\Monetization\Sales\PaymentStep;
  * confirms or rejects the payment (Licenses → Purchases). Nothing is looked
  * up automatically: verify_payment() always answers pending.
  *
- * The instructions come from the tier's offer, or from the provider-wide
- * default when the offer has none.
+ * The seller gives the payment instructions once per app (app settings);
+ * a tier can have its own instead. Apps without instructions use the
+ * site-wide default from the provider settings.
  */
-class ManualPaymentProvider implements OnsiteProviderInterface {
+class ManualPaymentProvider implements OnsiteProviderInterface, AppSettingsProviderInterface {
+
+	/** The longest payment instructions accepted, in characters. */
+	public const MAX_LENGTH = 5000;
 
 	/** @var array<string, mixed> */
 	protected array $settings = [];
@@ -58,7 +62,7 @@ class ManualPaymentProvider implements OnsiteProviderInterface {
 				'type'        => 'textarea',
 				'label'       => smliser__( 'Default payment instructions' ),
 				'default'     => '',
-				'description' => smliser__( 'How buyers pay: bank details, the reference to quote. Used when a tier gives no instructions of its own.' ),
+				'description' => smliser__( 'Used for apps whose seller has not given payment instructions.' ),
 				'required'    => false,
 			],
 		];
@@ -68,26 +72,78 @@ class ManualPaymentProvider implements OnsiteProviderInterface {
 		$this->settings = $settings;
 	}
 
-	public function get_offer_schema( HostedAppsInterface $app ) : array {
+	public function get_app_settings_schema( HostedAppsInterface $app ) : array {
 		return [
-			'payment_instructions' => [
+			'instructions' => [
 				'type'        => 'textarea',
 				'label'       => smliser__( 'Payment instructions' ),
 				'default'     => '',
-				'description' => smliser__( 'Shown to buyers before they upload their receipt. Leave empty to use the default instructions.' ),
+				'description' => smliser__( 'How buyers pay you: bank details, the reference to quote. Every tier uses these unless it has its own.' ),
 				'required'    => false,
 			],
 		];
 	}
 
-	public function prepare_offer_data( array $input, HostedAppsInterface $app ) : array|Exception {
-		$instructions = trim( strip_tags( (string) ( $input['payment_instructions'] ?? '' ) ) );
+	public function prepare_app_settings( array $input, HostedAppsInterface $app ) : array|Exception {
+		$instructions = $this->clean( $input['instructions'] ?? '' );
 
-		if ( mb_strlen( $instructions ) > 5000 ) {
-			return new Exception( 'instructions_too_long', smliser__( 'The payment instructions must be 5,000 characters or fewer.' ), [ 'status' => 400, 'field_id' => 'payment_instructions' ] );
+		if ( mb_strlen( $instructions ) > self::MAX_LENGTH ) {
+			return $this->too_long( 'instructions' );
 		}
 
-		return [ 'payment_instructions' => $instructions ];
+		return [ 'instructions' => $instructions ];
+	}
+
+	public function get_offer_schema( HostedAppsInterface $app ) : array {
+		return [
+			'custom_instructions' => [
+				'type'        => 'checkbox',
+				'label'       => smliser__( 'Use different payment instructions for this tier' ),
+				'default'     => '',
+				'description' => '',
+				'required'    => false,
+			],
+			'payment_instructions' => [
+				'type'        => 'textarea',
+				'label'       => smliser__( 'Payment instructions for this tier' ),
+				'default'     => '',
+				'description' => smliser__( 'Shown instead of the app\'s payment instructions.' ),
+				'required'    => false,
+				'depends_on'  => 'custom_instructions',
+			],
+		];
+	}
+
+	public function prepare_offer_data( array $input, HostedAppsInterface $app ) : array|Exception {
+		$custom       = ! empty( $input['custom_instructions'] ) && '0' !== (string) $input['custom_instructions'];
+		$instructions = $custom ? $this->clean( $input['payment_instructions'] ?? '' ) : '';
+
+		if ( mb_strlen( $instructions ) > self::MAX_LENGTH ) {
+			return $this->too_long( 'payment_instructions' );
+		}
+
+		if ( $custom && '' === $instructions ) {
+			return new Exception( 'instructions_required', smliser__( 'Give this tier\'s payment instructions, or untick "Use different payment instructions for this tier".' ), [ 'status' => 400, 'field_id' => 'payment_instructions' ] );
+		}
+
+		return [
+			'custom_instructions'  => $custom ? '1' : '0',
+			'payment_instructions' => $instructions,
+		];
+	}
+
+	/**
+	 * A saved offer as the tier form shows it. Offers saved before the
+	 * "different instructions" box existed count as custom when they have
+	 * instructions.
+	 *
+	 * @param array<string, mixed> $offer
+	 * @return array<string, mixed>
+	 */
+	public static function offer_form_values( array $offer ) : array {
+		$offer['custom_instructions'] = self::has_own_instructions( $offer ) ? '1' : '0';
+
+		return $offer;
 	}
 
 	public function get_icon() : ?URL {
@@ -111,7 +167,7 @@ class ManualPaymentProvider implements OnsiteProviderInterface {
 	}
 
 	public function start_payment( PaymentRequest $request ) : PaymentStep|Exception {
-		return PaymentStep::review( $this->instructions( $request->offer ) );
+		return PaymentStep::review( $this->instructions( $request->offer, $request->app_settings ) );
 	}
 
 	public function verify_payment( PaymentRequest $request, array $hint = [] ) : PaymentResult|Exception {
@@ -119,14 +175,61 @@ class ManualPaymentProvider implements OnsiteProviderInterface {
 	}
 
 	/**
-	 * The instructions for a tier's offer.
+	 * The instructions a buyer sees: the tier's own, else the app's, else
+	 * the site-wide default.
 	 *
-	 * @param array<string, mixed> $offer
+	 * @param array<string, mixed> $offer        The tier's offer fields.
+	 * @param array<string, mixed> $app_settings The app's settings.
 	 * @return string
 	 */
-	public function instructions( array $offer ) : string {
-		$own = trim( (string) ( $offer['payment_instructions'] ?? '' ) );
+	public function instructions( array $offer, array $app_settings = [] ) : string {
+		$candidates = [
+			self::has_own_instructions( $offer ) ? $offer['payment_instructions'] : '',
+			$app_settings['instructions'] ?? '',
+			$this->settings['instructions'] ?? '',
+		];
 
-		return '' !== $own ? $own : trim( (string) ( $this->settings['instructions'] ?? '' ) );
+		foreach ( $candidates as $text ) {
+			$text = trim( (string) $text );
+
+			if ( '' !== $text ) {
+				return $text;
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Whether a tier's offer has instructions of its own.
+	 *
+	 * @param array<string, mixed> $offer
+	 * @return bool
+	 */
+	protected static function has_own_instructions( array $offer ) : bool {
+		$text = trim( (string) ( $offer['payment_instructions'] ?? '' ) );
+
+		if ( '' === $text ) {
+			return false;
+		}
+
+		// Saved before the box existed: instructions alone mean custom.
+		return ! array_key_exists( 'custom_instructions', $offer ) || '1' === (string) $offer['custom_instructions'];
+	}
+
+	/**
+	 * @param mixed $text
+	 * @return string
+	 */
+	protected function clean( mixed $text ) : string {
+		return trim( strip_tags( is_scalar( $text ) ? (string) $text : '' ) );
+	}
+
+	/**
+	 * @param string $field_id
+	 * @return Exception
+	 */
+	protected function too_long( string $field_id ) : Exception {
+		return new Exception( 'instructions_too_long', smliser__( 'The payment instructions must be 5,000 characters or fewer.' ), [ 'status' => 400, 'field_id' => $field_id ] );
 	}
 }

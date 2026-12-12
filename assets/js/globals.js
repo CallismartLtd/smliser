@@ -300,7 +300,7 @@
 				const body = await response.json();
 
 				message = body.data?.message || body.message || body.error?.message || message;
-				field   = body.data?.field_id ?? body.field ?? null;
+				field   = body.data?.field_id ?? body.error?.data?.field_id ?? body.field ?? null;
 				code    = body.code ?? body.data?.code ?? null;
 			} else if ( contentType.includes( 'text/html' ) ) {
 				const doc     = new DOMParser().parseFromString( await response.text(), 'text/html' );

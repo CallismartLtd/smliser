@@ -86,6 +86,7 @@ final class OwnerAppScope {
 		'monetization_status' => [ 'any', [ 'monetization.change_status' ] ],
 		'pricing_save'        => [ 'any', [ 'monetization.pricing.create', 'monetization.pricing.update' ] ],
 		'pricing_delete'      => [ 'any', [ 'monetization.pricing.delete' ] ],
+		'payment_settings'    => [ 'any', [ 'monetization.create', 'monetization.update' ] ],
 	];
 
 	/**

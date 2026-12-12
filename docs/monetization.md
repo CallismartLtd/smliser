@@ -251,7 +251,7 @@ when the extension boots:
 
 ```php
 public function boot( Container $container ) : void {
-    MonetizationRegistry::instance()->add( AcmePayProvider::class );
+    $container->get( MonetizationRegistry::class )->add( AcmePayProvider::class );
 }
 ```
 

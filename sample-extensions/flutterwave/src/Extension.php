@@ -24,10 +24,12 @@ use SmartLicenseServer\Schema\SchemaInstaller;
  */
 final class Extension implements ExtensionInterface, ExtensionActivationInterface, ExtensionUninstallInterface {
 
-	public function register( Container $container ) : void {}
+	public function register( Container $container ) : void {
+
+	}
 
 	public function boot( Container $container ) : void {
-		MonetizationRegistry::instance()->add( FlutterwaveProvider::class );
+		$container->get( MonetizationRegistry::class )->add( FlutterwaveProvider::class );
 	}
 
 	public function before_activation( Container $container ) : void {
@@ -36,9 +38,12 @@ final class Extension implements ExtensionInterface, ExtensionActivationInterfac
 		}
 	}
 
-	public function after_activation( Container $container ) : void {}
+	public function after_activation( Container $container ) : void {
+		$container->get( SchemaInstaller::class )->create( SubscriptionsSchema::class );
+	}
 
 	public function uninstall( Container $container ) : void {
+
 		$container->get( SchemaInstaller::class )->drop( SubscriptionsSchema::class );
 	}
 }

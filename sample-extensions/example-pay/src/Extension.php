@@ -24,7 +24,7 @@ final class Extension implements ExtensionInterface {
 
 	public function boot( Container $container ) : void {
 		// Tier owners can now list "Example Pay" among a tier's ways to pay.
-		MonetizationRegistry::instance()->add( ExamplePayProvider::class );
+		$container->get( MonetizationRegistry::class )->add( ExamplePayProvider::class );
 
 		// Optional: react to the licenses the core issued, renewed or revoked for our sales.
 		EventDispatcher::instance()->listen( SaleProcessed::class, static function ( SaleProcessed $event ) : void {

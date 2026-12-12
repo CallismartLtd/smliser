@@ -386,7 +386,7 @@ function smliser_render_pagination( array $pagination, string $base_url = '', st
                 <?php
     			// Window pages.
     			for ( $i = $start; $i <= $end; $i++ ) :
-    				$class = ( $i === $page ) ? 'button current' : 'button';
+    				$class = ( $i === $page ) ? 'button current is-disabled' : 'button';
     				?>
                     <a class="<?php echo escAttr( $class ); ?>"
                        href="<?php echo escUrl( $base_url->add_query_params( [ $page_param => $i, 'limit' => $limit ] )->url() ); ?>">

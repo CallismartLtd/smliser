@@ -258,6 +258,8 @@ class HttpErrorHandler extends AbstractErrorHandler {
 			$flags |= JSON_PRETTY_PRINT;
 		}
 
+		// Prevent json data corruption.
+		\ob_clean();
 		return json_encode( $this->buildJsonPayload(), $flags );
 	}
 

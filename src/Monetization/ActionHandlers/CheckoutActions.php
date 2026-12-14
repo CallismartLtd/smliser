@@ -217,6 +217,7 @@ class CheckoutActions {
 
 	/**
 	 * POST /checkout/{tier_id}/start
+	 * Start a checkout with a provider.
 	 *
 	 * Body: provider_id, currency, buyer_name, buyer_email (guests), renew (a license ID).
 	 *
@@ -251,6 +252,7 @@ class CheckoutActions {
 
 	/**
 	 * POST /checkout/{tier_id}/claim
+	 * Get a free tier's license.
 	 *
 	 * @param Request $request
 	 * @return Response {success, message, redirect}
@@ -280,6 +282,7 @@ class CheckoutActions {
 
 	/**
 	 * POST /checkout/purchase/{checkout_id}/pay
+	 * Continue paying a started purchase.
 	 *
 	 * @param Request $request
 	 * @return Response Like start().
@@ -298,6 +301,7 @@ class CheckoutActions {
 
 	/**
 	 * POST /checkout/purchase/{checkout_id}/verify
+	 * Ask the provider about the payment.
 	 *
 	 * Body: hint (an object the provider's widget gave; only used to find the payment).
 	 *
@@ -331,6 +335,7 @@ class CheckoutActions {
 
 	/**
 	 * POST /checkout/purchase/{checkout_id}/receipt (multipart)
+	 * Send a manual payment's receipt.
 	 *
 	 * Fields: receipt (file), payment_reference, note.
 	 *
@@ -365,6 +370,7 @@ class CheckoutActions {
 
 	/**
 	 * POST /checkout/purchase/{checkout_id}/cancel
+	 * Give up an unpaid purchase.
 	 *
 	 * @param Request $request
 	 * @return Response {success, message, redirect}

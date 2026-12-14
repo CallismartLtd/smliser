@@ -43,7 +43,7 @@ interface OnsiteProviderInterface extends MonetizationProviderInterface {
 	 *
 	 * An image the provider ships: for an extension, a file in its assets/
 	 * folder, by URLManager::extensions_url(). SVG or PNG, square, readable
-	 * at 24 pixels. Never markup: the URL is printed in an <img> tag.
+	 * at 150 pixels. Never markup: the URL is printed in an <img> tag.
 	 *
 	 * @return URL|null The image, or null for the generic payment icon.
 	 */

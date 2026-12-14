@@ -20,10 +20,10 @@ namespace SmartLicenseServer\Monetization\Sales;
  *   failed()   It did not go through.
  */
 final class PaymentResult {
-
-	public const PAID    = 'paid';
-	public const PENDING = 'pending';
-	public const FAILED  = 'failed';
+	public const NONE		= 'none';
+	public const PAID		= 'paid';
+	public const PENDING	= 'pending';
+	public const FAILED		= 'failed';
 
 	private function __construct(
 		public readonly string $status,
@@ -63,5 +63,9 @@ final class PaymentResult {
 
 	public function is_paid() : bool {
 		return self::PAID === $this->status;
+	}
+
+	public static function none() : self {
+		return new self( self::NONE );
 	}
 }

@@ -4,7 +4,7 @@
  * 
  * @author Callistus Nwachukwu
  * @package SmartLicensseServer\templates
- * @see \SmartLicenseServer\Admin\ContentHandlers\OptionsPage::provider_settings()
+ * @see \SmartLicenseServer\Admin\ContentHandlers\OptionsPage::monetization_provider_settings()
  * 
  * @var \SmartLicenseServer\Admin\ContentHandlers\OptionsPage $this
  * @var string $id The provider id.

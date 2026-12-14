@@ -147,6 +147,9 @@ class OptionsPage implements AdminPageInterface {
 					'type'  => $data['type'] ?? 'text',
 					'name'  => $key,
 					'value' => MonetizationRegistry::get_option( $id, $key ) ?? $data['default'] ?? '',
+					'attr'	=> [
+						'autocomplete'	=> $key
+					]
 				]
 			];
 		}
@@ -156,7 +159,7 @@ class OptionsPage implements AdminPageInterface {
 		$vars         = compact( 'request', 'provider', 'name', 'settings', 'id','page_handler',
 			'urlmanager'
 		);
-		$this->locator->render( 'admin.contents.options.monetization.monetizations', $vars );
+		$this->locator->render( 'admin.contents.options.monetization.form', $vars );
 	}
 
 	/**

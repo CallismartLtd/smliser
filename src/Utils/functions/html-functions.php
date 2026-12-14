@@ -190,15 +190,22 @@ function smliser_render_input_field( array $args = [] ) : void {
 
 		case 'checkbox':
 		case 'radio':
-			printf(
-				'<input type="%1$s" name="%2$s" id="%3$s" value="%4$s" %5$s%6$s>',
-				escAttr( $type ),
-				escAttr( $input['name'] ),
-				escAttr( $id ),
-				escAttr( $input['value'] ),
-				checked( $input['value'], true, false ),
-				$attr_str
-			);
+			// printf(
+			// 	'<input type="%1$s" name="%2$s" id="%3$s" value="%4$s" %5$s%6$s>',
+			// 	escAttr( $type ),
+			// 	escAttr( $input['name'] ),
+			// 	escAttr( $id ),
+			// 	escAttr( $input['value'] ),
+			// 	checked( $input['value'], true, false ),
+			// 	$attr_str
+			// );
+
+			smliser_render_toggle_switch([
+				'id'	=> $input['name'],
+				'name'	=> $input['name'],
+				'value'	=> $input['value']
+
+			]);
 			break;
 
 		case 'password':

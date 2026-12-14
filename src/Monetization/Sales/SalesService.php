@@ -433,6 +433,10 @@ class SalesService {
 			return $this->fulfill( $purchase, PurchaseEvent::PAID, $result->reference, $result->subscription_reference, $event_id );
 		}
 
+		if ( PaymentResult::NONE === $result->status ) {
+			return $purchase; // Leave it as it is.
+		}
+
 		if ( ! $purchase->is_open() ) {
 			return $purchase;
 		}

@@ -260,7 +260,7 @@ class HttpErrorHandler extends AbstractErrorHandler {
 
 		// Prevent json data corruption.
 		\ob_clean();
-		return json_encode( $this->buildJsonPayload(), $flags );
+		return (string) json_encode( $this->buildJsonPayload(), $flags );
 	}
 
 	/*

@@ -105,7 +105,7 @@ class CheckoutActions {
 			'start_url'     => $this->urlmanager->url( sprintf( '%s/%d/start', SalesUrls::CHECKOUT_PATH, $tier->get_id() ) )->url(),
 			'claim_url'     => $this->urlmanager->url( sprintf( '%s/%d/claim', SalesUrls::CHECKOUT_PATH, $tier->get_id() ) )->url(),
 			'login_url'     => $this->urlmanager->login_url()->add_query_param( 'redirect_url', \smliser_get_current_url()->url() )->url(),
-			'signup_url'    => $this->urlmanager->login_url( 'signup' )->url(),
+			'signup_url'    => $this->urlmanager->login_url( 'signup' )->add_query_param( 'redirect_url', \smliser_get_current_url()->url() )->url(),
 		] )
 			->set_title( sprintf( /* translators: %s: app name. */ smliser__( 'Buy %s' ), $app->get_name() ) );
 	}

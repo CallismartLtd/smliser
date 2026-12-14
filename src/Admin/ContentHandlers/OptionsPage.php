@@ -140,18 +140,29 @@ class OptionsPage implements AdminPageInterface {
 		$settings     = [];
 
 		foreach ( $schema as $key => $data ) {
-			$settings[] = [
+			$type	= $data['type'] ?? 'text';
+			$config	= [
 				'label' => $data['label'] ?? '',
 				'help'  => $data['description'] ?? '',
 				'input' => [
-					'type'  => $data['type'] ?? 'text',
+					'type'  => $type,
 					'name'  => $key,
 					'value' => MonetizationRegistry::get_option( $id, $key ) ?? $data['default'] ?? '',
 					'attr'	=> [
-						'autocomplete'	=> $key
+						'autocomplete'	=> $key,
 					]
 				]
 			];
+
+			if ( 'select' === $type ) {
+				$config['input']['options'] = $data['options'];
+			}
+
+			if ( ! empty( $data['required'] ) ) {
+				$config['input']['attr']['required']	= true;
+			}
+
+			$settings[] = $config;
 		}
 
 		$page_handler = $this;

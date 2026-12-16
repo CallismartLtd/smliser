@@ -17,6 +17,7 @@ use SmartLicenseServer\Core\SiteFavicon;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\SlotManager;
 use Throwable;
 
@@ -54,7 +55,8 @@ final class ThemeRenderer {
 		private AssetsManager $assets,
 		private FileSystem $fs,
 		private ?SiteFavicon $favicon = null,
-		private ?SlotManager $slots = null
+		private ?SlotManager $slots = null,
+		private ?Settings $settings = null
 	) {}
 
 	/**
@@ -73,6 +75,10 @@ final class ThemeRenderer {
 			$html = $this->render_with( $this->themes->chain( $theme ), $view, $request );
 		} catch ( Throwable $e ) {
 			if ( ThemeManager::DEFAULT_SLUG === $theme->slug ) {
+				throw $e;
+			}
+
+			if ( null !== $this->settings && 'development' === $this->settings->get( Settings::ENVIRONMENT_MODE, 'production' ) ) {
 				throw $e;
 			}
 

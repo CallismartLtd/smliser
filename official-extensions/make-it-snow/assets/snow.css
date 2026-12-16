@@ -1,0 +1,31 @@
+.make-it-snow {
+	position: fixed;
+	z-index: 20;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.make-it-snowflake {
+	position: absolute;
+	top: -2rem;
+	width: var(--snow-size);
+	height: var(--snow-size);
+	border-radius: 50%;
+	background: rgb(255 255 255 / 85%);
+	box-shadow: 0 0 0.35rem rgb(255 255 255 / 70%);
+	animation: make-it-snow-fall var(--snow-duration) linear forwards;
+}
+
+@keyframes make-it-snow-fall {
+	to {
+		transform: translate3d(var(--snow-drift), 110vh, 0) rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.make-it-snowflake {
+		animation: none;
+		opacity: 0;
+	}
+}

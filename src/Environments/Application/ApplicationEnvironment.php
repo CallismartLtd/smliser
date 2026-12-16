@@ -155,7 +155,7 @@ class ApplicationEnvironment extends Environment {
 		);
 		$this->container->singleton(
 			ThemeManager::class,
-			fn () : ThemeManager => ThemeManager::from_runtime( $fs )
+			fn ( Container $c ) : ThemeManager => ThemeManager::from_runtime( $fs, $c->get( Settings::class ) )
 		);
 		$this->container->singleton(
 			ExtensionManager::class,
@@ -352,7 +352,7 @@ class ApplicationEnvironment extends Environment {
 		 * Extensions come last, so they boot after the core routes, registries
 		 * and theme services exist. They load only in the normal boot mode.
 		 */
-		$this->bootManager->add( new ExtensionBootstrapper( $this->bootModeResolver ) );
+		$this->bootManager->add( new ExtensionBootstrapper( $this->bootModeResolver, $this->container->get( Settings::class ) ) );
 
 		$this->bootManager->registerAll();
 	}

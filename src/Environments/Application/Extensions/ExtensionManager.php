@@ -26,7 +26,8 @@ use SmartLicenseServer\FileSystem\FileSystem;
  *    those. Scanning the folder is for the admin's list of installed
  *    extensions (installed()), never for a request.
  *  - An extension that cannot be used never stops the app. resolve() leaves
- *    it out, with the reason, and the rest still load.
+ *    it out, with the reason, and the rest still load. A missing extension is
+ *    removed from the enabled list because it cannot become loadable again.
  *  - Extensions load in dependency order, then in the order they were
  *    enabled.
  *
@@ -105,8 +106,8 @@ final class ExtensionManager implements ModuleManager {
 	/**
 	 * The enabled extensions that can load, in the order they load, and the ones that cannot.
 	 *
-	 * An enabled extension is left out (skipped) when it is not installed or
-	 * invalid, needs a newer app version, shares a namespace with an
+	 * An enabled extension is left out (skipped) when it is invalid, needs a
+	 * newer app version, shares a namespace with an
 	 * extension that comes first in the enabled list, depends on an extension
 	 * that is not enabled or was left out, or is part of a dependency cycle.
 	 *
@@ -115,7 +116,20 @@ final class ExtensionManager implements ModuleManager {
 	 *                                                                  left-out slug was left out.
 	 */
 	public function resolve() : array {
-		return $this->resolve_slugs( $this->enabled_slugs() );
+		$enabled = $this->enabled_slugs();
+		$missing = array_values( array_filter( $enabled, fn ( string $slug ) : bool => ! $this->is_installed( $slug ) ) );
+
+		if ( [] !== $missing ) {
+			$enabled = array_values( array_diff( $enabled, $missing ) );
+
+			try {
+				$this->write_enabled( $enabled );
+			} catch ( ExtensionException $e ) {
+				\smliser_log_error( sprintf( '[Extension] Could not remove missing extensions from the enabled list: %s', $e->getMessage() ) );
+			}
+		}
+
+		return $this->resolve_slugs( $enabled );
 	}
 
 	/**

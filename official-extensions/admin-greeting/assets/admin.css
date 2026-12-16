@@ -1,0 +1,36 @@
+.admin-greeting-menu {
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(circle at 15% 20%, rgb(255 255 255 / 28%) 0 0.18rem, transparent 0.22rem),
+		radial-gradient(circle at 75% 65%, rgb(255 255 255 / 22%) 0 0.14rem, transparent 0.18rem),
+		linear-gradient(120deg, rgb(99 102 241 / 18%), rgb(14 165 233 / 18%));
+	background-size: 4rem 4rem, 5rem 5rem, 100% 100%;
+}
+
+.admin-greeting-menu::after {
+	position: absolute;
+	inset: -80% -20%;
+	content: '';
+	background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 18%) 50%, transparent 60%);
+	transform: translateX(-60%) rotate(12deg);
+	animation: admin-greeting-sheen 8s ease-in-out infinite;
+	pointer-events: none;
+}
+
+@keyframes admin-greeting-sheen {
+	0%,
+	55% {
+		transform: translateX(-60%) rotate(12deg);
+	}
+
+	100% {
+		transform: translateX(60%) rotate(12deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.admin-greeting-menu::after {
+		animation: none;
+	}
+}

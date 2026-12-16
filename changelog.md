@@ -12,8 +12,25 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ## [Unreleased]
 
+### Changed
+
+- The official extensions formerly named `example-greeter`, its add-on,
+  `example-notes` and `example-markdown` are now named Admin Greeting,
+  Make it Snow, Hello Dolly and Markdown.
+- The Make it Snow extension now adds a reduced-motion-aware snow effect to
+  themed frontend pages; the Admin Greeting extension has animated dashboard
+  greeting backgrounds.
+
 ### Added
 
+- The official Admin Greeting extension adds a localized, time-aware greeting
+  for the current user to the admin dashboard's top menu.
+- The official Hello Dolly extension adds rotating quotes to the admin and
+  client dashboard top menus, with the admin rotation fed by its protected
+  JSON endpoint.
+- Stripe and PayPal payment extensions support hosted checkout,
+  recurring billing, server-side payment verification, subscription
+  cancellation and signed payment webhooks.
 - Administrators can set a default reply-to address for outgoing email; otherwise replies go to the sender.
 - Extensions can contribute content to named page slots as those locations are introduced.
 - Pricing tiers are no longer tied to one payment provider. A tier holds the license it issues (term, sites, features) and its prices, one per currency; its checkout page lists every way to pay the seller offers, and the buyer chooses a provider and a currency.
@@ -37,6 +54,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Fixed
 
+- Missing enabled extensions are removed from the enabled list, missing active
+  themes reset to the default theme, and module failures are rethrown when the
+  environment mode is Development.
 - The admin queue monitor now paginates queued and completed jobs, so older records beyond the first 25 can be reviewed.
 - Administrators can choose how many days of completed jobs to keep when manually purging the queue.
 - Tier features entered on separate lines are saved as separate features.
@@ -80,13 +100,13 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 ### Added
 
 - **Install shell completion and track interactive commands.** Run `smliser completion install` to install completion for the detected bash, zsh or fish shell for the current user. In the interactive console, the terminal title shows the command and subcommand while they run.
-- **Sell through payment platforms with an extension.** An extension can now add a payment provider with a hosted checkout and webhooks. Each tier it sells gets a buy link (`/checkout/<tier>`) that sends the buyer to the provider's payment page, and the provider's webhooks (`POST /smliser/v1/monetization/webhooks/<provider>`) report purchases, renewals, refunds and cancellations. The server issues the license, extends it, revokes it after a refund or lets it run out after a cancellation, once per sale even when a notification arrives twice. Extensions can react to each change. A working example, `sample-extensions/example-pay`, shows how.
+- **Sell through payment platforms with an extension.** An extension can now add a payment provider with a hosted checkout and webhooks. Each tier it sells gets a buy link (`/checkout/<tier>`) that sends the buyer to the provider's payment page, and the provider's webhooks (`POST /smliser/v1/monetization/webhooks/<provider>`) report purchases, renewals, refunds and cancellations. The server issues the license, extends it, revokes it after a refund or lets it run out after a cancellation, once per sale even when a notification arrives twice. Extensions can react to each change. A working example, `official-extensions/example-pay`, shows how.
 - **Guides for extension and theme authors.** `docs/monetization.md`, `docs/extensions.md` and `docs/themes.md` explain how selling works, how to write a payment provider or an extension, and how to build a site theme. They are not part of the release download.
 - **Sell your apps from the client dashboard.** Apps > Monetization lists your apps and whether each is for sale. For each app you can add, edit and delete pricing tiers (term, sites per license, features), choose the payment provider the site administrator set up to sell each tier, and start or stop selling. Stopping a sale never stops the licenses already sold. The app page links to it as "Manage pricing".
 - **Manage your apps' licenses from the client dashboard.** App licenses now lets you issue a license by hand (a reviewer, a partner or a replacement), edit its licensee, site limit, dates and features, revoke it for good and delete it. What you see follows your role: a License Manager issues, edits and revokes but cannot delete; organization Viewers and Analysts only look.
-- **Extensions can ship Composer libraries without conflicts.** An extension keeps its libraries in `vendor/` (built by Composer) with a `composer.json`, and the app loads them. Each library loads once: the app's copy when the app ships it, otherwise the copy of the first extension that loads it, and only when its version fits what every extension asks for. An extension whose libraries cannot load beside the app's or the enabled extensions' is refused when it is installed, updated or enabled, with a message naming the library and the versions, not with a fatal error on a later page. An enabled extension whose libraries stop fitting (for example after an app update) shows as "Not loading", with the reason, in Admin → Modules and in the system health report. See "Libraries" in `docs/extensions.md` and the new `sample-extensions/example-markdown`.
+- **Extensions can ship Composer libraries without conflicts.** An extension keeps its libraries in `vendor/` (built by Composer) with a `composer.json`, and the app loads them. Each library loads once: the app's copy when the app ships it, otherwise the copy of the first extension that loads it, and only when its version fits what every extension asks for. An extension whose libraries cannot load beside the app's or the enabled extensions' is refused when it is installed, updated or enabled, with a message naming the library and the versions, not with a fatal error on a later page. An enabled extension whose libraries stop fitting (for example after an app update) shows as "Not loading", with the reason, in Admin → Modules and in the system health report. See "Libraries" in `docs/extensions.md` and the new `official-extensions/markdown`.
 - **Extension lifecycle hooks.** An extension can now run code once when it is enabled (before, to refuse it, and after, to set itself up), once after it is disabled, and once when it is removed, before its files are deleted, to drop its tables and delete its settings. If an extension refuses or fails to set itself up, it stays disabled and the admin sees why. If its uninstall step fails, nothing is removed, so the admin can try again. The hooks run from Admin → Modules and from `smliser extension enable|disable|remove`. Extensions without hooks behave as before. See "Lifecycle hooks" in `docs/extensions.md`.
-- **Extensions can own database tables.** An extension registers its table definitions with the app's schema registry, creates them when it is enabled and drops them when it is removed. Its tables work on every database the app supports, and the system health report checks them like the app's own. Core tables cannot be claimed, created or dropped by an extension. `docs/extensions.md` recommends that every extension query its tables through the app's query builder, never with hand-written SQL. See the new `sample-extensions/example-notes`.
+- **Extensions can own database tables.** An extension registers its table definitions with the app's schema registry, creates them when it is enabled and drops them when it is removed. Its tables work on every database the app supports, and the system health report checks them like the app's own. Core tables cannot be claimed, created or dropped by an extension. `docs/extensions.md` recommends that every extension query its tables through the app's query builder, never with hand-written SQL.
 - **Platform roles for the admin dashboard.** Besides the system administrator, three built-in roles now open the admin dashboard, each only to its own areas:
   - **Security Administrator**: the Accounts area (users, service accounts, owners, organizations, roles).
   - **Repository Administrator** (new): every owner's apps, their monetization and licenses, purchase reviews and broadcasts.

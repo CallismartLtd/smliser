@@ -68,6 +68,7 @@ final class AdminAreas {
 		'repository-browser/file'    => 'admin.repository',
 		'app-health'                 => 'admin.repository',
 		'proxy-asset'                => 'admin.repository',
+		'hello-dolly-quotes'         => 'admin.access',
 
 		// Monetization and pricing of an app.
 		'toggle-monetization-status' => 'admin.repository',

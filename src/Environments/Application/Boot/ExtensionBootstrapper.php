@@ -20,6 +20,7 @@ use SmartLicenseServer\Environments\Application\Extensions\ExtensionInterface;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionLibraries;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionVendor;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionManager;
+use SmartLicenseServer\SettingsAPI\Settings;
 
 /**
  * Class ExtensionBootstrapper
@@ -47,8 +48,8 @@ use SmartLicenseServer\Environments\Application\Extensions\ExtensionManager;
  * extension could run against a schema that is mid-upgrade.
  *
  * An extension that throws, or whose dependency failed, is left out for the
- * request and logged; the rest still load. Nothing is written back to the
- * enabled list.
+ * request and logged; the rest still load. Missing extensions are removed
+ * from the enabled list by ExtensionManager.
  *
  * @package SmartLicenseServer\Environments\Application\Boot
  * @since 0.2.0
@@ -81,7 +82,10 @@ final class ExtensionBootstrapper implements BootstrapperInterface {
 	 *
 	 * @param BootModeResolver $resolver The request's boot mode resolver.
 	 */
-	public function __construct( private readonly BootModeResolver $resolver ) {}
+	public function __construct(
+		private readonly BootModeResolver $resolver,
+		private readonly ?Settings $settings = null
+	) {}
 
 	/**
 	 * {@inheritdoc}
@@ -135,6 +139,10 @@ final class ExtensionBootstrapper implements BootstrapperInterface {
 				$this->failed[ $extension->slug ] = true;
 				$this->remove_new_class_loaders( $loaders );
 
+				if ( $this->is_development() ) {
+					throw $e;
+				}
+
 				\smliser_log_error( sprintf( '[Extension] "%s" failed to register: %s', $extension->slug, $e->getMessage() ) );
 			}
 		}
@@ -163,6 +171,10 @@ final class ExtensionBootstrapper implements BootstrapperInterface {
 				$this->failed[ $slug ] = true;
 				$this->remove_new_class_loaders( $loaders );
 
+				if ( $this->is_development() ) {
+					throw $e;
+				}
+
 				\smliser_log_error( sprintf( '[Extension] "%s" failed to boot: %s', $slug, $e->getMessage() ) );
 			}
 		}
@@ -183,6 +195,10 @@ final class ExtensionBootstrapper implements BootstrapperInterface {
 		try {
 			$map = $libraries->map( $extensions );
 		} catch ( \Throwable $e ) {
+			if ( $this->is_development() ) {
+				throw $e;
+			}
+
 			\smliser_log_error( sprintf( '[Extension] The extensions\' libraries could not be resolved: %s', $e->getMessage() ) );
 			return;
 		}
@@ -204,8 +220,22 @@ final class ExtensionBootstrapper implements BootstrapperInterface {
 
 			Autoloader::require_files( $map->files );
 		} catch ( \Throwable $e ) {
+			if ( $this->is_development() ) {
+				throw $e;
+			}
+
 			\smliser_log_error( sprintf( '[Extension] The extensions\' libraries could not be loaded: %s', $e->getMessage() ) );
 		}
+	}
+
+	/**
+	 * Whether module failures should be surfaced to the developer.
+	 *
+	 * @return bool
+	 */
+	private function is_development() : bool {
+		return null !== $this->settings
+			&& 'development' === $this->settings->get( Settings::ENVIRONMENT_MODE, 'production' );
 	}
 
 	/**

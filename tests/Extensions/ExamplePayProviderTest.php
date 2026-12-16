@@ -22,7 +22,7 @@ use SmartLicenseServer\Monetization\Sales\PaymentRequest;
 use SmartLicenseServer\Monetization\Sales\PaymentStep;
 use SmartLicenseServer\Monetization\Sales\SalesUrls;
 
-require_once __DIR__ . '/../../sample-extensions/example-pay/src/ExamplePayProvider.php';
+require_once __DIR__ . '/../../official-extensions/example-pay/src/ExamplePayProvider.php';
 
 final class ExamplePayProviderTest extends TestCase {
 
@@ -46,7 +46,7 @@ final class ExamplePayProviderTest extends TestCase {
 
 	public function test_its_icon_is_a_published_asset() : void {
 		$this->assertSame( 'https://example.test/extensions/example-pay/icon.svg?version=1.1.0', $this->provider()->get_icon()?->url() );
-		$this->assertFileExists( dirname( __DIR__, 2 ) . '/sample-extensions/example-pay/assets/icon.svg' );
+		$this->assertFileExists( dirname( __DIR__, 2 ) . '/official-extensions/example-pay/assets/icon.svg' );
 		$this->assertNotSame( '', $this->provider()->get_description() );
 	}
 

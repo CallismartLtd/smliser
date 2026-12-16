@@ -32,7 +32,7 @@ use SmartLicenseServer\SettingsAPI\Providers\SettingsStorageInterface;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmliserFlutterwave\FlutterwaveProvider;
 
-require_once __DIR__ . '/../../sample-extensions/flutterwave/src/FlutterwaveProvider.php';
+require_once __DIR__ . '/../../official-extensions/flutterwave/src/FlutterwaveProvider.php';
 
 #[RunTestsInSeparateProcesses]
 final class FlutterwaveProviderTest extends TestCase {
@@ -156,7 +156,7 @@ final class FlutterwaveProviderTest extends TestCase {
 		$provider = $this->provider();
 
 		$this->assertSame( 'https://example.test/extensions/flutterwave/icon.svg?version=2.1.0', $provider->get_icon()?->url() );
-		$this->assertFileExists( dirname( __DIR__, 2 ) . '/sample-extensions/flutterwave/assets/icon.svg' );
+		$this->assertFileExists( dirname( __DIR__, 2 ) . '/official-extensions/flutterwave/assets/icon.svg' );
 		$this->assertNotSame( '', $provider->get_description() );
 	}
 

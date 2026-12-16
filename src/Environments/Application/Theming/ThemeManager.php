@@ -12,6 +12,7 @@ namespace SmartLicenseServer\Environments\Application\Theming;
 
 use SmartLicenseServer\Environments\Application\Modules\ModuleManager;
 use SmartLicenseServer\FileSystem\FileSystem;
+use SmartLicenseServer\SettingsAPI\Settings;
 
 /**
  * Finds the themes of this installation and the one that renders pages.
@@ -29,7 +30,7 @@ use SmartLicenseServer\FileSystem\FileSystem;
  *    pages render while the database is down.
  *  - A theme is a chain: the theme, its parent if it has one, then the
  *    default theme. A template or asset is taken from the first theme in
- *    the chain that has it.
+ *    the chain that has it. A missing active theme is reset to the default.
  *
  * Installing, updating and removing themes is ThemeInstaller's job; this
  * class finds them and records which one is active.
@@ -62,7 +63,8 @@ final class ThemeManager implements ModuleManager {
 		private string $default_dir,
 		private string $installed_dir,
 		private string $active_file,
-		private string $app_version
+		private string $app_version,
+		private ?Settings $settings = null
 	) {
 		$this->default_dir   = rtrim( $default_dir, '/\\' );
 		$this->installed_dir = rtrim( $installed_dir, '/\\' );
@@ -74,13 +76,14 @@ final class ThemeManager implements ModuleManager {
 	 * @param FileSystem $fs
 	 * @return self
 	 */
-	public static function from_runtime( FileSystem $fs ) : self {
+	public static function from_runtime( FileSystem $fs, ?Settings $settings = null ) : self {
 		return new self(
 			$fs,
 			rtrim( \SMLISER_RUNTIME_DIR, '/\\' ) . '/themes/' . self::DEFAULT_SLUG,
 			rtrim( \SMLISER_STORAGE_DIR, '/\\' ) . '/themes',
 			rtrim( \SMLISER_STORAGE_DIR, '/\\' ) . '/theme.json',
-			\SMLISER_VER
+			\SMLISER_VER,
+			$settings
 		);
 	}
 
@@ -168,6 +171,18 @@ final class ThemeManager implements ModuleManager {
 
 			return $theme;
 		} catch ( ThemeException $e ) {
+			if ( ! $this->is_installed( $slug ) ) {
+				$this->forget( $slug );
+
+				if ( $this->fs->is_file( $this->active_file ) && ! $this->fs->delete( $this->active_file ) ) {
+					\smliser_log_error( sprintf( '[Theme] Could not remove the missing active theme record %s.', $this->active_file ) );
+				}
+			}
+
+			if ( $this->is_development() ) {
+				throw $e;
+			}
+
 			\smliser_log_error( sprintf( '[Theme] Using the default theme: %s', $e->getMessage() ) );
 
 			return $this->default_theme();
@@ -344,5 +359,15 @@ final class ThemeManager implements ModuleManager {
 	 */
 	public function active_file() : string {
 		return $this->active_file;
+	}
+
+	/**
+	 * Whether module failures should be surfaced to the developer.
+	 *
+	 * @return bool
+	 */
+	private function is_development() : bool {
+		return null !== $this->settings
+			&& 'development' === $this->settings->get( Settings::ENVIRONMENT_MODE, 'production' );
 	}
 }

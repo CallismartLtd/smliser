@@ -222,7 +222,7 @@ final class FlutterwaveProvider implements PaymentWebhookInterface, Subscription
 
 		if ( $response instanceof Exception ) {
 			// No transaction yet for this reference: the buyer has not paid.
-			return 400 === ( $response->get_error_data()['status'] ?? 0 ) ? PaymentResult::pending() : $response;
+			return 400 === ( $response->get_error_data()['status'] ?? 0 ) ? PaymentResult::none() : $response;
 		}
 
 		$transaction = is_array( $response['data'] ?? null ) ? $response['data'] : [];

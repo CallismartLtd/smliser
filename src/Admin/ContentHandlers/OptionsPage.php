@@ -72,9 +72,31 @@ class OptionsPage implements AdminPageInterface {
 	 * General settings page.
 	 */
 	public function general_settings( Request $request ) : void {
-		$page_handler = $this;
-		$urlmanager   = $this->urlmanager;
-		$vars         = compact( 'request', 'urlmanager', 'page_handler' );
+		$page_handler    = $this;
+		$urlmanager      = $this->urlmanager;
+		$user            = $this->guard->get_principal()?->get_actor();
+		$theme           = 'auto';
+		$preferences_url = $this->urlmanager->client_dashboard_url( 'json/preferences' )->url();
+
+		if ( $user instanceof User ) {
+			try {
+				$saved = (string) UserSettings::for( $user )->get( UserSettings::DASHBOARD_THEME_NAME, 'auto' );
+				$theme = in_array( $saved, [ 'auto', 'light', 'dark' ], true ) ? $saved : 'auto';
+			} catch ( \Throwable ) {
+				$theme = 'auto';
+			}
+		}
+
+		$themes = [
+			'auto'  => smliser_x( 'System', 'color scheme' ),
+			'light' => smliser_x( 'Light', 'color scheme' ),
+			'dark'  => smliser_x( 'Dark', 'color scheme' ),
+		];
+
+		// The theme choice saves as soon as it is picked.
+		$this->assets_manager->set_script_category( 'dashboard-settings', AssetsManager::CATEGORY_ADMIN_DASHBOARD );
+
+		$vars = compact( 'request', 'urlmanager', 'page_handler', 'theme', 'themes', 'preferences_url' );
 		$this->locator->render( 'admin.contents.options.index', $vars );
 	}
 

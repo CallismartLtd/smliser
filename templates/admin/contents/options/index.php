@@ -31,6 +31,8 @@ $menu_args['breadcrumbs'] = [ [ 'label' => $menu_args['breadcrumbs'][0]['label']
 		</div>
 	</div>
 
+	<?php $this->render( 'admin.contents.options.theme', [ 'theme' => $theme, 'themes' => $themes, 'preferences_url' => $preferences_url ] ); ?>
+
 	<form action="" class="smliser-options-form smliser-settings-form" data-slug="general-settings-save">
 		<span class="smliser-spinner"></span>
 

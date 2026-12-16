@@ -71,7 +71,7 @@ $date = static fn ( ?DateTimeImmutable $at ) : string => smliser_format_date( $a
 	<dl class="purchase-summary">
 		<?php if ( 'checkout' === $view ) : ?>
 			<dt><?php smliser_esc_html_e( 'Price' ); ?></dt>
-			<dd>
+			<dd data-smliser-checkout-price>
 				<?php if ( $free ) : ?>
 					<?php smliser_esc_html_e( 'Free' ); ?>
 				<?php elseif ( [] !== $tier['prices'] ) : ?>
@@ -180,7 +180,7 @@ $date = static fn ( ?DateTimeImmutable $at ) : string => smliser_format_date( $a
 					<?php if ( count( $tier['prices'] ) > 1 ) : ?>
 						<label class="field">
 							<span class="field-label"><?php smliser_esc_html_e( 'Currency' ); ?></span>
-							<select name="currency" required>
+							<select name="currency" required data-prices="<?php echo escAttr( (string) json_encode( array_column( $tier['prices'], 'formatted', 'currency' ) ) ); ?>">
 								<?php foreach ( $tier['prices'] as $price ) : ?>
 									<option value="<?php echo escAttr( $price['currency'] ); ?>"><?php echo escHtml( $price['formatted'] ); ?></option>
 								<?php endforeach; ?>

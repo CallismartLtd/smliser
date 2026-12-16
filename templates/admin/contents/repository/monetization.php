@@ -367,7 +367,12 @@ $render_field = static function ( string $name_prefix, string $id_prefix, string
 						</div>
 						<template data-price-row>
 							<div class="smliser-tier-price-row">
-								<input type="text" data-price="currency" maxlength="3" pattern="[A-Za-z]{3}" placeholder="USD" aria-label="<?php smliser_esc_attr_e( 'Currency' ); ?>">
+								<select data-price="currency" aria-label="<?php smliser_esc_attr_e( 'Currency' ); ?>">
+									<option value=""><?php smliser_esc_html_e( '-- Choose --' ); ?></option>
+									<?php foreach ( \SmartLicenseServer\Monetization\Currencies::options() as $currency_code => $currency_label ) : ?>
+										<option value="<?php echo escAttr( $currency_code ); ?>"><?php echo escHtml( $currency_label ); ?></option>
+									<?php endforeach; ?>
+								</select>
 								<input type="text" data-price="amount" inputmode="decimal" placeholder="49.00" aria-label="<?php smliser_esc_attr_e( 'Amount' ); ?>">
 								<button type="button" class="smliser-btn smliser-btn-secondary smliser-btn-icon" data-remove-price aria-label="<?php smliser_esc_attr_e( 'Remove this price' ); ?>" title="<?php smliser_esc_attr_e( 'Remove this price' ); ?>"><i class="ti ti-x" aria-hidden="true"></i></button>
 							</div>

@@ -14,6 +14,14 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Changed
 
+- The admin dashboard's theme toggle moved from the top bar to Settings >
+  General settings, where System, Light and Dark are chosen and saved
+  immediately.
+- The checkout filters payment methods by the currency the buyer chooses and
+  shows that currency's price; currencies no payment method charges are
+  disabled.
+- The tier editor's price currency field is now a dropdown of ISO 4217
+  currencies instead of a free-text code field.
 - The official extensions formerly named `example-greeter`, its add-on,
   `example-notes` and `example-markdown` are now named Admin Greeting,
   Make it Snow, Hello Dolly and Markdown.

@@ -14,7 +14,6 @@
 		var menuToggle          = document.querySelector( '#dashboard-menu-toggle' );
 		var mobileMenuToggle    = document.querySelector( '#dashboard-mobile-menu-toggle' );
 		var overlay             = document.querySelector( '#dashboard-overlay' );
-		var themeToggle         = document.querySelector( '#dashboard-theme-toggle' );
 		var leftMenu            = document.querySelector( '#dashboard-left-menu' );
 		var logoutLink			= document.querySelector( 'a.smliser-logout-link-btn' );
 
@@ -82,10 +81,6 @@
 				setMobileMenu( false, true );
 			}
 		} );
-
-		if ( themeToggle ) {
-			themeToggle.addEventListener( 'click', toggleTheme );
-		}
 
 		if ( leftMenu ) {
 			leftMenu.addEventListener( 'click', function ( event ) {
@@ -180,39 +175,6 @@
 			window.localStorage.setItem( smliser_var.sidebar_state_key, isCollapsed ? '1' : '0' );
 		} catch ( error ) {
 			// Storage unavailable (private mode, disabled, etc). Ignore.
-		}
-	}
-
-	/**
-	 * Toggle between light and dark theme and persist the choice, in this
-	 * browser and in the user's account, the same as the client dashboard's
-	 * Settings > Theme (window.smliserPreferences, assets/js/i18n.js).
-	 */
-	function toggleTheme() {
-		var root         = document.documentElement;
-		var currentTheme = root.getAttribute( 'data-theme' );
-
-		if ( 'dark' !== currentTheme && 'light' !== currentTheme ) {
-			// Following the system: start from what is shown.
-			currentTheme = window.matchMedia && window.matchMedia( '(prefers-color-scheme: dark)' ).matches ? 'dark' : 'light';
-		}
-
-		var nextTheme = 'dark' === currentTheme ? 'light' : 'dark';
-
-		if ( window.smliserPreferences ) {
-			window.smliserPreferences.setTheme( nextTheme ).catch( function ( error ) {
-				// Shown and kept in this browser; the account was not updated.
-				window.console && window.console.warn( error.message );
-			} );
-			return;
-		}
-
-		root.setAttribute( 'data-theme', nextTheme );
-
-		try {
-			window.localStorage.setItem( smliser_var.theme_storage_key, nextTheme );
-		} catch ( error ) {
-			// Storage unavailable. Ignore.
 		}
 	}
 

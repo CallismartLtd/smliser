@@ -114,7 +114,7 @@ if ( 'failed' === $request->query( 'section' ) ) {
                         type="button"
                         class="smliser-btn smliser-btn-glass"
                         data-bg-action="queue/purge"
-                        data-days="7"
+                        data-days="<?php echo escAttr( (string) $log_rentention ); ?>"
                         data-prompt-title="<?php smliser_esc_attr_e( 'Purge completed' ); ?>"
                         data-prompt-label="<?php smliser_esc_attr_e( 'Days' ); ?>"
                         data-prompt-confirm="<?php smliser_esc_attr_e( 'Purge completed' ); ?>"
@@ -125,6 +125,8 @@ if ( 'failed' === $request->query( 'section' ) ) {
                         class="smliser-btn smliser-btn-glass"
                         data-bg-action="queue/purge-failed"
                         data-days="<?php echo escAttr( (string) $log_rentention ); ?>"
+                        data-prompt-title="<?php smliser_esc_attr_e( 'Purge failed records' ); ?>"
+                        data-prompt-label="<?php smliser_esc_attr_e( 'Days' ); ?>"
                         data-confirm="<?php echo escAttr( sprintf( smliser__( 'Delete failed job records older than %d days? They are the audit trail of past failures.' ), $log_rentention ) ); ?>"
                     ><i class="ti ti-trash"></i> <?php smliser_esc_html_e( 'Purge failed records' ); ?></button>
                 <?php endif; ?>            

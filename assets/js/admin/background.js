@@ -35,9 +35,10 @@
 	 * @return {Promise<void>}
 	 */
 	async function runAction( button ) {
-		const body = new FormData();
+		const body			= new FormData();
+		const isQueuePurge	= 'queue/purge' === button.dataset.bgAction || 'queue/purge-failed' === button.dataset.bgAction;
 
-		if ( 'queue/purge' === button.dataset.bgAction ) {
+		if ( isQueuePurge ) {
 			const days = await SmliserModal.prompt( {
 				title: button.dataset.promptTitle,
 				message: button.dataset.promptLabel,
@@ -67,7 +68,7 @@
 			body.set( 'task_id', button.dataset.taskId );
 		}
 
-		if ( button.dataset.days && 'queue/purge' !== button.dataset.bgAction ) {
+		if ( ! isQueuePurge ) {
 			body.set( 'days', button.dataset.days );
 		}
 

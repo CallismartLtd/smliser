@@ -20,6 +20,7 @@ abstract class AbstractDashboardRegistry {
 	 *
 	 * @var array<string, array{
 	 *     title: string,
+	 *     title_callback: ?callable():string,
 	 *     slug: string,
 	 *     handler: DashboardPageInterface,
 	 *     icon: string,
@@ -815,7 +816,7 @@ abstract class AbstractDashboardRegistry {
 	 *
 	 * @param string $key Unique item identifier.
 	 * @param array{
-	 *     title?: string,
+	 *     title?: string|callable():string,
 	 *     icon?: string,
 	 *     icons?: array<int, array{ class: string, attributes?: array<string,string> }>,
 	 *     type?: 'button'|'link',
@@ -854,6 +855,13 @@ abstract class AbstractDashboardRegistry {
 			);
 		}
 
+		if ( isset( $data['title'] ) && ! is_string( $data['title'] ) && ! is_callable( $data['title'] ) ) {
+			throw new EnvironmentBootstrapException(
+				'topmenu_error',
+				sprintf( 'Top menu "%s" title must be a string or callable.', $key )
+			);
+		}
+
 		if ( ! isset( $data['visibility'] ) || ( ! is_bool( $data['visibility'] ) && ! is_callable( $data['visibility'] ) ) ) {
 			throw new EnvironmentBootstrapException(
 				'topmenu_error',
@@ -889,7 +897,8 @@ abstract class AbstractDashboardRegistry {
 		}
 
 		$item = [
-			'title'      => isset( $data['title'] ) ? (string) $data['title'] : '',
+			'title'      => isset( $data['title'] ) && is_string( $data['title'] ) ? $data['title'] : '',
+			'title_callback' => isset( $data['title'] ) && is_callable( $data['title'] ) ? $data['title'] : null,
 			'icon'       => isset( $data['icon'] ) ? (string) $data['icon'] : '',
 			'icons'      => $this->normalize_top_menu_icons( $data['icons'] ?? [], $key ),
 			'type'       => $type,
@@ -909,7 +918,15 @@ abstract class AbstractDashboardRegistry {
 	 */
 	public function get_top_menus() : array {
 		$this->boot();
-		return $this->top_menu;
+		$menus = $this->top_menu;
+
+		foreach ( $menus as &$menu ) {
+			if ( is_callable( $menu['title_callback'] ?? null ) ) {
+				$menu['title'] = (string) call_user_func( $menu['title_callback'] );
+			}
+		}
+
+		return $menus;
 	}
 
 	/**

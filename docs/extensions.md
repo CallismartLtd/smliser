@@ -17,10 +17,10 @@ only ones you trust.
 - [Publish on a marketplace](#publish-on-a-marketplace)
 - [Rules](#rules)
 
-Working examples are in [`sample-extensions/`](../sample-extensions):
-`example-greeter` (a route), `example-greeter-addon` (a dependency),
-`example-pay` (a payment provider), `example-markdown` (Composer
-libraries) and `example-notes` (lifecycle hooks and a table of its own).
+Official extensions and demonstrations are in [`official-extensions/`](../official-extensions):
+`admin-greeting` (a route), `make-it-snow` (frontend assets),
+`example-pay` (a payment provider), `markdown` (Composer
+libraries) and `hello-dolly` (dashboard menus).
 
 ## Layout
 
@@ -122,7 +122,7 @@ that overlaps one the app uses.
 ```
 
 The app's libraries are listed in its `composer.lock`; prefer the versions it
-ships. `sample-extensions/example-markdown` ships one library and shares
+ships. `official-extensions/markdown` ships one library and shares
 another with the app.
 
 ## The entry class
@@ -372,7 +372,7 @@ smliser extension remove acme-invoices
 ```
 
 A package is a ZIP holding one folder named after the slug.
-`sample-extensions/build` writes its `.sha256` checksum; it writes the
+`official-extensions/build` writes its `.sha256` checksum; it writes the
 `.sha256.sig` signature only when given a trusted signing key. Without a
 valid signature, use `--trust-unsigned` only for packages you trust.
 Installing never enables. Installed

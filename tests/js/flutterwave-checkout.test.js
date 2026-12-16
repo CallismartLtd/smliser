@@ -7,7 +7,7 @@ const fs     = require( 'node:fs' );
 const path   = require( 'node:path' );
 const vm     = require( 'node:vm' );
 
-const source = fs.readFileSync( path.join( __dirname, '../../sample-extensions/flutterwave/assets/checkout.js' ), 'utf8' );
+const source = fs.readFileSync( path.join( __dirname, '../../official-extensions/flutterwave/assets/checkout.js' ), 'utf8' );
 
 function load() {
 	const registered = {};

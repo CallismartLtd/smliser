@@ -259,8 +259,8 @@ The container builds it, so its constructor can ask for services
 (`SalesUrls`, `HttpClient`, ...). It never needs routes or controllers of
 its own: the server owns the checkout page, the purchase page, the
 confirmation endpoint and the webhook URL. Two complete examples:
-[`sample-extensions/example-pay`](../sample-extensions/example-pay)
-(redirect) and [`sample-extensions/flutterwave`](../sample-extensions/flutterwave)
+[`official-extensions/example-pay`](../official-extensions/example-pay)
+(redirect) and [`official-extensions/flutterwave`](../official-extensions/flutterwave)
 (widget, subscriptions, webhooks).
 
 ### The contract

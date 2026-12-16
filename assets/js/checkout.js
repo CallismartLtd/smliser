@@ -350,14 +350,23 @@
 			return response;
 		}
 
-		/** Write a message in the scope's message box. */
+		/**
+		 * Write a message in the scope's message box.
+		 *
+		 * @param {HTMLElement} scope
+		 */
 		say( scope, text, state = '' ) {
 			const box = scope.querySelector( '[data-smliser-checkout-message]' );
 
 			if ( box ) {
-				box.textContent   = text;
+				box.textContent = text;
 				box.dataset.state = state;
-				box.hidden        = '' === text;
+				box.hidden = '' === text;
+				box.setAttribute( 'tabindex', '-1' );
+
+				if ( '' !== text ) {
+					box.focus();
+				}
 			}
 		}
 

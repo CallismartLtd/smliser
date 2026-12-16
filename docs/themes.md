@@ -45,7 +45,7 @@ acme/                     The folder name is the slug.
     frames/<name>.php     Wrappers around a group of pages (the client dashboard).
     partials/<name>.php   Pieces included by other templates.
   assets/                 Published at /themes/<slug>/.
-    screenshot.png        Optional (.png, .jpg or .webp): the picture in Admin → Modules → Themes.
+    screenshot.png        Optional preview image; .jpg, .webp and .svg are also supported.
 ```
 
 `theme.json`:
@@ -134,6 +134,22 @@ assets themselves (`View::add_style()`, `add_script()`); `head()` and
 The default theme's `css/theme.css` uses CSS custom properties
 (`--bg`, `--surface`, `--ink`, `--muted`, `--accent`, `--border`, ...) with a
 dark variant; a child theme can restyle most of the site by overriding them.
+
+### Theme card image
+
+The installed theme card in **Admin → Modules → Themes** looks for a preview
+image in the theme's `assets/` directory, in this order:
+
+```text
+screenshot.png
+screenshot.jpg
+screenshot.webp
+screenshot.svg
+```
+
+The first file found is shown and published at
+`/themes/<slug>/screenshot.<ext>`. If none is present, the card uses the
+theme name's initial.
 
 ## Forms and actions
 

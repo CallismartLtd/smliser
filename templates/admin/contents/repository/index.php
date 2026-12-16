@@ -70,6 +70,7 @@ if ( ! $current_url->has_query_param( 'status' ) || ( $current_url->has_query_pa
     <?php
 	$base_url = $urlmanager->admin_repo_url();
 $limit    = (int) $request->get( 'limit', 10 );
+	$search   = (string) $request->get( 'search', '' );
 $status_labels = [
 	AbstractHostedApp::STATUS_ACTIVE    => smliser__( 'Active' ),
 	AbstractHostedApp::STATUS_INACTIVE  => smliser__( 'Inactive' ),
@@ -81,10 +82,9 @@ $status_labels = [
         <header class="smliser-app-overview_panel-head">
             <h2 id="repository-filters-title"><?php smliser_esc_html_e( 'Filters' ); ?></h2>
             <span class="smliser-app-overview_panel-links">
-                <?php if ( AbstractHostedApp::STATUS_ACTIVE !== $status || 10 !== $limit ) : ?>
+                <?php if ( '' !== $search || AbstractHostedApp::STATUS_ACTIVE !== $status || 10 !== $limit ) : ?>
                     <a href="<?php echo escUrl( $type ? $base_url->add_query_param( 'type', $type )->url() : $base_url->url() ); ?>"><?php smliser_esc_html_e( 'Clear filters' ); ?></a>
                 <?php endif; ?>
-                <a href="<?php echo escUrl( $urlmanager->admin_repo_url( 'search' )->url() ); ?>"><?php smliser_esc_html_e( 'Search Repository' ); ?></a>
             </span>
         </header>
         <form class="smliser-log-filters" method="get" action="<?php echo escUrl( $base_url->url() ); ?>">
@@ -94,6 +94,10 @@ $status_labels = [
                 <?php endif; ?>
             <?php endforeach; ?>
             <?php if ( $type ) : ?><input type="hidden" name="type" value="<?php echo escAttr( $type ); ?>"><?php endif; ?>
+            <label class="smliser-log-filters_field smliser-log-filters_field--wide">
+                <span><?php smliser_esc_html_e( 'Search' ); ?></span>
+                <input type="search" name="search" value="<?php echo escAttr( $search ); ?>" placeholder="<?php smliser_esc_attr_e( 'Search apps' ); ?>">
+            </label>
             <label class="smliser-log-filters_field">
                 <span><?php smliser_esc_html_e( 'Status' ); ?></span>
                 <select name="status">
@@ -203,7 +207,7 @@ $status_labels = [
                 </table>
             </form>
 
-            <?php smliser_render_pagination( $pagination ); ?>
+            <?php smliser_render_pagination( $pagination, $current_url->url() ); ?>
         <?php endif; ?>
     </div>
 </div>

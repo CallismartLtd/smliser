@@ -152,7 +152,7 @@ unset( $args['breadcrumbs'][0] ); // Remove the home link.
                     </tbody>
                 </table>
             </form>
-            <?php smliser_render_pagination( $pagination ); ?>
+            <?php smliser_render_pagination( $pagination, $current_url->url() ); ?>
         <?php endif; ?>
     </div>
 </div>

@@ -357,6 +357,23 @@ the URL to the API that asks for one (a payment provider's widget script
 or icon, for example). Don't add a route that reads a file from `assets/`
 and returns it: the published copy is already served without PHP.
 
+### Extension card image
+
+The installed extension card in **Admin → Modules → Extensions** looks for a
+preview image in the extension's `assets/` directory, in this order:
+
+```text
+screenshot.png
+screenshot.jpg
+screenshot.webp
+screenshot.svg
+```
+
+The first file found is shown and published at
+`/extensions/<slug>/screenshot.<ext>`. If none is present, the card uses the
+extension name's initial. This preview convention is separate from icons
+returned by payment providers or other extension APIs.
+
 ## Install, enable, update
 
 From **Admin → Modules → Extensions**, or the console:

@@ -59,6 +59,7 @@ class RepositoryPage implements AdminPageInterface {
 	 * @param Request $request
 	 */
 	public function dashboard( Request $request ) : void {
+		$search = trim( (string) $request->get( 'search', '' ) );
 		$args = [
 			'page'  => $request->get( 'paged', 1 ),
 			'limit' => $request->get( 'limit', 10 ),
@@ -76,11 +77,13 @@ class RepositoryPage implements AdminPageInterface {
 			$args['status'] = $status;
 		}
 
-		$result = HostedApplicationService::get_apps( $args );
+		$result = '' === $search
+			? HostedApplicationService::get_apps( $args )
+			: HostedApplicationService::search_apps( $args + [ 'term' => $search ] );
 
 		$apps        = $result['items'];
 		$pagination  = $result['pagination'];
-		$current_url = smliser_get_current_url()->remove_query_param( 'message', 'tab' );
+		$current_url = smliser_get_current_url()->remove_query_param( 'message', 'tab', 'app_search', 'app_types', 'search_status', 's' );
 		$add_url     = $this->urlmanager->admin_repo_url( 'add-new' );
 
 		if ( $current_url->has_query_param( 'type' ) ) {
@@ -107,70 +110,20 @@ class RepositoryPage implements AdminPageInterface {
 	 * Page to search the entire repository.
 	 */
 	public function search_page( Request $request ) : void {
-		$illigal     = ['app_search', 'tab', 'search_status', 's', 'app_types', 'message', 'type', 'status'];
-		$current_url = smliser_get_current_url()->remove_query_param( ...$illigal );
-		$add_url     = $current_url
-			->add_query_param( 'tab', 'add-new' )
-			->remove_query_param( 'status' );
-		$post_url  = $current_url->add_query_param( 'tab', 'search' );
-		$app_types = HostedApplicationService::get_allowed_app_types();
-		$limit     = $request->get( 'limit', 10 );
-		$page      = $request->get( 'paged', 1 );
-		$app_data  = [
-			'items'      => [],
-			'pagination' => [
-				'page'        => $page,
-				'limit'       => $limit,
-				'total'       => 0,
-				'total_pages' => 0,
-			]
-		];
-		
-		if ( $request->has( 'app_search' ) ) {
-			$types         = $request->get( 'app_types' );
-			$types         = str_contains( $types, '|' ) ? explode( '|', $types ) : (array) $types;
-			$search_term   = $request->get( 'app_search', '' );
-			$search_status = $request->get( 'search_status', 'active' );
-			$post_url      = $post_url->add_query_param( 's', $search_term );
+		$types = (string) $request->get( 'app_types', '' );
 
-			$app_data = HostedApplicationService::search_apps( [
-				'page'   => $page,
-				'term'   => $search_term,
-				'status' => $search_status,
-				'types'  => $types,
-				'limit'  => $limit
-			] );
+		$request->merge(
+			[
+				'search' => $request->get( 'app_search', '' ),
+				'status' => $request->get( 'search_status', AbstractHostedApp::STATUS_ACTIVE ),
+			]
+		);
+
+		if ( '' !== $types && ! str_contains( $types, '|' ) ) {
+			$request->merge( [ 'type' => $types ] );
 		}
 
-		$apps       = $app_data['items'];
-		$pagination = $app_data['pagination'];
-
-		$menu_args = [
-			'breadcrumbs' => [
-				[
-					'title' => smliser__( 'Repository' ),
-					'label' => smliser__( 'Repository' ),
-					'url'   => $this->urlmanager->admin_repo_url()->url()
-				],
-				[ 'label' => smliser__( 'Search Repository' ) ]
-			],
-			'actions' => array_merge(
-				[
-					[
-						'title' => smliser__( 'Upload New Application' ),
-						'label' => smliser__( 'Upload New' ),
-						'url'   => $add_url->url(),
-						'icon'  => 'ti ti-upload',
-					],
-				],
-				$this->app_type_actions()
-			),
-		];
-		$urlmanager = $this->urlmanager;
-		$repo_page  = $this;
-		$vars       = compact( 'repo_page', 'urlmanager', 'add_url', 'apps', 'pagination', 'current_url', 'request', 'menu_args',
-			'app_types' );
-		$this->locator->render( 'admin.contents.repository.search', $vars );
+		$this->dashboard( $request );
 	}
 
 	/**
@@ -867,7 +820,7 @@ class RepositoryPage implements AdminPageInterface {
 				'title'      => smliser__( 'Search Repository' ),
 				'slug'       => 'search',
 				'callback'   => [$this, 'search_page'],
-				'visibility' => true,
+				'visibility' => false,
 			],
 			[
 				'title'      => smliser__( 'App Storage' ),

@@ -93,26 +93,8 @@ class LicensePage implements AdminPageInterface {
 	 * @param Request $request
 	 */
 	public function search_page( Request $request ) : void {
-		$current_url = smliser_get_current_url();
-		$limit       = $request->get( 'limit', 20 );
-		$page        = $request->get( 'paged', 1 );
-		$search_term = $request->get( 'search_term' );
-
-		$license_data = License::search( [
-			'search_term' => $search_term,
-			'limit'       => $limit,
-			'page'        => $page
-		] );
-		$licenses     = $license_data['items'] ?? [];
-		$pagination   = $license_data['pagination'] ?? [];
-		$add_url      = $this->urlmanager->admin_license_page_url( 'add-new' );
-		$page_handler = $this;
-		$urlmanager   = $this->urlmanager;
-		$vars         = compact( 'urlmanager', 'page_handler', 'request', 'current_url',
-			'licenses', 'pagination', 'add_url'
-		);
-		$this->locator->render( 'admin.contents.license.search', $vars );
-	
+		$request->set_route_param( 'tab', '' );
+		$this->dashboard( $request );
 	}
 
 	/**
@@ -588,7 +570,7 @@ class LicensePage implements AdminPageInterface {
 				'title'      => smliser__( 'Search Licenses' ),
 				'slug'       => 'search',
 				'callback'   => [$this, 'search_page'],
-				'visibility' => true,
+				'visibility' => false,
 			],
 			[
 				'title'      => smliser__( 'Purchases' ),

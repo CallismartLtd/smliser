@@ -10,6 +10,7 @@ namespace SmliserPaystack;
 
 use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Core\URLManager;
+use SmartLicenseServer\Monetization\Sales\SalesUrls;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\Monetization\Providers\OnsiteProviderInterface;
@@ -33,7 +34,7 @@ abstract class MonetizationSupport implements OnsiteProviderInterface {
     protected $icon         = '';
 
     protected const CONFIG_URL      = 'https://dashboard.paystack.com/v2/developers/api-configuration';
-    protected const API_URL         = 'https://api.paystack.co/transaction';
+    protected const API_URL         = 'https://api.paystack.co';
     protected const INLINE_JS_URL   = 'https://js.paystack.co/v2/inline.js';
     protected const ICONS       = [
         'icon-default.png',
@@ -49,7 +50,8 @@ abstract class MonetizationSupport implements OnsiteProviderInterface {
     protected const CURRENCIES = [ 'NGN', 'USD', 'GHS', 'ZAR', 'KES', 'XOF'];
 
     protected function __construct(
-        protected URLManager $urlmanager
+        protected URLManager $urlmanager,
+        protected SalesUrls $urls
     ) {}
 
 	public static function get_id() : string {
@@ -66,12 +68,13 @@ abstract class MonetizationSupport implements OnsiteProviderInterface {
 	
 
 	public function is_ready() : bool {
-		return ( '' !== $this->public_key && '' !== $this->secret_key ) 
-        || ( '' !== $this->test_public_key && '' !== $this->test_secret_key );
+		$credentials = $this->get_credentials();
+
+		return '' !== $credentials['public_key'] && '' !== $credentials['secret_key'];
 	}
 
 	public function supports_recurring() : bool {
-		return false;
+		return true;
 	}
 
 	public function get_icon() : ?URL {
@@ -126,8 +129,12 @@ abstract class MonetizationSupport implements OnsiteProviderInterface {
                 'default'   => '', 
                 'required'  => true,
                 // translators: %s Paystack api configuration url.
-                'description'   => sprintf( smliser__( 'The Paystack live secret key, get it at %s' ), static::CONFIG_URL ), 
-                 
+                'description'   => sprintf(
+                    // translators: 1: Paystack api configuration url, 2: webhook URL.
+                    smliser__( 'The Paystack live secret key, get it at %1$s. Set this webhook URL there for live and test mode: %2$s' ),
+                    static::CONFIG_URL,
+                    $this->urls->webhook_url( static::get_id() )->url()
+                ),
             ],
 
             'test_public_key'   => [

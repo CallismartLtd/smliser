@@ -41,8 +41,8 @@
 	window.smliserCheckout?.register( 'flutterwave', async ( config, checkout ) => {
 		try {
 			await loadSdk();
-		} catch {
-			checkout.closed();
+		} catch ( err ) {
+			checkout.errored( err );
 			return;
 		}
 
@@ -53,7 +53,9 @@
 			...config,
 			callback: ( payment ) => {
 				reported = true;
-				modal?.close?.();
+				setTimeout(() => {
+					modal?.close?.();
+				}, 5000);
 
 				// The ID only helps find the payment: the server asks Flutterwave about it.
 				const id = payment?.transaction_id;
@@ -61,7 +63,7 @@
 			},
 			onclose: () => {
 				if ( ! reported ) {
-					checkout.closed();
+					checkout.dismissed();
 				}
 			},
 		} );

@@ -150,7 +150,8 @@ class WebBootstrapper implements BootstrapperInterface {
 				$c->get( AssetsManager::class ),
 				$c->get( FileSystem::class ),
 				$c->get( SiteFavicon::class ),
-				$c->get( SlotManager::class )
+				$c->get( SlotManager::class ),
+				$c->get( Settings::class )
 			)
 		);
 

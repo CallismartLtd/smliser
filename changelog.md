@@ -54,6 +54,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Fixed
 
+- Missing enabled extensions are removed from the enabled list, missing active
+  themes reset to the default theme, and module failures are rethrown when the
+  environment mode is Development.
 - The admin queue monitor now paginates queued and completed jobs, so older records beyond the first 25 can be reviewed.
 - Administrators can choose how many days of completed jobs to keep when manually purging the queue.
 - Tier features entered on separate lines are saved as separate features.

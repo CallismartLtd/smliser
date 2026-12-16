@@ -159,11 +159,35 @@
 
 	function initAutoSelect2() {
 		const $adminPage = jQuery( '.smliser-admin-page' ).css( 'position', 'relative' );
+		const $dropdownParent = $adminPage.length ? $adminPage : jQuery( document.body );
 
-		jQuery( '.smliser-auto-select2 select' ).select2( {
-			width: '100%',
-			dropdownParent: $adminPage.length ? $adminPage : jQuery( document.body ),
-		} );
+		jQuery( '.smliser-auto-select2 select' )
+			.not( '.select2-hidden-accessible' )
+			.select2( {
+				width: '100%',
+				dropdownParent: $dropdownParent,
+			} );
+
+		jQuery( document )
+			.off( 'click.smliserSelect2Label' )
+			.on( 'click.smliserSelect2Label', 'label[for]', function ( e ) {
+				const targetId = jQuery( this ).attr( 'for' );
+				if ( ! targetId ) {
+					return;
+				}
+
+				const $select = jQuery( '#' + jQuery.escapeSelector( targetId ) );
+				if ( ! $select.length || ! $select.hasClass( 'select2-hidden-accessible' ) ) {
+					return;
+				}
+
+				if ( ! $select.closest( '.smliser-auto-select2' ).length ) {
+					return;
+				}
+
+				e.preventDefault();
+				$select.select2( 'open' );
+			} );
 	}
 
 	function initLicenseAppSelect() {

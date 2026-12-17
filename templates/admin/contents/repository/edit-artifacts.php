@@ -18,6 +18,8 @@
 
 use SmartLicenseServer\Utils\Format;
 
+$this->slot( 'admin.contents.repository.edit-artifacts.before-content', $data );
+
 $args = $repo_page->get_menu_args( $request, isset( $app ) ? $app : null );
 ?>
 
@@ -111,3 +113,4 @@ foreach( $app_files as $file_data ) :
         </button>
     </div>
 </div>
+<?php $this->slot( 'admin.contents.repository.edit-artifacts.after-content', $data ); ?>

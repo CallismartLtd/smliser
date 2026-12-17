@@ -13,6 +13,7 @@
  * @var string $new_url The upload page; "" when the user cannot upload.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.apps.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $tones = [
 	'active'    => 'success',
@@ -66,3 +67,4 @@ $tones = [
 
 	<?php $this->partial( 'repository.pagination', [ 'pagination' => $pagination ] ); ?>
 <?php endif; ?>
+<?php $this->slot( 'pages.client.apps.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

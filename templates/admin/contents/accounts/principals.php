@@ -27,6 +27,7 @@ use SmartLicenseServer\Utils\Format;
 defined( 'SMLISER_ROOT' ) || exit;
 
 $items    = $result['items'];
+$this->slot( 'admin.contents.accounts.principals.before-content', $data );
 $total    = (int) $result['pagination']['total'];
 $filtered = '' !== $filters['search'] || '' !== $filters['status'] || '' !== $filters['key'];
 
@@ -327,3 +328,4 @@ $found = sprintf( smliser_n( '%s account', '%s accounts', $total ), Format::numb
 		<?php endif; ?>
 	</section>
 </div>
+<?php $this->slot( 'admin.contents.accounts.principals.after-content', $data ); ?>

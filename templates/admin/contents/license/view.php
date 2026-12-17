@@ -32,6 +32,7 @@ use SmartLicenseServer\Utils\Format;
 defined( 'SMLISER_ROOT' ) || exit;
 
 $args = $page_handler->get_menu_args( $request );
+$this->slot( 'admin.contents.license.view.before-content', $data );
 
 if ( null === $license ) : ?>
 	<div class="smliser-admin-page">
@@ -540,3 +541,4 @@ $events_total = max( 1, array_sum( $summary['events'] ) );
 		</aside>
 	</div>
 </div>
+<?php $this->slot( 'admin.contents.license.view.after-content', $data ); ?>

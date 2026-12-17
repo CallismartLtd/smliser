@@ -15,6 +15,7 @@
 
 defined( 'SMLISER_ROOT' ) || exit;
 ?>
+<?php $this->slot( 'admin.contents.repository.browser.before-content', $data ); ?>
 
 <div class="application-uploader-page smliser-repo-browser-page">
 	<?php smliser_print_admin_content_header( $menu_args ); ?>
@@ -36,3 +37,4 @@ defined( 'SMLISER_ROOT' ) || exit;
 		</div>
 	</div>
 </div>
+<?php $this->slot( 'admin.contents.repository.browser.after-content', $data ); ?>

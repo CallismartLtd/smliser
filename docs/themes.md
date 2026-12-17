@@ -102,7 +102,7 @@ do not remove it.
 | `$this->head()` | Prints the title, meta, favicon, styles and head scripts. Call it in `<head>` of `layout.php`. |
 | `$this->footer()` | Prints footer scripts. Call it before `</body>`. |
 | `$this->partial( 'repository.cards', [ 'apps' => $apps ] )` | Includes `partials/repository/cards.php` from the chain. `has_partial()` checks first. |
-| `$this->slot( 'repository.app.after-summary', [ 'app_name' => $app_name ] )` | Prints registered extension content at an explicitly declared slot; see [Page slots](extensions.md#page-slots). The name shown is an example, not a built-in slot. |
+| `$this->slot( 'pages.home.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() )` | Prints registered extension content at a declared slot; see [Page slots](extensions.md#page-slots) and the [slot reference](slots.md). |
 | `$this->enqueue_style( 'style', 'css/acme.css' )`, `enqueue_script( 'script', 'js/acme.js', [ 'i18n' ] )` | Your theme's assets, by path under `assets/`. Call before `head()`. |
 | `$this->asset_url( 'img/logo.svg' )` | URL of a theme asset (from the chain). |
 | `$this->url( '/path' )`, `$this->urls()` | Site URLs; the URL manager (repository, client dashboard, login URLs). |
@@ -111,7 +111,10 @@ do not remove it.
 
 `$view->get( 'key' )` reads the View's data; `$view->get_frame()` says
 whether the page is inside a frame (the default layout skips the site header
-then).
+then). Built-in templates call `$this->slot()` for extension locations; keep
+those calls (with their names and context) when you override a template, or
+extensions adding content there stop appearing on your theme. The names and
+contexts are in the [slot reference](slots.md).
 
 Strings and escaping, always:
 

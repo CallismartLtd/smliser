@@ -21,6 +21,7 @@
  * @var string $stop_renewal_url Where the stop-automatic-renewal form posts.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.license.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $tones = [
 	'active'      => 'success',
@@ -224,3 +225,4 @@ $tones = [
 		</form>
 	</section>
 <?php endif; ?>
+<?php $this->slot( 'pages.client.license.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

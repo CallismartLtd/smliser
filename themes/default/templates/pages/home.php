@@ -8,6 +8,7 @@
  * @var SmartLicenseServer\Environments\Application\Theming\View $view
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.home.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $principal = $this->principal();
 $actions   = [ [ 'label' => smliser__( 'API documentation' ), 'url' => $this->url( 'documentation' )->url(), 'accent' => true ] ];
@@ -50,3 +51,4 @@ $this->partial(
 		<code>/smliser/v1/</code>
 	</div>
 </div>
+<?php $this->slot( 'pages.home.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

@@ -490,6 +490,7 @@ return [
 		'The marketplace publishes no themes yet.' => '市场尚未发布任何主题。',
 		'The module could not be installed.' => '无法安装模块。',
 		'The package will be installed even if its signature is missing or invalid. Continue only for a package you built or received directly.' => '即使签名缺失或无效，也将安装此软件包。仅对您自己构建或直接收到的软件包继续。',
+		'The payment did not go through. You can try again.' => '付款未成功。您可以重试。',
 		'The payment window could not be opened. Please try again.' => '无法打开付款窗口。请重试。',
 		'The preference could not be saved.' => '无法保存偏好设置。',
 		'The receipt could not be loaded.' => '无法加载凭证。',

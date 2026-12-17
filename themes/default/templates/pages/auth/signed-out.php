@@ -8,6 +8,7 @@
  * @var bool   $everywhere Arrived from "sign out everywhere".
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.auth.signed-out.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 [ $tone, $diagram, $heading, $message ] = match ( true ) {
 	$ended      => [ 'success', 'session-closed', sprintf( smliser__( 'Good bye, %s' ), $name ), smliser__( 'Your session has been closed. You will need to sign in again to continue.' ) ],
@@ -28,3 +29,4 @@ $this->partial(
 		],
 	]
 );
+$this->slot( 'pages.auth.signed-out.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() );

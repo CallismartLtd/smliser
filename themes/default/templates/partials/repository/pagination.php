@@ -6,6 +6,7 @@
  * @var array{page: int, total_pages: int, total: int, previous_url: string, next_url: string}|null $pagination
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'partials.repository.pagination.before-content', [ 'view' => $this->view(), 'pagination' => $pagination ?? null ] + $this->view()->get_data() );
 
 if ( null === $pagination || $pagination['total_pages'] < 2 ) {
 	return;
@@ -22,3 +23,4 @@ if ( null === $pagination || $pagination['total_pages'] < 2 ) {
 		<a class="btn btn-small" href="<?php echo escUrl( $pagination['next_url'] ); ?>" rel="next"><?php smliser_esc_html_e( 'Next' ); ?></a>
 	<?php endif; ?>
 </nav>
+<?php $this->slot( 'partials.repository.pagination.after-content', [ 'view' => $this->view(), 'pagination' => $pagination ?? null ] + $this->view()->get_data() ); ?>

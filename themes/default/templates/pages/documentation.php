@@ -9,6 +9,7 @@
  * @var SmartLicenseServer\Environments\Application\Theming\View $view
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.documentation.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 ?>
 <div class="page-heading">
@@ -44,3 +45,4 @@
 		<?php endforeach; ?>
 	</section>
 <?php endforeach; ?>
+<?php $this->slot( 'pages.documentation.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

@@ -11,6 +11,7 @@
  * @var string $action   URL of the resend form.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.auth.verify-email.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $message    = $reason;
 if ( $verified ) {
@@ -43,3 +44,4 @@ $this->partial(
 		</form>
 	</div>
 <?php endif; ?>
+<?php $this->slot( 'pages.auth.verify-email.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

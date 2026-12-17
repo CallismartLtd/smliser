@@ -7,6 +7,7 @@
  * @var string[] $allowed The methods the path accepts.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.errors.405.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $this->partial(
 	'status',
@@ -21,3 +22,4 @@ $this->partial(
 		'detail'  => smliser__( 'HTTP 405' ),
 	]
 );
+$this->slot( 'pages.errors.405.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() );

@@ -28,6 +28,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 /**
+$this->slot( 'admin.contents.repository.monetization.before-content', $data );
  * Print one schema field (provider offer or app settings).
  *
  * @param string               $name_prefix Such as "offers[local]".
@@ -422,3 +423,4 @@ $render_field = static function ( string $name_prefix, string $id_prefix, string
 		</div>
 	<?php endif; ?>
 </div>
+<?php $this->slot( 'admin.contents.repository.monetization.after-content', $data ); ?>

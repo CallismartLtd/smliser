@@ -50,6 +50,7 @@
 			</ul>
 		</nav>
 	</aside>
+	<?php $this->slot( 'frames.client-dashboard.after-menu', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>
 
 	<div class="dash-main">
 		<header class="dash-top">
@@ -117,6 +118,7 @@
 				</nav>
 			</div>
 		</header>
+		<?php $this->slot( 'frames.client-dashboard.after-topbar', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>
 
 		<?php if ( ! $dashboard['account']['verified'] ) : ?>
 			<div class="notice dash-notice" role="status">
@@ -131,7 +133,9 @@
 		<?php endif; ?>
 
 		<div class="dash-content">
+			<?php $this->slot( 'frames.client-dashboard.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>
 			<?php echo $content; // phpcs:ignore -- rendered page. ?>
+			<?php $this->slot( 'frames.client-dashboard.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>
 		</div>
 	</div>
 </div>

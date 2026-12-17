@@ -12,6 +12,7 @@
  * @var array{create: string, leave: string, switch: string, accept: string, decline: string} $actions
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.organizations.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 ?>
 <?php if ( $invitation_missing ) : ?>
@@ -111,3 +112,4 @@
 		</form>
 	</section>
 <?php endif; ?>
+<?php $this->slot( 'pages.client.organizations.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

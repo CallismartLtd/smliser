@@ -38,6 +38,7 @@
  * @author Callistus Nwachukwu
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.checkout.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 if ( 'unavailable' === $view ) {
 	$this->partial(
@@ -345,3 +346,4 @@ $date = static fn ( ?DateTimeImmutable $at ) : string => smliser_format_date( $a
 
 	<?php endif; ?>
 </div>
+<?php $this->slot( 'pages.checkout.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

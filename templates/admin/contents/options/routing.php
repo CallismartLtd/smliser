@@ -13,6 +13,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 $menu_args = $page_handler->get_menu_args( $request ); ?>
+<?php $this->slot( 'admin.contents.options.routing.before-content', $data ); ?>
 
 <div class="smliser-admin-page smliser-settings">
     <?php smliser_print_admin_content_header( $menu_args ); ?>
@@ -60,3 +61,4 @@ $menu_args = $page_handler->get_menu_args( $request ); ?>
         </div>
     </form>
 </div>
+<?php $this->slot( 'admin.contents.options.routing.after-content', $data ); ?>

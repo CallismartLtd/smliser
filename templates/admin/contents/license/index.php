@@ -16,6 +16,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 /** @var array $args */
+$this->slot( 'admin.contents.license.index.before-content', $data );
 $args = $page_handler->get_menu_args( $request );
 
 unset( $args['breadcrumbs'][0] ); // Remove the home link.
@@ -156,3 +157,4 @@ unset( $args['breadcrumbs'][0] ); // Remove the home link.
         <?php endif; ?>
     </div>
 </div>
+<?php $this->slot( 'admin.contents.license.index.after-content', $data ); ?>

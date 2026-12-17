@@ -23,6 +23,7 @@ if ( null === $principal ) {
 }
 ?>
 <header class="site-header">
+	<?php $this->slot( 'partials.header.before-content', [ 'view' => $this->view(), 'principal' => $principal, 'current' => $current, 'links' => $links ] + $this->view()->get_data() ); ?>
 	<a class="site-brand" href="<?php echo escUrl( $this->url( '/' )->url() ); ?>"><?php echo escHtml( SMLISER_APP_NAME ); ?></a>
 
 	<nav class="site-nav" aria-label="<?php smliser_esc_attr_e( 'Site' ); ?>">
@@ -39,4 +40,5 @@ if ( null === $principal ) {
 	// Signed-in users also save the choice to their account.
 	echo smliser_language_switcher( null === $principal ? '' : $this->urls()->client_dashboard_url( 'json/preferences' )->url(), 'site-language' ); // phpcs:ignore -- escaped.
 ?>
+	<?php $this->slot( 'partials.header.after-content', [ 'view' => $this->view(), 'principal' => $principal, 'current' => $current, 'links' => $links ] + $this->view()->get_data() ); ?>
 </header>

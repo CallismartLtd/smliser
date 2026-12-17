@@ -14,6 +14,7 @@
  * @var string $detail   Optional monospace line under the actions.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'partials.status.before-content', [ 'view' => $this->view(), 'diagram' => $diagram ?? '', 'heading' => $heading ?? '', 'message' => $message ?? '', 'tone' => $tone ?? '', 'actions' => $actions ?? [], 'detail' => $detail ?? '' ] + $this->view()->get_data() );
 
 $tone ??= '';
 $actions ??= [];
@@ -46,3 +47,4 @@ $detail ??= '';
 		<?php endif; ?>
 	</div>
 </section>
+<?php $this->slot( 'partials.status.after-content', [ 'view' => $this->view(), 'diagram' => $diagram ?? '', 'heading' => $heading ?? '', 'message' => $message ?? '', 'tone' => $tone ?? '', 'actions' => $actions ?? [], 'detail' => $detail ?? '' ] + $this->view()->get_data() ); ?>

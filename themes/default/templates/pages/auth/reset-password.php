@@ -10,6 +10,7 @@
  * @var string $reason Why the key cannot be used; empty when valid.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.auth.reset-password.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 ?>
 <div class="panel">
@@ -41,3 +42,4 @@
 		<p><a href="<?php echo escUrl( $this->urls()->login_url()->url() ); ?>"><?php smliser_esc_html_e( 'Back to sign in' ); ?></a></p>
 	</div>
 </div>
+<?php $this->slot( 'pages.auth.reset-password.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

@@ -9,6 +9,7 @@
  * @var string $passkey_verify_url  Finishes a passkey sign-in.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.auth.sign-in.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 if ( null !== $this->principal() ) {
 	$this->partial( 'auth.signed-in' );
@@ -48,3 +49,4 @@ if ( null !== $this->principal() ) {
 		<p><?php smliser_esc_html_e( 'No account?' ); ?> <a href="<?php echo escUrl( $this->urls()->login_url( 'signup', '' !== $redirect_url ? [ 'redirect_url' => $redirect_url ] : [] )->url() ); ?>"><?php smliser_esc_html_e( 'Create one' ); ?></a></p>
 	</div>
 </div>
+<?php $this->slot( 'pages.auth.sign-in.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

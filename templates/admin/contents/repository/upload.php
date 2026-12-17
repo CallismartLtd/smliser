@@ -11,6 +11,7 @@
  */
 
 defined( 'SMLISER_ROOT' ) || exit; ?>
+<?php $this->slot( 'admin.contents.repository.upload.before-content', $data ); ?>
 
 <div class="application-uploader-page">
     <?php smliser_print_admin_content_header(
@@ -72,3 +73,4 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
 
     </div>
 </div>
+<?php $this->slot( 'admin.contents.repository.upload.after-content', $data ); ?>

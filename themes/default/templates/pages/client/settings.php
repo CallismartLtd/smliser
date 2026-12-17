@@ -17,6 +17,8 @@
 
 use Callismart\I18n\Locale;
 
+$this->slot( 'pages.client.settings.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
+
 $tab_labels = [
 	'language' => smliser__( 'Language' ),
 	'theme'    => smliser_x( 'Theme', 'color scheme' ),
@@ -86,3 +88,4 @@ $tab_labels = [
 		</section>
 	</div>
 </section>
+<?php $this->slot( 'pages.client.settings.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

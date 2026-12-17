@@ -490,6 +490,7 @@ return [
 		'The marketplace publishes no themes yet.' => 'لا ينشر السوق أي قوالب بعد.',
 		'The module could not be installed.' => 'تعذر تثبيت الوحدة.',
 		'The package will be installed even if its signature is missing or invalid. Continue only for a package you built or received directly.' => 'سيتم تثبيت الحزمة حتى لو كان توقيعها مفقودًا أو غير صالح. لا تتابع إلا مع حزمة أنشأتها أو استلمتها مباشرة.',
+		'The payment did not go through. You can try again.' => 'لم تتم الدفعة. يمكنك المحاولة مرة أخرى.',
 		'The payment window could not be opened. Please try again.' => 'تعذّر فتح نافذة الدفع. يُرجى المحاولة مرة أخرى.',
 		'The preference could not be saved.' => 'تعذر حفظ التفضيل.',
 		'The receipt could not be loaded.' => 'تعذر تحميل الإيصال.',

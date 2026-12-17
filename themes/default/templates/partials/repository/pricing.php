@@ -10,6 +10,7 @@
  * @var list<array{id: int, name: string, term_label: string, max_sites: int, features: list<string>, price: string, checkout_url: string}> $tiers
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'partials.repository.pricing.before-content', [ 'view' => $this->view(), 'tiers' => $tiers ?? [] ] + $this->view()->get_data() );
 
 ?>
 <section class="app-section" id="pricing">
@@ -37,3 +38,4 @@
 		<?php endforeach; ?>
 	</ul>
 </section>
+<?php $this->slot( 'partials.repository.pricing.after-content', [ 'view' => $this->view(), 'tiers' => $tiers ?? [] ] + $this->view()->get_data() ); ?>

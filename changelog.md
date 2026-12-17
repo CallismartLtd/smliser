@@ -40,7 +40,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
   recurring billing, server-side payment verification, subscription
   cancellation and signed payment webhooks.
 - Administrators can set a default reply-to address for outgoing email; otherwise replies go to the sender.
-- Extensions can contribute content to named page slots as those locations are introduced.
+- Extensions can contribute content to named page slots throughout the admin dashboard, public pages and client dashboard. Slot names follow the template path plus a position name, and the full list with each location and context is in `docs/slots.md`.
 - Pricing tiers are no longer tied to one payment provider. A tier holds the license it issues (term, sites, features) and its prices, one per currency; its checkout page lists every way to pay the seller offers, and the buyer chooses a provider and a currency.
 - Free tiers: signed-in buyers with a verified email address get a license at no cost, once per account. A free tier with a short term works as a trial.
 - Tiers can have a start date: licenses issued before it start on that date, for launches and pre-sales.

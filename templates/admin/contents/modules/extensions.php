@@ -14,6 +14,7 @@
  * @var SmartLicenseServer\Admin\ContentHandlers\ModulesPage $page_handler
  * @var SmartLicenseServer\Core\Request $request
  */
+$this->slot( 'admin.contents.modules.extensions.before-content', $data );
 
 ?>
 <div class="smliser-admin-page smliser-modules" id="smliser-modules" data-module-kind="extension">
@@ -120,3 +121,4 @@
 		</div>
 	<?php endif; ?>
 </div>
+<?php $this->slot( 'admin.contents.modules.extensions.after-content', $data ); ?>

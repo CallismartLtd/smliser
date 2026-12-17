@@ -61,6 +61,7 @@ if ( ! $current_url->has_query_param( 'status' ) || ( $current_url->has_query_pa
 	unset( $menu_args['breadcrumbs'][1] );
 }
 ?>
+<?php $this->slot( 'admin.contents.repository.index.before-content', $data ); ?>
 <div class="smliser-admin-page smliser-app-overview smliser-list-overview">
     <?php smliser_print_admin_content_header( $menu_args ); ?>
     <?php if ( $message = $request->query( 'message' ) ) : ?>
@@ -70,7 +71,7 @@ if ( ! $current_url->has_query_param( 'status' ) || ( $current_url->has_query_pa
     <?php
 	$base_url = $urlmanager->admin_repo_url();
 $limit    = (int) $request->get( 'limit', 10 );
-	$search   = (string) $request->get( 'search', '' );
+$search   = (string) $request->get( 'search', '' );
 $status_labels = [
 	AbstractHostedApp::STATUS_ACTIVE    => smliser__( 'Active' ),
 	AbstractHostedApp::STATUS_INACTIVE  => smliser__( 'Inactive' ),
@@ -211,3 +212,4 @@ $status_labels = [
         <?php endif; ?>
     </div>
 </div>
+<?php $this->slot( 'admin.contents.repository.index.after-content', $data ); ?>

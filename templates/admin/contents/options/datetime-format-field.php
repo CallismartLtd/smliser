@@ -24,6 +24,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 $name     = $field['input']['name'];
+$this->slot( 'admin.contents.options.datetime-format-field.before-content', $data );
 $value    = $field['input']['value'];
 $group    = $name . '_preset';
 $input_id = $name;
@@ -68,3 +69,4 @@ $custom_label = sprintf( smliser__( '%s, custom' ), $field['label'] );
 		<output for="<?php echo escAttr( $input_id ); ?>" class="smliser-format-field_output"><?php echo escHtml( $field['preview'] ); ?></output>
 	</p>
 </fieldset>
+<?php $this->slot( 'admin.contents.options.datetime-format-field.after-content', $data ); ?>

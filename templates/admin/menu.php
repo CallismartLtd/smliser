@@ -22,6 +22,7 @@
 defined( 'SMLISER_ROOT' ) || exit; ?>
 
 <nav class="dashboard-left-menu" id="dashboard-left-menu" aria-label="<?php smliser_esc_attr_e( 'Primary' ); ?>">
+    <?php $this->slot( 'admin.menu.before-content', $data ); ?>
     <ul class="dashboard-menu-list">
         <?php foreach ( $registry->all() as $key => $menu ) : ?>
             <?php if ( ( is_callable( $menu['visibility'] ) && ! $menu['visibility']() ) || ! $menu['visibility'] ) : continue; ?>
@@ -102,6 +103,7 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
             </li>
         <?php endforeach; ?>
     </ul>
+    <?php $this->slot( 'admin.menu.after-content', $data ); ?>
 </nav>
 
 <script>

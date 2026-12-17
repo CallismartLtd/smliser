@@ -7,6 +7,7 @@
  * @var SmartLicenseServer\Admin\ContentHandlers\ToolsPage $page_handler
  * @var SmartLicenseServer\Core\Request $request
  */
+$this->slot( 'admin.contents.system.index.before-content', $data );
 
 /**
  * JSON-encode a value for safe embedding in a data-* attribute.
@@ -106,3 +107,4 @@ $menu_args = $page_handler->get_top_menu_args( $request );
     </div>
 
 </div>
+<?php $this->slot( 'admin.contents.system.index.after-content', $data ); ?>

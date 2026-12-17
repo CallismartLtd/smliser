@@ -11,6 +11,7 @@
  * @var list<array<string, mixed>> $form_fields  Fields, as smliser_render_input_field() takes them;
  *                                               checkboxes become switches.
  */
+$this->slot( 'admin.contents.modules.upload.before-content', $data + [ 'upload_title' => $upload_title ?? '', 'upload_lead' => $upload_lead ?? '', 'form_fields' => $form_fields ?? [] ] );
 
 ?>
 <section class="smliser-modules-panel">
@@ -55,3 +56,4 @@
 		</footer>
 	</form>
 </section>
+<?php $this->slot( 'admin.contents.modules.upload.after-content', $data + [ 'upload_title' => $upload_title ?? '', 'upload_lead' => $upload_lead ?? '', 'form_fields' => $form_fields ?? [] ] ); ?>

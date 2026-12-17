@@ -24,6 +24,7 @@ use SmartLicenseServer\Utils\Format;
 defined( 'SMLISER_ROOT' ) || exit;
 
 $defaults = LicenseLogQuery::filters( [] );
+$this->slot( 'admin.contents.license.logs.before-content', $data );
 $items    = $result['items'];
 $total    = (int) $result['pagination']['total'];
 $filtered = '' !== $filters['event'] || '' !== $filters['search'] || '' !== $filters['from'] || '' !== $filters['to'] || $filters['license_id'] > 0;
@@ -326,3 +327,4 @@ if ( '' !== $filters['event'] ) {
 		</div>
 	<?php endif; ?>
 </div>
+<?php $this->slot( 'admin.contents.license.logs.after-content', $data ); ?>

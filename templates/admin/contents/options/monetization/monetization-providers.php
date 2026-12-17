@@ -13,6 +13,7 @@
  */
 
 defined( 'SMLISER_ROOT' ) || exit; ?>
+<?php $this->slot( 'admin.contents.options.monetization.monetization-providers.before-content', $data ); ?>
 
 <div class="smliser-admin-page">
     <?php smliser_print_admin_content_header( $page_handler->get_menu_args( $request ) ); ?>
@@ -64,3 +65,4 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
         </table>
     </div>
 </div>
+<?php $this->slot( 'admin.contents.options.monetization.monetization-providers.after-content', $data ); ?>

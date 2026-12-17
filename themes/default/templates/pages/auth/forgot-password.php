@@ -6,6 +6,7 @@
  * @var string $action The URL the form posts to.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.auth.forgot-password.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 ?>
 <div class="panel">
@@ -25,3 +26,4 @@
 		<p><a href="<?php echo escUrl( $this->urls()->login_url()->url() ); ?>"><?php smliser_esc_html_e( 'Back to sign in' ); ?></a></p>
 	</div>
 </div>
+<?php $this->slot( 'pages.auth.forgot-password.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

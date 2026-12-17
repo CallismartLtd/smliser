@@ -35,6 +35,7 @@ use SmartLicenseServer\Utils\Format;
 defined( 'SMLISER_ROOT' ) || exit;
 
 $traffic      = $overview['traffic'];
+$this->slot( 'admin.contents.repository.view.before-content', $data );
 $downloads    = $traffic['downloads'];
 $access       = $traffic['access'];
 $licenses     = $overview['licenses'];
@@ -520,3 +521,4 @@ $text           = [
 		</aside>
 	</div>
 </div>
+<?php $this->slot( 'admin.contents.repository.view.after-content', $data ); ?>

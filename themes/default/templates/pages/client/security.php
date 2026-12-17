@@ -22,6 +22,7 @@
  * @var string $active_tab
  * @var array<string,string> $actions
  */
+$this->slot( 'pages.client.security.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 ?>
 <section class="panel panel-wide security-page">
 	<h1 class="panel-heading"><?php smliser_esc_html_e( 'Account security' ); ?></h1>
@@ -186,3 +187,4 @@
 
 	</div>
 </section>
+<?php $this->slot( 'pages.client.security.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

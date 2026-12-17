@@ -14,6 +14,7 @@
  * @var array<string, string> $actions
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.organization.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 ?>
 <div class="org-identity">
@@ -180,3 +181,4 @@
 		</form>
 	</section>
 <?php endif; ?>
+<?php $this->slot( 'pages.client.organization.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

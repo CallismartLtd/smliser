@@ -15,6 +15,8 @@
 use SmartLicenseServer\Environments\Application\Boot\BootModeResolver;
 use SmartLicenseServer\Environments\Application\Boot\MaintenanceFlag;
 
+$this->slot( 'admin.contents.system.maintenance.before-content', $data );
+
 $menu_args = $page_handler->get_top_menu_args( $request );
 $reason    = $status['reason'];
 $operator  = MaintenanceFlag::REASON_MAINTENANCE === $reason;
@@ -170,3 +172,4 @@ $chevron = '<svg class="smliser-diagnostics-panel-chevron" viewBox="0 0 24 24" w
 
 	</div>
 </div>
+<?php $this->slot( 'admin.contents.system.maintenance.after-content', $data ); ?>

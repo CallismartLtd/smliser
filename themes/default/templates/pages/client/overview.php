@@ -11,6 +11,7 @@
  * @var array{message: string, action: string, context: string}|null $notice The offer to switch back to the personal account.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.overview.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $cards      = $cards ?? [];
 $notice     = $notice ?? null;
@@ -60,3 +61,4 @@ $acting_for = $acting_for ?? '';
 		<code><a href="<?php echo escUrl( $this->url( 'documentation' )->url() ); ?>"><?php smliser_esc_html_e( 'Documentation' ); ?></a></code>
 	</div>
 </div>
+<?php $this->slot( 'pages.client.overview.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

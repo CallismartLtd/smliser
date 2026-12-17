@@ -8,6 +8,7 @@
  * @var string $back_label The link's text.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.not-found.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 ?>
 <div class="cell">
@@ -15,3 +16,4 @@
 	<p><?php echo escHtml( $message ); ?></p>
 	<a class="btn" href="<?php echo escUrl( $back_url ); ?>"><?php echo escHtml( $back_label ); ?></a>
 </div>
+<?php $this->slot( 'pages.client.not-found.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

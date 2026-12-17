@@ -24,6 +24,13 @@ use SmartLicenseServer\SettingsAPI\Settings;
 
 final class ListingFiltersTest extends TestCase {
 
+	/**
+	 * Templates call $this->slot(); direct requires use this test object as $this.
+	 *
+	 * @param array<string, mixed> $context
+	 */
+	public function slot( string $name, array $context = [] ) : void {}
+
 	private function prepare_templates() : void {
 		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/functions.php';
 		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/database-functions.php';
@@ -51,6 +58,7 @@ final class ListingFiltersTest extends TestCase {
 		$add_url = new URL( 'https://example.test/admin/licenses/add' );
 		$licenses = [];
 		$pagination = [];
+		$data = [];
 		ob_start();
 		require dirname( __DIR__, 2 ) . '/templates/admin/contents/license/index.php';
 		$html = (string) ob_get_clean();
@@ -82,6 +90,7 @@ final class ListingFiltersTest extends TestCase {
 		$app_type_actions = [];
 		$apps = [];
 		$pagination = [];
+		$data = [];
 		ob_start();
 		require dirname( __DIR__, 2 ) . '/templates/admin/contents/repository/index.php';
 		$html = (string) ob_get_clean();

@@ -4,6 +4,7 @@
  *
  * @author Callistus Nwachukwu
  */
+$this->slot( 'partials.diagrams.connected.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 ?>
 <svg viewBox="0 0 260 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,3 +25,4 @@
 	<circle cx="126" cy="70" r="4" stroke="var(--accent)" stroke-width="1.5" />
 	<path d="M130 70 H138 M135 70 V74" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" />
 </svg>
+<?php $this->slot( 'partials.diagrams.connected.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

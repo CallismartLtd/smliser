@@ -4,6 +4,7 @@
  *
  * @author Callistus Nwachukwu
  */
+$this->slot( 'partials.diagrams.no-session.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 ?>
 <svg viewBox="0 0 260 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -20,3 +21,4 @@
 	<circle cx="110" cy="70" r="3" fill="var(--accent)" />
 	<circle cx="150" cy="70" r="3" fill="var(--accent)" opacity="0.5" />
 </svg>
+<?php $this->slot( 'partials.diagrams.no-session.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

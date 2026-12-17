@@ -10,6 +10,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 // Also the editor of custom app types built on Software: title them by their type.
+$this->slot( 'admin.contents.repository.edit-software.before-content', $data );
 $title = isset( $type_title )
 	/* translators: 1: app type, e.g. Software. 2: app name. */
 	? sprintf( smliser__( 'Edit %s: %s' ), $type_title, $app->get_name() )
@@ -108,3 +109,4 @@ $assets = [
 ];
 
 include __DIR__ . '/uploader.php';
+$this->slot( 'admin.contents.repository.edit-software.after-content', $data );

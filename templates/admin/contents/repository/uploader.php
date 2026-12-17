@@ -19,6 +19,7 @@ use SmartLicenseServer\Utils\Format;
 defined( 'SMLISER_ROOT' ) || exit;
 
 $max_upload_size = Format::bytes( smliser_max_upload_size() );
+$this->slot( 'admin.contents.repository.uploader.before-content', $data );
 $args            = $repo_page->get_menu_args( $request, isset( $app ) ? $app : null );
 $is_edit         = 'edit' === ( $request->get( 'tab' ) ?? $request->route_param( 'tab' ) );
 
@@ -129,3 +130,4 @@ if ( ! isset( $app ) ) {
         document.querySelector( 'select#app_status option[value="trash"]' ).disabled = true;
     </script>
 <?php endif;
+$this->slot( 'admin.contents.repository.uploader.after-content', $data );

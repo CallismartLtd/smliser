@@ -7,6 +7,7 @@
  *     icons: list<array{class: string, attributes: array<string, string>}>,
  *     type: string, href: string, attributes: array<string, string>} $item
  */
+$this->slot( 'partials.dashboard.top-menu-item.before-content', [ 'view' => $this->view(), 'item' => $item ?? [] ] + $this->view()->get_data() );
 
 $attributes = $item['attributes'];
 $classes    = trim( 'btn btn-small ' . ( $attributes['class'] ?? '' ) );
@@ -35,3 +36,4 @@ $extra = 'a' === $tag ? sprintf( ' href="%s"', escUrl( $item['href'] ) ) : ' typ
 		<span><?php echo escHtml( $item['title'] ); ?></span>
 	<?php endif; ?>
 </<?php echo $tag; // phpcs:ignore -- "a" or "button". ?>>
+<?php $this->slot( 'partials.dashboard.top-menu-item.after-content', [ 'view' => $this->view(), 'item' => $item ?? [] ] + $this->view()->get_data() ); ?>

@@ -5,6 +5,7 @@
  * @author Callistus Nwachukwu
  * @var array{humanized_route: string, methods: array<string, array{name: string, args: array<int, array{name: string, type: string, required: bool, description: string, default: mixed}>}>} $route
  */
+$this->slot( 'partials.route.before-content', [ 'view' => $this->view(), 'route' => $route ?? [] ] + $this->view()->get_data() );
 
 ?>
 <article class="route">
@@ -43,3 +44,4 @@
 		</div>
 	<?php endforeach; ?>
 </article>
+<?php $this->slot( 'partials.route.after-content', [ 'view' => $this->view(), 'route' => $route ?? [] ] + $this->view()->get_data() ); ?>

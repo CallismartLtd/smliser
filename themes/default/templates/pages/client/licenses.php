@@ -16,6 +16,7 @@
  *     statuses: array<string, string>, apps: array<string, string>, clear_url: string} $filters
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.licenses.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $tones = [
 	'active'      => 'success',
@@ -170,3 +171,4 @@ $inline_sites = 3;
 
 	<?php $this->partial( 'repository.pagination', [ 'pagination' => $pagination ] ); ?>
 <?php endif; ?>
+<?php $this->slot( 'pages.client.licenses.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

@@ -134,13 +134,27 @@ final class CheckoutActionsTest extends TestCase {
 	 * @param array<string, mixed> $data
 	 */
 	private function render( array $data ) : string {
-		ob_start();
-		( static function () use ( $data ) : void {
-			extract( $data, EXTR_SKIP );
-			require dirname( __DIR__, 2 ) . '/themes/default/templates/pages/checkout.php';
-		} )();
+		$theme = new class {
+			/** @param array<string, mixed> $context */
+			public function slot( string $name, array $context = [] ) : void {}
 
-		return (string) ob_get_clean();
+			public function view() : object {
+				return new class {
+					/** @return array<string, mixed> */
+					public function get_data() : array {
+						return [];
+					}
+				};
+			}
+		};
+
+		return ( function () use ( $data ) : string {
+			extract( $data, EXTR_SKIP );
+			ob_start();
+			require dirname( __DIR__, 2 ) . '/themes/default/templates/pages/checkout.php';
+
+			return (string) ob_get_clean();
+		} )->call( $theme );
 	}
 
 	public function test_guest_checkout_lists_every_onsite_provider_and_currency() : void {

@@ -11,6 +11,7 @@
  * @var string $back_url
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.app-sales.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 ?>
 <p class="dash-lead"><a href="<?php echo escUrl( $back_url ); ?>">&larr; <?php echo escHtml( $app['name'] ); ?></a></p>
 
@@ -86,3 +87,4 @@
 		</nav>
 	<?php endif; ?>
 <?php endif; ?>
+<?php $this->slot( 'pages.client.app-sales.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

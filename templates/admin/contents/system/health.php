@@ -11,6 +11,7 @@
  * @var SmartLicenseServer\Admin\ContentHandlers\ToolsPage $page_handler
  * @var SmartLicenseServer\Core\Request $request
  */
+$this->slot( 'admin.contents.system.health.before-content', $data );
 
 $menu_args = $page_handler->get_top_menu_args( $request );
 
@@ -274,3 +275,4 @@ $async_config = [
 		
 	<?php endif; ?>
 </div>
+<?php $this->slot( 'admin.contents.system.health.after-content', $data ); ?>

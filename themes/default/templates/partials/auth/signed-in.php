@@ -5,6 +5,7 @@
  * @author Callistus Nwachukwu
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'partials.auth.signed-in.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $principal   = $this->principal();
 $destination = \SmartLicenseServer\Admin\AdminAreas::may_enter( $principal ) ? $this->urls()->admin_url() : $this->urls()->client_dashboard_url();
@@ -17,3 +18,4 @@ $destination = \SmartLicenseServer\Admin\AdminAreas::may_enter( $principal ) ? $
 		<a class="btn" href="<?php echo escUrl( $this->urls()->logout_url()->url() ); ?>"><?php smliser_esc_html_e( 'Sign out' ); ?></a>
 	</div>
 </div>
+<?php $this->slot( 'partials.auth.signed-in.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

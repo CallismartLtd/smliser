@@ -22,6 +22,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 $key        = $entry['key'];
+$this->slot( 'admin.contents.options.email.editor.before-content', $data );
 $label      = $entry['label'];
 $is_enabled = $entry['is_enabled'];
 $has_custom = $entry['has_custom'];
@@ -494,3 +495,4 @@ $header_args = [
 
 	<?php $assets_manager->print_script( 'email-editor' ); ?>
 </div>
+<?php $this->slot( 'admin.contents.options.email.editor.after-content', $data ); ?>

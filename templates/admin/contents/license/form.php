@@ -14,6 +14,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 /** @var array $args */
+$this->slot( 'admin.contents.license.form.before-content', $data );
 $args = $page_handler->get_menu_args( $request );
 
 if ( 'add-new' !== $tab ) {
@@ -44,3 +45,4 @@ if ( 'add-new' !== $tab ) {
         <span class="smliser-spinner"></span>
     </form>
 </div>
+<?php $this->slot( 'admin.contents.license.form.after-content', $data ); ?>

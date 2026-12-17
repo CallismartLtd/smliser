@@ -16,6 +16,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 $menu_args   = $page_handler->get_menu_args( $request );
+$this->slot( 'admin.contents.options.email.templates.before-content', $data );
 $current_url = smliser_get_current_url()->remove_query_param( 'message', 'provider' );
 
 /**
@@ -150,3 +151,4 @@ $groups = [
 		</table>
 	</div>
 </div>
+<?php $this->slot( 'admin.contents.options.email.templates.after-content', $data ); ?>

@@ -10,6 +10,7 @@
  * @var bool $verified Whether the user's email address is verified.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.purchases.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $tones = [
 	'completed' => 'success',
@@ -92,3 +93,4 @@ $tones = [
 
 	<?php $this->partial( 'repository.pagination', [ 'pagination' => $pagination ] ); ?>
 <?php endif; ?>
+<?php $this->slot( 'pages.client.purchases.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

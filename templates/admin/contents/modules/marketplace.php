@@ -22,6 +22,8 @@
 
 use SmartLicenseServer\Admin\ContentHandlers\ModulesPage;
 
+$this->slot( 'admin.contents.modules.marketplace.before-content', $data );
+
 ?>
 <div
 	class="smliser-admin-page smliser-modules"
@@ -62,3 +64,4 @@ use SmartLicenseServer\Admin\ContentHandlers\ModulesPage;
 		</noscript>
 	</div>
 </div>
+<?php $this->slot( 'admin.contents.modules.marketplace.after-content', $data ); ?>

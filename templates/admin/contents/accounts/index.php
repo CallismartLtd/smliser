@@ -27,6 +27,7 @@ use SmartLicenseServer\Utils\Format;
 defined( 'SMLISER_ROOT' ) || exit;
 
 $url   = static fn ( string $tab, array $query = [] ) : string => $urlmanager->admin_accounts_page_url( $tab, $query )->url();
+$this->slot( 'admin.contents.accounts.index.before-content', $data );
 $total = static fn ( string $tab ) : int => array_sum( $statuses[ $tab ] ?? [] );
 $other = static fn ( string $tab ) : int => $total( $tab ) - (int) ( $statuses[ $tab ]['active'] ?? 0 );
 
@@ -354,3 +355,4 @@ $kpis = [
 		</aside>
 	</div>
 </div>
+<?php $this->slot( 'admin.contents.accounts.index.after-content', $data ); ?>

@@ -17,6 +17,7 @@
  * @var SmartLicenseServer\Admin\ContentHandlers\ToolsPage $page_handler
  * @var SmartLicenseServer\Core\Request $request
  */
+$this->slot( 'admin.contents.system.background.before-content', $data );
 
 $menu_args = $page_handler->get_top_menu_args( $request );
 $running   = $detected['mode'];
@@ -158,3 +159,4 @@ $chevron = '<svg class="smliser-diagnostics-panel-chevron" viewBox="0 0 24 24" w
 		<?php endforeach; ?>
 	</div>
 </div>
+<?php $this->slot( 'admin.contents.system.background.after-content', $data ); ?>

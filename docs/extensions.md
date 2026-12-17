@@ -293,8 +293,11 @@ but never replace a core one.
 
 Slots let extensions contribute HTML at explicitly declared locations in admin,
 client-dashboard and public templates. They are separate from events: the page
-chooses the location and supplies the context. There are no built-in slot
-locations yet; add and document them progressively where needed.
+chooses the location and supplies the context. Built-in slot locations follow
+the template path dot notation plus a position name, such as
+`admin.contents.license.index.before-content` or
+`pages.repository.app.after-content`; the full list, with each location and
+its context, is in [Page slots reference](slots.md).
 
 Implement `SmartLicenseServer\Templates\SlotContentInterface` and register an
 instance during the extension's `boot()`:
@@ -306,31 +309,32 @@ use SmartLicenseServer\Templates\SlotManager;
 
 final class AppNotice implements SlotContentInterface {
     public function render( array $context ) : string {
-        return '<p>' . escHtml( $context['app_name'] ) . '</p>';
+        return '<p>' . escHtml( $context['card']['name'] ) . '</p>';
     }
 }
 
 // Inside the extension's boot(Container $container):
 $container->get( SlotManager::class )->add(
-    'repository.app.after-summary',
+    'pages.repository.app.after-content',
     $container->get( AppNotice::class ),
     10
 );
 ```
 
-In an admin or themed PHP template, declare that location with:
+An admin or themed PHP template declares its location with:
 
 ```php
-<?php $this->slot( 'repository.app.after-summary', [ 'app_name' => $app_name ] ); ?>
+<?php $this->slot( 'admin.contents.index.after-content', $data ); ?>
 ```
 
-Use descriptive, namespaced slot names, and document each slot's location and
-context when introducing it. An unregistered slot prints nothing. Multiple
-contents render in ascending priority and, for equal priorities, registration
-order. `SlotManager::render()` returns the HTML instead of printing it;
-`remove( $name, $content )` removes that object's registrations from a slot.
-The manager is shared for the request, so extensions and templates use the
-same registrations.
+Use the naming pattern for new slots (`<template dot path>.<position>` with
+`before-content` and `after-content` for ordinary templates), and document
+each slot's location and context in [docs/slots.md](slots.md). An unregistered
+slot prints nothing. Multiple contents render in ascending priority and, for
+equal priorities, registration order. `SlotManager::render()` returns the HTML
+instead of printing it; `remove( $name, $content )` removes that object's
+registrations from a slot. The manager is shared for the request, so
+extensions and templates use the same registrations.
 
 Extensions run trusted PHP, and the slot prints the HTML they return without
 escaping it again. Content implementations must translate their own strings,

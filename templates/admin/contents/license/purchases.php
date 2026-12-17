@@ -20,6 +20,7 @@ use SmartLicenseServer\Monetization\Purchase;
 defined( 'SMLISER_ROOT' ) || exit;
 
 $args     = $page_handler->get_menu_args( $request );
+$this->slot( 'admin.contents.license.purchases.before-content', $data );
 $base_url = $urlmanager->admin_license_page_url( 'purchases' );
 $limit    = (int) $request->get( 'limit', 20 );
 $filters  = [ '' => [ smliser__( 'All' ), array_sum( $status_counts ) ] ];
@@ -120,3 +121,4 @@ foreach ( Purchase::get_statuses() as $key ) {
 		<?php endif; ?>
 	</div>
 </div>
+<?php $this->slot( 'admin.contents.license.purchases.after-content', $data ); ?>

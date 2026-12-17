@@ -18,6 +18,7 @@ use const SMLISER_APP_NAME;
 defined( 'SMLISER_ROOT' ) || exit;
 
 ?>
+<?php $this->slot( 'admin.contents.index.before-content', $data ); ?>
 <div class="smliser-admin-dashboard-template overview">
     <?php smliser_print_admin_content_header(
     	[
@@ -333,3 +334,4 @@ function smliser_format_metric_label( string $key ) {
 	// Fallback: Convert snake_case to Title Case
 	return ucwords( str_replace( '_', ' ', $key ) );
 }
+$this->slot( 'admin.contents.index.after-content', $data );

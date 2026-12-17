@@ -25,15 +25,21 @@ $dashboard_theme = is_array( $dashboard_data ) ? (string) ( $dashboard_data['the
 	<?php $this->head(); ?>
 </head>
 <body>
+	<?php $this->slot( 'layout.before-header', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>
 	<?php if ( '' === $view->get_frame() ) : // A frame brings its own navigation. ?>
 		<?php $this->partial( 'header' ); ?>
 	<?php endif; ?>
+	<?php $this->slot( 'layout.after-header', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>
 
 	<main class="site-main">
+		<?php $this->slot( 'layout.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>
 		<?php echo $content; // phpcs:ignore -- rendered page. ?>
+		<?php $this->slot( 'layout.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>
 	</main>
 
+	<?php $this->slot( 'layout.before-footer', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>
 	<?php $this->partial( 'footer' ); ?>
+	<?php $this->slot( 'layout.after-footer', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>
 
 	<?php $this->footer(); ?>
 </body>

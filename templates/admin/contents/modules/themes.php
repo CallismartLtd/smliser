@@ -15,6 +15,7 @@
  * @var SmartLicenseServer\Admin\ContentHandlers\ModulesPage $page_handler
  * @var SmartLicenseServer\Core\Request $request
  */
+$this->slot( 'admin.contents.modules.themes.before-content', $data );
 
 $fallback = $recorded !== $active;
 ?>
@@ -123,3 +124,4 @@ $fallback = $recorded !== $active;
 		</div>
 	<?php endif; ?>
 </div>
+<?php $this->slot( 'admin.contents.modules.themes.after-content', $data ); ?>

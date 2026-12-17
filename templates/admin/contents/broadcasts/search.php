@@ -12,6 +12,7 @@
  */
 
 defined( 'SMLISER_ROOT' ) || exit; ?>
+<?php $this->slot( 'admin.contents.broadcasts.search.before-content', $data ); ?>
 
 <div class="smliser-admin-page">
     <?php smliser_print_admin_content_header( $menu_args ); ?>
@@ -68,3 +69,4 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
         </div>
     </div>
 </div>
+<?php $this->slot( 'admin.contents.broadcasts.search.after-content', $data ); ?>

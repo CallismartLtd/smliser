@@ -11,6 +11,7 @@
  * @var array{accept: string, decline: string, cancel: string, switch: string} $actions
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.transfers.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 ?>
 <?php if ( null !== $link && 'invalid' === $link['state'] ) : ?>
@@ -130,3 +131,4 @@
 		</ul>
 	</section>
 <?php endif; ?>
+<?php $this->slot( 'pages.client.transfers.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

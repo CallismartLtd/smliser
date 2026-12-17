@@ -6,6 +6,7 @@
  * @var SmartLicenseServer\HostedApps\WPTheme $app
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'partials.repository.details-wptheme.before-content', [ 'view' => $this->view(), 'app' => $app ?? null ] + $this->view()->get_data() );
 
 $facts = [
 	'Requires WordPress' => $app->requires_at_least(),
@@ -16,3 +17,4 @@ $facts = [
 <?php foreach ( array_filter( $facts, fn ( $value ) : bool => '' !== (string) $value ) as $label => $value ) : ?>
 	<div><dt><?php echo escHtml( $label ); ?></dt><dd><code><?php echo escHtml( (string) $value ); ?></code></dd></div>
 <?php endforeach; ?>
+<?php $this->slot( 'partials.repository.details-wptheme.after-content', [ 'view' => $this->view(), 'app' => $app ?? null ] + $this->view()->get_data() ); ?>

@@ -25,6 +25,18 @@ final class MonetizationTemplatesTest extends TestCase {
 		};
 		$theme = new class {
 			public function partial( string $name, array $data ) : void {}
+
+			/** @param array<string, mixed> $context */
+			public function slot( string $name, array $context = [] ) : void {}
+
+			public function view() : object {
+				return new class {
+					/** @return array<string, mixed> */
+					public function get_data() : array {
+						return [];
+					}
+				};
+			}
 		};
 		$purchase = [
 			'id' => 8, 'product' => 'App <b>', 'price' => '$10', 'method' => 'Test Pay', 'status' => 'Started', 'status_key' => 'started',
@@ -48,13 +60,30 @@ final class MonetizationTemplatesTest extends TestCase {
 	 * @param array<string, mixed> $vars
 	 */
 	private function render( string $template, array $vars ) : string {
-		return ( static function () use ( $template, $vars ) : string {
+		$path = self::DIR . $template . '.php';
+		$theme = new class {
+			public function partial( string $name, array $data ) : void {}
+
+			/** @param array<string, mixed> $context */
+			public function slot( string $name, array $context = [] ) : void {}
+
+			public function view() : object {
+				return new class {
+					/** @return array<string, mixed> */
+					public function get_data() : array {
+						return [];
+					}
+				};
+			}
+		};
+
+		return ( function () use ( $path, $vars ) : string {
 			extract( $vars );
 			ob_start();
-			require self::DIR . $template . '.php';
+			require $path;
 
 			return (string) ob_get_clean();
-		} )();
+		} )->call( $theme );
 	}
 
 	/**

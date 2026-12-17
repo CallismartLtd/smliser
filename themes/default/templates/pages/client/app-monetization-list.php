@@ -7,6 +7,7 @@
  * @var array{page: int, total_pages: int, previous_url: string, next_url: string} $pagination
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.app-monetization-list.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 ?>
 <p class="dash-lead"><?php smliser_esc_html_e( 'Sell your apps: give each one pricing tiers, sold by the payment providers this site offers. Buyers get a license for the tier they buy.' ); ?></p>
 
@@ -38,3 +39,4 @@
 
 	<?php $this->partial( 'repository.pagination', [ 'pagination' => $pagination ] ); ?>
 <?php endif; ?>
+<?php $this->slot( 'pages.client.app-monetization-list.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

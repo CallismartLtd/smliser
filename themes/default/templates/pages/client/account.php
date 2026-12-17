@@ -16,6 +16,7 @@
  * @var array<string, string> $actions
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.account.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $hidden_email = '<input type="text" class="security-email" value="' . escAttr( $email ) . '" autocomplete="username" tabindex="-1" aria-hidden="true" readonly style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">';
 ?>
@@ -137,3 +138,4 @@ $hidden_email = '<input type="text" class="security-email" value="' . escAttr( $
 		<?php endif; ?>
 	</section>
 </section>
+<?php $this->slot( 'pages.client.account.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

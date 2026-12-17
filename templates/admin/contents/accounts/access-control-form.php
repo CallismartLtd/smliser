@@ -24,6 +24,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 $current_tab     = $request->get( 'tab' ) ?? $request->route_param( 'tab' );
+$this->slot( 'admin.contents.accounts.access-control-form.before-content', $data );
 $current_section = $request->query( 'section', '' );
 $render_roles    = in_array( $current_tab, ['service-accounts', 'users', ], true )
 	|| in_array( $current_section, ['add-new-member', 'edit-member'], true );
@@ -366,3 +367,4 @@ if ( $render_image_only ) {
 
     </form>
 </div>
+<?php $this->slot( 'admin.contents.accounts.access-control-form.after-content', $data ); ?>

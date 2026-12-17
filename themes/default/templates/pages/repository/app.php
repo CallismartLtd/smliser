@@ -23,6 +23,7 @@
  * @var SmartLicenseServer\Environments\Application\Theming\View $view
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.repository.app.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $details_partial = 'repository.details-' . $type['slug'];
 ?>
@@ -147,3 +148,4 @@ $details_partial = 'repository.details-' . $type['slug'];
 		<?php endif; ?>
 	</aside>
 </div>
+<?php $this->slot( 'pages.repository.app.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

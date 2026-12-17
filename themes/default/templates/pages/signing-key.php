@@ -11,6 +11,7 @@
  * @var SmartLicenseServer\Environments\Application\Theming\View $view
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.signing-key.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $example = <<<'PHP'
 use Callismart\SmliserUpdateClient\Endpoint;
@@ -72,3 +73,4 @@ PHP;
 		<p><?php smliser_esc_html_e( 'Apps that know only the old key refuse packages signed with a new one. When the site\'s owner announces a new key, ship an update of your app that trusts both the old and the new key before the switch, so your users keep receiving updates.' ); ?></p>
 	</section>
 <?php endif; ?>
+<?php $this->slot( 'pages.signing-key.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

@@ -9,6 +9,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 $title        = sprintf( smliser__( 'Edit WordPress Plugin: %s' ), $app->get_name() );
+$this->slot( 'admin.contents.repository.edit-wpplugin.before-content', $data );
 $other_fields = [
 	[
 		'label' => __( 'Required PHP Version', 'smliser' ),
@@ -139,3 +140,4 @@ $assets = [
 ];
 
 include __DIR__ . '/uploader.php';
+$this->slot( 'admin.contents.repository.edit-wpplugin.after-content', $data );

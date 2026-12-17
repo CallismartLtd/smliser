@@ -490,6 +490,7 @@ return [
 		'The marketplace publishes no themes yet.' => 'La place de marché ne publie encore aucun thème.',
 		'The module could not be installed.' => 'Le module n’a pas pu être installé.',
 		'The package will be installed even if its signature is missing or invalid. Continue only for a package you built or received directly.' => 'Le paquet sera installé même si sa signature est absente ou invalide. Ne continuez que pour un paquet que vous avez construit ou reçu directement.',
+		'The payment did not go through. You can try again.' => 'Le paiement n’a pas abouti. Vous pouvez réessayer.',
 		'The payment window could not be opened. Please try again.' => 'La fenêtre de paiement n’a pas pu s’ouvrir. Veuillez réessayer.',
 		'The preference could not be saved.' => 'La préférence n’a pas pu être enregistrée.',
 		'The receipt could not be loaded.' => 'Le justificatif n’a pas pu être chargé.',

@@ -490,6 +490,7 @@ return [
 		'The marketplace publishes no themes yet.' => 'Маркетплейс пока не публикует темы.',
 		'The module could not be installed.' => 'Не удалось установить модуль.',
 		'The package will be installed even if its signature is missing or invalid. Continue only for a package you built or received directly.' => 'Пакет будет установлен, даже если его подпись отсутствует или недействительна. Продолжайте только для пакета, который вы собрали или получили напрямую.',
+		'The payment did not go through. You can try again.' => 'Оплата не прошла. Можно попробовать ещё раз.',
 		'The payment window could not be opened. Please try again.' => 'Не удалось открыть окно оплаты. Повторите попытку.',
 		'The preference could not be saved.' => 'Не удалось сохранить настройку.',
 		'The receipt could not be loaded.' => 'Не удалось загрузить квитанцию.',

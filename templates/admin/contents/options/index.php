@@ -19,6 +19,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 $menu_args = $page_handler->get_menu_args( $request );
+$this->slot( 'admin.contents.options.index.before-content', $data );
 // The menu's own page: like the other menus' pages, its name alone.
 $menu_args['breadcrumbs'] = [ [ 'label' => $menu_args['breadcrumbs'][0]['label'], 'icon' => 'ti ti-home' ] ];
 
@@ -75,3 +76,4 @@ $menu_args['breadcrumbs'] = [ [ 'label' => $menu_args['breadcrumbs'][0]['label']
 		</div>
 	</form>
 </div>
+<?php $this->slot( 'admin.contents.options.index.after-content', $data ); ?>

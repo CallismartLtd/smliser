@@ -21,6 +21,7 @@
  *     automatic_updates?: bool, paid?: bool, saved_credentials?: bool
  * } $card See ModulesPage::card().
  */
+$this->slot( 'admin.contents.modules.card.before-content', [ 'card' => $card ] + $data );
 
 ?>
 <article class="smliser-module-card<?php echo $card['highlight'] ? ' is-highlighted' : ''; ?>" data-module-card data-module-kind="<?php echo escAttr( $card['kind'] ); ?>" data-slug="<?php echo escAttr( $card['slug'] ); ?>" data-module-paid="<?php echo ! empty( $card['paid'] ) ? '1' : '0'; ?>" data-saved-credentials="<?php echo ! empty( $card['saved_credentials'] ) ? '1' : '0'; ?>" data-auto-updates="<?php echo ! empty( $card['automatic_updates'] ) ? '1' : '0'; ?>"<?php if ( ! empty( $card['manage'] ) ) : ?> data-module-actions="<?php echo escAttr( (string) json_encode( $card['actions'], JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE ) ); ?>"<?php endif; ?>>
@@ -90,3 +91,4 @@
 		</footer>
 	<?php endif; ?>
 </article>
+<?php $this->slot( 'admin.contents.modules.card.after-content', [ 'card' => $card ] + $data ); ?>

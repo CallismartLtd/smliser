@@ -6,6 +6,7 @@
  *
  * @author Callistus Nwachukwu
  */
+$this->slot( 'partials.diagrams.missing.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 ?>
 <svg viewBox="0 0 260 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -19,3 +20,4 @@
 
 	<rect x="204" y="54" width="56" height="32" rx="8" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.35" />
 </svg>
+<?php $this->slot( 'partials.diagrams.missing.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

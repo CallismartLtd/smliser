@@ -62,13 +62,28 @@ final class AppTemplateTest extends TestCase {
 			],
 		];
 
-		return ( static function () use ( $vars ) : string {
+		$template = self::TEMPLATE;
+		$theme = new class {
+			/** @param array<string, mixed> $context */
+			public function slot( string $name, array $context = [] ) : void {}
+
+			public function view() : object {
+				return new class {
+					/** @return array<string, mixed> */
+					public function get_data() : array {
+						return [];
+					}
+				};
+			}
+		};
+
+		return ( function () use ( $template, $vars ) : string {
 			extract( $vars );
 			ob_start();
-			require self::TEMPLATE;
+			require $template;
 
 			return (string) ob_get_clean();
-		} )();
+		} )->call( $theme );
 	}
 
 	public function test_a_read_only_role_gets_no_forms() : void {

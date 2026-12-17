@@ -33,6 +33,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 $input_id = $field['upload_name'];
+$this->slot( 'admin.contents.options.site-image-field.before-content', $data );
 $preview  = '' !== $field['url'] ? $field['url'] : $field['default_url'];
 ?>
 <div
@@ -94,3 +95,4 @@ $preview  = '' !== $field['url'] ? $field['url'] : $field['default_url'];
 		</div>
 	</div>
 </div>
+<?php $this->slot( 'admin.contents.options.site-image-field.after-content', $data ); ?>

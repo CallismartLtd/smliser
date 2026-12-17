@@ -20,6 +20,7 @@
  * @var string $sales_url The app owner's sales ledger.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.app-monetization.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $hidden = static function ( array $fields ) : void {
 	foreach ( $fields as $name => $value ) {
@@ -397,3 +398,4 @@ $provider_field = static function ( string $name_prefix, string $id_prefix, stri
 		</form>
 	</section>
 <?php endif; ?>
+<?php $this->slot( 'pages.client.app-monetization.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

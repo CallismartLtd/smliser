@@ -10,6 +10,7 @@
  * @var string $redirect_url Where to return after signing up (?redirect_url=, this site only); may be empty.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.auth.sign-up.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 if ( null !== $this->principal() ) {
 	$this->partial( 'auth.signed-in' );
@@ -65,3 +66,4 @@ printf( smliser_esc_html__( 'I agree to the %1$s and the %2$s.' ), $terms, $priv
 		<p><?php smliser_esc_html_e( 'Have an account?' ); ?> <a href="<?php echo escUrl( $this->urls()->login_url( '', '' !== $redirect_url ? [ 'redirect_url' => $redirect_url ] : [] )->url() ); ?>"><?php smliser_esc_html_e( 'Sign in' ); ?></a></p>
 	</div>
 </div>
+<?php $this->slot( 'pages.auth.sign-up.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

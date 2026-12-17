@@ -68,6 +68,8 @@ $current_submenu = $resolved['submenu'] ?? null;
 $editor_fullscreen = 'settings' === $current_slug && 'email' === $submenu_slug && ! $request->isEmpty( 'template' )
 	&& '1' === (string) $settings->get( UserSettings::EMAIL_EDITOR_FULLSCREEN_NAME, '0' );
 
+$this->slot( 'admin.index.before-content', $data );
+
 if ( $request->isEmpty( 'noheader' ) ) {
 
 	/*
@@ -139,3 +141,5 @@ $this->render( Shell::CONTENT_TEMPLATE, [
 $this->render( Shell::FOOTER_TEMPLATE, [
 	'assets_manager' => $assets_manager
 ] );
+
+$this->slot( 'admin.index.after-content', $data );

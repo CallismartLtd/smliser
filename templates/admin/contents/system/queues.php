@@ -21,6 +21,8 @@
 
 use Callismart\Background\Queue\JobDTO;
 
+$this->slot( 'admin.contents.system.queues.before-content', $data );
+
 $section   = $request->query( 'section' );
 $is_failed = 'failed' === $section;
 
@@ -236,3 +238,4 @@ if ( 'failed' === $request->query( 'section' ) ) {
         </span>
     </div>
 </div>
+<?php $this->slot( 'admin.contents.system.queues.after-content', $data ); ?>

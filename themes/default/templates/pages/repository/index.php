@@ -11,6 +11,7 @@
  * @var SmartLicenseServer\Environments\Application\Theming\View $view
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.repository.index.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 ?>
 <div class="page-heading">
@@ -40,3 +41,4 @@
 		</section>
 	<?php endforeach; ?>
 <?php endif; ?>
+<?php $this->slot( 'pages.repository.index.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

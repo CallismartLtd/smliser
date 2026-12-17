@@ -16,7 +16,9 @@
 	<div class="dashboard-main">
 
 		<main class="dashboard-content" id="dashboard-content">
+			<?php $this->slot( 'admin.content.before-content', $data ); ?>
 			<?php $callback( $request ) ?>
+			<?php $this->slot( 'admin.content.after-content', $data ); ?>
 		</main>
 
 	</div>

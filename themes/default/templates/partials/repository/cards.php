@@ -7,6 +7,7 @@
  * @var string $empty What to say when there are no apps; empty to say nothing.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'partials.repository.cards.before-content', [ 'view' => $this->view(), 'apps' => $apps ?? [], 'empty' => $empty ?? '' ] + $this->view()->get_data() );
 
 ?>
 <?php if ( [] === $apps ) : ?>
@@ -39,3 +40,4 @@
 		<?php endforeach; ?>
 	</ul>
 <?php endif; ?>
+<?php $this->slot( 'partials.repository.cards.after-content', [ 'view' => $this->view(), 'apps' => $apps ?? [], 'empty' => $empty ?? '' ] + $this->view()->get_data() ); ?>

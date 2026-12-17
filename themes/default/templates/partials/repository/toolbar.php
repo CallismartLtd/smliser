@@ -10,6 +10,7 @@
  * @var array|null $current The current type's summary; null on the repository page.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'partials.repository.toolbar.before-content', [ 'view' => $this->view(), 'types' => $types ?? [], 'search' => $search ?? '', 'current' => $current ?? null ] + $this->view()->get_data() );
 
 $all    = $this->urls()->repository_url()->url();
 $action = null === $current ? $all : $current['url'];
@@ -31,3 +32,4 @@ $label  = null === $current ? smliser__( 'Search the repository' ) : sprintf( sm
 		<?php endforeach; ?>
 	</nav>
 </div>
+<?php $this->slot( 'partials.repository.toolbar.after-content', [ 'view' => $this->view(), 'types' => $types ?? [], 'search' => $search ?? '', 'current' => $current ?? null ] + $this->view()->get_data() ); ?>

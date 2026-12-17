@@ -10,6 +10,7 @@
  * @var string $action The save action's URL.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.app-new.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 ?>
 <p class="dash-lead"><?php smliser_esc_html_e( 'Upload the app\'s zip file. Everything else about the app you can edit once it is uploaded.' ); ?></p>
@@ -55,3 +56,4 @@
 
 	<button type="submit" class="btn btn-accent"><?php smliser_esc_html_e( 'Upload' ); ?></button>
 </form>
+<?php $this->slot( 'pages.client.app-new.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

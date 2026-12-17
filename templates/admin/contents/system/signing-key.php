@@ -21,6 +21,8 @@
 
 use SmartLicenseServer\HostedApps\HostingAttestation;
 
+$this->slot( 'admin.contents.system.signing-key.before-content', $data );
+
 $menu_args  = $page_handler->get_top_menu_args( $request );
 $configured = HostingAttestation::KEY_CONFIGURED === $signing['status'];
 $missing    = HostingAttestation::KEY_MISSING === $signing['status'];
@@ -205,3 +207,4 @@ $snippet = static function ( string $value ) : void {
 		</details>
 	</div>
 </div>
+<?php $this->slot( 'admin.contents.system.signing-key.after-content', $data ); ?>

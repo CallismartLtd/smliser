@@ -15,6 +15,8 @@
 
 use SmartLicenseServer\Environments\Application\Update\UpdateService;
 
+$this->slot( 'admin.contents.system.updates.before-content', $data );
+
 $menu_args = $page_handler->get_top_menu_args( $request );
 $check     = $overview['check'];
 $run       = $overview['run'];
@@ -331,3 +333,4 @@ echo escHtml(
 		</details>
 	</div>
 </div>
+<?php $this->slot( 'admin.contents.system.updates.after-content', $data ); ?>

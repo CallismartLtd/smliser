@@ -16,6 +16,7 @@
  * @var string $list_url
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.app-license.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $tones = [
 	'active'      => 'success',
@@ -232,3 +233,4 @@ $status_form = function ( string $action, string $label, string $question = '' )
 		<?php $this->partial( 'repository.pagination', [ 'pagination' => $history_pagination ] ); ?>
 	<?php endif; ?>
 </section>
+<?php $this->slot( 'pages.client.app-license.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

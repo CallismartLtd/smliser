@@ -11,6 +11,7 @@
  * @var SmartLicenseServer\Environments\Application\Theming\View $view
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.repository.type.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $empty = '' === $search
 	? sprintf( smliser__( 'No %s are hosted here yet.' ), $type['plural'] )
@@ -24,3 +25,4 @@ $empty = '' === $search
 <?php $this->partial( 'repository.toolbar', [ 'types' => $types, 'search' => $search, 'current' => $type ] ); ?>
 <?php $this->partial( 'repository.cards', [ 'apps' => $apps, 'empty' => $empty ] ); ?>
 <?php $this->partial( 'repository.pagination', [ 'pagination' => $pagination ] ); ?>
+<?php $this->slot( 'pages.repository.type.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

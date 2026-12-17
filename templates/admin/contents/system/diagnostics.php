@@ -11,6 +11,8 @@
 
 use SmartLicenseServer\Utils\Format;
 
+$this->slot( 'admin.contents.system.diagnostics.before-content', $data );
+
 $menu_args = $page_handler->get_top_menu_args( $request );
 
 $section_icons = [
@@ -75,3 +77,4 @@ $section_icons = [
         </div>
     <?php endif; ?>
 </div>
+<?php $this->slot( 'admin.contents.system.diagnostics.after-content', $data ); ?>

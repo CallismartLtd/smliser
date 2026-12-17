@@ -19,6 +19,7 @@
  * @var SmartLicenseServer\Environments\Application\Theming\View $view
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.repository.downloads.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 ?>
 <nav class="crumbs" aria-label="<?php smliser_esc_attr_e( 'Breadcrumb' ); ?>">
@@ -103,3 +104,4 @@
 <?php if ( [] !== $pricing ) : ?>
 	<?php $this->partial( 'repository.pricing', [ 'tiers' => $pricing ] ); ?>
 <?php endif; ?>
+<?php $this->slot( 'pages.repository.downloads.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

@@ -15,6 +15,7 @@
 
 defined( 'SMLISER_ROOT' ) || exit;
 ?>
+<?php $this->slot( 'admin.contents.options.theme.before-content', $data ); ?>
 <div class="smliser-options-form smliser-settings-form smliser-settings-theme">
 	<section class="smliser-settings-section" id="settings-theme" aria-labelledby="settings-theme-title">
 		<header class="smliser-settings-section-header">
@@ -43,3 +44,4 @@ defined( 'SMLISER_ROOT' ) || exit;
 		</div>
 	</section>
 </div>
+<?php $this->slot( 'admin.contents.options.theme.after-content', $data ); ?>

@@ -14,6 +14,7 @@
 unset( $menu_args['breadcrumbs'][0] );
 
 defined( 'SMLISER_ROOT' ) || exit; ?>
+<?php $this->slot( 'admin.contents.broadcasts.index.before-content', $data ); ?>
 
 <div class="smliser-admin-page">
     <?php smliser_print_admin_content_header( $menu_args ); ?>
@@ -78,3 +79,4 @@ defined( 'SMLISER_ROOT' ) || exit; ?>
         <?php endif; ?>
     </div>
 </div>
+<?php $this->slot( 'admin.contents.broadcasts.index.after-content', $data ); ?>

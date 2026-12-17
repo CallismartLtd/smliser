@@ -23,6 +23,7 @@
  * @var string $monetization_url The app's monetization page; "" when the role cannot sell it.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.app.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $tones = [
 	'active'    => 'success',
@@ -403,3 +404,4 @@ $app_ref = [ 'app_type' => $app['type'], 'app_slug' => $app['slug'] ];
 		<?php endif; ?>
 	</section>
 <?php endif; ?>
+<?php $this->slot( 'pages.client.app.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

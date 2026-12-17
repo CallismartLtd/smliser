@@ -29,6 +29,7 @@ use SmartLicenseServer\Monetization\Purchase;
 defined( 'SMLISER_ROOT' ) || exit;
 
 $args = $page_handler->get_menu_args( $request );
+$this->slot( 'admin.contents.license.purchase.before-content', $data );
 
 \array_splice( $args['breadcrumbs'], 1, 0, [ [ 'label' => smliser__( 'Purchases' ), 'url' => $urlmanager->admin_license_page_url( 'purchases' ) ] ] );
 
@@ -297,3 +298,4 @@ $hidden = static function ( Purchase $purchase ) : void {
 		</div>
 	<?php endif; ?>
 </div>
+<?php $this->slot( 'admin.contents.license.purchase.after-content', $data ); ?>

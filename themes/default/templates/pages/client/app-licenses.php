@@ -13,6 +13,7 @@
  * @var string $issue_url The issue action; empty when the role may not issue licenses.
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
+$this->slot( 'pages.client.app-licenses.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $tones = [
 	'active'      => 'success',
@@ -146,3 +147,4 @@ $filtered = '' !== $filters['app'] || '' !== $filters['status'] || '' !== $filte
 		</form>
 	</section>
 <?php endif; ?>
+<?php $this->slot( 'pages.client.app-licenses.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

@@ -21,6 +21,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 $menu_args                   = $page_handler->get_menu_args( $request );
+$this->slot( 'admin.contents.options.cache.form.before-content', $data );
 $current_label               = end( $menu_args['breadcrumbs'] )['label'];
 $menu_args['breadcrumbs'][1] = [
 	'label' => $current_label,
@@ -126,3 +127,4 @@ $current_url = smliser_get_current_url()->remove_query_param( 'message', 'sectio
         </form>
     <?php endif; ?>
 </div>
+<?php $this->slot( 'admin.contents.options.cache.form.after-content', $data ); ?>

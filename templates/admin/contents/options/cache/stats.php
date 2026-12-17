@@ -21,6 +21,7 @@ use SmartLicenseServer\Utils\Format;
 defined( 'SMLISER_ROOT' ) || exit;
 
 $menu_args = $page_handler->get_menu_args( $request );
+$this->slot( 'admin.contents.options.cache.stats.before-content', $data );
 
 $extra        = $stats->get( 'extra', [] );
 $hits         = (int) $stats->get( CacheStats::KEY_HITS, 0 );
@@ -301,3 +302,4 @@ echo $hit_pct >= 80 ? 'excellent'
         <?php endif; ?>
     </div><!-- /.smlcd-wrap -->
 </div><!-- /.smliser-admin-page -->
+<?php $this->slot( 'admin.contents.options.cache.stats.after-content', $data ); ?>

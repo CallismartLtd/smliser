@@ -20,6 +20,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 $menu_args = $page_handler->get_menu_args( $request );
+$this->slot( 'admin.contents.options.cache.index.before-content', $data );
 
 $current_url = smliser_get_current_url()->remove_query_param( 'message', 'section', 'provider' );
 ?>
@@ -82,3 +83,4 @@ $current_url = smliser_get_current_url()->remove_query_param( 'message', 'sectio
         </div>
     </div>
 </div>
+<?php $this->slot( 'admin.contents.options.cache.index.after-content', $data ); ?>

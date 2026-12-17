@@ -20,6 +20,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 $args = $page_handler->get_menu_args( $request );
+$this->slot( 'admin.contents.options.monetization.form.before-content', $data );
 
 $current_label          = end( $args['breadcrumbs'] )['label'];
 $args['breadcrumbs'][1] = [
@@ -61,3 +62,4 @@ $current_url                     = smliser_get_current_url()->remove_query_param
         </form>
     <?php endif; ?>
 </div>
+<?php $this->slot( 'admin.contents.options.monetization.form.after-content', $data ); ?>

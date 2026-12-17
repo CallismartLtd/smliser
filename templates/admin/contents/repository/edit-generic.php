@@ -9,6 +9,7 @@
 defined( 'SMLISER_ROOT' ) || exit;
 
 $title = sprintf( smliser__( 'Edit %s: %s' ), $type_title, $app->get_name() );
+$this->slot( 'admin.contents.repository.edit-generic.before-content', $data );
 $other_fields = [
 	[
 		'label' => __( 'Support URL', 'smliser' ),
@@ -87,3 +88,4 @@ $assets['screenshot'] = [
 ];
 
 include __DIR__ . '/uploader.php';
+$this->slot( 'admin.contents.repository.edit-generic.after-content', $data );

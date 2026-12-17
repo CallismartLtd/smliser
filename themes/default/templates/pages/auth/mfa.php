@@ -13,6 +13,7 @@
  * @var string $email_action
  * @var string $verify_action
  */
+$this->slot( 'pages.auth.mfa.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 ?>
 <div class="panel">
 	<h1 class="panel-heading"><?php smliser_esc_html_e( 'Verify your sign-in' ); ?></h1>
@@ -56,3 +57,4 @@
 		<p class="panel-links"><a href="<?php echo escUrl( $this->urls()->login_url()->url() ); ?>"><?php smliser_esc_html_e( 'Cancel and sign in again' ); ?></a></p>
 	<?php endif; ?>
 </div>
+<?php $this->slot( 'pages.auth.mfa.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

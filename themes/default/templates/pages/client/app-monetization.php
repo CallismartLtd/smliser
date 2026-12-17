@@ -26,7 +26,8 @@ $hidden = static function ( array $fields ) : void {
 		printf( '<input type="hidden" name="%s" value="%s">', escAttr( $name ), escAttr( (string) $value ) );
 	}
 };
-$app_ref = [ 'app_type' => $app['type'], 'app_id' => $app['id'] ];
+$app_ref          = [ 'app_type' => $app['type'], 'app_id' => $app['id'] ];
+$currency_options = \SmartLicenseServer\Monetization\Currencies::options();
 $on_sale = $monetization['enabled'] && [] !== $tiers;
 $editing = $form['id'] > 0;
 
@@ -288,7 +289,15 @@ $provider_field = static function ( string $name_prefix, string $id_prefix, stri
 							<div class="field-row">
 								<label class="field">
 									<span class="field-label"><?php smliser_esc_html_e( 'Currency' ); ?></span>
-									<input type="text" name="prices[<?php echo escAttr( (string) $index ); ?>][currency]" id="prices_<?php echo escAttr( (string) $index ); ?>" value="<?php echo escAttr( $price['currency'] ); ?>" maxlength="3" pattern="[A-Za-z]{3}" placeholder="USD">
+									<select name="prices[<?php echo escAttr( (string) $index ); ?>][currency]" id="prices_<?php echo escAttr( (string) $index ); ?>">
+										<option value=""><?php smliser_esc_html_e( '-- Choose --' ); ?></option>
+										<?php foreach ( $currency_options as $currency_code => $currency_label ) : ?>
+											<option value="<?php echo escAttr( $currency_code ); ?>"<?php echo $currency_code === $price['currency'] ? ' selected' : ''; ?>><?php echo escHtml( $currency_label ); ?></option>
+										<?php endforeach; ?>
+										<?php if ( '' !== $price['currency'] && ! isset( $currency_options[ $price['currency'] ] ) ) : ?>
+											<option value="<?php echo escAttr( $price['currency'] ); ?>" selected><?php echo escHtml( $price['currency'] ); ?></option>
+										<?php endif; ?>
+									</select>
 								</label>
 								<label class="field">
 									<span class="field-label"><?php smliser_esc_html_e( 'Amount' ); ?></span>
@@ -301,7 +310,12 @@ $provider_field = static function ( string $name_prefix, string $id_prefix, stri
 						<div class="field-row">
 							<label class="field">
 								<span class="field-label"><?php smliser_esc_html_e( 'Currency' ); ?></span>
-								<input type="text" name="prices[__i__][currency]" id="prices___i__" maxlength="3" pattern="[A-Za-z]{3}" placeholder="USD">
+								<select name="prices[__i__][currency]" id="prices___i__">
+									<option value=""><?php smliser_esc_html_e( '-- Choose --' ); ?></option>
+									<?php foreach ( $currency_options as $currency_code => $currency_label ) : ?>
+										<option value="<?php echo escAttr( $currency_code ); ?>"><?php echo escHtml( $currency_label ); ?></option>
+									<?php endforeach; ?>
+								</select>
 							</label>
 							<label class="field">
 								<span class="field-label"><?php smliser_esc_html_e( 'Amount' ); ?></span>

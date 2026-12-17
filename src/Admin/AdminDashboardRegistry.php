@@ -97,20 +97,6 @@ final class AdminDashboardRegistry extends AbstractDashboardRegistry {
 			}
 		}
 
-		$this->add_top_menu( 'theme_toggle', [
-			'type'  => 'button',
-			'icons' => [
-				[ 'class' => 'dashboard-theme-icon dashboard-theme-icon-light ti ti-moon', 'attributes' => [ 'aria-hidden' => 'true' ] ],
-				[ 'class' => 'dashboard-theme-icon dashboard-theme-icon-dark ti ti-sun', 'attributes' => [ 'aria-hidden' => 'true' ] ],
-			],
-			'attributes' => [
-				'id'         => 'dashboard-theme-toggle',
-				'class'      => 'dashboard-theme-toggle',
-				'aria-label' => smliser__( 'Toggle theme' ),
-			],
-			'visibility' => true,
-		] );
-		
 		$this->add_top_menu( 'client_dashboard', [
 			'title'      => smliser__( 'Client Dashboard' ),
 			'type'       => 'link',

@@ -278,6 +278,8 @@
 					event.preventDefault();
 					this.start( form );
 				} );
+
+				this.bindCurrency( form );
 			} );
 
 			root.querySelectorAll( '[data-smliser-checkout-pay]' ).forEach( ( button ) => {
@@ -303,6 +305,104 @@
 					run( true );
 				}
 			} );
+		}
+
+		/**
+		 * Keep the ways to pay in step with the currency chosen: only the
+		 * providers that charge that currency are offered, and the price
+		 * summary shows its amount.
+		 *
+		 * @param {HTMLFormElement} form
+		 */
+		bindCurrency( form ) {
+			const select  = form.querySelector( 'select[name="currency"]' );
+			const hidden  = form.querySelector( 'input[type="hidden"][name="currency"]' );
+			const choices = Array.from( form.querySelectorAll( '[data-currencies]' ) );
+			const submit  = form.querySelector( '[type="submit"]' );
+			const price   = form.closest( '[data-smliser-checkout]' )?.querySelector( '[data-smliser-checkout-price]' );
+
+			if ( ! select && ! hidden ) {
+				return;
+			}
+
+			const lists = choices.map( ( choice ) => ( choice.dataset.currencies || '' )
+				.toUpperCase()
+				.split( ',' )
+				.filter( Boolean ) );
+
+			const supports = ( currency ) => 0 === lists.length
+				|| lists.some( ( list ) => 0 === list.length || list.includes( currency ) );
+
+			const sync = () => {
+				if ( select ) {
+					let valid = false;
+
+					Array.from( select.options ).forEach( ( option ) => {
+						const ok = '' === option.value || supports( option.value.toUpperCase() );
+
+						option.disabled = ! ok;
+
+						if ( ok && option.selected && '' !== option.value ) {
+							valid = true;
+						}
+					} );
+
+					if ( ! valid ) {
+						const first = Array.from( select.options ).find( ( option ) => ! option.disabled && '' !== option.value );
+
+						if ( first ) {
+							select.value = first.value;
+						}
+					}
+
+					let formatted = '';
+
+					try {
+						formatted = JSON.parse( select.dataset.prices || '{}' )[ select.value ] || '';
+					} catch ( error ) {
+						formatted = '';
+					}
+
+					if ( price && '' !== formatted ) {
+						price.textContent = formatted;
+					}
+				}
+
+				const currency = ( select ? select.value : hidden.value || '' ).toUpperCase();
+
+				choices.forEach( ( choice ) => {
+					const radio = choice.querySelector( 'input[name="provider_id"]' );
+					const list  = ( choice.dataset.currencies || '' ).toUpperCase().split( ',' ).filter( Boolean );
+					const ok    = '' === currency || 0 === list.length || list.includes( currency );
+
+					choice.hidden = ! ok;
+
+					if ( radio ) {
+						radio.disabled = ! ok;
+
+						if ( ! ok ) {
+							radio.checked = false;
+						}
+					}
+				} );
+
+				const shown = choices.filter( ( choice ) => ! choice.hidden );
+
+				if ( shown.length && ! shown.some( ( choice ) => choice.querySelector( 'input[name="provider_id"]' )?.checked ) ) {
+					const radio = shown[ 0 ].querySelector( 'input[name="provider_id"]' );
+
+					if ( radio ) {
+						radio.checked = true;
+					}
+				}
+
+				if ( submit && choices.length ) {
+					submit.disabled = 0 === shown.length;
+				}
+			};
+
+			select?.addEventListener( 'change', sync );
+			sync();
 		}
 
 		/** POST /checkout/{tier_id}/start */

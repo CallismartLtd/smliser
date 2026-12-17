@@ -1483,8 +1483,19 @@
 			const index = priceIndex++;
 
 			row.querySelectorAll( '[data-price]' ).forEach( ( input ) => {
-				input.name  = `prices[${ index }][${ input.dataset.price }]`;
-				input.value = 'currency' === input.dataset.price ? currency : amount;
+				input.name = `prices[${ index }][${ input.dataset.price }]`;
+
+				if ( 'currency' === input.dataset.price ) {
+					input.value = currency;
+
+					// Keep a saved currency the list does not have (older or exotic code).
+					if ( currency && input.value !== currency ) {
+						input.add( new Option( currency, currency ) );
+						input.value = currency;
+					}
+				} else {
+					input.value = amount;
+				}
 			} );
 
 			row.querySelector( '[data-price="currency"]' ).id = `prices_${ index }`;

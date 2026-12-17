@@ -12,6 +12,8 @@
  * @var SmartLicenseServer\Core\Request $request
  * @var \SmartLicenseServer\Admin\ContentHandlers\OptionsPage $page_handler
  * @var \SmartLicenseServer\Core\URLManager $urlmanager
+ * @var array{auto: string, light: string, dark: string} $themes
+ * @var string $preferences_url
  */
 
 defined( 'SMLISER_ROOT' ) || exit;
@@ -30,6 +32,8 @@ $menu_args['breadcrumbs'] = [ [ 'label' => $menu_args['breadcrumbs'][0]['label']
 			<p class="smliser-page-lead"><?php smliser_esc_html_e( 'How this repository presents itself, shows dates, and creates licenses.' ); ?></p>
 		</div>
 	</div>
+
+	<?php $this->render( 'admin.contents.options.theme', [ 'theme' => $theme, 'themes' => $themes, 'preferences_url' => $preferences_url ] ); ?>
 
 	<form action="" class="smliser-options-form smliser-settings-form" data-slug="general-settings-save">
 		<span class="smliser-spinner"></span>

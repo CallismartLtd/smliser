@@ -36,7 +36,7 @@ use SmartLicenseServer\Monetization\Sales\SalesUrls;
  *   starts_at                       Optional date: licenses start then, not when issued
  *                                   (a launch date, or a trial that starts later).
  *   pricing                         "free" or "paid".
- *   prices[<n>][currency]           ISO 4217 code (paid tiers; at least one).
+ *   prices[<n>][currency]           A code from Currencies::CODES (paid tiers; at least one).
  *   prices[<n>][amount]             Decimal amount, such as "49.00".
  *   recurring                       "1" to bill every term where the provider can.
  *   offers[<provider ID>][enabled]  "1" to sell through that provider.
@@ -265,7 +265,7 @@ class TierEditor {
 		$max_sites = trim( (string) $request->get( 'max_sites', '' ) );
 		// Raw, so line breaks survive; normalize_features() sanitizes each feature.
 		$features  = preg_split( '/[,\r\n]+/', (string) $request->get( 'features', '', false ) ) ?: [];
-		$prices    = PricingTier::PRICING_PAID === $pricing ? $this->read_prices( $request ) : [];
+		$prices    = PricingTier::PRICING_PAID === $pricing ? $this->read_prices( $request, $tier ) : [];
 
 		if ( $prices instanceof Exception ) {
 			return $prices;
@@ -303,13 +303,19 @@ class TierEditor {
 	/**
 	 * The submitted prices.
 	 *
-	 * @param Request $request
+	 * A currency must be one the editors offer (Currencies::CODES). A tier
+	 * keeps a price it already has in any other currency, so an older or
+	 * retired code does not block saving the tier.
+	 *
+	 * @param Request     $request
+	 * @param PricingTier $tier    The tier being saved.
 	 * @return list<Price>|Exception
 	 */
-	private function read_prices( Request $request ) : array|Exception {
+	private function read_prices( Request $request, PricingTier $tier ) : array|Exception {
 		$rows   = $request->get( 'prices', [], false );
 		$prices = [];
 		$seen   = [];
+		$kept   = array_keys( $tier->get_prices() );
 
 		foreach ( is_array( $rows ) ? $rows : [] as $index => $row ) {
 			$currency = strtoupper( trim( (string) ( is_array( $row ) ? ( $row['currency'] ?? '' ) : '' ) ) );
@@ -325,6 +331,11 @@ class TierEditor {
 			if ( null === $price || $price->is_zero() ) {
 				/* translators: %s: what the seller typed, such as "USD 49". */
 				return $this->refuse( $field, sprintf( smliser__( '"%s" is not a price. Give a currency code such as USD and an amount above zero, such as 49.00.' ), trim( $currency . ' ' . $amount ) ) );
+			}
+
+			if ( ! in_array( $price->currency, Currencies::CODES, true ) && ! in_array( $price->currency, $kept, true ) ) {
+				/* translators: %s: currency code. */
+				return $this->refuse( $field, sprintf( smliser__( '"%s" is not a currency a price can be given in. Choose one from the list.' ), $price->currency ) );
 			}
 
 			if ( isset( $seen[ $price->currency ] ) ) {

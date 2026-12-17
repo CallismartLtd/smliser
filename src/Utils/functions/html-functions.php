@@ -200,12 +200,12 @@ function smliser_render_input_field( array $args = [] ) : void {
 			// 	$attr_str
 			// );
 
-			smliser_render_toggle_switch([
+			smliser_render_toggle_switch( [
 				'id'	=> $input['name'],
 				'name'	=> $input['name'],
 				'value'	=> $input['value']
 
-			]);
+			] );
 			break;
 
 		case 'password':

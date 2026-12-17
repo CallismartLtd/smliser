@@ -24,9 +24,7 @@ use SmartLicenseServer\Schema\SchemaInstaller;
  */
 final class Extension implements ExtensionInterface, ExtensionActivationInterface, ExtensionUninstallInterface {
 
-	public function register( Container $container ) : void {
-
-	}
+	public function register( Container $container ) : void {}
 
 	public function boot( Container $container ) : void {
 		$container->get( MonetizationRegistry::class )->add( FlutterwaveProvider::class );

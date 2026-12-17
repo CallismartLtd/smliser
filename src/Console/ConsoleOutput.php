@@ -148,7 +148,7 @@ class ConsoleOutput implements OutputInterface {
 	/**
 	 * {@inheritdoc}
 	 */
-public function table( array $headers, array $rows, bool $unicode = true ) : void {
+	public function table( array $headers, array $rows, bool $unicode = true ) : void {
 		if ( $this->verbosity < static::VERBOSITY_NORMAL || [] === $headers ) {
 			return;
 		}

@@ -17,9 +17,9 @@ use SmartLicenseServer\Monetization\MonetizationRegistry;
  */
 class Extension implements ExtensionInterface {
 
-    public function register( Container $container ) : void {}
-    
-    public function boot( Container $container ) : void {
-        $container->get( MonetizationRegistry::class )->add( PaystackProvider::class );
-    }
+	public function register( Container $container ) : void {}
+	
+	public function boot( Container $container ) : void {
+		$container->get( MonetizationRegistry::class )->add( PaystackProvider::class );
+	}
 }

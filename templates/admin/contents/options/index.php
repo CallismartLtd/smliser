@@ -12,6 +12,8 @@
  * @var SmartLicenseServer\Core\Request $request
  * @var \SmartLicenseServer\Admin\ContentHandlers\OptionsPage $page_handler
  * @var \SmartLicenseServer\Core\URLManager $urlmanager
+ * @var array{auto: string, light: string, dark: string} $themes
+ * @var string $preferences_url
  */
 
 defined( 'SMLISER_ROOT' ) || exit;

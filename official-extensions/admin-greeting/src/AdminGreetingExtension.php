@@ -31,6 +31,8 @@ final class AdminGreetingExtension implements ExtensionInterface {
 	public function register( Container $container ) : void {}
 
 	public function boot( Container $container ) : void {
+		if ( \is_cli() ) return;
+		
 		$admin_dashboard = $container->get( AdminDashboardRegistry::class );
 		$assets          = $container->get( AssetsManager::class );
 		$urlmanager      = $container->get( URLManager::class );

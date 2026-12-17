@@ -30,6 +30,9 @@ final class HelloDollyExtension implements ExtensionInterface {
 	public function register( Container $container ) : void {}
 
 	public function boot( Container $container ) : void {
+
+		if ( is_cli() ) return;
+		
 		$guard = $container->get( Guard::class );
 		$urls  = $container->get( URLManager::class );
 		$request = $container->get( Request::class );

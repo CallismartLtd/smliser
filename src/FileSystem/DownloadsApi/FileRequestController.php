@@ -290,7 +290,7 @@ class FileRequestController {
 			$file_props = [
 				'type'         => 'document',
 				'is_file'      => false,
-				'name'         => sprintf( 'license-document-%d.txt', $license_id ),
+				'name'         => $license->get_document_filename(),
 				'content_type' => 'text/plain',
 			];
 
@@ -429,7 +429,7 @@ class FileRequestController {
 				[
 					'type'         => 'document',
 					'is_file'      => false,
-					'name'         => sprintf( 'license-document-%d.txt', $license->get_id() ),
+					'name'         => $license->get_document_filename(),
 					'content_type' => 'text/plain',
 				]
 			);
@@ -713,7 +713,7 @@ class FileRequestController {
 			$file_props = [
 				'type'         => 'document',
 				'is_file'      => false,
-				'name'         => sprintf( 'license-document-%d.txt', $license_id ),
+				'name'         => $license->get_document_filename(),
 				'content_type' => 'text/plain',
 			];
 

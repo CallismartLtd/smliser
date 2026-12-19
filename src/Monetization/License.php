@@ -834,6 +834,44 @@ class License extends DataStore {
 	}
 
 	/**
+	 * The suggested file name for this license's document.
+	 *
+	 * Named after the app the license is issued to, so buyers with several
+	 * apps can tell the documents apart. Licenses not yet issued to an app
+	 * keep the ID-based name.
+	 *
+	 * @return string
+	 */
+	public function get_document_filename() : string {
+		$app_prop = $this->get_app_prop( 'edit' );
+		$app      = null;
+
+		if ( isset( $this->app ) ) {
+			$app = $this->app;
+		} elseif ( is_array( $app_prop ) && ! empty( $app_prop['type'] ) && ! empty( $app_prop['slug'] ) ) {
+			try {
+				$app = $this->get_app();
+			} catch ( \Throwable ) {
+				$app = null;
+			}
+		}
+
+		if ( $app instanceof AbstractHostedApp ) {
+			$name = static::sanitize_text( $app->get_name() );
+			$name = preg_replace( '/[\\\\\/:*?"<>|]+/u', '-', $name ) ?? '';
+			$name = preg_replace( '/[^\p{L}\p{N}.\- _]+/u', '', $name ) ?? '';
+			$name = preg_replace( '/[\s_]+/u', '-', $name ) ?? '';
+			$name = trim( preg_replace( '/-+/u', '-', $name ) ?? '', '.-_' );
+
+			if ( '' !== $name ) {
+				return sprintf( '%s-license.txt', $name );
+			}
+		}
+
+		return sprintf( 'license-document-%d.txt', (int) $this->get_id() );
+	}
+
+	/**
 	 * The license document: a plain-text certificate of this license.
 	 *
 	 * Served by the document download routes and attached to the email that

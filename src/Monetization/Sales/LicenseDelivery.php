@@ -76,7 +76,7 @@ final class LicenseDelivery {
 			[
 				'type'     => 'base64',
 				'content'  => base64_encode( $license->to_document() ),
-				'filename' => sprintf( 'license-document-%d.txt', $license->get_id() ),
+				'filename' => $license->get_document_filename(),
 				'mime'     => 'text/plain',
 			],
 		];

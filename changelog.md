@@ -14,6 +14,10 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Changed
 
+- License documents downloaded or attached to emails are now named after the
+  app the license is issued to (for example, `Acme-Forms-license.txt`).
+  Licenses not yet issued to an app keep the
+  `license-document-{id}.txt` name.
 - The admin dashboard's theme toggle moved from the top bar to Settings >
   General settings, where System, Light and Dark are chosen and saved
   immediately.

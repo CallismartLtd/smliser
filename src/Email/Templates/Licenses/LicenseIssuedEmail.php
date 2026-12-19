@@ -178,7 +178,7 @@ class LicenseIssuedEmail extends EmailTemplate {
 			[
 				'type'     => 'base64',
 				'content'  => base64_encode( $this->license->to_document() ),
-				'filename' => sprintf( 'license-document-%d.txt', $this->license->get_id() ),
+				'filename' => $this->license->get_document_filename(),
 				'mime'     => 'text/plain',
 			],
 		];

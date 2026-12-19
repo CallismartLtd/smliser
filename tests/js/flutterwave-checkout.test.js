@@ -12,6 +12,7 @@ const source = fs.readFileSync( path.join( __dirname, '../../official-extensions
 function load() {
 	const registered = {};
 	const opened     = [];
+	const timers     = [];
 	const window     = {
 		smliserCheckout: {
 			register( id, handler ) {
@@ -24,19 +25,23 @@ function load() {
 		},
 	};
 
-	vm.runInNewContext( source, { window, document: { head: { appendChild() {} }, createElement: () => ( {} ) } } );
+	vm.runInNewContext( source, {
+		window,
+		document: { head: { appendChild() {} }, createElement: () => ( {} ) },
+		setTimeout: ( callback, delay ) => timers.push( { callback, delay } ),
+	} );
 
-	return { registered, opened };
+	return { registered, opened, timers };
 }
 
 function checkout() {
-	const calls = { verify: [], closed: 0 };
+	const calls = { verify: [], dismissed: 0 };
 
 	return {
 		calls,
 		api: {
 			verify: ( hint ) => calls.verify.push( JSON.parse( JSON.stringify( hint ) ) ),
-			closed: () => calls.closed++,
+			dismissed: () => calls.dismissed++,
 		},
 	};
 }
@@ -50,9 +55,9 @@ function checkout() {
 
 	// Opens the modal with the server's config and hands back the transaction ID only.
 	{
-		const { registered, opened } = load();
-		const { calls, api }         = checkout();
-		const config                 = { public_key: 'FLWPUBK', tx_ref: 'ref', amount: '25000.00', currency: 'NGN' };
+		const { registered, opened, timers } = load();
+		const { calls, api }                 = checkout();
+		const config                         = { public_key: 'FLWPUBK', tx_ref: 'ref', amount: '25000.00', currency: 'NGN' };
 
 		await registered.flutterwave( config, api );
 
@@ -62,11 +67,17 @@ function checkout() {
 
 		opened[ 0 ].callback( { transaction_id: 777, status: 'successful', amount: 999999 } );
 		assert.deepEqual( calls.verify, [ { transaction_id: '777' } ] );
+
+		// The modal closes itself shortly after reporting, so its receipt can be shown.
+		assert.equal( timers.length, 1 );
+		assert.equal( timers[ 0 ].delay, 5000 );
+		assert.equal( opened[ 0 ].closedByScript, undefined );
+		timers[ 0 ].callback();
 		assert.equal( opened[ 0 ].closedByScript, true );
 
 		// Closing after a report is not a cancellation.
 		opened[ 0 ].onclose();
-		assert.equal( calls.closed, 0 );
+		assert.equal( calls.dismissed, 0 );
 	}
 
 	// Closing the modal without paying tells the checkout.
@@ -77,7 +88,7 @@ function checkout() {
 		await registered.flutterwave( {}, api );
 		opened[ 0 ].onclose();
 
-		assert.equal( calls.closed, 1 );
+		assert.equal( calls.dismissed, 1 );
 		assert.deepEqual( calls.verify, [] );
 	}
 

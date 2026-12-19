@@ -155,8 +155,8 @@ final class FlutterwaveProviderTest extends TestCase {
 	public function test_its_icon_is_a_published_asset_and_it_has_a_description() : void {
 		$provider = $this->provider();
 
-		$this->assertSame( 'https://example.test/extensions/flutterwave/icon.svg?version=2.1.0', $provider->get_icon()?->url() );
-		$this->assertFileExists( dirname( __DIR__, 2 ) . '/official-extensions/flutterwave/assets/icon.svg' );
+		$this->assertSame( 'https://example.test/extensions/flutterwave/icon.png?version=2.1.0', $provider->get_icon()?->url() );
+		$this->assertFileExists( dirname( __DIR__, 2 ) . '/official-extensions/flutterwave/assets/icon.png' );
 		$this->assertNotSame( '', $provider->get_description() );
 	}
 
@@ -204,10 +204,10 @@ final class FlutterwaveProviderTest extends TestCase {
 		$this->assertSame( 'transaction_mismatch', $result->get_error_code() );
 	}
 
-	public function test_verify_by_reference_is_pending_until_flutterwave_has_a_transaction() : void {
+	public function test_verify_by_reference_is_none_until_flutterwave_has_a_transaction() : void {
 		$reference = self::CHECKOUT . '-0011aabb';
 
-		$this->assertSame( PaymentResult::PENDING, $this->provider()->verify_payment( $this->request( false, $reference ) )->status );
+		$this->assertSame( PaymentResult::NONE, $this->provider()->verify_payment( $this->request( false, $reference ) )->status );
 
 		$this->api[ '/transactions/verify_by_reference?tx_ref=' . $reference ] = $this->transaction( [ 'status' => 'failed' ] );
 		$this->assertSame( PaymentResult::FAILED, $this->provider()->verify_payment( $this->request( false, $reference ) )->status );

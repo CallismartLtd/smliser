@@ -27,11 +27,22 @@ use SmartLicenseServer\Monetization\Sales\SalesUrls;
 use SmartLicenseServer\Security\Authentication\Session\SessionManager;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\CSRF\CSRF;
+use SmartLicenseServer\SettingsAPI\Providers\SettingsStorageInterface;
+use SmartLicenseServer\SettingsAPI\Settings;
 
 final class CheckoutActionsTest extends TestCase {
 
 	public static function setUpBeforeClass() : void {
 		defined( 'APP_DEBUG' ) || define( 'APP_DEBUG', false );
+	}
+
+	protected function setUp() : void {
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/url-functions.php';
+		require_once dirname( __DIR__, 2 ) . '/src/Utils/functions/formating-functions.php';
+
+		$storage = $this->createStub( SettingsStorageInterface::class );
+		$storage->method( 'get' )->willReturnCallback( static fn ( string $key, mixed $default = null ) => $default );
+		Settings::instance( $storage );
 	}
 
 	/**

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-17 12:10+0000\n"
+"POT-Creation-Date: 2026-12-18 15:37+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Português (Brasil)\n"
 "Language: pt_BR\n"
@@ -118,13 +118,19 @@ msgstr "“%s” é um módulo pago: informe a chave de licença e o ID de servi
 msgid "\"%s\" is not a %s slug: use lowercase letters, digits and hyphens."
 msgstr "\"%s\" não é um slug de %s: use letras minúsculas, dígitos e hifens."
 
+#. translators: %s: currency code.
+#: src/Monetization/TierEditor.php:338
+#, php-format
+msgid "\"%s\" is not a currency a price can be given in. Choose one from the list."
+msgstr "\"%s\" não é uma moeda na qual um preço pode ser informado. Escolha uma da lista."
+
 #: src/RESTAPI/Handlers/Licensing.php:388
 #, php-format
 msgid "\"%s\" is not a date."
 msgstr "\"%s\" não é uma data."
 
 #. translators: %s: what the seller typed, such as "USD 49".
-#: src/Monetization/TierEditor.php:327
+#: src/Monetization/TierEditor.php:333
 #, php-format
 msgid "\"%s\" is not a price. Give a currency code such as USD and an amount above zero, such as 49.00."
 msgstr "\"%s\" não é um preço. Informe um código de moeda como USD e um valor acima de zero, como 49.00."
@@ -220,7 +226,7 @@ msgid "%1$s Accept Invitation %2$s"
 msgstr "%1$s Aceitar convite %2$s"
 
 #. translators: 1: "Deleted 2 purchases.", 2: the purchases kept and why.
-#: src/Admin/ActionHandlers/PurchaseReview.php:200
+#: src/Admin/ActionHandlers/PurchaseReview.php:201
 #, php-format
 msgid "%1$s Not deleted: %2$s"
 msgstr "%1$s Não excluído: %2$s"
@@ -1344,7 +1350,7 @@ msgid "A download token could not be issued; try again later."
 msgstr "Não foi possível emitir um token de download; tente novamente mais tarde."
 
 #. translators: %s: size limit, e.g. 2 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1232
+#: src/Environments/Application/Web/HttpDispatcher.php:1234
 #, php-format
 msgid "A file is too large: this server accepts files up to %s. Upload a smaller file, or ask the site's administrators to raise the limit (upload_max_filesize)."
 msgstr "Um arquivo é grande demais: este servidor aceita arquivos de até %s. Envie um arquivo menor ou peça aos administradores do site que aumentem o limite (upload_max_filesize)."
@@ -2199,7 +2205,7 @@ msgstr "Valor pago"
 msgid "Amount Paid: {{amount}} {{currency}}"
 msgstr "Valor pago: {{amount}} {{currency}}"
 
-#: src/Monetization/PurchaseEvent.php:144
+#: src/Monetization/PurchaseEvent.php:146
 msgid "Amount does not match"
 msgstr "O valor não confere"
 
@@ -2892,7 +2898,7 @@ msgstr "Não foi possível interromper a renovação automática. Tente novament
 msgid "Automatic renewal is stopped. The license keeps working until it ends."
 msgstr "A renovação automática foi interrompida. A licença continua funcionando até vencer."
 
-#: src/Monetization/PurchaseEvent.php:152
+#: src/Monetization/PurchaseEvent.php:154
 msgid "Automatic renewal stopped"
 msgstr "Renovação automática interrompida"
 
@@ -2997,7 +3003,7 @@ msgstr "Média de acessos/dia"
 msgid "Avg Downloads/Day"
 msgstr "Média de downloads/dia"
 
-#: templates/admin/contents/license/purchase.php:65 templates/admin/contents/license/purchases.php:112 themes/default/templates/pages/client/purchases.php:40
+#: templates/admin/contents/license/purchase.php:65 templates/admin/contents/license/purchases.php:110 themes/default/templates/pages/client/purchases.php:40
 msgid "Awaiting review"
 msgstr "Aguardando análise"
 
@@ -3099,7 +3105,7 @@ msgstr "Corpo"
 msgid "Boolean"
 msgstr "Booleano"
 
-#: templates/admin/contents/license/purchase.php:288
+#: templates/admin/contents/license/purchase.php:286
 msgid "Bought"
 msgstr "Comprado"
 
@@ -3181,7 +3187,7 @@ msgid "Buy"
 msgstr "Comprar"
 
 #. translators: %s: app name.
-#: src/Monetization/ActionHandlers/CheckoutActions.php:110 themes/default/templates/pages/checkout.php:67
+#: src/Monetization/ActionHandlers/CheckoutActions.php:116 themes/default/templates/pages/checkout.php:67
 #, php-format
 msgid "Buy %s"
 msgstr "Comprar %s"
@@ -3198,7 +3204,7 @@ msgstr "Comprar novamente"
 msgid "Buy from a store"
 msgstr "Comprar em uma loja"
 
-#: src/Email/Templates/Purchases/AdminPurchaseRequestEmail.php:86 templates/admin/contents/license/purchase.php:280 templates/admin/contents/license/purchases.php:80 themes/default/templates/pages/client/app-sales.php:36
+#: src/Email/Templates/Purchases/AdminPurchaseRequestEmail.php:86 templates/admin/contents/license/purchase.php:278 templates/admin/contents/license/purchases.php:80 themes/default/templates/pages/client/app-sales.php:36
 msgid "Buyer"
 msgstr "Comprador"
 
@@ -3320,7 +3326,7 @@ msgstr "Cancelar esta compra? Isso não cancela nem reembolsa nenhum pagamento q
 msgid "Cancel transfer"
 msgstr "Cancelar transferência"
 
-#: src/Monetization/Purchase.php:310
+#: src/Monetization/Purchase.php:302
 msgid "Cancelled"
 msgstr "Cancelado"
 
@@ -3328,7 +3334,7 @@ msgstr "Cancelado"
 msgid "Cancelled On"
 msgstr "Cancelado em"
 
-#: src/Monetization/PurchaseEvent.php:146
+#: src/Monetization/PurchaseEvent.php:148
 msgid "Cancelled by the buyer"
 msgstr "Cancelada pelo comprador"
 
@@ -3518,7 +3524,7 @@ msgstr ""
 msgid "Checking the app's files…"
 msgstr "Verificando os arquivos do app…"
 
-#: assets/js/checkout.js:427
+#: assets/js/checkout.js:614
 msgid "Checking the payment…"
 msgstr "Verificando o pagamento…"
 
@@ -3538,7 +3544,7 @@ msgstr "As tentativas de pagamento e as vendas concluídas deste aplicativo apar
 msgid "Checkout page"
 msgstr "Página de pagamento"
 
-#: src/Monetization/PurchaseEvent.php:139
+#: src/Monetization/PurchaseEvent.php:141
 msgid "Checkout started"
 msgstr "Checkout iniciado"
 
@@ -3663,7 +3669,7 @@ msgstr "Escolha o prazo da licença"
 msgid "Choose the optional emails you receive. Emails about your account security, purchases, payments, license keys and invitations are always sent."
 msgstr "Escolha os e-mails opcionais que você recebe. E-mails sobre a segurança da sua conta, compras, pagamentos, chaves de licença e convites são sempre enviados."
 
-#: src/Admin/ActionHandlers/PurchaseReview.php:192
+#: src/Admin/ActionHandlers/PurchaseReview.php:193
 msgid "Choose the purchases to delete."
 msgstr "Escolha as compras a excluir."
 
@@ -3830,6 +3836,10 @@ msgstr "Fechar caixa de diálogo"
 msgid "Close menu"
 msgstr "Fechar menu"
 
+#: themes/default/templates/pages/checkout.php:360
+msgid "Close the payment window"
+msgstr "Fechar a janela de pagamento"
+
 #: src/Background/Jobs/Apps/ExpireAppTransfersJob.php:42
 msgid "Closes app ownership transfer offers nobody answered in time and tells their senders."
 msgstr "Encerra as ofertas de transferência de aplicativos não respondidas a tempo e avisa os remetentes."
@@ -3894,7 +3904,11 @@ msgstr "Erro de compilação"
 msgid "Compile Warning"
 msgstr "Aviso de compilação"
 
-#: src/Monetization/Purchase.php:308
+#: themes/default/templates/pages/checkout.php:359
+msgid "Complete your payment"
+msgstr "Conclua o pagamento"
+
+#: src/Monetization/Purchase.php:300
 msgid "Completed"
 msgstr "Concluída"
 
@@ -4855,8 +4869,8 @@ msgstr "Padrão: %1$s e %2$s."
 msgid "Defines whether this repository operates in production, staging, or development mode."
 msgstr "Define se este repositório funciona em modo de produção, homologação ou desenvolvimento."
 
-#: templates/admin/contents/accounts/access-control-form.php:221 templates/admin/contents/broadcasts/index.php:37 templates/admin/contents/license/index.php:92 templates/admin/contents/license/purchase.php:265
-#: templates/admin/contents/license/purchase.php:269 templates/admin/contents/license/purchases.php:66 templates/admin/contents/repository/monetization.php:226 templates/admin/contents/repository/uploader.php:102
+#: templates/admin/contents/accounts/access-control-form.php:221 templates/admin/contents/broadcasts/index.php:37 templates/admin/contents/license/index.php:92 templates/admin/contents/license/purchase.php:264
+#: templates/admin/contents/license/purchase.php:268 templates/admin/contents/license/purchases.php:66 templates/admin/contents/repository/monetization.php:226 templates/admin/contents/repository/uploader.php:102
 #: themes/default/templates/pages/client/app-license.php:204 themes/default/templates/pages/client/app-monetization.php:184 themes/default/templates/pages/client/app.php:189 themes/default/templates/pages/client/app.php:192
 #: themes/default/templates/pages/client/app.php:246 themes/default/templates/pages/client/app.php:249 themes/default/templates/pages/client/organization.php:180 assets/js/admin/apps-uploader.js:1232
 #: assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
@@ -4947,12 +4961,12 @@ msgstr "Excluir organizações"
 msgid "Delete owners"
 msgstr "Excluir proprietários"
 
-#: templates/admin/contents/license/purchase.php:272
+#: templates/admin/contents/license/purchase.php:271
 msgid "Delete purchase"
 msgstr "Excluir compra"
 
 #. translators: %d: purchase ID.
-#: templates/admin/contents/license/purchase.php:269
+#: templates/admin/contents/license/purchase.php:268
 #, php-format
 msgid "Delete purchase #%d? This cannot be undone."
 msgstr "Excluir a compra nº %d? Isso não pode ser desfeito."
@@ -5000,8 +5014,8 @@ msgid "Delete the receipt file now? The purchase and its history stay."
 msgstr "Excluir o arquivo do comprovante agora? A compra e seu histórico são mantidos."
 
 #: templates/admin/contents/license/purchases.php:65
-msgid "Delete the selected purchases and their receipts? Purchases that were paid, are awaiting a decision or issued a license are kept. Payments are not cancelled or refunded. This cannot be undone."
-msgstr "Excluir as compras selecionadas e seus comprovantes? Compras pagas, aguardando decisão ou que emitiram uma licença são mantidas. Os pagamentos não são cancelados nem reembolsados. Isso não pode ser desfeito."
+msgid "Delete the selected purchases, their history and their receipts? Any license they issued is kept and keeps working. Payments are not cancelled or refunded. This cannot be undone."
+msgstr "Excluir as compras selecionadas, seu histórico e seus comprovantes? Qualquer licença emitida por elas é mantida e continua funcionando. Os pagamentos não são cancelados nem reembolsados. Isso não pode ser desfeito."
 
 #: assets/js/admin/json-editor.js:1085
 msgid "Delete this item?"
@@ -5028,7 +5042,7 @@ msgid "Deleted"
 msgstr "Excluído"
 
 #. translators: %d: number of purchases.
-#: src/Admin/ActionHandlers/PurchaseReview.php:196
+#: src/Admin/ActionHandlers/PurchaseReview.php:197
 #, php-format
 msgid "Deleted %d purchase."
 msgid_plural "Deleted %d purchases."
@@ -5069,9 +5083,9 @@ msgstr "Exclui linhas órfãs da tabela de metadados de licenças."
 msgid "Deletes raw analytics log entries older than the configured retention period to keep the table lean."
 msgstr "Exclui entradas brutas do log de análises mais antigas que o período de retenção configurado, para manter a tabela enxuta."
 
-#: templates/admin/contents/license/purchase.php:267
-msgid "Deletes this purchase, its history and its receipt. The buyer is not told, and no payment is cancelled or refunded."
-msgstr "Exclui esta compra, seu histórico e seu comprovante. O comprador não é avisado, e nenhum pagamento é cancelado ou reembolsado."
+#: templates/admin/contents/license/purchase.php:266
+msgid "Deletes this purchase, its history and its receipt. The license it issued is kept and keeps working. The buyer is not told, and no payment is cancelled or refunded."
+msgstr "Exclui esta compra, seu histórico e seu comprovante. A licença emitida é mantida e continua funcionando. O comprador não é avisado e nenhum pagamento é cancelado ou reembolsado."
 
 #: themes/default/templates/pages/client/account.php:111
 msgid "Deleting your account signs you out and removes your profile, preferences, sign-in methods and organization memberships for good. Licenses and purchases are kept for the seller's records, without the link to your account, and are linked again if you sign up later with the same verified email address."
@@ -5851,7 +5865,7 @@ msgstr "Informe um endereço de e-mail válido, por exemplo voce@exemplo.com."
 msgid "Enter a valid email address."
 msgstr "Informe um endereço de e-mail válido."
 
-#: src/Monetization/Sales/SalesService.php:1126
+#: src/Monetization/Sales/SalesService.php:1125
 msgid "Enter a valid email address; the license is sent there."
 msgstr "Informe um endereço de e-mail válido; a licença será enviada para ele."
 
@@ -5949,7 +5963,7 @@ msgstr "Informe o número máximo de domínios autorizados a instalar esta licen
 msgid "Enter the name of the %s author."
 msgstr "Informe o nome do autor de %s."
 
-#: src/Monetization/Sales/SalesService.php:1122
+#: src/Monetization/Sales/SalesService.php:1121
 msgid "Enter the name the license is issued to."
 msgstr "Informe o nome para quem a licença é emitida."
 
@@ -6014,7 +6028,7 @@ msgstr ""
 msgid "Error: do not run this console as root."
 msgstr "Erro: não execute este console como root."
 
-#: src/Monetization/PurchaseEvent.php:153 templates/admin/contents/index.php:185 templates/admin/contents/license/logs.php:59 templates/admin/contents/license/logs.php:178
+#: src/Monetization/PurchaseEvent.php:156 templates/admin/contents/index.php:185 templates/admin/contents/license/logs.php:59 templates/admin/contents/license/logs.php:178
 msgid "Event"
 msgstr "Evento"
 
@@ -6227,7 +6241,7 @@ msgstr "URL do repositório externo"
 msgid "Extracting %s to %s."
 msgstr "Extraindo %s para %s."
 
-#: src/Monetization/Purchase.php:309
+#: src/Monetization/Purchase.php:301
 msgid "Failed"
 msgstr "Falhou"
 
@@ -6825,7 +6839,7 @@ msgstr "Até logo %s, você saiu da conta em todos os dispositivos"
 msgid "Good bye, %s"
 msgstr "Até logo, %s"
 
-#: templates/admin/contents/license/purchase.php:284
+#: templates/admin/contents/license/purchase.php:282
 msgid "Guest"
 msgstr "Convidado"
 
@@ -9536,7 +9550,7 @@ msgstr "Nenhuma chave de acesso foi usada: a solicitação foi cancelada, expiro
 msgid "No passkeys are registered yet."
 msgstr "Nenhuma chave de acesso foi registrada ainda."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:481
+#: src/Monetization/ActionHandlers/CheckoutActions.php:568
 msgid "No payment was found yet. If you paid, check again in a moment."
 msgstr "Nenhum pagamento encontrado ainda. Se você pagou, verifique novamente em instantes."
 
@@ -9748,7 +9762,7 @@ msgstr "Nenhum ainda."
 msgid "None. Every app type can be uploaded without a key."
 msgstr "Nenhum. Todos os tipos de aplicativo podem ser enviados sem chave."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1341
+#: src/Environments/Application/Web/HttpDispatcher.php:1343
 msgid "Not Allowed"
 msgstr "Não permitido"
 
@@ -9768,7 +9782,7 @@ msgstr "Não compatível"
 msgid "Not an app file"
 msgstr "Não é um arquivo do aplicativo"
 
-#: src/Environments/Application/Health/SystemHealth.php:792 src/Monetization/ActionHandlers/CheckoutActions.php:604 themes/default/templates/pages/checkout.php:49
+#: src/Environments/Application/Health/SystemHealth.php:792 src/Monetization/ActionHandlers/CheckoutActions.php:691 themes/default/templates/pages/checkout.php:49
 msgid "Not available"
 msgstr "Não disponível"
 
@@ -9794,7 +9808,7 @@ msgstr "Não ativado"
 msgid "Not for sale"
 msgstr "Não está à venda"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1342 themes/default/templates/pages/client/not-found.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1344 themes/default/templates/pages/client/not-found.php:15
 msgid "Not found"
 msgstr "Não encontrado"
 
@@ -9850,7 +9864,7 @@ msgstr "Não é o proprietário? Este site ainda não está pronto; volte mais t
 msgid "Not tracked by this adapter"
 msgstr "Não rastreado por este adaptador"
 
-#: src/Monetization/PurchaseEvent.php:149
+#: src/Monetization/PurchaseEvent.php:151
 msgid "Note"
 msgstr "Nota"
 
@@ -10724,19 +10738,23 @@ msgstr "Pagamento recebido — obrigado"
 msgid "Payment Required"
 msgstr "Pagamento necessário"
 
-#: src/Monetization/PurchaseEvent.php:143
+#: src/Monetization/PurchaseEvent.php:155
+msgid "Payment abandoned"
+msgstr "Pagamento abandonado"
+
+#: src/Monetization/PurchaseEvent.php:145
 msgid "Payment confirmed"
 msgstr "Pagamento confirmado"
 
-#: src/Monetization/PurchaseEvent.php:147
+#: src/Monetization/PurchaseEvent.php:149
 msgid "Payment confirmed by a reviewer"
 msgstr "Pagamento confirmado por um revisor"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:478
+#: src/Monetization/ActionHandlers/CheckoutActions.php:565
 msgid "Payment confirmed. Your license is ready."
 msgstr "Pagamento confirmado. Sua licença está pronta."
 
-#: src/Monetization/PurchaseEvent.php:145
+#: src/Monetization/PurchaseEvent.php:147
 msgid "Payment failed"
 msgstr "Pagamento falhou"
 
@@ -10752,7 +10770,7 @@ msgstr "Instruções de pagamento para este plano"
 msgid "Payment method"
 msgstr "Forma de pagamento"
 
-#: src/Monetization/PurchaseEvent.php:142
+#: src/Monetization/PurchaseEvent.php:144
 msgid "Payment pending"
 msgstr "Pagamento pendente"
 
@@ -10772,7 +10790,7 @@ msgstr "Referência do pagamento (opcional)"
 msgid "Payment settings"
 msgstr "Configurações de pagamento"
 
-#: src/Monetization/PurchaseEvent.php:140
+#: src/Monetization/PurchaseEvent.php:142
 msgid "Payment started"
 msgstr "Pagamento iniciado"
 
@@ -10784,7 +10802,7 @@ msgstr "Dia de pico de acessos"
 msgid "Peak Day"
 msgstr "Dia de pico"
 
-#: src/Monetization/Purchase.php:307 themes/default/templates/pages/client/transfers.php:46 themes/default/templates/pages/client/transfers.php:105
+#: src/Monetization/Purchase.php:299 themes/default/templates/pages/client/transfers.php:46 themes/default/templates/pages/client/transfers.php:105
 msgid "Pending"
 msgstr "Pendente"
 
@@ -11281,10 +11299,6 @@ msgstr "Solicitações de compra"
 msgid "Purchases"
 msgstr "Compras"
 
-#: src/Monetization/Sales/SalesService.php:899 src/Monetization/Sales/SalesService.php:904
-msgid "Purchases that were paid, are awaiting a decision or issued a license are kept."
-msgstr "Compras pagas, aguardando decisão ou que emitiram uma licença são mantidas."
-
 #: src/Background/Schedule/CoreSchedules.php:160
 msgid "Purge Completed Jobs"
 msgstr "Limpar jobs concluídos"
@@ -11436,7 +11450,7 @@ msgstr "Arquivo do comprovante excluído automaticamente %d dias após a decisã
 msgid "Receipt pages"
 msgstr "Páginas do comprovante"
 
-#: src/Monetization/PurchaseEvent.php:141
+#: src/Monetization/PurchaseEvent.php:143
 msgid "Receipt sent for review"
 msgstr "Comprovante enviado para análise"
 
@@ -11557,7 +11571,7 @@ msgstr "Atualizar"
 msgid "Refresh stats"
 msgstr "Atualizar estatísticas"
 
-#: src/Monetization/Purchase.php:312 src/Monetization/PurchaseEvent.php:151
+#: src/Monetization/Purchase.php:304 src/Monetization/PurchaseEvent.php:153
 msgid "Refunded"
 msgstr "Reembolsado"
 
@@ -11586,7 +11600,7 @@ msgstr "Reinstalar a versão %s para reparar seus arquivos? O site ficará indis
 msgid "Reject"
 msgstr "Recusar"
 
-#: src/Monetization/Purchase.php:311 src/Monetization/PurchaseEvent.php:148
+#: src/Monetization/Purchase.php:303 src/Monetization/PurchaseEvent.php:150
 msgid "Rejected"
 msgstr "Rejeitado"
 
@@ -11757,7 +11771,7 @@ msgstr "Renovar"
 msgid "Renew automatically every term where the payment method supports it"
 msgstr "Renovar automaticamente a cada período quando a forma de pagamento permitir"
 
-#: src/Monetization/PurchaseEvent.php:150
+#: src/Monetization/PurchaseEvent.php:152
 msgid "Renewed"
 msgstr "Renovada"
 
@@ -11770,7 +11784,7 @@ msgid "Renews license"
 msgstr "Renova a licença"
 
 #. translators: %d: license ID.
-#: templates/admin/contents/license/purchases.php:99
+#: templates/admin/contents/license/purchases.php:97
 #, php-format
 msgid "Renews license #%d"
 msgstr "Renova a licença nº %d"
@@ -12803,7 +12817,7 @@ msgid "Select license status."
 msgstr "Selecione o status da licença."
 
 #. translators: %d: purchase ID.
-#: templates/admin/contents/license/purchases.php:93
+#: templates/admin/contents/license/purchases.php:92
 #, php-format
 msgid "Select purchase #%d"
 msgstr "Selecionar a compra nº %d"
@@ -13375,7 +13389,7 @@ msgstr "Entre ou crie uma conta para obter esta licença."
 msgid "Sign in to continue."
 msgstr "Entre para continuar."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:264
+#: src/Monetization/ActionHandlers/CheckoutActions.php:270
 msgid "Sign in to get this license."
 msgstr "Entre para obter esta licença."
 
@@ -13448,7 +13462,7 @@ msgid "Signed in as %s."
 msgstr "Conectado como %s."
 
 #. translators: %d: user ID.
-#: templates/admin/contents/license/purchase.php:284
+#: templates/admin/contents/license/purchase.php:282
 #, php-format
 msgid "Signed in as user #%d"
 msgstr "Conectado como usuário nº %d"
@@ -13696,7 +13710,7 @@ msgstr "Começar a vender"
 msgid "Start the queue worker shown in Tools > Background Processing. On shared hosting, use the combined `smliser cron` command instead."
 msgstr "Inicie o worker da fila mostrado em Ferramentas > Processamento em segundo plano. Em hospedagem compartilhada, use o comando combinado `smliser cron`."
 
-#: src/Monetization/Purchase.php:306 templates/admin/contents/license/purchases.php:85 themes/default/templates/pages/client/purchases.php:58
+#: src/Monetization/Purchase.php:298 templates/admin/contents/license/purchases.php:85 themes/default/templates/pages/client/purchases.php:58
 msgid "Started"
 msgstr "Iniciado"
 
@@ -14990,7 +15004,7 @@ msgstr "Falha na gravação de teste do arquivo de cache."
 msgid "The canonical filename for this artifact is required."
 msgstr "O nome de arquivo canônico deste artefato é obrigatório."
 
-#: src/Monetization/Sales/SalesService.php:1130
+#: src/Monetization/Sales/SalesService.php:1129
 msgid "The checkout could not be started. Please reload the page and try again."
 msgstr "Não foi possível iniciar o checkout. Recarregue a página e tente novamente."
 
@@ -15538,7 +15552,7 @@ msgstr "O último %s enfileirado, em %s, falhou."
 msgid "The library %1$s of the extension \"%2$s\" is outside its vendor folder."
 msgstr "A biblioteca %1$s da extensão \"%2$s\" está fora da sua pasta vendor."
 
-#: src/Monetization/Sales/SalesService.php:983
+#: src/Monetization/Sales/SalesService.php:982
 msgid "The license being renewed no longer exists."
 msgstr "A licença a renovar não existe mais."
 
@@ -15547,7 +15561,7 @@ msgstr "A licença a renovar não existe mais."
 msgid "The license could not be found. The license key or service ID may be incorrect."
 msgstr "A licença não foi encontrada. A chave de licença ou o ID do serviço pode estar incorreto."
 
-#: src/Monetization/Sales/SalesService.php:1024
+#: src/Monetization/Sales/SalesService.php:1023
 msgid "The license could not be issued. Please try again."
 msgstr "Não foi possível emitir a licença. Tente novamente."
 
@@ -15561,7 +15575,7 @@ msgstr "O e-mail de entrega da licença não corresponde a esta compra."
 
 #: src/Background/Jobs/Monetization/SendSaleLicenseEmailJob.php:38 src/Monetization/License.php:1697 src/Monetization/License.php:1710 src/Monetization/LicensingService.php:152
 #: src/Monetization/LicensingService.php:177 src/Monetization/LicensingService.php:200 src/Monetization/LicensingService.php:249 src/Monetization/LicensingService.php:292
-#: src/Monetization/Sales/SalesService.php:1145
+#: src/Monetization/Sales/SalesService.php:1144
 msgid "The license does not exist."
 msgstr "A licença não existe."
 
@@ -16166,7 +16180,7 @@ msgstr "Não foi possível iniciar o pagamento. Tente novamente."
 msgid "The payment did not go through."
 msgstr "O pagamento não foi concluído."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:480 assets/js/checkout.js:104
+#: src/Monetization/ActionHandlers/CheckoutActions.php:567 assets/js/checkout.js:169
 msgid "The payment did not go through. You can try again."
 msgstr "O pagamento não foi concluído. Você pode tentar novamente."
 
@@ -16186,7 +16200,7 @@ msgstr "Os provedores de pagamento pelos quais as licenças podem ser vendidas e
 msgid "The payment settings are saved."
 msgstr "As configurações de pagamento foram salvas."
 
-#: assets/js/checkout.js:133 assets/js/checkout.js:559
+#: assets/js/checkout.js:206 assets/js/checkout.js:746
 msgid "The payment window could not be opened. Please try again."
 msgstr "Não foi possível abrir a janela de pagamento. Tente novamente."
 
@@ -16237,7 +16251,7 @@ msgstr "O nível de preço foi excluído."
 msgid "The pricing tier is saved."
 msgstr "O nível de preço foi salvo."
 
-#: src/Monetization/Sales/SalesService.php:973
+#: src/Monetization/Sales/SalesService.php:972
 msgid "The pricing tier of this purchase no longer exists."
 msgstr "O nível de preço desta compra não existe mais."
 
@@ -16324,19 +16338,19 @@ msgstr "Não foi possível remover os recursos publicados em public/%s: %s"
 msgid "The purchase could not be cancelled. Please try again."
 msgstr "Não foi possível cancelar a compra. Tente novamente."
 
-#: src/Monetization/Sales/SalesService.php:907
+#: src/Monetization/Sales/SalesService.php:903 src/Monetization/Sales/SalesService.php:906
 msgid "The purchase could not be deleted. Please try again."
 msgstr "Não foi possível excluir a compra. Tente novamente."
 
-#: src/Monetization/Sales/SalesService.php:464 src/Monetization/Sales/SalesService.php:828 src/Monetization/Sales/SalesService.php:1059
+#: src/Monetization/Sales/SalesService.php:464 src/Monetization/Sales/SalesService.php:828 src/Monetization/Sales/SalesService.php:1058
 msgid "The purchase could not be updated. Please try again."
 msgstr "Não foi possível atualizar a compra. Tente novamente."
 
-#: src/Background/Jobs/Purchases/PurchaseEmailJob.php:60 src/Background/Jobs/Purchases/RasterizeReceiptJob.php:41 src/Monetization/Sales/SalesService.php:942
+#: src/Background/Jobs/Purchases/PurchaseEmailJob.php:60 src/Background/Jobs/Purchases/RasterizeReceiptJob.php:41 src/Monetization/Sales/SalesService.php:941
 msgid "The purchase does not exist."
 msgstr "A compra não existe."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:393
+#: src/Monetization/ActionHandlers/CheckoutActions.php:399
 msgid "The purchase was cancelled. This does not cancel or refund any payment you made."
 msgstr "A compra foi cancelada. Isso não cancela nem reembolsa nenhum pagamento que você fez."
 
@@ -16466,7 +16480,7 @@ msgstr "A requisição não veio deste site. Recarregue a página e tente novame
 msgid "The request failed."
 msgstr "A requisição falhou."
 
-#: assets/js/checkout.js:498 assets/js/page-forms.js:177 assets/js/page-forms.js:187
+#: assets/js/checkout.js:685 assets/js/page-forms.js:177 assets/js/page-forms.js:187
 msgid "The request failed. Please try again."
 msgstr "A requisição falhou. Tente novamente."
 
@@ -16474,7 +16488,7 @@ msgstr "A requisição falhou. Tente novamente."
 msgid "The request format or parameters provided are improperly structured."
 msgstr "O formato ou os parâmetros da requisição estão mal estruturados."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1336
+#: src/Environments/Application/Web/HttpDispatcher.php:1338
 msgid "The request method is not allowed on this server."
 msgstr "O método da requisição não é permitido neste servidor."
 
@@ -16530,7 +16544,7 @@ msgstr "A extensão solicitada não está instalada."
 msgid "The requested range cannot be satisfied."
 msgstr "O intervalo solicitado não pode ser atendido."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1337 themes/default/templates/pages/errors/404.php:16
+#: src/Environments/Application/Web/HttpDispatcher.php:1339 themes/default/templates/pages/errors/404.php:16
 msgid "The requested resource could not be found."
 msgstr "O recurso solicitado não foi encontrado."
 
@@ -16911,7 +16925,7 @@ msgid "The theme zip file must contain a style.css file"
 msgstr "O arquivo zip do tema deve conter um arquivo style.css"
 
 #. translators: %s: currency code.
-#: src/Monetization/TierEditor.php:332
+#: src/Monetization/TierEditor.php:343
 #, php-format
 msgid "The tier has two prices in %s. Give one price per currency."
 msgstr "O nível tem dois preços em %s. Informe um preço por moeda."
@@ -17073,7 +17087,7 @@ msgid "The upload is incomplete or damaged. Upload the release again (FTP client
 msgstr "O envio está incompleto ou danificado. Envie a versão novamente (clientes FTP devem usar o modo binário)."
 
 #. translators: %s: size limit, e.g. 8 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1227
+#: src/Environments/Application/Web/HttpDispatcher.php:1229
 #, php-format
 msgid "The upload is too large: this server accepts up to %s per request. Upload a smaller file, or ask the site's administrators to raise the limit (post_max_size)."
 msgstr "O envio é grande demais: este servidor aceita até %s por requisição. Envie um arquivo menor ou peça aos administradores do site que aumentem o limite (post_max_size)."
@@ -17537,11 +17551,11 @@ msgstr "Este é um e-mail de teste automático enviado de %s para verificar se s
 msgid "This is an automated test email sent from {{app_name}} to verify that your email provider is set up and working correctly. No action is required."
 msgstr "Este é um e-mail de teste automático enviado de {{app_name}} para verificar se seu provedor de e-mail está configurado e funcionando corretamente. Nenhuma ação é necessária."
 
-#: src/Monetization/Sales/SalesService.php:1157
+#: src/Monetization/Sales/SalesService.php:1156
 msgid "This license already renews automatically."
 msgstr "Esta licença já renova automaticamente."
 
-#: src/Monetization/Sales/SalesService.php:1149
+#: src/Monetization/Sales/SalesService.php:1148
 msgid "This license cannot be renewed with this option."
 msgstr "Esta licença não pode ser renovada com esta opção."
 
@@ -17586,7 +17600,7 @@ msgstr "Esta licença está desativada, portanto é recusada em todos os sites. 
 msgid "This license is not issued to an app, so it cannot be activated."
 msgstr "Esta licença não foi emitida para um app, então não pode ser ativada."
 
-#: src/Monetization/Sales/SalesService.php:1153
+#: src/Monetization/Sales/SalesService.php:1152
 msgid "This license is suspended or revoked. Contact the seller."
 msgstr "Esta licença está suspensa ou revogada. Fale com o vendedor."
 
@@ -17635,7 +17649,7 @@ msgstr "Esta monetização ainda não existe; adicione primeiro um nível de pre
 msgid "This operation is restricted under current system settings."
 msgstr "Esta operação está restrita pelas configurações atuais do sistema."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:90
+#: src/Monetization/ActionHandlers/CheckoutActions.php:96
 msgid "This option cannot be bought at the moment."
 msgstr "Esta opção não pode ser comprada no momento."
 
@@ -17672,7 +17686,7 @@ msgstr "Este processo executa a versão %s, não a nova %s. Execute a etapa de c
 msgid "This product is not for sale at the moment."
 msgstr "Este produto não está à venda no momento."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:231 src/Monetization/ActionHandlers/CheckoutActions.php:269 src/Monetization/Sales/SalesService.php:105
+#: src/Monetization/ActionHandlers/CheckoutActions.php:237 src/Monetization/ActionHandlers/CheckoutActions.php:275 src/Monetization/Sales/SalesService.php:105
 msgid "This product is not sold here."
 msgstr "Este produto não é vendido aqui."
 
@@ -17684,11 +17698,11 @@ msgstr "A entidade de segurança informada não é suportada."
 msgid "This purchase can no longer be cancelled. Contact the seller about any payment."
 msgstr "Esta compra não pode mais ser cancelada. Fale com o vendedor sobre qualquer pagamento."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:123
+#: src/Monetization/ActionHandlers/CheckoutActions.php:129
 msgid "This purchase does not exist, or it was started in another browser. Sign in to see your purchases."
 msgstr "Esta compra não existe ou foi iniciada em outro navegador. Entre para ver suas compras."
 
-#: src/Admin/ActionHandlers/PurchaseReview.php:170 src/Admin/ActionHandlers/PurchaseReview.php:229 src/Monetization/ActionHandlers/CheckoutActions.php:612
+#: src/Admin/ActionHandlers/PurchaseReview.php:171 src/Admin/ActionHandlers/PurchaseReview.php:230 src/Monetization/ActionHandlers/CheckoutActions.php:699
 msgid "This purchase does not exist."
 msgstr "Esta compra não existe."
 
@@ -17849,7 +17863,7 @@ msgid "Tier"
 msgstr "Plano"
 
 #. translators: %d: tier ID.
-#: templates/admin/contents/license/purchase.php:293
+#: templates/admin/contents/license/purchase.php:291
 #, php-format
 msgid "Tier #%d was deleted, so this purchase can no longer issue a license."
 msgstr "O nível nº %d foi excluído, então esta compra não pode mais emitir uma licença."
@@ -18417,7 +18431,7 @@ msgstr "Erro desconhecido da API do Resend."
 msgid "Unknown SendGrid API error."
 msgstr "Erro desconhecido da API do SendGrid."
 
-#: src/Background/Jobs/Purchases/PurchaseEmailJob.php:129 templates/admin/contents/license/purchase.php:290
+#: src/Background/Jobs/Purchases/PurchaseEmailJob.php:129 templates/admin/contents/license/purchase.php:288
 msgid "Unknown app"
 msgstr "Aplicativo desconhecido"
 
@@ -20121,7 +20135,7 @@ msgstr "Sua licença foi suspensa. Fale com o suporte para mais informações."
 msgid "Your license has expired. Renew now to restore access."
 msgstr "Sua licença expirou. Renove agora para restaurar o acesso."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:278
+#: src/Monetization/ActionHandlers/CheckoutActions.php:284
 msgid "Your license is ready. It was also sent to your email address."
 msgstr "Sua licença está pronta. Ela também foi enviada para seu endereço de e-mail."
 
@@ -20178,7 +20192,7 @@ msgstr "Sua senha foi alterada com sucesso. Se não foi você, fale com o suport
 msgid "Your password was changed. You were signed out on every other device."
 msgstr "Sua senha foi alterada. Você foi desconectado de todos os outros dispositivos."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:479 themes/default/templates/pages/checkout.php:309
+#: src/Monetization/ActionHandlers/CheckoutActions.php:566 themes/default/templates/pages/checkout.php:309
 msgid "Your payment is still being processed. We will email your license once it is confirmed."
 msgstr "Seu pagamento ainda está sendo processado. Enviaremos sua licença assim que for confirmado."
 
@@ -20210,7 +20224,7 @@ msgstr "Seu perfil foi salvo."
 msgid "Your profile, the emails you receive, and your data."
 msgstr "Seu perfil, os e-mails que você recebe e seus dados."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:187
+#: src/Monetization/ActionHandlers/CheckoutActions.php:193
 msgid "Your purchase"
 msgstr "Sua compra"
 
@@ -20239,7 +20253,7 @@ msgstr "Não foi possível salvar seu comprovante. Tente novamente."
 msgid "Your receipt is waiting for review. We will email you once it is decided."
 msgstr "Seu comprovante aguarda análise. Enviaremos um e-mail assim que houver uma decisão."
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:366
+#: src/Monetization/ActionHandlers/CheckoutActions.php:372
 msgid "Your receipt was sent. We will email you once the payment is reviewed."
 msgstr "Seu comprovante foi enviado. Enviaremos um e-mail assim que o pagamento for analisado."
 

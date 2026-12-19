@@ -52,6 +52,13 @@
 		/** 'open' | 'closed' | 'paid' */
 		#state = 'open';
 
+		/** The payment panel, while it is open. */
+		#panel  = null;
+		#body   = null;
+		#bound  = false;
+		#onKey  = null;
+		#abandoned = false;
+
 		constructor( app, { step, scope, button, purchaseUrl, handler } ) {
 			this.#app         = app;
 			this.#step        = step;
@@ -71,6 +78,64 @@
 
 		get purchaseUrl() {
 			return this.#purchaseUrl;
+		}
+
+		/**
+		 * The panel the provider's widget renders into: the theme's payment
+		 * panel, revealed, emptied and focused. Null when the theme has no
+		 * panel, so the provider can fall back to a redirect.
+		 *
+		 * @returns {HTMLElement|null} The panel's body element.
+		 */
+		get container() {
+			const panel = this.#panel
+				|| ( this.#scope && 'function' === typeof this.#scope.querySelector
+					? this.#scope.querySelector( '[data-smliser-checkout-panel]' )
+					: null )
+				|| document.querySelector( '[data-smliser-checkout-panel]' );
+			const body = panel && 'function' === typeof panel.querySelector
+				? panel.querySelector( '[data-smliser-checkout-panel-body]' )
+				: null;
+
+			if ( ! panel || ! body ) {
+				return null;
+			}
+
+			this.#panel = panel;
+			this.#body  = body;
+
+			// Empty it first: a previous provider's widget, or a stale report.
+			if ( 'function' === typeof body.replaceChildren ) {
+				body.replaceChildren();
+			} else {
+				body.innerHTML = '';
+			}
+
+			panel.hidden = false;
+			panel.removeAttribute?.( 'hidden' );
+
+			this.#bindPanel();
+			this.#emit( 'panel-open' );
+
+			// Move focus into the panel: the close button, or the body. A
+			// non-focusable element (the body) is made programmatically focusable.
+			const focus = panel.querySelector( '[data-smliser-checkout-panel-close]' ) || body;
+
+			if ( focus && 'function' === typeof focus.focus ) {
+				const focusable = [ 'button', 'a', 'input', 'select', 'textarea' ];
+
+				if ( ! focusable.includes( String( focus.tagName || '' ).toLowerCase() ) && 'function' === typeof focus.setAttribute ) {
+					focus.setAttribute( 'tabindex', '-1' );
+				}
+
+				try {
+					focus.focus();
+				} catch ( error ) {
+					// Some stubs have no focusable elements; ignore.
+				}
+			}
+
+			return body;
 		}
 
 		/** Open the provider's widget. */
@@ -115,6 +180,10 @@
 			}
 
 			this.#state = 'closed';
+			this.#closePanel();
+
+			// Tell the server the buyer walked away, before navigating away.
+			this.#abandon( 'dismissed' );
 
 			if ( this.#emit( 'dismissed' ) ) {
 				this.view();
@@ -128,10 +197,36 @@
 
 			this.#state = 'closed';
 			console.error( error );
+			this.#closePanel();
+
+			// Tell the server the widget could not open, before navigating away.
+			this.#abandon( 'error' );
 
 			if ( this.#emit( 'errored', { error } ) ) {
 				this.#app.say( this.#scope, __( 'The payment window could not be opened. Please try again.' ), 'error' );
 				setTimeout( () => this.view(), NAVIGATE_DELAY_MS );
+			}
+		}
+
+		/**
+		 * Leave the widget and go to a URL: the fallback when the theme has no
+		 * panel (container is null) or a provider's script fails to load. The
+		 * session is closed, so nothing else reports afterwards.
+		 *
+		 * @param {string} url Where to go; the purchase page when empty.
+		 */
+		redirect( url = '' ) {
+			if ( 'paid' === this.#state ) {
+				return;
+			}
+
+			this.#state = 'closed';
+			this.#closePanel();
+
+			const target = url || this.#purchaseUrl;
+
+			if ( target ) {
+				window.location.assign( target );
 			}
 		}
 
@@ -181,6 +276,7 @@
 			}
 
 			this.#state = 'closed';
+			this.#closePanel();
 
 			if ( this.#emit( 'cancelled', { response } ) ) {
 				window.location.assign( response.redirect || this.#purchaseUrl );
@@ -210,6 +306,7 @@
 			}
 
 			this.#state = 'paid';
+			this.#closePanel();
 
 			// A listener that prevents this takes over, verification included.
 			if ( ! this.#emit( report, { hint } ) ) {
@@ -224,6 +321,96 @@
 
 			// Also after a failed check: the purchase page checks again.
 			setTimeout( () => this.view(), NAVIGATE_DELAY_MS );
+		}
+
+		/*
+		 * The payment panel.
+		 */
+
+		/** Hide the panel and empty its body; emits smliser:checkout:panel-close. */
+		#closePanel() {
+			if ( ! this.#panel ) {
+				return;
+			}
+
+			this.#panel.hidden = true;
+			this.#panel.setAttribute?.( 'hidden', '' );
+
+			if ( this.#body ) {
+				if ( 'function' === typeof this.#body.replaceChildren ) {
+					this.#body.replaceChildren();
+				} else {
+					this.#body.innerHTML = '';
+				}
+			}
+
+			this.#panel  = null;
+			this.#body   = null;
+			this.#bound  = false;
+			this.#onKey  = null;
+
+			this.#emit( 'panel-close' );
+		}
+
+		/** Wire the close button, the backdrop and Escape once per open panel. */
+		#bindPanel() {
+			if ( this.#bound || ! this.#panel ) {
+				return;
+			}
+
+			this.#bound = true;
+
+			const close = () => this.dismissed();
+
+			this.#panel.querySelector( '[data-smliser-checkout-panel-close]' )
+				?.addEventListener( 'click', close );
+
+			const backdrop = this.#panel.querySelector( '[data-smliser-checkout-panel-backdrop]' );
+			backdrop?.addEventListener( 'click', close );
+
+			// A click on the panel's padding (outside the dialog) also closes it.
+			this.#panel.addEventListener( 'click', ( event ) => {
+				if ( event.target === this.#panel ) {
+					close();
+				}
+			} );
+
+			this.#onKey = ( event ) => {
+				if ( ( 'Escape' === event.key || 'Esc' === event.key ) && ! this.#panel?.hidden ) {
+					close();
+				}
+			};
+			document.addEventListener( 'keydown', this.#onKey );
+		}
+
+		/**
+		 * Fire-and-forget the abandonment report, before navigating away. Never
+		 * awaited and never allowed to break the redirect.
+		 *
+		 * @param {string} reason 'dismissed' or 'error'.
+		 */
+		#abandon( reason ) {
+			const url = this.#step?.abandon_url;
+
+			if ( this.#abandoned || ! url || 'function' !== typeof window.smliserFetch ) {
+				return;
+			}
+
+			this.#abandoned = true;
+
+			try {
+				window.smliserFetch( url, {
+					method: 'POST',
+					credentials: 'same-origin',
+					keepalive: true,
+					headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+					body: JSON.stringify( { reason } ),
+				} ).catch( () => {
+					// The report is best-effort; the redirect must not wait for it.
+				} );
+			} catch ( error ) {
+				// Same: never let the report break the navigation.
+			}
 		}
 
 		/**

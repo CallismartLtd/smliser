@@ -889,19 +889,18 @@ class SalesService {
 	}
 
 	/**
-	 * Delete a purchase that never reached a payment, with its history and receipt.
+	 * Delete a purchase, its history and its receipt — any purchase, whatever
+	 * its status. The license it issued is kept and keeps working: this removes
+	 * the purchase record, not the sale. The buyer is not told, and no payment
+	 * is cancelled or refunded.
 	 *
 	 * @param Purchase $purchase
 	 * @return true|Exception
 	 */
 	public function delete( Purchase $purchase ) : true|Exception {
-		if ( ! $purchase->is_deletable() ) {
-			return new Exception( 'purchase_kept', smliser__( 'Purchases that were paid, are awaiting a decision or issued a license are kept.' ), [ 'status' => 409 ] );
-		}
-
 		try {
 			if ( ! $purchase->delete() ) {
-				return new Exception( 'purchase_kept', smliser__( 'Purchases that were paid, are awaiting a decision or issued a license are kept.' ), [ 'status' => 409 ] );
+				return new Exception( 'purchase_not_deleted', smliser__( 'The purchase could not be deleted. Please try again.' ), [ 'status' => 409 ] );
 			}
 		} catch ( \Throwable $e ) {
 			return new Exception( 'purchase_not_deleted', smliser__( 'The purchase could not be deleted. Please try again.' ), [ 'status' => 500 ] );

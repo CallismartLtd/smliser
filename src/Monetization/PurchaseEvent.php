@@ -59,6 +59,8 @@ final class PurchaseEvent extends DataStore {
 	public const REFUNDED = 'refunded';
 	/** The subscription will not renew. */
 	public const SUBSCRIPTION_CANCELLED = 'subscription_cancelled';
+	/** The buyer closed the payment widget before paying; the purchase is unchanged. */
+	public const PAYMENT_ABANDONED = 'payment_abandoned';
 
 	private int $id = 0;
 
@@ -150,6 +152,7 @@ final class PurchaseEvent extends DataStore {
 			self::RENEWED, 'sale_renewed'                         => smliser__( 'Renewed' ),
 			self::REFUNDED, 'sale_refunded'                       => smliser__( 'Refunded' ),
 			self::SUBSCRIPTION_CANCELLED, 'sale_cancelled'        => smliser__( 'Automatic renewal stopped' ),
+			self::PAYMENT_ABANDONED                               => smliser__( 'Payment abandoned' ),
 			default                                               => smliser__( 'Event' ),
 		};
 	}
@@ -212,6 +215,29 @@ final class PurchaseEvent extends DataStore {
 		$sql = static::query()->select( 'id' )->from( TableName::PURCHASE_EVENTS->table() )
 			->where( 'provider_id', '=', $provider_id )
 			->where( 'provider_event_id', '=', $provider_event_id )
+			->limit( 1 );
+
+		return (bool) static::$DB->get_var( $sql->build(), $sql->get_bindings() );
+	}
+
+	/**
+	 * Whether this purchase already recorded a payment abandonment since a
+	 * moment, so a widget that reports dismissal repeatedly is not recorded
+	 * again.
+	 *
+	 * @param int               $purchase_id
+	 * @param DateTimeImmutable $since
+	 * @return bool
+	 */
+	public static function abandoned_since( int $purchase_id, DateTimeImmutable $since ) : bool {
+		if ( $purchase_id <= 0 ) {
+			return false;
+		}
+
+		$sql = static::query()->select( 'id' )->from( TableName::PURCHASE_EVENTS->table() )
+			->where( 'purchase_id', '=', $purchase_id )
+			->where( 'event_type', '=', self::PAYMENT_ABANDONED )
+			->where( 'created_at', '>=', $since->format( 'Y-m-d H:i:s' ) )
 			->limit( 1 );
 
 		return (bool) static::$DB->get_var( $sql->build(), $sql->get_bindings() );

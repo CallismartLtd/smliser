@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-17 12:10+0000\n"
+"POT-Creation-Date: 2026-12-18 15:37+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -118,13 +118,19 @@ msgstr "“%s”是付费模块：请输入其许可证密钥和服务 ID 以进
 msgid "\"%s\" is not a %s slug: use lowercase letters, digits and hyphens."
 msgstr "“%s”不是有效的%s别名：请使用小写字母、数字和连字符。"
 
+#. translators: %s: currency code.
+#: src/Monetization/TierEditor.php:338
+#, php-format
+msgid "\"%s\" is not a currency a price can be given in. Choose one from the list."
+msgstr "“%s”不是可用于设置价格的货币。请从列表中选择一种。"
+
 #: src/RESTAPI/Handlers/Licensing.php:388
 #, php-format
 msgid "\"%s\" is not a date."
 msgstr "“%s”不是日期。"
 
 #. translators: %s: what the seller typed, such as "USD 49".
-#: src/Monetization/TierEditor.php:327
+#: src/Monetization/TierEditor.php:333
 #, php-format
 msgid "\"%s\" is not a price. Give a currency code such as USD and an amount above zero, such as 49.00."
 msgstr "“%s”不是有效价格。请填写货币代码（如 USD）和大于零的金额（如 49.00）。"
@@ -219,7 +225,7 @@ msgid "%1$s Accept Invitation %2$s"
 msgstr "%1$s 接受邀请 %2$s"
 
 #. translators: 1: "Deleted 2 purchases.", 2: the purchases kept and why.
-#: src/Admin/ActionHandlers/PurchaseReview.php:200
+#: src/Admin/ActionHandlers/PurchaseReview.php:201
 #, php-format
 msgid "%1$s Not deleted: %2$s"
 msgstr "%1$s 未删除：%2$s"
@@ -1315,7 +1321,7 @@ msgid "A download token could not be issued; try again later."
 msgstr "无法签发下载令牌，请稍后重试。"
 
 #. translators: %s: size limit, e.g. 2 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1232
+#: src/Environments/Application/Web/HttpDispatcher.php:1234
 #, php-format
 msgid "A file is too large: this server accepts files up to %s. Upload a smaller file, or ask the site's administrators to raise the limit (upload_max_filesize)."
 msgstr "文件过大：此服务器接受的文件最大为 %s。请上传更小的文件，或请网站管理员提高限制（upload_max_filesize）。"
@@ -2170,7 +2176,7 @@ msgstr "已付金额"
 msgid "Amount Paid: {{amount}} {{currency}}"
 msgstr "已付金额：{{amount}} {{currency}}"
 
-#: src/Monetization/PurchaseEvent.php:144
+#: src/Monetization/PurchaseEvent.php:146
 msgid "Amount does not match"
 msgstr "金额不符"
 
@@ -2863,7 +2869,7 @@ msgstr "无法停止自动续订。请稍后再试。"
 msgid "Automatic renewal is stopped. The license keeps working until it ends."
 msgstr "自动续订已停止。许可证在到期前仍然有效。"
 
-#: src/Monetization/PurchaseEvent.php:152
+#: src/Monetization/PurchaseEvent.php:154
 msgid "Automatic renewal stopped"
 msgstr "自动续订已停止"
 
@@ -2968,7 +2974,7 @@ msgstr "日均访问"
 msgid "Avg Downloads/Day"
 msgstr "日均下载"
 
-#: templates/admin/contents/license/purchase.php:65 templates/admin/contents/license/purchases.php:112 themes/default/templates/pages/client/purchases.php:40
+#: templates/admin/contents/license/purchase.php:65 templates/admin/contents/license/purchases.php:110 themes/default/templates/pages/client/purchases.php:40
 msgid "Awaiting review"
 msgstr "等待审核"
 
@@ -3070,7 +3076,7 @@ msgstr "正文"
 msgid "Boolean"
 msgstr "布尔值"
 
-#: templates/admin/contents/license/purchase.php:288
+#: templates/admin/contents/license/purchase.php:286
 msgid "Bought"
 msgstr "已购买"
 
@@ -3152,7 +3158,7 @@ msgid "Buy"
 msgstr "购买"
 
 #. translators: %s: app name.
-#: src/Monetization/ActionHandlers/CheckoutActions.php:110 themes/default/templates/pages/checkout.php:67
+#: src/Monetization/ActionHandlers/CheckoutActions.php:116 themes/default/templates/pages/checkout.php:67
 #, php-format
 msgid "Buy %s"
 msgstr "购买 %s"
@@ -3169,7 +3175,7 @@ msgstr "再次购买"
 msgid "Buy from a store"
 msgstr "从商店购买"
 
-#: src/Email/Templates/Purchases/AdminPurchaseRequestEmail.php:86 templates/admin/contents/license/purchase.php:280 templates/admin/contents/license/purchases.php:80 themes/default/templates/pages/client/app-sales.php:36
+#: src/Email/Templates/Purchases/AdminPurchaseRequestEmail.php:86 templates/admin/contents/license/purchase.php:278 templates/admin/contents/license/purchases.php:80 themes/default/templates/pages/client/app-sales.php:36
 msgid "Buyer"
 msgstr "买家"
 
@@ -3291,7 +3297,7 @@ msgstr "取消此购买？这不会取消或退还您已支付的任何款项。
 msgid "Cancel transfer"
 msgstr "取消转让"
 
-#: src/Monetization/Purchase.php:310
+#: src/Monetization/Purchase.php:302
 msgid "Cancelled"
 msgstr "已取消"
 
@@ -3299,7 +3305,7 @@ msgstr "已取消"
 msgid "Cancelled On"
 msgstr "取消时间"
 
-#: src/Monetization/PurchaseEvent.php:146
+#: src/Monetization/PurchaseEvent.php:148
 msgid "Cancelled by the buyer"
 msgstr "已由买家取消"
 
@@ -3489,7 +3495,7 @@ msgstr ""
 msgid "Checking the app's files…"
 msgstr "正在检查应用的文件…"
 
-#: assets/js/checkout.js:427
+#: assets/js/checkout.js:614
 msgid "Checking the payment…"
 msgstr "正在检查付款…"
 
@@ -3509,7 +3515,7 @@ msgstr "此应用的结账尝试和已完成销售将显示在这里。"
 msgid "Checkout page"
 msgstr "结账页面"
 
-#: src/Monetization/PurchaseEvent.php:139
+#: src/Monetization/PurchaseEvent.php:141
 msgid "Checkout started"
 msgstr "结账已开始"
 
@@ -3634,7 +3640,7 @@ msgstr "选择许可证期限"
 msgid "Choose the optional emails you receive. Emails about your account security, purchases, payments, license keys and invitations are always sent."
 msgstr "选择您要接收的可选电子邮件。有关账户安全、购买、付款、许可证密钥和邀请的电子邮件始终会发送。"
 
-#: src/Admin/ActionHandlers/PurchaseReview.php:192
+#: src/Admin/ActionHandlers/PurchaseReview.php:193
 msgid "Choose the purchases to delete."
 msgstr "请选择要删除的购买。"
 
@@ -3801,6 +3807,10 @@ msgstr "关闭对话框"
 msgid "Close menu"
 msgstr "关闭菜单"
 
+#: themes/default/templates/pages/checkout.php:360
+msgid "Close the payment window"
+msgstr "关闭付款窗口"
+
 #: src/Background/Jobs/Apps/ExpireAppTransfersJob.php:42
 msgid "Closes app ownership transfer offers nobody answered in time and tells their senders."
 msgstr "关闭未及时答复的应用所有权转让报价，并通知其发送方。"
@@ -3865,7 +3875,11 @@ msgstr "编译错误"
 msgid "Compile Warning"
 msgstr "编译警告"
 
-#: src/Monetization/Purchase.php:308
+#: themes/default/templates/pages/checkout.php:359
+msgid "Complete your payment"
+msgstr "完成付款"
+
+#: src/Monetization/Purchase.php:300
 msgid "Completed"
 msgstr "已完成"
 
@@ -4826,8 +4840,8 @@ msgstr "默认：%1$s 和 %2$s。"
 msgid "Defines whether this repository operates in production, staging, or development mode."
 msgstr "定义此存储库以生产、预发布还是开发模式运行。"
 
-#: templates/admin/contents/accounts/access-control-form.php:221 templates/admin/contents/broadcasts/index.php:37 templates/admin/contents/license/index.php:92 templates/admin/contents/license/purchase.php:265
-#: templates/admin/contents/license/purchase.php:269 templates/admin/contents/license/purchases.php:66 templates/admin/contents/repository/monetization.php:226 templates/admin/contents/repository/uploader.php:102
+#: templates/admin/contents/accounts/access-control-form.php:221 templates/admin/contents/broadcasts/index.php:37 templates/admin/contents/license/index.php:92 templates/admin/contents/license/purchase.php:264
+#: templates/admin/contents/license/purchase.php:268 templates/admin/contents/license/purchases.php:66 templates/admin/contents/repository/monetization.php:226 templates/admin/contents/repository/uploader.php:102
 #: themes/default/templates/pages/client/app-license.php:204 themes/default/templates/pages/client/app-monetization.php:184 themes/default/templates/pages/client/app.php:189 themes/default/templates/pages/client/app.php:192
 #: themes/default/templates/pages/client/app.php:246 themes/default/templates/pages/client/app.php:249 themes/default/templates/pages/client/organization.php:180 assets/js/admin/apps-uploader.js:1232
 #: assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
@@ -4918,12 +4932,12 @@ msgstr "删除组织"
 msgid "Delete owners"
 msgstr "删除所有者"
 
-#: templates/admin/contents/license/purchase.php:272
+#: templates/admin/contents/license/purchase.php:271
 msgid "Delete purchase"
 msgstr "删除购买"
 
 #. translators: %d: purchase ID.
-#: templates/admin/contents/license/purchase.php:269
+#: templates/admin/contents/license/purchase.php:268
 #, php-format
 msgid "Delete purchase #%d? This cannot be undone."
 msgstr "删除购买 #%d？此操作无法撤销。"
@@ -4971,8 +4985,8 @@ msgid "Delete the receipt file now? The purchase and its history stay."
 msgstr "现在删除凭证文件？购买及其历史记录将保留。"
 
 #: templates/admin/contents/license/purchases.php:65
-msgid "Delete the selected purchases and their receipts? Purchases that were paid, are awaiting a decision or issued a license are kept. Payments are not cancelled or refunded. This cannot be undone."
-msgstr "删除所选购买及其凭证？已付款、等待处理或已签发许可证的购买将被保留。付款不会被取消或退还。此操作无法撤销。"
+msgid "Delete the selected purchases, their history and their receipts? Any license they issued is kept and keeps working. Payments are not cancelled or refunded. This cannot be undone."
+msgstr "删除所选购买及其历史记录和凭证？这些购买发放的许可证会保留并继续正常工作。付款不会被取消或退款。此操作无法撤销。"
 
 #: assets/js/admin/json-editor.js:1085
 msgid "Delete this item?"
@@ -4999,7 +5013,7 @@ msgid "Deleted"
 msgstr "已删除"
 
 #. translators: %d: number of purchases.
-#: src/Admin/ActionHandlers/PurchaseReview.php:196
+#: src/Admin/ActionHandlers/PurchaseReview.php:197
 #, php-format
 msgid "Deleted %d purchase."
 msgid_plural "Deleted %d purchases."
@@ -5039,9 +5053,9 @@ msgstr "从许可证元数据表中删除孤立行。"
 msgid "Deletes raw analytics log entries older than the configured retention period to keep the table lean."
 msgstr "删除超过配置保留期的原始分析日志条目，以保持表精简。"
 
-#: templates/admin/contents/license/purchase.php:267
-msgid "Deletes this purchase, its history and its receipt. The buyer is not told, and no payment is cancelled or refunded."
-msgstr "删除此购买、其历史记录和凭证。不会通知买家，也不会取消或退还任何付款。"
+#: templates/admin/contents/license/purchase.php:266
+msgid "Deletes this purchase, its history and its receipt. The license it issued is kept and keeps working. The buyer is not told, and no payment is cancelled or refunded."
+msgstr "删除此购买及其历史记录和凭证。其发放的许可证会保留并继续正常工作。不会通知买家，也不会取消或退还任何付款。"
 
 #: themes/default/templates/pages/client/account.php:111
 msgid "Deleting your account signs you out and removes your profile, preferences, sign-in methods and organization memberships for good. Licenses and purchases are kept for the seller's records, without the link to your account, and are linked again if you sign up later with the same verified email address."
@@ -5821,7 +5835,7 @@ msgstr "请输入有效的电子邮件地址，例如 you@example.com。"
 msgid "Enter a valid email address."
 msgstr "请输入有效的电子邮件地址。"
 
-#: src/Monetization/Sales/SalesService.php:1126
+#: src/Monetization/Sales/SalesService.php:1125
 msgid "Enter a valid email address; the license is sent there."
 msgstr "请输入有效的电子邮件地址；许可证将发送到该地址。"
 
@@ -5919,7 +5933,7 @@ msgstr "输入允许安装此许可证的最大域名数。"
 msgid "Enter the name of the %s author."
 msgstr "输入%s作者的名称。"
 
-#: src/Monetization/Sales/SalesService.php:1122
+#: src/Monetization/Sales/SalesService.php:1121
 msgid "Enter the name the license is issued to."
 msgstr "输入许可证签发对象的名称。"
 
@@ -5983,7 +5997,7 @@ msgstr ""
 msgid "Error: do not run this console as root."
 msgstr "错误：请勿以 root 身份运行此控制台。"
 
-#: src/Monetization/PurchaseEvent.php:153 templates/admin/contents/index.php:185 templates/admin/contents/license/logs.php:59 templates/admin/contents/license/logs.php:178
+#: src/Monetization/PurchaseEvent.php:156 templates/admin/contents/index.php:185 templates/admin/contents/license/logs.php:59 templates/admin/contents/license/logs.php:178
 msgid "Event"
 msgstr "事件"
 
@@ -6194,7 +6208,7 @@ msgstr "外部存储库 URL"
 msgid "Extracting %s to %s."
 msgstr "正在将 %s 解压到 %s。"
 
-#: src/Monetization/Purchase.php:309
+#: src/Monetization/Purchase.php:301
 msgid "Failed"
 msgstr "失败"
 
@@ -6791,7 +6805,7 @@ msgstr "再见 %s，您已在所有设备上退出登录"
 msgid "Good bye, %s"
 msgstr "再见，%s"
 
-#: templates/admin/contents/license/purchase.php:284
+#: templates/admin/contents/license/purchase.php:282
 msgid "Guest"
 msgstr "访客"
 
@@ -9500,7 +9514,7 @@ msgstr "未使用通行密钥：请求已取消或已超时，或此设备没有
 msgid "No passkeys are registered yet."
 msgstr "尚未注册任何通行密钥。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:481
+#: src/Monetization/ActionHandlers/CheckoutActions.php:568
 msgid "No payment was found yet. If you paid, check again in a moment."
 msgstr "尚未找到付款。如果您已付款，请稍后再检查。"
 
@@ -9712,7 +9726,7 @@ msgstr "暂无。"
 msgid "None. Every app type can be uploaded without a key."
 msgstr "无。所有应用类型都可以在没有密钥的情况下上传。"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1341
+#: src/Environments/Application/Web/HttpDispatcher.php:1343
 msgid "Not Allowed"
 msgstr "不允许"
 
@@ -9732,7 +9746,7 @@ msgstr "不支持"
 msgid "Not an app file"
 msgstr "不是应用文件"
 
-#: src/Environments/Application/Health/SystemHealth.php:792 src/Monetization/ActionHandlers/CheckoutActions.php:604 themes/default/templates/pages/checkout.php:49
+#: src/Environments/Application/Health/SystemHealth.php:792 src/Monetization/ActionHandlers/CheckoutActions.php:691 themes/default/templates/pages/checkout.php:49
 msgid "Not available"
 msgstr "不可用"
 
@@ -9758,7 +9772,7 @@ msgstr "未启用"
 msgid "Not for sale"
 msgstr "未在售"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1342 themes/default/templates/pages/client/not-found.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1344 themes/default/templates/pages/client/not-found.php:15
 msgid "Not found"
 msgstr "未找到"
 
@@ -9814,7 +9828,7 @@ msgstr "不是所有者？此站点尚未准备就绪；请稍后再来。"
 msgid "Not tracked by this adapter"
 msgstr "此适配器不跟踪"
 
-#: src/Monetization/PurchaseEvent.php:149
+#: src/Monetization/PurchaseEvent.php:151
 msgid "Note"
 msgstr "备注"
 
@@ -10687,19 +10701,23 @@ msgstr "已收到付款 — 谢谢"
 msgid "Payment Required"
 msgstr "需要付款"
 
-#: src/Monetization/PurchaseEvent.php:143
+#: src/Monetization/PurchaseEvent.php:155
+msgid "Payment abandoned"
+msgstr "付款已放弃"
+
+#: src/Monetization/PurchaseEvent.php:145
 msgid "Payment confirmed"
 msgstr "付款已确认"
 
-#: src/Monetization/PurchaseEvent.php:147
+#: src/Monetization/PurchaseEvent.php:149
 msgid "Payment confirmed by a reviewer"
 msgstr "付款已由审核人确认"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:478
+#: src/Monetization/ActionHandlers/CheckoutActions.php:565
 msgid "Payment confirmed. Your license is ready."
 msgstr "付款已确认。您的许可证已就绪。"
 
-#: src/Monetization/PurchaseEvent.php:145
+#: src/Monetization/PurchaseEvent.php:147
 msgid "Payment failed"
 msgstr "付款失败"
 
@@ -10715,7 +10733,7 @@ msgstr "此方案的付款说明"
 msgid "Payment method"
 msgstr "付款方式"
 
-#: src/Monetization/PurchaseEvent.php:142
+#: src/Monetization/PurchaseEvent.php:144
 msgid "Payment pending"
 msgstr "付款待处理"
 
@@ -10735,7 +10753,7 @@ msgstr "付款参考号（可选）"
 msgid "Payment settings"
 msgstr "付款设置"
 
-#: src/Monetization/PurchaseEvent.php:140
+#: src/Monetization/PurchaseEvent.php:142
 msgid "Payment started"
 msgstr "付款已开始"
 
@@ -10747,7 +10765,7 @@ msgstr "访问高峰日"
 msgid "Peak Day"
 msgstr "高峰日"
 
-#: src/Monetization/Purchase.php:307 themes/default/templates/pages/client/transfers.php:46 themes/default/templates/pages/client/transfers.php:105
+#: src/Monetization/Purchase.php:299 themes/default/templates/pages/client/transfers.php:46 themes/default/templates/pages/client/transfers.php:105
 msgid "Pending"
 msgstr "待处理"
 
@@ -11244,10 +11262,6 @@ msgstr "购买请求"
 msgid "Purchases"
 msgstr "购买记录"
 
-#: src/Monetization/Sales/SalesService.php:899 src/Monetization/Sales/SalesService.php:904
-msgid "Purchases that were paid, are awaiting a decision or issued a license are kept."
-msgstr "已付款、等待处理或已签发许可证的购买将被保留。"
-
 #: src/Background/Schedule/CoreSchedules.php:160
 msgid "Purge Completed Jobs"
 msgstr "清理已完成的任务"
@@ -11399,7 +11413,7 @@ msgstr "凭证文件已在决定后 %d 天自动删除（凭证保留期）。"
 msgid "Receipt pages"
 msgstr "凭证页面"
 
-#: src/Monetization/PurchaseEvent.php:141
+#: src/Monetization/PurchaseEvent.php:143
 msgid "Receipt sent for review"
 msgstr "凭证已提交审核"
 
@@ -11520,7 +11534,7 @@ msgstr "刷新"
 msgid "Refresh stats"
 msgstr "刷新统计"
 
-#: src/Monetization/Purchase.php:312 src/Monetization/PurchaseEvent.php:151
+#: src/Monetization/Purchase.php:304 src/Monetization/PurchaseEvent.php:153
 msgid "Refunded"
 msgstr "已退款"
 
@@ -11549,7 +11563,7 @@ msgstr "重新安装版本 %s 以修复其文件？在此期间站点将有几�
 msgid "Reject"
 msgstr "拒绝"
 
-#: src/Monetization/Purchase.php:311 src/Monetization/PurchaseEvent.php:148
+#: src/Monetization/Purchase.php:303 src/Monetization/PurchaseEvent.php:150
 msgid "Rejected"
 msgstr "已拒绝"
 
@@ -11720,7 +11734,7 @@ msgstr "续期"
 msgid "Renew automatically every term where the payment method supports it"
 msgstr "在付款方式支持时，每个周期自动续订"
 
-#: src/Monetization/PurchaseEvent.php:150
+#: src/Monetization/PurchaseEvent.php:152
 msgid "Renewed"
 msgstr "已续期"
 
@@ -11733,7 +11747,7 @@ msgid "Renews license"
 msgstr "续期许可证"
 
 #. translators: %d: license ID.
-#: templates/admin/contents/license/purchases.php:99
+#: templates/admin/contents/license/purchases.php:97
 #, php-format
 msgid "Renews license #%d"
 msgstr "续期许可证 #%d"
@@ -12766,7 +12780,7 @@ msgid "Select license status."
 msgstr "选择许可证状态。"
 
 #. translators: %d: purchase ID.
-#: templates/admin/contents/license/purchases.php:93
+#: templates/admin/contents/license/purchases.php:92
 #, php-format
 msgid "Select purchase #%d"
 msgstr "选择购买 #%d"
@@ -13338,7 +13352,7 @@ msgstr "登录或创建账户以获取此许可证。"
 msgid "Sign in to continue."
 msgstr "登录以继续。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:264
+#: src/Monetization/ActionHandlers/CheckoutActions.php:270
 msgid "Sign in to get this license."
 msgstr "登录以获取此许可证。"
 
@@ -13411,7 +13425,7 @@ msgid "Signed in as %s."
 msgstr "已以 %s 身份登录。"
 
 #. translators: %d: user ID.
-#: templates/admin/contents/license/purchase.php:284
+#: templates/admin/contents/license/purchase.php:282
 #, php-format
 msgid "Signed in as user #%d"
 msgstr "已以用户 #%d 身份登录"
@@ -13659,7 +13673,7 @@ msgstr "开始销售"
 msgid "Start the queue worker shown in Tools > Background Processing. On shared hosting, use the combined `smliser cron` command instead."
 msgstr "启动“工具 > 后台处理”中显示的队列工作进程。在共享主机上，请改用组合命令 `smliser cron`。"
 
-#: src/Monetization/Purchase.php:306 templates/admin/contents/license/purchases.php:85 themes/default/templates/pages/client/purchases.php:58
+#: src/Monetization/Purchase.php:298 templates/admin/contents/license/purchases.php:85 themes/default/templates/pages/client/purchases.php:58
 msgid "Started"
 msgstr "已开始"
 
@@ -14953,7 +14967,7 @@ msgstr "缓存文件探测写入失败。"
 msgid "The canonical filename for this artifact is required."
 msgstr "此制品的规范文件名为必填项。"
 
-#: src/Monetization/Sales/SalesService.php:1130
+#: src/Monetization/Sales/SalesService.php:1129
 msgid "The checkout could not be started. Please reload the page and try again."
 msgstr "无法开始结账。请刷新页面后重试。"
 
@@ -15501,7 +15515,7 @@ msgstr "最近一次排队的%s（%s）失败。"
 msgid "The library %1$s of the extension \"%2$s\" is outside its vendor folder."
 msgstr "扩展“%2$s”的库 %1$s 位于其 vendor 文件夹之外。"
 
-#: src/Monetization/Sales/SalesService.php:983
+#: src/Monetization/Sales/SalesService.php:982
 msgid "The license being renewed no longer exists."
 msgstr "要续期的许可证已不存在。"
 
@@ -15510,7 +15524,7 @@ msgstr "要续期的许可证已不存在。"
 msgid "The license could not be found. The license key or service ID may be incorrect."
 msgstr "找不到许可证。许可证密钥或服务 ID 可能不正确。"
 
-#: src/Monetization/Sales/SalesService.php:1024
+#: src/Monetization/Sales/SalesService.php:1023
 msgid "The license could not be issued. Please try again."
 msgstr "无法签发许可证。请重试。"
 
@@ -15524,7 +15538,7 @@ msgstr "许可证接收邮箱与此购买记录不匹配。"
 
 #: src/Background/Jobs/Monetization/SendSaleLicenseEmailJob.php:38 src/Monetization/License.php:1697 src/Monetization/License.php:1710 src/Monetization/LicensingService.php:152
 #: src/Monetization/LicensingService.php:177 src/Monetization/LicensingService.php:200 src/Monetization/LicensingService.php:249 src/Monetization/LicensingService.php:292
-#: src/Monetization/Sales/SalesService.php:1145
+#: src/Monetization/Sales/SalesService.php:1144
 msgid "The license does not exist."
 msgstr "许可证不存在。"
 
@@ -16128,7 +16142,7 @@ msgstr "无法开始付款。请重试。"
 msgid "The payment did not go through."
 msgstr "付款未成功。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:480 assets/js/checkout.js:104
+#: src/Monetization/ActionHandlers/CheckoutActions.php:567 assets/js/checkout.js:169
 msgid "The payment did not go through. You can try again."
 msgstr "付款未成功。您可以重试。"
 
@@ -16148,7 +16162,7 @@ msgstr "可用于销售许可证的支付服务商及其设置。"
 msgid "The payment settings are saved."
 msgstr "付款设置已保存。"
 
-#: assets/js/checkout.js:133 assets/js/checkout.js:559
+#: assets/js/checkout.js:206 assets/js/checkout.js:746
 msgid "The payment window could not be opened. Please try again."
 msgstr "无法打开付款窗口。请重试。"
 
@@ -16199,7 +16213,7 @@ msgstr "价格层级已删除。"
 msgid "The pricing tier is saved."
 msgstr "价格层级已保存。"
 
-#: src/Monetization/Sales/SalesService.php:973
+#: src/Monetization/Sales/SalesService.php:972
 msgid "The pricing tier of this purchase no longer exists."
 msgstr "此购买的定价层级已不存在。"
 
@@ -16286,19 +16300,19 @@ msgstr "无法删除 public/%s 中已发布的资源：%s"
 msgid "The purchase could not be cancelled. Please try again."
 msgstr "无法取消购买。请重试。"
 
-#: src/Monetization/Sales/SalesService.php:907
+#: src/Monetization/Sales/SalesService.php:903 src/Monetization/Sales/SalesService.php:906
 msgid "The purchase could not be deleted. Please try again."
 msgstr "无法删除购买。请重试。"
 
-#: src/Monetization/Sales/SalesService.php:464 src/Monetization/Sales/SalesService.php:828 src/Monetization/Sales/SalesService.php:1059
+#: src/Monetization/Sales/SalesService.php:464 src/Monetization/Sales/SalesService.php:828 src/Monetization/Sales/SalesService.php:1058
 msgid "The purchase could not be updated. Please try again."
 msgstr "无法更新购买。请重试。"
 
-#: src/Background/Jobs/Purchases/PurchaseEmailJob.php:60 src/Background/Jobs/Purchases/RasterizeReceiptJob.php:41 src/Monetization/Sales/SalesService.php:942
+#: src/Background/Jobs/Purchases/PurchaseEmailJob.php:60 src/Background/Jobs/Purchases/RasterizeReceiptJob.php:41 src/Monetization/Sales/SalesService.php:941
 msgid "The purchase does not exist."
 msgstr "该购买不存在。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:393
+#: src/Monetization/ActionHandlers/CheckoutActions.php:399
 msgid "The purchase was cancelled. This does not cancel or refund any payment you made."
 msgstr "购买已取消。这不会取消或退还您已支付的任何款项。"
 
@@ -16428,7 +16442,7 @@ msgstr "该请求并非来自此站点。请重新加载页面后重试。"
 msgid "The request failed."
 msgstr "请求失败。"
 
-#: assets/js/checkout.js:498 assets/js/page-forms.js:177 assets/js/page-forms.js:187
+#: assets/js/checkout.js:685 assets/js/page-forms.js:177 assets/js/page-forms.js:187
 msgid "The request failed. Please try again."
 msgstr "请求失败，请重试。"
 
@@ -16436,7 +16450,7 @@ msgstr "请求失败，请重试。"
 msgid "The request format or parameters provided are improperly structured."
 msgstr "请求格式或参数结构不正确。"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1336
+#: src/Environments/Application/Web/HttpDispatcher.php:1338
 msgid "The request method is not allowed on this server."
 msgstr "此服务器不允许该请求方法。"
 
@@ -16492,7 +16506,7 @@ msgstr "请求的扩展尚未安装。"
 msgid "The requested range cannot be satisfied."
 msgstr "无法满足请求的范围。"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1337 themes/default/templates/pages/errors/404.php:16
+#: src/Environments/Application/Web/HttpDispatcher.php:1339 themes/default/templates/pages/errors/404.php:16
 msgid "The requested resource could not be found."
 msgstr "找不到请求的资源。"
 
@@ -16873,7 +16887,7 @@ msgid "The theme zip file must contain a style.css file"
 msgstr "主题 zip 文件必须包含 style.css 文件"
 
 #. translators: %s: currency code.
-#: src/Monetization/TierEditor.php:332
+#: src/Monetization/TierEditor.php:343
 #, php-format
 msgid "The tier has two prices in %s. Give one price per currency."
 msgstr "该层级有两个 %s 价格。每种货币只能设置一个价格。"
@@ -17035,7 +17049,7 @@ msgid "The upload is incomplete or damaged. Upload the release again (FTP client
 msgstr "上传不完整或已损坏。请重新上传该版本（FTP 客户端应使用二进制模式）。"
 
 #. translators: %s: size limit, e.g. 8 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1227
+#: src/Environments/Application/Web/HttpDispatcher.php:1229
 #, php-format
 msgid "The upload is too large: this server accepts up to %s per request. Upload a smaller file, or ask the site's administrators to raise the limit (post_max_size)."
 msgstr "上传内容过大：此服务器每个请求最多接受 %s。请上传更小的文件，或请网站管理员提高限制（post_max_size）。"
@@ -17499,11 +17513,11 @@ msgstr "这是一封从 %s 发送的自动测试邮件，用于验证您的邮�
 msgid "This is an automated test email sent from {{app_name}} to verify that your email provider is set up and working correctly. No action is required."
 msgstr "这是一封从 {{app_name}} 发送的自动测试邮件，用于验证您的邮件提供商已正确设置并正常工作。无需任何操作。"
 
-#: src/Monetization/Sales/SalesService.php:1157
+#: src/Monetization/Sales/SalesService.php:1156
 msgid "This license already renews automatically."
 msgstr "此许可证已设置自动续订。"
 
-#: src/Monetization/Sales/SalesService.php:1149
+#: src/Monetization/Sales/SalesService.php:1148
 msgid "This license cannot be renewed with this option."
 msgstr "无法通过此选项续期此许可证。"
 
@@ -17548,7 +17562,7 @@ msgstr "此许可证已停用，因此在所有站点上都会被拒绝。只有
 msgid "This license is not issued to an app, so it cannot be activated."
 msgstr "此许可证未签发给任何应用，因此无法激活。"
 
-#: src/Monetization/Sales/SalesService.php:1153
+#: src/Monetization/Sales/SalesService.php:1152
 msgid "This license is suspended or revoked. Contact the seller."
 msgstr "此许可证已被暂停或撤销。请联系卖家。"
 
@@ -17597,7 +17611,7 @@ msgstr "此变现方案尚不存在，请先添加定价层级。"
 msgid "This operation is restricted under current system settings."
 msgstr "当前系统设置限制了此操作。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:90
+#: src/Monetization/ActionHandlers/CheckoutActions.php:96
 msgid "This option cannot be bought at the moment."
 msgstr "此选项目前无法购买。"
 
@@ -17634,7 +17648,7 @@ msgstr "此进程运行的是版本 %s，而不是新版本 %s。请在新进程
 msgid "This product is not for sale at the moment."
 msgstr "此产品目前不出售。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:231 src/Monetization/ActionHandlers/CheckoutActions.php:269 src/Monetization/Sales/SalesService.php:105
+#: src/Monetization/ActionHandlers/CheckoutActions.php:237 src/Monetization/ActionHandlers/CheckoutActions.php:275 src/Monetization/Sales/SalesService.php:105
 msgid "This product is not sold here."
 msgstr "此处不销售此产品。"
 
@@ -17646,11 +17660,11 @@ msgstr "不支持所提供的安全实体。"
 msgid "This purchase can no longer be cancelled. Contact the seller about any payment."
 msgstr "此购买已无法取消。如有付款问题，请联系卖家。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:123
+#: src/Monetization/ActionHandlers/CheckoutActions.php:129
 msgid "This purchase does not exist, or it was started in another browser. Sign in to see your purchases."
 msgstr "此购买不存在，或是在其他浏览器中开始的。请登录查看您的购买。"
 
-#: src/Admin/ActionHandlers/PurchaseReview.php:170 src/Admin/ActionHandlers/PurchaseReview.php:229 src/Monetization/ActionHandlers/CheckoutActions.php:612
+#: src/Admin/ActionHandlers/PurchaseReview.php:171 src/Admin/ActionHandlers/PurchaseReview.php:230 src/Monetization/ActionHandlers/CheckoutActions.php:699
 msgid "This purchase does not exist."
 msgstr "此购买不存在。"
 
@@ -17811,7 +17825,7 @@ msgid "Tier"
 msgstr "套餐"
 
 #. translators: %d: tier ID.
-#: templates/admin/contents/license/purchase.php:293
+#: templates/admin/contents/license/purchase.php:291
 #, php-format
 msgid "Tier #%d was deleted, so this purchase can no longer issue a license."
 msgstr "层级 #%d 已被删除，因此此购买无法再签发许可证。"
@@ -18379,7 +18393,7 @@ msgstr "未知的 Resend API 错误。"
 msgid "Unknown SendGrid API error."
 msgstr "未知的 SendGrid API 错误。"
 
-#: src/Background/Jobs/Purchases/PurchaseEmailJob.php:129 templates/admin/contents/license/purchase.php:290
+#: src/Background/Jobs/Purchases/PurchaseEmailJob.php:129 templates/admin/contents/license/purchase.php:288
 msgid "Unknown app"
 msgstr "未知应用"
 
@@ -20080,7 +20094,7 @@ msgstr "您的许可证已被暂停。请联系支持了解更多信息。"
 msgid "Your license has expired. Renew now to restore access."
 msgstr "您的许可证已过期。请立即续订以恢复访问。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:278
+#: src/Monetization/ActionHandlers/CheckoutActions.php:284
 msgid "Your license is ready. It was also sent to your email address."
 msgstr "您的许可证已就绪。它也已发送到您的电子邮件地址。"
 
@@ -20137,7 +20151,7 @@ msgstr "您的密码已成功更改。如果这不是您本人操作，请立即
 msgid "Your password was changed. You were signed out on every other device."
 msgstr "您的密码已更改。您已在其他所有设备上退出登录。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:479 themes/default/templates/pages/checkout.php:309
+#: src/Monetization/ActionHandlers/CheckoutActions.php:566 themes/default/templates/pages/checkout.php:309
 msgid "Your payment is still being processed. We will email your license once it is confirmed."
 msgstr "您的付款仍在处理中。确认后我们将通过邮件发送您的许可证。"
 
@@ -20169,7 +20183,7 @@ msgstr "您的个人资料已保存。"
 msgid "Your profile, the emails you receive, and your data."
 msgstr "您的个人资料、您接收的电子邮件以及您的数据。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:187
+#: src/Monetization/ActionHandlers/CheckoutActions.php:193
 msgid "Your purchase"
 msgstr "您的购买"
 
@@ -20198,7 +20212,7 @@ msgstr "无法保存您的凭证。请重试。"
 msgid "Your receipt is waiting for review. We will email you once it is decided."
 msgstr "您的凭证正在等待审核。处理完成后我们会通过邮件通知您。"
 
-#: src/Monetization/ActionHandlers/CheckoutActions.php:366
+#: src/Monetization/ActionHandlers/CheckoutActions.php:372
 msgid "Your receipt was sent. We will email you once the payment is reviewed."
 msgstr "您的凭证已提交。付款审核完成后我们会通过邮件通知您。"
 

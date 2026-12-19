@@ -464,18 +464,28 @@ final class SalesServiceTest extends TestCase {
 		$this->assertSame( 'purchase_decided', $this->service()->reject( Purchase::get_by_id( $two->get_id() ), 1, 'Again' )->get_error_code() );
 	}
 
-	public function test_buyers_cancel_only_unpaid_purchases_and_only_unpaid_ones_are_deleted() : void {
+	public function test_buyers_cancel_only_unpaid_but_any_purchase_can_be_deleted() : void {
 		$tier = $this->tier();
 		$open = $this->start( $tier );
 		$paid = $this->start( $tier );
-		$this->service()->apply_result( $paid, PaymentResult::paid( 'pay_1', 4900, 'USD' ) );
+		$completed = $this->service()->apply_result( $paid, PaymentResult::paid( 'pay_1', 4900, 'USD' ) );
+		$this->assertInstanceOf( Purchase::class, $completed );
+		$license_id = $completed->get_license_id();
+		$this->assertGreaterThan( 0, $license_id, 'the completed purchase issued a license' );
 
+		// A buyer can cancel only an unpaid purchase.
 		$this->assertSame( Purchase::STATUS_CANCELLED, $this->service()->cancel( $open )->get_status() );
-		$this->assertSame( 'purchase_not_cancellable', $this->service()->cancel( $paid )->get_error_code() );
+		$this->assertSame( 'purchase_not_cancellable', $this->service()->cancel( $completed )->get_error_code() );
 
+		// An admin may delete any purchase, cancelled or completed.
 		$this->assertTrue( $this->service()->delete( Purchase::get_by_id( $open->get_id() ) ) );
 		$this->assertNull( Purchase::get_by_id( $open->get_id() ) );
-		$this->assertSame( 'purchase_kept', $this->service()->delete( Purchase::get_by_id( $paid->get_id() ) )->get_error_code() );
+
+		$this->assertTrue( $this->service()->delete( Purchase::get_by_id( $completed->get_id() ) ) );
+		$this->assertNull( Purchase::get_by_id( $completed->get_id() ) );
+
+		// Deleting the purchase keeps the license it issued, and it keeps working.
+		$this->assertNotNull( License::get_by_id( $license_id ) );
 	}
 
 	public function test_a_free_tier_gives_each_verified_account_one_license() : void {

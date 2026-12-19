@@ -1014,6 +1014,8 @@ final class HttpDispatcher {
 				$this->router->post( 'purchase/{checkout_id}/verify', [CheckoutActions::class, 'verify'] );
 				$this->router->post( 'purchase/{checkout_id}/receipt', [CheckoutActions::class, 'receipt'] );
 				$this->router->post( 'purchase/{checkout_id}/cancel', [CheckoutActions::class, 'cancel'] );
+				$this->router->post( 'purchase/{checkout_id}/abandon', [CheckoutActions::class, 'abandon'] );
+				$this->router->post( 'purchase/{checkout_id}/payment-secret', [CheckoutActions::class, 'payment_secret'] );
 			},
 			middleware: [ CSRFMiddleware::class ]
 		);

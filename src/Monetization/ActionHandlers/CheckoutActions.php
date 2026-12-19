@@ -10,6 +10,8 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Monetization\ActionHandlers;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
 use SmartLicenseServer\Core\URLManager;
@@ -19,8 +21,10 @@ use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Monetization\PricingTier;
 use SmartLicenseServer\Monetization\Providers\ManualPaymentProvider;
+use SmartLicenseServer\Monetization\Providers\ClientSecretProviderInterface;
 use SmartLicenseServer\Monetization\ProviderAppSettings;
 use SmartLicenseServer\Monetization\Purchase;
+use SmartLicenseServer\Monetization\PurchaseEvent;
 use SmartLicenseServer\Monetization\Sales\LicenseDelivery;
 use SmartLicenseServer\Monetization\Sales\PaymentStep;
 use SmartLicenseServer\Monetization\Sales\Receipts;
@@ -44,6 +48,8 @@ use SmartLicenseServer\Security\CSRF\CSRF;
  *   /checkout/purchase/{checkout_id}/verify          Ask the provider about the payment.
  *   /checkout/purchase/{checkout_id}/receipt         Send a manual payment's receipt.
  *   /checkout/purchase/{checkout_id}/cancel          Give up an unpaid purchase.
+ *   /checkout/purchase/{checkout_id}/abandon         Record that the buyer closed the payment widget.
+ *   /checkout/purchase/{checkout_id}/payment-secret  The embedded widget's on-demand client secret.
  *
  * A purchase is shown only to its buyer: the signed-in user who started it
  * (or whose verified email matches it), or the browser that started it for
@@ -395,6 +401,84 @@ class CheckoutActions {
 		] );
 	}
 
+	/**
+	 * POST /checkout/purchase/{checkout_id}/abandon
+	 * The buyer closed the payment widget before paying. Records one history
+	 * entry without changing the purchase's status; at most one per 10 minutes.
+	 *
+	 * Body: reason ("dismissed" or "error").
+	 *
+	 * @param Request $request
+	 * @return Response {success}
+	 */
+	public function abandon( Request $request ) : Response {
+		$purchase = $this->authorized_purchase( $request );
+
+		if ( null === $purchase ) {
+			return $this->not_found();
+		}
+
+		// A decided purchase has nothing to abandon; answer as if it were done.
+		if ( ! $purchase->is_open() ) {
+			return Response::json( [ 'success' => true ] );
+		}
+
+		$reason = $this->input_string( $request, 'reason' );
+		$reason = in_array( $reason, [ 'dismissed', 'error' ], true ) ? $reason : 'dismissed';
+
+		// At most one abandonment per purchase per 10 minutes.
+		$since = new DateTimeImmutable( '-10 minutes', new DateTimeZone( 'UTC' ) );
+
+		if ( PurchaseEvent::abandoned_since( $purchase->get_id(), $since ) ) {
+			return Response::json( [ 'success' => true ] );
+		}
+
+		try {
+			PurchaseEvent::record( $purchase, PurchaseEvent::PAYMENT_ABANDONED, body: $reason );
+		} catch ( \Throwable $e ) {
+			// The purchase is unchanged either way; the report is best-effort.
+			return Response::json( [ 'success' => true ] );
+		}
+
+		return Response::json( [ 'success' => true ] );
+	}
+
+	/**
+	 * POST /checkout/purchase/{checkout_id}/payment-secret
+	 * The client-side secret the provider's embedded widget fetches on demand
+	 * (Stripe's embedded Checkout client secret). It is never embedded in a
+	 * step or a page; only the buyer's own open purchase can ask for it.
+	 *
+	 * @param Request $request
+	 * @return Response {success, client_secret}
+	 */
+	public function payment_secret( Request $request ) : Response {
+		$purchase = $this->authorized_purchase( $request );
+
+		if ( null === $purchase ) {
+			return $this->not_found();
+		}
+
+		$provider  = $this->providers->get_onsite_provider( $purchase->get_provider_id() );
+		$reference = $purchase->get_provider_reference();
+
+		// Only a provider that can issue a client secret, for its own payment.
+		if ( ! $provider instanceof ClientSecretProviderInterface || '' === $reference ) {
+			return $this->not_found();
+		}
+
+		$secret = $provider->client_secret( $reference );
+
+		if ( $secret instanceof Exception ) {
+			return $this->error( $secret );
+		}
+
+		return Response::json( [
+			'success'       => true,
+			'client_secret' => $secret,
+		] )->set_header( 'Cache-Control', 'no-store' );
+	}
+
 	/*
 	|---------
 	| HELPERS
@@ -454,10 +538,13 @@ class CheckoutActions {
 		if ( PaymentStep::REDIRECT === $step->type ) {
 			$data['url'] = $step->url;
 		} elseif ( PaymentStep::WIDGET === $step->type ) {
-			$data['script_url'] = $step->url;
-			$data['provider']   = $purchase->get_provider_id();
-			$data['config']     = $step->config;
-			$data['verify_url'] = $this->purchase_action_url( $purchase, 'verify' );
+			$data['script_url']  = $step->url;
+			$data['provider']    = $purchase->get_provider_id();
+			$data['config']      = $step->config;
+			$data['verify_url']  = $this->purchase_action_url( $purchase, 'verify' );
+			$data['pay_url']     = $this->purchase_action_url( $purchase, 'pay' );
+			$data['cancel_url']  = $this->purchase_action_url( $purchase, 'cancel' );
+			$data['abandon_url'] = $this->purchase_action_url( $purchase, 'abandon' );
 		}
 
 		return Response::json( [

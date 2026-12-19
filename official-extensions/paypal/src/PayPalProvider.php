@@ -31,7 +31,16 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 	private const LIVE_URL = 'https://api-m.paypal.com';
 	private const SANDBOX_URL = 'https://api-m.sandbox.paypal.com';
 	private const PLANS_OPTION = 'plans';
-	private const CURRENCIES = [ 'AUD', 'BRL', 'CAD', 'CHF', 'CZK', 'DKK', 'EUR', 'GBP', 'HKD', 'HUF', 'ILS', 'INR', 'JPY', 'MXN', 'NOK', 'NZD', 'PLN', 'SEK', 'SGD', 'THB', 'TWD', 'USD' ];
+
+	/**
+	 * Currencies PayPal charges. INR was dropped: PayPal limits it to
+	 * India-based accounts and it is no longer on the global list. CNY, MYR and
+	 * PHP were added (CNY and MYR are accepted for in-country accounts). Every
+	 * code here is in Currencies::CODES.
+	 *
+	 * @var list<string>
+	 */
+	private const CURRENCIES = [ 'AUD', 'BRL', 'CAD', 'CNY', 'CHF', 'CZK', 'DKK', 'EUR', 'GBP', 'HKD', 'HUF', 'ILS', 'JPY', 'MXN', 'MYR', 'NOK', 'NZD', 'PHP', 'PLN', 'SEK', 'SGD', 'THB', 'TWD', 'USD' ];
 
 	private string $client_id = '';
 	private string $client_secret = '';
@@ -97,8 +106,29 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 		$this->client_id     = trim( $this->text( $settings['client_id'] ?? '' ) );
 		$this->client_secret = trim( $this->text( $settings['client_secret'] ?? '' ) );
 		$this->webhook_id    = trim( $this->text( $settings['webhook_id'] ?? '' ) );
-		$this->sandbox       = (bool) ( $settings['sandbox'] ?? true );
+		$this->sandbox       = $this->sandbox_mode( $settings['sandbox'] ?? null );
 		$this->token         = '';
+	}
+
+	/**
+	 * The sandbox flag as a bool. Core saves an unchecked checkbox as '' and a
+	 * checked one as '1'; a setting that was never saved is null and keeps the
+	 * schema's default (true). '' / '0' / false must not read as true (P11).
+	 */
+	private function sandbox_mode( mixed $value ) : bool {
+		if ( null === $value ) {
+			return true;
+		}
+
+		if ( is_bool( $value ) ) {
+			return $value;
+		}
+
+		if ( is_string( $value ) ) {
+			return ! in_array( strtolower( trim( $value ) ), [ '', '0', 'false', 'off', 'no' ], true );
+		}
+
+		return (bool) $value;
 	}
 
 	public function get_offer_schema( HostedAppsInterface $app ) : array {
@@ -132,8 +162,14 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 			return $this->error( 'invalid_amount', smliser__( 'The amount cannot be charged with PayPal.' ), 422 );
 		}
 
+		$amount = $this->format_amount( $price );
+
+		if ( $amount instanceof Exception ) {
+			return $amount;
+		}
+
 		if ( $request->recurring ) {
-			$plan = $this->plan( $price, $request->term_unit, $request->term_length, $request->tier_name );
+			$plan = $this->plan( $price, $amount, $request->term_unit, $request->term_length, $request->tier_name );
 
 			if ( $plan instanceof Exception ) {
 				return $plan;
@@ -157,7 +193,7 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 				'purchase_units' => [ [
 					'custom_id' => $request->checkout_id,
 					'description' => $request->tier_name,
-					'amount' => [ 'currency_code' => $price->currency, 'value' => $price->to_decimal() ],
+					'amount' => [ 'currency_code' => $price->currency, 'value' => $amount ],
 				] ],
 				'application_context' => [
 					'brand_name' => $request->app_name,
@@ -175,13 +211,32 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 		$id   = $this->text( $response['id'] ?? '' );
 		$link = $this->approval_link( $response['links'] ?? [] );
 
-		return '' === $id || '' === $link
-			? $this->error( 'paypal_error', smliser__( 'PayPal did not return an approval link.' ), 502 )
-			: PaymentStep::redirect( $link, $id );
+		if ( '' === $id || '' === $link ) {
+			return $this->error( 'paypal_error', smliser__( 'PayPal did not return an approval link.' ), 502 );
+		}
+
+		// The buyer pays in the panel (assets/checkout.js); the approval URL is
+		// the fallback when there is no panel or the SDK will not load (P10).
+		return PaymentStep::widget(
+			$this->urlmanager->extensions_url( 'paypal/checkout.js' )->url(),
+			[
+				'client_id'    => $this->client_id,
+				'currency'     => $price->currency,
+				'kind'         => $request->recurring ? 'subscription' : 'order',
+				( $request->recurring ? 'subscription_id' : 'order_id' ) => $id,
+				'approval_url' => $link,
+			],
+			$id
+		);
 	}
 
 	public function verify_payment( PaymentRequest $request, array $hint = [] ) : PaymentResult|Exception {
-		$reference = $this->text( $hint['paypal_order_id'] ?? $hint['paypal_subscription_id'] ?? $request->payment_reference );
+		// The purchase's own reference first; the widget's hint is only a fallback (P6).
+		$reference = $this->text( $request->payment_reference );
+
+		if ( '' === $reference ) {
+			$reference = $this->text( $hint['paypal_order_id'] ?? $hint['paypal_subscription_id'] ?? '' );
+		}
 
 		if ( '' === $reference ) {
 			return PaymentResult::pending();
@@ -189,13 +244,21 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 
 		if ( str_starts_with( $reference, 'I-' ) ) {
 			$response = $this->api( 'GET', '/v1/billing/subscriptions/' . rawurlencode( $reference ) );
+
 			if ( $response instanceof Exception ) {
 				return $response;
 			}
-			return $this->subscription_result( $response, $request );
+
+			// Subscriptions belong to this checkout, as orders do (P6).
+			if ( $request->checkout_id !== $this->text( $response['custom_id'] ?? '' ) ) {
+				return $this->error( 'transaction_mismatch', smliser__( 'This PayPal subscription belongs to another purchase.' ), 409 );
+			}
+
+			return $this->subscription_result( $response );
 		}
 
 		$response = $this->api( 'GET', '/v2/checkout/orders/' . rawurlencode( $reference ) );
+
 		if ( $response instanceof Exception ) {
 			return $response;
 		}
@@ -205,11 +268,29 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 		}
 
 		if ( 'APPROVED' === $this->text( $response['status'] ?? '' ) ) {
-			$captured = $this->api( 'POST', '/v2/checkout/orders/' . rawurlencode( $reference ) . '/capture', [] );
-			if ( $captured instanceof Exception && 422 !== ( $captured->get_error_data()['status'] ?? 0 ) ) {
+			$captured = $this->api(
+				'POST',
+				'/v2/checkout/orders/' . rawurlencode( $reference ) . '/capture',
+				[],
+				[ 'PayPal-Request-Id' => 'smliser-capture-' . $reference ],
+				'{}'
+			);
+
+			if ( ! $captured instanceof Exception ) {
+				$response = $captured;
+			} elseif ( 422 === ( $captured->get_error_data()['status'] ?? 0 ) ) {
+				// Already captured (ORDER_ALREADY_CAPTURED, or a reused idempotency
+				// key): re-read the order instead of trusting the stale response (P5).
+				$reread = $this->api( 'GET', '/v2/checkout/orders/' . rawurlencode( $reference ) );
+
+				if ( $reread instanceof Exception ) {
+					return $reread;
+				}
+
+				$response = $reread;
+			} else {
 				return $captured;
 			}
-			$response = $captured instanceof Exception ? $response : $captured;
 		}
 
 		return $this->order_result( $response );
@@ -222,7 +303,7 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 			return $this->error( 'bad_body', smliser__( 'The PayPal webhook body is invalid JSON.' ), 400 );
 		}
 
-		if ( ! is_array( $payload ) || ! $this->verify_webhook( $request, $payload ) ) {
+		if ( ! is_array( $payload ) || ! $this->verify_webhook( $request ) ) {
 			return $this->error( 'bad_signature', smliser__( 'The PayPal webhook signature is invalid.' ), 401 );
 		}
 
@@ -231,9 +312,10 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 		$data = is_array( $payload['resource'] ?? null ) ? $payload['resource'] : [];
 
 		return match ( $type ) {
-			'CHECKOUT.ORDER.COMPLETED', 'PAYMENT.CAPTURE.COMPLETED' => $this->paypal_paid_event( $data, $id ),
-			'BILLING.SUBSCRIPTION.PAYMENT.COMPLETED' => $this->subscription_payment_event( $data, $id ),
-			'PAYMENT.CAPTURE.REFUNDED' => $this->refund_event( $data, $id ),
+			'CHECKOUT.ORDER.APPROVED', 'CHECKOUT.ORDER.COMPLETED' => $this->order_event( $data ),
+			'PAYMENT.CAPTURE.COMPLETED' => $this->capture_event( $data ),
+			'PAYMENT.SALE.COMPLETED' => $this->sale_event( $data, $id ),
+			'PAYMENT.CAPTURE.REFUNDED', 'PAYMENT.SALE.REFUNDED' => $this->refund_event( $data, $id ),
 			'BILLING.SUBSCRIPTION.CANCELLED', 'BILLING.SUBSCRIPTION.SUSPENDED', 'BILLING.SUBSCRIPTION.EXPIRED' => $this->cancel_event( $data, $id ),
 			default => [],
 		};
@@ -248,7 +330,7 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 		return $response instanceof Exception ? $response : true;
 	}
 
-	private function plan( Price $price, string $unit, int $length, string $name ) : string|Exception {
+	private function plan( Price $price, string $amount, string $unit, int $length, string $name ) : string|Exception {
 		$interval = $this->interval( $unit, $length );
 		if ( null === $interval ) {
 			return $this->error( 'unsupported_interval', smliser__( 'PayPal cannot bill this license term automatically.' ), 422 );
@@ -272,7 +354,7 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 
 		$plan = $this->api( 'POST', '/v1/billing/plans', [
 			'product_id' => $product_id,
-			'name' => $name . ' ' . $price->to_decimal() . ' ' . $price->currency,
+			'name' => $name . ' ' . $amount . ' ' . $price->currency,
 			'description' => $name,
 			'status' => 'ACTIVE',
 			'billing_cycles' => [ [
@@ -280,7 +362,7 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 				'frequency_interval' => (string) $interval[1],
 				'tenure_type' => 'REGULAR',
 				'total_cycles' => 0,
-				'pricing_scheme' => [ 'fixed_price' => [ 'value' => $price->to_decimal(), 'currency_code' => $price->currency ] ],
+				'pricing_scheme' => [ 'fixed_price' => [ 'value' => $amount, 'currency_code' => $price->currency ] ],
 			] ],
 			'payment_preferences' => [ 'auto_bill_outstanding' => true, 'payment_failure_threshold' => 1 ],
 		] );
@@ -296,23 +378,97 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 		return $id;
 	}
 
-	private function paypal_paid_event( array $resource, string $event_id ) : array {
-		$custom = $this->text( $resource['purchase_units'][0]['custom_id'] ?? '' );
+	/**
+	 * An order was approved or completed: ask the server to verify it, so it is
+	 * captured even if the buyer never returns (P1).
+	 *
+	 * @param array<string, mixed> $order
+	 * @return list<PaymentEvent>
+	 */
+	private function order_event( array $order ) : array {
+		$custom = $this->text( $order['purchase_units'][0]['custom_id'] ?? '' );
 		return '' === $custom ? [] : [ PaymentEvent::check( $custom ) ];
 	}
 
-	private function subscription_payment_event( array $resource, string $event_id ) : array {
-		$subscription = $this->text( $resource['billing_agreement_id'] ?? $resource['id'] ?? '' );
-		$amount       = $this->text( $resource['amount']['value'] ?? '' );
-		$currency     = strtoupper( $this->text( $resource['amount']['currency_code'] ?? '' ) );
-		$price        = Price::from_decimal( $amount, $currency );
-		return null === $price || '' === $subscription ? [] : [ PaymentEvent::renewed( $subscription, $this->text( $resource['id'] ?? '' ), $price->amount_minor, $price->currency, $event_id ) ];
+	/**
+	 * A capture completed. Its resource is the capture, so custom_id sits at the
+	 * top level, not under purchase_units (P1).
+	 *
+	 * @param array<string, mixed> $capture
+	 * @return list<PaymentEvent>
+	 */
+	private function capture_event( array $capture ) : array {
+		$custom = $this->text( $capture['custom_id'] ?? '' );
+		return '' === $custom ? [] : [ PaymentEvent::check( $custom ) ];
 	}
 
+	/**
+	 * A subscription's recurring payment completed (P2). The sale ID is the
+	 * payment's reference and billing_agreement_id the subscription; the amount
+	 * is in amount.total / amount.currency. The subscription's first payment is
+	 * its purchase, not a renewal, so it is skipped.
+	 *
+	 * @param array<string, mixed> $resource
+	 * @return list<PaymentEvent>|Exception
+	 */
+	private function sale_event( array $resource, string $event_id ) : array|Exception {
+		$subscription = $this->text( $resource['billing_agreement_id'] ?? '' );
+		$sale         = $this->text( $resource['id'] ?? '' );
+		$amount       = $this->text( $resource['amount']['total'] ?? '' );
+		$currency     = strtoupper( $this->text( $resource['amount']['currency'] ?? '' ) );
+
+		if ( '' === $subscription || '' === $sale || '' === $amount || '' === $currency ) {
+			return [];
+		}
+
+		$price = $this->price_of( $amount, $currency );
+
+		if ( $price instanceof Exception ) {
+			return $price;
+		}
+
+		// PayPal counts the billing cycles that have completed; one (or none) is
+		// the first payment, which is the purchase itself, not a renewal.
+		$current = $this->api( 'GET', '/v1/billing/subscriptions/' . rawurlencode( $subscription ) );
+
+		if ( $current instanceof Exception ) {
+			return $current;
+		}
+
+		$cycle   = $current['billing_info']['cycle_executions'][0] ?? [];
+		$completed = (int) ( is_array( $cycle ) ? ( $cycle['cycles_completed'] ?? 0 ) : 0 );
+
+		return $completed <= 1
+			? []
+			: [ PaymentEvent::renewed( $subscription, $sale, $price->amount_minor, $price->currency, $event_id ) ];
+	}
+
+	/**
+	 * A payment was refunded. The refund resource links "up" to the payment it
+	 * refunds (links[0] is the refund itself); read that capture and revoke the
+	 * license only when the whole capture was refunded (P3). Subscription sales
+	 * are handled the same way, although their refund shape is unconfirmed, so
+	 * an unreadable payment is skipped rather than guessed.
+	 *
+	 * @param array<string, mixed> $resource
+	 * @return list<PaymentEvent>
+	 */
 	private function refund_event( array $resource, string $event_id ) : array {
-		$id = $this->text( $resource['id'] ?? '' );
-		$reference = $this->text( $resource['links'][0]['href'] ?? '' );
-		return '' === $id ? [] : [ PaymentEvent::refunded( '' !== $reference ? basename( $reference ) : $id, $event_id ) ];
+		$payment_id = $this->link_target_id( $resource['links'] ?? [], 'up' );
+
+		if ( '' === $payment_id ) {
+			return [];
+		}
+
+		$payment = $this->api( 'GET', '/v2/payments/captures/' . rawurlencode( $payment_id ) );
+
+		if ( $payment instanceof Exception ) {
+			return [];
+		}
+
+		return 'REFUNDED' === $this->text( $payment['status'] ?? '' )
+			? [ PaymentEvent::refunded( $payment_id, $event_id ) ]
+			: [];
 	}
 
 	private function cancel_event( array $resource, string $event_id ) : array {
@@ -320,59 +476,146 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 		return '' === $id ? [] : [ PaymentEvent::cancelled( $id, $event_id ) ];
 	}
 
-	private function subscription_result( array $subscription, PaymentRequest $request ) : PaymentResult|Exception {
-		if ( ! in_array( $this->text( $subscription['status'] ?? '' ), [ 'ACTIVE', 'APPROVAL_PENDING' ], true ) ) {
-			return PaymentResult::failed( smliser__( 'PayPal reports that the subscription is not active.' ) );
+	/**
+	 * What a subscription means for its purchase (P4).
+	 *
+	 * @param array<string, mixed> $subscription
+	 */
+	private function subscription_result( array $subscription ) : PaymentResult|Exception {
+		$status = $this->text( $subscription['status'] ?? '' );
+
+		if ( 'APPROVAL_PENDING' === $status ) {
+			return PaymentResult::none();
 		}
-		if ( 'APPROVAL_PENDING' === $subscription['status'] ) {
+
+		if ( 'APPROVED' === $status ) {
 			return PaymentResult::pending();
 		}
-		$plan = $this->text( $subscription['plan_id'] ?? '' );
-		$amount   = $this->text( $subscription['billing_info']['last_payment']['amount']['value'] ?? '' );
-		$currency = strtoupper( $this->text( $subscription['billing_info']['last_payment']['amount']['currency_code'] ?? '' ) );
-		$price    = Price::from_decimal( $amount, $currency );
-		return '' === $plan || null === $price
-			? PaymentResult::pending()
-			: PaymentResult::paid( $this->text( $subscription['id'] ), $price->amount_minor, $price->currency, $this->text( $subscription['id'] ) );
+
+		if ( in_array( $status, [ 'SUSPENDED', 'CANCELLED', 'EXPIRED' ], true ) ) {
+			return PaymentResult::failed( smliser__( 'PayPal reports that the subscription is not active.' ) );
+		}
+
+		if ( 'ACTIVE' !== $status ) {
+			return PaymentResult::pending();
+		}
+
+		// Active means paid only once there has been a payment.
+		$last = $subscription['billing_info']['last_payment'] ?? null;
+
+		if ( ! is_array( $last ) || [] === $last ) {
+			return PaymentResult::pending();
+		}
+
+		$amount   = $this->text( $last['amount']['value'] ?? '' );
+		$currency = strtoupper( $this->text( $last['amount']['currency_code'] ?? '' ) );
+		$price    = $this->price_of( $amount, $currency );
+
+		if ( $price instanceof Exception ) {
+			return $price;
+		}
+
+		$id = $this->text( $subscription['id'] ?? '' );
+
+		return PaymentResult::paid( $id, $price->amount_minor, $price->currency, $id );
 	}
 
+	/**
+	 * What an order means for its purchase (P4).
+	 *
+	 * @param array<string, mixed> $order
+	 */
 	private function order_result( array $order ) : PaymentResult|Exception {
 		$status = $this->text( $order['status'] ?? '' );
-		if ( 'COMPLETED' !== $status ) {
-			return in_array( $status, [ 'VOIDED', 'PAYER_ACTION_REQUIRED' ], true ) ? PaymentResult::failed( smliser__( 'PayPal reports that the payment was not completed.' ) ) : PaymentResult::pending();
+
+		// Nothing has happened yet: the buyer has not approved, or must act.
+		if ( in_array( $status, [ 'CREATED', 'SAVED', 'PAYER_ACTION_REQUIRED' ], true ) ) {
+			return PaymentResult::none();
 		}
-		$capture = $order['purchase_units'][0]['payments']['captures'][0] ?? [];
-		$amount  = $this->text( $capture['amount']['value'] ?? $order['purchase_units'][0]['amount']['value'] ?? '' );
+
+		if ( 'VOIDED' === $status ) {
+			return PaymentResult::failed( smliser__( 'PayPal reports that the payment was not completed.' ) );
+		}
+
+		if ( 'COMPLETED' !== $status ) {
+			// APPROVED is captured before this runs; anything else is still settling.
+			return PaymentResult::pending();
+		}
+
+		$capture        = $order['purchase_units'][0]['payments']['captures'][0] ?? [];
+		$capture_status = $this->text( is_array( $capture ) ? ( $capture['status'] ?? '' ) : '' );
+
+		if ( 'PENDING' === $capture_status ) {
+			return PaymentResult::pending();
+		}
+
+		if ( in_array( $capture_status, [ 'DECLINED', 'FAILED' ], true ) ) {
+			return PaymentResult::failed( smliser__( 'PayPal reports that the payment was not completed.' ) );
+		}
+
+		if ( 'COMPLETED' !== $capture_status ) {
+			return PaymentResult::pending();
+		}
+
+		$amount   = $this->text( $capture['amount']['value'] ?? $order['purchase_units'][0]['amount']['value'] ?? '' );
 		$currency = strtoupper( $this->text( $capture['amount']['currency_code'] ?? $order['purchase_units'][0]['amount']['currency_code'] ?? '' ) );
-		$price = Price::from_decimal( $amount, $currency );
-		return null === $price ? $this->error( 'bad_transaction', smliser__( 'PayPal returned an unreadable payment amount.' ), 502 ) : PaymentResult::paid( $this->text( $capture['id'] ?? $order['id'] ?? '' ), $price->amount_minor, $price->currency );
+		$price    = $this->price_of( $amount, $currency );
+
+		if ( $price instanceof Exception ) {
+			return $price;
+		}
+
+		return PaymentResult::paid( $this->text( $capture['id'] ?? $order['id'] ?? '' ), $price->amount_minor, $price->currency );
 	}
 
 	private function order_matches( array $order, string $checkout ) : bool {
 		return $checkout === $this->text( $order['purchase_units'][0]['custom_id'] ?? '' );
 	}
 
-	private function verify_webhook( Request $request, array $payload ) : bool {
-		$verification = $this->api( 'POST', '/v1/notifications/verify-webhook-signature', [
-			'auth_algo' => $request->get_header( 'paypal-auth-algo', '' ),
-			'cert_url' => $request->get_header( 'paypal-cert-url', '' ),
-			'transmission_id' => $request->get_header( 'paypal-transmission-id', '' ),
-			'transmission_sig' => $request->get_header( 'paypal-transmission-sig', '' ),
-			'transmission_time' => $request->get_header( 'paypal-transmission-time', '' ),
-			'webhook_id' => $this->webhook_id,
-			'webhook_event' => $payload,
-		] );
+	/**
+	 * PayPal signs the RAW webhook body, so the decoded payload must not be
+	 * re-encoded: the request is built by splicing the raw body in verbatim as
+	 * "webhook_event" (P7).
+	 */
+	private function verify_webhook( Request $request ) : bool {
+		$verification = $this->api( 'POST', '/v1/notifications/verify-webhook-signature', [], [], $this->verification_body( $request ) );
+
 		return ! ( $verification instanceof Exception ) && 'SUCCESS' === $this->text( $verification['verification_status'] ?? '' );
 	}
 
-	private function api( string $method, string $path, array $data = [] ) : array|Exception {
+	private function verification_body( Request $request ) : string {
+		$encoded = json_encode( [
+			'auth_algo'         => $request->get_header( 'paypal-auth-algo', '' ),
+			'cert_url'          => $request->get_header( 'paypal-cert-url', '' ),
+			'transmission_id'   => $request->get_header( 'paypal-transmission-id', '' ),
+			'transmission_sig'  => $request->get_header( 'paypal-transmission-sig', '' ),
+			'transmission_time' => $request->get_header( 'paypal-transmission-time', '' ),
+			'webhook_id'        => $this->webhook_id,
+		] );
+
+		$prefix = is_string( $encoded ) ? substr( $encoded, 0, -1 ) : '{}';
+
+		return $prefix . ',"webhook_event":' . $request->getContent() . '}';
+	}
+
+	/**
+	 * @param array<string, string> $extra_headers
+	 * @param string|null           $encoded A pre-encoded JSON body; when null, $data is encoded.
+	 */
+	private function api( string $method, string $path, array $data = [], array $extra_headers = [], ?string $encoded = null ) : array|Exception {
 		$token = $this->access_token();
 		if ( $token instanceof Exception ) {
 			return $token;
 		}
 		$url = $this->base_url() . $path;
 		$headers = [ 'Authorization' => 'Bearer ' . $token, 'Accept' => 'application/json', 'Content-Type' => 'application/json' ];
-		$body = 'GET' === $method ? '' : json_encode( $data );
+
+		foreach ( $extra_headers as $name => $value ) {
+			$headers[ $name ] = $value;
+		}
+
+		$body = 'GET' === $method ? '' : ( $encoded ?? json_encode( $data ) );
+
 		try {
 			$response = $this->http->send( new HttpRequest( $method, $url, $headers, $body ?: '', 30, true, 0 ) );
 		} catch ( HttpTimeoutException|HttpRequestException $e ) {
@@ -381,7 +624,10 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 		$json = $response->json();
 		if ( ! $response->is_success() || ! is_array( $json ) ) {
 			$message = is_array( $json ) ? $this->text( $json['message'] ?? $json['name'] ?? '' ) : '';
-			return $this->error( 'paypal_api_error', '' !== $message ? $message : smliser__( 'PayPal rejected the request.' ), $response->is_server_error() ? 503 : 400 );
+			// Keep the provider's own status (a 422 ORDER_ALREADY_CAPTURED must stay
+			// a 422) so callers can react to it; only server errors are folded to 503.
+			$status = $response->is_server_error() ? 503 : $response->status_code;
+			return $this->error( 'paypal_api_error', '' !== $message ? $message : smliser__( 'PayPal rejected the request.' ), $status );
 		}
 		return $json;
 	}
@@ -420,9 +666,80 @@ final class PayPalProvider implements PaymentWebhookInterface, SubscriptionProvi
 		return '';
 	}
 
+	/**
+	 * The last path segment of a link with the given rel, e.g. the capture ID an
+	 * "up" link points at.
+	 *
+	 * @param mixed  $links
+	 * @param string $rel
+	 */
+	private function link_target_id( mixed $links, string $rel ) : string {
+		foreach ( is_array( $links ) ? $links : [] as $link ) {
+			if ( ! is_array( $link ) || $rel !== $this->text( $link['rel'] ?? '' ) ) {
+				continue;
+			}
+
+			$path = (string) parse_url( $this->text( $link['href'] ?? '' ), PHP_URL_PATH );
+			$parts = array_values( array_filter( explode( '/', $path ), static fn ( string $part ) : bool => '' !== $part ) );
+
+			return (string) ( $parts ? end( $parts ) : '' );
+		}
+
+		return '';
+	}
+
+	/**
+	 * An amount as PayPal's API takes it: a decimal string. HUF, JPY and TWD are
+	 * charged without decimals; HUF and TWD must be a whole major unit (Price
+	 * stores them with two decimals), so a fraction is refused (P8).
+	 */
+	private function format_amount( Price $price ) : string|Exception {
+		switch ( $price->currency ) {
+			case 'JPY':
+				// Price already stores JPY as a whole unit.
+				return (string) $price->amount_minor;
+
+			case 'HUF':
+			case 'TWD':
+				if ( 0 !== $price->amount_minor % 100 ) {
+					/* translators: %s: price, such as "HUF 5000.50". */
+					return $this->error( 'invalid_amount', sprintf( smliser__( 'PayPal cannot charge %s exactly; round it to a whole unit.' ), $price->format() ), 422 );
+				}
+
+				return (string) intdiv( $price->amount_minor, 100 );
+
+			default:
+				return $price->to_decimal();
+		}
+	}
+
+	/**
+	 * An amount as PayPal's API returns it, as a Price.
+	 */
+	private function price_of( string $amount, string $currency ) : Price|Exception {
+		$price = Price::from_decimal( $amount, $currency );
+
+		return null === $price
+			? $this->error( 'bad_transaction', smliser__( 'PayPal returned an unreadable payment amount.' ), 502 )
+			: $price;
+	}
+
+	/**
+	 * PayPal's plan frequency limits: DAY up to 365, MONTH up to 12, YEAR only 1
+	 * (P9). The old "<= 12 for every unit" blocked 30-day terms and accepted
+	 * invalid multi-year terms.
+	 */
 	private function interval( string $unit, int $length ) : ?array {
 		$frequencies = [ 'day' => 'DAY', 'month' => 'MONTH', 'year' => 'YEAR' ];
-		return isset( $frequencies[ $unit ] ) && $length > 0 && $length <= 12 ? [ $frequencies[ $unit ], $length ] : null;
+		$frequency   = $frequencies[ $unit ] ?? null;
+
+		if ( null === $frequency ) {
+			return null;
+		}
+
+		$max = [ 'DAY' => 365, 'MONTH' => 12, 'YEAR' => 1 ][ $frequency ];
+
+		return $length >= 1 && $length <= $max ? [ $frequency, $length ] : null;
 	}
 
 	private function error( string $code, string $message, int $status ) : Exception {

@@ -345,5 +345,24 @@ $date = static fn ( ?DateTimeImmutable $at ) : string => smliser_format_date( $a
 		<?php endif; ?>
 
 	<?php endif; ?>
+
+	<?php
+	// The payment panel: a hidden dialog the widget providers mount into
+	// (assets/js/checkout.js, CheckoutSession::container). Hidden by default,
+	// revealed when a provider asks for it, emptied and hidden again when the
+	// session ends. The checkout and purchase views share one panel.
+?>
+	<div class="smliser-checkout-panel" data-smliser-checkout-panel role="dialog" aria-modal="true" aria-labelledby="smliser-checkout-panel-title" hidden>
+		<div class="smliser-checkout-panel__backdrop" data-smliser-checkout-panel-backdrop></div>
+		<div class="smliser-checkout-panel__dialog" role="document">
+			<header class="smliser-checkout-panel__head">
+				<h2 class="smliser-checkout-panel__title" id="smliser-checkout-panel-title"><?php smliser_esc_html_e( 'Complete your payment' ); ?></h2>
+				<button type="button" class="smliser-checkout-panel__close" data-smliser-checkout-panel-close aria-label="<?php smliser_esc_attr_e( 'Close the payment window' ); ?>">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</header>
+			<div class="smliser-checkout-panel__body" data-smliser-checkout-panel-body tabindex="-1"></div>
+		</div>
+	</div>
 </div>
 <?php $this->slot( 'pages.checkout.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

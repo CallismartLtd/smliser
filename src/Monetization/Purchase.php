@@ -52,9 +52,6 @@ final class Purchase extends DataStore {
 	/** Statuses whose purchase can still be paid or reviewed. */
 	public const OPEN_STATUSES = [ self::STATUS_STARTED, self::STATUS_PENDING ];
 
-	/** Statuses whose purchase never reached a payment: only these can be deleted. */
-	public const DELETABLE_STATUSES = [ self::STATUS_STARTED, self::STATUS_FAILED, self::STATUS_CANCELLED, self::STATUS_REJECTED ];
-
 	private int $id = 0;
 	private string $checkout_id = '';
 	private string $provider_id = '';
@@ -256,11 +253,6 @@ final class Purchase extends DataStore {
 	/** Whether it can still be paid, confirmed or rejected. */
 	public function is_open() : bool {
 		return in_array( $this->status, self::OPEN_STATUSES, true );
-	}
-
-	/** Whether it can be deleted: it never reached a payment and issued no license. */
-	public function is_deletable() : bool {
-		return in_array( $this->status, self::DELETABLE_STATUSES, true ) && 0 === $this->license_id;
 	}
 
 	/** Whether the buyer sent proof of a manual payment, now awaiting review. */
@@ -807,8 +799,10 @@ final class Purchase extends DataStore {
 	}
 
 	/**
-	 * Delete the purchase and its history. Only a deletable purchase
-	 * (is_deletable()) is deleted; the caller removes its receipt file.
+	 * Delete the purchase and its history. An admin may delete any purchase,
+	 * whatever its status: this removes the purchase record, never the sale.
+	 * The license the purchase issued is kept and keeps working — it is not
+	 * deleted or revoked here. The caller removes the receipt file.
 	 *
 	 * @return bool Whether it was deleted.
 	 * @throws DatabaseException When the database refuses the delete.
@@ -821,7 +815,7 @@ final class Purchase extends DataStore {
 		return (bool) static::$DB->transactional( function ( Database $db ) : bool {
 			$current = static::get_by_id_for_update( $this->id );
 
-			if ( ! $current || ! $current->is_deletable() ) {
+			if ( ! $current ) {
 				return false;
 			}
 

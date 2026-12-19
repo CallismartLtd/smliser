@@ -62,7 +62,7 @@ foreach ( Purchase::get_statuses() as $key ) {
 		<?php else : ?>
 			<?php // The row checkboxes belong to this form through their form attribute. ?>
 			<form id="smliser-purchases-bulk" method="post" action="<?php echo escUrl( $delete_url ); ?>" data-smliser-form
-				data-confirm="<?php smliser_esc_attr_e( 'Delete the selected purchases and their receipts? Purchases that were paid, are awaiting a decision or issued a license are kept. Payments are not cancelled or refunded. This cannot be undone.' ); ?>"
+				data-confirm="<?php smliser_esc_attr_e( 'Delete the selected purchases, their history and their receipts? Any license they issued is kept and keeps working. Payments are not cancelled or refunded. This cannot be undone.' ); ?>"
 				data-confirm-label="<?php smliser_esc_attr_e( 'Delete' ); ?>" data-confirm-danger>
 				<div class="notice" data-smliser-form-message hidden></div>
 				<input type="hidden" name="status" value="<?php echo escAttr( $status ); ?>">
@@ -89,9 +89,7 @@ foreach ( Purchase::get_statuses() as $key ) {
 					<?php foreach ( $purchases as $purchase ) : ?>
 						<tr>
 							<td>
-								<?php if ( $purchase->is_deletable() ) : ?>
-									<input type="checkbox" class="smliser-checkbox" form="smliser-purchases-bulk" name="ids[]" value="<?php echo escAttr( (string) $purchase->get_id() ); ?>" aria-label="<?php /* translators: %d: purchase ID. */ echo escAttr( sprintf( smliser__( 'Select purchase #%d' ), $purchase->get_id() ) ); ?>">
-								<?php endif; ?>
+								<input type="checkbox" class="smliser-checkbox" form="smliser-purchases-bulk" name="ids[]" value="<?php echo escAttr( (string) $purchase->get_id() ); ?>" aria-label="<?php /* translators: %d: purchase ID. */ echo escAttr( sprintf( smliser__( 'Select purchase #%d' ), $purchase->get_id() ) ); ?>">
 							</td>
 							<td class="smliser-edit-row">
 								<a href="<?php echo escUrl( $urlmanager->admin_license_page_url( 'purchase', [ 'id' => $purchase->get_id() ] )->url() ); ?>">#<?php echo escHtml( (string) $purchase->get_id() ); ?></a>

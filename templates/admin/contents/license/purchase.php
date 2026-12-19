@@ -260,20 +260,18 @@ $hidden = static function ( Purchase $purchase ) : void {
 					</div>
 				</section>
 
-				<?php if ( $purchase->is_deletable() ) : ?>
-					<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="purchase-delete-title">
-						<header class="smliser-app-overview_panel-head"><h2 id="purchase-delete-title"><?php smliser_esc_html_e( 'Delete' ); ?></h2></header>
-						<div class="smliser-purchase-overview_body">
-							<p class="smliser-review-help"><?php smliser_esc_html_e( 'Deletes this purchase, its history and its receipt. The buyer is not told, and no payment is cancelled or refunded.' ); ?></p>
-							<form class="smliser-review-form" method="post" action="<?php echo escUrl( $actions['delete'] ); ?>" data-smliser-form
-								data-confirm="<?php /* translators: %d: purchase ID. */ echo escAttr( sprintf( smliser__( 'Delete purchase #%d? This cannot be undone.' ), $purchase->get_id() ) ); ?>" data-confirm-label="<?php smliser_esc_attr_e( 'Delete' ); ?>" data-confirm-danger>
-								<div class="notice" data-smliser-form-message hidden></div>
-								<?php $hidden( $purchase ); ?>
-								<button type="submit" class="smliser-btn smliser-btn-danger"><i class="ti ti-trash"></i> <?php smliser_esc_html_e( 'Delete purchase' ); ?></button>
-							</form>
-						</div>
-					</section>
-				<?php endif; ?>
+				<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="purchase-delete-title">
+					<header class="smliser-app-overview_panel-head"><h2 id="purchase-delete-title"><?php smliser_esc_html_e( 'Delete' ); ?></h2></header>
+					<div class="smliser-purchase-overview_body">
+						<p class="smliser-review-help"><?php smliser_esc_html_e( 'Deletes this purchase, its history and its receipt. The license it issued is kept and keeps working. The buyer is not told, and no payment is cancelled or refunded.' ); ?></p>
+						<form class="smliser-review-form" method="post" action="<?php echo escUrl( $actions['delete'] ); ?>" data-smliser-form
+							data-confirm="<?php /* translators: %d: purchase ID. */ echo escAttr( sprintf( smliser__( 'Delete purchase #%d? This cannot be undone.' ), $purchase->get_id() ) ); ?>" data-confirm-label="<?php smliser_esc_attr_e( 'Delete' ); ?>" data-confirm-danger>
+							<div class="notice" data-smliser-form-message hidden></div>
+							<?php $hidden( $purchase ); ?>
+							<button type="submit" class="smliser-btn smliser-btn-danger"><i class="ti ti-trash"></i> <?php smliser_esc_html_e( 'Delete purchase' ); ?></button>
+						</form>
+					</div>
+				</section>
 			</div>
 			<aside class="smliser-app-overview_aside">
 				<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="purchase-buyer-title">

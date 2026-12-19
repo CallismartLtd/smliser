@@ -141,8 +141,9 @@ class PurchaseReview {
 	}
 
 	/**
-	 * Delete one purchase ("purchase_id") or several ("ids[]"). Purchases that
-	 * were paid, are awaiting a decision or issued a license are kept.
+	 * Delete one purchase ("purchase_id") or several ("ids[]"). Any purchase
+	 * can be deleted, whatever its status; the license it issued is kept and
+	 * keeps working, and no payment is cancelled or refunded.
 	 *
 	 * @param Request $request
 	 * @return Response

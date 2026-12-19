@@ -17,6 +17,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - The admin dashboard's theme toggle moved from the top bar to Settings >
   General settings, where System, Light and Dark are chosen and saved
   immediately.
+- Stripe payments and one-time PayPal payments now pay inline in a panel on
+  the checkout page, while PayPal subscriptions continue on PayPal's approval
+  page. Closing the payment panel records the payment as abandoned.
 - The checkout filters payment methods by the currency the buyer chooses and
   shows that currency's price; currencies no payment method charges are
   disabled.
@@ -28,6 +31,10 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - The Make it Snow extension now adds a reduced-motion-aware snow effect to
   themed frontend pages; the Admin Greeting extension has animated dashboard
   greeting backgrounds.
+- Administrators can delete any purchase from **Licenses → Purchases**,
+  completed ones included, to prune old records. Deleting removes the purchase,
+  its history and its receipt; the license it issued is kept and keeps working,
+  no payment is cancelled or refunded, and the buyer is not told.
 
 ### Added
 
@@ -47,7 +54,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - Recurring tiers renew automatically through providers that support subscriptions. Buyers can stop automatic renewal from **My licenses**; the license then runs to its end.
 - Buyers can renew a license by hand from **My licenses**: once paid, the same license is extended by one term.
 - Every purchase has its own page that buyers can return to, to check a pending payment, send a receipt, or download their license. Signed-in buyers find their purchases in **My purchases**; a guest's purchase opens only in the browser that started it.
-- Administrators review purchases in **Licenses → Purchases**: check a payment with the provider, confirm it with a note on how it was verified, reject it with a reason emailed to the buyer, add notes, and delete records that never reached a payment. App owners see their apps' sales from **Apps → Monetization**.
+- Administrators review purchases in **Licenses → Purchases**: check a payment with the provider, confirm it with a note on how it was verified, reject it with a reason emailed to the buyer, add notes, and delete purchases. App owners see their apps' sales from **Apps → Monetization**.
 - Licenses from sales are emailed to the buyer with a license document and temporary download links; small locally stored app ZIPs are attached. Delivery needs a running background worker.
 - Guest buyers can create an account after their license is issued.
 - A tier can be sold through a remote store: tick **Remote store** and choose the service account the store signs in with (an active account of the app's owner that may work on the app). The checkout page shows the store's link and price.

@@ -18,6 +18,8 @@ use Callismart\Background\Queue\JobQueue;
 use SmartLicenseServer\Core\DataStore;
 use SmartLicenseServer\Core\Dates\TimestampValue;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
+use SmartLicenseServer\Monetization\License;
+use SmartLicenseServer\Monetization\LicenseActivation;
 
 /**
  * Apps analytics class is used to track analytical data for the given app instance.
@@ -398,13 +400,34 @@ class AppsAnalytics extends DataStore {
 	}
 
 	/**
-	 * Get estimated active installations (Optimized SQL)
-	 * 
+	 * Get the app's active installations.
+	 *
+	 * Two sources, in order of trust:
+	 *
+	 *  - A licensed app counts the distinct sites activated on its in-force
+	 *    licenses (License::in_force_condition()): an activation is what makes
+	 *    an installation a real one. The $days window does not apply here — a
+	 *    site holding a valid license is active whenever it last checked in.
+	 *  - An app with no licenses has no activations to count, so it counts the
+	 *    distinct installations that checked in over the last $days days: the
+	 *    unique fingerprints of its non-download events (update-release and
+	 *    info requests). Downloads are one-time install events, not ongoing
+	 *    activity, so they are excluded.
+	 *
 	 * @param AbstractHostedApp $app  Hosted app instance.
-	 * @param int               $days Number of days to look back. Default 30.
-	 * @return int Estimated active installation count based on unique fingerprints.
+	 * @param int               $days Check-in window for unlicensed apps. Default 30.
+	 * @return int Active installation count.
 	 */
 	public function get_estimated_active_installations( AbstractHostedApp $app, int $days = 30 ) : int {
+		$app_prop = $app->get_type() . '/' . $app->get_slug();
+
+		// A licensed app is measured by its activated sites, not its check-ins.
+		if ( License::has_licenses_for_app( $app_prop ) ) {
+			$sites = LicenseActivation::count_sites_by_app( [ $app_prop ] );
+
+			return (int) ( $sites[ $app_prop ] ?? 0 );
+		}
+
 		// Calculate the absolute historical lookup date via TimestampValue utility
 		$date = TimestampValue::now()->subtractDays( $days )->format( 'Y-m-d H:i:s' );
 
@@ -413,6 +436,7 @@ class AppsAnalytics extends DataStore {
 			->select( 'COUNT(DISTINCT fingerprint)' )
 			->from( TableName::ANALYTICS_LOG->table() )
 			->where( 'app_slug', '=', $app->get_slug() )
+			->where( 'event_type', '!=', 'download' )
 			->where( 'created_at', '>=', $date );
 		
 		return (int) $this->db->get_var( $sql->build(), $sql->get_bindings() );

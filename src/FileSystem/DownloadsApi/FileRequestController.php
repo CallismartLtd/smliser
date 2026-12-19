@@ -83,14 +83,6 @@ class FileRequestController {
 				$request->ip(),
 				(string) $request->userAgent()
 			);
-
-			$response->post_response_action(
-				[$this->apps_analytics, 'log_client_access'],
-				$app,
-				'download',
-				$request->ip(),
-				(string) $request->userAgent()
-			);
 			
 			return $response;
 
@@ -153,14 +145,6 @@ class FileRequestController {
 				$response->post_response_action(
 					[$this->apps_analytics, 'log_download'],
 					$app,
-					$request->ip(),
-					(string) $request->userAgent()
-				);
-
-				$response->post_response_action(
-					[$this->apps_analytics, 'log_client_access'],
-					$app,
-					'download',
 					$request->ip(),
 					(string) $request->userAgent()
 				);
@@ -342,14 +326,6 @@ class FileRequestController {
 			$response->post_response_action(
 				[$this->apps_analytics, 'log_download'],
 				$licensed_app,
-				$request->ip(),
-				(string) $request->userAgent()
-			);
-
-			$response->post_response_action(
-				[$this->apps_analytics, 'log_client_access'],
-				$licensed_app,
-				'download',
 				$request->ip(),
 				(string) $request->userAgent()
 			);

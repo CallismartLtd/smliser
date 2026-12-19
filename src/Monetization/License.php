@@ -2098,4 +2098,52 @@ class License extends DataStore {
 		return static::get_status_labels()[ strtolower( $status ) ] ?? $status;
 	}
 
+	/**
+	 * Add the conditions matching the licenses currently in force: their
+	 * effective status (get_status()) is active or lifetime. Licenses the
+	 * seller has stopped (deactivated, suspended, revoked, inactive), expired
+	 * ones, and ones that have not started (pending) are not in force.
+	 *
+	 * @param object $group A query group (where_group() callback argument).
+	 * @return void
+	 */
+	public static function in_force_condition( object $group ) : void {
+		$group->where_group( fn ( $inner ) => static::status_condition( $inner, static::STATUS_ACTIVE ) );
+		$group->or_where_group( fn ( $inner ) => static::status_condition( $inner, static::STATUS_LIFETIME ) );
+	}
+
+	/**
+	 * Whether an app has at least one license, of any status.
+	 *
+	 * @param string $app_prop The app, as "type/slug".
+	 * @return bool
+	 */
+	public static function has_licenses_for_app( string $app_prop ) : bool {
+		if ( '' === $app_prop ) {
+			return false;
+		}
+
+		$sql = static::query()->select( 'COUNT(*)' )->from( TableName::LICENSES->table() )
+			->where( 'app_prop', '=', $app_prop );
+
+		return (int) static::$DB->get_var( $sql->build(), $sql->get_bindings() ) > 0;
+	}
+
+	/**
+	 * Every app that has at least one license, of any status.
+	 *
+	 * @return list<string> The apps, as "type/slug".
+	 */
+	public static function licensed_app_props() : array {
+		$sql = static::query()->select( 'app_prop' )->from( TableName::LICENSES->table() )
+			->group_by( 'app_prop' );
+
+		$rows = static::$DB->get_results( $sql->build(), $sql->get_bindings() ) ?: [];
+
+		return array_values( array_filter( array_map(
+			static fn ( $row ) : string => (string) ( $row['app_prop'] ?? '' ),
+			$rows
+		) ) );
+	}
+
 }

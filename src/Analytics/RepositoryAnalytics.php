@@ -17,6 +17,8 @@ use Callismart\Background\Queue\JobDTO;
 use Callismart\Background\Queue\JobQueue;
 use SmartLicenseServer\Core\DataStore;
 use SmartLicenseServer\Core\Dates\TimestampValue;
+use SmartLicenseServer\Monetization\License;
+use SmartLicenseServer\Monetization\LicenseActivation;
 use SmartLicenseServer\SettingsAPI\Settings;
 
 class RepositoryAnalytics extends DataStore {
@@ -160,29 +162,72 @@ class RepositoryAnalytics extends DataStore {
 	}
 
 	/**
-	 * Get total active installations across all apps
-	 * 
-	 * Active installations are computed from unique daily client hashes
-	 * 
-	 * @param int $days Number of days. Default 30
+	 * Get total active installations across all apps.
+	 *
+	 * The same rule as AppsAnalytics::get_estimated_active_installations(),
+	 * applied per app and summed, so the per-type figures add up to this
+	 * total: an app with licenses contributes the distinct sites activated on
+	 * its in-force licenses (License::in_force_condition()), and an app without
+	 * licenses contributes the distinct installations that checked in over the
+	 * last $days days — the unique fingerprints of its non-download events
+	 * (update-release and info requests). Downloads are one-time install
+	 * events, not ongoing activity, so they are excluded.
+	 *
+	 * @param int $days Check-in window for unlicensed apps. Default 30
 	 * @param string|null $type Optional app type filter
 	 * @return int
 	 */
 	public function get_active_installations( int $days = 30, ?string $type = null ) : int {
-		$date = TimestampValue::now()->subtractDays( $days )->format( 'Y-m-d H:i:s' );
-		
-		$sql = static::query()
-			->select( 'COUNT(DISTINCT fingerprint) as active_count' )
-			->from( TableName::ANALYTICS_LOG->table() )
-			->where( 'created_at', '>=', $date );
+		$total = 0;
 
-		if ( $type ) {
-			$sql->where( 'app_type', '=', $type );
+		// Licensed apps: the distinct sites on their in-force licenses.
+		foreach ( LicenseActivation::count_sites_by_app() as $app_prop => $sites ) {
+			if ( $type && self::app_prop_type( $app_prop ) !== $type ) {
+				continue;
+			}
+
+			$total += $sites;
 		}
 
-		$result = static::$DB->get_row( $sql->build(), $sql->get_bindings() );
+		// Apps without licenses: unique check-in fingerprints (never downloads)
+		// in the window. An app that does hold licenses was already counted by
+		// its activated sites above, so its check-ins are skipped here.
+		$licensed = License::licensed_app_props();
+		$date     = TimestampValue::now()->subtractDays( $days )->format( 'Y-m-d H:i:s' );
 
-		return ! empty( $result['active_count'] ) ? (int) $result['active_count'] : 0;
+		$sql = static::query()
+			->select( 'app_type', 'app_slug', 'COUNT(DISTINCT fingerprint) as active_count' )
+			->from( TableName::ANALYTICS_LOG->table() )
+			->where( 'event_type', '!=', 'download' )
+			->where( 'created_at', '>=', $date )
+			->group_by( 'app_type', 'app_slug' );
+
+		foreach ( static::$DB->get_results( $sql->build(), $sql->get_bindings() ) as $row ) {
+			$app_type = (string) ( $row['app_type'] ?? '' );
+			$app_slug = (string) ( $row['app_slug'] ?? '' );
+
+			if ( $type && $app_type !== $type ) {
+				continue;
+			}
+
+			if ( in_array( $app_type . '/' . $app_slug, $licensed, true ) ) {
+				continue;
+			}
+
+			$total += (int) ( $row['active_count'] ?? 0 );
+		}
+
+		return $total;
+	}
+
+	/**
+	 * The app type of an app prop ("type/slug").
+	 *
+	 * @param string $app_prop The app, as "type/slug".
+	 * @return string The type, or the whole prop when it has no "/".
+	 */
+	private static function app_prop_type( string $app_prop ) : string {
+		return explode( '/', $app_prop, 2 )[0];
 	}
 
 	/*

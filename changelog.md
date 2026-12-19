@@ -14,6 +14,16 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Changed
 
+- The "Active Installs" figure (on the client dashboard's app page, the admin
+  app page and the admin dashboard) is redefined. An app that is licensed (has
+  one or more licenses) now counts the distinct sites activated on its
+  in-force licenses; an app without licenses counts the distinct installations
+  that checked in for an update or app info over the last 30 days, and a
+  download is not counted as activity. Before, it counted every unique
+  IP + user agent that touched any repository endpoint in the window, so
+  routine update checks, one-time downloads and one installation hitting the
+  API repeatedly were all mixed together, and the admin dashboard's per-type
+  numbers did not add up to its total.
 - License documents downloaded or attached to emails are now named after the
   app the license is issued to (for example, `Acme-Forms-license.txt`).
   Licenses not yet issued to an app keep the
@@ -73,6 +83,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Fixed
 
+- A public app download was counted twice in the download analytics, so the
+  total and per-day download figures ran about double. Each download is now
+  counted once.
 - Missing enabled extensions are removed from the enabled list, missing active
   themes reset to the default theme, and module failures are rethrown when the
   environment mode is Development.

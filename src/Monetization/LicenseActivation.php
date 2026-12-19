@@ -180,6 +180,48 @@ class LicenseActivation extends DataStore {
 	}
 
 	/**
+	 * The distinct sites (hosts) activated on the in-force licenses of apps.
+	 *
+	 * A site counts once per app, however many of that app's licenses it is
+	 * activated on. Only licenses whose effective status (License::get_status())
+	 * is active or lifetime count (License::in_force_condition()); sites on
+	 * expired or stopped licenses are not. This is the basis of an app's
+	 * "active installations" figure when it is licensed.
+	 *
+	 * @param list<string> $app_props The apps, as "type/slug"; empty for every app.
+	 * @return array<string,int> [ "type/slug" => site count ]. An app with no
+	 *         in-force activation is absent from the result.
+	 */
+	public static function count_sites_by_app( array $app_props = [] ) : array {
+		$app_props = array_values( array_unique( array_filter( array_map( 'strval', $app_props ) ) ) );
+
+		$sql = static::query()
+			->select( 'l.app_prop', 'COUNT(DISTINCT a.host) as sites' )
+			->from( TableName::LICENSE_ACTIVATIONS->table() . ' a' )
+			->join( TableName::LICENSES->table() . ' l', 'a.license_id', '=', 'l.id' )
+			->where_group( fn ( $group ) => License::in_force_condition( $group ) )
+			->group_by( 'l.app_prop' );
+
+		if ( [] !== $app_props ) {
+			$sql->where_in( 'l.app_prop', $app_props );
+		}
+
+		$sites = [];
+
+		foreach ( static::$DB->get_results( $sql->build(), $sql->get_bindings() ) as $row ) {
+			$prop = (string) ( $row['app_prop'] ?? '' );
+
+			if ( '' === $prop ) {
+				continue;
+			}
+
+			$sites[ $prop ] = (int) ( $row['sites'] ?? 0 );
+		}
+
+		return $sites;
+	}
+
+	/**
 	 * Hydrate from a database row.
 	 *
 	 * @param array<string, mixed> $data

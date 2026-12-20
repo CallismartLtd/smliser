@@ -82,3 +82,13 @@ Build an installable package with `official-extensions/build`. Test with
 Flutterwave's test keys first. Verification needs outbound HTTPS to
 `api.flutterwave.com`. Flutterwave cannot deliver webhooks to a private host:
 use a public endpoint or a tunnel to test renewals and refunds.
+
+## Naming and trademarks
+
+This is an official Smart License Server extension by Callismart: our own
+implementation of Flutterwave's public API, released and supported by us.
+
+"Flutterwave" names the payment service this extension connects to and is a
+trademark of its owner. Callismart is not affiliated with, endorsed by, or
+sponsored by Flutterwave. The service itself is provided under your own
+Flutterwave account and remains governed by Flutterwave's own terms.

@@ -33,8 +33,8 @@ final class CoreURLManagerTest extends TestCase {
 
 	public function test_extension_assets_default_to_the_published_extensions_folder() : void {
 		$this->assertSame(
-			'https://licenses.example.test/extensions/flutterwave/checkout.js?version=2.1.0',
-			$this->manager()->extensions_url( 'flutterwave/checkout.js', [ 'version' => '2.1.0' ] )->url()
+			'https://licenses.example.test/extensions/flutterwave/checkout.js?version=1.0.0',
+			$this->manager()->extensions_url( 'flutterwave/checkout.js', [ 'version' => '1.0.0' ] )->url()
 		);
 	}
 

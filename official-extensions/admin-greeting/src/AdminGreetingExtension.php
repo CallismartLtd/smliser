@@ -41,10 +41,10 @@ final class AdminGreetingExtension implements ExtensionInterface {
 			'admin-greeting-admin',
 			$urlmanager->extensions_url(
 				'admin-greeting/admin.css',
-				[ 'version' => '1.2.0' ]
+				[ 'version' => '1.0.0' ]
 			),
 			[],
-			'1.2.0',
+			'1.0.0',
 			'all',
 			AssetsManager::CATEGORY_ADMIN_DASHBOARD
 		);

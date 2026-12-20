@@ -141,7 +141,7 @@ final class FlutterwaveProviderTest extends TestCase {
 
 		$this->assertInstanceOf( PaymentStep::class, $step );
 		$this->assertSame( PaymentStep::WIDGET, $step->type );
-		$this->assertSame( 'https://example.test/extensions/flutterwave/checkout.js?version=2.1.0', $step->url, 'The script is the published asset, not a route.' );
+		$this->assertSame( 'https://example.test/extensions/flutterwave/checkout.js?version=1.0.0', $step->url, 'The script is the published asset, not a route.' );
 		$this->assertSame( '25000.00', $step->config['amount'] );
 		$this->assertSame( 'NGN', $step->config['currency'] );
 		$this->assertSame( 'ada@example.test', $step->config['customer']['email'] );
@@ -155,7 +155,7 @@ final class FlutterwaveProviderTest extends TestCase {
 	public function test_its_icon_is_a_published_asset_and_it_has_a_description() : void {
 		$provider = $this->provider();
 
-		$this->assertSame( 'https://example.test/extensions/flutterwave/icon.png?version=2.1.0', $provider->get_icon()?->url() );
+		$this->assertSame( 'https://example.test/extensions/flutterwave/icon.png?version=1.0.0', $provider->get_icon()?->url() );
 		$this->assertFileExists( dirname( __DIR__, 2 ) . '/official-extensions/flutterwave/assets/icon.png' );
 		$this->assertNotSame( '', $provider->get_description() );
 	}

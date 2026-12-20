@@ -62,7 +62,7 @@ final class ExamplePayProvider implements PaymentWebhookInterface, SubscriptionP
 	 * extensions folder. Returning null shows the generic payment icon.
 	 */
 	public function get_icon() : ?URL {
-		return $this->urlmanager->extensions_url( 'example-pay/icon.svg', [ 'version' => '1.1.0' ] );
+		return $this->urlmanager->extensions_url( 'example-pay/icon.svg', [ 'version' => '1.0.0' ] );
 	}
 
 	/**

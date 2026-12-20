@@ -45,7 +45,7 @@ final class FlutterwaveProvider implements PaymentWebhookInterface, Subscription
 	private const API_URL = 'https://api.flutterwave.com/v3';
 
 	/** The extension's version; busts browser caches of its published assets. */
-	private const VERSION = '2.1.0';
+	private const VERSION = '1.0.0';
 
 	private const REQUEST_TIMEOUT = 15;
 

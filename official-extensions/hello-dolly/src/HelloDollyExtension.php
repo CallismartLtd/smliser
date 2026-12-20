@@ -64,29 +64,29 @@ final class HelloDollyExtension implements ExtensionInterface {
 		$assets = $container->get( AssetsManager::class );
 		$assets->register_script(
 			'hello-dolly-frontend',
-			$urls->extensions_url( 'hello-dolly/hello-dolly.js', [ 'version' => '1.2.0' ] ),
+			$urls->extensions_url( 'hello-dolly/hello-dolly.js', [ 'version' => '1.0.0' ] ),
 			[],
-			'1.2.0'
+			'1.0.0'
 		);
 		$assets->register_script(
 			'hello-dolly-admin',
-			$urls->extensions_url( 'hello-dolly/hello-dolly.js', [ 'version' => '1.2.0' ] ),
+			$urls->extensions_url( 'hello-dolly/hello-dolly.js', [ 'version' => '1.0.0' ] ),
 			[],
-			'1.2.0',
+			'1.0.0',
 			true,
 			AssetsManager::CATEGORY_ADMIN_DASHBOARD
 		);
 		$assets->register_style(
 			'hello-dolly-frontend',
-			$urls->extensions_url( 'hello-dolly/hello-dolly.css', [ 'version' => '1.2.0' ] ),
+			$urls->extensions_url( 'hello-dolly/hello-dolly.css', [ 'version' => '1.0.0' ] ),
 			[],
-			'1.2.0'
+			'1.0.0'
 		);
 		$assets->register_style(
 			'hello-dolly-admin',
-			$urls->extensions_url( 'hello-dolly/hello-dolly.css', [ 'version' => '1.2.0' ] ),
+			$urls->extensions_url( 'hello-dolly/hello-dolly.css', [ 'version' => '1.0.0' ] ),
 			[],
-			'1.2.0',
+			'1.0.0',
 			'all',
 			AssetsManager::CATEGORY_ADMIN_DASHBOARD
 		);

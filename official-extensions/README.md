@@ -16,6 +16,15 @@ are official integrations intended for real installations.
 | [`hello-dolly`](hello-dolly) | A rotating quote in the admin and client dashboards. |
 | [`markdown`](markdown) | A page at `/markdown/hello` rendered with a Composer library the extension ships, beside one it shares with the app. |
 
+## Naming and trademarks
+
+The payment provider extensions are official Smart License Server
+implementations of the providers' public APIs, written, released and
+supported by Callismart. They are not affiliated with, endorsed by, or
+sponsored by the providers they name. Each provider name refers only to the
+payment service that extension connects to, and each one ships the full
+disclaimer in its own readme.
+
 ## How an extension is laid out
 
 ```
@@ -61,7 +70,7 @@ Unsigned ZIPs require you to confirm that you trust them: in **Admin →
 Extensions** when uploading, or with `--trust-unsigned`:
 
 ```sh
-smliser extension install official-extensions/dist/admin-greeting/admin-greeting-1.2.0.zip --trust-unsigned
+smliser extension install official-extensions/dist/admin-greeting/admin-greeting-1.0.0.zip --trust-unsigned
 smliser extension install official-extensions/dist/make-it-snow/make-it-snow-1.0.0.zip --trust-unsigned
 smliser extension list
 ```

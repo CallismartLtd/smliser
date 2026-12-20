@@ -12,6 +12,23 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ## [Unreleased]
 
+### Changed
+
+- The official extensions are published at version 1.0.0. The payment
+  provider extensions (Stripe, PayPal, Paystack, Flutterwave) describe
+  themselves as official Smart License Server implementations of the
+  providers' public APIs and carry a not-affiliated trademark disclaimer in
+  their manifests and readmes; each provider name refers only to the
+  payment service the extension connects to. Stripe, PayPal, Paystack and
+  Flutterwave are trademarks of their owners.
+
+### Upgrade notes
+
+- Installations that tried the pre-release official extensions (for example
+  Flutterwave 2.1.0) should reinstall the 1.0.0 packages with `--replace`;
+  the public versions start at 1.0.0. Paystack 1.0.0 requires Smart License
+  Server 0.6.2 or later, the version its provider contract arrived in.
+
 ## [0.6.2] - 2026-12-19
 
 ### Changed

@@ -45,7 +45,7 @@ final class ExamplePayProviderTest extends TestCase {
 	}
 
 	public function test_its_icon_is_a_published_asset() : void {
-		$this->assertSame( 'https://example.test/extensions/example-pay/icon.svg?version=1.1.0', $this->provider()->get_icon()?->url() );
+		$this->assertSame( 'https://example.test/extensions/example-pay/icon.svg?version=1.0.0', $this->provider()->get_icon()?->url() );
 		$this->assertFileExists( dirname( __DIR__, 2 ) . '/official-extensions/example-pay/assets/icon.svg' );
 		$this->assertNotSame( '', $this->provider()->get_description() );
 	}

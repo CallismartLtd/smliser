@@ -535,8 +535,8 @@ the new version.
 
 Updating to 0.6.2: `WebhookProviderInterface` is renamed
 `PaymentWebhookInterface`, and every on-site provider must implement
-`get_icon()` and `get_description()`. Flutterwave 2.1.0 and Example Pay
-1.1.0 do. A remote store's service account must be allowed to work on the
+`get_icon()` and `get_description()`. Flutterwave 1.0.0 and Example Pay
+1.0.0 do. A remote store's service account must be allowed to work on the
 app. Manual payment instructions saved on a tier stay as that tier's own;
 give the app's instructions once in its payment settings and untick the
 tier's box to use them.

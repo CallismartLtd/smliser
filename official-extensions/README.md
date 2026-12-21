@@ -6,7 +6,7 @@ are official integrations intended for real installations.
 
 | Extension | What it adds |
 |---|---|
-| [`admin-greeting`](admin-greeting) | A public text page at `/admin-greeting/hello` and a time-aware admin top-menu greeting. |
+| [`dashboard-greeting`](dashboard-greeting) | A time-aware, animated greeting in the admin dashboard's top menu. |
 | [`make-it-snow`](make-it-snow) | A reduced-motion-aware snow effect on every themed frontend page. |
 | [`example-pay`](example-pay) | A demonstration monetization provider with a hosted checkout and signed webhooks. |
 | [`flutterwave`](flutterwave) | An installable provider extension for Flutterwave hosted checkout, recurring plans, and verified payment webhooks. |
@@ -28,7 +28,7 @@ disclaimer in its own readme.
 ## How an extension is laid out
 
 ```
-admin-greeting/
+dashboard-greeting/
   extension.json   slug, name, version, entry class, PSR-4 namespace, source folder
   src/             PHP classes; the entry class implements ExtensionInterface
   composer.json    optional: libraries the extension needs (see markdown)
@@ -70,7 +70,7 @@ Unsigned ZIPs require you to confirm that you trust them: in **Admin →
 Extensions** when uploading, or with `--trust-unsigned`:
 
 ```sh
-smliser extension install official-extensions/dist/admin-greeting/admin-greeting-1.0.0.zip --trust-unsigned
+smliser extension install official-extensions/dist/dashboard-greeting/dashboard-greeting-1.0.0.zip --trust-unsigned
 smliser extension install official-extensions/dist/make-it-snow/make-it-snow-1.0.0.zip --trust-unsigned
 smliser extension list
 ```
@@ -78,20 +78,20 @@ smliser extension list
 Installing does not enable them. Enable the extensions:
 
 ```sh
-smliser extension enable admin-greeting
+smliser extension enable dashboard-greeting
 smliser extension enable make-it-snow
 smliser extension enable hello-dolly
 ```
 
-Open `/admin-greeting/hello` and any themed frontend page. Then:
+Open the admin dashboard and any themed frontend page. Then:
 
 ```sh
 smliser extension disable make-it-snow
 smliser extension disable hello-dolly
-smliser extension disable admin-greeting
+smliser extension disable dashboard-greeting
 smliser extension remove make-it-snow
 smliser extension remove hello-dolly
-smliser extension remove admin-greeting
+smliser extension remove dashboard-greeting
 ```
 
 To try an update, raise `version` in an `extension.json`, build again and
@@ -107,7 +107,7 @@ with its `SMLISER_ATTESTATION_SIGNING_KEY`; installations then install them by
 slug:
 
 ```sh
-smliser extension install admin-greeting
+smliser extension install dashboard-greeting
 ```
 
 An installation accepts them only when that key is the one it trusts for the

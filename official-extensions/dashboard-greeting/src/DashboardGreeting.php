@@ -1,29 +1,20 @@
 <?php
 /**
- * Admin Greeting class file.
+ * Dashboard Greeting class file.
  *
- * @package Callismart\AdminGreeting
+ * @package Callismart\DashboardGreeting
  */
 
 declare( strict_types = 1 );
 
-namespace Callismart\AdminGreeting;
+namespace Callismart\DashboardGreeting;
 
 use DateTimeImmutable;
 
 /**
- * Text used by the Admin Greeting extension.
+ * Text used by the Dashboard Greeting extension.
  */
-final class AdminGreeting {
-
-	/**
-	 * The greeting.
-	 *
-	 * @return string
-	 */
-	public static function greeting() : string {
-		return smliser__( 'Hello from the Admin Greeting extension.' );
-	}
+final class DashboardGreeting {
 
 	/**
 	 * Build a greeting for the admin dashboard.
@@ -32,7 +23,7 @@ final class AdminGreeting {
 	 * @param DateTimeImmutable|null $now
 	 * @return string
 	 */
-	public static function admin_greeting( string $name, ?DateTimeImmutable $now = null ) : string {
+	public static function greeting( string $name, ?DateTimeImmutable $now = null ) : string {
 		$name = trim( $name );
 
 		if ( '' === $name ) {

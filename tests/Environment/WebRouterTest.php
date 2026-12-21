@@ -21,11 +21,11 @@ final class WebRouterTest extends TestCase {
 		( new WebBootstrapper() )->register( $container );
 
 		// What an extension's boot() does.
-		$container->get( Router::class )->get( '/admin-greeting/hello', static fn() => 'hello' );
+		$container->get( Router::class )->get( '/acme/hello', static fn() => 'hello' );
 
 		$dispatcher = $container->get( HttpDispatcher::class );
 
 		$this->assertSame( $container->get( Router::class ), $dispatcher->router() );
-		$this->assertSame( DispatchStatus::Found, $dispatcher->router()->dispatch( 'GET', '/admin-greeting/hello' )->status );
+		$this->assertSame( DispatchStatus::Found, $dispatcher->router()->dispatch( 'GET', '/acme/hello' )->status );
 	}
 }

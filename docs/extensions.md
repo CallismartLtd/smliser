@@ -18,9 +18,9 @@ only ones you trust.
 - [Rules](#rules)
 
 Official extensions and demonstrations are in [`official-extensions/`](../official-extensions):
-`admin-greeting` (a route), `make-it-snow` (frontend assets),
-`example-pay` (a payment provider), `markdown` (Composer
-libraries) and `hello-dolly` (dashboard menus).
+`dashboard-greeting` and `hello-dolly` (dashboard menus),
+`make-it-snow` (frontend assets), `example-pay` (a payment provider) and
+`markdown` (Composer libraries).
 
 ## Layout
 

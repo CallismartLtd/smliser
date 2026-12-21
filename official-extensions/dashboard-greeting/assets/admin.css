@@ -1,4 +1,4 @@
-.admin-greeting-menu {
+.dashboard-greeting-menu {
 	position: relative;
 	overflow: hidden;
 	background:
@@ -8,17 +8,17 @@
 	background-size: 4rem 4rem, 5rem 5rem, 100% 100%;
 }
 
-.admin-greeting-menu::after {
+.dashboard-greeting-menu::after {
 	position: absolute;
 	inset: -80% -20%;
 	content: '';
 	background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 18%) 50%, transparent 60%);
 	transform: translateX(-60%) rotate(12deg);
-	animation: admin-greeting-sheen 8s ease-in-out infinite;
+	animation: dashboard-greeting-sheen 8s ease-in-out infinite;
 	pointer-events: none;
 }
 
-@keyframes admin-greeting-sheen {
+@keyframes dashboard-greeting-sheen {
 	0%,
 	55% {
 		transform: translateX(-60%) rotate(12deg);
@@ -30,7 +30,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.admin-greeting-menu::after {
+	.dashboard-greeting-menu::after {
 		animation: none;
 	}
 }

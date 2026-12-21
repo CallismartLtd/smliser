@@ -21,6 +21,10 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
   their manifests and readmes; each provider name refers only to the
   payment service the extension connects to. Stripe, PayPal, Paystack and
   Flutterwave are trademarks of their owners.
+- The official Admin Greeting extension is now named Dashboard Greeting
+  (slug `dashboard-greeting`). It no longer adds the public
+  `/admin-greeting/hello` page; it only shows the time-aware, animated
+  greeting in the admin dashboard's top menu.
 
 ### Upgrade notes
 
@@ -28,6 +32,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
   Flutterwave 2.1.0) should reinstall the 1.0.0 packages with `--replace`;
   the public versions start at 1.0.0. Paystack 1.0.0 requires Smart License
   Server 0.6.2 or later, the version its provider contract arrived in.
+- Installations with `admin-greeting` installed should install
+  `dashboard-greeting`, enable it and remove `admin-greeting`: the extension
+  slug changed with the rename.
 
 ## [0.6.2] - 2026-12-19
 

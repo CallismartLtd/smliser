@@ -32,7 +32,7 @@ final class RepositoryRoutesTest extends TestCase {
 	public static function routes() : array {
 		return [
 			'create an app of a custom type' => [ 'POST', 'repository/smliser-extension', 'create_app', [ 'app_type' => 'smliser-extension' ] ],
-			'create or update an app'        => [ 'PUT', 'repository/smliser-extension/admin-greeting', 'update_app', [ 'app_slug' => 'admin-greeting' ] ],
+			'create or update an app'        => [ 'PUT', 'repository/smliser-extension/dashboard-greeting', 'update_app', [ 'app_slug' => 'dashboard-greeting' ] ],
 			'upload an artifact'             => [ 'POST', 'repository/software/acme/artifacts', 'upload_app_artifact', [ 'app_slug' => 'acme' ] ],
 			'put a signature artifact'       => [ 'PUT', 'repository/software/acme/artifacts/acme-1.2.0.zip.sha256.sig', 'put_app_artifact', [ 'artifact_filename' => 'acme-1.2.0.zip.sha256.sig' ] ],
 			'delete an artifact'             => [ 'DELETE', 'repository/software/acme/artifacts/acme-1.2.0.zip', 'delete_app_artifact', [ 'artifact_filename' => 'acme-1.2.0.zip' ] ],

@@ -154,6 +154,17 @@ class V1 implements RESTVersionInterface {
 	 */
 	private const REPOSITORY_APP_RELEASE_ROUTE = self::REPOSITORY_APP_ROUTE . '/release';
 
+	/**
+	 * Route to list the approved reviews and ratings of an application.
+	 * @example ```GET
+	 *  /repository/software/acme/reviews
+	 *  /repository/software/acme/reviews?page=2&limit=10
+	 * ```
+	 *
+	 * @var string
+	 */
+	private const REPOSITORY_APP_REVIEWS_ROUTE = self::REPOSITORY_APP_ROUTE . '/reviews';
+
 	/** 
 	 * Route to  operations on an applications' assets.
 	 * @example ```POST
@@ -432,6 +443,16 @@ class V1 implements RESTVersionInterface {
 					'args'     => self::get_app_release_args(),
 					'category' => 'repository',
 					'name'     => 'Get Application Release',
+				],
+
+				[
+					'route'    => self::REPOSITORY_APP_REVIEWS_ROUTE,
+					'methods'  => ['GET'],
+					'handler'  => [ HostedApps::class, 'reviews_response' ],
+					'guard'    => [ HostedApps::class, 'repository_get_guard' ],
+					'args'     => self::get_app_reviews_args(),
+					'category' => 'repository',
+					'name'     => 'List Application Reviews',
 				],
 				
 				[
@@ -911,6 +932,28 @@ class V1 implements RESTVersionInterface {
 				'required'    => false,
 				'type'        => 'string',
 				'description' => smliser__( 'Name of a ZIP artifact to download instead of the main package, e.g. "acme-1.2.0.zip". Its integrity is the developer\'s <name>.sha256 and <name>.sha256.sig artifacts; version and security are then null.' ),
+			],
+		];
+	}
+
+	/**
+	 * Request arguments for the app reviews route.
+	 *
+	 * @return array
+	 */
+	private static function get_app_reviews_args() : array {
+		return [
+			'page' => [
+				'required'    => false,
+				'type'        => 'integer',
+				'default'     => 1,
+				'description' => smliser__( 'Current pagination number.' ),
+			],
+			'limit' => [
+				'required'    => false,
+				'type'        => 'integer',
+				'default'     => 10,
+				'description' => smliser__( 'Maximum number of reviews per page, up to 100.' ),
 			],
 		];
 	}

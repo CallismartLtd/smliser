@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-18 15:37+0000\n"
+"POT-Creation-Date: 2026-12-21 20:18+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -87,7 +87,7 @@ msgstr " 在您的账户上。如果这不是您本人操作，请立即保护�
 msgid " two-factor authentication is disabled."
 msgstr " 双重身份验证已禁用。"
 
-#: src/SettingsAPI/SettingsController.php:181
+#: src/SettingsAPI/SettingsController.php:191
 #, php-format
 msgid "\"%s\" cannot be used as the %s: it is reserved. Reserved: %s."
 msgstr "“%s”不能用作%s：它是保留值。保留值：%s。"
@@ -136,7 +136,7 @@ msgid "\"%s\" is not a price. Give a currency code such as USD and an amount abo
 msgstr "“%s”不是有效价格。请填写货币代码（如 USD）和大于零的金额（如 49.00）。"
 
 #. translators: %s: the submitted value.
-#: src/SettingsAPI/SettingsController.php:146
+#: src/SettingsAPI/SettingsController.php:156
 #, php-format
 msgid "\"%s\" is not a timezone, date format or time format this site can use."
 msgstr "“%s”不是本站可用的时区、日期格式或时间格式。"
@@ -334,6 +334,13 @@ msgstr "%1$s / %2$s"
 msgid "%1$s of %2$s used"
 msgstr "已用 %1$s / %2$s"
 
+#. translators: 1: average rating, 2: number of ratings.
+#: themes/default/templates/partials/repository/cards.php:42
+#, php-format
+msgid "%1$s out of 5 from %2$s rating"
+msgid_plural "%1$s out of 5 from %2$s ratings"
+msgstr[0] "%1$s / 5，共 %2$s 条评分"
+
 #. translators: 1: number of service accounts, 2: number of days.
 #: src/Admin/ContentHandlers/AccessControlPage.php:154
 #, php-format
@@ -371,7 +378,7 @@ msgid "%1$s · %2$s installer"
 msgstr "%1$s · %2$s 安装程序"
 
 #. translators: 1: file size, 2: MIME type, 3: date.
-#: themes/default/templates/pages/client/app.php:229
+#: themes/default/templates/pages/client/app.php:341
 #, php-format
 msgid "%1$s · %2$s · updated %3$s"
 msgstr "%1$s · %2$s · 更新于 %3$s"
@@ -505,6 +512,11 @@ msgstr "%d / %d 个计划任务已逾期超过 %d 分钟：%s。"
 msgid "%d of unlimited"
 msgstr "%d / 不限"
 
+#: templates/admin/contents/repository/view.php:334 themes/default/templates/pages/client/app.php:162 themes/default/templates/pages/repository/app.php:189
+#, php-format
+msgid "%d out of 5"
+msgstr "%d / 5"
+
 #: src/Background/Jobs/Purchases/RasterizeReceiptJob.php:50
 #, php-format
 msgid "%d page(s) rendered."
@@ -531,6 +543,11 @@ msgstr "已注册 %d 个"
 #, php-format
 msgid "%d scheduled task(s) recorded an error on their last run."
 msgstr "%d 个计划任务在上次运行时记录了错误。"
+
+#: themes/default/templates/pages/repository/app.php:245 themes/default/templates/pages/repository/app.php:247
+#, php-format
+msgid "%d stars"
+msgstr "%d 星"
 
 #: src/Background/BackgroundSetup.php:537
 #, php-format
@@ -627,7 +644,7 @@ msgstr "%s 请在此域名上重新激活许可证以获取新的。"
 msgid "%s Assets"
 msgstr "%s 资源"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:724
+#: src/Admin/ContentHandlers/RepositoryPage.php:730
 #, php-format
 msgid "%s Distributable Artifacts"
 msgstr "%s 可分发构件"
@@ -645,7 +662,7 @@ msgid_plural "%s accounts"
 msgstr[0] "%s 个账户"
 
 #. translators: %s: number of active licenses.
-#: templates/admin/contents/repository/view.php:117
+#: templates/admin/contents/repository/view.php:132
 #, php-format
 msgid "%s active"
 msgstr "%s 个有效"
@@ -712,12 +729,12 @@ msgstr "%s 不存在。"
 msgid "%s does not match its published checksum; the download may be damaged. Nothing was changed."
 msgstr "%s 与其发布的校验和不匹配；下载可能已损坏。未做任何更改。"
 
-#: src/SettingsAPI/SettingsController.php:255
+#: src/SettingsAPI/SettingsController.php:265
 #, php-format
 msgid "%s email has been disabled."
 msgstr "%s 电子邮件已禁用。"
 
-#: src/SettingsAPI/SettingsController.php:254
+#: src/SettingsAPI/SettingsController.php:264
 #, php-format
 msgid "%s email has been enabled."
 msgstr "%s 电子邮件已启用。"
@@ -763,7 +780,7 @@ msgid_plural "%s hours ago"
 msgstr[0] "%s 小时前"
 
 #. translators: %s: number of downloads.
-#: templates/admin/contents/repository/view.php:115
+#: templates/admin/contents/repository/view.php:130
 #, php-format
 msgid "%s in the last 30 days"
 msgstr "最近 30 天 %s"
@@ -978,10 +995,22 @@ msgid "%s organization membership points to a deleted user."
 msgid_plural "%s organization memberships point to deleted users."
 msgstr[0] "%s 个组织成员资格指向已删除的用户。"
 
+#: themes/default/templates/pages/repository/app.php:154
+#, php-format
+msgid "%s out of 5"
+msgstr "%s / 5"
+
 #: src/Security/Organizations/OrganizationService.php:157
 #, php-format
 msgid "%s owns %d app(s), including any in the trash. Delete them, or move them to another owner, before deleting the organization."
 msgstr "%s 拥有 %d 个应用（包括回收站中的应用）。请在删除组织之前删除它们或将其转移给其他所有者。"
+
+#. translators: %s: number of reviews waiting for approval.
+#: src/Analytics/AppStatsSummary.php:246
+#, php-format
+msgid "%s pending approval"
+msgid_plural "%s pending approval"
+msgstr[0] "%s 条等待批准"
 
 #. translators: %s: the image's name, e.g. "Site Logo".
 #: templates/admin/contents/options/site-image-field.php:64
@@ -1005,6 +1034,13 @@ msgstr "%s 在首次引导时需要 %s。"
 msgid "%s resource owner points to a deleted user or organization."
 msgid_plural "%s resource owners point to deleted users or organizations."
 msgstr[0] "%s 个资源所有者指向已删除的用户或组织。"
+
+#. translators: %s: number of reviews waiting for approval.
+#: templates/admin/contents/repository/view.php:275
+#, php-format
+msgid "%s review is waiting for approval."
+msgid_plural "%s reviews are waiting for approval."
+msgstr[0] "%s 条评价等待批准。"
 
 #: src/Environments/Application/Health/SystemHealth.php:1354
 #, php-format
@@ -1092,13 +1128,13 @@ msgid_plural "%s suspended or disabled"
 msgstr[0] "%s 个已暂停或禁用"
 
 #. translators: %s: email template name.
-#: src/SettingsAPI/SettingsController.php:433
+#: src/SettingsAPI/SettingsController.php:443
 #, php-format
 msgid "%s template reset to default."
 msgstr "模板“%s”已重置为默认。"
 
 #. translators: %s: email template name.
-#: src/SettingsAPI/SettingsController.php:380
+#: src/SettingsAPI/SettingsController.php:390
 #, php-format
 msgid "%s template saved successfully."
 msgstr "模板“%s”已成功保存。"
@@ -1178,8 +1214,8 @@ msgstr "（生成此报告时仍有 %s 项附加检查正在运行。）"
 msgid "(Get-Acl -LiteralPath '"
 msgstr "(Get-Acl -LiteralPath '"
 
-#: themes/default/templates/pages/client/app-new.php:48 themes/default/templates/pages/client/app.php:144 themes/default/templates/pages/client/app.php:150 themes/default/templates/pages/client/app.php:159
-#: themes/default/templates/pages/client/app.php:288
+#: themes/default/templates/pages/client/app-new.php:48 themes/default/templates/pages/client/app.php:256 themes/default/templates/pages/client/app.php:262 themes/default/templates/pages/client/app.php:271
+#: themes/default/templates/pages/client/app.php:400
 msgid "(optional)"
 msgstr "（可选）"
 
@@ -1321,7 +1357,7 @@ msgid "A download token could not be issued; try again later."
 msgstr "无法签发下载令牌，请稍后重试。"
 
 #. translators: %s: size limit, e.g. 2 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1234
+#: src/Environments/Application/Web/HttpDispatcher.php:1261
 #, php-format
 msgid "A file is too large: this server accepts files up to %s. Upload a smaller file, or ask the site's administrators to raise the limit (upload_max_filesize)."
 msgstr "文件过大：此服务器接受的文件最大为 %s。请上传更小的文件，或请网站管理员提高限制（upload_max_filesize）。"
@@ -1418,7 +1454,7 @@ msgstr "参数的类型或格式不符合预期。"
 msgid "A passkey was removed from your account. It can no longer be used to sign in."
 msgstr "您的账户中已移除一个通行密钥。它不能再用于登录。"
 
-#: themes/default/templates/pages/client/app.php:337
+#: themes/default/templates/pages/client/app.php:449
 msgid "A person, by their email address"
 msgstr "个人（通过电子邮件地址）"
 
@@ -1472,7 +1508,7 @@ msgstr "单个文件；无需数据库服务器。适合小型站点和测试。
 msgid "A status update for your application."
 msgstr "您的应用的状态更新。"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:488
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:544
 msgid "A suspended app cannot be transferred."
 msgstr "已暂停的应用无法转让。"
 
@@ -1484,6 +1520,10 @@ msgstr "已暂停或已停用的许可证无法验证，也无法用于下载应
 #, php-format
 msgid "A trashed %s already has the slug \"%s\"; purge it first."
 msgstr "回收站中已有一个 %s 使用别名“%s”；请先将其彻底清除。"
+
+#: src/HostedApps/Reviews/AppReviewService.php:153
+msgid "A user"
+msgstr "一位用户"
 
 #: src/Exceptions/FileRequestException.php:111
 msgid "A valid token is required to access the license document file."
@@ -1590,7 +1630,7 @@ msgstr "未提供 API 密钥。"
 msgid "APP ID"
 msgstr "应用 ID"
 
-#: themes/default/templates/pages/client/app.php:152 assets/js/admin/apps-uploader.js:1398 assets/js/manifest-editor.js:107
+#: themes/default/templates/pages/client/app.php:264 assets/js/admin/apps-uploader.js:1398 assets/js/manifest-editor.js:107
 msgid "APP JSON Editor"
 msgstr "应用 JSON 编辑器"
 
@@ -1657,7 +1697,7 @@ msgstr "拒绝访问。您必须登录有效的管理员账户才能查看此页
 msgid "Access Denied. You must be logged into a valid administrator account to view this page.[Log In Again][Return to Homepage]"
 msgstr "拒绝访问。您必须登录有效的管理员账户才能查看此页面。[重新登录][返回首页]"
 
-#: src/Analytics/AppStatsSummary.php:188
+#: src/Analytics/AppStatsSummary.php:193
 msgid "Access Growth"
 msgstr "访问增长"
 
@@ -1747,7 +1787,7 @@ msgid "Action completed!"
 msgstr "操作已完成！"
 
 #: templates/admin/contents/accounts/index.php:175 templates/admin/contents/accounts/index.php:239 templates/admin/contents/accounts/principals.php:238 templates/admin/contents/license/view.php:357
-#: templates/admin/contents/options/email/templates.php:102
+#: templates/admin/contents/options/email/templates.php:102 templates/admin/contents/repository/view.php:326
 msgid "Actions"
 msgstr "操作"
 
@@ -1817,7 +1857,7 @@ msgstr "活跃安装"
 msgid "Active Installations by Type (30 Days)"
 msgstr "按类型统计的活跃安装（30 天）"
 
-#: src/Analytics/AppStatsSummary.php:198
+#: src/Analytics/AppStatsSummary.php:203
 msgid "Active Installs"
 msgstr "活跃安装"
 
@@ -1825,11 +1865,11 @@ msgstr "活跃安装"
 msgid "Active Theme"
 msgstr "当前主题"
 
-#: templates/admin/contents/repository/view.php:175
+#: templates/admin/contents/repository/view.php:190
 msgid "Active installs"
 msgstr "活跃安装"
 
-#: templates/admin/contents/license/view.php:251 templates/admin/contents/repository/view.php:340 themes/default/templates/pages/client/app-license.php:212
+#: templates/admin/contents/license/view.php:251 templates/admin/contents/repository/view.php:476 themes/default/templates/pages/client/app-license.php:212
 msgid "Activity"
 msgstr "活动"
 
@@ -1860,16 +1900,16 @@ msgid "Adapters"
 msgstr "适配器"
 
 #. translators: %s: kind of image, e.g. icons.
-#: themes/default/templates/pages/client/app.php:210
+#: themes/default/templates/pages/client/app.php:322
 #, php-format
 msgid "Add %s"
 msgstr "添加 %s"
 
-#: templates/admin/contents/repository/edit-artifacts.php:112 themes/default/templates/pages/client/app.php:295
+#: templates/admin/contents/repository/edit-artifacts.php:112 themes/default/templates/pages/client/app.php:407
 msgid "Add Artifact"
 msgstr "添加构件"
 
-#: src/Admin/ContentHandlers/LicensePage.php:558 src/Admin/ContentHandlers/RepositoryPage.php:723 src/Admin/ContentHandlers/RepositoryPage.php:814 templates/admin/contents/license/index.php:28
+#: src/Admin/ContentHandlers/LicensePage.php:558 src/Admin/ContentHandlers/RepositoryPage.php:729 src/Admin/ContentHandlers/RepositoryPage.php:820 templates/admin/contents/license/index.php:28
 msgid "Add New"
 msgstr "新增"
 
@@ -1905,7 +1945,7 @@ msgstr "添加价格层级"
 msgid "Add a pricing tier first."
 msgstr "请先添加一个价格层级。"
 
-#: themes/default/templates/pages/client/app.php:283
+#: themes/default/templates/pages/client/app.php:395
 msgid "Add an artifact"
 msgstr "添加一个构件"
 
@@ -1923,7 +1963,7 @@ msgstr "添加成员"
 msgid "Add member to %s"
 msgstr "向 %s 添加成员"
 
-#: src/Security/Permission/Capability.php:112
+#: src/Security/Permission/Capability.php:113
 msgid "Add members to organizations"
 msgstr "向组织添加成员"
 
@@ -2009,7 +2049,7 @@ msgstr "无法开始附加验证。请重试。"
 msgid "Admin"
 msgstr "管理"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:875
+#: src/Admin/ContentHandlers/OptionsPage.php:918
 msgid "Admin URL Prefix"
 msgstr "管理 URL 前缀"
 
@@ -2041,7 +2081,7 @@ msgstr "警报"
 msgid "Algorithm"
 msgstr "算法"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:189 templates/admin/contents/accounts/principals.php:184 templates/admin/contents/license/logs.php:225 templates/admin/contents/license/purchases.php:26
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:194 templates/admin/contents/accounts/principals.php:184 templates/admin/contents/license/logs.php:225 templates/admin/contents/license/purchases.php:26
 #: templates/admin/contents/options/email/templates.php:80 themes/default/templates/pages/documentation.php:22 themes/default/templates/partials/repository/toolbar.php:27
 msgid "All"
 msgstr "全部"
@@ -2081,7 +2121,7 @@ msgstr "所有更改已保存"
 msgid "All critical and warning checks passed."
 msgstr "所有严重和警告检查均已通过。"
 
-#: themes/default/templates/pages/repository/app.php:67
+#: themes/default/templates/pages/repository/app.php:101
 msgid "All downloads"
 msgstr "所有下载"
 
@@ -2121,13 +2161,17 @@ msgstr "所有站点地图"
 msgid "All statuses"
 msgstr "所有状态"
 
-#: templates/admin/contents/repository/view.php:229
+#: templates/admin/contents/repository/view.php:244
 msgid "All time"
 msgstr "全部时间"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:198 assets/js/admin/repository-browser.js:290
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:203 assets/js/admin/repository-browser.js:290
 msgid "All types"
 msgstr "所有类型"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:636
+msgid "Allow Guest Reviews"
+msgstr "允许访客评价"
 
 #: src/Email/MailClientTranslations.php:54
 msgid "Allow Old TLS Versions"
@@ -2196,19 +2240,19 @@ msgstr "只有当接收方接受转让时，应用才会更换所有者。其文
 msgid "An app directory could not be read."
 msgstr "无法读取应用目录。"
 
-#: src/RESTAPI/Versions/V1.php:873
+#: src/RESTAPI/Versions/V1.php:894
 msgid "An array of app slugs to filter by (eg., ['smart-woo-service-invoicing', 'woocommerce', 'astra']."
 msgstr "用于筛选的应用别名数组（例如 ['smart-woo-service-invoicing', 'woocommerce', 'astra']。"
 
-#: src/RESTAPI/Versions/V1.php:1101
+#: src/RESTAPI/Versions/V1.php:1144
 msgid "An array of app slugs to filter by."
 msgstr "用于筛选的应用别名数组。"
 
-#: src/RESTAPI/Versions/V1.php:878
+#: src/RESTAPI/Versions/V1.php:899
 msgid "An array of app types to filter by (e.g., ['plugin', 'theme']); every registered app type when omitted. An unregistered type gets 400."
 msgstr "用于筛选的应用类型数组（例如 ['plugin', 'theme']）；省略时为所有已注册的应用类型。未注册的类型返回 400。"
 
-#: src/RESTAPI/Versions/V1.php:1106
+#: src/RESTAPI/Versions/V1.php:1149
 msgid "An array of app types to filter by (e.g., plugin, theme)."
 msgstr "用于筛选的应用类型数组（例如 plugin、theme）。"
 
@@ -2247,7 +2291,7 @@ msgstr "将文件写入磁盘时发生错误。"
 msgid "An external dependency or microservice failed to respond correctly."
 msgstr "外部依赖或微服务未正确响应。"
 
-#: themes/default/templates/pages/client/app.php:379
+#: themes/default/templates/pages/client/app.php:491
 msgid "An inactive app is not offered for download or sale."
 msgstr "未启用的应用不会提供下载或销售。"
 
@@ -2277,7 +2321,7 @@ msgstr "此报价由组织管理员处理。"
 msgid "An organization is an account that represents a group, business, or other entity under which users, service accounts, resources, and access policies can be managed collectively."
 msgstr "组织是代表一个团体、企业或其他实体的账户，可在其下集中管理用户、服务账户、资源和访问策略。"
 
-#: themes/default/templates/pages/client/app.php:338
+#: themes/default/templates/pages/client/app.php:450
 msgid "An organization, by its slug"
 msgstr "组织（通过 slug）"
 
@@ -2388,7 +2432,7 @@ msgstr "应用作者"
 msgid "App Download Tokens"
 msgstr "应用下载令牌"
 
-#: templates/admin/contents/repository/view.php:437
+#: templates/admin/contents/repository/view.php:573
 msgid "App ID"
 msgstr "应用 ID"
 
@@ -2404,11 +2448,15 @@ msgstr "应用名称"
 msgid "App Not Found"
 msgstr "未找到应用"
 
+#: src/Schema/Definitions/AppReviewsSchema.php:37
+msgid "App Reviews"
+msgstr "应用评价"
+
 #: src/Exceptions/RequestException.php:185
 msgid "App Slug Conflict"
 msgstr "应用别名冲突"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:424 src/Admin/ContentHandlers/RepositoryPage.php:826
+#: src/Admin/ContentHandlers/RepositoryPage.php:430 src/Admin/ContentHandlers/RepositoryPage.php:832
 msgid "App Storage"
 msgstr "应用存储"
 
@@ -2453,7 +2501,7 @@ msgstr "未找到应用数据"
 msgid "App details"
 msgstr "应用详情"
 
-#: src/Admin/AppOverview.php:246
+#: src/Admin/AppOverview.php:289
 msgid "App info requests"
 msgstr "应用信息请求"
 
@@ -2461,7 +2509,7 @@ msgstr "应用信息请求"
 msgid "App licenses"
 msgstr "应用许可证"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:773
+#: src/Admin/ContentHandlers/RepositoryPage.php:779
 msgid "App monetization"
 msgstr "应用变现"
 
@@ -2469,7 +2517,7 @@ msgstr "应用变现"
 msgid "App no longer available"
 msgstr "应用已不可用"
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:140 src/ClientDashboard/ContentHandlers/AppsPage.php:313
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:140 src/ClientDashboard/ContentHandlers/AppsPage.php:326
 msgid "App not found"
 msgstr "未找到应用"
 
@@ -2552,7 +2600,11 @@ msgstr "应用更新"
 msgid "Apply these settings? Earlier bypass links stop working; this browser keeps access."
 msgstr "应用这些设置？之前的绕行链接将失效；此浏览器保留访问权限。"
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:150 src/ClientDashboard/ContentHandlers/AppsPage.php:104 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:30
+#: templates/admin/contents/repository/view.php:365
+msgid "Approve"
+msgstr "批准"
+
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:150 src/ClientDashboard/ContentHandlers/AppsPage.php:109 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:30
 #: templates/admin/contents/broadcasts/index.php:54 templates/admin/contents/broadcasts/search.php:41 templates/admin/contents/options/email/templates.php:61
 msgid "Apps"
 msgstr "应用"
@@ -2637,7 +2689,7 @@ msgstr "数组"
 msgid "Artifact File Name:"
 msgstr "构件文件名："
 
-#: src/FileSystem/DownloadsApi/FileRequestController.php:132
+#: src/FileSystem/DownloadsApi/FileRequestController.php:124
 msgid "Artifact file name is required."
 msgstr "构件文件名为必填项。"
 
@@ -2649,7 +2701,7 @@ msgstr "构件文件未上传"
 msgid "Artifact upload request failed with an unknown error."
 msgstr "构件上传请求因未知错误而失败。"
 
-#: templates/admin/contents/repository/view.php:294 templates/admin/contents/system/signing-key.php:143 themes/default/templates/pages/client/app.php:220 assets/js/admin/repository-browser.js:40
+#: templates/admin/contents/repository/view.php:430 templates/admin/contents/system/signing-key.php:143 themes/default/templates/pages/client/app.php:332 assets/js/admin/repository-browser.js:40
 msgid "Artifacts"
 msgstr "构件"
 
@@ -2685,7 +2737,7 @@ msgstr "正在向 %s 请求该应用。"
 msgid "Asking %s for the release."
 msgstr "正在向 %s 请求该版本。"
 
-#: src/FileSystem/DownloadsApi/FileRequestController.php:571
+#: src/FileSystem/DownloadsApi/FileRequestController.php:547
 msgid "Asset URL is required."
 msgstr "资源 URL 为必填项。"
 
@@ -2709,11 +2761,11 @@ msgstr "资源类型"
 msgid "Assets"
 msgstr "资源"
 
-#: src/Security/Permission/Capability.php:132
+#: src/Security/Permission/Capability.php:133
 msgid "Assign capabilities to roles"
 msgstr "为角色分配权限"
 
-#: src/Security/Permission/Capability.php:130
+#: src/Security/Permission/Capability.php:131
 msgid "Assign roles"
 msgstr "分配角色"
 
@@ -2777,7 +2829,7 @@ msgstr "身份验证质询"
 msgid "Authentication Method"
 msgstr "身份验证方式"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:928
+#: src/Admin/ContentHandlers/OptionsPage.php:971
 msgid "Authentication URL prefix"
 msgstr "身份验证 URL 前缀"
 
@@ -2821,19 +2873,19 @@ msgstr "无法开始注册身份验证器。请重试。"
 msgid "Authenticator or recovery code"
 msgstr "身份验证器或恢复码"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:366 templates/admin/contents/repository/view.php:457 themes/default/templates/pages/client/app-new.php:43
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:379 templates/admin/contents/repository/view.php:593 themes/default/templates/pages/client/app-new.php:43
 msgid "Author"
 msgstr "作者"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:589
+#: src/Admin/ContentHandlers/RepositoryPage.php:595
 msgid "Author Name"
 msgstr "作者名称"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:603
+#: src/Admin/ContentHandlers/RepositoryPage.php:609
 msgid "Author Profile URL"
 msgstr "作者主页 URL"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:367 themes/default/templates/pages/client/app-new.php:48
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:380 themes/default/templates/pages/client/app-new.php:48
 msgid "Author profile URL"
 msgstr "作者主页 URL"
 
@@ -2845,7 +2897,7 @@ msgstr "自动计算"
 msgid "Automatic"
 msgstr "自动"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:861
+#: src/Admin/ContentHandlers/OptionsPage.php:904
 msgid "Automatic (browser language)"
 msgstr "自动（浏览器语言）"
 
@@ -2962,15 +3014,23 @@ msgstr "%s 的头像"
 msgid "Avatar preview"
 msgstr "头像预览"
 
-#: templates/admin/contents/repository/view.php:227
+#: src/Analytics/AppStatsSummary.php:227
+msgid "Average Rating"
+msgstr "平均评分"
+
+#: templates/admin/contents/repository/view.php:242
 msgid "Average a day"
 msgstr "日均"
 
-#: src/Analytics/AppStatsSummary.php:178
+#: templates/admin/contents/repository/view.php:285 themes/default/templates/pages/client/app.php:129
+msgid "Average rating"
+msgstr "平均评分"
+
+#: src/Analytics/AppStatsSummary.php:183
 msgid "Avg Access/Day"
 msgstr "日均访问"
 
-#: src/Analytics/AppStatsSummary.php:135
+#: src/Analytics/AppStatsSummary.php:140
 msgid "Avg Downloads/Day"
 msgstr "日均下载"
 
@@ -3036,6 +3096,13 @@ msgstr "网关错误"
 msgid "Banners"
 msgstr "横幅"
 
+#. translators: %s: number of reviews.
+#: themes/default/templates/pages/repository/app.php:159
+#, php-format
+msgid "Based on %s review"
+msgid_plural "Based on %s reviews"
+msgstr[0] "基于 %s 条评价"
+
 #: themes/default/templates/pages/signing-key.php:62
 msgid "Before you ship, check that the fingerprint above matches the one the site's owner publishes elsewhere, such as on their own website. If this site were ever compromised, the key shown here could be replaced too."
 msgstr "发布前，请确认上方的指纹与站点所有者在其他地方（例如其自己的网站）公布的指纹一致。如果此站点遭到入侵，此处显示的密钥也可能被替换。"
@@ -3080,7 +3147,7 @@ msgstr "布尔值"
 msgid "Bought"
 msgstr "已购买"
 
-#: themes/default/templates/pages/repository/app.php:30 themes/default/templates/pages/repository/downloads.php:25
+#: themes/default/templates/pages/repository/app.php:64 themes/default/templates/pages/repository/downloads.php:25
 msgid "Breadcrumb"
 msgstr "面包屑导航"
 
@@ -3096,11 +3163,11 @@ msgstr "已损坏"
 msgid "Browse files…"
 msgstr "浏览文件…"
 
-#: templates/admin/contents/repository/view.php:284
+#: templates/admin/contents/repository/view.php:420
 msgid "Browse storage"
 msgstr "浏览存储"
 
-#: src/HostedApps/ContentHandlers/RepositoryPages.php:115 src/HostedApps/ContentHandlers/RepositoryPages.php:180
+#: src/HostedApps/ContentHandlers/RepositoryPages.php:123 src/HostedApps/ContentHandlers/RepositoryPages.php:188
 #, php-format
 msgid "Browse the %s hosted on this server."
 msgstr "浏览此服务器上托管的 %s。"
@@ -3137,7 +3204,7 @@ msgstr "群发消息应用"
 msgid "Bulk action"
 msgstr "批量操作"
 
-#: templates/admin/contents/repository/view.php:228
+#: templates/admin/contents/repository/view.php:243
 msgid "Busiest day (past year)"
 msgstr "最繁忙的一天（过去一年）"
 
@@ -3199,7 +3266,7 @@ msgstr "买家目前无法购买此应用。"
 msgid "Buyers pick a tier, then one of its ways to pay."
 msgstr "买家先选择方案，再选择其中一种付款方式。"
 
-#: themes/default/templates/pages/repository/app.php:44
+#: themes/default/templates/pages/repository/app.php:78
 msgid "By"
 msgstr "作者"
 
@@ -3219,11 +3286,11 @@ msgstr "CA 证书文件"
 msgid "CSRF Verification Failed"
 msgstr "CSRF 验证失败"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:1049
+#: src/Admin/ContentHandlers/OptionsPage.php:1092
 msgid "Cache"
 msgstr "缓存"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:964 src/Admin/ContentHandlers/OptionsPage.php:989 src/Admin/ContentHandlers/OptionsPage.php:990
+#: src/Admin/ContentHandlers/OptionsPage.php:1007 src/Admin/ContentHandlers/OptionsPage.php:1032 src/Admin/ContentHandlers/OptionsPage.php:1033
 msgid "Cache Adapters"
 msgstr "缓存适配器"
 
@@ -3243,7 +3310,7 @@ msgstr "缓存内存（MB）"
 msgid "Cache Persistence"
 msgstr "缓存持久性"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:963 src/Admin/ContentHandlers/OptionsPage.php:996 src/Admin/ContentHandlers/OptionsPage.php:997
+#: src/Admin/ContentHandlers/OptionsPage.php:1006 src/Admin/ContentHandlers/OptionsPage.php:1039 src/Admin/ContentHandlers/OptionsPage.php:1040
 msgid "Cache Statistics"
 msgstr "缓存统计"
 
@@ -3284,7 +3351,7 @@ msgid "Cancel purchase"
 msgstr "取消购买"
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:321 themes/default/templates/pages/client/transfers.php:122
+#: themes/default/templates/pages/client/app.php:433 themes/default/templates/pages/client/transfers.php:122
 #, php-format
 msgid "Cancel the transfer of %s?"
 msgstr "取消 %s 的转让？"
@@ -3293,7 +3360,7 @@ msgstr "取消 %s 的转让？"
 msgid "Cancel this purchase? This does not cancel or refund any payment you made."
 msgstr "取消此购买？这不会取消或退还您已支付的任何款项。"
 
-#: themes/default/templates/pages/client/app.php:321 themes/default/templates/pages/client/app.php:324 themes/default/templates/pages/client/transfers.php:122 themes/default/templates/pages/client/transfers.php:125
+#: themes/default/templates/pages/client/app.php:433 themes/default/templates/pages/client/app.php:436 themes/default/templates/pages/client/transfers.php:122 themes/default/templates/pages/client/transfers.php:125
 msgid "Cancel transfer"
 msgstr "取消转让"
 
@@ -3369,7 +3436,7 @@ msgstr "更改角色"
 msgid "Change slug"
 msgstr "更改别名"
 
-#: themes/default/templates/pages/client/app.php:390
+#: themes/default/templates/pages/client/app.php:502
 msgid "Change status"
 msgstr "更改状态"
 
@@ -3377,7 +3444,7 @@ msgstr "更改状态"
 msgid "Change the filters to see more licenses."
 msgstr "更改筛选条件以查看更多许可证。"
 
-#: src/Security/Permission/Capability.php:48
+#: src/Security/Permission/Capability.php:49
 msgid "Change the status of app monetization"
 msgstr "更改应用变现的状态"
 
@@ -3575,6 +3642,10 @@ msgstr "请选择与当前密码不同的新密码。"
 msgid "Choose a persistent cache after installation, so tokens and brute-force counters persist between requests. Available on this server: %s."
 msgstr "安装后请选择持久缓存，以便令牌和暴力破解计数器在请求之间保留。此服务器可用：%s。"
 
+#: src/HostedApps/Reviews/AppReviewService.php:144
+msgid "Choose a rating between 1 and 5 stars."
+msgstr "请选择 1 到 5 星之间的评分。"
+
 #: src/Security/Organizations/OrganizationInvitations.php:112
 msgid "Choose a role for the person you invite."
 msgstr "为您邀请的人选择角色。"
@@ -3660,7 +3731,7 @@ msgstr "请选择要对许可证执行的操作。"
 msgid "Choose whether automatic updates are enabled."
 msgstr "选择是否启用自动更新。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:648
+#: src/Admin/ContentHandlers/RepositoryPage.php:654
 msgid "Choose whether this app appears on public repository pages."
 msgstr "选择是否在公共仓库页面显示此应用。"
 
@@ -3769,11 +3840,11 @@ msgstr "本周客户访问"
 msgid "Client Dashboard"
 msgstr "客户仪表板"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:888
+#: src/Admin/ContentHandlers/OptionsPage.php:931
 msgid "Client Dashboard URL Prefix"
 msgstr "客户仪表板 URL 前缀"
 
-#: templates/admin/contents/repository/view.php:108 templates/admin/contents/repository/view.php:181
+#: templates/admin/contents/repository/view.php:123 templates/admin/contents/repository/view.php:196
 msgid "Client access"
 msgstr "客户访问"
 
@@ -4058,7 +4129,7 @@ msgstr "继续"
 msgid "Continue to payment"
 msgstr "继续付款"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:662
+#: src/Admin/ContentHandlers/RepositoryPage.php:668
 msgid "Control public REST app details and listings; release and update checks remain available."
 msgstr "控制应用在公共 REST API 中的详情和列表显示；版本发布和更新检查仍可使用。"
 
@@ -4099,7 +4170,7 @@ msgstr "已复制！"
 msgid "Copied."
 msgstr "已复制。"
 
-#: templates/admin/contents/license/view.php:435 templates/admin/contents/repository/view.php:492 templates/admin/contents/system/background.php:135 templates/admin/contents/system/signing-key.php:66
+#: templates/admin/contents/license/view.php:435 templates/admin/contents/repository/view.php:628 templates/admin/contents/system/background.php:135 templates/admin/contents/system/signing-key.php:66
 #: themes/default/templates/partials/route.php:14 assets/js/admin/json-editor.js:285 assets/js/admin/json-editor.js:1825
 msgid "Copy"
 msgstr "复制"
@@ -4404,7 +4475,7 @@ msgstr "创建账户，以便在控制面板中找到此许可证。注册后请
 msgid "Create an organization"
 msgstr "创建组织"
 
-#: src/Security/Permission/Capability.php:45
+#: src/Security/Permission/Capability.php:46
 msgid "Create app monetization"
 msgstr "创建应用变现"
 
@@ -4412,11 +4483,11 @@ msgstr "创建应用变现"
 msgid "Create hosted applications"
 msgstr "创建托管应用"
 
-#: src/Security/Permission/Capability.php:53
+#: src/Security/Permission/Capability.php:54
 msgid "Create licenses"
 msgstr "创建许可证"
 
-#: src/Security/Permission/Capability.php:49
+#: src/Security/Permission/Capability.php:50
 msgid "Create monetization pricing tiers"
 msgstr "创建变现定价层级"
 
@@ -4436,11 +4507,11 @@ msgstr "在下方创建一个，或在受邀时加入一个。"
 msgid "Create organization"
 msgstr "创建组织"
 
-#: src/Security/Permission/Capability.php:108
+#: src/Security/Permission/Capability.php:109
 msgid "Create organizations"
 msgstr "创建组织"
 
-#: src/Security/Permission/Capability.php:103
+#: src/Security/Permission/Capability.php:104
 msgid "Create owners"
 msgstr "创建所有者"
 
@@ -4448,17 +4519,21 @@ msgstr "创建所有者"
 msgid "Create role"
 msgstr "创建角色"
 
-#: src/Security/Permission/Capability.php:127
+#: src/Security/Permission/Capability.php:128
 msgid "Create roles"
 msgstr "创建角色"
 
-#: src/Security/Permission/Capability.php:122
+#: src/Security/Permission/Capability.php:123
 msgid "Create service accounts"
 msgstr "创建服务账户"
 
 #: src/Schema/Migrations/CreateAppTransfersTable.php:27
 msgid "Create the app ownership transfers table"
 msgstr "创建应用所有权转让表"
+
+#: src/Schema/Migrations/CreateAppReviewsTable.php:27
+msgid "Create the app reviews table"
+msgstr "创建应用评价表"
 
 #: src/Environments/Application/Installation/InstallerPage.php:85
 msgid "Create the database tables"
@@ -4476,7 +4551,7 @@ msgstr "创建存储文件夹"
 msgid "Create user security, passkey, and authentication challenge tables"
 msgstr "创建用户安全、通行密钥和身份验证质询表"
 
-#: src/Security/Permission/Capability.php:116
+#: src/Security/Permission/Capability.php:117
 msgid "Create users"
 msgstr "创建用户"
 
@@ -4489,7 +4564,7 @@ msgid "Create your administrator account. You will use it to sign in and manage 
 msgstr "创建您的管理员账户。您将用它登录并管理其他所有内容，包括其他用户。"
 
 #: templates/admin/contents/accounts/index.php:238 templates/admin/contents/accounts/index.php:258 templates/admin/contents/accounts/principals.php:236 templates/admin/contents/accounts/principals.php:300
-#: templates/admin/contents/license/view.php:528 templates/admin/contents/repository/view.php:441 templates/admin/contents/system/queues.php:147
+#: templates/admin/contents/license/view.php:528 templates/admin/contents/repository/view.php:577 templates/admin/contents/system/queues.php:147
 msgid "Created"
 msgstr "已创建"
 
@@ -4532,7 +4607,7 @@ msgstr "Cron URL（外部服务）"
 msgid "Currency"
 msgstr "货币"
 
-#: themes/default/templates/pages/client/app.php:154
+#: themes/default/templates/pages/client/app.php:266
 msgid "Current app.json"
 msgstr "当前的 app.json"
 
@@ -4548,7 +4623,7 @@ msgstr "当前头像图片"
 msgid "Current maintenance"
 msgstr "当前维护"
 
-#: src/RESTAPI/Versions/V1.php:862
+#: src/RESTAPI/Versions/V1.php:883 src/RESTAPI/Versions/V1.php:950
 msgid "Current pagination number."
 msgstr "当前页码。"
 
@@ -4617,15 +4692,15 @@ msgstr "数据库错误"
 msgid "Database Index"
 msgstr "数据库索引"
 
-#: src/HostedApps/AbstractHostedApp.php:1161
+#: src/HostedApps/AbstractHostedApp.php:1162
 msgid "Database execution failure dropping application metadata rows."
 msgstr "删除应用元数据行时数据库执行失败。"
 
-#: src/Monetization/License.php:1553
+#: src/Monetization/License.php:1591
 msgid "Database execution failure dropping license activations."
 msgstr "删除许可证激活记录时数据库执行失败。"
 
-#: src/Monetization/License.php:1548
+#: src/Monetization/License.php:1586
 msgid "Database execution failure dropping license metadata entries."
 msgstr "删除许可证元数据条目时数据库执行失败。"
 
@@ -4637,11 +4712,11 @@ msgstr "删除变现记录时数据库执行失败。"
 msgid "Database execution failure dropping pricing tiers."
 msgstr "删除定价层级时数据库执行失败。"
 
-#: src/HostedApps/AbstractHostedApp.php:1166
+#: src/HostedApps/AbstractHostedApp.php:1170
 msgid "Database execution failure dropping primary application entry."
 msgstr "删除主应用条目时数据库执行失败。"
 
-#: src/Monetization/License.php:1557
+#: src/Monetization/License.php:1595
 msgid "Database execution failure dropping primary license record."
 msgstr "删除主许可证记录时数据库执行失败。"
 
@@ -4725,7 +4800,7 @@ msgstr "停用"
 msgid "Deactivate license"
 msgstr "停用许可证"
 
-#: src/Security/Permission/Capability.php:56
+#: src/Security/Permission/Capability.php:57
 msgid "Deactivate licenses"
 msgstr "停用许可证"
 
@@ -4842,9 +4917,10 @@ msgstr "定义此存储库以生产、预发布还是开发模式运行。"
 
 #: templates/admin/contents/accounts/access-control-form.php:221 templates/admin/contents/broadcasts/index.php:37 templates/admin/contents/license/index.php:92 templates/admin/contents/license/purchase.php:264
 #: templates/admin/contents/license/purchase.php:268 templates/admin/contents/license/purchases.php:66 templates/admin/contents/repository/monetization.php:226 templates/admin/contents/repository/uploader.php:102
-#: themes/default/templates/pages/client/app-license.php:204 themes/default/templates/pages/client/app-monetization.php:184 themes/default/templates/pages/client/app.php:189 themes/default/templates/pages/client/app.php:192
-#: themes/default/templates/pages/client/app.php:246 themes/default/templates/pages/client/app.php:249 themes/default/templates/pages/client/organization.php:180 assets/js/admin/apps-uploader.js:1232
-#: assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
+#: templates/admin/contents/repository/view.php:377 templates/admin/contents/repository/view.php:379 themes/default/templates/pages/client/app-license.php:204 themes/default/templates/pages/client/app-monetization.php:184
+#: themes/default/templates/pages/client/app.php:301 themes/default/templates/pages/client/app.php:304 themes/default/templates/pages/client/app.php:358 themes/default/templates/pages/client/app.php:361
+#: themes/default/templates/pages/client/organization.php:180 assets/js/admin/apps-uploader.js:1232 assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744
+#: assets/js/admin/repository-browser.js:954
 msgid "Delete"
 msgstr "删除"
 
@@ -4855,13 +4931,13 @@ msgid "Delete %s"
 msgstr "删除 %s"
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:370
+#: themes/default/templates/pages/client/app.php:482
 #, php-format
 msgid "Delete %s for good? Its files go too, and this cannot be undone."
 msgstr "永久删除 %s？其文件也会被删除，且无法撤消。"
 
 #. translators: %s: file name.
-#: themes/default/templates/pages/client/app.php:189 themes/default/templates/pages/client/app.php:246
+#: themes/default/templates/pages/client/app.php:301 themes/default/templates/pages/client/app.php:358
 #, php-format
 msgid "Delete %s?"
 msgstr "删除 %s？"
@@ -4875,7 +4951,7 @@ msgstr "删除 %s？此操作无法撤消。"
 msgid "Delete account"
 msgstr "删除账户"
 
-#: src/Security/Permission/Capability.php:47
+#: src/Security/Permission/Capability.php:48
 msgid "Delete app monetization"
 msgstr "删除应用变现"
 
@@ -4900,7 +4976,7 @@ msgstr "删除失败"
 msgid "Delete failed job records older than %d days? They are the audit trail of past failures."
 msgstr "删除超过 %d 天的失败任务记录？它们是过去失败的审计记录。"
 
-#: themes/default/templates/pages/client/app.php:370 themes/default/templates/pages/client/app.php:373
+#: themes/default/templates/pages/client/app.php:482 themes/default/templates/pages/client/app.php:485
 msgid "Delete for good"
 msgstr "永久删除"
 
@@ -4912,11 +4988,11 @@ msgstr "删除托管应用"
 msgid "Delete license"
 msgstr "删除许可证"
 
-#: src/Security/Permission/Capability.php:57
+#: src/Security/Permission/Capability.php:58
 msgid "Delete licenses"
 msgstr "删除许可证"
 
-#: src/Security/Permission/Capability.php:51
+#: src/Security/Permission/Capability.php:52
 msgid "Delete monetization pricing tiers"
 msgstr "删除变现定价层级"
 
@@ -4924,11 +5000,11 @@ msgstr "删除变现定价层级"
 msgid "Delete my account"
 msgstr "删除我的账户"
 
-#: src/Security/Permission/Capability.php:110
+#: src/Security/Permission/Capability.php:111
 msgid "Delete organizations"
 msgstr "删除组织"
 
-#: src/Security/Permission/Capability.php:105
+#: src/Security/Permission/Capability.php:106
 msgid "Delete owners"
 msgstr "删除所有者"
 
@@ -4946,7 +5022,11 @@ msgstr "删除购买 #%d？此操作无法撤销。"
 msgid "Delete receipt"
 msgstr "删除凭证"
 
-#: src/Security/Permission/Capability.php:129
+#: themes/default/templates/pages/client/app.php:219
+msgid "Delete review"
+msgstr "删除评价"
+
+#: src/Security/Permission/Capability.php:130
 msgid "Delete roles"
 msgstr "删除角色"
 
@@ -4958,7 +5038,7 @@ msgstr "删除已保存的凭据"
 msgid "Delete selected"
 msgstr "删除所选"
 
-#: src/Security/Permission/Capability.php:124
+#: src/Security/Permission/Capability.php:125
 msgid "Delete service accounts"
 msgstr "删除服务账户"
 
@@ -4996,11 +5076,15 @@ msgstr "删除此项目？"
 msgid "Delete this license and its activity? This cannot be undone."
 msgstr "删除此许可证及其活动记录？此操作无法撤销。"
 
+#: templates/admin/contents/repository/view.php:377 themes/default/templates/pages/client/app.php:216
+msgid "Delete this review for good?"
+msgstr "确定永久删除此评价？"
+
 #: themes/default/templates/pages/client/app-monetization.php:181
 msgid "Delete tier"
 msgstr "删除层级"
 
-#: src/Security/Permission/Capability.php:118
+#: src/Security/Permission/Capability.php:119
 msgid "Delete users"
 msgstr "删除用户"
 
@@ -5095,7 +5179,7 @@ msgid "Detail card"
 msgstr "详情卡片"
 
 #: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/license/logs.php:264 templates/admin/contents/repository/uploader.php:45
-#: themes/default/templates/pages/client/app-license.php:132 themes/default/templates/pages/client/app.php:127 themes/default/templates/pages/client/licenses.php:142
+#: themes/default/templates/pages/client/app-license.php:132 themes/default/templates/pages/client/app.php:239 themes/default/templates/pages/client/licenses.php:142
 msgid "Details"
 msgstr "详细信息"
 
@@ -5203,7 +5287,7 @@ msgstr "显示名称"
 msgid "Distinct IP addresses in the last 30 days"
 msgstr "过去 30 天内的不同 IP 地址"
 
-#: templates/admin/contents/repository/view.php:177
+#: templates/admin/contents/repository/view.php:192
 msgid "Distinct clients in the last 30 days"
 msgstr "最近 30 天的不同客户端"
 
@@ -5211,7 +5295,7 @@ msgstr "最近 30 天的不同客户端"
 msgid "Documentation"
 msgstr "文档"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:380 templates/admin/contents/repository/edit-generic.php:42 templates/admin/contents/repository/edit-software.php:60
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:393 templates/admin/contents/repository/edit-generic.php:42 templates/admin/contents/repository/edit-software.php:60
 msgid "Documentation URL"
 msgstr "文档 URL"
 
@@ -5232,13 +5316,13 @@ msgstr "完成。"
 msgid "Dot-only path segments are not allowed."
 msgstr "不允许仅由点组成的路径段。"
 
-#: templates/admin/contents/repository/view.php:153 themes/default/templates/pages/client/app.php:240 themes/default/templates/pages/repository/downloads.php:84 themes/default/templates/pages/repository/downloads.php:97
+#: templates/admin/contents/repository/view.php:168 themes/default/templates/pages/client/app.php:352 themes/default/templates/pages/repository/downloads.php:84 themes/default/templates/pages/repository/downloads.php:97
 #: assets/js/admin/json-editor.js:1819 assets/js/admin/json-editor.js:1866 assets/js/admin/json-editor.js:1892 assets/js/admin/repository-browser.js:730
 msgid "Download"
 msgstr "下载"
 
 #. translators: %s: app name.
-#: src/HostedApps/ContentHandlers/RepositoryPages.php:305 themes/default/templates/pages/client/license.php:119 themes/default/templates/pages/client/licenses.php:154 themes/default/templates/pages/repository/app.php:64
+#: src/HostedApps/ContentHandlers/RepositoryPages.php:415 themes/default/templates/pages/client/license.php:119 themes/default/templates/pages/client/licenses.php:154 themes/default/templates/pages/repository/app.php:98
 #: themes/default/templates/pages/repository/downloads.php:37
 #, php-format
 msgid "Download %s"
@@ -5252,7 +5336,7 @@ msgstr "下载 .json"
 msgid "Download .txt"
 msgstr "下载 .txt"
 
-#: src/Analytics/AppStatsSummary.php:145
+#: src/Analytics/AppStatsSummary.php:150
 msgid "Download Growth"
 msgstr "下载增长"
 
@@ -5272,7 +5356,7 @@ msgstr "下载许可证文件"
 msgid "Download Token Generated"
 msgstr "已生成下载令牌"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:393 templates/admin/contents/repository/edit-generic.php:24 templates/admin/contents/repository/edit-software.php:34
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:406 templates/admin/contents/repository/edit-generic.php:24 templates/admin/contents/repository/edit-software.php:34
 msgid "Download URL"
 msgstr "下载 URL"
 
@@ -5288,7 +5372,7 @@ msgstr "下载包含您的个人资料、偏好设置、许可证、购买记录
 msgid "Download app"
 msgstr "下载应用程序"
 
-#: src/Security/Permission/Capability.php:67
+#: src/Security/Permission/Capability.php:68
 msgid "Download application packages"
 msgstr "下载应用程序包"
 
@@ -5301,7 +5385,7 @@ msgstr "下载构件"
 msgid "Download failed: %1$s %2$s (%3$s)"
 msgstr "下载失败：%1$s %2$s（%3$s）"
 
-#: templates/admin/contents/repository/view.php:169
+#: templates/admin/contents/repository/view.php:184
 msgid "Download growth"
 msgstr "下载增长"
 
@@ -5323,7 +5407,7 @@ msgstr "下载链接将于 %s 过期。"
 msgid "Download my data"
 msgstr "下载我的数据"
 
-#: themes/default/templates/pages/client/app.php:91
+#: themes/default/templates/pages/client/app.php:98
 msgid "Download package"
 msgstr "下载软件包"
 
@@ -5373,7 +5457,7 @@ msgid "Downloaded %s (%s) to %s."
 msgstr "已将 %s（%s）下载到 %s。"
 
 #: src/Admin/ContentHandlers/DashboardPage.php:258 src/Admin/ContentHandlers/DashboardPage.php:287 src/Admin/ContentHandlers/DashboardPage.php:315 src/Admin/ContentHandlers/DashboardPage.php:553
-#: templates/admin/contents/repository/view.php:107 assets/js/admin/admin-repository.js:70 assets/js/admin/admin-repository.js:370
+#: templates/admin/contents/repository/view.php:122 assets/js/admin/admin-repository.js:70 assets/js/admin/admin-repository.js:370
 msgid "Downloads"
 msgstr "下载"
 
@@ -5385,15 +5469,15 @@ msgstr "过去 30 天的下载"
 msgid "Downloads This Week"
 msgstr "本周下载"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:915
+#: src/Admin/ContentHandlers/OptionsPage.php:958
 msgid "Downloads URL Prefix"
 msgstr "下载 URL 前缀"
 
-#: templates/admin/contents/repository/view.php:218
+#: templates/admin/contents/repository/view.php:233
 msgid "Downloads and client access per day"
 msgstr "每日下载和客户访问"
 
-#: templates/admin/contents/repository/view.php:215
+#: templates/admin/contents/repository/view.php:230
 msgid "Downloads and client requests show here as they come in."
 msgstr "下载和客户端请求到达后会显示在这里。"
 
@@ -5422,7 +5506,7 @@ msgid "Drag to reorder  ·  Click to edit"
 msgstr "拖动以重新排序  ·  点击以编辑"
 
 #. translators: %s: kind of image, e.g. icons.
-#: themes/default/templates/pages/client/app.php:208
+#: themes/default/templates/pages/client/app.php:320
 #, php-format
 msgid "Drop %s images here, or choose them"
 msgstr "将 %s 图片拖放到此处，或选择图片"
@@ -5435,7 +5519,7 @@ msgstr "拖放一个"
 msgid "Drop a file here or click to choose"
 msgstr "将文件拖放到此处或点击选择"
 
-#: themes/default/templates/pages/client/app.php:160
+#: themes/default/templates/pages/client/app.php:272
 msgid "Drop an app.json file here, or choose it"
 msgstr "将 app.json 文件拖放到此处，或选择它"
 
@@ -5447,15 +5531,15 @@ msgstr "将文件拖放到此处"
 msgid "Drop files here or click to choose"
 msgstr "将文件拖放到此处或点击选择"
 
-#: themes/default/templates/pages/client/app.php:293
+#: themes/default/templates/pages/client/app.php:405
 msgid "Drop the artifact here, or choose it"
 msgstr "将构件拖放到此处，或选择它"
 
-#: themes/default/templates/pages/client/app.php:145
+#: themes/default/templates/pages/client/app.php:257
 msgid "Drop the new zip file here, or choose it"
 msgstr "将新的 zip 文件拖放到此处，或选择它"
 
-#: themes/default/templates/pages/client/app.php:272
+#: themes/default/templates/pages/client/app.php:384
 msgid "Drop the replacement file here, or choose it"
 msgstr "将替换文件拖放到此处，或选择它"
 
@@ -5511,9 +5595,9 @@ msgstr "每个功能都是单独的一项：按回车键或输入逗号即可添
 msgid "Each runner records its last run. This list refreshes every 30 seconds while the page is open."
 msgstr "每个运行器都会记录其上次运行。页面打开时此列表每 30 秒刷新一次。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:748 templates/admin/contents/accounts/access-control-form.php:213 templates/admin/contents/accounts/index.php:263 templates/admin/contents/accounts/principals.php:306
+#: src/Admin/ContentHandlers/RepositoryPage.php:754 templates/admin/contents/accounts/access-control-form.php:213 templates/admin/contents/accounts/index.php:263 templates/admin/contents/accounts/principals.php:306
 #: templates/admin/contents/broadcasts/index.php:65 templates/admin/contents/broadcasts/search.php:55 templates/admin/contents/license/view.php:232 templates/admin/contents/repository/monetization.php:221
-#: templates/admin/contents/repository/uploader.php:101 templates/admin/contents/repository/view.php:156 themes/default/templates/pages/client/app-monetization.php:173 assets/js/admin/apps-uploader.js:1226
+#: templates/admin/contents/repository/uploader.php:101 templates/admin/contents/repository/view.php:171 themes/default/templates/pages/client/app-monetization.php:173 assets/js/admin/apps-uploader.js:1226
 msgid "Edit"
 msgstr "编辑"
 
@@ -5524,16 +5608,16 @@ msgid "Edit \"%s\""
 msgstr "编辑“%s”"
 
 #. translators: 1: app type, e.g. Software. 2: app name.
-#: src/Admin/ContentHandlers/RepositoryPage.php:721 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:16
+#: src/Admin/ContentHandlers/RepositoryPage.php:727 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:16
 #, php-format
 msgid "Edit %s: %s"
 msgstr "编辑 %s：%s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:747 src/Admin/ContentHandlers/RepositoryPage.php:832
+#: src/Admin/ContentHandlers/RepositoryPage.php:753 src/Admin/ContentHandlers/RepositoryPage.php:838
 msgid "Edit App"
 msgstr "编辑应用"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:850
+#: src/Admin/ContentHandlers/RepositoryPage.php:856
 msgid "Edit App Artifacts"
 msgstr "编辑应用构件"
 
@@ -5598,7 +5682,7 @@ msgstr "编辑所有者"
 msgid "Edit service account"
 msgstr "编辑服务账户"
 
-#: themes/default/templates/pages/client/app.php:153
+#: themes/default/templates/pages/client/app.php:265
 msgid "Edit the app's manifest. Its name, slug and version come from the app: change the name above and the version with a new package."
 msgstr "编辑应用的清单。其名称、slug 和版本来自应用本身：请在上方修改名称，并通过新软件包更新版本。"
 
@@ -5626,7 +5710,7 @@ msgstr "编辑器工具栏"
 msgid "Editor view"
 msgstr "编辑器视图"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:299 src/Admin/ContentHandlers/OptionsPage.php:1043 templates/admin/contents/license/view.php:501 templates/admin/contents/options/email/index.php:28
+#: src/Admin/ContentHandlers/AccessControlPage.php:299 src/Admin/ContentHandlers/OptionsPage.php:1086 templates/admin/contents/license/view.php:501 templates/admin/contents/options/email/index.php:28
 #: themes/default/templates/pages/auth/forgot-password.php:19 themes/default/templates/pages/auth/sign-up.php:31
 msgid "Email"
 msgstr "电子邮件"
@@ -5651,11 +5735,11 @@ msgstr "电子邮件冲突"
 msgid "Email Preview"
 msgstr "邮件预览"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:962 src/Admin/ContentHandlers/OptionsPage.php:973 src/Admin/ContentHandlers/OptionsPage.php:974 templates/admin/contents/options/email/index.php:58
+#: src/Admin/ContentHandlers/OptionsPage.php:1005 src/Admin/ContentHandlers/OptionsPage.php:1016 src/Admin/ContentHandlers/OptionsPage.php:1017 templates/admin/contents/options/email/index.php:58
 msgid "Email Providers"
 msgstr "电子邮件提供商"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:961 src/Admin/ContentHandlers/OptionsPage.php:980 src/Admin/ContentHandlers/OptionsPage.php:981
+#: src/Admin/ContentHandlers/OptionsPage.php:1004 src/Admin/ContentHandlers/OptionsPage.php:1023 src/Admin/ContentHandlers/OptionsPage.php:1024
 msgid "Email Templates"
 msgstr "邮件模板"
 
@@ -5671,7 +5755,7 @@ msgstr "电子邮件地址"
 msgid "Email address changed"
 msgstr "电子邮件地址已更改"
 
-#: themes/default/templates/pages/client/app.php:342
+#: themes/default/templates/pages/client/app.php:454
 msgid "Email address or organization slug"
 msgstr "电子邮件地址或组织 slug"
 
@@ -5703,11 +5787,11 @@ msgstr "电子邮件通知"
 msgid "Email someone a link to join an organization."
 msgstr "通过电子邮件向某人发送加入组织的链接。"
 
-#: src/SettingsAPI/SettingsController.php:235
+#: src/SettingsAPI/SettingsController.php:245
 msgid "Email template key is invalid."
 msgstr "邮件模板键无效。"
 
-#: src/SettingsAPI/SettingsController.php:228
+#: src/SettingsAPI/SettingsController.php:238
 msgid "Email template key is required."
 msgstr "邮件模板键为必填项。"
 
@@ -5908,12 +5992,12 @@ msgstr "输入角色名称"
 msgid "Enter role slug"
 msgstr "输入角色别名"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:633
+#: src/Admin/ContentHandlers/RepositoryPage.php:639
 #, php-format
 msgid "Enter the %s status"
 msgstr "输入%s状态"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:604
+#: src/Admin/ContentHandlers/RepositoryPage.php:610
 #, php-format
 msgid "Enter the URL of the %s author profile."
 msgstr "输入%s作者主页的 URL。"
@@ -5928,7 +6012,7 @@ msgstr "输入发送到 %s 的验证码。"
 msgid "Enter the maximum number of domains allowed to install this license."
 msgstr "输入允许安装此许可证的最大域名数。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:590
+#: src/Admin/ContentHandlers/RepositoryPage.php:596
 #, php-format
 msgid "Enter the name of the %s author."
 msgstr "输入%s作者的名称。"
@@ -6199,7 +6283,7 @@ msgstr "外部存储库 URL"
 msgid "External cron service"
 msgstr "外部 cron 服务"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:375
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:388
 msgid "External repository URL"
 msgstr "外部存储库 URL"
 
@@ -6277,11 +6361,11 @@ msgstr "无法解析或加载 JSON 文件"
 msgid "Failed to paste from clipboard"
 msgstr "从剪贴板粘贴失败"
 
-#: src/SettingsAPI/SettingsController.php:423
+#: src/SettingsAPI/SettingsController.php:433
 msgid "Failed to reset template. Please try again."
 msgstr "重置模板失败。请重试。"
 
-#: src/SettingsAPI/SettingsController.php:370
+#: src/SettingsAPI/SettingsController.php:380
 msgid "Failed to save template. Please try again."
 msgstr "保存模板失败。请重试。"
 
@@ -6293,7 +6377,7 @@ msgstr "保存群发消息失败。"
 msgid "Failed to send email via PHP mail()."
 msgstr "通过 PHP mail() 发送电子邮件失败。"
 
-#: src/SettingsAPI/SettingsController.php:248
+#: src/SettingsAPI/SettingsController.php:258
 msgid "Failed to update email template state. Please try again."
 msgstr "更新邮件模板状态失败。请重试。"
 
@@ -6314,7 +6398,7 @@ msgstr "功能"
 msgid "Fetching…"
 msgstr "正在获取…"
 
-#: templates/admin/contents/repository/view.php:309
+#: templates/admin/contents/repository/view.php:445
 msgid "File"
 msgstr "文件"
 
@@ -6338,7 +6422,7 @@ msgstr "未找到文件"
 msgid "File Reading Error"
 msgstr "文件读取错误"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:403
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:416
 msgid "File Size"
 msgstr "文件大小"
 
@@ -6372,11 +6456,11 @@ msgstr "文件过大。最大为 2 MB。"
 msgid "File locking does not work in the cache directory: %s"
 msgstr "文件锁在缓存目录中不起作用：%s"
 
-#: themes/default/templates/pages/client/app.php:288
+#: themes/default/templates/pages/client/app.php:400
 msgid "File name"
 msgstr "文件名"
 
-#: src/RESTAPI/Versions/V1.php:1044
+#: src/RESTAPI/Versions/V1.php:1087
 msgid "File name of an artifact to download instead of the main package."
 msgstr "要下载的工件文件名（代替主程序包）。"
 
@@ -6384,7 +6468,7 @@ msgstr "要下载的工件文件名（代替主程序包）。"
 msgid "File not readable"
 msgstr "文件不可读"
 
-#: src/FileSystem/DownloadsApi/FileRequestController.php:607
+#: src/FileSystem/DownloadsApi/FileRequestController.php:583
 msgid "File path is required."
 msgstr "文件路径为必填项。"
 
@@ -6409,7 +6493,7 @@ msgstr "文件名"
 msgid "Files"
 msgstr "文件"
 
-#: themes/default/templates/pages/client/app.php:221
+#: themes/default/templates/pages/client/app.php:333
 msgid "Files distributed beside the main package, such as checksums, signatures or other builds. The main package changes only with a new version."
 msgstr "与主软件包一同分发的文件，例如校验和、签名或其他构建。主软件包只会随新版本更改。"
 
@@ -6547,7 +6631,7 @@ msgstr "忘记密码？"
 msgid "Form fields"
 msgstr "表单字段"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:301
+#: src/Environments/Application/Web/HttpDispatcher.php:304
 msgid "Form slug or action path is required."
 msgstr "需要表单别名或操作路径。"
 
@@ -6563,7 +6647,7 @@ msgstr "格式化 JSON"
 msgid "Format JSON (prettify)"
 msgstr "格式化 JSON（美化）"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:404 src/ClientDashboard/ContentHandlers/PurchasesPage.php:93 src/HostedApps/ContentHandlers/RepositoryPages.php:408 src/Monetization/TierEditor.php:182
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:417 src/ClientDashboard/ContentHandlers/PurchasesPage.php:93 src/HostedApps/ContentHandlers/RepositoryPages.php:518 src/Monetization/TierEditor.php:182
 #: templates/admin/contents/license/purchase.php:81 themes/default/templates/pages/checkout.php:77 assets/js/admin/modules.js:1135
 msgid "Free"
 msgstr "免费"
@@ -6631,11 +6715,11 @@ msgstr "在应用文件夹中运行以下命令。它会将缺少的密钥添加
 msgid "Full Name"
 msgstr "全名"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:637
+#: src/Admin/ContentHandlers/OptionsPage.php:656
 msgid "Full URL to your Terms of Service or license agreement page."
 msgstr "您的服务条款或许可协议页面的完整 URL。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:643
+#: src/Admin/ContentHandlers/OptionsPage.php:662
 msgid "Full URL to your privacy policy page."
 msgstr "您的隐私政策页面的完整 URL。"
 
@@ -6663,11 +6747,11 @@ msgstr "您的浏览器不支持全屏。"
 msgid "Gateway Timeout"
 msgstr "网关超时"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:1070
+#: src/Admin/ContentHandlers/OptionsPage.php:1113
 msgid "General"
 msgstr "常规"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:965
+#: src/Admin/ContentHandlers/OptionsPage.php:1008
 msgid "General Settings"
 msgstr "常规设置"
 
@@ -6853,7 +6937,7 @@ msgstr "页眉"
 msgid "Headers Sent"
 msgstr "标头已发送"
 
-#: templates/admin/contents/repository/view.php:374 themes/default/templates/pages/client/app.php:118
+#: templates/admin/contents/repository/view.php:510 themes/default/templates/pages/client/app.php:230
 msgid "Health"
 msgstr "健康"
 
@@ -6928,16 +7012,20 @@ msgstr "命中率"
 msgid "Hits"
 msgstr "命中"
 
+#: src/Admin/ContentHandlers/OptionsPage.php:643
+msgid "Hold new and changed reviews until an administrator approves them. Only approved reviews are shown publicly and counted in an app's rating."
+msgstr "暂存新增和修改的评价，直到管理员批准。只有已批准的评价才会公开展示并计入应用评分。"
+
 #: src/Admin/AdminDashboardRegistry.php:112 src/ClientDashboard/ClientDashboardRegistry.php:96 src/Sitemap/SitemapPage.php:67 themes/default/templates/pages/errors/404.php:19
 #: themes/default/templates/pages/errors/405.php:20
 msgid "Home"
 msgstr "首页"
 
-#: templates/admin/contents/repository/view.php:478 themes/default/templates/pages/repository/app.php:70
+#: templates/admin/contents/repository/view.php:614 themes/default/templates/pages/repository/app.php:104
 msgid "Homepage"
 msgstr "主页"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:368 templates/admin/contents/repository/edit-generic.php:33 templates/admin/contents/repository/edit-software.php:47
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:381 templates/admin/contents/repository/edit-generic.php:33 templates/admin/contents/repository/edit-software.php:47
 msgid "Homepage URL"
 msgstr "主页 URL"
 
@@ -6945,7 +7033,7 @@ msgstr "主页 URL"
 msgid "Hosted Application"
 msgstr "托管应用"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:865
+#: src/Admin/ContentHandlers/RepositoryPage.php:871
 msgid "Hosted apps"
 msgstr "托管应用"
 
@@ -6972,6 +7060,10 @@ msgstr "买家如何向您付款：银行信息、需注明的参考号。除非
 #: src/Admin/ContentHandlers/OptionsPage.php:534
 msgid "How dates are written. Pick one, or write your own with PHP date() characters."
 msgstr "日期的书写方式。选择一种，或使用 PHP date() 字符自行编写。"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:632
+msgid "How people rate and review the apps hosted here."
+msgstr "用户如何评价和评论此处托管的应用。"
 
 #: templates/admin/contents/system/background.php:86
 msgid "How should background work run?"
@@ -7041,7 +7133,7 @@ msgid "Icon file must be one of: %s"
 msgstr "图标文件必须是以下类型之一：%s"
 
 #. translators: 1: largest file size in kilobytes, 2: smallest size, 3: largest size (in pixels).
-#: src/Admin/ContentHandlers/OptionsPage.php:725
+#: src/Admin/ContentHandlers/OptionsPage.php:744
 #, php-format
 msgid "Icon shown in browser tabs and bookmarks for the admin dashboard, the client dashboard and public pages. Upload a square PNG or ICO file of %1$d KB or less, between %2$d and %3$d pixels per side."
 msgstr "在管理仪表板、客户仪表板和公共页面的浏览器标签页及书签中显示的图标。请上传一个正方形的 PNG 或 ICO 文件，大小不超过 %1$d KB，每边 %2$d 到 %3$d 像素。"
@@ -7348,12 +7440,12 @@ msgid "Image has been converted to PNG."
 msgstr "图片已转换为 PNG。"
 
 #. translators: 1: largest file size in kilobytes, 2: smallest size, 3: largest size (in pixels).
-#: src/Admin/ContentHandlers/OptionsPage.php:758
+#: src/Admin/ContentHandlers/OptionsPage.php:777
 #, php-format
 msgid "Image that stands for this site outside its own pages, such as in authenticator apps beside its sign-in codes. Without a logo, those apps choose their own picture. Upload a PNG or JPEG file of %1$d KB or less, between %2$d and %3$d pixels per side; a square image works best."
 msgstr "在本网站页面之外代表本网站的图片，例如在身份验证器应用中显示在登录验证码旁边。没有徽标时，这些应用会自行选择图片。请上传不超过 %1$d KB 的 PNG 或 JPEG 文件，每边 %2$d 到 %3$d 像素；正方形图片效果最好。"
 
-#: themes/default/templates/pages/client/app.php:171
+#: themes/default/templates/pages/client/app.php:283
 msgid "Images"
 msgstr "图片"
 
@@ -7613,7 +7705,7 @@ msgstr "app.json 文件无效。无法解析 JSON。"
 msgid "Invalid artifact configuration."
 msgstr "构件配置无效。"
 
-#: src/SettingsAPI/SettingsController.php:308 src/SettingsAPI/SettingsController.php:361
+#: src/SettingsAPI/SettingsController.php:318 src/SettingsAPI/SettingsController.php:371
 msgid "Invalid blocks or styles data."
 msgstr "块或样式数据无效。"
 
@@ -7695,7 +7787,7 @@ msgstr "无效的属性名称（请使用字母、数字、_ 或 $）"
 msgid "Invalid signature"
 msgstr "无效的签名"
 
-#: src/SettingsAPI/SettingsController.php:301 src/SettingsAPI/SettingsController.php:354 src/SettingsAPI/SettingsController.php:415
+#: src/SettingsAPI/SettingsController.php:311 src/SettingsAPI/SettingsController.php:364 src/SettingsAPI/SettingsController.php:425
 msgid "Invalid template key."
 msgstr "无效的模板键。"
 
@@ -7711,7 +7803,7 @@ msgstr "此站点目前无法发送邀请：其缓存不会在请求之间保留
 msgid "Invite someone"
 msgstr "邀请他人"
 
-#: src/Security/Permission/Capability.php:120
+#: src/Security/Permission/Capability.php:121
 msgid "Invite users"
 msgstr "邀请用户"
 
@@ -7736,7 +7828,7 @@ msgstr "签发密钥"
 msgid "Issue license"
 msgstr "签发许可证"
 
-#: src/Security/Permission/Capability.php:58
+#: src/Security/Permission/Capability.php:59
 msgid "Issue licenses"
 msgstr "签发许可证"
 
@@ -7872,7 +7964,7 @@ msgstr "密钥前缀"
 msgid "Key and service"
 msgstr "密钥和服务"
 
-#: templates/admin/contents/accounts/index.php:119 templates/admin/contents/license/view.php:237 templates/admin/contents/repository/view.php:161
+#: templates/admin/contents/accounts/index.php:119 templates/admin/contents/license/view.php:237 templates/admin/contents/repository/view.php:176
 msgid "Key figures"
 msgstr "关键数据"
 
@@ -7913,7 +8005,7 @@ msgstr "语言（run、make:admin）："
 msgid "Language number (press Enter for English)"
 msgstr "语言编号（按 Enter 使用英语）"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:856
+#: src/Admin/ContentHandlers/OptionsPage.php:899
 msgid "Language of the admin and client dashboards, emails and public pages. Users can still choose their own language in their preferences. \"Automatic\" follows each visitor's browser language when a translation is installed."
 msgstr "管理和客户仪表板、电子邮件及公共页面的语言。用户仍可在偏好设置中选择自己的语言。安装了相应翻译时，“自动”会跟随每位访客的浏览器语言。"
 
@@ -7923,15 +8015,15 @@ msgstr "管理和客户仪表板、电子邮件及公共页面的语言。用户
 msgid "Language: %1$s (%2$s)."
 msgstr "语言：%1$s（%2$s）。"
 
-#: templates/admin/contents/license/view.php:321 templates/admin/contents/repository/view.php:256
+#: templates/admin/contents/license/view.php:321 templates/admin/contents/repository/view.php:392
 msgid "Last 30 days"
 msgstr "最近 30 天"
 
-#: templates/admin/contents/repository/view.php:171
+#: templates/admin/contents/repository/view.php:186
 msgid "Last 30 days against the 30 before"
 msgstr "最近 30 天与之前 30 天相比"
 
-#: templates/admin/contents/repository/view.php:207
+#: templates/admin/contents/repository/view.php:222
 msgid "Last 30 days, by day (UTC)"
 msgstr "最近 30 天，按天（UTC）"
 
@@ -7968,7 +8060,7 @@ msgstr "上次检查 %s"
 msgid "Last log lines:"
 msgstr "最后的日志行："
 
-#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/license/view.php:532 templates/admin/contents/repository/view.php:445
+#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/license/view.php:532 templates/admin/contents/repository/view.php:581
 msgid "Last modified"
 msgstr "最后修改"
 
@@ -8023,11 +8115,11 @@ msgstr "留空则使用标准端口（"
 msgid "Leave empty for unlimited sites."
 msgstr "留空表示站点数不限。"
 
-#: themes/default/templates/pages/client/app.php:146
+#: themes/default/templates/pages/client/app.php:258
 msgid "Leave empty to keep the current version."
 msgstr "留空以保留当前版本。"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:397
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:410
 #, php-format
 msgid "Leave empty to serve downloads from this site, at %s"
 msgstr "留空则从此站点提供下载，地址为 %s"
@@ -8036,7 +8128,7 @@ msgstr "留空则从此站点提供下载，地址为 %s"
 msgid "Leave the installer"
 msgstr "离开安装程序"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:631
+#: src/Admin/ContentHandlers/OptionsPage.php:650
 msgid "Legal pages"
 msgstr "法律页面"
 
@@ -8056,8 +8148,12 @@ msgstr "允许应用所有者将应用转让给其他所有者"
 msgid "Let several providers sell each pricing tier at its own prices"
 msgstr "允许多个服务商以各自的价格销售每个定价层级"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:402 templates/admin/contents/license/logs.php:60 templates/admin/contents/license/purchase.php:109 templates/admin/contents/options/email/templates.php:58
-#: templates/admin/contents/repository/monetization.php:317 templates/admin/contents/repository/view.php:467 themes/default/templates/pages/repository/app.php:130
+#: src/Admin/ContentHandlers/OptionsPage.php:637
+msgid "Let visitors without an account rate and review apps. Guests give their name and email address; only a keyed hash of the address is stored, and each address can review an app once."
+msgstr "允许没有账户的访客评价应用。访客需提供姓名和电子邮件地址；仅存储地址的密钥散列值，每个地址只能评价一个应用一次。"
+
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:415 templates/admin/contents/license/logs.php:60 templates/admin/contents/license/purchase.php:109 templates/admin/contents/options/email/templates.php:58
+#: templates/admin/contents/repository/monetization.php:317 templates/admin/contents/repository/view.php:603 themes/default/templates/pages/repository/app.php:304
 msgid "License"
 msgstr "许可证"
 
@@ -8216,7 +8312,7 @@ msgstr "已为您的域名“%s”激活许可证"
 msgid "License has been deactivated"
 msgstr "许可证已停用"
 
-#: src/Monetization/License.php:1853
+#: src/Monetization/License.php:1891
 msgid "License is not issued to any application."
 msgstr "该许可证未签发给任何应用。"
 
@@ -8239,7 +8335,7 @@ msgstr "许可证密钥或被许可人邮箱"
 msgid "License not found"
 msgstr "未找到许可证"
 
-#: src/Monetization/License.php:1544
+#: src/Monetization/License.php:1582
 msgid "License record locked or already removed by a concurrent request."
 msgstr "许可证记录已被锁定或已被并发请求删除。"
 
@@ -8276,7 +8372,7 @@ msgstr "许可证已被删除"
 msgid "License was not found"
 msgstr "未找到许可证"
 
-#: src/Monetization/License.php:1861
+#: src/Monetization/License.php:1899
 msgid "License was not issued to this application."
 msgstr "该许可证未签发给此应用。"
 
@@ -8288,7 +8384,7 @@ msgstr "授权的应用"
 msgid "Licensed app"
 msgstr "授权应用"
 
-#: templates/admin/contents/repository/view.php:196
+#: templates/admin/contents/repository/view.php:211
 msgid "Licensed sites"
 msgstr "已授权站点"
 
@@ -8325,15 +8421,15 @@ msgid "Licensee name"
 msgstr "被许可人姓名"
 
 #: src/Admin/ContentHandlers/LicensePage.php:375 src/Admin/ContentHandlers/LicensePage.php:381 src/Admin/ContentHandlers/LicensePage.php:621 src/Schema/Definitions/LicenseSchema.php:43
-#: templates/admin/contents/repository/view.php:190
+#: templates/admin/contents/repository/view.php:205
 msgid "Licenses"
 msgstr "许可证"
 
-#: templates/admin/contents/repository/view.php:385
+#: templates/admin/contents/repository/view.php:521
 msgid "Licenses and sales"
 msgstr "许可证与销售"
 
-#: templates/admin/contents/repository/view.php:409
+#: templates/admin/contents/repository/view.php:545
 msgid "Licenses issued"
 msgstr "已签发许可证"
 
@@ -8389,7 +8485,7 @@ msgstr "管理和客户仪表板使用浅色或深色。选择“跟随系统”
 msgid "Limit the API key to apps"
 msgstr "将 API 密钥限定到应用"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:632
+#: src/Admin/ContentHandlers/OptionsPage.php:651
 msgid "Linked from sign-up, checkout and the public pages."
 msgstr "在注册、结账和公开页面中链接。"
 
@@ -8471,7 +8567,7 @@ msgstr "机器可读的角色标识符"
 msgid "Main %s file"
 msgstr "%s 主文件"
 
-#: src/HostedApps/ContentHandlers/RepositoryPages.php:332 themes/default/templates/pages/client/app.php:232 assets/js/admin/repository-browser.js:55
+#: src/HostedApps/ContentHandlers/RepositoryPages.php:442 themes/default/templates/pages/client/app.php:344 assets/js/admin/repository-browser.js:55
 msgid "Main package"
 msgstr "主软件包"
 
@@ -8569,7 +8665,7 @@ msgstr "管理 <a href=\"%s\">%s</a> 的所有可分发构件"
 msgid "Manage applications, licenses and the installation from the terminal."
 msgstr "从终端管理应用、许可证和安装。"
 
-#: templates/admin/contents/repository/view.php:283
+#: templates/admin/contents/repository/view.php:419
 msgid "Manage artifacts"
 msgstr "管理构件"
 
@@ -8578,11 +8674,11 @@ msgstr "管理构件"
 msgid "Manage other distributable artifacts for this %s <a href=\"%s\">here</a>"
 msgstr "<a href=\"%2$s\">在此</a>管理此%1$s的其他可分发构件"
 
-#: themes/default/templates/pages/client/app.php:305
+#: themes/default/templates/pages/client/app.php:417
 msgid "Manage pricing"
 msgstr "管理定价"
 
-#: templates/admin/contents/repository/view.php:502
+#: templates/admin/contents/repository/view.php:638
 msgid "Manifest"
 msgstr "清单"
 
@@ -8635,7 +8731,7 @@ msgstr "最大上传大小："
 msgid "Maximum Domains"
 msgstr "最大域名数"
 
-#: src/Monetization/License.php:1721 src/RESTAPI/Handlers/Licenses.php:681
+#: src/Monetization/License.php:1759 src/RESTAPI/Handlers/Licenses.php:681
 msgid "Maximum allowed domains has been reached."
 msgstr "已达到允许的最大域名数。"
 
@@ -8651,9 +8747,13 @@ msgstr "最大域名数"
 msgid "Maximum number of API requests allowed per client within a one-minute window."
 msgstr "每个客户在一分钟内允许的最大 API 请求数。"
 
-#: src/RESTAPI/Versions/V1.php:868
+#: src/RESTAPI/Versions/V1.php:889
 msgid "Maximum number of apps per page."
 msgstr "每页最大应用数。"
+
+#: src/RESTAPI/Versions/V1.php:956
+msgid "Maximum number of reviews per page, up to 100."
+msgstr "每页最多显示的评价数量，最大为 100。"
 
 #: src/Cache/CacheClientTranslations.php:85
 msgid "Maximum size of the cache file. When it is reached, expired and replaced entries are removed first, then the oldest entries."
@@ -8663,7 +8763,7 @@ msgstr "缓存文件的最大大小。达到上限后，先删除已过期和已
 msgid "Maximum websites"
 msgstr "最大网站数"
 
-#: templates/admin/contents/repository/view.php:225
+#: templates/admin/contents/repository/view.php:240
 msgid "Measure"
 msgstr "指标"
 
@@ -8846,6 +8946,10 @@ msgstr "缺少数据表：%s"
 msgid "Modal Title"
 msgstr "弹窗标题"
 
+#: src/Admin/ContentHandlers/OptionsPage.php:642
+msgid "Moderate Reviews"
+msgstr "审核评价"
+
 #: assets/js/admin/modules.js:879
 msgid "Module actions"
 msgstr "模块操作"
@@ -8866,9 +8970,9 @@ msgstr "模块"
 msgid "Monday"
 msgstr "星期一"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:1037 src/Admin/ContentHandlers/RepositoryPage.php:774 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:106 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:136
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:121 src/ClientDashboard/ContentHandlers/AppsPage.php:404 src/Schema/Definitions/MonetizationSchema.php:30 templates/admin/contents/options/email/templates.php:62
-#: templates/admin/contents/repository/view.php:387 themes/default/templates/pages/client/app.php:303
+#: src/Admin/ContentHandlers/OptionsPage.php:1080 src/Admin/ContentHandlers/RepositoryPage.php:780 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:106 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:136
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:126 src/ClientDashboard/ContentHandlers/AppsPage.php:417 src/Schema/Definitions/MonetizationSchema.php:30 templates/admin/contents/options/email/templates.php:62
+#: templates/admin/contents/repository/view.php:523 themes/default/templates/pages/client/app.php:415
 msgid "Monetization"
 msgstr "变现"
 
@@ -8876,7 +8980,7 @@ msgstr "变现"
 msgid "Monetization ID is required."
 msgstr "变现 ID 为必填项。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:960
+#: src/Admin/ContentHandlers/OptionsPage.php:1003
 msgid "Monetization Providers"
 msgstr "变现提供商"
 
@@ -8900,11 +9004,11 @@ msgstr "变现服务商"
 msgid "Monetization updated"
 msgstr "变现已更新"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:844
+#: src/Admin/ContentHandlers/RepositoryPage.php:850
 msgid "Monetize App"
 msgstr "应用变现"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:404
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:417
 msgid "Monetized"
 msgstr "已变现"
 
@@ -8933,7 +9037,7 @@ msgid "More sites are activated than the license allows."
 msgstr "已激活的站点数超过了许可证允许的数量。"
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:397
+#: themes/default/templates/pages/client/app.php:509
 #, php-format
 msgid "Move %s to the trash? It stops being offered, and is deleted for good after a while unless you restore it."
 msgstr "将 %s 移到回收站？它将不再提供，并会在一段时间后被永久删除，除非您恢复它。"
@@ -8942,7 +9046,7 @@ msgstr "将 %s 移到回收站？它将不再提供，并会在一段时间后�
 msgid "Move email provider secrets from the database to the .env file"
 msgstr "将邮件服务商的密钥从数据库移到 .env 文件"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:325 themes/default/templates/pages/client/app.php:397 themes/default/templates/pages/client/app.php:400
+#: src/Admin/ContentHandlers/RepositoryPage.php:331 themes/default/templates/pages/client/app.php:509 themes/default/templates/pages/client/app.php:512
 msgid "Move to trash"
 msgstr "移到回收站"
 
@@ -8972,18 +9076,18 @@ msgstr "我的购买"
 msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "通过同一个抽象层支持 MySQL、MariaDB、PostgreSQL 和 SQLite。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:559 src/ClientDashboard/ContentHandlers/AppsPage.php:365 templates/admin/contents/accounts/index.php:172 templates/admin/contents/accounts/index.php:236
+#: src/Admin/ContentHandlers/RepositoryPage.php:565 src/ClientDashboard/ContentHandlers/AppsPage.php:378 templates/admin/contents/accounts/index.php:172 templates/admin/contents/accounts/index.php:236
 #: templates/admin/contents/accounts/principals.php:226 templates/admin/contents/license/view.php:464 themes/default/templates/pages/client/app-monetization.php:240 themes/default/templates/pages/client/app-new.php:31
 #: themes/default/templates/pages/client/organization.php:130 themes/default/templates/pages/client/organizations.php:108
 msgid "Name"
 msgstr "名称"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:328
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:341
 #, php-format
 msgid "Name each file %s, with its image extension."
 msgstr "将每个文件命名为 %s，并带上其图片扩展名。"
 
-#: src/RESTAPI/Versions/V1.php:913
+#: src/RESTAPI/Versions/V1.php:934
 msgid "Name of a ZIP artifact to download instead of the main package, e.g. \"acme-1.2.0.zip\". Its integrity is the developer's <name>.sha256 and <name>.sha256.sig artifacts; version and security are then null."
 msgstr "要代替主软件包下载的 ZIP 构件名称，例如“acme-1.2.0.zip”。其完整性由开发者的 <name>.sha256 和 <name>.sha256.sig 构件保证；此时版本和安全性为 null。"
 
@@ -9029,7 +9133,7 @@ msgstr "服务器证书所颁发给的名称（当它与 SMTP 主机不同时，
 msgid "Name the theme (its slug)."
 msgstr "请指定主题（其别名）。"
 
-#: src/RESTAPI/Versions/V1.php:1020
+#: src/RESTAPI/Versions/V1.php:1063
 msgid "Name to store the artifact under, e.g. \"acme-1.2.0.zip\". Defaults to the uploaded file name (POST) or the name in the route (PUT)."
 msgstr "保存制品所用的名称，例如“acme-1.2.0.zip”。默认使用上传文件的名称（POST）或路由中的名称（PUT）。"
 
@@ -9065,7 +9169,7 @@ msgstr "网络错误"
 
 #: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:323 src/ClientDashboard/ContentHandlers/LicensesPage.php:311 templates/admin/contents/accounts/access-control-form.php:277 templates/admin/contents/accounts/index.php:199
 #: templates/admin/contents/accounts/index.php:301 templates/admin/contents/accounts/principals.php:289 templates/admin/contents/license/view.php:112 templates/admin/contents/license/view.php:160
-#: templates/admin/contents/license/view.php:263 templates/admin/contents/repository/view.php:76
+#: templates/admin/contents/license/view.php:263 templates/admin/contents/repository/view.php:91
 msgid "Never"
 msgstr "从不"
 
@@ -9134,7 +9238,7 @@ msgstr "已生成新的绕行链接；之前的链接将失效。"
 msgid "New email address"
 msgstr "新电子邮件地址"
 
-#: themes/default/templates/pages/client/app.php:261
+#: themes/default/templates/pages/client/app.php:373
 msgid "New file name"
 msgstr "新文件名"
 
@@ -9160,9 +9264,17 @@ msgstr "新密码不能为空。"
 msgid "New payment receipt to review (purchase #%d)"
 msgstr "有新的付款凭证待审核（购买 #%d）"
 
-#: themes/default/templates/pages/client/app.php:144
+#: themes/default/templates/pages/client/app.php:256
 msgid "New version"
 msgstr "新版本"
+
+#: themes/default/templates/pages/repository/app.php:221
+msgid "Newer"
+msgstr "较新"
+
+#: templates/admin/contents/repository/view.php:278
+msgid "Newest first, every status"
+msgstr "最新优先，所有状态"
 
 #: templates/admin/contents/accounts/index.php:156
 msgid "Newest service accounts"
@@ -9192,7 +9304,7 @@ msgstr "下个月"
 msgid "Next page"
 msgstr "下一页"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:656 src/Admin/ContentHandlers/RepositoryPage.php:670 src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:2395
+#: src/Admin/ContentHandlers/RepositoryPage.php:662 src/Admin/ContentHandlers/RepositoryPage.php:676 src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:2395
 msgid "No"
 msgstr "否"
 
@@ -9282,6 +9394,10 @@ msgstr "没有符合这些筛选条件的应用。"
 msgid "No app types are stored yet."
 msgstr "尚未存储任何应用类型。"
 
+#: templates/admin/contents/repository/view.php:300
+msgid "No approved reviews yet"
+msgstr "尚无已批准的评价"
+
 #: themes/default/templates/pages/client/transfers.php:36
 msgid "No apps are being offered to who you act for."
 msgstr "当前没有向您所代表的一方提供的应用。"
@@ -9314,7 +9430,7 @@ msgstr "未找到群发消息。"
 msgid "No changes detected"
 msgstr "未检测到更改"
 
-#: templates/admin/contents/repository/view.php:345
+#: templates/admin/contents/repository/view.php:481
 msgid "No changes have been recorded for this app yet."
 msgstr "此应用尚无变更记录。"
 
@@ -9369,7 +9485,7 @@ msgstr "归档中没有失败的任务。"
 msgid "No failed jobs recorded."
 msgstr "没有记录到失败的任务。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:736
+#: src/Admin/ContentHandlers/OptionsPage.php:755
 msgid "No favicon"
 msgstr "无网站图标"
 
@@ -9454,7 +9570,7 @@ msgstr "没有活跃或在回收站中的%s使用别名“%s”。"
 msgid "No log entries match these filters."
 msgstr "没有符合这些筛选条件的日志记录。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:769
+#: src/Admin/ContentHandlers/OptionsPage.php:788
 msgid "No logo"
 msgstr "无徽标"
 
@@ -9559,7 +9675,7 @@ msgstr "未配置发行签名密钥，因此无法验证任何软件包。"
 msgid "No repository is registered for the app type \"%s\"."
 msgstr "没有为应用类型“%s”注册存储库。"
 
-#: templates/admin/contents/repository/view.php:260
+#: templates/admin/contents/repository/view.php:396
 msgid "No requests for this app in the last 30 days."
 msgstr "最近 30 天没有此应用的请求。"
 
@@ -9570,6 +9686,22 @@ msgstr "还没有资源所有者。"
 #: assets/js/admin/core.js:1239
 msgid "No results found"
 msgstr "未找到结果"
+
+#: themes/default/templates/pages/repository/app.php:163
+msgid "No reviews yet"
+msgstr "尚无评价"
+
+#: templates/admin/contents/repository/view.php:319
+msgid "No reviews yet."
+msgstr "尚无评价。"
+
+#: themes/default/templates/pages/repository/app.php:182
+msgid "No reviews yet. Be the first to share your thoughts about this app."
+msgstr "尚无评价。成为第一个分享您对此应用看法的人。"
+
+#: themes/default/templates/pages/client/app.php:155
+msgid "No reviews yet. Reviews appear here as visitors leave them."
+msgstr "尚无评价。访客留下评价后会显示在此处。"
 
 #: themes/default/templates/pages/documentation.php:30
 msgid "No routes are registered."
@@ -9659,7 +9791,7 @@ msgstr "没有与“%s”匹配的主题。"
 msgid "No third-party extensions or themes are installed."
 msgstr "未安装任何第三方扩展或主题。"
 
-#: templates/admin/contents/repository/view.php:214
+#: templates/admin/contents/repository/view.php:229
 msgid "No traffic in the last 30 days"
 msgstr "最近 30 天没有流量"
 
@@ -9701,7 +9833,7 @@ msgstr "暂无付款方式：只有管理员可以签发其许可证。"
 msgid "No, Cancel"
 msgstr "不，取消"
 
-#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/license/view.php:497 templates/admin/contents/repository/view.php:454
+#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/license/view.php:497 templates/admin/contents/repository/view.php:590
 #: themes/default/templates/pages/client/app-monetization.php:144
 msgid "None"
 msgstr "无"
@@ -9714,11 +9846,11 @@ msgstr "未提供"
 msgid "None registered"
 msgstr "未注册"
 
-#: templates/admin/contents/repository/view.php:291
+#: templates/admin/contents/repository/view.php:427
 msgid "None uploaded"
 msgstr "未上传"
 
-#: themes/default/templates/pages/client/app.php:178
+#: themes/default/templates/pages/client/app.php:290
 msgid "None yet."
 msgstr "暂无。"
 
@@ -9726,7 +9858,7 @@ msgstr "暂无。"
 msgid "None. Every app type can be uploaded without a key."
 msgstr "无。所有应用类型都可以在没有密钥的情况下上传。"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1343
+#: src/Environments/Application/Web/HttpDispatcher.php:1370
 msgid "Not Allowed"
 msgstr "不允许"
 
@@ -9772,7 +9904,7 @@ msgstr "未启用"
 msgid "Not for sale"
 msgstr "未在售"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1344 themes/default/templates/pages/client/not-found.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1371 themes/default/templates/pages/client/not-found.php:15
 msgid "Not found"
 msgstr "未找到"
 
@@ -9804,7 +9936,7 @@ msgstr "未报告"
 msgid "Not set"
 msgstr "未设置"
 
-#: src/Background/BackgroundSetup.php:161 templates/admin/contents/repository/view.php:400
+#: src/Background/BackgroundSetup.php:161 templates/admin/contents/repository/view.php:536
 msgid "Not set up"
 msgstr "未设置"
 
@@ -9868,7 +10000,7 @@ msgstr "此处尚未托管任何内容。"
 msgid "Nothing is saved until the connection works."
 msgstr "在连接成功之前不会保存任何内容。"
 
-#: templates/admin/contents/repository/view.php:304
+#: templates/admin/contents/repository/view.php:440
 msgid "Nothing is stored for this app yet."
 msgstr "此应用尚未存储任何内容。"
 
@@ -9932,11 +10064,11 @@ msgstr "数字"
 msgid "Number of days system logs are retained before automatic cleanup."
 msgstr "系统日志在自动清理前保留的天数。"
 
-#: src/RESTAPI/Versions/V1.php:1096
+#: src/RESTAPI/Versions/V1.php:1139
 msgid "Number of messages per page."
 msgstr "每页消息数。"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:329
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:342
 msgid "Numbered in the order added; name a file screenshot-2 to give it that place."
 msgstr "按添加顺序编号；将文件命名为 screenshot-2 即可放在该位置。"
 
@@ -9948,7 +10080,7 @@ msgstr "对象"
 msgid "Occurred At"
 msgstr "发生时间"
 
-#: templates/admin/contents/repository/view.php:398
+#: templates/admin/contents/repository/view.php:534
 msgid "Off"
 msgstr "关闭"
 
@@ -9957,13 +10089,13 @@ msgid "Off on the command line (opcache.enable_cli=0), which is normal; open Sit
 msgstr "在命令行中关闭（opcache.enable_cli=0），这是正常的；如需查看 Web 请求的情况，请在浏览器中打开“站点健康”"
 
 #. translators: %d: number of days the offer stays open.
-#: themes/default/templates/pages/client/app.php:330
+#: themes/default/templates/pages/client/app.php:442
 #, php-format
 msgid "Offer this app to another person or organization with an account here. It moves only if they accept within %d day; its files, pricing and licenses go with it, and licenses already issued stay valid."
 msgid_plural "Offer this app to another person or organization with an account here. It moves only if they accept within %d days; its files, pricing and licenses go with it, and licenses already issued stay valid."
 msgstr[0] "将此应用提供给在此拥有账户的其他个人或组织。只有对方在 %d 天内接受后才会转让；其文件、定价和许可证随之转移，已签发的许可证仍然有效。"
 
-#: themes/default/templates/pages/client/app.php:350
+#: themes/default/templates/pages/client/app.php:462
 msgid "Offer transfer"
 msgstr "发起转让"
 
@@ -9980,7 +10112,7 @@ msgid "Offered by you"
 msgstr "您发起的转让"
 
 #. translators: 1: who the app is offered to, 2: date.
-#: themes/default/templates/pages/client/app.php:317
+#: themes/default/templates/pages/client/app.php:429
 #, php-format
 msgid "Offered to %1$s until %2$s. The app stays yours unless they accept."
 msgstr "已提供给 %1$s，有效期至 %2$s。除非对方接受，应用仍归您所有。"
@@ -9989,7 +10121,11 @@ msgstr "已提供给 %1$s，有效期至 %2$s。除非对方接受，应用仍�
 msgid "Offered to you"
 msgstr "向您提供的转让"
 
-#: templates/admin/contents/repository/view.php:396
+#: themes/default/templates/pages/repository/app.php:224
+msgid "Older"
+msgstr "较旧"
+
+#: templates/admin/contents/repository/view.php:532
 msgid "On"
 msgstr "开启"
 
@@ -10005,7 +10141,7 @@ msgstr "在售"
 msgid "Once it is set up, its first run shows under Live status, usually within a few minutes."
 msgstr "设置完成后，其首次运行通常会在几分钟内显示在“实时状态”下。"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:330
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:343
 msgid "One image; delete the current one to upload another."
 msgstr "一张图片；删除当前图片后才能上传另一张。"
 
@@ -10038,6 +10174,10 @@ msgstr "只有已停用的许可证才能重新激活。"
 msgid "Only a hash of the key is stored, so it cannot be shown again. If it was lost or leaked, generate a new one: the old key stops working at once."
 msgstr "系统只保存密钥的哈希值，因此无法再次显示。如果密钥丢失或泄露，请生成新密钥：旧密钥会立即失效。"
 
+#: themes/default/templates/pages/repository/app.php:271
+msgid "Only a scrambled version of your address is stored, to keep one review per person. It is never shown publicly."
+msgstr "仅存储您地址的加密版本，以确保每人只能评价一次。它永远不会公开展示。"
+
 #: src/ClientDashboard/ActionHandlers/AppLicenseActions.php:114
 msgid "Only a suspended license can be unsuspended."
 msgstr "只有已暂停的许可证才能取消暂停。"
@@ -10068,7 +10208,11 @@ msgstr "只能拒绝未完成的购买。"
 msgid "Only show license #%d"
 msgstr "仅显示许可证 #%d"
 
-#: src/RESTAPI/Handlers/HostedApps.php:140
+#: src/HostedApps/Reviews/AppReviewService.php:157
+msgid "Only signed-in users can review this app."
+msgstr "只有已登录用户才能评价此应用。"
+
+#: src/RESTAPI/Handlers/HostedApps.php:143
 msgid "Only system administrators can list applications that are not active."
 msgstr "只有系统管理员可以列出未启用的应用。"
 
@@ -10130,7 +10274,7 @@ msgstr "打开“计划”选项卡，查看每个受影响任务的错误详情
 msgid "Open the Updates Page"
 msgstr "打开“更新”页面"
 
-#: src/Security/Permission/Capability.php:92
+#: src/Security/Permission/Capability.php:93
 msgid "Open the admin dashboard"
 msgstr "打开管理后台"
 
@@ -10192,27 +10336,27 @@ msgstr "可选 – 软件主页链接"
 msgid "Optional – link to support page"
 msgstr "可选 – 支持页面链接"
 
-#: src/RESTAPI/Versions/V1.php:950
+#: src/RESTAPI/Versions/V1.php:993
 msgid "Optional, leave empty to serve app zip file from this server or specify alternative download URL."
 msgstr "可选，留空则从此服务器提供应用 zip 文件，或指定其他下载 URL。"
 
-#: src/RESTAPI/Versions/V1.php:960
+#: src/RESTAPI/Versions/V1.php:1003
 msgid "Optional, provide alternative homepage URL for the application."
 msgstr "可选，为应用提供其他主页 URL。"
 
-#: src/RESTAPI/Versions/V1.php:975
+#: src/RESTAPI/Versions/V1.php:1018
 msgid "Optional, provide external repository URL for WordPress themes."
 msgstr "可选，为 WordPress 主题提供外部存储库 URL。"
 
-#: src/RESTAPI/Versions/V1.php:965
+#: src/RESTAPI/Versions/V1.php:1008
 msgid "Optional, provide preview URL for WordPress themes."
 msgstr "可选，为 WordPress 主题提供预览 URL。"
 
-#: src/RESTAPI/Versions/V1.php:955
+#: src/RESTAPI/Versions/V1.php:998
 msgid "Optional, provide support URL for the application if applicable."
 msgstr "可选，如适用请提供应用的支持 URL。"
 
-#: src/RESTAPI/Versions/V1.php:970
+#: src/RESTAPI/Versions/V1.php:1013
 msgid "Optional, provide the application documentation URL."
 msgstr "可选，提供应用文档 URL。"
 
@@ -10220,7 +10364,7 @@ msgstr "可选，提供应用文档 URL。"
 msgid "Optional. Licenses issued before this date start on it, for a launch date or a trial that begins later. Leave empty to start each license when it is issued."
 msgstr "可选。在此日期之前签发的许可证将从该日期开始生效，适用于发布日期或稍后开始的试用。留空则每个许可证在签发时开始生效。"
 
-#: src/RESTAPI/Versions/V1.php:883
+#: src/RESTAPI/Versions/V1.php:904
 msgid "Optional: the fields of each app to return (e.g. ['slug', 'name', 'version']), as a list or comma-separated. Unknown fields are ignored; every field when omitted."
 msgstr "可选：要返回的每个应用的字段（例如 ['slug', 'name', 'version']），以列表或逗号分隔的形式提供。未知字段将被忽略；省略时返回所有字段。"
 
@@ -10302,13 +10446,13 @@ msgid "Overwrite"
 msgstr "覆盖"
 
 #. translators: %s: the owner's name.
-#: themes/default/templates/pages/client/app.php:312
+#: themes/default/templates/pages/client/app.php:424
 #, php-format
 msgid "Owned by %s."
 msgstr "所有者：%s。"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:902 src/Admin/ContentHandlers/RepositoryPage.php:617 templates/admin/contents/accounts/principals.php:228 templates/admin/contents/accounts/principals.php:274
-#: templates/admin/contents/repository/view.php:453
+#: src/Admin/ContentHandlers/AccessControlPage.php:902 src/Admin/ContentHandlers/RepositoryPage.php:623 templates/admin/contents/accounts/principals.php:228 templates/admin/contents/accounts/principals.php:274
+#: templates/admin/contents/repository/view.php:589
 msgid "Owner"
 msgstr "所有者"
 
@@ -10328,6 +10472,10 @@ msgstr "所有者类型"
 msgid "Owner missing"
 msgstr "所有者缺失"
 
+#: templates/admin/contents/repository/view.php:351
+msgid "Owner reply:"
+msgstr "作者回复："
+
 #: src/Admin/ContentHandlers/AccessControlPage.php:1114 src/Schema/Definitions/OwnersSchema.php:18
 msgid "Owners"
 msgstr "所有者"
@@ -10336,7 +10484,7 @@ msgstr "所有者"
 msgid "Owners of deleted accounts"
 msgstr "已删除账户的所有者"
 
-#: themes/default/templates/pages/client/app.php:310
+#: themes/default/templates/pages/client/app.php:422
 msgid "Ownership"
 msgstr "所有权"
 
@@ -10392,7 +10540,7 @@ msgstr "PHP 无法写入 %s；这些文件归其他用户所有。"
 msgid "PNG, JPEG or WebP, up to %1$d KB, between %2$d and %3$d pixels per side. A square image looks best."
 msgstr "PNG、JPEG 或 WebP，不超过 %1$d KB，每边 %2$d 到 %3$d 像素。正方形图片效果最佳。"
 
-#: templates/admin/contents/repository/view.php:290 templates/admin/contents/repository/view.php:320
+#: templates/admin/contents/repository/view.php:426 templates/admin/contents/repository/view.php:456
 msgid "Package"
 msgstr "软件包"
 
@@ -10408,7 +10556,7 @@ msgstr "软件包签名"
 msgid "Package Signing Key"
 msgstr "软件包签名密钥"
 
-#: templates/admin/contents/repository/view.php:281
+#: templates/admin/contents/repository/view.php:417
 msgid "Package and artifacts"
 msgstr "软件包和构件"
 
@@ -10416,7 +10564,7 @@ msgstr "软件包和构件"
 msgid "Package and documents"
 msgstr "软件包和文档"
 
-#: src/Admin/AppOverview.php:245
+#: src/Admin/AppOverview.php:288
 msgid "Package downloads"
 msgstr "软件包下载"
 
@@ -10424,7 +10572,7 @@ msgstr "软件包下载"
 msgid "Package signing key"
 msgstr "软件包签名密钥"
 
-#: templates/admin/contents/repository/view.php:449
+#: templates/admin/contents/repository/view.php:585
 msgid "Package uploaded"
 msgstr "软件包上传时间"
 
@@ -10470,7 +10618,7 @@ msgstr "无法保存第 %d 页。"
 msgid "Page %d of %d"
 msgstr "第 %d 页，共 %d 页"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:959
+#: src/Admin/ContentHandlers/OptionsPage.php:1002
 msgid "Page Routing"
 msgstr "页面路由"
 
@@ -10478,7 +10626,7 @@ msgstr "页面路由"
 msgid "Page not found"
 msgstr "未找到页面"
 
-#: src/RESTAPI/Versions/V1.php:1090
+#: src/RESTAPI/Versions/V1.php:1133
 msgid "Page number for pagination."
 msgstr "用于分页的页码。"
 
@@ -10757,17 +10905,21 @@ msgstr "付款设置"
 msgid "Payment started"
 msgstr "付款已开始"
 
-#: src/Analytics/AppStatsSummary.php:208
+#: src/Analytics/AppStatsSummary.php:213
 msgid "Peak Access Day"
 msgstr "访问高峰日"
 
-#: src/Analytics/AppStatsSummary.php:155
+#: src/Analytics/AppStatsSummary.php:160
 msgid "Peak Day"
 msgstr "高峰日"
 
-#: src/Monetization/Purchase.php:299 themes/default/templates/pages/client/transfers.php:46 themes/default/templates/pages/client/transfers.php:105
+#: src/Monetization/Purchase.php:299 templates/admin/contents/repository/view.php:309 themes/default/templates/pages/client/transfers.php:46 themes/default/templates/pages/client/transfers.php:105
 msgid "Pending"
 msgstr "待处理"
+
+#: src/HostedApps/Reviews/AppReview.php:85
+msgid "Pending approval"
+msgstr "等待批准"
 
 #: templates/admin/contents/accounts/principals.php:39
 msgid "People who can sign in to the dashboards."
@@ -10781,7 +10933,7 @@ msgstr "人员、组织以及使用 REST API 的服务账户。"
 msgid "Per page"
 msgstr "每页"
 
-#: themes/default/templates/pages/client/app.php:105
+#: themes/default/templates/pages/client/app.php:112
 msgid "Performance Metrics (30 days)"
 msgstr "性能指标（30 天）"
 
@@ -10805,11 +10957,11 @@ msgstr "使用的是占位值——实际数据在发送时解析。"
 msgid "Plan"
 msgstr "方案"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:740
+#: src/Admin/ContentHandlers/OptionsPage.php:759
 msgid "Please choose a PNG or ICO file."
 msgstr "请选择 PNG 或 ICO 文件。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:773
+#: src/Admin/ContentHandlers/OptionsPage.php:792
 msgid "Please choose a PNG or JPEG file."
 msgstr "请选择 PNG 或 JPEG 文件。"
 
@@ -10833,9 +10985,17 @@ msgstr "请输入有效的 URL。"
 msgid "Please enter a valid artifact filename."
 msgstr "请输入有效的构件文件名。"
 
+#: src/HostedApps/Reviews/AppReviewService.php:169
+msgid "Please enter a valid email address."
+msgstr "请输入有效的电子邮件地址。"
+
 #: assets/js/modal.js:1106
 msgid "Please enter a value:"
 msgstr "请输入一个值："
+
+#: src/HostedApps/Reviews/AppReviewService.php:163
+msgid "Please enter your name."
+msgstr "请输入您的名字。"
 
 #. translators: %s: support (formatted)
 #: src/Email/Templates/Monetization/PaymentReceivedEmail.php:85
@@ -10928,7 +11088,7 @@ msgstr "请在文件参数中使用“app_json_file”键上传 app.json 文件�
 msgid "Please upload the artifact file using \"artifact_file\" as file parameter key."
 msgstr "请使用“artifact_file”作为文件参数键上传构件文件。"
 
-#: src/RESTAPI/Handlers/HostedApps.php:764
+#: src/RESTAPI/Handlers/HostedApps.php:845
 msgid "Please upload {app_type} asset file."
 msgstr "请上传 {app_type} 资源文件。"
 
@@ -10997,7 +11157,7 @@ msgstr "美化格式（缩进）"
 msgid "Preview"
 msgstr "预览"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:374
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:387
 msgid "Preview URL"
 msgstr "预览 URL"
 
@@ -11055,7 +11215,7 @@ msgstr "定价层级"
 msgid "Pricing tier deleted successfully."
 msgstr "定价层级删除成功。"
 
-#: templates/admin/contents/repository/monetization.php:148 templates/admin/contents/repository/view.php:405 themes/default/templates/pages/client/app-monetization-list.php:32 themes/default/templates/pages/client/app-monetization.php:110
+#: templates/admin/contents/repository/monetization.php:148 templates/admin/contents/repository/view.php:541 themes/default/templates/pages/client/app-monetization-list.php:32 themes/default/templates/pages/client/app-monetization.php:110
 msgid "Pricing tiers"
 msgstr "价格层级"
 
@@ -11095,7 +11255,7 @@ msgstr "打印、保存或安装 bash、zsh 或 fish 的 Tab 补全脚本。"
 msgid "Priority"
 msgstr "优先级"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:642
+#: src/Admin/ContentHandlers/OptionsPage.php:661
 msgid "Privacy Policy URL"
 msgstr "隐私政策 URL"
 
@@ -11103,11 +11263,11 @@ msgstr "隐私政策 URL"
 msgid "Probe read returned unexpected data — the value was corrupted in transit."
 msgstr "探测读取返回了意外数据——值在传输中已损坏。"
 
-#: templates/admin/contents/repository/view.php:375
+#: templates/admin/contents/repository/view.php:511
 msgid "Problems found in the app's stored files"
 msgstr "应用已存储文件中发现的问题"
 
-#: themes/default/templates/pages/client/app.php:119
+#: themes/default/templates/pages/client/app.php:231
 msgid "Problems found in the app's stored files. Uploads are never blocked by them; fix them when you next publish."
 msgstr "应用已存储文件中发现的问题。它们从不阻止上传；请在下次发布时修复。"
 
@@ -11188,7 +11348,7 @@ msgstr "清理许可证活动日志"
 msgid "Prune License Meta"
 msgstr "清理许可证元数据"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:405
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:418
 msgid "Public Download URL"
 msgstr "公开下载 URL"
 
@@ -11196,7 +11356,7 @@ msgstr "公开下载 URL"
 msgid "Public document URL"
 msgstr "公开文档 URL"
 
-#: templates/admin/contents/repository/view.php:489
+#: templates/admin/contents/repository/view.php:625
 msgid "Public download URL"
 msgstr "公开下载 URL"
 
@@ -11208,7 +11368,7 @@ msgstr "公钥"
 msgid "Public name of this license repository. This may appear in system emails, API responses, and administrative interfaces."
 msgstr "此许可证存储库的公开名称。它可能出现在系统邮件、API 响应和管理界面中。"
 
-#: templates/admin/contents/system/signing-key.php:112 themes/default/templates/pages/client/app.php:85
+#: templates/admin/contents/system/signing-key.php:112 themes/default/templates/pages/client/app.php:92
 msgid "Public page"
 msgstr "公开页面"
 
@@ -11220,6 +11380,10 @@ msgstr "将所有已安装扩展的资源重新发布到公共文件夹？"
 msgid "Publish every installed theme's assets in the public folder again?"
 msgstr "将所有已安装主题的资源重新发布到公共文件夹？"
 
+#: themes/default/templates/pages/client/app.php:205
+msgid "Publish reply"
+msgstr "发布回复"
+
 #: templates/admin/contents/system/signing-key.php:107
 msgid "Publish the fingerprint somewhere other than this site, such as your company website, so developers can check that the key they copied was not replaced by someone who broke into this site."
 msgstr "请在此站点之外的地方（例如您公司的网站）发布指纹，以便开发者检查他们复制的密钥没有被入侵此站点的人替换。"
@@ -11228,9 +11392,17 @@ msgstr "请在此站点之外的地方（例如您公司的网站）发布指纹
 msgid "Publish the public assets"
 msgstr "发布公共资源"
 
+#: src/HostedApps/Reviews/AppReview.php:84 templates/admin/contents/repository/view.php:305
+msgid "Published"
+msgstr "已发布"
+
 #: templates/admin/contents/modules/marketplace.php:57
 msgid "Published by the update server and always signed: every package is verified before it is installed."
 msgstr "由更新服务器发布且始终签名：每个软件包在安装前都会经过验证。"
+
+#: themes/default/templates/pages/client/app.php:139
+msgid "Published reviews"
+msgstr "已发布的评价"
 
 #: src/Admin/ContentHandlers/LicensePage.php:374 src/Admin/ContentHandlers/LicensePage.php:582 src/Admin/ContentHandlers/LicensePage.php:595 src/Email/Templates/Purchases/AdminPurchaseRequestEmail.php:85
 #: src/Email/Templates/Purchases/PurchaseRequestReceivedEmail.php:62 templates/admin/contents/license/purchase.php:61 templates/admin/contents/license/purchases.php:79 themes/default/templates/pages/client/purchases.php:46
@@ -11344,6 +11516,14 @@ msgstr "请求范围不符合要求"
 msgid "Rate Limit Exceeded"
 msgstr "超出速率限制"
 
+#: themes/default/templates/pages/client/app.php:125 themes/default/templates/pages/repository/app.php:148
+msgid "Ratings & Reviews"
+msgstr "评分与评价"
+
+#: templates/admin/contents/repository/view.php:270
+msgid "Ratings and reviews"
+msgstr "评分和评价"
+
 #: src/Admin/ActionHandlers/SystemManagement.php:264
 #, php-format
 msgid "Reached the update server %s in %d ms via %s."
@@ -11449,7 +11629,7 @@ msgstr "推荐"
 msgid "Recommended: %s"
 msgstr "推荐：%s"
 
-#: templates/admin/contents/license/view.php:487 templates/admin/contents/repository/view.php:432
+#: templates/admin/contents/license/view.php:487 templates/admin/contents/repository/view.php:568
 msgid "Record"
 msgstr "记录"
 
@@ -11559,11 +11739,11 @@ msgstr "重新安装或删除此主题文件夹。"
 msgid "Reinstall version %s to repair its files? The site will be unavailable for the few seconds it takes."
 msgstr "重新安装版本 %s 以修复其文件？在此期间站点将有几秒钟不可用。"
 
-#: templates/admin/contents/license/purchase.php:207
+#: templates/admin/contents/license/purchase.php:207 templates/admin/contents/repository/view.php:372
 msgid "Reject"
 msgstr "拒绝"
 
-#: src/Monetization/Purchase.php:303 src/Monetization/PurchaseEvent.php:150
+#: src/HostedApps/Reviews/AppReview.php:86 src/Monetization/Purchase.php:303 src/Monetization/PurchaseEvent.php:150
 msgid "Rejected"
 msgstr "已拒绝"
 
@@ -11587,7 +11767,7 @@ msgstr "释放卡住的运行中任务"
 msgid "Release Type"
 msgstr "版本类型"
 
-#: src/Admin/AppOverview.php:247
+#: src/Admin/AppOverview.php:290
 msgid "Release lookups"
 msgstr "版本查询"
 
@@ -11634,7 +11814,7 @@ msgstr "从 %2$s 中移除 %1$s？"
 msgid "Remove %s from the license"
 msgstr "从许可证中移除 %s"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:767
+#: src/Admin/ContentHandlers/OptionsPage.php:786
 msgid "Remove Logo"
 msgstr "移除徽标"
 
@@ -11646,13 +11826,17 @@ msgstr "删除头像"
 msgid "Remove block"
 msgstr "删除区块"
 
-#: src/Security/Permission/Capability.php:114
+#: src/Security/Permission/Capability.php:115
 msgid "Remove members from organizations"
 msgstr "从组织中移除成员"
 
 #: themes/default/templates/pages/client/security.php:72
 msgid "Remove passkey"
 msgstr "删除通行密钥"
+
+#: themes/default/templates/pages/client/app.php:211
+msgid "Remove reply"
+msgstr "移除回复"
 
 #: themes/default/templates/pages/client/organization.php:165
 #, php-format
@@ -11677,11 +11861,15 @@ msgstr "删除此文件"
 msgid "Remove this price"
 msgstr "删除此价格"
 
+#: themes/default/templates/pages/client/app.php:211
+msgid "Remove your reply to this review?"
+msgstr "确定移除此评价的回复？"
+
 #: src/Background/Jobs/Analytics/PruneLicenseActivityLogsJob.php:90
 msgid "Removes license activity log entries older than the configured retention window."
 msgstr "删除早于所配置保留期的许可证活动日志条目。"
 
-#: themes/default/templates/pages/client/app.php:264 themes/default/templates/pages/client/organization.php:137 assets/js/admin/repository-browser.js:740
+#: themes/default/templates/pages/client/app.php:376 themes/default/templates/pages/client/organization.php:137 assets/js/admin/repository-browser.js:740
 msgid "Rename"
 msgstr "重命名"
 
@@ -11697,7 +11885,7 @@ msgstr "重命名制品"
 msgid "Rename key"
 msgstr "重命名键"
 
-#: themes/default/templates/pages/client/app.php:256
+#: themes/default/templates/pages/client/app.php:368
 msgid "Rename or replace"
 msgstr "重命名或替换"
 
@@ -11756,11 +11944,11 @@ msgstr "续期许可证 #%d"
 msgid "Replace"
 msgstr "替换"
 
-#: themes/default/templates/pages/client/app.php:159
+#: themes/default/templates/pages/client/app.php:271
 msgid "Replace app.json"
 msgstr "替换 app.json"
 
-#: themes/default/templates/pages/client/app.php:274
+#: themes/default/templates/pages/client/app.php:386
 msgid "Replace file"
 msgstr "替换文件"
 
@@ -11798,7 +11986,7 @@ msgstr "替换了构件 %s。"
 msgid "Replaced the package of version %s."
 msgstr "替换了版本 %s 的软件包。"
 
-#: themes/default/templates/pages/client/app.php:161
+#: themes/default/templates/pages/client/app.php:273
 msgid "Replaces the app's manifest."
 msgstr "替换应用的清单。"
 
@@ -11806,9 +11994,25 @@ msgstr "替换应用的清单。"
 msgid "Replacing the key"
 msgstr "更换密钥"
 
+#: templates/admin/contents/repository/view.php:313 themes/default/templates/pages/client/app.php:149
+msgid "Replied"
+msgstr "已回复"
+
 #: src/Admin/ContentHandlers/OptionsPage.php:462
 msgid "Replies are sent here. Leave blank to use the sender address."
 msgstr "回复将发送到此处。留空以使用发件人地址。"
+
+#: themes/default/templates/pages/client/app.php:201
+msgid "Reply as the author"
+msgstr "以作者身份回复"
+
+#: themes/default/templates/pages/repository/app.php:207
+msgid "Reply from the author"
+msgstr "作者回复"
+
+#: src/Security/Permission/Capability.php:39
+msgid "Reply to and delete reviews of hosted applications"
+msgstr "回复和删除托管应用的评论"
 
 #: themes/default/templates/pages/client/license.php:213
 msgid "Report as compromised"
@@ -11822,9 +12026,9 @@ msgstr "报告已生成并复制。请将其粘贴到您的支持请求中。"
 msgid "Report generated. Press Ctrl+C (Cmd+C) to copy the selected text."
 msgstr "报告已生成。按 Ctrl+C（Cmd+C）复制所选文本。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:93 src/Admin/ContentHandlers/RepositoryPage.php:148 src/Admin/ContentHandlers/RepositoryPage.php:149 src/Admin/ContentHandlers/RepositoryPage.php:419
-#: src/Admin/ContentHandlers/RepositoryPage.php:731 src/Admin/ContentHandlers/RepositoryPage.php:864 src/HostedApps/ContentHandlers/RepositoryPages.php:114 templates/admin/contents/repository/index.php:28
-#: templates/admin/contents/repository/index.php:29 templates/admin/contents/repository/upload.php:21 themes/default/templates/pages/repository/app.php:31 themes/default/templates/pages/repository/downloads.php:26
+#: src/Admin/ContentHandlers/RepositoryPage.php:95 src/Admin/ContentHandlers/RepositoryPage.php:150 src/Admin/ContentHandlers/RepositoryPage.php:151 src/Admin/ContentHandlers/RepositoryPage.php:425
+#: src/Admin/ContentHandlers/RepositoryPage.php:737 src/Admin/ContentHandlers/RepositoryPage.php:870 src/HostedApps/ContentHandlers/RepositoryPages.php:122 templates/admin/contents/repository/index.php:28
+#: templates/admin/contents/repository/index.php:29 templates/admin/contents/repository/upload.php:21 themes/default/templates/pages/repository/app.php:65 themes/default/templates/pages/repository/downloads.php:26
 #: themes/default/templates/partials/header.php:12
 msgid "Repository"
 msgstr "存储库"
@@ -11841,7 +12045,7 @@ msgstr "存储库错误"
 msgid "Repository Name"
 msgstr "存储库名称"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:901
+#: src/Admin/ContentHandlers/OptionsPage.php:944
 msgid "Repository URL Prefix"
 msgstr "存储库 URL 前缀"
 
@@ -11849,7 +12053,7 @@ msgstr "存储库 URL 前缀"
 msgid "Repository listing settings must be yes or no."
 msgstr "仓库列表设置必须为“是”或“否”。"
 
-#: templates/admin/contents/repository/view.php:150
+#: templates/admin/contents/repository/view.php:165
 msgid "Repository page"
 msgstr "存储库页面"
 
@@ -11896,7 +12100,7 @@ msgstr "请求成功，但没有响应消息。"
 msgid "Request-scoped"
 msgstr "请求范围"
 
-#: templates/admin/contents/repository/view.php:255
+#: templates/admin/contents/repository/view.php:391
 msgid "Requests by kind"
 msgstr "按类型的请求"
 
@@ -11935,7 +12139,7 @@ msgstr "要求"
 msgid "Requires PHP:"
 msgstr "需要 PHP："
 
-#: themes/default/templates/pages/repository/app.php:59
+#: themes/default/templates/pages/repository/app.php:93
 msgid "Requires a license"
 msgstr "需要许可证"
 
@@ -11992,7 +12196,7 @@ msgstr "资源所有者"
 msgid "Resource owners are individual users or organizations that own or host resources in this repository."
 msgstr "资源所有者是在此存储库中拥有或托管资源的个人用户或组织。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:318 themes/default/templates/pages/client/app.php:365
+#: src/Admin/ContentHandlers/RepositoryPage.php:324 themes/default/templates/pages/client/app.php:477
 msgid "Restore"
 msgstr "恢复"
 
@@ -12001,7 +12205,7 @@ msgstr "恢复"
 msgid "Restore %s"
 msgstr "恢复 %s"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:489
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:545
 msgid "Restore the app from the trash to transfer it."
 msgstr "请先从回收站恢复应用再进行转让。"
 
@@ -12053,7 +12257,7 @@ msgstr "返回登录"
 msgid "Reusing %s, verified by the dry run of %s (downloaded from %s)."
 msgstr "正在复用 %s，已由 %s 的试运行验证（从 %s 下载）。"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:192
+#: src/Admin/ContentHandlers/AccessControlPage.php:192 templates/admin/contents/repository/view.php:324
 msgid "Review"
 msgstr "查看"
 
@@ -12087,6 +12291,14 @@ msgstr "查看 %s 的转让：只有您接受后才会转让。"
 msgid "Reviewed"
 msgstr "已审核"
 
+#: src/Analytics/AppStatsSummary.php:239 themes/default/templates/pages/repository/app.php:219
+msgid "Reviews"
+msgstr "评价"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:631
+msgid "Reviews and ratings"
+msgstr "评价与评分"
+
 #: templates/admin/contents/license/index.php:91 themes/default/templates/pages/client/app-license.php:195 themes/default/templates/pages/client/organization.php:117
 msgid "Revoke"
 msgstr "撤销"
@@ -12099,7 +12311,7 @@ msgstr "撤销 API 密钥"
 msgid "Revoke key"
 msgstr "撤销密钥"
 
-#: src/Security/Permission/Capability.php:55
+#: src/Security/Permission/Capability.php:56
 msgid "Revoke licenses"
 msgstr "撤销许可证"
 
@@ -12185,11 +12397,11 @@ msgstr "角色：%s"
 msgid "Roles"
 msgstr "角色"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:1055 templates/admin/contents/options/routing.php:23
+#: src/Admin/ContentHandlers/OptionsPage.php:1098 templates/admin/contents/options/routing.php:23
 msgid "Routes"
 msgstr "路由"
 
-#: src/SettingsAPI/SettingsController.php:201
+#: src/SettingsAPI/SettingsController.php:211
 msgid "Routes has been updated."
 msgstr "路由已更新。"
 
@@ -12439,7 +12651,7 @@ msgstr "保存许可证"
 msgid "Save Template"
 msgstr "保存模板"
 
-#: templates/admin/contents/accounts/access-control-form.php:363 templates/admin/contents/options/index.php:75 templates/admin/contents/options/routing.php:60 themes/default/templates/pages/client/app.php:164
+#: templates/admin/contents/accounts/access-control-form.php:363 templates/admin/contents/options/index.php:75 templates/admin/contents/options/routing.php:60 themes/default/templates/pages/client/app.php:276
 msgid "Save changes"
 msgstr "保存更改"
 
@@ -12499,19 +12711,19 @@ msgstr "请立即保存此密钥。出于安全考虑，它将不再显示。"
 msgid "Save tier"
 msgstr "保存层级"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:772
+#: src/Admin/ContentHandlers/OptionsPage.php:791
 msgid "Save to remove the logo."
 msgstr "保存后将移除徽标。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:739
+#: src/Admin/ContentHandlers/OptionsPage.php:758
 msgid "Save to use the default favicon."
 msgstr "保存后将使用默认网站图标。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:738
+#: src/Admin/ContentHandlers/OptionsPage.php:757
 msgid "Save to use this favicon."
 msgstr "保存后将使用此网站图标。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:771
+#: src/Admin/ContentHandlers/OptionsPage.php:790
 msgid "Save to use this logo."
 msgstr "保存后将使用此徽标。"
 
@@ -12539,7 +12751,7 @@ msgstr "已将 %1$s 补全脚本保存到 %2$s。"
 msgid "Saved."
 msgstr "已保存。"
 
-#: src/Monetization/License.php:1468
+#: src/Monetization/License.php:1506
 #, php-format
 msgid "Saving the license meta \"%s\" failed: %s"
 msgstr "保存许可证元数据“%s”失败：%s"
@@ -12592,7 +12804,7 @@ msgstr "计划"
 msgid "Screenshot"
 msgstr "截图"
 
-#: templates/admin/contents/repository/edit-generic.php:85 templates/admin/contents/repository/edit-software.php:105 templates/admin/contents/repository/edit-wpplugin.php:136 themes/default/templates/pages/repository/app.php:88
+#: templates/admin/contents/repository/edit-generic.php:85 templates/admin/contents/repository/edit-software.php:105 templates/admin/contents/repository/edit-wpplugin.php:136 themes/default/templates/pages/repository/app.php:122
 #: assets/js/admin/modules.js:1212
 msgid "Screenshots"
 msgstr "截图"
@@ -12623,7 +12835,7 @@ msgstr "搜索许可证"
 msgid "Search Messages"
 msgstr "搜索消息"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:820
+#: src/Admin/ContentHandlers/RepositoryPage.php:826
 msgid "Search Repository"
 msgstr "搜索存储库"
 
@@ -12663,7 +12875,7 @@ msgstr "搜索许可证..."
 msgid "Search messages"
 msgstr "搜索消息"
 
-#: src/HostedApps/ContentHandlers/RepositoryPages.php:127
+#: src/HostedApps/ContentHandlers/RepositoryPages.php:135
 #, php-format
 msgid "Search results for \"%s\""
 msgstr "“%s”的搜索结果"
@@ -12723,7 +12935,7 @@ msgstr "在此模式下，安全更新无法自动安装。"
 msgid "See Tools → Signing Key for how to set %s."
 msgstr "请参阅“工具 → 签名密钥”了解如何设置 %s。"
 
-#: src/ClientDashboard/ContentHandlers/LicensesPage.php:396 themes/default/templates/pages/repository/app.php:61
+#: src/ClientDashboard/ContentHandlers/LicensesPage.php:396 themes/default/templates/pages/repository/app.php:95
 msgid "See pricing"
 msgstr "查看价格"
 
@@ -12801,7 +13013,7 @@ msgstr "所选文件"
 msgid "Sell on your own store; it issues licenses here with a service account"
 msgstr "在您自己的商店销售；商店通过服务账户在此签发许可证"
 
-#: themes/default/templates/pages/client/app.php:304
+#: themes/default/templates/pages/client/app.php:416
 msgid "Sell this app: its pricing tiers, the provider that sells each one, and whether it is for sale."
 msgstr "销售此应用：它的价格层级、销售每个层级的提供商，以及是否在售。"
 
@@ -12809,7 +13021,7 @@ msgstr "销售此应用：它的价格层级、销售每个层级的提供商，
 msgid "Sell your apps: give each one pricing tiers, sold by the payment providers this site offers. Buyers get a license for the tier they buy."
 msgstr "销售您的应用：为每个应用设置价格层级，由本站提供的支付提供商销售。买家将获得所购层级的许可证。"
 
-#: templates/admin/contents/repository/view.php:393
+#: templates/admin/contents/repository/view.php:529
 msgid "Selling"
 msgstr "销售"
 
@@ -12875,7 +13087,7 @@ msgstr "通过任意已配置的提供商发送测试邮件，以确认其工作
 msgid "Send again"
 msgstr "重新发送"
 
-#: src/Security/Permission/Capability.php:81
+#: src/Security/Permission/Capability.php:82
 msgid "Send bulk messages"
 msgstr "发送批量消息"
 
@@ -13240,7 +13452,7 @@ msgstr "将此缓存适配器设为所有缓存操作的默认提供商。"
 msgid "Set this email provider as the default provider for all mailing operations."
 msgstr "将此邮件提供商设为所有邮件发送的默认提供商。"
 
-#: src/RESTAPI/Versions/V1.php:987
+#: src/RESTAPI/Versions/V1.php:1030
 msgid "Set to \"true\" to upload a package whose app_version is older than the current version. Without it, such an upload is refused."
 msgstr "设为“true”可上传 app_version 早于当前版本的软件包。否则此类上传会被拒绝。"
 
@@ -13264,14 +13476,14 @@ msgstr "设置密钥"
 msgid "Setting up&hellip;"
 msgstr "正在设置&hellip;"
 
-#: src/Admin/ContentHandlers/LicensePage.php:391 src/Admin/ContentHandlers/LicensePage.php:392 src/Admin/ContentHandlers/OptionsPage.php:1009 src/Admin/ContentHandlers/OptionsPage.php:1069
+#: src/Admin/ContentHandlers/LicensePage.php:391 src/Admin/ContentHandlers/LicensePage.php:392 src/Admin/ContentHandlers/OptionsPage.php:1052 src/Admin/ContentHandlers/OptionsPage.php:1112
 #: src/ClientDashboard/ContentHandlers/SettingsPage.php:54 src/ClientDashboard/ContentHandlers/SettingsPage.php:137 templates/admin/contents/index.php:32 templates/admin/contents/index.php:33
 #: templates/admin/contents/options/email/editor.php:35 templates/admin/contents/repository/upload.php:33 templates/admin/contents/repository/upload.php:34 themes/default/templates/pages/client/settings.php:28
 #: themes/default/templates/pages/client/settings.php:33
 msgid "Settings"
 msgstr "设置"
 
-#: src/SettingsAPI/SettingsController.php:102
+#: src/SettingsAPI/SettingsController.php:112
 msgid "Settings updated successfully."
 msgstr "设置更新成功。"
 
@@ -13303,11 +13515,11 @@ msgstr "应改进"
 msgid "Show block"
 msgstr "显示区块"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:661
+#: src/Admin/ContentHandlers/RepositoryPage.php:667
 msgid "Show in the public REST API"
 msgstr "在公共 REST API 中显示"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:647
+#: src/Admin/ContentHandlers/RepositoryPage.php:653
 msgid "Show on public repository pages"
 msgstr "在公共仓库页面显示"
 
@@ -13340,7 +13552,8 @@ msgid "Shown to other users of the dashboard."
 msgstr "仪表盘的其他用户可见。"
 
 #: src/Auth/ContentHandlers/AuthPages.php:84 themes/default/templates/pages/auth/sign-in.php:20 themes/default/templates/pages/auth/sign-in.php:37 themes/default/templates/pages/auth/sign-up.php:66
-#: themes/default/templates/pages/auth/signed-out.php:27 themes/default/templates/pages/checkout.php:139 themes/default/templates/pages/home.php:17 themes/default/templates/partials/header.php:17
+#: themes/default/templates/pages/auth/signed-out.php:27 themes/default/templates/pages/checkout.php:139 themes/default/templates/pages/home.php:17 themes/default/templates/pages/repository/app.php:282
+#: themes/default/templates/partials/header.php:17
 msgid "Sign in"
 msgstr "登录"
 
@@ -13360,6 +13573,10 @@ msgstr "登录以获取此许可证。"
 #: src/Email/Templates/Apps/AppTransferOfferEmail.php:71
 msgid "Sign in to review the offer and accept or decline it. An offer to an organization is answered by one of its administrators, acting for the organization. If nobody answers by {{expires_at}}, the offer lapses and nothing changes."
 msgstr "请登录查看报价并选择接受或拒绝。向组织发出的报价由其管理员代表组织答复。如果在 {{expires_at}} 前无人答复，报价将失效，一切保持不变。"
+
+#: themes/default/templates/pages/repository/app.php:281
+msgid "Sign in to review this app."
+msgstr "登录以评价此应用。"
 
 #: src/Environments/Application/Auth/WebIdentityProvider.php:97
 msgid "Sign in to switch who you act for."
@@ -13466,7 +13683,7 @@ msgstr "单个站点"
 msgid "Site"
 msgstr "站点"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:722
+#: src/Admin/ContentHandlers/OptionsPage.php:741
 msgid "Site Favicon"
 msgstr "网站图标"
 
@@ -13474,11 +13691,11 @@ msgstr "网站图标"
 msgid "Site Health"
 msgstr "站点健康"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:855
+#: src/Admin/ContentHandlers/OptionsPage.php:898
 msgid "Site Language"
 msgstr "站点语言"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:755
+#: src/Admin/ContentHandlers/OptionsPage.php:774
 msgid "Site Logo"
 msgstr "网站徽标"
 
@@ -13510,11 +13727,11 @@ msgstr "站点地图"
 msgid "Sites"
 msgstr "站点"
 
-#: templates/admin/contents/license/view.php:239 templates/admin/contents/repository/view.php:424
+#: templates/admin/contents/license/view.php:239 templates/admin/contents/repository/view.php:560
 msgid "Sites activated"
 msgstr "已激活站点"
 
-#: templates/admin/contents/repository/view.php:198
+#: templates/admin/contents/repository/view.php:213
 msgid "Sites activated on its licenses"
 msgstr "在其许可证上激活的站点"
 
@@ -13526,7 +13743,7 @@ msgstr "允许的站点数"
 msgid "Sites per license"
 msgstr "每个许可证的站点数"
 
-#: templates/admin/contents/repository/view.php:310
+#: templates/admin/contents/repository/view.php:446
 msgid "Size"
 msgstr "大小"
 
@@ -13535,7 +13752,7 @@ msgid "Size:"
 msgstr "大小："
 
 #: src/Email/Templates/Apps/AppPublishedEmail.php:72 src/Email/Templates/Apps/AppPublishedEmail.php:194 templates/admin/contents/license/view.php:472 templates/admin/contents/repository/index.php:181
-#: themes/default/templates/pages/client/app.php:54
+#: themes/default/templates/pages/client/app.php:61
 msgid "Slug"
 msgstr "Slug"
 
@@ -13594,7 +13811,7 @@ msgstr "出错了！"
 msgid "Sorry there is no app matching the provided slug or ID."
 msgstr "抱歉，没有与所提供的 slug 或 ID 匹配的应用。"
 
-#: src/RESTAPI/Handlers/HostedApps.php:765
+#: src/RESTAPI/Handlers/HostedApps.php:846
 msgid "Sorry, a maximum of 1 file is required when updating a {app_type} asset."
 msgstr "抱歉，更新 {app_type} 资源时最多只能上传 1 个文件。"
 
@@ -13690,12 +13907,12 @@ msgid "State"
 msgstr "状态"
 
 #: src/Admin/ContentHandlers/AccessControlPage.php:361 src/Admin/ContentHandlers/AccessControlPage.php:492 src/Admin/ContentHandlers/AccessControlPage.php:631 src/Admin/ContentHandlers/AccessControlPage.php:791
-#: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:477 src/Admin/ContentHandlers/RepositoryPage.php:632 templates/admin/contents/accounts/index.php:237
+#: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:477 src/Admin/ContentHandlers/RepositoryPage.php:638 templates/admin/contents/accounts/index.php:237
 #: templates/admin/contents/accounts/index.php:255 templates/admin/contents/accounts/principals.php:158 templates/admin/contents/accounts/principals.php:234 templates/admin/contents/accounts/principals.php:296
 #: templates/admin/contents/license/index.php:109 templates/admin/contents/license/purchases.php:84 templates/admin/contents/license/view.php:506 templates/admin/contents/options/email/templates.php:101
-#: templates/admin/contents/repository/index.php:103 templates/admin/contents/repository/index.php:182 templates/admin/contents/system/queues.php:151 themes/default/templates/pages/checkout.php:87
-#: themes/default/templates/pages/client/app-license.php:178 themes/default/templates/pages/client/app-licenses.php:42 themes/default/templates/pages/client/app.php:357 themes/default/templates/pages/client/app.php:383
-#: themes/default/templates/pages/client/licenses.php:42 themes/default/templates/pages/client/organizations.php:76
+#: templates/admin/contents/repository/index.php:103 templates/admin/contents/repository/index.php:182 templates/admin/contents/repository/view.php:325 templates/admin/contents/system/queues.php:151
+#: themes/default/templates/pages/checkout.php:87 themes/default/templates/pages/client/app-license.php:178 themes/default/templates/pages/client/app-licenses.php:42 themes/default/templates/pages/client/app.php:469
+#: themes/default/templates/pages/client/app.php:495 themes/default/templates/pages/client/licenses.php:42 themes/default/templates/pages/client/organizations.php:76
 msgid "Status"
 msgstr "状态"
 
@@ -13708,7 +13925,7 @@ msgstr "状态已经是“%s”。"
 msgid "Status refreshed."
 msgstr "状态已刷新。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:97
+#: src/Admin/ContentHandlers/RepositoryPage.php:99
 #, php-format
 msgid "Status: %s"
 msgstr "状态：%s"
@@ -13737,7 +13954,7 @@ msgstr "商店链接"
 msgid "Store theme authors as a name and a profile URL"
 msgstr "以名称和个人资料 URL 的形式存储主题作者"
 
-#: templates/admin/contents/repository/view.php:298
+#: templates/admin/contents/repository/view.php:434
 msgid "Stored in all"
 msgstr "总存储"
 
@@ -13817,6 +14034,10 @@ msgstr "存储定价层级定义。"
 msgid "Stores provider status notifications and manual purchase review history."
 msgstr "存储服务商状态通知和手动购买审核历史。"
 
+#: src/Schema/Definitions/AppReviewsSchema.php:41
+msgid "Stores ratings and reviews of hosted apps, and the owners' replies to them."
+msgstr "存储托管应用的评分和评论以及所有者对它们的回复。"
+
 #: src/Schema/Definitions/AnalyticsLogsSchema.php:40
 msgid "Stores raw analytics events - source of truth for event data."
 msgstr "存储原始分析事件——事件数据的权威来源。"
@@ -13881,13 +14102,17 @@ msgstr "样式"
 msgid "Subject"
 msgstr "主题"
 
-#: src/RESTAPI/Versions/V1.php:981
+#: src/RESTAPI/Versions/V1.php:1024
 msgid "Submit a zip file for the app, keyed in with this argument in a multipart/form-data request. This is required for new applications."
 msgstr "在 multipart/form-data 请求中以此参数为键提交应用的 zip 文件。新应用必须提供。"
 
-#: src/RESTAPI/Versions/V1.php:992
+#: src/RESTAPI/Versions/V1.php:1035
 msgid "Submit an app.json file, keyed in with this argument in a multipart/form-data request. The content of this file will be served in the \"manifest\" property of REST response for the application."
 msgstr "在 multipart/form-data 请求中以此参数为键提交 app.json 文件。该文件的内容将在应用 REST 响应的“manifest”属性中返回。"
+
+#: themes/default/templates/pages/repository/app.php:276
+msgid "Submit review"
+msgstr "提交评价"
 
 #: templates/admin/contents/license/purchase.php:85
 msgid "Subscription"
@@ -13914,7 +14139,7 @@ msgstr "删除成功。"
 msgid "Sunday"
 msgstr "星期日"
 
-#: templates/admin/contents/repository/view.php:484 themes/default/templates/pages/repository/app.php:74
+#: templates/admin/contents/repository/view.php:620 themes/default/templates/pages/repository/app.php:108
 msgid "Support"
 msgstr "支持"
 
@@ -13926,7 +14151,7 @@ msgstr "支持邮箱"
 msgid "Support Report"
 msgstr "支持报告"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:384 templates/admin/contents/repository/edit-generic.php:15 templates/admin/contents/repository/edit-software.php:21
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:397 templates/admin/contents/repository/edit-generic.php:15 templates/admin/contents/repository/edit-software.php:21
 msgid "Support URL"
 msgstr "支持 URL"
 
@@ -14028,7 +14253,7 @@ msgstr "TLS 证书名称"
 msgid "Table prefix"
 msgstr "数据表前缀"
 
-#: themes/default/templates/pages/repository/app.php:143
+#: themes/default/templates/pages/repository/app.php:317
 msgid "Tags"
 msgstr "标签"
 
@@ -14048,7 +14273,7 @@ msgstr "任务通常由 cron 运行（每分钟执行 `schedule run`）。使用
 msgid "Template"
 msgstr "模板"
 
-#: src/SettingsAPI/SettingsController.php:297 src/SettingsAPI/SettingsController.php:350 src/SettingsAPI/SettingsController.php:411
+#: src/SettingsAPI/SettingsController.php:307 src/SettingsAPI/SettingsController.php:360 src/SettingsAPI/SettingsController.php:421
 msgid "Template key is required."
 msgstr "模板键为必填项。"
 
@@ -14076,7 +14301,7 @@ msgstr "期限"
 msgid "Term length"
 msgstr "期限"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:636
+#: src/Admin/ContentHandlers/OptionsPage.php:655
 msgid "Terms URL"
 msgstr "条款 URL"
 
@@ -14130,6 +14355,14 @@ msgstr "感谢您的续订。如有任何问题，请通过 {{support_email}} �
 #: src/Email/Templates/Monetization/PaymentReceivedEmail.php:79 src/Email/Templates/Monetization/PaymentReceivedEmail.php:195
 msgid "Thank you for your payment. We have received it successfully and your account has been updated accordingly."
 msgstr "感谢您的付款。我们已成功收到，您的账户已相应更新。"
+
+#: src/HostedApps/Reviews/ReviewActions.php:87
+msgid "Thank you! Your review is published."
+msgstr "感谢！您的评价已发布。"
+
+#: src/HostedApps/Reviews/ReviewActions.php:86
+msgid "Thank you! Your review is waiting to be approved."
+msgstr "感谢！您的评价正在等待批准。"
 
 #: src/Email/Templates/Purchases/PurchaseRequestReceivedEmail.php:54
 msgid "Thank you. We received your payment receipt. We will check the payment and email your license as soon as it is confirmed."
@@ -14414,11 +14647,11 @@ msgstr "API 密钥已撤销。使用该密钥的应用将无法再登录。"
 msgid "The ID a client activates the license with, together with the license key. Leave empty to generate one."
 msgstr "客户端与许可证密钥一起用于激活许可证的 ID。留空则自动生成。"
 
-#: src/RESTAPI/Versions/V1.php:735
+#: src/RESTAPI/Versions/V1.php:756
 msgid "The ID of the pricing tier sold; one of your tiers (GET licensing/tiers)."
 msgstr "所售定价层级的 ID；必须是您的层级之一（GET licensing/tiers）。"
 
-#: src/RESTAPI/Versions/V1.php:755
+#: src/RESTAPI/Versions/V1.php:776
 msgid "The ID the buyer's sites activate the license with, together with the license key. Generated when empty."
 msgstr "买家站点与许可证密钥一起用于激活许可证的 ID。留空时自动生成。"
 
@@ -14538,7 +14771,7 @@ msgstr "该 URL 必须返回有效的 JSON 响应。服务器必须启用 CORS�
 msgid "The URL needs no secret: every caller gets the same empty answer, and it only ever runs work that is already due."
 msgstr "该 URL 不需要密钥：每个调用者都会得到相同的空响应，并且它只会运行已经到期的工作。"
 
-#: src/RESTAPI/Versions/V1.php:695 src/RESTAPI/Versions/V1.php:720 src/RESTAPI/Versions/V1.php:815
+#: src/RESTAPI/Versions/V1.php:716 src/RESTAPI/Versions/V1.php:741 src/RESTAPI/Versions/V1.php:836
 msgid "The URL of the website where the license is currently activated."
 msgstr "当前激活该许可证的网站 URL。"
 
@@ -14546,23 +14779,23 @@ msgstr "当前激活该许可证的网站 URL。"
 msgid "The URL prefixes of the admin, the client dashboard and the public repository pages."
 msgstr "管理后台、客户控制面板和公开存储库页面的 URL 前缀。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:916
+#: src/Admin/ContentHandlers/OptionsPage.php:959
 msgid "The URL segment that appears before download pages. For example: https://example.com/downloads/"
 msgstr "出现在下载页面之前的 URL 片段。例如：https://example.com/downloads/"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:902
+#: src/Admin/ContentHandlers/OptionsPage.php:945
 msgid "The URL segment that appears before repository pages. For example: https://example.com/repository/"
 msgstr "出现在存储库页面之前的 URL 片段。例如：https://example.com/repository/"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:876
+#: src/Admin/ContentHandlers/OptionsPage.php:919
 msgid "The URL segment that appears before the admin url. For example: https://example.com/smliser-admin/"
 msgstr "出现在管理 URL 之前的 URL 片段。例如：https://example.com/smliser-admin/"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:889
+#: src/Admin/ContentHandlers/OptionsPage.php:932
 msgid "The URL segment that appears before the client dashboard page. For example: https://example.com/dashboard/"
 msgstr "出现在客户仪表盘页面之前的 URL 片段。例如：https://example.com/dashboard/"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:929
+#: src/Admin/ContentHandlers/OptionsPage.php:972
 msgid "The URL segment the appears before authentication pages. For example https://example.com/auth"
 msgstr "出现在身份验证页面之前的 URL 片段。例如 https://example.com/auth"
 
@@ -14602,7 +14835,7 @@ msgstr "此链接对应的账户已不存在。"
 msgid "The account the store signs in with to issue this tier's licenses."
 msgstr "商店登录时使用的账户，用于签发此方案的许可证。"
 
-#: src/Monetization/License.php:1733
+#: src/Monetization/License.php:1771
 msgid "The activation could not be saved."
 msgstr "无法保存激活。"
 
@@ -14679,7 +14912,7 @@ msgstr "该应用现在归您所有。"
 msgid "The app package could not be prepared for delivery."
 msgstr "无法准备应用程序包以供交付。"
 
-#: src/RESTAPI/Versions/V1.php:889
+#: src/RESTAPI/Versions/V1.php:910
 msgid "The app status to list: active, deactivated, suspended or trash. Statuses other than active are for system admins only (403 for anyone else)."
 msgstr "要列出的应用状态：active、deactivated、suspended 或 trash。active 以外的状态仅限系统管理员（其他人返回 403）。"
 
@@ -14737,7 +14970,7 @@ msgstr "应用正在更新。请在更新完成后重试。"
 msgid "The application is running, but some checks need attention."
 msgstr "应用正在运行，但部分检查需要注意。"
 
-#: src/RESTAPI/Versions/V1.php:929
+#: src/RESTAPI/Versions/V1.php:972
 msgid "The application name. Required when uploading new app."
 msgstr "应用名称。上传新应用时必填。"
 
@@ -14745,7 +14978,7 @@ msgstr "应用名称。上传新应用时必填。"
 msgid "The application package (.zip) is required."
 msgstr "应用包（.zip）为必填项。"
 
-#: src/HostedApps/AbstractHostedApp.php:1149
+#: src/HostedApps/AbstractHostedApp.php:1150
 msgid "The application record is locked or has already been removed."
 msgstr "应用记录已被锁定或已被删除。"
 
@@ -14753,7 +14986,7 @@ msgstr "应用记录已被锁定或已被删除。"
 msgid "The application type specified in the request is not supported."
 msgstr "请求中指定的应用类型不受支持。"
 
-#: src/RESTAPI/Versions/V1.php:944
+#: src/RESTAPI/Versions/V1.php:987
 msgid "The application version. For Wordpress plugins and themes, the version will be extracted from the readme.txt and style.css respectively, custom apps should define the app version in the app.json file."
 msgstr "应用版本。WordPress 插件和主题的版本分别从 readme.txt 和 style.css 中提取，自定义应用应在 app.json 文件中定义应用版本。"
 
@@ -14761,7 +14994,7 @@ msgstr "应用版本。WordPress 插件和主题的版本分别从 readme.txt �
 msgid "The apps you host here, for whoever you act for."
 msgstr "您在此托管的应用（按您当前代表的对象）。"
 
-#: src/FileSystem/Repository.php:1180 src/RESTAPI/Handlers/HostedApps.php:687
+#: src/FileSystem/Repository.php:1180 src/RESTAPI/Handlers/HostedApps.php:768
 #, php-format
 msgid "The artifact \"%s\" does not exist."
 msgstr "制品“%s”不存在。"
@@ -14782,7 +15015,7 @@ msgstr "制品文件“%s”不存在。"
 msgid "The artifact file with name \"%s\" cannot be renamed to \"%s\" because it does not exist."
 msgstr "名为“%s”的制品文件不存在，因此无法重命名为“%s”。"
 
-#: src/RESTAPI/Versions/V1.php:1015
+#: src/RESTAPI/Versions/V1.php:1058
 msgid "The artifact file, keyed in with this argument in a multipart/form-data request. Required to upload; without it, PUT only renames the artifact to canonical_filename."
 msgstr "制品文件，在 multipart/form-data 请求中以此参数提交。上传时必填；不提供时，PUT 只会将制品重命名为 canonical_filename。"
 
@@ -14806,7 +15039,7 @@ msgstr "构件已删除。"
 msgid "The artifact is saved under this exact name, extension included (e.g. \"my-app-1.0.0.zip.sha256\"). Leave it empty to use the uploaded file's name. Unsafe characters are sanitized, e.g. \"my artifact.zip\" becomes \"my-artifact.zip\"."
 msgstr "制品将以此确切名称保存，包括扩展名（例如“my-app-1.0.0.zip.sha256”）。留空则使用上传文件的名称。不安全的字符会被清理，例如“my artifact.zip”会变为“my-artifact.zip”。"
 
-#: themes/default/templates/pages/client/app.php:290
+#: themes/default/templates/pages/client/app.php:402
 msgid "The artifact is saved under this exact name, extension included. Leave it empty to use the uploaded file's name."
 msgstr "构件将完全以此名称保存，包括扩展名。留空则使用上传文件的名称。"
 
@@ -14854,7 +15087,7 @@ msgstr "已认证用户无权执行此操作。"
 msgid "The authenticator code is incorrect."
 msgstr "身份验证器验证码不正确。"
 
-#: src/RESTAPI/Versions/V1.php:939
+#: src/RESTAPI/Versions/V1.php:982
 msgid "The author URL."
 msgstr "作者 URL。"
 
@@ -14896,7 +15129,7 @@ msgstr "头像每边必须在 %1$d 到 %2$d 像素之间；此图片为 %3$d × 
 msgid "The backup was deleted."
 msgstr "备份已删除。"
 
-#: src/RESTAPI/Versions/V1.php:1069
+#: src/RESTAPI/Versions/V1.php:1112
 msgid "The base64 encoded download token issued during license activation or the last reauthentication token."
 msgstr "许可证激活时签发的 base64 编码下载令牌，或最近一次的重新认证令牌。"
 
@@ -14916,11 +15149,11 @@ msgstr "无法使用二进制文件缓存（%s）。仍在使用内存缓存：�
 msgid "The binary file cache will be used: tokens and brute-force counters persist between requests."
 msgstr "将使用二进制文件缓存：令牌和暴力破解计数器会在请求之间保留。"
 
-#: src/RESTAPI/Versions/V1.php:745
+#: src/RESTAPI/Versions/V1.php:766
 msgid "The buyer's email address; the license is delivered to it."
 msgstr "买家的邮箱地址；许可证将发送到该地址。"
 
-#: src/RESTAPI/Versions/V1.php:750
+#: src/RESTAPI/Versions/V1.php:771
 msgid "The buyer's name."
 msgstr "买家的姓名。"
 
@@ -15104,11 +15337,11 @@ msgstr "域名“%s”已卸载"
 msgid "The domain provided does not exist in this license."
 msgstr "此许可证中不存在所提供的域名。"
 
-#: src/RESTAPI/Versions/V1.php:670
+#: src/RESTAPI/Versions/V1.php:691
 msgid "The domain to associate associate the license activation record with."
 msgstr "与许可证激活记录关联的域名。"
 
-#: src/RESTAPI/Versions/V1.php:1059
+#: src/RESTAPI/Versions/V1.php:1102
 msgid "The domain where the plugin is installed."
 msgstr "安装插件的域名。"
 
@@ -15363,7 +15596,7 @@ msgid "The favicon image could not be read. Please upload a valid PNG or ICO fil
 msgstr "无法读取网站图标图片。请上传有效的 PNG 或 ICO 文件。"
 
 #. translators: %d: largest file size, in kilobytes.
-#: src/Admin/ContentHandlers/OptionsPage.php:742 src/Core/SiteFavicon.php:117
+#: src/Admin/ContentHandlers/OptionsPage.php:761 src/Core/SiteFavicon.php:117
 #, php-format
 msgid "The favicon must be %d KB or smaller."
 msgstr "网站图标大小不能超过 %d KB。"
@@ -15380,7 +15613,7 @@ msgstr "网站图标必须是 %s 文件。"
 msgid "The favicon must be between %1$d and %2$d pixels per side; this image is %3$d × %4$d pixels."
 msgstr "网站图标每边必须在 %1$d 到 %2$d 像素之间；此图片为 %3$d × %4$d 像素。"
 
-#: src/RESTAPI/Versions/V1.php:780
+#: src/RESTAPI/Versions/V1.php:801
 msgid "The features the license includes; a list or a comma-separated string."
 msgstr "许可证包含的功能；列表或逗号分隔的字符串。"
 
@@ -15430,7 +15663,7 @@ msgstr "以下字段为必填项：%s。"
 msgid "The form expired. Please try again."
 msgstr "表单已过期，请重试。"
 
-#: src/RESTAPI/Versions/V1.php:934
+#: src/RESTAPI/Versions/V1.php:977
 msgid "The full name of the application author."
 msgstr "应用作者的全名。"
 
@@ -15482,7 +15715,7 @@ msgid "The language \"%1$s\" is not installed. Use one of: %2$s."
 msgstr "未安装语言“%1$s”。请使用以下之一：%2$s。"
 
 #. translators: %s: a locale code such as fr_FR.
-#: src/SettingsAPI/SettingsController.php:502
+#: src/SettingsAPI/SettingsController.php:512
 #, php-format
 msgid "The language \"%s\" is not installed."
 msgstr "未安装语言“%s”。"
@@ -15536,7 +15769,7 @@ msgstr "无法保存许可证。"
 msgid "The license delivery email does not match this purchase."
 msgstr "许可证接收邮箱与此购买记录不匹配。"
 
-#: src/Background/Jobs/Monetization/SendSaleLicenseEmailJob.php:38 src/Monetization/License.php:1697 src/Monetization/License.php:1710 src/Monetization/LicensingService.php:152
+#: src/Background/Jobs/Monetization/SendSaleLicenseEmailJob.php:38 src/Monetization/License.php:1735 src/Monetization/License.php:1748 src/Monetization/LicensingService.php:152
 #: src/Monetization/LicensingService.php:177 src/Monetization/LicensingService.php:200 src/Monetization/LicensingService.php:249 src/Monetization/LicensingService.php:292
 #: src/Monetization/Sales/SalesService.php:1144
 msgid "The license does not exist."
@@ -15557,7 +15790,7 @@ msgstr "许可证持有人已停用此许可证。只有在您重新激活后它
 msgid "The license is active on this domain, but a download token could not be issued. Activate again to get one."
 msgstr "许可证在此域名上已激活，但无法签发下载令牌。请重新激活以获取令牌。"
 
-#: src/Monetization/License.php:1717
+#: src/Monetization/License.php:1755
 #, php-format
 msgid "The license is already activated on %s."
 msgstr "许可证已在 %s 上激活。"
@@ -15625,27 +15858,27 @@ msgstr "许可证已暂停。在您取消暂停之前，它无法验证，也无
 msgid "The license is unsuspended."
 msgstr "许可证已取消暂停。"
 
-#: src/RESTAPI/Versions/V1.php:1034
+#: src/RESTAPI/Versions/V1.php:1077
 msgid "The license key issued for the app. Send it in the request body, never in the URL."
 msgstr "为该应用签发的许可证密钥。请在请求正文中发送，切勿放在 URL 中。"
 
-#: src/RESTAPI/Versions/V1.php:665
+#: src/RESTAPI/Versions/V1.php:686
 msgid "The license key to activate"
 msgstr "要激活的许可证密钥"
 
-#: src/RESTAPI/Versions/V1.php:685
+#: src/RESTAPI/Versions/V1.php:706
 msgid "The license key to deactivate."
 msgstr "要停用的许可证密钥。"
 
-#: src/RESTAPI/Versions/V1.php:1064
+#: src/RESTAPI/Versions/V1.php:1107
 msgid "The license key to reauthenticate."
 msgstr "要重新认证的许可证密钥。"
 
-#: src/RESTAPI/Versions/V1.php:710
+#: src/RESTAPI/Versions/V1.php:731
 msgid "The license key to uninstall."
 msgstr "要卸载的许可证密钥。"
 
-#: src/RESTAPI/Versions/V1.php:805
+#: src/RESTAPI/Versions/V1.php:826
 msgid "The license key to validate."
 msgstr "要验证的许可证密钥。"
 
@@ -15653,7 +15886,7 @@ msgstr "要验证的许可证密钥。"
 msgid "The license or subscription for this request has been suspended."
 msgstr "此请求的许可证或订阅已被暂停。"
 
-#: src/RESTAPI/Versions/V1.php:790
+#: src/RESTAPI/Versions/V1.php:811
 msgid "The license status; empty to calculate it from its dates. \"revoked\" needs the monetization.license.revoke capability."
 msgstr "许可证状态；留空则根据其日期计算。“revoked”需要 monetization.license.revoke 权限。"
 
@@ -15688,7 +15921,7 @@ msgid "The logo image could not be read. Please upload a valid PNG or JPEG file.
 msgstr "无法读取徽标图片。请上传有效的 PNG 或 JPEG 文件。"
 
 #. translators: %d: largest file size, in kilobytes.
-#: src/Admin/ContentHandlers/OptionsPage.php:775 src/Core/SiteLogo.php:106
+#: src/Admin/ContentHandlers/OptionsPage.php:794 src/Core/SiteLogo.php:106
 #, php-format
 msgid "The logo must be %d KB or smaller."
 msgstr "徽标大小不能超过 %d KB。"
@@ -15852,7 +16085,7 @@ msgstr "模块版本并非来自 release()。"
 msgid "The name can be at most %d characters long."
 msgstr "名称最多 %d 个字符。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:560
+#: src/Admin/ContentHandlers/RepositoryPage.php:566
 msgid "The name of the application"
 msgstr "应用名称"
 
@@ -15914,7 +16147,7 @@ msgstr "新版本需要以下 PHP 扩展：%s。"
 msgid "The note could not be saved. Please try again."
 msgstr "无法保存备注，请重试。"
 
-#: src/RESTAPI/Versions/V1.php:775
+#: src/RESTAPI/Versions/V1.php:796
 msgid "The number of domains the license can be activated on; -1 for unlimited."
 msgstr "许可证可激活的域名数量；-1 表示不限。"
 
@@ -16045,7 +16278,7 @@ msgstr "软件包版本为 %s，比已安装的 %s 旧。不支持降级。"
 msgid "The package of %s \"%s\" could not be renamed to \"%s.zip\"."
 msgstr "无法将%s“%s”的软件包重命名为“%s.zip”。"
 
-#: src/HostedApps/AbstractHostedApp.php:1495
+#: src/HostedApps/AbstractHostedApp.php:1499
 #, php-format
 msgid "The package of this %s is not stored on this server."
 msgstr "此%s的软件包未存储在此服务器上。"
@@ -16226,7 +16459,7 @@ msgstr "无法启动程序“%s”。"
 msgid "The provided API key or token is incorrect or expired."
 msgstr "提供的 API 密钥或令牌不正确或已过期。"
 
-#: src/FileSystem/DownloadsApi/FileRequestController.php:577
+#: src/FileSystem/DownloadsApi/FileRequestController.php:553
 msgid "The provided URL is not valid."
 msgstr "提供的 URL 无效。"
 
@@ -16413,6 +16646,10 @@ msgstr "此转让的接收方已不存在。"
 msgid "The redirects did not end at a page. Check for a redirect loop between the web server and the application URL."
 msgstr "重定向未落到某个页面。请检查 Web 服务器与应用 URL 之间是否存在重定向循环。"
 
+#: src/ClientDashboard/ActionHandlers/ReviewActions.php:76
+msgid "The reply could not be saved. Please try again."
+msgstr "无法保存回复。请重试。"
+
 #: assets/js/admin/support-report.js:64
 msgid "The report could not be built."
 msgstr "无法生成报告。"
@@ -16450,7 +16687,7 @@ msgstr "请求失败，请重试。"
 msgid "The request format or parameters provided are improperly structured."
 msgstr "请求格式或参数结构不正确。"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1338
+#: src/Environments/Application/Web/HttpDispatcher.php:1365
 msgid "The request method is not allowed on this server."
 msgstr "此服务器不允许该请求方法。"
 
@@ -16482,9 +16719,13 @@ msgstr "请求被拒绝。"
 msgid "The requested API endpoint does not exist."
 msgstr "请求的 API 端点不存在。"
 
-#: src/RESTAPI/Handlers/HostedApps.php:265 src/RESTAPI/Handlers/HostedApps.php:313
+#: src/RESTAPI/Handlers/HostedApps.php:268 src/RESTAPI/Handlers/HostedApps.php:316
 msgid "The requested app could not be found"
 msgstr "找不到请求的应用"
+
+#: src/RESTAPI/Handlers/HostedApps.php:359
+msgid "The requested app could not be found."
+msgstr "找不到所请求的应用。"
 
 #: src/Exceptions/FileRequestException.php:140
 msgid "The requested application (slug or ID) was not found in the repository."
@@ -16506,7 +16747,7 @@ msgstr "请求的扩展尚未安装。"
 msgid "The requested range cannot be satisfied."
 msgstr "无法满足请求的范围。"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1339 themes/default/templates/pages/errors/404.php:16
+#: src/Environments/Application/Web/HttpDispatcher.php:1366 themes/default/templates/pages/errors/404.php:16
 msgid "The requested resource could not be found."
 msgstr "找不到请求的资源。"
 
@@ -16531,6 +16772,26 @@ msgstr "资源所有者不存在。"
 #: src/Security/RequestController.php:404
 msgid "The resource owner for this service account was not found."
 msgstr "找不到此服务账户的资源所有者。"
+
+#: src/Admin/ActionHandlers/ReviewModeration.php:93 src/ClientDashboard/ActionHandlers/ReviewActions.php:109
+msgid "The review could not be deleted. Please try again."
+msgstr "无法删除评价。请重试。"
+
+#: src/Admin/ActionHandlers/ReviewModeration.php:133
+msgid "The review could not be updated. Please try again."
+msgstr "无法更新评价。请重试。"
+
+#: src/Admin/ActionHandlers/ReviewModeration.php:60
+msgid "The review is approved and published."
+msgstr "评价已批准并发布。"
+
+#: src/Admin/ActionHandlers/ReviewModeration.php:98 src/ClientDashboard/ActionHandlers/ReviewActions.php:112
+msgid "The review is deleted."
+msgstr "评价已删除。"
+
+#: src/Admin/ActionHandlers/ReviewModeration.php:70
+msgid "The review is rejected."
+msgstr "评价已被拒绝。"
 
 #: src/Security/Organizations/OrganizationService.php:233
 msgid "The role could not be changed. Please try again."
@@ -16560,7 +16821,7 @@ msgstr "调度器会运行计划任务，但没有队列工作进程处理已分
 msgid "The script lists the commands installed now. Generate it again after adding commands or extensions."
 msgstr "该脚本列出当前已安装的命令。添加命令或扩展后请重新生成。"
 
-#: src/RESTAPI/Versions/V1.php:856
+#: src/RESTAPI/Versions/V1.php:877
 msgid "The search term"
 msgstr "搜索词"
 
@@ -16628,12 +16889,12 @@ msgstr "服务器响应时间过长。"
 msgid "The server was started but could not be recorded in %s, so it was stopped again."
 msgstr "服务器已启动，但无法记录到 %s 中，因此已再次停止。"
 
-#: src/RESTAPI/Versions/V1.php:690 src/RESTAPI/Versions/V1.php:715 src/RESTAPI/Versions/V1.php:810 src/RESTAPI/Versions/V1.php:1039
-#: src/RESTAPI/Versions/V1.php:1074
+#: src/RESTAPI/Versions/V1.php:711 src/RESTAPI/Versions/V1.php:736 src/RESTAPI/Versions/V1.php:831 src/RESTAPI/Versions/V1.php:1082
+#: src/RESTAPI/Versions/V1.php:1117
 msgid "The service ID associated with the license."
 msgstr "与许可证关联的服务 ID。"
 
-#: src/RESTAPI/Versions/V1.php:660
+#: src/RESTAPI/Versions/V1.php:681
 msgid "The service id associated with the license key"
 msgstr "与许可证密钥关联的服务 ID"
 
@@ -17049,7 +17310,7 @@ msgid "The upload is incomplete or damaged. Upload the release again (FTP client
 msgstr "上传不完整或已损坏。请重新上传该版本（FTP 客户端应使用二进制模式）。"
 
 #. translators: %s: size limit, e.g. 8 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1229
+#: src/Environments/Application/Web/HttpDispatcher.php:1256
 #, php-format
 msgid "The upload is too large: this server accepts up to %s per request. Upload a smaller file, or ask the site's administrators to raise the limit (post_max_size)."
 msgstr "上传内容过大：此服务器每个请求最多接受 %s。请上传更小的文件，或请网站管理员提高限制（post_max_size）。"
@@ -17103,7 +17364,7 @@ msgstr "验证码无效或已过期。"
 msgid "The version of \"%s\" changes only with a new package. Upload the ZIP of version %s to change it from %s."
 msgstr "“%s”的版本只会随新软件包而改变。请上传版本 %s 的 ZIP 以将其从 %s 更改。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:694 themes/default/templates/pages/client/app-new.php:39
+#: src/Admin/ContentHandlers/RepositoryPage.php:700 themes/default/templates/pages/client/app-new.php:39
 msgid "The version of the package you are uploading, e.g. 1.0.0. Later versions come with new packages."
 msgstr "要上传的软件包的版本，例如 1.0.0。之后的版本随新软件包发布。"
 
@@ -17253,11 +17514,11 @@ msgstr "这些记录会在 %d 天后自动清除"
 msgid "They get an email with a link to join, valid for 48 hours. Someone without an account can create one from the link."
 msgstr "他们会收到一封包含加入链接的邮件，有效期 48 小时。没有账户的人可以通过该链接创建账户。"
 
-#: themes/default/templates/pages/client/app.php:344
+#: themes/default/templates/pages/client/app.php:456
 msgid "They must already have an account or organization here."
 msgstr "对方必须已在此拥有账户或组织。"
 
-#: src/HostedApps/AbstractHostedApp.php:1485
+#: src/HostedApps/AbstractHostedApp.php:1489
 #, php-format
 msgid "This %s has no package."
 msgstr "此%s没有软件包。"
@@ -17302,16 +17563,16 @@ msgstr "此应用已有待处理的转让。请先取消，再将应用提供给
 msgid "This app does not exist in the repository <a href=\"%s\">Back</a>"
 msgstr "存储库中不存在此应用 <a href=\"%s\">返回</a>"
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:134 src/ClientDashboard/ContentHandlers/AppsPage.php:307
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:134 src/ClientDashboard/ContentHandlers/AppsPage.php:320
 msgid "This app does not exist, or it belongs to someone else. Switch to its owner to manage it."
 msgstr "此应用不存在，或属于其他人。请切换到其所有者以管理它。"
 
 #: src/ClientDashboard/ActionHandlers/AppActions.php:403 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/ClientDashboard/ActionHandlers/MonetizationActions.php:219 src/HostedApps/HostingController.php:1008
-#: src/HostedApps/HostingController.php:1105 src/HostedApps/Transfers/AppTransferService.php:579 src/Monetization/Controller.php:136
+#: src/HostedApps/HostingController.php:1105 src/HostedApps/Reviews/ReviewActions.php:59 src/HostedApps/Transfers/AppTransferService.php:579 src/Monetization/Controller.php:136
 msgid "This app does not exist."
 msgstr "此应用不存在。"
 
-#: themes/default/templates/pages/repository/app.php:110
+#: themes/default/templates/pages/repository/app.php:144
 msgid "This app has no description yet."
 msgstr "此应用尚无描述。"
 
@@ -17323,7 +17584,7 @@ msgstr "此应用暂无可下载的文件。"
 msgid "This app has no such pricing tier."
 msgstr "此应用没有该定价层级。"
 
-#: themes/default/templates/pages/client/app.php:100
+#: themes/default/templates/pages/client/app.php:107
 msgid "This app is in the trash. It is deleted for good after a while, unless you restore it."
 msgstr "此应用在回收站中。除非您恢复它，否则一段时间后将被永久删除。"
 
@@ -17335,7 +17596,7 @@ msgstr "此应用在回收站中，请先恢复再转让。"
 msgid "This app is not for sale: buyers cannot open its checkout pages. Turn on \"For sale\" when its tiers are ready."
 msgstr "此应用未在售：买家无法打开其结账页面。方案准备好后请开启“在售”。"
 
-#: themes/default/templates/pages/client/app.php:98
+#: themes/default/templates/pages/client/app.php:105
 msgid "This app is suspended by the site's administrators, so it is not offered. Contact them to have the suspension lifted."
 msgstr "此应用已被站点管理员暂停，因此不对外提供。请联系他们解除暂停。"
 
@@ -17423,7 +17684,7 @@ msgstr "此文件太大，无法预览。请下载查看。"
 msgid "This file type is not shown here. Download it to open it."
 msgstr "此处不显示该文件类型。请下载后打开。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:136
+#: src/Admin/ContentHandlers/RepositoryPage.php:138
 msgid "This hosted app type is not registered."
 msgstr "此托管应用类型未注册。"
 
@@ -17706,6 +17967,10 @@ msgstr "此请求并非来自此站点。"
 msgid "This resource does not exist."
 msgstr "此资源不存在。"
 
+#: src/Admin/ActionHandlers/ReviewModeration.php:188 src/ClientDashboard/ActionHandlers/ReviewActions.php:151
+msgid "This review does not exist."
+msgstr "此评价不存在。"
+
 #. translators: %s: comma-separated list of databases, each with its PHP extension.
 #: src/Environments/Application/Installation/AppInstaller.php:373
 #, php-format
@@ -17866,6 +18131,10 @@ msgstr "等待 SMTP 服务器响应超时。"
 msgid "Timezone"
 msgstr "时区"
 
+#: themes/default/templates/pages/repository/app.php:254
+msgid "Title"
+msgstr "标题"
+
 #: src/Email/Templates/Apps/AppTransferEmail.php:132 templates/admin/contents/license/logs.php:204 themes/default/templates/pages/client/transfers.php:55 themes/default/templates/pages/client/transfers.php:110
 msgid "To"
 msgstr "接收方"
@@ -17902,11 +18171,11 @@ msgstr "如需续订许可证或有任何问题，请通过 {{support_email}} �
 msgid "To stop it, cancel the subscription with the payment provider."
 msgstr "如需停止，请在付款服务商处取消订阅。"
 
-#: templates/admin/contents/repository/view.php:226
+#: templates/admin/contents/repository/view.php:241
 msgid "Today"
 msgstr "今天"
 
-#: src/Analytics/AppStatsSummary.php:126
+#: src/Analytics/AppStatsSummary.php:131
 msgid "Today's Downloads"
 msgstr "今日下载"
 
@@ -17995,11 +18264,11 @@ msgstr "%s总计"
 msgid "Total Accesses"
 msgstr "总访问量"
 
-#: src/Analytics/AppStatsSummary.php:169
+#: src/Analytics/AppStatsSummary.php:174
 msgid "Total Client Access"
 msgstr "客户端总访问量"
 
-#: src/Analytics/AppStatsSummary.php:117 templates/admin/contents/index.php:315
+#: src/Analytics/AppStatsSummary.php:122 templates/admin/contents/index.php:315
 msgid "Total Downloads"
 msgstr "总下载量"
 
@@ -18007,11 +18276,11 @@ msgstr "总下载量"
 msgid "Total Requests"
 msgstr "总请求数"
 
-#: templates/admin/contents/repository/view.php:163
+#: templates/admin/contents/repository/view.php:178
 msgid "Total downloads"
 msgstr "总下载量"
 
-#: templates/admin/contents/repository/view.php:206
+#: templates/admin/contents/repository/view.php:221
 msgid "Traffic"
 msgstr "流量"
 
@@ -18023,7 +18292,7 @@ msgstr "交易 ID"
 msgid "Transfer hosted applications to another owner"
 msgstr "将托管应用转让给其他所有者"
 
-#: themes/default/templates/pages/client/app.php:335
+#: themes/default/templates/pages/client/app.php:447
 msgid "Transfer to"
 msgstr "转让给"
 
@@ -18087,7 +18356,7 @@ msgstr "开启维护模式"
 msgid "Turn on"
 msgstr "开启"
 
-#: templates/admin/contents/repository/view.php:379 themes/default/templates/pages/client/app.php:121
+#: templates/admin/contents/repository/view.php:515 themes/default/templates/pages/client/app.php:233
 msgid "Turn on JavaScript to check this app's files."
 msgstr "启用 JavaScript 以检查此应用的文件。"
 
@@ -18128,7 +18397,7 @@ msgstr "您账户的 %s 双重身份验证已开启。"
 #: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:148 src/Email/Templates/Apps/AppPublishedEmail.php:70 src/Email/Templates/Apps/AppPublishedEmail.php:192 src/Email/Templates/Apps/AppStatusChangedEmail.php:89
 #: src/Email/Templates/Apps/AppStatusChangedEmail.php:199 src/Email/Templates/Apps/AppTransferEmail.php:130 src/Email/Templates/Apps/AppUpdatedEmail.php:74 src/Email/Templates/Apps/AppUpdatedEmail.php:195
 #: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:78 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:184 templates/admin/contents/accounts/principals.php:232 templates/admin/contents/accounts/principals.php:292
-#: templates/admin/contents/license/view.php:468 themes/default/templates/pages/client/app-new.php:22 themes/default/templates/pages/repository/app.php:116 assets/js/admin/json-editor.js:926
+#: templates/admin/contents/license/view.php:468 themes/default/templates/pages/client/app-new.php:22 themes/default/templates/pages/repository/app.php:290 assets/js/admin/json-editor.js:926
 msgid "Type"
 msgstr "类型"
 
@@ -18199,7 +18468,7 @@ msgstr "无法删除许可证"
 msgid "Unable to delete the provided entity from the database."
 msgstr "无法从数据库中删除所提供的实体。"
 
-#: src/Monetization/License.php:1999
+#: src/Monetization/License.php:2037
 msgid "Unable to generate a unique license key after multiple attempts."
 msgstr "多次尝试后仍无法生成唯一的许可证密钥。"
 
@@ -18228,7 +18497,7 @@ msgid "Unable to remove member"
 msgstr "无法移除成员"
 
 #: src/HostedApps/HostingController.php:540 src/HostedApps/HostingController.php:627 src/HostedApps/HostingController.php:688 src/HostedApps/HostingController.php:829
-#: src/HostedApps/HostingController.php:929 src/RESTAPI/Handlers/HostedApps.php:669
+#: src/HostedApps/HostingController.php:929 src/RESTAPI/Handlers/HostedApps.php:750
 msgid "Unable to resolve repository class."
 msgstr "无法解析存储库类。"
 
@@ -18348,7 +18617,7 @@ msgstr "测试运行时缓存时出现意外错误 — %s"
 msgid "Unfinished Update"
 msgstr "未完成的更新"
 
-#: src/Security/Permission/Capability.php:59
+#: src/Security/Permission/Capability.php:60
 msgid "Uninstall domain from license"
 msgstr "从许可证中卸载域名"
 
@@ -18397,7 +18666,7 @@ msgstr "未知的 SendGrid API 错误。"
 msgid "Unknown app"
 msgstr "未知应用"
 
-#: src/RESTAPI/Handlers/HostedApps.php:125
+#: src/RESTAPI/Handlers/HostedApps.php:128
 #, php-format
 msgid "Unknown app type \"%s\". Registered app types: %s."
 msgstr "未知的应用类型“%s”。已注册的应用类型：%s。"
@@ -18557,7 +18826,7 @@ msgstr "更新服务器连接"
 msgid "Update Themes and Extensions"
 msgstr "更新主题和扩展"
 
-#: src/Security/Permission/Capability.php:46
+#: src/Security/Permission/Capability.php:47
 msgid "Update app monetization"
 msgstr "修改应用变现"
 
@@ -18577,23 +18846,23 @@ msgstr "修改托管应用详情"
 msgid "Update in progress"
 msgstr "正在更新"
 
-#: src/Security/Permission/Capability.php:54
+#: src/Security/Permission/Capability.php:55
 msgid "Update licenses"
 msgstr "修改许可证"
 
-#: src/Security/Permission/Capability.php:50
+#: src/Security/Permission/Capability.php:51
 msgid "Update monetization pricing tiers"
 msgstr "修改定价层级"
 
-#: src/Security/Permission/Capability.php:113
+#: src/Security/Permission/Capability.php:114
 msgid "Update organization members"
 msgstr "修改组织成员"
 
-#: src/Security/Permission/Capability.php:109
+#: src/Security/Permission/Capability.php:110
 msgid "Update organizations"
 msgstr "修改组织"
 
-#: src/Security/Permission/Capability.php:104
+#: src/Security/Permission/Capability.php:105
 msgid "Update owners"
 msgstr "修改所有者"
 
@@ -18601,11 +18870,15 @@ msgstr "修改所有者"
 msgid "Update queued"
 msgstr "更新已排队"
 
-#: src/Security/Permission/Capability.php:128
+#: themes/default/templates/pages/repository/app.php:276
+msgid "Update review"
+msgstr "更新评价"
+
+#: src/Security/Permission/Capability.php:129
 msgid "Update roles"
 msgstr "修改角色"
 
-#: src/Security/Permission/Capability.php:123
+#: src/Security/Permission/Capability.php:124
 msgid "Update service accounts"
 msgstr "修改服务账户"
 
@@ -18618,11 +18891,15 @@ msgstr "更新此消息"
 msgid "Update to %s"
 msgstr "更新到 %s"
 
-#: src/Security/Permission/Capability.php:117
+#: src/Security/Permission/Capability.php:118
 msgid "Update users"
 msgstr "修改用户"
 
-#: themes/default/templates/pages/client/app.php:66 themes/default/templates/pages/repository/app.php:122
+#: themes/default/templates/pages/repository/app.php:234
+msgid "Update your review"
+msgstr "更新您的评价"
+
+#: themes/default/templates/pages/client/app.php:73 themes/default/templates/pages/repository/app.php:296
 msgid "Updated"
 msgstr "已更新"
 
@@ -18684,7 +18961,7 @@ msgstr "上传（未签名，受信任）"
 msgid "Upload Failed"
 msgstr "上传失败"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:733
+#: src/Admin/ContentHandlers/OptionsPage.php:752
 msgid "Upload Favicon"
 msgstr "上传网站图标"
 
@@ -18692,20 +18969,20 @@ msgstr "上传网站图标"
 msgid "Upload Image"
 msgstr "上传图片"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:766
+#: src/Admin/ContentHandlers/OptionsPage.php:785
 msgid "Upload Logo"
 msgstr "上传徽标"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:430 templates/admin/contents/repository/index.php:47
+#: src/Admin/ContentHandlers/RepositoryPage.php:436 templates/admin/contents/repository/index.php:47
 msgid "Upload New"
 msgstr "上传新的"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:143
+#: src/Admin/ContentHandlers/RepositoryPage.php:145
 #, php-format
 msgid "Upload New %s"
 msgstr "上传新的%s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:429 templates/admin/contents/repository/index.php:46
+#: src/Admin/ContentHandlers/RepositoryPage.php:435 templates/admin/contents/repository/index.php:46
 msgid "Upload New Application"
 msgstr "上传新应用"
 
@@ -18713,7 +18990,7 @@ msgstr "上传新应用"
 msgid "Upload a Hosted App"
 msgstr "上传托管应用"
 
-#: themes/default/templates/pages/client/app.php:128
+#: themes/default/templates/pages/client/app.php:240
 msgid "Upload a new zip file to publish a new version; its version and requirements are read from the package."
 msgstr "上传新的 zip 文件以发布新版本；其版本和要求会从软件包中读取。"
 
@@ -18725,7 +19002,7 @@ msgstr "上传插件、主题或软件包以在此托管。"
 msgid "Upload a theme"
 msgstr "上传主题"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:115 themes/default/templates/pages/client/apps.php:29
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:120 themes/default/templates/pages/client/apps.php:29
 msgid "Upload an app"
 msgstr "上传应用"
 
@@ -18746,7 +19023,7 @@ msgid "Upload and install"
 msgstr "上传并安装"
 
 #. translators: %s: app type in the plural, e.g. "Desktop Apps".
-#: src/Admin/ContentHandlers/RepositoryPage.php:525
+#: src/Admin/ContentHandlers/RepositoryPage.php:531
 #, php-format
 msgid "Upload and manage %s."
 msgstr "上传并管理%s。"
@@ -18820,7 +19097,7 @@ msgstr "上传未成功。"
 msgid "Upload your payment receipt."
 msgstr "上传您的付款凭证。"
 
-#: templates/admin/contents/repository/view.php:311 themes/default/templates/pages/client/app.php:62
+#: templates/admin/contents/repository/view.php:447 themes/default/templates/pages/client/app.php:69
 msgid "Uploaded"
 msgstr "已上传"
 
@@ -18859,7 +19136,7 @@ msgstr "上传了版本 %1$s（之前为 %2$s）。"
 msgid "Uptime"
 msgstr "运行时间"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:575
+#: src/Admin/ContentHandlers/RepositoryPage.php:581
 #, php-format
 msgid "Use %s file to edit %s version"
 msgstr "使用 %s 文件编辑 %s 版本"
@@ -18870,7 +19147,7 @@ msgstr "使用 %s 文件编辑 %s 版本"
 msgid "Use %s placeholders for dynamic values."
 msgstr "使用 %s 占位符表示动态值。"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:734
+#: src/Admin/ContentHandlers/OptionsPage.php:753
 msgid "Use Default Favicon"
 msgstr "使用默认网站图标"
 
@@ -18912,15 +19189,15 @@ msgstr "使用插件的 readme.txt 文件编辑插件所需的 PHP 版本。"
 msgid "Use plugin the readme.txt file to edit the WordPress version this plugin has been tested up to."
 msgstr "使用插件的 readme.txt 文件编辑此插件已测试到的 WordPress 版本。"
 
-#: src/Security/Permission/Capability.php:96
+#: src/Security/Permission/Capability.php:97
 msgid "Use the admin Accounts area"
 msgstr "使用管理后台的账户区域"
 
-#: src/Security/Permission/Capability.php:95
+#: src/Security/Permission/Capability.php:96
 msgid "Use the admin Licenses area"
 msgstr "使用管理后台的许可证区域"
 
-#: src/Security/Permission/Capability.php:94
+#: src/Security/Permission/Capability.php:95
 msgid "Use the admin Repository area"
 msgstr "使用管理后台的存储库区域"
 
@@ -19113,8 +19390,8 @@ msgstr "请验证您的邮箱地址，%s。验证后，使用该邮箱购买的�
 msgid "Verify your sign-in"
 msgstr "验证您的登录"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:574 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/license/view.php:477
-#: templates/admin/contents/repository/index.php:180 themes/default/templates/pages/client/app-new.php:37 themes/default/templates/pages/client/app.php:58 themes/default/templates/pages/repository/app.php:119
+#: src/Admin/ContentHandlers/RepositoryPage.php:580 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/license/view.php:477
+#: templates/admin/contents/repository/index.php:180 themes/default/templates/pages/client/app-new.php:37 themes/default/templates/pages/client/app.php:65 themes/default/templates/pages/repository/app.php:293
 msgid "Version"
 msgstr "版本"
 
@@ -19139,7 +19416,7 @@ msgid "Version %1$s is downloaded from %2$s, verified and ready to install."
 msgstr "版本 %1$s 已从 %2$s 下载并验证，可以安装。"
 
 #. translators: 1: version sent, 2: current version
-#: src/RESTAPI/Handlers/HostedApps.php:400
+#: src/RESTAPI/Handlers/HostedApps.php:481
 #, php-format
 msgid "Version %1$s is older than the current version %2$s. Send force=true to replace it anyway."
 msgstr "版本 %1$s 早于当前版本 %2$s。发送 force=true 可强制替换。"
@@ -19236,7 +19513,7 @@ msgstr "版本 {{new_version}} 是安全版本。请尽快安装。"
 msgid "Version {{new_version}} of {{product_name}} is available."
 msgstr "{{product_name}} 的版本 {{new_version}} 已可用。"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:761 templates/admin/contents/system/queues.php:198 templates/admin/contents/system/queues.php:226 themes/default/templates/pages/client/overview.php:54
+#: src/Admin/ContentHandlers/RepositoryPage.php:767 templates/admin/contents/system/queues.php:198 templates/admin/contents/system/queues.php:226 themes/default/templates/pages/client/overview.php:54
 #: assets/js/admin/repository-browser.js:726
 msgid "View"
 msgstr "查看"
@@ -19250,8 +19527,8 @@ msgstr "查看 %s 原图"
 msgid "View Activity Logs"
 msgstr "查看活动日志"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:192 src/Admin/ContentHandlers/RepositoryPage.php:193 src/Admin/ContentHandlers/RepositoryPage.php:246 src/Admin/ContentHandlers/RepositoryPage.php:247
-#: src/Admin/ContentHandlers/RepositoryPage.php:760 src/Admin/ContentHandlers/RepositoryPage.php:838
+#: src/Admin/ContentHandlers/RepositoryPage.php:194 src/Admin/ContentHandlers/RepositoryPage.php:195 src/Admin/ContentHandlers/RepositoryPage.php:248 src/Admin/ContentHandlers/RepositoryPage.php:249
+#: src/Admin/ContentHandlers/RepositoryPage.php:766 src/Admin/ContentHandlers/RepositoryPage.php:844
 msgid "View App"
 msgstr "查看应用"
 
@@ -19274,7 +19551,7 @@ msgid "View all %s entry"
 msgid_plural "View all %s entries"
 msgstr[0] "查看全部 %s 条记录"
 
-#: src/Security/Permission/Capability.php:74
+#: src/Security/Permission/Capability.php:75
 msgid "View analytics data"
 msgstr "查看分析数据"
 
@@ -19298,11 +19575,11 @@ msgstr "查看市场详情"
 msgid "View on the marketplace"
 msgstr "在市场中查看"
 
-#: src/Security/Permission/Capability.php:111
+#: src/Security/Permission/Capability.php:112
 msgid "View organizations"
 msgstr "查看组织"
 
-#: src/Security/Permission/Capability.php:106
+#: src/Security/Permission/Capability.php:107
 msgid "View owners"
 msgstr "查看所有者"
 
@@ -19310,7 +19587,7 @@ msgstr "查看所有者"
 msgid "View receipt"
 msgstr "查看凭证"
 
-#: src/Security/Permission/Capability.php:66
+#: src/Security/Permission/Capability.php:67
 msgid "View repository contents"
 msgstr "查看存储库内容"
 
@@ -19318,11 +19595,11 @@ msgstr "查看存储库内容"
 msgid "View sales"
 msgstr "查看销售"
 
-#: src/Security/Permission/Capability.php:125
+#: src/Security/Permission/Capability.php:126
 msgid "View service accounts"
 msgstr "查看服务账户"
 
-#: src/Security/Permission/Capability.php:119
+#: src/Security/Permission/Capability.php:120
 msgid "View users"
 msgstr "查看用户"
 
@@ -19341,6 +19618,10 @@ msgstr "访客看到的是维护页面。您正在通过绕过链接使用站点
 #: themes/default/templates/pages/client/organization.php:96
 msgid "Waiting for an answer"
 msgstr "等待回复"
+
+#: themes/default/templates/pages/client/app.php:144
+msgid "Waiting for approval"
+msgstr "等待批准"
 
 #: assets/js/passkeys.js:229
 msgid "Waiting for your device. Follow your browser's or device's prompt to create the passkey."
@@ -19490,11 +19771,11 @@ msgstr "签名内容"
 msgid "What the key is for"
 msgstr "密钥的用途"
 
-#: src/RESTAPI/Versions/V1.php:785
+#: src/RESTAPI/Versions/V1.php:806
 msgid "When the license ends (a date); empty or null for no end."
 msgstr "许可证的结束时间（日期）；留空或为 null 表示无结束时间。"
 
-#: src/RESTAPI/Versions/V1.php:760
+#: src/RESTAPI/Versions/V1.php:781
 msgid "When the license starts (a date, read as UTC without a time zone). Now when empty."
 msgstr "许可证的开始时间（日期，按无时区的 UTC 解析）。留空则为现在。"
 
@@ -19518,7 +19799,7 @@ msgstr "此许可证当前是否可用"
 msgid "While you install, visitors see a short “setting things up” notice."
 msgstr "安装期间，访客会看到一条简短的“正在设置”通知。"
 
-#: templates/admin/contents/repository/view.php:341
+#: templates/admin/contents/repository/view.php:477
 msgid "Who changed this app, newest first"
 msgstr "谁更改了此应用，最新的在前"
 
@@ -19602,13 +19883,17 @@ msgstr "WordPress 主题安装"
 msgid "WordPress Themes"
 msgstr "WordPress 主题"
 
-#: src/Security/Permission/Capability.php:93
+#: src/Security/Permission/Capability.php:94
 msgid "Work on every owner's apps, monetization and licenses"
 msgstr "处理所有所有者的应用、变现和许可证"
 
 #: src/Background/BackgroundSetup.php:243
 msgid "Works anywhere"
 msgstr "随处可用"
+
+#: themes/default/templates/pages/repository/app.php:234
+msgid "Write a review"
+msgstr "撰写评价"
 
 #: src/Monetization/Sales/SalesService.php:791
 msgid "Write how you confirmed the payment."
@@ -19642,7 +19927,7 @@ msgstr "每年"
 msgid "Years"
 msgstr "年"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:655 src/Admin/ContentHandlers/RepositoryPage.php:669 src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:2394
+#: src/Admin/ContentHandlers/RepositoryPage.php:661 src/Admin/ContentHandlers/RepositoryPage.php:675 src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:2394
 msgid "Yes"
 msgstr "是"
 
@@ -19776,6 +20061,10 @@ msgstr "您已取消订阅。"
 #: src/Exceptions/RequestException.php:226
 msgid "You have exceeded the maximum allowed requests in this time window."
 msgstr "您已超过此时间段内允许的最大请求数。"
+
+#: src/HostedApps/Reviews/AppReviewService.php:680
+msgid "You have submitted too many reviews. Please try again later."
+msgstr "您提交的评价过多。请稍后再试。"
 
 #: src/Exceptions/RequestException.php:231
 msgid "You have used all available quota for this operation."
@@ -19968,7 +20257,7 @@ msgstr "应用的类型和 slug 位于其在%1$s存储库%2$s中的页面地址�
 msgid "Your application is now live."
 msgstr "您的应用现已上线。"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:309 themes/default/templates/pages/client/app.php:80
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:322 themes/default/templates/pages/client/app.php:87
 msgid "Your apps"
 msgstr "您的应用"
 
@@ -19993,7 +20282,7 @@ msgstr "您的结账和购买。"
 msgid "Your code is %s. It expires in %d minutes."
 msgstr "您的验证码是 %s。它将在 %d 分钟后过期。"
 
-#: themes/default/templates/pages/client/app.php:347
+#: themes/default/templates/pages/client/app.php:459
 msgid "Your current password"
 msgstr "当前密码"
 
@@ -20013,6 +20302,10 @@ msgstr "无法导出您的数据。请重试。"
 #: src/ClientDashboard/ActionHandlers/AccountManagement.php:302
 msgid "Your data is ready. The download starts now."
 msgstr "您的数据已准备就绪。即将开始下载。"
+
+#: themes/default/templates/pages/repository/app.php:269
+msgid "Your email"
+msgstr "您的电子邮件"
 
 #: src/ClientDashboard/ActionHandlers/AccountManagement.php:217
 msgid "Your email address could not be changed. Please try again."
@@ -20112,7 +20405,7 @@ msgstr "您的许可证已续期。现在到期日为 %s。"
 msgid "Your membership in {{organization_name}} has been ended. You no longer have access to this organization's resources."
 msgstr "您在 {{organization_name}} 的成员资格已终止。您已无法访问该组织的资源。"
 
-#: src/Environments/Application/Installation/InstallerPage.php:362
+#: src/Environments/Application/Installation/InstallerPage.php:362 themes/default/templates/pages/repository/app.php:265
 msgid "Your name"
 msgstr "您的姓名"
 
@@ -20204,6 +20497,10 @@ msgstr "您的购买和结账记录会显示在这里。"
 msgid "Your purchases and checkouts appear here. Verify your email address to see purchases made with it before you signed in."
 msgstr "您的购买和结账记录会显示在这里。验证您的电子邮件地址后，可查看登录前使用该地址进行的购买。"
 
+#: themes/default/templates/pages/repository/app.php:241
+msgid "Your rating"
+msgstr "您的评分"
+
 #: src/Monetization/Sales/Receipts.php:130 src/Monetization/Sales/SalesService.php:361
 msgid "Your receipt could not be saved. Please try again."
 msgstr "无法保存您的凭证。请重试。"
@@ -20216,13 +20513,37 @@ msgstr "您的凭证正在等待审核。处理完成后我们会通过邮件通
 msgid "Your receipt was sent. We will email you once the payment is reviewed."
 msgstr "您的凭证已提交。付款审核完成后我们会通过邮件通知您。"
 
-#: src/RESTAPI/Versions/V1.php:740
+#: src/RESTAPI/Versions/V1.php:761
 msgid "Your reference for the sale (order or subscription ID). Issuing again with the same reference returns the license already issued."
 msgstr "您对此次销售的引用（订单或订阅 ID）。使用相同引用再次签发将返回已签发的许可证。"
 
-#: src/RESTAPI/Versions/V1.php:583
+#: src/RESTAPI/Versions/V1.php:604
 msgid "Your reference for the sale the license was issued for."
 msgstr "您对签发此许可证的那次销售的引用。"
+
+#: themes/default/templates/pages/client/app.php:187
+msgid "Your reply"
+msgstr "您的回复"
+
+#: src/ClientDashboard/ActionHandlers/ReviewActions.php:80
+msgid "Your reply is published."
+msgstr "您的回复已发布。"
+
+#: src/ClientDashboard/ActionHandlers/ReviewActions.php:80
+msgid "Your reply is removed."
+msgstr "您的回复已移除。"
+
+#: themes/default/templates/pages/repository/app.php:259
+msgid "Your review"
+msgstr "您的评价"
+
+#: src/HostedApps/Reviews/AppReviewService.php:221 src/HostedApps/Reviews/AppReviewService.php:262
+msgid "Your review could not be saved. Please try again."
+msgstr "无法保存您的评价。请重试。"
+
+#: themes/default/templates/pages/repository/app.php:237
+msgid "Your review is waiting to be approved. Submitting again updates it."
+msgstr "您的评价正在等待批准。再次提交将更新它。"
 
 #: themes/default/templates/pages/client/organizations.php:72
 msgid "Your role"
@@ -20236,7 +20557,8 @@ msgstr "您的角色无权管理此应用的许可证。"
 msgid "Your role does not allow viewing sales for this app."
 msgstr "您的角色不允许查看此应用的销售记录。"
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:412 src/ClientDashboard/ActionHandlers/AppLicenseActions.php:152 src/ClientDashboard/ActionHandlers/MonetizationActions.php:223 src/HostedApps/Transfers/AppTransferService.php:587
+#: src/ClientDashboard/ActionHandlers/AppActions.php:412 src/ClientDashboard/ActionHandlers/AppLicenseActions.php:152 src/ClientDashboard/ActionHandlers/MonetizationActions.php:223 src/ClientDashboard/ActionHandlers/ReviewActions.php:160
+#: src/HostedApps/Transfers/AppTransferService.php:587
 msgid "Your role here does not allow this."
 msgstr "您在此处的角色不允许执行此操作。"
 
@@ -20328,7 +20650,7 @@ msgid_plural "and %d more"
 msgstr[0] "以及另外 %d 个"
 
 #. translators: %s: number of artifacts not listed.
-#: templates/admin/contents/repository/view.php:119
+#: templates/admin/contents/repository/view.php:134
 #, php-format
 msgid "and %s more artifact"
 msgid_plural "and %s more artifacts"
@@ -20481,7 +20803,7 @@ msgid "in %s hour"
 msgid_plural "in %s hours"
 msgstr[0] "%s 小时后"
 
-#: templates/admin/contents/repository/view.php:185
+#: templates/admin/contents/repository/view.php:200
 msgid "in the last 30 days"
 msgstr "最近 30 天"
 
@@ -20545,42 +20867,42 @@ msgctxt "license event"
 msgid "Verified"
 msgstr "已验证"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:335 src/Monetization/License.php:2042
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:335 src/Monetization/License.php:2080
 msgctxt "license status"
 msgid "Active"
 msgstr "有效"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:339 src/Monetization/License.php:2043
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:339 src/Monetization/License.php:2081
 msgctxt "license status"
 msgid "Deactivated"
 msgstr "已停用"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:338 src/Monetization/License.php:2044
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:338 src/Monetization/License.php:2082
 msgctxt "license status"
 msgid "Expired"
 msgstr "已过期"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:342 src/Monetization/License.php:2045
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:342 src/Monetization/License.php:2083
 msgctxt "license status"
 msgid "Inactive"
 msgstr "未生效"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:336 src/Monetization/License.php:2046
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:336 src/Monetization/License.php:2084
 msgctxt "license status"
 msgid "Lifetime"
 msgstr "永久"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:337 src/Monetization/License.php:2047
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:337 src/Monetization/License.php:2085
 msgctxt "license status"
 msgid "Pending"
 msgstr "待生效"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:341 src/Monetization/License.php:2048
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:341 src/Monetization/License.php:2086
 msgctxt "license status"
 msgid "Revoked"
 msgstr "已撤销"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:340 src/Monetization/License.php:2049
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:340 src/Monetization/License.php:2087
 msgctxt "license status"
 msgid "Suspended"
 msgstr "已暂停"
@@ -20605,6 +20927,10 @@ msgstr "需要非空的“checksums”和“signature”字符串"
 #: templates/admin/contents/options/cache/stats.php:201
 msgid "of"
 msgstr "共"
+
+#: themes/default/templates/pages/repository/app.php:254 themes/default/templates/pages/repository/app.php:259
+msgid "optional"
+msgstr "可选"
 
 #: themes/default/templates/pages/auth/sign-in.php:42
 msgid "or"
@@ -20715,7 +21041,7 @@ msgid "uses an unsupported type declaration"
 msgstr "使用了不受支持的类型声明"
 
 #. translators: %s: app version, such as 1.4.2.
-#: templates/admin/contents/repository/monetization.php:108 templates/admin/contents/repository/view.php:113
+#: templates/admin/contents/repository/monetization.php:108 templates/admin/contents/repository/view.php:128
 #, php-format
 msgid "v%s"
 msgstr "v%s"

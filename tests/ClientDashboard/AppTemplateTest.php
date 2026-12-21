@@ -46,6 +46,14 @@ final class AppTemplateTest extends TestCase {
 				[ 'filename' => 'demo.zip.sha256', 'main' => false, 'size' => '64 B', 'mime_type' => 'text/plain', 'updated' => 'today', 'download_url' => $can['download'] ? 'https://example.test/sha' : '' ],
 			],
 			'stats'     => $can['view_stats'] ? [ [ 'icon' => 'ti ti-download', 'label' => 'Total Downloads', 'value' => '7', 'color' => '#000' ] ] : [],
+			'reviews'   => [
+				'summary'    => [ 'total' => 2, 'average' => 4.5, 'ratings' => [ 5 => 1, 4 => 1, 3 => 0, 2 => 0, 1 => 0 ], 'pending' => 1, 'replied' => 1 ],
+				'items'      => [
+					[ 'id' => 8, 'author' => 'Ada <b>', 'rating' => 5, 'title' => 'Great', 'content' => 'Works', 'status' => 'approved', 'status_label' => 'Published', 'created' => 'today', 'reply' => 'Thanks!', 'reply_date' => 'today' ],
+					[ 'id' => 9, 'author' => 'Alan', 'rating' => 3, 'title' => '', 'content' => 'Mixed', 'status' => 'pending', 'status_label' => 'Pending approval', 'created' => 'today', 'reply' => '', 'reply_date' => '' ],
+				],
+				'can_manage' => $can['manage_reviews'],
+			],
 			'max_size'  => 1024,
 			'list_url'  => 'https://example.test/apps',
 			'ownership' => [
@@ -58,6 +66,7 @@ final class AppTemplateTest extends TestCase {
 			'actions'   => [
 				'save' => 'S', 'status' => 'ST', 'delete' => 'D', 'asset_upload' => 'AU', 'asset_delete' => 'AD',
 				'artifact_upload' => 'ARU', 'artifact_update' => 'ARE', 'artifact_delete' => 'ARD',
+				'review_reply' => 'REVR', 'review_delete' => 'REVDEL',
 				'transfer_request' => 'TR', 'transfer_cancel' => 'TC', 'health' => 'H',
 			],
 		];
@@ -154,6 +163,23 @@ final class AppTemplateTest extends TestCase {
 
 		$this->assertStringNotContainsString( 'action="TR"', $html );
 		$this->assertStringContainsString( 'Not now.', $html );
+	}
+
+	public function test_review_forms_follow_their_action() : void {
+		// The reviews themselves show for every role that can see the app.
+		$html = $this->render( [ 'view' ] );
+
+		$this->assertStringContainsString( 'Ada &lt;b&gt;', $html );
+		$this->assertStringContainsString( 'Pending approval', $html );
+		$this->assertStringNotContainsString( 'action="REVR"', $html );
+		$this->assertStringNotContainsString( 'action="REVDEL"', $html );
+
+		$html = $this->render( [ 'view', 'manage_reviews' ] );
+
+		$this->assertStringContainsString( 'action="REVR"', $html );
+		$this->assertStringContainsString( 'action="REVDEL"', $html );
+		// A review already answered offers removing its reply, not another.
+		$this->assertSame( 1, substr_count( $html, 'name="owner_reply" value=""' ) );
 	}
 
 	public function test_a_pending_transfer_replaces_the_form() : void {

@@ -19,7 +19,8 @@
  * @var \SmartLicenseServer\Core\URLManager $urlmanager
  * @var string $type_label
  * @var array $overview See \SmartLicenseServer\Admin\AppOverview::for_app().
- * @var array<string, string> $links repository, download, edit, artifacts, files, monetization.
+ * @var array<string, string> $links repository, download, edit, artifacts, files, monetization,
+ *     health, review_approve, review_reject, review_delete.
  * @var array{label: string, icon: string, class: string, args: array}|null $status_action Trash or restore.
  * @var array $chart The 30-day timeline, as admin-repository.js draws it.
  * @var int $package_size Bytes.
@@ -41,7 +42,21 @@ $access       = $traffic['access'];
 $licenses     = $overview['licenses'];
 $monetization = $overview['monetization'];
 $artifacts    = $overview['artifacts'];
+$reviews      = $overview['reviews'];
 $dates        = $overview['dates'];
+
+$review_tones = [
+	'approved' => 'success',
+	'pending'  => 'warning',
+	'rejected' => 'danger',
+];
+
+/**
+ * A hidden review field of a moderation form.
+ */
+$review_hidden = static function ( array $review ) : void {
+	printf( '<input type="hidden" name="review_id" value="%d">', (int) $review['id'] );
+};
 
 $status_tones = [
 	AbstractHostedApp::STATUS_ACTIVE    => 'success',
@@ -248,6 +263,127 @@ $text           = [
 						<?php endforeach; ?>
 					</tbody>
 				</table>
+			</section>
+
+			<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="app-reviews-title">
+				<header class="smliser-app-overview_panel-head">
+					<h2 id="app-reviews-title"><?php smliser_esc_html_e( 'Ratings and reviews' ); ?></h2>
+					<span class="smliser-app-overview_muted">
+						<?php if ( $reviews['summary']['pending'] > 0 ) : ?>
+							<?php
+							/* translators: %s: number of reviews waiting for approval. */
+							echo escHtml( sprintf( smliser_n( '%s review is waiting for approval.', '%s reviews are waiting for approval.', (int) $reviews['summary']['pending'] ), Format::number( (int) $reviews['summary']['pending'] ) ) );
+							?>
+						<?php else : ?>
+							<?php smliser_esc_html_e( 'Newest first, every status' ); ?>
+						<?php endif; ?>
+					</span>
+				</header>
+
+				<dl class="smliser-app-overview_facts smliser-app-overview_facts--row">
+					<div>
+						<dt><?php smliser_esc_html_e( 'Average rating' ); ?></dt>
+						<dd>
+							<?php if ( $reviews['summary']['total'] > 0 ) : ?>
+								<strong><?php echo escHtml( number_format( (float) $reviews['summary']['average'], 1 ) ); ?></strong> / 5
+								<?php
+								$review_stars = '';
+								$review_round = round( (float) $reviews['summary']['average'] * 2 ) / 2;
+								$review_full  = (int) floor( $review_round );
+
+								for ( $star = 1; $star <= 5; $star++ ) {
+									$review_stars .= '<i class="ti ' . ( $star <= $review_full ? 'ti-star-filled' : ( $review_round - $review_full >= 0.5 && $star === $review_full + 1 ? 'ti-star-half-filled' : 'ti-star' ) ) . '" aria-hidden="true"></i>';
+								}
+								?>
+								<span class="smliser-app-overview_muted smliser-app-overview_review-stars"><?php echo $review_stars; // phpcs:ignore -- built from fixed icon names. ?></span>
+							<?php else : ?>
+								<span class="smliser-app-overview_muted"><?php smliser_esc_html_e( 'No approved reviews yet' ); ?></span>
+							<?php endif; ?>
+						</dd>
+					</div>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Published' ); ?></dt>
+						<dd><?php echo escHtml( Format::number( (int) $reviews['summary']['total'] ) ); ?></dd>
+					</div>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Pending' ); ?></dt>
+						<dd><?php echo escHtml( Format::number( (int) $reviews['summary']['pending'] ) ); ?></dd>
+					</div>
+					<div>
+						<dt><?php smliser_esc_html_e( 'Replied' ); ?></dt>
+						<dd><?php echo escHtml( Format::number( (int) $reviews['summary']['replied'] ) ); ?></dd>
+					</div>
+				</dl>
+
+				<?php if ( [] === $reviews['items'] ) : ?>
+					<p class="smliser-app-overview_empty"><?php smliser_esc_html_e( 'No reviews yet.' ); ?></p>
+				<?php else : ?>
+					<table class="smliser-app-overview_table smliser-app-overview_reviews">
+						<thead>
+							<tr>
+								<th scope="col"><?php smliser_esc_html_e( 'Review' ); ?></th>
+								<th scope="col"><?php smliser_esc_html_e( 'Status' ); ?></th>
+								<th scope="col"><span class="screen-reader-text"><?php smliser_esc_html_e( 'Actions' ); ?></span></th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php foreach ( $reviews['items'] as $review ) : ?>
+								<tr>
+									<td>
+										<strong><?php echo escHtml( $review['author'] ); ?></strong>
+										<span class="smliser-app-overview_muted smliser-app-overview_review-stars" role="img" aria-label="<?php echo escAttr( sprintf( smliser__( '%d out of 5' ), (int) $review['rating'] ) ); ?>">
+											<?php
+											$review_item_stars = '';
+								for ( $star = 1; $star <= 5; $star++ ) {
+									$review_item_stars .= '<i class="ti ' . ( $star <= $review['rating'] ? 'ti-star-filled' : 'ti-star' ) . '" aria-hidden="true"></i>';
+								}
+								echo $review_item_stars; // phpcs:ignore -- built from fixed icon names.
+								?>
+										</span>
+										<?php if ( '' !== $review['title'] ) : ?>
+											<br><strong><?php echo escHtml( $review['title'] ); ?></strong>
+										<?php endif; ?>
+										<?php if ( '' !== $review['content'] ) : ?>
+											<div class="smliser-app-overview_review-content"><?php echo escHtml( $review['content'] ); // phpcs:ignore -- plain text, escaped on print. ?></div>
+										<?php endif; ?>
+										<?php if ( '' !== $review['reply'] ) : ?>
+											<div class="smliser-app-overview_review-reply">
+												<?php smliser_esc_html_e( 'Owner reply:' ); ?> <?php echo escHtml( $review['reply'] ); // phpcs:ignore -- plain text, escaped on print. ?>
+											</div>
+										<?php endif; ?>
+										<?php if ( null !== $review['created'] ) : ?>
+											<span class="smliser-app-overview_muted"><?php echo $when( $review['created'] ); // phpcs:ignore -- escaped in $when. ?></span>
+										<?php endif; ?>
+									</td>
+									<td>
+										<span class="smliser-pill smliser-pill--<?php echo escAttr( $review_tones[ $review['status'] ] ?? 'neutral' ); ?>"><?php echo escHtml( $review['status_label'] ); ?></span>
+									</td>
+									<td class="smliser-app-overview_review-actions">
+										<?php if ( 'pending' !== $review['status'] ) : ?>
+											<form method="post" action="<?php echo escUrl( $links['review_approve'] ); ?>" data-smliser-form>
+												<?php $review_hidden( $review ); ?>
+												<button type="submit" class="smliser-btn smliser-btn-ghost smliser-btn-sm"><i class="ti ti-circle-check" aria-hidden="true"></i> <?php smliser_esc_html_e( 'Approve' ); ?></button>
+											</form>
+										<?php endif; ?>
+
+										<?php if ( 'rejected' !== $review['status'] ) : ?>
+											<form method="post" action="<?php echo escUrl( $links['review_reject'] ); ?>" data-smliser-form>
+												<?php $review_hidden( $review ); ?>
+												<button type="submit" class="smliser-btn smliser-btn-ghost smliser-btn-sm"><i class="ti ti-circle-off" aria-hidden="true"></i> <?php smliser_esc_html_e( 'Reject' ); ?></button>
+											</form>
+										<?php endif; ?>
+
+										<form method="post" action="<?php echo escUrl( $links['review_delete'] ); ?>" data-smliser-form
+											data-confirm="<?php smliser_esc_attr_e( 'Delete this review for good?' ); ?>" data-confirm-label="<?php smliser_esc_attr_e( 'Delete' ); ?>" data-confirm-danger>
+											<?php $review_hidden( $review ); ?>
+											<button type="submit" class="smliser-btn smliser-btn-ghost smliser-btn-sm"><i class="ti ti-trash" aria-hidden="true"></i> <?php smliser_esc_html_e( 'Delete' ); ?></button>
+										</form>
+									</td>
+								</tr>
+							<?php endforeach; ?>
+						</tbody>
+					</table>
+				<?php endif; ?>
 			</section>
 
 			<section class="smliser-panel smliser-app-overview_panel" aria-labelledby="app-access-title">

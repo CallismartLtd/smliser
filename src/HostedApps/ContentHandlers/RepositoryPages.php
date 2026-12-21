@@ -18,8 +18,12 @@ use SmartLicenseServer\Environments\Application\Theming\View;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
+use SmartLicenseServer\HostedApps\Reviews\AppReview;
+use SmartLicenseServer\HostedApps\Reviews\AppReviewService;
 use SmartLicenseServer\Monetization\Monetization;
 use SmartLicenseServer\Monetization\PricingTier;
+use SmartLicenseServer\Security\Actors\User;
+use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Utils\Format;
 use SmartLicenseServer\RESTAPI\RESTProviderInterface;
 
@@ -79,11 +83,15 @@ final class RepositoryPages {
 	 * @param HostedAppsRegistry $registry   The app types.
 	 * @param URLManager         $urls       URL API.
 	 * @param CorePages          $core_pages The 404 page.
+	 * @param AppReviewService   $reviews    The apps' ratings and reviews.
+	 * @param Guard              $guard      The signed-in visitor, when there is one.
 	 */
 	public function __construct(
 		private HostedAppsRegistry $registry,
 		private URLManager $urls,
-		private CorePages $core_pages
+		private CorePages $core_pages,
+		private AppReviewService $reviews,
+		private Guard $guard
 	) {}
 
 	/*
@@ -205,6 +213,8 @@ final class RepositoryPages {
 	 *                           URLs; empty when the app has none.
 	 *   list<string>      $tags
 	 *   array{license: string, license_uri: string} $license
+	 *   array{summary: array, items: list<array>, pagination: array, form: array} $reviews
+	 *                           The app's ratings and reviews; see review_data().
 	 *
 	 * An unregistered type, or an app that does not exist or is not active,
 	 * is the theme's 404 page.
@@ -262,7 +272,107 @@ final class RepositoryPages {
 					'license'     => (string) ( $license['license'] ?? '' ),
 					'license_uri' => (string) ( $license['license_uri'] ?? '' ),
 				]
-			);
+			)
+			->set( 'reviews', $this->review_data( $app, $request ) )
+			->add_script( View::FORMS_SCRIPT );
+	}
+
+	/**
+	 * An app's ratings and reviews, as its page shows them.
+	 *
+	 *   array{
+	 *     summary: array{total: int, average: float, ratings: array{5: int, ..., 1: int}, pending: int, replied: int},
+	 *     items: list<array{author: string, rating: int, title: string, content: string,
+	 *         date: DateTimeImmutable|null, reply: array{content: string, date: DateTimeImmutable|null}|null}>,
+	 *     pagination: array{page: int, total_pages: int, total: int, previous_url: string, next_url: string},
+	 *     form: array{can_submit: bool, guest: bool, action: string, signin_url: string,
+	 *         own: array{rating: int, title: string, content: string, pending: bool}|null}
+	 *   }
+	 *
+	 * The approved reviews, newest first, one page (?page=) at a time, with
+	 * the app's rating figures. The form is for the visitor: signed-in
+	 * visitors always; guests only when the site allows guest reviews
+	 * (Settings::ALLOW_GUEST_REVIEWS), and then with name and email fields.
+	 * A signed-in visitor's own review of the app fills the form in, so
+	 * submitting again replaces it.
+	 *
+	 * @param AbstractHostedApp $app
+	 * @param Request           $request
+	 * @return array
+	 */
+	private function review_data( AbstractHostedApp $app, Request $request ) : array {
+		$app_id  = $app->get_id();
+		$result  = $this->reviews->approved_for_app( $app_id, max( 1, (int) $request->get( 'page', 1 ) ) );
+		$summary = $this->reviews->summary( $app_id );
+		$page    = $app->get_url();
+
+		$items = [];
+
+		foreach ( $result['items'] as $review ) {
+			$items[] = [
+				'author'  => $review->author_name,
+				'rating'  => $review->rating,
+				'title'   => $review->title,
+				'content' => $review->content,
+				'date'    => $review->created_at,
+				'reply'   => $review->has_reply()
+					? [ 'content' => $review->owner_reply, 'date' => $review->owner_reply_at ]
+					: null,
+			];
+		}
+
+		$principal = $this->guard->get_principal();
+		$actor     = null !== $principal ? $principal->get_actor() : null;
+		$by_user   = $actor instanceof User;
+		$guest     = ! $by_user;
+		$own       = null;
+
+		if ( $by_user ) {
+			$existing = $this->reviews->find_by_user( $app_id, (int) $principal->get_id() );
+
+			if ( null !== $existing && AppReview::STATUS_REJECTED !== $existing->status ) {
+				$own = [
+					'rating'  => $existing->rating,
+					'title'   => $existing->title,
+					'content' => $existing->content,
+					'pending' => $existing->is_pending(),
+				];
+			}
+		}
+
+		$link = static fn ( int $to ) : string => $page->add_query_params( [ 'page' => $to ] )->url();
+
+		return [
+			'summary'    => $summary,
+			'items'      => $items,
+			'pagination' => [
+				'page'         => $result['page'],
+				'total_pages'  => $result['total_pages'],
+				'total'        => $result['total'],
+				'previous_url' => $result['page'] > 1 ? $link( $result['page'] - 1 ) : '',
+				'next_url'     => $result['page'] < $result['total_pages'] ? $link( $result['page'] + 1 ) : '',
+			],
+			'form'       => [
+				'can_submit' => $by_user || $this->reviews->guest_reviews_allowed(),
+				'guest'      => $guest,
+				'action'     => $this->review_action_url( $app ),
+				'signin_url' => $this->urls->login_url()->url(),
+				'own'        => $own,
+			],
+		];
+	}
+
+	/**
+	 * The URL the review form on an app's page posts to.
+	 *
+	 * @param AbstractHostedApp $app
+	 * @return string
+	 */
+	private function review_action_url( AbstractHostedApp $app ) : string {
+		return $this->urls->repository_url( $app->get_type() )
+			->append_path( $app->get_slug() )
+			->append_path( 'reviews' )
+			->url();
 	}
 
 	/**
@@ -532,19 +642,21 @@ final class RepositoryPages {
 	 * An app's card.
 	 *
 	 * @param AbstractHostedApp $app
-	 * @return array{type: string, slug: string, name: string, url: string, icon: string, summary: string, version: string, author: string, updated: \DateTimeImmutable}
+	 * @return array{type: string, slug: string, name: string, url: string, icon: string, summary: string, version: string, author: string, updated: \DateTimeImmutable, rating: float, num_ratings: int}
 	 */
 	private function card( AbstractHostedApp $app ) : array {
 		return [
-			'type'    => $app->get_type(),
-			'slug'    => $app->get_slug(),
-			'name'    => $app->get_name(),
-			'url'     => $app->get_url()->url(),
-			'icon'    => $app->get_icon(),
-			'summary' => trim( strip_tags( $app->get_short_description() ) ),
-			'version' => $app->get_version(),
-			'author'  => $app->get_author(),
-			'updated' => $app->get_updated_at(),
+			'type'        => $app->get_type(),
+			'slug'        => $app->get_slug(),
+			'name'        => $app->get_name(),
+			'url'         => $app->get_url()->url(),
+			'icon'        => $app->get_icon(),
+			'summary'     => trim( strip_tags( $app->get_short_description() ) ),
+			'version'     => $app->get_version(),
+			'author'      => $app->get_author(),
+			'updated'     => $app->get_updated_at(),
+			'rating'      => $app->get_average_rating(),
+			'num_ratings' => $app->get_num_ratings(),
 		];
 	}
 

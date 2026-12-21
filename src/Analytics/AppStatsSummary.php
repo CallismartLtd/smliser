@@ -11,10 +11,12 @@ declare( strict_types = 1 );
 namespace SmartLicenseServer\Analytics;
 
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
+use SmartLicenseServer\HostedApps\Reviews\AppReviewService;
 use SmartLicenseServer\Utils\Format;
 
 /**
- * An app's download and client access figures, as the dashboards show them.
+ * An app's download, client access and review figures, as the dashboards
+ * show them.
  *
  * The client dashboard shows them as stat cards for the owner's apps. The
  * admin app page reads its fuller figures from Admin\AppOverview.
@@ -32,9 +34,10 @@ final class AppStatsSummary {
 	public const PEAK_DAYS = 365;
 
 	/**
-	 * @param AppsAnalytics $analytics
+	 * @param AppsAnalytics    $analytics
+	 * @param AppReviewService $reviews The app's ratings and reviews.
 	 */
-	public function __construct( private AppsAnalytics $analytics ) {}
+	public function __construct( private AppsAnalytics $analytics, private AppReviewService $reviews ) {}
 
 	/**
 	 * The figures of an app.
@@ -44,7 +47,8 @@ final class AppStatsSummary {
 	 *     downloads: array{total: int, today: int, average: float, growth: float, peak_day: array{date: string, count: int}|null,
 	 *         timeline: array{days: list<string>, values: list<int>}},
 	 *     client_access: array{total: int, average: float, growth: float, peak_day: array{date: string, count: int}|null, active_installs: int,
-	 *         timeline: array{days: list<string>, values: list<int>}}
+	 *         timeline: array{days: list<string>, values: list<int>}},
+	 *     reviews: array{total: int, average: float, ratings: array{5: int, 4: int, 3: int, 2: int, 1: int}, pending: int, replied: int}
 	 * }
 	 */
 	public function analytics( AbstractHostedApp $app ) : array {
@@ -77,6 +81,7 @@ final class AppStatsSummary {
 					'values' => array_values( $access_daily ),
 				],
 			],
+			'reviews'       => $this->reviews->summary( $app->get_id() ),
 		];
 	}
 
@@ -210,6 +215,38 @@ final class AppStatsSummary {
 					'subtitle' => smliser_format_date( $access['peak_day']['date'] ),
 					'color'    => '#8b5cf6',
 				];
+			}
+		}
+
+		if ( ! empty( $analytics['reviews'] ) ) {
+			$review_figures = $analytics['reviews'];
+
+			if ( isset( $review_figures['total'] ) ) {
+				$stats[] = [
+					'icon'   => 'ti ti-star',
+					'label'  => smliser__( 'Average Rating' ),
+					'value'  => $review_figures['total'] > 0
+						? Format::number( (float) $review_figures['average'], 1 ) . ' / 5'
+						: '—',
+					'color'  => '#f59e0b',
+					'highlight' => (int) $review_figures['total'] > 0,
+				];
+			}
+
+			if ( isset( $review_figures['total'] ) ) {
+				$review_card = [
+					'icon'  => 'ti ti-messages',
+					'label' => smliser__( 'Reviews' ),
+					'value' => Format::number( $review_figures['total'] ),
+					'color' => '#f59e0b',
+				];
+
+				if ( $review_figures['pending'] > 0 ) {
+					/* translators: %s: number of reviews waiting for approval. */
+					$review_card['subtitle'] = sprintf( smliser_n( '%s pending approval', '%s pending approval', (int) $review_figures['pending'] ), Format::number( (int) $review_figures['pending'] ) );
+				}
+
+				$stats[] = $review_card;
 			}
 		}
 

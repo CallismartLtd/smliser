@@ -31,8 +31,8 @@ final class DefaultRoles {
 	/**
 	 * Day-to-day work on apps: create and edit them, change their status,
 	 * and upload, replace, rename and remove their assets and artifacts
-	 * (REST PUT of an existing artifact needs edit_assets), and download
-	 * their package files.
+	 * (REST PUT of an existing artifact needs edit_assets), download
+	 * their package files, and answer the reviews left on them.
 	 *
 	 * @var list<string>
 	 */
@@ -44,6 +44,7 @@ final class DefaultRoles {
 		'hosted_apps.edit_assets',
 		'hosted_apps.delete_assets',
 		'hosted_apps.access_files',
+		'hosted_apps.manage_reviews',
 	];
 
 	/**

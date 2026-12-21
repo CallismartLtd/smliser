@@ -19,6 +19,7 @@ use SmartLicenseServer\HostedApps\AppActivityLog;
 use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
+use SmartLicenseServer\HostedApps\Reviews\AppReviewService;
 use SmartLicenseServer\HostedApps\Software;
 use SmartLicenseServer\Monetization\Monetization;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
@@ -40,7 +41,8 @@ class RepositoryPage implements AdminPageInterface {
 		protected AppsAnalytics $apps_analytics,
 		protected AssetsManager $assets_manager,
 		protected TierEditor $tier_editor,
-		protected SalesUrls $sales_urls
+		protected SalesUrls $sales_urls,
+		protected AppReviewService $reviews
 	) {
 		$this->register_scripts();
 	}
@@ -297,7 +299,7 @@ class RepositoryPage implements AdminPageInterface {
 
 		$registry   = HostedAppsRegistry::instance();
 		$type_label = $registry->get_app_type_label( $app->get_type() );
-		$overview   = ( new AppOverview( $this->apps_analytics ) )->for_app( $app, $registry->get_app_type_directory_class( $app->get_type() ) );
+		$overview   = ( new AppOverview( $this->apps_analytics, $this->reviews ) )->for_app( $app, $registry->get_app_type_directory_class( $app->get_type() ) );
 		$app_query  = [ 'app_id' => $app->get_id(), 'type' => $app->get_type() ];
 
 		$links = [
@@ -309,6 +311,10 @@ class RepositoryPage implements AdminPageInterface {
 			'monetization' => $this->urlmanager->admin_repo_url( 'monetization', $app_query )->url(),
 			'health'       => $this->urlmanager->admin_url( 'admin/json' )->append_path( 'app-health' )
 				->add_query_params( [ 'app_type' => $app->get_type(), 'app_id' => $app->get_id() ] )->url(),
+			// Review moderation (ReviewModeration), by the review's own ID.
+			'review_approve' => $this->urlmanager->admin_url( 'admin/json/review-approve' )->url(),
+			'review_reject'  => $this->urlmanager->admin_url( 'admin/json/review-reject' )->url(),
+			'review_delete'  => $this->urlmanager->admin_url( 'admin/json/review-delete' )->url(),
 		];
 
 		$status_action = null;

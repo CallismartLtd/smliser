@@ -68,6 +68,9 @@ final class AdminAreas {
 		'repository-browser/file'    => 'admin.repository',
 		'app-health'                 => 'admin.repository',
 		'proxy-asset'                => 'admin.repository',
+		'review-approve'             => 'admin.repository',
+		'review-reject'              => 'admin.repository',
+		'review-delete'              => 'admin.repository',
 		'hello-dolly-quotes'         => 'admin.access',
 
 		// Monetization and pricing of an app.

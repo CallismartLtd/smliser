@@ -20,12 +20,46 @@
  * @var array{homepage: string, support: string, author: string} $links
  * @var list<string> $tags
  * @var array{license: string, license_uri: string} $license
+ * @var array{
+ *     summary: array{total: int, average: float, ratings: array{5: int, 4: int, 3: int, 2: int, 1: int}, pending: int, replied: int},
+ *     items: list<array{author: string, rating: int, title: string, content: string,
+ *         date: DateTimeImmutable|null, reply: array{content: string, date: DateTimeImmutable|null}|null}>,
+ *     pagination: array{page: int, total_pages: int, total: int, previous_url: string, next_url: string},
+ *     form: array{can_submit: bool, guest: bool, action: string, signin_url: string,
+ *         own: array{rating: int, title: string, content: string, pending: bool}|null}
+ * } $reviews See \SmartLicenseServer\HostedApps\ContentHandlers\RepositoryPages::review_data().
  * @var SmartLicenseServer\Environments\Application\Theming\View $view
  * @var SmartLicenseServer\Environments\Application\Theming\ThemeContext $this
  */
 $this->slot( 'pages.repository.app.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 $details_partial = 'repository.details-' . $type['slug'];
+
+/**
+ * A rating as a row of star icons.
+ *
+ * @param float $rating 1 to 5, rounded to the nearest half star.
+ * @return string HTML.
+ */
+$stars = static function ( float $rating ) : string {
+	$rounded = round( $rating * 2 ) / 2;
+	$full    = (int) floor( $rounded );
+	$half    = $rounded - $full >= 0.5;
+	$html    = '';
+
+	for ( $i = 1; $i <= 5; $i++ ) {
+		// Plain characters: the public theme does not load the icon font.
+		$class = $i <= $full ? ' is-full' : ( $half && $i === $full + 1 ? ' is-half' : '' );
+		$html .= '<span class="app-star' . $class . '" aria-hidden="true">&#9733;</span>';
+	}
+
+	return $html;
+};
+
+$review_summary = $reviews['summary'];
+$review_form    = $reviews['form'];
+$review_own     = $review_form['own'];
+$review_total   = max( 1, (int) $review_summary['total'] );
 ?>
 <nav class="crumbs" aria-label="<?php smliser_esc_attr_e( 'Breadcrumb' ); ?>">
 	<a href="<?php echo escUrl( $this->urls()->repository_url()->url() ); ?>"><?php smliser_esc_html_e( 'Repository' ); ?></a>
@@ -109,6 +143,146 @@ $details_partial = 'repository.details-' . $type['slug'];
 		<?php if ( [] === $sections && [] === $screenshots ) : ?>
 			<p class="muted"><?php smliser_esc_html_e( 'This app has no description yet.' ); ?></p>
 		<?php endif; ?>
+
+		<section class="app-section app-reviews" id="reviews" aria-labelledby="app-reviews-title">
+			<h2 id="app-reviews-title"><?php smliser_esc_html_e( 'Ratings & Reviews' ); ?></h2>
+
+			<div class="app-reviews_summary">
+				<div class="app-reviews_average">
+					<?php if ( $review_summary['total'] > 0 ) : ?>
+						<strong class="app-reviews_average-value"><?php echo escHtml( number_format( (float) $review_summary['average'], 1 ) ); ?></strong>
+						<span class="app-reviews_stars" role="img" aria-label="<?php echo escAttr( sprintf( smliser__( '%s out of 5' ), number_format( (float) $review_summary['average'], 1 ) ) ); ?>">
+							<?php echo $stars( (float) $review_summary['average'] ); // phpcs:ignore -- built from fixed icon names. ?>
+						</span>
+						<?php
+						/* translators: %s: number of reviews. */
+						$reviews_label = sprintf( smliser_n( 'Based on %s review', 'Based on %s reviews', (int) $review_summary['total'] ), number_format( (int) $review_summary['total'] ) );
+						?>
+						<span class="app-reviews_count"><?php echo escHtml( $reviews_label ); ?></span>
+					<?php else : ?>
+						<span class="app-reviews_count"><?php smliser_esc_html_e( 'No reviews yet' ); ?></span>
+					<?php endif; ?>
+				</div>
+
+				<?php if ( $review_summary['total'] > 0 ) : ?>
+					<ol class="app-reviews_bars">
+						<?php foreach ( [ 5, 4, 3, 2, 1 ] as $star ) : ?>
+							<?php $count = (int) $review_summary['ratings'][ $star ]; ?>
+							<li>
+								<span class="app-reviews_bar-label"><?php echo escHtml( (string) $star ); ?><span class="app-star is-full" aria-hidden="true">&#9733;</span></span>
+								<span class="app-reviews_bar" aria-hidden="true"><span style="width: <?php echo escAttr( number_format( $count / $review_total * 100, 2, '.', '' ) ); ?>%"></span></span>
+								<span class="app-reviews_bar-value"><?php echo escHtml( number_format( $count ) ); ?></span>
+							</li>
+						<?php endforeach; ?>
+					</ol>
+				<?php endif; ?>
+			</div>
+
+			<?php if ( [] === $reviews['items'] ) : ?>
+				<p class="muted"><?php smliser_esc_html_e( 'No reviews yet. Be the first to share your thoughts about this app.' ); ?></p>
+			<?php else : ?>
+				<ol class="app-reviews_list" role="list">
+					<?php foreach ( $reviews['items'] as $review ) : ?>
+						<li class="app-review">
+							<header class="app-review_head">
+								<span class="app-review_author"><?php echo escHtml( $review['author'] ); ?></span>
+								<span class="app-reviews_stars" role="img" aria-label="<?php echo escAttr( sprintf( smliser__( '%d out of 5' ), (int) $review['rating'] ) ); ?>">
+									<?php echo $stars( (float) $review['rating'] ); // phpcs:ignore -- built from fixed icon names. ?>
+								</span>
+								<?php if ( null !== $review['date'] ) : ?>
+									<time class="app-review_date" datetime="<?php echo escAttr( $review['date']->format( DATE_ATOM ) ); ?>"><?php echo escHtml( $review['date']->format( 'M j, Y' ) ); ?></time>
+								<?php endif; ?>
+							</header>
+
+							<?php if ( '' !== $review['title'] ) : ?>
+								<h3 class="app-review_title"><?php echo escHtml( $review['title'] ); ?></h3>
+							<?php endif; ?>
+
+							<?php if ( '' !== $review['content'] ) : ?>
+								<div class="app-review_content"><?php echo escHtml( $review['content'] ); // phpcs:ignore -- plain text, escaped on print. ?></div>
+							<?php endif; ?>
+
+							<?php if ( null !== $review['reply'] ) : ?>
+								<blockquote class="app-review_reply">
+									<strong><?php smliser_esc_html_e( 'Reply from the author' ); ?></strong>
+									<p><?php echo escHtml( $review['reply']['content'] ); // phpcs:ignore -- plain text, escaped on print. ?></p>
+									<?php if ( null !== $review['reply']['date'] ) : ?>
+										<time datetime="<?php echo escAttr( $review['reply']['date']->format( DATE_ATOM ) ); ?>"><?php echo escHtml( $review['reply']['date']->format( 'M j, Y' ) ); ?></time>
+									<?php endif; ?>
+								</blockquote>
+							<?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+
+				<?php if ( $reviews['pagination']['total_pages'] > 1 ) : ?>
+					<nav class="app-reviews_pagination" aria-label="<?php smliser_esc_attr_e( 'Reviews' ); ?>">
+						<?php if ( '' !== $reviews['pagination']['previous_url'] ) : ?>
+							<a class="btn btn-sm" href="<?php echo escUrl( $reviews['pagination']['previous_url'] ); ?>">&laquo; <?php smliser_esc_html_e( 'Newer' ); ?></a>
+						<?php endif; ?>
+						<?php if ( '' !== $reviews['pagination']['next_url'] ) : ?>
+							<a class="btn btn-sm" href="<?php echo escUrl( $reviews['pagination']['next_url'] ); ?>"><?php smliser_esc_html_e( 'Older' ); ?> &raquo;</a>
+						<?php endif; ?>
+					</nav>
+				<?php endif; ?>
+			<?php endif; ?>
+
+			<?php if ( $review_form['can_submit'] ) : ?>
+				<form class="app-review-form" method="post" action="<?php echo escUrl( $review_form['action'] ); ?>" data-smliser-form>
+					<div class="notice" data-smliser-form-message hidden></div>
+
+					<h3><?php echo null !== $review_own ? escHtml( smliser__( 'Update your review' ) ) : smliser_esc_html__( 'Write a review' ); ?></h3>
+
+					<?php if ( null !== $review_own && $review_own['pending'] ) : ?>
+						<p class="muted"><?php smliser_esc_html_e( 'Your review is waiting to be approved. Submitting again updates it.' ); ?></p>
+					<?php endif; ?>
+
+					<div class="app-review-form_field">
+						<span class="app-review-form_label"><?php smliser_esc_html_e( 'Your rating' ); ?></span>
+						<div class="app-review-form_stars">
+							<?php for ( $star = 5; $star >= 1; $star-- ) : ?>
+								<input type="radio" id="review-rating-<?php echo escAttr( (string) $star ); ?>" name="rating" value="<?php echo escAttr( (string) $star ); ?>"<?php checked( $star, (int) ( $review_own['rating'] ?? 0 ), true ); ?> required>
+								<label for="review-rating-<?php echo escAttr( (string) $star ); ?>" title="<?php echo escAttr( sprintf( smliser__( '%d stars' ), $star ) ); ?>">
+									<span class="app-star" aria-hidden="true">&#9733;</span>
+									<span class="screen-reader-text"><?php echo escHtml( sprintf( smliser__( '%d stars' ), $star ) ); ?></span>
+								</label>
+							<?php endfor; ?>
+						</div>
+					</div>
+
+					<p class="app-review-form_field">
+						<label for="review-title"><?php smliser_esc_html_e( 'Title' ); ?> <span class="muted">(<?php smliser_esc_html_e( 'optional' ); ?>)</span></label>
+						<input type="text" id="review-title" name="title" maxlength="200" value="<?php echo escAttr( (string) ( $review_own['title'] ?? '' ) ); ?>">
+					</p>
+
+					<p class="app-review-form_field">
+						<label for="review-content"><?php smliser_esc_html_e( 'Your review' ); ?> <span class="muted">(<?php smliser_esc_html_e( 'optional' ); ?>)</span></label>
+						<textarea id="review-content" name="content" rows="5" maxlength="5000"><?php echo escTextArea( (string) ( $review_own['content'] ?? '' ) ); ?></textarea>
+					</p>
+
+					<?php if ( $review_form['guest'] ) : ?>
+						<p class="app-review-form_field">
+							<label for="review-author-name"><?php smliser_esc_html_e( 'Your name' ); ?></label>
+							<input type="text" id="review-author-name" name="author_name" maxlength="100" required>
+						</p>
+						<p class="app-review-form_field">
+							<label for="review-author-email"><?php smliser_esc_html_e( 'Your email' ); ?></label>
+							<input type="email" id="review-author-email" name="author_email" maxlength="190" required>
+							<small class="muted"><?php smliser_esc_html_e( 'Only a scrambled version of your address is stored, to keep one review per person. It is never shown publicly.' ); ?></small>
+						</p>
+					<?php endif; ?>
+
+					<p>
+						<button type="submit" class="btn btn-accent"><?php echo null !== $review_own ? escHtml( smliser__( 'Update review' ) ) : smliser_esc_html__( 'Submit review' ); ?></button>
+					</p>
+				</form>
+			<?php else : ?>
+				<p class="muted">
+					<?php smliser_esc_html_e( 'Sign in to review this app.' ); ?>
+					<a href="<?php echo escUrl( $review_form['signin_url'] ); ?>"><?php smliser_esc_html_e( 'Sign in' ); ?></a>
+				</p>
+			<?php endif; ?>
+		</section>
 	</div>
 
 	<aside class="app-aside">

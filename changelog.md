@@ -12,6 +12,29 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ## [Unreleased]
 
+### Added
+
+- Hosted apps can be rated and reviewed. Signed-in users submit one review per
+  app (rating, optional title and body) and can edit it; visitors can also
+  review without an account when the new **Allow Guest Reviews** setting is on,
+  identified only by a keyed hash of their email address. Reviews appear on
+  the public app page, its listing card in the repository, the app's admin
+  page and the app owner's client dashboard page, where owners can reply to or
+  delete them. An app's average
+  rating and rating counts feed its existing rating figures and the app
+  analytics summary.
+- Two settings under **Options → Reviews and ratings**: **Allow Guest Reviews**
+  and **Moderate Reviews** (off by default, so new reviews are published
+  immediately; when on, new and edited reviews wait for administrator
+  approval). Administrators approve, reject and delete reviews from the app's
+  admin page; approved reviews alone are public and count toward ratings.
+- A new `hosted_apps.manage_reviews` capability (granted to app-work roles by
+  default) lets app owners reply to and delete reviews of their apps.
+- The public REST API lists an app's approved reviews at
+  `GET <repository route>/{app_type}/{app_slug}/reviews`.
+- Database migration (`SMLISER_DB_VER` 0.2.13) creates the `app_reviews`
+  table; deleting an app removes its reviews.
+
 ### Changed
 
 - The official extensions are published at version 1.0.0. The payment
@@ -25,6 +48,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
   (slug `dashboard-greeting`). It no longer adds the public
   `/admin-greeting/hello` page; it only shows the time-aware, animated
   greeting in the admin dashboard's top menu.
+- The Make it Snow extension adapts its snowflakes to light and dark themes
+  and varies their shapes, sizes, glow, sway and drift for a more natural
+  presentation.
 
 ### Upgrade notes
 

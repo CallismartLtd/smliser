@@ -1,4 +1,15 @@
+/*
+ * Make it Snow.
+ *
+ * Flakes follow the active theme: cool slate with a bright core on light
+ * pages, luminous pale blue-white on dark ones.
+ */
+
 .make-it-snow {
+	--snow-color: 71 85 105;
+	--snow-highlight: 255 255 255;
+	--snow-glow: 100 116 139;
+
 	position: fixed;
 	z-index: 20;
 	inset: 0;
@@ -6,26 +17,93 @@
 	pointer-events: none;
 }
 
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .make-it-snow {
+		--snow-color: 226 232 240;
+		--snow-highlight: 255 255 255;
+		--snow-glow: 125 211 252;
+	}
+}
+
+:root[data-theme="dark"] .make-it-snow {
+	--snow-color: 226 232 240;
+	--snow-highlight: 255 255 255;
+	--snow-glow: 125 211 252;
+}
+
 .make-it-snowflake {
 	position: absolute;
-	top: -2rem;
-	width: var(--snow-size);
-	height: var(--snow-size);
+	top: -4rem;
+	left: var(--snow-left, 0);
+	width: var(--snow-size, 0.4rem);
+	height: var(--snow-size, 0.4rem);
+	opacity: 0;
+	will-change: transform, opacity;
+	animation: make-it-snow-fall var(--snow-duration, 10s) linear forwards;
+}
+
+.make-it-snowflake-body {
+	display: block;
+	width: 100%;
+	height: 100%;
+	animation: make-it-snow-sway var(--snow-sway-duration, 3s) ease-in-out infinite alternate;
+}
+
+.make-it-snowflake--soft .make-it-snowflake-body {
 	border-radius: 50%;
-	background: rgb(255 255 255 / 85%);
-	box-shadow: 0 0 0.35rem rgb(255 255 255 / 70%);
-	animation: make-it-snow-fall var(--snow-duration) linear forwards;
+	background: radial-gradient(
+		circle at 35% 30%,
+		rgb(var(--snow-highlight) / 92%) 0%,
+		rgb(var(--snow-color) / 78%) 42%,
+		rgb(var(--snow-color) / 0%) 100%
+	);
+	box-shadow: 0 0 calc(var(--snow-size, 0.4rem) * 0.9) rgb(var(--snow-glow) / 38%);
+}
+
+.make-it-snowflake--crystal .make-it-snowflake-body {
+	background:
+		radial-gradient(circle, rgb(var(--snow-highlight) / 95%) 0 18%, transparent 22%),
+		linear-gradient(0deg, transparent 45%, rgb(var(--snow-color) / 82%) 45% 55%, transparent 55%),
+		linear-gradient(60deg, transparent 45%, rgb(var(--snow-color) / 82%) 45% 55%, transparent 55%),
+		linear-gradient(120deg, transparent 45%, rgb(var(--snow-color) / 82%) 45% 55%, transparent 55%);
+	filter: drop-shadow(0 0 calc(var(--snow-size, 0.4rem) * 0.25) rgb(var(--snow-glow) / 28%));
 }
 
 @keyframes make-it-snow-fall {
+	0% {
+		transform: translate3d(0, -6vh, 0) rotate(0deg);
+		opacity: 0;
+	}
+
+	8%,
+	88% {
+		opacity: var(--snow-opacity, 0.8);
+	}
+
+	100% {
+		transform: translate3d(var(--snow-drift, 0rem), 112vh, 0) rotate(var(--snow-spin, 360deg));
+		opacity: 0;
+	}
+}
+
+@keyframes make-it-snow-sway {
+	from {
+		transform: translate3d(calc(var(--snow-sway, 0.75rem) * -1), 0, 0);
+	}
+
 	to {
-		transform: translate3d(var(--snow-drift), 110vh, 0) rotate(360deg);
+		transform: translate3d(var(--snow-sway, 0.75rem), 0, 0);
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.make-it-snowflake {
+		display: none;
 		animation: none;
 		opacity: 0;
+	}
+
+	.make-it-snowflake-body {
+		animation: none;
 	}
 }

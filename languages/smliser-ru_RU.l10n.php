@@ -68,6 +68,7 @@ return [
 		'%1$s needs %2$s' => 'для %1$s нужно %2$s',
 		'%1$s of %2$s' => '%1$s из %2$s',
 		'%1$s of %2$s used' => 'Занято %1$s из %2$s',
+		'%1$s out of 5 from %2$s rating' => "%1\$s из 5 по %2\$s оценке\x00%1\$s из 5 по %2\$s оценкам\x00%1\$s из 5 по %2\$s оценкам",
 		'%1$s service account key was not used for %2$d days. Revoke it if it is no longer needed.' => "%1\$s ключ сервисного аккаунта не использовался %2\$d дн. Отзовите его, если он больше не нужен.\x00%1\$s ключа сервисных аккаунтов не использовались %2\$d дн. Отзовите их, если они больше не нужны.\x00%1\$s ключей сервисных аккаунтов не использовались %2\$d дн. Отзовите их, если они больше не нужны.",
 		'%1$s stores its data in a database. Create an empty database and a database user in your hosting control panel (often under %2$sMySQL Databases%3$s), then enter the details here.' => '%1$s хранит данные в базе данных. Создайте пустую базу данных и пользователя базы данных в панели управления хостингом (обычно в разделе %2$sБазы данных MySQL%3$s), затем введите данные здесь.',
 		'%1$s uploaded, %2$s failed. See details above.' => 'Загружено: %1$s, с ошибкой: %2$s. Подробности см. выше.',

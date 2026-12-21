@@ -68,6 +68,7 @@ return [
 		'%1$s needs %2$s' => '%1$s 需要 %2$s',
 		'%1$s of %2$s' => '%1$s / %2$s',
 		'%1$s of %2$s used' => '已用 %1$s / %2$s',
+		'%1$s out of 5 from %2$s rating' => '%1$s / 5，共 %2$s 条评分',
 		'%1$s service account key was not used for %2$d days. Revoke it if it is no longer needed.' => '%1$s 个服务账户密钥已 %2$d 天未使用。如不再需要，请撤销。',
 		'%1$s stores its data in a database. Create an empty database and a database user in your hosting control panel (often under %2$sMySQL Databases%3$s), then enter the details here.' => '%1$s 将数据存储在数据库中。请在主机控制面板中创建一个空数据库和一个数据库用户（通常位于%2$sMySQL 数据库%3$s下），然后在此处输入详细信息。',
 		'%1$s uploaded, %2$s failed. See details above.' => '已上传 %1$s 个，%2$s 个失败。请查看上方的详细信息。',

@@ -18,8 +18,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
   app (rating, optional title and body) and can edit it; visitors can also
   review without an account when the new **Allow Guest Reviews** setting is on,
   identified only by a keyed hash of their email address. Reviews appear on
-  the public app page, the app's admin page and the app owner's client
-  dashboard page, where owners can reply to or delete them. An app's average
+  the public app page, its listing card in the repository, the app's admin
+  page and the app owner's client dashboard page, where owners can reply to or
+  delete them. An app's average
   rating and rating counts feed its existing rating figures and the app
   analytics summary.
 - Two settings under **Options → Reviews and ratings**: **Allow Guest Reviews**

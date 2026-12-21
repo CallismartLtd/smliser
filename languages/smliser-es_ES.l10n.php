@@ -68,6 +68,7 @@ return [
 		'%1$s needs %2$s' => '%1$s necesita %2$s',
 		'%1$s of %2$s' => '%1$s de %2$s',
 		'%1$s of %2$s used' => '%1$s de %2$s en uso',
+		'%1$s out of 5 from %2$s rating' => "%1\$s de 5 con %2\$s valoración\x00%1\$s de 5 con %2\$s valoraciones",
 		'%1$s service account key was not used for %2$d days. Revoke it if it is no longer needed.' => "%1\$s clave de cuenta de servicio no se ha usado en %2\$d días. Revócala si ya no se necesita.\x00%1\$s claves de cuentas de servicio no se han usado en %2\$d días. Revócalas si ya no se necesitan.",
 		'%1$s stores its data in a database. Create an empty database and a database user in your hosting control panel (often under %2$sMySQL Databases%3$s), then enter the details here.' => '%1$s guarda sus datos en una base de datos. Crea una base de datos vacía y un usuario de base de datos en el panel de control de tu alojamiento (a menudo en %2$sBases de datos MySQL%3$s) y luego introduce los datos aquí.',
 		'%1$s uploaded, %2$s failed. See details above.' => '%1$s subido(s), %2$s con error. Consulta los detalles arriba.',

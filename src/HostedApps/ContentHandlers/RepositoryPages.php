@@ -642,19 +642,21 @@ final class RepositoryPages {
 	 * An app's card.
 	 *
 	 * @param AbstractHostedApp $app
-	 * @return array{type: string, slug: string, name: string, url: string, icon: string, summary: string, version: string, author: string, updated: \DateTimeImmutable}
+	 * @return array{type: string, slug: string, name: string, url: string, icon: string, summary: string, version: string, author: string, updated: \DateTimeImmutable, rating: float, num_ratings: int}
 	 */
 	private function card( AbstractHostedApp $app ) : array {
 		return [
-			'type'    => $app->get_type(),
-			'slug'    => $app->get_slug(),
-			'name'    => $app->get_name(),
-			'url'     => $app->get_url()->url(),
-			'icon'    => $app->get_icon(),
-			'summary' => trim( strip_tags( $app->get_short_description() ) ),
-			'version' => $app->get_version(),
-			'author'  => $app->get_author(),
-			'updated' => $app->get_updated_at(),
+			'type'        => $app->get_type(),
+			'slug'        => $app->get_slug(),
+			'name'        => $app->get_name(),
+			'url'         => $app->get_url()->url(),
+			'icon'        => $app->get_icon(),
+			'summary'     => trim( strip_tags( $app->get_short_description() ) ),
+			'version'     => $app->get_version(),
+			'author'      => $app->get_author(),
+			'updated'     => $app->get_updated_at(),
+			'rating'      => $app->get_average_rating(),
+			'num_ratings' => $app->get_num_ratings(),
 		];
 	}
 

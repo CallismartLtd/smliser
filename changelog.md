@@ -25,6 +25,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
   (slug `dashboard-greeting`). It no longer adds the public
   `/admin-greeting/hello` page; it only shows the time-aware, animated
   greeting in the admin dashboard's top menu.
+- The Make it Snow extension adapts its snowflakes to light and dark themes
+  and varies their shapes, sizes, glow, sway and drift for a more natural
+  presentation.
 
 ### Upgrade notes
 

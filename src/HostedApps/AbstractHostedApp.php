@@ -806,11 +806,22 @@ abstract class AbstractHostedApp extends DataStore implements HostedAppsInterfac
 	 * @return float
 	 */
 	public function get_average_rating() : float {
-		$total_ratings = array_sum( $this->ratings );
-		$num_ratings   = $this->get_num_ratings();
+		$sum   = 0;
+		$count = 0;
 
-		if ( $num_ratings > 0 ) {
-			return round( $total_ratings / $num_ratings, 2 );
+		// The ratings array holds how many reviews gave each star value.
+		foreach ( $this->ratings as $star => $reviews ) {
+			$stars = (int) $star;
+			$total = (int) $reviews;
+
+			if ( $stars >= 1 && $stars <= 5 && $total > 0 ) {
+				$sum += $stars * $total;
+				$count += $total;
+			}
+		}
+
+		if ( $count > 0 ) {
+			return round( $sum / $count, 2 );
 		}
 
 		return 0;

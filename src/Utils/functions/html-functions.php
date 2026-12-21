@@ -881,7 +881,7 @@ if ( ! function_exists( 'checked' ) ) {
 	 * @param mixed $current    The current value to check.
 	 * @param bool  $echo       Whether to echo or return the attribute string.d 
 	 */
-	function checked( mixed $value, mixed $current, bool $echo ) : string {
+	function checked( mixed $value, mixed $current, bool $echo = true ) : string {
 		return attribute_matched( $value, $current, $echo, 'checked' );
 	}
 }

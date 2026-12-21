@@ -3117,3 +3117,328 @@ code {
 	outline: 0;
 	background: transparent;
 }
+
+/* ---- Ratings & reviews on an app's page ---- */
+
+.app-reviews_summary {
+	display: grid;
+	grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+	gap: 24px;
+	align-items: center;
+	margin-bottom: 20px;
+}
+
+.app-reviews_average {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	align-items: flex-start;
+}
+
+.app-reviews_average-value {
+	font-size: 2rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.app-reviews_stars {
+	display: inline-flex;
+	gap: 2px;
+	color: #f59e0b;
+	font-size: 15px;
+}
+
+/* A star is a plain character: the public theme ships no icon font. */
+.app-star {
+	color: var(--border);
+	font-style: normal;
+	line-height: 1;
+}
+
+.app-star.is-full {
+	color: #f59e0b;
+}
+
+/* A half star fills its left half. */
+.app-star.is-half {
+	background: linear-gradient(to right, #f59e0b 50%, var(--border) 50%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	color: transparent;
+}
+
+.app-reviews_count {
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.app-reviews_bars {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.app-reviews_bars li {
+	display: grid;
+	grid-template-columns: 34px minmax(0, 1fr) 44px;
+	gap: 10px;
+	align-items: center;
+	font-size: 12.5px;
+}
+
+.app-reviews_bar-label {
+	display: inline-flex;
+	gap: 3px;
+	align-items: center;
+	justify-content: flex-end;
+	color: var(--muted);
+}
+
+.app-reviews_bar-label .app-star.is-full {
+	color: #f59e0b;
+}
+
+.app-reviews_bar {
+	height: 8px;
+	border-radius: 999px;
+	background: var(--border);
+	overflow: hidden;
+}
+
+.app-reviews_bar>span {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: #f59e0b;
+}
+
+.app-reviews_bar-value {
+	color: var(--muted);
+	text-align: right;
+}
+
+.app-reviews_list {
+	display: grid;
+	gap: 14px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.app-review {
+	padding: 16px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: var(--bg);
+}
+
+.app-review_head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 6px;
+}
+
+.app-review_author {
+	font-weight: 600;
+}
+
+.app-review_date {
+	margin-left: auto;
+	color: var(--muted);
+	font-size: 12.5px;
+}
+
+.app-review_title {
+	margin: 0 0 6px;
+	font-size: 0.95rem;
+}
+
+.app-review_content {
+	color: var(--ink);
+	font-size: 13.5px;
+	white-space: pre-line;
+}
+
+.app-review_reply {
+	margin: 12px 0 0;
+	padding: 10px 14px;
+	border-left: 3px solid var(--accent);
+	border-radius: 0 8px 8px 0;
+	background: var(--accent-bg);
+	font-size: 13px;
+}
+
+.app-review_reply strong {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 12.5px;
+}
+
+.app-review_reply p {
+	margin: 0 0 4px;
+	white-space: pre-line;
+}
+
+.app-review_reply time {
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.app-reviews_pagination {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 20px;
+}
+
+.app-review-form {
+	margin-top: 20px;
+	padding: 18px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: var(--surface);
+}
+
+.app-review-form h3 {
+	margin-bottom: 12px;
+	font-size: 1rem;
+}
+
+.app-review-form_field {
+	margin-bottom: 14px;
+}
+
+.app-review-form_field label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: 600;
+	font-size: 13.5px;
+}
+
+.app-review-form_field input[type="text"],
+.app-review-form_field input[type="email"],
+.app-review-form_field textarea {
+	width: 100%;
+	max-width: 480px;
+}
+
+.app-review-form_label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: 600;
+	font-size: 13.5px;
+}
+
+/* A 1-5 star picker: radios in 5..1 order, shown reversed, so the
+   checked star and every star above it light up. */
+.app-review-form_stars {
+	display: inline-flex;
+	flex-direction: row-reverse;
+	gap: 2px;
+}
+
+.app-review-form_stars input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
+
+.app-review-form_stars label {
+	margin: 0;
+	color: var(--muted);
+	font-size: 22px;
+	cursor: pointer;
+}
+
+/* The character inside follows the label's state colour. */
+.app-review-form_stars label .app-star {
+	color: inherit;
+	font-size: inherit;
+}
+
+.app-review-form_stars input:checked~label,
+.app-review-form_stars label:hover,
+.app-review-form_stars label:hover~label {
+	color: #f59e0b;
+}
+
+.app-review-form_stars input:focus-visible~label {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+	.app-reviews_summary {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ---- The app's reviews in the client dashboard ---- */
+
+.app-review-list {
+	display: grid;
+	gap: 14px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.app-review-item {
+	padding: 14px 16px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: var(--surface);
+}
+
+.app-review-item_head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 6px;
+	font-size: 13.5px;
+}
+
+.app-review-item_title {
+	margin: 0 0 4px;
+	font-size: 13.5px;
+}
+
+.app-review-item_content {
+	margin: 0 0 6px;
+	font-size: 13.5px;
+	white-space: pre-line;
+}
+
+.app-review-item_reply {
+	margin: 10px 0 0;
+	padding: 8px 12px;
+	border-left: 3px solid var(--accent);
+	border-radius: 0 8px 8px 0;
+	background: var(--accent-bg);
+	font-size: 13px;
+	white-space: pre-line;
+}
+
+.app-review-item_reply strong {
+	display: block;
+	margin-bottom: 2px;
+	font-size: 12.5px;
+}
+
+.app-review-item .record-actions form {
+	margin: 0;
+}
+
+.app-review-item .record-actions textarea {
+	width: 100%;
+	max-width: 560px;
+	margin-top: 4px;
+}

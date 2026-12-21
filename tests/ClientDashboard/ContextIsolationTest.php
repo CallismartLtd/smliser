@@ -50,6 +50,7 @@ use SmartLicenseServer\Environments\Application\Theming\View;
 use SmartLicenseServer\Exceptions\FileRequestException;
 use SmartLicenseServer\FileSystem\DownloadsApi\FileRequestController;
 use SmartLicenseServer\HostedApps\OwnerAppScope;
+use SmartLicenseServer\HostedApps\Reviews\AppReviewService;
 use SmartLicenseServer\HostedApps\Transfers\AppTransferService;
 use SmartLicenseServer\HostedApps\WPPlugin;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
@@ -143,7 +144,7 @@ final class ContextIsolationTest extends TestCase {
 			'overview'      => new OverviewPage( $guard, $urls, new OwnerAppScope( $guard ), new AppOwnerScope( $guard ) ),
 			'licenses'      => new LicensesPage( $guard, $urls, $this->createStub( RepositoryAnalytics::class ), $this->createStub( SalesService::class ), $this->bare( SalesUrls::class ) ),
 			'purchases'     => new PurchasesPage( $guard, $urls, $this->bare( SalesUrls::class ), $this->bare( MonetizationRegistry::class ) ),
-			'apps'          => new AppsPage( new OwnerAppScope( $guard ), $urls, $this->bare( AppStatsSummary::class ), $this->bare( AppTransferService::class ), $guard, new AppMonetizationPage( new OwnerAppScope( $guard ), $urls, $this->createStub( TierEditor::class ), $this->bare( SalesUrls::class ) ) ),
+			'apps'          => new AppsPage( new OwnerAppScope( $guard ), $urls, $this->bare( AppStatsSummary::class ), $this->bare( AppTransferService::class ), $guard, new AppMonetizationPage( new OwnerAppScope( $guard ), $urls, $this->createStub( TierEditor::class ), $this->bare( SalesUrls::class ) ), $this->bare( AppReviewService::class ) ),
 			'app-licenses'  => new AppLicensesPage( new AppOwnerScope( $guard ), $urls, $this->createStub( RepositoryAnalytics::class ) ),
 			'organizations' => new OrganizationsPage( $guard, $urls, $this->bare( OrganizationInvitations::class ), $this->createStub( AvatarManager::class ) ),
 			'account'       => new AccountPage( $guard, $urls, $this->bare( AuthenticationFactorManager::class ), $this->bare( AccountDeletion::class ) ),

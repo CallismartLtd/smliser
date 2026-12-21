@@ -160,9 +160,22 @@ class Software extends AbstractHostedApp {
 		];
 		$self->set_section( $sections );
 		$self->short_description = $repo_class->get_short_description( $self );
-		
 
+		/**
+		 * Rating figures, as kept by AppReviewService (the REST contract
+		 * reports them as rating, ratings and num_ratings).
+		 */
+		$self->set_ratings( $self->get_meta( 'ratings',
+			[
+				'5' => 0,
+				'4' => 0,
+				'3' => 0,
+				'2' => 0,
+				'1' => 0,
+			]
+		) );
 
+		$self->set_num_ratings( $self->get_meta( 'num_ratings', 0 ) );
 
 		return $self;
 	}

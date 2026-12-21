@@ -22,6 +22,8 @@ use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\HostedApps\HostedApplicationService;
 use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\HostedApps\OwnerAppScope;
+use SmartLicenseServer\HostedApps\Reviews\AppReview;
+use SmartLicenseServer\HostedApps\Reviews\AppReviewService;
 use SmartLicenseServer\HostedApps\Transfers\AppTransferPolicy;
 use SmartLicenseServer\HostedApps\Transfers\AppTransferService;
 use SmartLicenseServer\Security\Context\Guard;
@@ -44,6 +46,7 @@ use SmartLicenseServer\Utils\Format;
  *   adding / editing / deleting artifacts   upload_artifacts / edit_artifacts / delete_artifacts
  *   downloading the package and artifacts   download
  *   downloads and client access figures     view_stats
+ *   the app's reviews: reply and delete     manage_reviews
  *   offering the app to another owner       transfer (AppTransferPolicy; with the password)
  *
  * A suspended app is the platform's decision: its owner sees why it is
@@ -85,6 +88,7 @@ final class AppsPage implements ClientPageInterface {
 	 * @param AppTransferService $transfers  Offers of apps to other owners.
 	 * @param Guard               $guard        The signed-in principal.
 	 * @param AppMonetizationPage $monetization The apps' pricing (the Monetization submenu).
+	 * @param AppReviewService    $reviews    The apps' ratings and reviews.
 	 */
 	public function __construct(
 		private OwnerAppScope $scope,
@@ -92,7 +96,8 @@ final class AppsPage implements ClientPageInterface {
 		private AppStatsSummary $stats,
 		private AppTransferService $transfers,
 		private Guard $guard,
-		private AppMonetizationPage $monetization
+		private AppMonetizationPage $monetization,
+		private AppReviewService $reviews
 	) {}
 
 	public function get_menu_key() : string {
@@ -286,13 +291,21 @@ final class AppsPage implements ClientPageInterface {
 	 *       download_url: string}> $artifacts The main package first; download_url "" without the download action.
 	 *   list<array{icon: string, label: string, value: string, color: string, subtitle?: string, highlight?: bool}> $stats
 	 *       The last 30 days' figures; empty without the view_stats action.
+	 *   array{summary: array{total: int, average: float, ratings: array{5: int, 4: int, 3: int, 2: int, 1: int},
+	 *       pending: int, replied: int},
+	 *       items: list<array{id: int, author: string, rating: int, title: string, content: string,
+	 *           status: string, status_label: string, created: string, reply: string, reply_date: string}>,
+	 *       can_manage: bool} $reviews
+	 *       The app's newest reviews of every status, with its rating figures;
+	 *       can_manage says whether the role may reply to or delete them.
 	 *   int $max_size Largest upload, in bytes.
 	 *   string $list_url The list.
 	 *   array{owner: string, can_transfer: bool, problem: string, days: int,
 	 *       pending: array{id: int, to: string, expires: string, can_cancel: bool}|null} $ownership
 	 *       Who owns the app, and its transfer: problem says why it cannot be offered ("" when it can).
 	 *   array<string, string> $actions Action URLs: save, status, delete, asset_upload, asset_delete,
-	 *       artifact_upload, artifact_update, artifact_delete, transfer_request, transfer_cancel.
+	 *       artifact_upload, artifact_update, artifact_delete, review_reply, review_delete,
+	 *       transfer_request, transfer_cancel.
 	 *
 	 * @param Request $request
 	 * @return View
@@ -433,6 +446,7 @@ final class AppsPage implements ClientPageInterface {
 				'assets'    => $assets,
 				'artifacts' => $artifacts,
 				'stats'     => $can['view_stats'] ? AppStatsSummary::stats( $this->stats->analytics( $app ) ) : [],
+				'reviews'   => $this->reviews_data( $app, $can['manage_reviews'] ?? false ),
 				'max_size'  => \smliser_max_upload_size(),
 				'list_url'  => $this->urlmanager->client_dashboard_url( 'apps' )->url(),
 				'ownership' => $this->ownership( $app, $can['transfer'] ),
@@ -448,6 +462,8 @@ final class AppsPage implements ClientPageInterface {
 					'artifact_upload'  => $this->action_url( 'apps/artifacts/upload' ),
 					'artifact_update'  => $this->action_url( 'apps/artifacts/update' ),
 					'artifact_delete'  => $this->action_url( 'apps/artifacts/delete' ),
+					'review_reply'     => $this->action_url( 'apps/reviews/reply' ),
+					'review_delete'    => $this->action_url( 'apps/reviews/delete' ),
 					'transfer_request' => $this->action_url( 'apps/transfer/request' ),
 					'transfer_cancel'  => $this->action_url( 'apps/transfer/cancel' ),
 					'health'           => $this->urlmanager->client_dashboard_url( 'json/apps/health' )
@@ -472,6 +488,46 @@ final class AppsPage implements ClientPageInterface {
 	| HELPERS
 	|---------
 	*/
+
+	/**
+	 * The app's reviews for its page: the newest ones of every status,
+	 * with the app's rating figures, and whether the role may act on them.
+	 *
+	 * @param AbstractHostedApp $app
+	 * @param bool              $can_manage Whether the role may reply to or delete reviews.
+	 * @return array{
+	 *     summary: array{total: int, average: float, ratings: array{5: int, 4: int, 3: int, 2: int, 1: int},
+	 *         pending: int, replied: int},
+	 *     items: list<array{id: int, author: string, rating: int, title: string, content: string,
+	 *         status: string, status_label: string, created: string, reply: string, reply_date: string}>,
+	 *     can_manage: bool
+	 * }
+	 */
+	private function reviews_data( AbstractHostedApp $app, bool $can_manage ) : array {
+		$labels = AppReview::status_labels();
+		$items  = [];
+
+		foreach ( $this->reviews->recent_for_app( $app->get_id() ) as $review ) {
+			$items[] = [
+				'id'           => $review->id,
+				'author'       => $review->author_name,
+				'rating'       => $review->rating,
+				'title'        => $review->title,
+				'content'      => $review->content,
+				'status'       => $review->status,
+				'status_label' => $labels[ $review->status ] ?? $review->status,
+				'created'      => \smliser_format_datetime( $review->created_at ),
+				'reply'        => $review->owner_reply,
+				'reply_date'   => \smliser_format_datetime( $review->owner_reply_at ),
+			];
+		}
+
+		return [
+			'summary'    => $this->reviews->summary( $app->get_id() ),
+			'items'      => $items,
+			'can_manage' => $can_manage,
+		];
+	}
 
 	/**
 	 * Who owns the app, and its pending transfer.

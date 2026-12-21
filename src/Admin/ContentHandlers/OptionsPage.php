@@ -627,6 +627,25 @@ class OptionsPage implements AdminPageInterface {
 					),
 				],
 			],
+			'reviews' => [
+				'title'       => smliser__( 'Reviews and ratings' ),
+				'description' => smliser__( 'How people rate and review the apps hosted here.' ),
+				'icon'        => 'ti ti-star',
+				'fields'      => [
+					$this->checkbox_field(
+						smliser__( 'Allow Guest Reviews' ),
+						smliser__( 'Let visitors without an account rate and review apps. Guests give their name and email address; only a keyed hash of the address is stored, and each address can review an app once.' ),
+						Settings::ALLOW_GUEST_REVIEWS,
+						$settings->get( Settings::ALLOW_GUEST_REVIEWS, '0' )
+					),
+					$this->checkbox_field(
+						smliser__( 'Moderate Reviews' ),
+						smliser__( 'Hold new and changed reviews until an administrator approves them. Only approved reviews are shown publicly and counted in an app\'s rating.' ),
+						Settings::REVIEW_MODERATION,
+						$settings->get( Settings::REVIEW_MODERATION, '0' )
+					),
+				],
+			],
 			'legal' => [
 				'title'       => smliser__( 'Legal pages' ),
 				'description' => smliser__( 'Linked from sign-up, checkout and the public pages.' ),
@@ -817,6 +836,30 @@ class OptionsPage implements AdminPageInterface {
 					'autocomplete' => 'off',
 					'spellcheck'   => 'off',
 				],
+			],
+		];
+	}
+
+	/**
+	 * A boolean field, shown as a toggle switch.
+	 *
+	 * An unchecked box posts nothing, so SettingsController::save_general_settings()
+	 * saves "0" for a checkbox field the request does not carry.
+	 *
+	 * @param string $label Translated label.
+	 * @param string $help  Translated help text.
+	 * @param string $name  Input name: the setting key.
+	 * @param mixed  $value Current value; truthy when on.
+	 * @return array<string, mixed>
+	 */
+	private function checkbox_field( string $label, string $help, string $name, mixed $value ) : array {
+		return [
+			'label' => $label,
+			'help'  => $help,
+			'input' => [
+				'type'  => 'checkbox',
+				'name'  => $name,
+				'value' => in_array( (string) $value, [ '1', 'true', 'yes', 'on' ], true ) ? 1 : 0,
 			],
 		];
 	}

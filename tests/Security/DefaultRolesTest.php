@@ -39,6 +39,7 @@ final class DefaultRolesTest extends TestCase {
 		'download package files'           => [ 'hosted_apps.access_files', 'repository.download' ],
 		'see an app'                       => [ 'hosted_apps.update', 'repository.view', 'analytics.view' ],
 		'see app statistics'               => [ 'analytics.view' ],
+		'reply to or delete app reviews'   => [ 'hosted_apps.manage_reviews' ],
 
 		// Money.
 		'turn monetization on'             => [ 'monetization.create' ],
@@ -77,6 +78,7 @@ final class DefaultRolesTest extends TestCase {
 			'create an app', 'edit an app / publish a version', 'change an app status', 'delete an app', 'transfer an app',
 			'upload a new artifact (REST)', 'replace an artifact (REST PUT)', 'delete an artifact',
 			'upload an image', 'replace an image (REST PUT)', 'delete an image', 'download package files', 'see an app', 'see app statistics',
+			'reply to or delete app reviews',
 			'turn monetization on', 'edit monetization', 'add a pricing tier', 'remove a pricing tier',
 			'issue a license', 'change a license', 'revoke a license', 'free a licensed site', 'delete a license',
 			'manage service accounts',
@@ -85,6 +87,7 @@ final class DefaultRolesTest extends TestCase {
 			'create an app', 'edit an app / publish a version', 'change an app status', 'delete an app', 'transfer an app',
 			'upload a new artifact (REST)', 'replace an artifact (REST PUT)', 'delete an artifact',
 			'upload an image', 'replace an image (REST PUT)', 'delete an image', 'download package files', 'see an app', 'see app statistics',
+			'reply to or delete app reviews',
 			'turn monetization on', 'edit monetization', 'add a pricing tier', 'remove a pricing tier',
 			'issue a license', 'change a license', 'revoke a license', 'free a licensed site', 'delete a license',
 			'manage service accounts', 'manage organization members',
@@ -93,6 +96,7 @@ final class DefaultRolesTest extends TestCase {
 			'create an app', 'edit an app / publish a version', 'change an app status', 'delete an app',
 			'upload a new artifact (REST)', 'replace an artifact (REST PUT)', 'delete an artifact',
 			'upload an image', 'replace an image (REST PUT)', 'delete an image', 'download package files', 'see an app', 'see app statistics',
+			'reply to or delete app reviews',
 			'turn monetization on', 'edit monetization', 'add a pricing tier', 'remove a pricing tier',
 			'issue a license', 'change a license', 'revoke a license', 'free a licensed site', 'delete a license',
 		],
@@ -100,6 +104,7 @@ final class DefaultRolesTest extends TestCase {
 			'create an app', 'edit an app / publish a version', 'change an app status',
 			'upload a new artifact (REST)', 'replace an artifact (REST PUT)', 'delete an artifact',
 			'upload an image', 'replace an image (REST PUT)', 'delete an image', 'download package files', 'see an app', 'see app statistics',
+			'reply to or delete app reviews',
 		],
 		'license_manager'    => [
 			'see an app', 'add a pricing tier', 'remove a pricing tier',
@@ -113,6 +118,7 @@ final class DefaultRolesTest extends TestCase {
 			'create an app', 'edit an app / publish a version', 'change an app status', 'delete an app',
 			'upload a new artifact (REST)', 'replace an artifact (REST PUT)', 'delete an artifact',
 			'upload an image', 'replace an image (REST PUT)', 'delete an image', 'download package files', 'see an app', 'see app statistics',
+			'reply to or delete app reviews',
 			'turn monetization on', 'edit monetization', 'add a pricing tier', 'remove a pricing tier',
 			'issue a license', 'change a license', 'revoke a license', 'free a licensed site', 'delete a license',
 			'open the admin dashboard', 'work on every owner\'s records', 'use the admin Repository', 'use the admin Licenses', 'send broadcasts',

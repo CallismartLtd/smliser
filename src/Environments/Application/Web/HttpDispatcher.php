@@ -15,6 +15,7 @@ use SmartLicenseServer\Admin\ActionHandlers\AccountManagements;
 use SmartLicenseServer\Admin\ActionHandlers\AppManagement;
 use SmartLicenseServer\Admin\ActionHandlers\AppMonetization;
 use SmartLicenseServer\Admin\ActionHandlers\PurchaseReview;
+use SmartLicenseServer\Admin\ActionHandlers\ReviewModeration;
 use SmartLicenseServer\Admin\ActionHandlers\OtherFormsActions;
 use SmartLicenseServer\Admin\ActionHandlers\SystemManagement;
 use SmartLicenseServer\Admin\ActionHandlers\UpdateManagement;
@@ -36,7 +37,9 @@ use SmartLicenseServer\ClientDashboard\ActionHandlers\AppLicenseActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\OrganizationActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\PreferenceManagement;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\AccountManagement;
+use SmartLicenseServer\ClientDashboard\ActionHandlers\ReviewActions;
 use SmartLicenseServer\ClientDashboard\ActionHandlers\SecurityManagement;
+use SmartLicenseServer\HostedApps\Reviews\ReviewActions as PublicReviewActions;
 use SmartLicenseServer\ClientDashboard\Page\Dispatcher as ClientDashboardDispatcher;
 use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Core\Request;
@@ -438,6 +441,11 @@ final class HttpDispatcher {
 					$this->router->post( 'purchase-reject', [PurchaseReview::class, 'handle_reject'] );
 					$this->router->post( 'purchase-remove-receipt', [PurchaseReview::class, 'handle_remove_receipt'] );
 					$this->router->post( 'purchase-delete', [PurchaseReview::class, 'handle_delete'] );
+
+					// App review moderation (ReviewModeration).
+					$this->router->post( 'review-approve', [ReviewModeration::class, 'handle_approve'] );
+					$this->router->post( 'review-reject', [ReviewModeration::class, 'handle_reject'] );
+					$this->router->post( 'review-delete', [ReviewModeration::class, 'handle_delete'] );
 
 					$this->router->post(
 						pattern: 'broadcast-save',
@@ -887,6 +895,17 @@ final class HttpDispatcher {
 						handler: [AppActions::class, 'delete_artifact']
 					);
 
+					// The reviews of the owner's apps (ReviewActions).
+					$this->router->post(
+						pattern: 'apps/reviews/reply',
+						handler: [ReviewActions::class, 'reply']
+					);
+
+					$this->router->post(
+						pattern: 'apps/reviews/delete',
+						handler: [ReviewActions::class, 'delete']
+					);
+
 					// Offering an app to another owner, and answering offers (AppTransferActions).
 					$this->router->post(
 						pattern: 'apps/transfer/request',
@@ -1037,6 +1056,14 @@ final class HttpDispatcher {
 				$this->router->get(
 					pattern: '{app_type}/{app_slug}/assets/{asset_name:.+}',
 					handler: [FileRequestController::class, 'get_app_static_asset']
+				);
+
+				// The review form on an app's page: visitors and, when the
+				// site allows it, guests post their rating and review here.
+				$this->router->post(
+					pattern: '{app_type}/{app_slug}/reviews',
+					handler: [PublicReviewActions::class, 'submit'],
+					middleware: [CSRFMiddleware::class]
 				);
 			},
 			middleware: []

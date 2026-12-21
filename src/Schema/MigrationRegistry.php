@@ -63,6 +63,8 @@ final class MigrationRegistry {
 		Migrations\CreatePurchaseLedger::class,
 		// Schema 0.2.12.
 		Migrations\RedesignMonetization::class,
+		// Schema 0.2.13.
+		Migrations\CreateAppReviewsTable::class,
 	];
 
 	/**

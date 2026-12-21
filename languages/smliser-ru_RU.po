@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-18 15:37+0000\n"
+"POT-Creation-Date: 2026-12-21 20:12+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Русский (Россия)\n"
 "Language: ru_RU\n"
@@ -87,7 +87,7 @@ msgstr " в вашем аккаунте. Если это были не вы, з�
 msgid " two-factor authentication is disabled."
 msgstr " двухфакторная аутентификация отключена."
 
-#: src/SettingsAPI/SettingsController.php:181
+#: src/SettingsAPI/SettingsController.php:191
 #, php-format
 msgid "\"%s\" cannot be used as the %s: it is reserved. Reserved: %s."
 msgstr "«%s» нельзя использовать как %s: значение зарезервировано. Зарезервированные: %s."
@@ -136,7 +136,7 @@ msgid "\"%s\" is not a price. Give a currency code such as USD and an amount abo
 msgstr "«%s» — это не цена. Укажите код валюты, например USD, и сумму больше нуля, например 49.00."
 
 #. translators: %s: the submitted value.
-#: src/SettingsAPI/SettingsController.php:146
+#: src/SettingsAPI/SettingsController.php:156
 #, php-format
 msgid "\"%s\" is not a timezone, date format or time format this site can use."
 msgstr "«%s» — не часовой пояс, не формат даты и не формат времени, которые может использовать этот сайт."
@@ -375,7 +375,7 @@ msgid "%1$s · %2$s installer"
 msgstr "%1$s · установщик %2$s"
 
 #. translators: 1: file size, 2: MIME type, 3: date.
-#: themes/default/templates/pages/client/app.php:229
+#: themes/default/templates/pages/client/app.php:341
 #, php-format
 msgid "%1$s · %2$s · updated %3$s"
 msgstr "%1$s · %2$s · обновлено %3$s"
@@ -521,6 +521,11 @@ msgstr "%d из %d запланированных задач просрочен�
 msgid "%d of unlimited"
 msgstr "%d из неограниченного числа"
 
+#: templates/admin/contents/repository/view.php:334 themes/default/templates/pages/client/app.php:162 themes/default/templates/pages/repository/app.php:189
+#, php-format
+msgid "%d out of 5"
+msgstr "%d из 5"
+
 #: src/Background/Jobs/Purchases/RasterizeReceiptJob.php:50
 #, php-format
 msgid "%d page(s) rendered."
@@ -549,6 +554,11 @@ msgstr "Зарегистрировано: %d"
 #, php-format
 msgid "%d scheduled task(s) recorded an error on their last run."
 msgstr "Запланированных задач с ошибкой при последнем запуске: %d."
+
+#: themes/default/templates/pages/repository/app.php:245 themes/default/templates/pages/repository/app.php:247
+#, php-format
+msgid "%d stars"
+msgstr "%d звёзд"
 
 #: src/Background/BackgroundSetup.php:537
 #, php-format
@@ -649,7 +659,7 @@ msgstr "%s Активируйте лицензию на этом домене е
 msgid "%s Assets"
 msgstr "Ресурсы %s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:724
+#: src/Admin/ContentHandlers/RepositoryPage.php:730
 #, php-format
 msgid "%s Distributable Artifacts"
 msgstr "Распространяемые артефакты %s"
@@ -669,7 +679,7 @@ msgstr[1] "%s аккаунта"
 msgstr[2] "%s аккаунтов"
 
 #. translators: %s: number of active licenses.
-#: templates/admin/contents/repository/view.php:117
+#: templates/admin/contents/repository/view.php:132
 #, php-format
 msgid "%s active"
 msgstr "%s активных"
@@ -738,12 +748,12 @@ msgstr "%s не существует."
 msgid "%s does not match its published checksum; the download may be damaged. Nothing was changed."
 msgstr "%s не совпадает с опубликованной контрольной суммой; загрузка может быть повреждена. Ничего не изменено."
 
-#: src/SettingsAPI/SettingsController.php:255
+#: src/SettingsAPI/SettingsController.php:265
 #, php-format
 msgid "%s email has been disabled."
 msgstr "Письмо «%s» отключено."
 
-#: src/SettingsAPI/SettingsController.php:254
+#: src/SettingsAPI/SettingsController.php:264
 #, php-format
 msgid "%s email has been enabled."
 msgstr "Письмо «%s» включено."
@@ -793,7 +803,7 @@ msgstr[1] "%s часа назад"
 msgstr[2] "%s часов назад"
 
 #. translators: %s: number of downloads.
-#: templates/admin/contents/repository/view.php:115
+#: templates/admin/contents/repository/view.php:130
 #, php-format
 msgid "%s in the last 30 days"
 msgstr "%s за последние 30 дней"
@@ -1018,10 +1028,24 @@ msgstr[0] "%s членство в организации ссылается на
 msgstr[1] "%s членства в организациях ссылаются на удалённых пользователей."
 msgstr[2] "%s членств в организациях ссылаются на удалённых пользователей."
 
+#: themes/default/templates/pages/repository/app.php:154
+#, php-format
+msgid "%s out of 5"
+msgstr "%s из 5"
+
 #: src/Security/Organizations/OrganizationService.php:157
 #, php-format
 msgid "%s owns %d app(s), including any in the trash. Delete them, or move them to another owner, before deleting the organization."
 msgstr "Владельцу %s принадлежат приложения (%d), включая находящиеся в корзине. Удалите их или передайте другому владельцу перед удалением организации."
+
+#. translators: %s: number of reviews waiting for approval.
+#: src/Analytics/AppStatsSummary.php:246
+#, php-format
+msgid "%s pending approval"
+msgid_plural "%s pending approval"
+msgstr[0] "%s ожидает одобрения"
+msgstr[1] "%s ожидают одобрения"
+msgstr[2] "%s ожидают одобрения"
 
 #. translators: %s: the image's name, e.g. "Site Logo".
 #: templates/admin/contents/options/site-image-field.php:64
@@ -1047,6 +1071,15 @@ msgid_plural "%s resource owners point to deleted users or organizations."
 msgstr[0] "%s владелец ресурсов ссылается на удалённого пользователя или организацию."
 msgstr[1] "%s владельца ресурсов ссылаются на удалённых пользователей или организации."
 msgstr[2] "%s владельцев ресурсов ссылаются на удалённых пользователей или организации."
+
+#. translators: %s: number of reviews waiting for approval.
+#: templates/admin/contents/repository/view.php:275
+#, php-format
+msgid "%s review is waiting for approval."
+msgid_plural "%s reviews are waiting for approval."
+msgstr[0] "%s отзыв ожидает одобрения."
+msgstr[1] "%s отзыва ожидают одобрения."
+msgstr[2] "%s отзывов ожидают одобрения."
 
 #: src/Environments/Application/Health/SystemHealth.php:1354
 #, php-format
@@ -1146,13 +1179,13 @@ msgstr[1] "%s приостановлены или отключены"
 msgstr[2] "%s приостановлены или отключены"
 
 #. translators: %s: email template name.
-#: src/SettingsAPI/SettingsController.php:433
+#: src/SettingsAPI/SettingsController.php:443
 #, php-format
 msgid "%s template reset to default."
 msgstr "Шаблон «%s» сброшен к стандартному."
 
 #. translators: %s: email template name.
-#: src/SettingsAPI/SettingsController.php:380
+#: src/SettingsAPI/SettingsController.php:390
 #, php-format
 msgid "%s template saved successfully."
 msgstr "Шаблон «%s» сохранён."
@@ -1236,8 +1269,8 @@ msgstr "(Дополнительных проверок, ещё выполняв�
 msgid "(Get-Acl -LiteralPath '"
 msgstr "(Get-Acl -LiteralPath '"
 
-#: themes/default/templates/pages/client/app-new.php:48 themes/default/templates/pages/client/app.php:144 themes/default/templates/pages/client/app.php:150 themes/default/templates/pages/client/app.php:159
-#: themes/default/templates/pages/client/app.php:288
+#: themes/default/templates/pages/client/app-new.php:48 themes/default/templates/pages/client/app.php:256 themes/default/templates/pages/client/app.php:262 themes/default/templates/pages/client/app.php:271
+#: themes/default/templates/pages/client/app.php:400
 msgid "(optional)"
 msgstr "(необязательно)"
 
@@ -1379,7 +1412,7 @@ msgid "A download token could not be issued; try again later."
 msgstr "Не удалось выдать токен загрузки; повторите попытку позже."
 
 #. translators: %s: size limit, e.g. 2 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1234
+#: src/Environments/Application/Web/HttpDispatcher.php:1261
 #, php-format
 msgid "A file is too large: this server accepts files up to %s. Upload a smaller file, or ask the site's administrators to raise the limit (upload_max_filesize)."
 msgstr "Файл слишком большой: этот сервер принимает файлы до %s. Загрузите файл поменьше или попросите администраторов сайта увеличить лимит (upload_max_filesize)."
@@ -1476,7 +1509,7 @@ msgstr "Параметр имеет неожиданный тип или фор�
 msgid "A passkey was removed from your account. It can no longer be used to sign in."
 msgstr "Ключ доступа (passkey) удалён из вашего аккаунта. Его больше нельзя использовать для входа."
 
-#: themes/default/templates/pages/client/app.php:337
+#: themes/default/templates/pages/client/app.php:449
 msgid "A person, by their email address"
 msgstr "Человек — по адресу электронной почты"
 
@@ -1530,7 +1563,7 @@ msgstr "Один файл; сервер базы данных не нужен. �
 msgid "A status update for your application."
 msgstr "Обновление статуса вашего приложения."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:488
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:544
 msgid "A suspended app cannot be transferred."
 msgstr "Приостановленное приложение нельзя передать."
 
@@ -1542,6 +1575,10 @@ msgstr "Приостановленную или деактивированную
 #, php-format
 msgid "A trashed %s already has the slug \"%s\"; purge it first."
 msgstr "У удалённого в корзину %s уже есть ярлык «%s»; сначала удалите его окончательно."
+
+#: src/HostedApps/Reviews/AppReviewService.php:153
+msgid "A user"
+msgstr "Пользователь"
 
 #: src/Exceptions/FileRequestException.php:111
 msgid "A valid token is required to access the license document file."
@@ -1648,7 +1685,7 @@ msgstr "API-ключ не указан."
 msgid "APP ID"
 msgstr "ID приложения"
 
-#: themes/default/templates/pages/client/app.php:152 assets/js/admin/apps-uploader.js:1398 assets/js/manifest-editor.js:107
+#: themes/default/templates/pages/client/app.php:264 assets/js/admin/apps-uploader.js:1398 assets/js/manifest-editor.js:107
 msgid "APP JSON Editor"
 msgstr "JSON-редактор приложения"
 
@@ -1715,7 +1752,7 @@ msgstr "Доступ запрещён. Чтобы просматривать э�
 msgid "Access Denied. You must be logged into a valid administrator account to view this page.[Log In Again][Return to Homepage]"
 msgstr "Доступ запрещён. Чтобы просматривать эту страницу, войдите в действительную учётную запись администратора.[Войти снова][На главную]"
 
-#: src/Analytics/AppStatsSummary.php:188
+#: src/Analytics/AppStatsSummary.php:193
 msgid "Access Growth"
 msgstr "Рост обращений"
 
@@ -1805,7 +1842,7 @@ msgid "Action completed!"
 msgstr "Действие выполнено!"
 
 #: templates/admin/contents/accounts/index.php:175 templates/admin/contents/accounts/index.php:239 templates/admin/contents/accounts/principals.php:238 templates/admin/contents/license/view.php:357
-#: templates/admin/contents/options/email/templates.php:102
+#: templates/admin/contents/options/email/templates.php:102 templates/admin/contents/repository/view.php:326
 msgid "Actions"
 msgstr "Действия"
 
@@ -1875,7 +1912,7 @@ msgstr "Активные установки"
 msgid "Active Installations by Type (30 Days)"
 msgstr "Активные установки по типам (30 дней)"
 
-#: src/Analytics/AppStatsSummary.php:198
+#: src/Analytics/AppStatsSummary.php:203
 msgid "Active Installs"
 msgstr "Активные установки"
 
@@ -1883,11 +1920,11 @@ msgstr "Активные установки"
 msgid "Active Theme"
 msgstr "Активная тема"
 
-#: templates/admin/contents/repository/view.php:175
+#: templates/admin/contents/repository/view.php:190
 msgid "Active installs"
 msgstr "Активные установки"
 
-#: templates/admin/contents/license/view.php:251 templates/admin/contents/repository/view.php:340 themes/default/templates/pages/client/app-license.php:212
+#: templates/admin/contents/license/view.php:251 templates/admin/contents/repository/view.php:476 themes/default/templates/pages/client/app-license.php:212
 msgid "Activity"
 msgstr "Активность"
 
@@ -1918,16 +1955,16 @@ msgid "Adapters"
 msgstr "Адаптеры"
 
 #. translators: %s: kind of image, e.g. icons.
-#: themes/default/templates/pages/client/app.php:210
+#: themes/default/templates/pages/client/app.php:322
 #, php-format
 msgid "Add %s"
 msgstr "Добавить %s"
 
-#: templates/admin/contents/repository/edit-artifacts.php:112 themes/default/templates/pages/client/app.php:295
+#: templates/admin/contents/repository/edit-artifacts.php:112 themes/default/templates/pages/client/app.php:407
 msgid "Add Artifact"
 msgstr "Добавить артефакт"
 
-#: src/Admin/ContentHandlers/LicensePage.php:558 src/Admin/ContentHandlers/RepositoryPage.php:723 src/Admin/ContentHandlers/RepositoryPage.php:814 templates/admin/contents/license/index.php:28
+#: src/Admin/ContentHandlers/LicensePage.php:558 src/Admin/ContentHandlers/RepositoryPage.php:729 src/Admin/ContentHandlers/RepositoryPage.php:820 templates/admin/contents/license/index.php:28
 msgid "Add New"
 msgstr "Добавить"
 
@@ -1963,7 +2000,7 @@ msgstr "Добавить тариф"
 msgid "Add a pricing tier first."
 msgstr "Сначала добавьте тариф."
 
-#: themes/default/templates/pages/client/app.php:283
+#: themes/default/templates/pages/client/app.php:395
 msgid "Add an artifact"
 msgstr "Добавить артефакт"
 
@@ -1981,7 +2018,7 @@ msgstr "Добавить участника"
 msgid "Add member to %s"
 msgstr "Добавить участника в %s"
 
-#: src/Security/Permission/Capability.php:112
+#: src/Security/Permission/Capability.php:113
 msgid "Add members to organizations"
 msgstr "Добавление участников в организации"
 
@@ -2067,7 +2104,7 @@ msgstr "Не удалось начать дополнительную прове
 msgid "Admin"
 msgstr "Админ"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:875
+#: src/Admin/ContentHandlers/OptionsPage.php:918
 msgid "Admin URL Prefix"
 msgstr "Префикс URL администрирования"
 
@@ -2099,7 +2136,7 @@ msgstr "Оповещение"
 msgid "Algorithm"
 msgstr "Алгоритм"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:189 templates/admin/contents/accounts/principals.php:184 templates/admin/contents/license/logs.php:225 templates/admin/contents/license/purchases.php:26
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:194 templates/admin/contents/accounts/principals.php:184 templates/admin/contents/license/logs.php:225 templates/admin/contents/license/purchases.php:26
 #: templates/admin/contents/options/email/templates.php:80 themes/default/templates/pages/documentation.php:22 themes/default/templates/partials/repository/toolbar.php:27
 msgid "All"
 msgstr "Все"
@@ -2139,7 +2176,7 @@ msgstr "Все изменения сохранены"
 msgid "All critical and warning checks passed."
 msgstr "Все критические и предупреждающие проверки пройдены."
 
-#: themes/default/templates/pages/repository/app.php:67
+#: themes/default/templates/pages/repository/app.php:101
 msgid "All downloads"
 msgstr "Все загрузки"
 
@@ -2179,13 +2216,17 @@ msgstr "Все карты сайта"
 msgid "All statuses"
 msgstr "Все статусы"
 
-#: templates/admin/contents/repository/view.php:229
+#: templates/admin/contents/repository/view.php:244
 msgid "All time"
 msgstr "За всё время"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:198 assets/js/admin/repository-browser.js:290
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:203 assets/js/admin/repository-browser.js:290
 msgid "All types"
 msgstr "Все типы"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:636
+msgid "Allow Guest Reviews"
+msgstr "Разрешить отзывы гостей"
 
 #: src/Email/MailClientTranslations.php:54
 msgid "Allow Old TLS Versions"
@@ -2254,19 +2295,19 @@ msgstr "Приложение меняет владельца только тог
 msgid "An app directory could not be read."
 msgstr "Не удалось прочитать каталог приложения."
 
-#: src/RESTAPI/Versions/V1.php:873
+#: src/RESTAPI/Versions/V1.php:894
 msgid "An array of app slugs to filter by (eg., ['smart-woo-service-invoicing', 'woocommerce', 'astra']."
 msgstr "Массив ярлыков приложений для фильтрации (например, ['smart-woo-service-invoicing', 'woocommerce', 'astra']."
 
-#: src/RESTAPI/Versions/V1.php:1101
+#: src/RESTAPI/Versions/V1.php:1144
 msgid "An array of app slugs to filter by."
 msgstr "Массив ярлыков приложений для фильтрации."
 
-#: src/RESTAPI/Versions/V1.php:878
+#: src/RESTAPI/Versions/V1.php:899
 msgid "An array of app types to filter by (e.g., ['plugin', 'theme']); every registered app type when omitted. An unregistered type gets 400."
 msgstr "Массив типов приложений для фильтрации (например, ['plugin', 'theme']); если не указан — все зарегистрированные типы. Для незарегистрированного типа возвращается 400."
 
-#: src/RESTAPI/Versions/V1.php:1106
+#: src/RESTAPI/Versions/V1.php:1149
 msgid "An array of app types to filter by (e.g., plugin, theme)."
 msgstr "Массив типов приложений для фильтрации (например, plugin, theme)."
 
@@ -2305,7 +2346,7 @@ msgstr "Произошла ошибка при записи файла на ди
 msgid "An external dependency or microservice failed to respond correctly."
 msgstr "Внешняя зависимость или микросервис ответили некорректно."
 
-#: themes/default/templates/pages/client/app.php:379
+#: themes/default/templates/pages/client/app.php:491
 msgid "An inactive app is not offered for download or sale."
 msgstr "Неактивное приложение не предлагается для загрузки или продажи."
 
@@ -2335,7 +2376,7 @@ msgstr "На это предложение отвечает администра
 msgid "An organization is an account that represents a group, business, or other entity under which users, service accounts, resources, and access policies can be managed collectively."
 msgstr "Организация — это аккаунт, представляющий группу, компанию или иную структуру, в рамках которой можно совместно управлять пользователями, сервисными аккаунтами, ресурсами и политиками доступа."
 
-#: themes/default/templates/pages/client/app.php:338
+#: themes/default/templates/pages/client/app.php:450
 msgid "An organization, by its slug"
 msgstr "Организация — по её slug"
 
@@ -2446,7 +2487,7 @@ msgstr "Автор приложения"
 msgid "App Download Tokens"
 msgstr "Токены загрузки приложений"
 
-#: templates/admin/contents/repository/view.php:437
+#: templates/admin/contents/repository/view.php:573
 msgid "App ID"
 msgstr "ID приложения"
 
@@ -2462,11 +2503,15 @@ msgstr "Название приложения"
 msgid "App Not Found"
 msgstr "Приложение не найдено"
 
+#: src/Schema/Definitions/AppReviewsSchema.php:37
+msgid "App Reviews"
+msgstr "Отзывы о приложениях"
+
 #: src/Exceptions/RequestException.php:185
 msgid "App Slug Conflict"
 msgstr "Конфликт ярлыков приложения"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:424 src/Admin/ContentHandlers/RepositoryPage.php:826
+#: src/Admin/ContentHandlers/RepositoryPage.php:430 src/Admin/ContentHandlers/RepositoryPage.php:832
 msgid "App Storage"
 msgstr "Хранилище приложений"
 
@@ -2511,7 +2556,7 @@ msgstr "Данные приложения не найдены"
 msgid "App details"
 msgstr "Сведения о приложении"
 
-#: src/Admin/AppOverview.php:246
+#: src/Admin/AppOverview.php:289
 msgid "App info requests"
 msgstr "Запросы сведений о приложении"
 
@@ -2519,7 +2564,7 @@ msgstr "Запросы сведений о приложении"
 msgid "App licenses"
 msgstr "Лицензии приложений"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:773
+#: src/Admin/ContentHandlers/RepositoryPage.php:779
 msgid "App monetization"
 msgstr "Монетизация приложения"
 
@@ -2527,7 +2572,7 @@ msgstr "Монетизация приложения"
 msgid "App no longer available"
 msgstr "Приложение больше не доступно"
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:140 src/ClientDashboard/ContentHandlers/AppsPage.php:313
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:140 src/ClientDashboard/ContentHandlers/AppsPage.php:326
 msgid "App not found"
 msgstr "Приложение не найдено"
 
@@ -2610,7 +2655,11 @@ msgstr "Применить обновление"
 msgid "Apply these settings? Earlier bypass links stop working; this browser keeps access."
 msgstr "Применить эти настройки? Прежние обходные ссылки перестанут работать; у этого браузера доступ сохранится."
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:150 src/ClientDashboard/ContentHandlers/AppsPage.php:104 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:30
+#: templates/admin/contents/repository/view.php:365
+msgid "Approve"
+msgstr "Одобрить"
+
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:150 src/ClientDashboard/ContentHandlers/AppsPage.php:109 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:30
 #: templates/admin/contents/broadcasts/index.php:54 templates/admin/contents/broadcasts/search.php:41 templates/admin/contents/options/email/templates.php:61
 msgid "Apps"
 msgstr "Приложения"
@@ -2695,7 +2744,7 @@ msgstr "Массив"
 msgid "Artifact File Name:"
 msgstr "Имя файла артефакта:"
 
-#: src/FileSystem/DownloadsApi/FileRequestController.php:132
+#: src/FileSystem/DownloadsApi/FileRequestController.php:124
 msgid "Artifact file name is required."
 msgstr "Требуется имя файла артефакта."
 
@@ -2707,7 +2756,7 @@ msgstr "Файл артефакта не был загружен"
 msgid "Artifact upload request failed with an unknown error."
 msgstr "Запрос на загрузку артефакта завершился неизвестной ошибкой."
 
-#: templates/admin/contents/repository/view.php:294 templates/admin/contents/system/signing-key.php:143 themes/default/templates/pages/client/app.php:220 assets/js/admin/repository-browser.js:40
+#: templates/admin/contents/repository/view.php:430 templates/admin/contents/system/signing-key.php:143 themes/default/templates/pages/client/app.php:332 assets/js/admin/repository-browser.js:40
 msgid "Artifacts"
 msgstr "Артефакты"
 
@@ -2743,7 +2792,7 @@ msgstr "Запрос к %s о приложении."
 msgid "Asking %s for the release."
 msgstr "Запрос к %s о релизе."
 
-#: src/FileSystem/DownloadsApi/FileRequestController.php:571
+#: src/FileSystem/DownloadsApi/FileRequestController.php:547
 msgid "Asset URL is required."
 msgstr "Требуется URL ресурса."
 
@@ -2767,11 +2816,11 @@ msgstr "Тип ресурса"
 msgid "Assets"
 msgstr "Ресурсы"
 
-#: src/Security/Permission/Capability.php:132
+#: src/Security/Permission/Capability.php:133
 msgid "Assign capabilities to roles"
 msgstr "Назначение прав ролям"
 
-#: src/Security/Permission/Capability.php:130
+#: src/Security/Permission/Capability.php:131
 msgid "Assign roles"
 msgstr "Назначение ролей"
 
@@ -2835,7 +2884,7 @@ msgstr "Запросы аутентификации"
 msgid "Authentication Method"
 msgstr "Способ аутентификации"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:928
+#: src/Admin/ContentHandlers/OptionsPage.php:971
 msgid "Authentication URL prefix"
 msgstr "Префикс URL аутентификации"
 
@@ -2879,19 +2928,19 @@ msgstr "Не удалось начать подключение аутентиф
 msgid "Authenticator or recovery code"
 msgstr "Код аутентификатора или восстановления"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:366 templates/admin/contents/repository/view.php:457 themes/default/templates/pages/client/app-new.php:43
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:379 templates/admin/contents/repository/view.php:593 themes/default/templates/pages/client/app-new.php:43
 msgid "Author"
 msgstr "Автор"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:589
+#: src/Admin/ContentHandlers/RepositoryPage.php:595
 msgid "Author Name"
 msgstr "Имя автора"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:603
+#: src/Admin/ContentHandlers/RepositoryPage.php:609
 msgid "Author Profile URL"
 msgstr "URL профиля автора"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:367 themes/default/templates/pages/client/app-new.php:48
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:380 themes/default/templates/pages/client/app-new.php:48
 msgid "Author profile URL"
 msgstr "URL профиля автора"
 
@@ -2903,7 +2952,7 @@ msgstr "Автоподсчёт"
 msgid "Automatic"
 msgstr "Автоматически"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:861
+#: src/Admin/ContentHandlers/OptionsPage.php:904
 msgid "Automatic (browser language)"
 msgstr "Автоматически (язык браузера)"
 
@@ -3020,15 +3069,23 @@ msgstr "Аватар %s"
 msgid "Avatar preview"
 msgstr "Предпросмотр аватара"
 
-#: templates/admin/contents/repository/view.php:227
+#: src/Analytics/AppStatsSummary.php:227
+msgid "Average Rating"
+msgstr "Средний рейтинг"
+
+#: templates/admin/contents/repository/view.php:242
 msgid "Average a day"
 msgstr "В среднем за день"
 
-#: src/Analytics/AppStatsSummary.php:178
+#: templates/admin/contents/repository/view.php:285 themes/default/templates/pages/client/app.php:129
+msgid "Average rating"
+msgstr "Средний рейтинг"
+
+#: src/Analytics/AppStatsSummary.php:183
 msgid "Avg Access/Day"
 msgstr "Среднее обращений/день"
 
-#: src/Analytics/AppStatsSummary.php:135
+#: src/Analytics/AppStatsSummary.php:140
 msgid "Avg Downloads/Day"
 msgstr "Среднее загрузок/день"
 
@@ -3094,6 +3151,15 @@ msgstr "Ошибка шлюза"
 msgid "Banners"
 msgstr "Баннеры"
 
+#. translators: %s: number of reviews.
+#: themes/default/templates/pages/repository/app.php:159
+#, php-format
+msgid "Based on %s review"
+msgid_plural "Based on %s reviews"
+msgstr[0] "На основе %s отзыва"
+msgstr[1] "На основе %s отзывов"
+msgstr[2] "На основе %s отзывов"
+
 #: themes/default/templates/pages/signing-key.php:62
 msgid "Before you ship, check that the fingerprint above matches the one the site's owner publishes elsewhere, such as on their own website. If this site were ever compromised, the key shown here could be replaced too."
 msgstr "Перед выпуском убедитесь, что отпечаток выше совпадает с тем, который владелец сайта публикует в другом месте, например на своём собственном сайте. Если этот сайт будет взломан, показанный здесь ключ тоже могут подменить."
@@ -3138,7 +3204,7 @@ msgstr "Логический"
 msgid "Bought"
 msgstr "Куплено"
 
-#: themes/default/templates/pages/repository/app.php:30 themes/default/templates/pages/repository/downloads.php:25
+#: themes/default/templates/pages/repository/app.php:64 themes/default/templates/pages/repository/downloads.php:25
 msgid "Breadcrumb"
 msgstr "Навигационная цепочка"
 
@@ -3154,11 +3220,11 @@ msgstr "Неисправна"
 msgid "Browse files…"
 msgstr "Выбрать файлы…"
 
-#: templates/admin/contents/repository/view.php:284
+#: templates/admin/contents/repository/view.php:420
 msgid "Browse storage"
 msgstr "Открыть хранилище"
 
-#: src/HostedApps/ContentHandlers/RepositoryPages.php:115 src/HostedApps/ContentHandlers/RepositoryPages.php:180
+#: src/HostedApps/ContentHandlers/RepositoryPages.php:123 src/HostedApps/ContentHandlers/RepositoryPages.php:188
 #, php-format
 msgid "Browse the %s hosted on this server."
 msgstr "Просмотр %s, размещённых на этом сервере."
@@ -3195,7 +3261,7 @@ msgstr "Приложения массовых сообщений"
 msgid "Bulk action"
 msgstr "Массовое действие"
 
-#: templates/admin/contents/repository/view.php:228
+#: templates/admin/contents/repository/view.php:243
 msgid "Busiest day (past year)"
 msgstr "Самый активный день (за год)"
 
@@ -3257,7 +3323,7 @@ msgstr "Сейчас покупатели не могут купить это п
 msgid "Buyers pick a tier, then one of its ways to pay."
 msgstr "Покупатели выбирают план, а затем один из его способов оплаты."
 
-#: themes/default/templates/pages/repository/app.php:44
+#: themes/default/templates/pages/repository/app.php:78
 msgid "By"
 msgstr "Автор"
 
@@ -3277,11 +3343,11 @@ msgstr "Файл сертификата ЦС"
 msgid "CSRF Verification Failed"
 msgstr "Ошибка проверки CSRF"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:1049
+#: src/Admin/ContentHandlers/OptionsPage.php:1092
 msgid "Cache"
 msgstr "Кэш"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:964 src/Admin/ContentHandlers/OptionsPage.php:989 src/Admin/ContentHandlers/OptionsPage.php:990
+#: src/Admin/ContentHandlers/OptionsPage.php:1007 src/Admin/ContentHandlers/OptionsPage.php:1032 src/Admin/ContentHandlers/OptionsPage.php:1033
 msgid "Cache Adapters"
 msgstr "Адаптеры кэша"
 
@@ -3301,7 +3367,7 @@ msgstr "Память кэша (МБ)"
 msgid "Cache Persistence"
 msgstr "Сохраняемость кэша"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:963 src/Admin/ContentHandlers/OptionsPage.php:996 src/Admin/ContentHandlers/OptionsPage.php:997
+#: src/Admin/ContentHandlers/OptionsPage.php:1006 src/Admin/ContentHandlers/OptionsPage.php:1039 src/Admin/ContentHandlers/OptionsPage.php:1040
 msgid "Cache Statistics"
 msgstr "Статистика кэша"
 
@@ -3342,7 +3408,7 @@ msgid "Cancel purchase"
 msgstr "Отменить покупку"
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:321 themes/default/templates/pages/client/transfers.php:122
+#: themes/default/templates/pages/client/app.php:433 themes/default/templates/pages/client/transfers.php:122
 #, php-format
 msgid "Cancel the transfer of %s?"
 msgstr "Отменить передачу %s?"
@@ -3351,7 +3417,7 @@ msgstr "Отменить передачу %s?"
 msgid "Cancel this purchase? This does not cancel or refund any payment you made."
 msgstr "Отменить эту покупку? Это не отменяет и не возвращает уже сделанный платёж."
 
-#: themes/default/templates/pages/client/app.php:321 themes/default/templates/pages/client/app.php:324 themes/default/templates/pages/client/transfers.php:122 themes/default/templates/pages/client/transfers.php:125
+#: themes/default/templates/pages/client/app.php:433 themes/default/templates/pages/client/app.php:436 themes/default/templates/pages/client/transfers.php:122 themes/default/templates/pages/client/transfers.php:125
 msgid "Cancel transfer"
 msgstr "Отменить передачу"
 
@@ -3427,7 +3493,7 @@ msgstr "Сменить роль"
 msgid "Change slug"
 msgstr "Изменить ярлык"
 
-#: themes/default/templates/pages/client/app.php:390
+#: themes/default/templates/pages/client/app.php:502
 msgid "Change status"
 msgstr "Изменить статус"
 
@@ -3435,7 +3501,7 @@ msgstr "Изменить статус"
 msgid "Change the filters to see more licenses."
 msgstr "Измените фильтры, чтобы увидеть больше лицензий."
 
-#: src/Security/Permission/Capability.php:48
+#: src/Security/Permission/Capability.php:49
 msgid "Change the status of app monetization"
 msgstr "Изменение статуса монетизации приложений"
 
@@ -3633,6 +3699,10 @@ msgstr "Выберите новый пароль, отличный от теку
 msgid "Choose a persistent cache after installation, so tokens and brute-force counters persist between requests. Available on this server: %s."
 msgstr "После установки выберите постоянный кеш, чтобы токены и счётчики перебора сохранялись между запросами. Доступно на этом сервере: %s."
 
+#: src/HostedApps/Reviews/AppReviewService.php:144
+msgid "Choose a rating between 1 and 5 stars."
+msgstr "Выберите рейтинг от 1 до 5 звёзд."
+
 #: src/Security/Organizations/OrganizationInvitations.php:112
 msgid "Choose a role for the person you invite."
 msgstr "Выберите роль для приглашаемого человека."
@@ -3718,7 +3788,7 @@ msgstr "Выберите, что сделать с лицензией."
 msgid "Choose whether automatic updates are enabled."
 msgstr "Выберите, включать ли автоматические обновления."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:648
+#: src/Admin/ContentHandlers/RepositoryPage.php:654
 msgid "Choose whether this app appears on public repository pages."
 msgstr "Выберите, будет ли это приложение отображаться на общедоступных страницах репозитория."
 
@@ -3827,11 +3897,11 @@ msgstr "Обращения клиентов за эту неделю"
 msgid "Client Dashboard"
 msgstr "Панель клиента"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:888
+#: src/Admin/ContentHandlers/OptionsPage.php:931
 msgid "Client Dashboard URL Prefix"
 msgstr "Префикс URL панели клиента"
 
-#: templates/admin/contents/repository/view.php:108 templates/admin/contents/repository/view.php:181
+#: templates/admin/contents/repository/view.php:123 templates/admin/contents/repository/view.php:196
 msgid "Client access"
 msgstr "Доступ клиентов"
 
@@ -4116,7 +4186,7 @@ msgstr "Продолжить"
 msgid "Continue to payment"
 msgstr "Перейти к оплате"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:662
+#: src/Admin/ContentHandlers/RepositoryPage.php:668
 msgid "Control public REST app details and listings; release and update checks remain available."
 msgstr "Управляет общедоступными сведениями о приложении и его списками через REST; проверки выпусков и обновлений остаются доступными."
 
@@ -4157,7 +4227,7 @@ msgstr "Скопировано!"
 msgid "Copied."
 msgstr "Скопировано."
 
-#: templates/admin/contents/license/view.php:435 templates/admin/contents/repository/view.php:492 templates/admin/contents/system/background.php:135 templates/admin/contents/system/signing-key.php:66
+#: templates/admin/contents/license/view.php:435 templates/admin/contents/repository/view.php:628 templates/admin/contents/system/background.php:135 templates/admin/contents/system/signing-key.php:66
 #: themes/default/templates/partials/route.php:14 assets/js/admin/json-editor.js:285 assets/js/admin/json-editor.js:1825
 msgid "Copy"
 msgstr "Копировать"
@@ -4462,7 +4532,7 @@ msgstr "Создайте учетную запись, чтобы найти эт
 msgid "Create an organization"
 msgstr "Создать организацию"
 
-#: src/Security/Permission/Capability.php:45
+#: src/Security/Permission/Capability.php:46
 msgid "Create app monetization"
 msgstr "Создание монетизации приложений"
 
@@ -4470,11 +4540,11 @@ msgstr "Создание монетизации приложений"
 msgid "Create hosted applications"
 msgstr "Создание размещённых приложений"
 
-#: src/Security/Permission/Capability.php:53
+#: src/Security/Permission/Capability.php:54
 msgid "Create licenses"
 msgstr "Создание лицензий"
 
-#: src/Security/Permission/Capability.php:49
+#: src/Security/Permission/Capability.php:50
 msgid "Create monetization pricing tiers"
 msgstr "Создание ценовых уровней монетизации"
 
@@ -4494,11 +4564,11 @@ msgstr "Создайте её ниже или присоединитесь к с
 msgid "Create organization"
 msgstr "Создать организацию"
 
-#: src/Security/Permission/Capability.php:108
+#: src/Security/Permission/Capability.php:109
 msgid "Create organizations"
 msgstr "Создание организаций"
 
-#: src/Security/Permission/Capability.php:103
+#: src/Security/Permission/Capability.php:104
 msgid "Create owners"
 msgstr "Создание владельцев"
 
@@ -4506,17 +4576,21 @@ msgstr "Создание владельцев"
 msgid "Create role"
 msgstr "Создать роль"
 
-#: src/Security/Permission/Capability.php:127
+#: src/Security/Permission/Capability.php:128
 msgid "Create roles"
 msgstr "Создание ролей"
 
-#: src/Security/Permission/Capability.php:122
+#: src/Security/Permission/Capability.php:123
 msgid "Create service accounts"
 msgstr "Создание сервисных аккаунтов"
 
 #: src/Schema/Migrations/CreateAppTransfersTable.php:27
 msgid "Create the app ownership transfers table"
 msgstr "Создать таблицу передач владения приложениями"
+
+#: src/Schema/Migrations/CreateAppReviewsTable.php:27
+msgid "Create the app reviews table"
+msgstr "Создать таблицу отзывов о приложениях"
 
 #: src/Environments/Application/Installation/InstallerPage.php:85
 msgid "Create the database tables"
@@ -4534,7 +4608,7 @@ msgstr "Создать папки хранилища"
 msgid "Create user security, passkey, and authentication challenge tables"
 msgstr "Создать таблицы безопасности пользователей, ключей доступа и запросов аутентификации"
 
-#: src/Security/Permission/Capability.php:116
+#: src/Security/Permission/Capability.php:117
 msgid "Create users"
 msgstr "Создание пользователей"
 
@@ -4547,7 +4621,7 @@ msgid "Create your administrator account. You will use it to sign in and manage 
 msgstr "Создайте учётную запись администратора. Вы будете входить с ней и управлять всем остальным, включая других пользователей."
 
 #: templates/admin/contents/accounts/index.php:238 templates/admin/contents/accounts/index.php:258 templates/admin/contents/accounts/principals.php:236 templates/admin/contents/accounts/principals.php:300
-#: templates/admin/contents/license/view.php:528 templates/admin/contents/repository/view.php:441 templates/admin/contents/system/queues.php:147
+#: templates/admin/contents/license/view.php:528 templates/admin/contents/repository/view.php:577 templates/admin/contents/system/queues.php:147
 msgid "Created"
 msgstr "Создано"
 
@@ -4590,7 +4664,7 @@ msgstr "URL cron (внешний сервис)"
 msgid "Currency"
 msgstr "Валюта"
 
-#: themes/default/templates/pages/client/app.php:154
+#: themes/default/templates/pages/client/app.php:266
 msgid "Current app.json"
 msgstr "Текущий app.json"
 
@@ -4606,7 +4680,7 @@ msgstr "Текущее изображение аватара"
 msgid "Current maintenance"
 msgstr "Текущее обслуживание"
 
-#: src/RESTAPI/Versions/V1.php:862
+#: src/RESTAPI/Versions/V1.php:883 src/RESTAPI/Versions/V1.php:950
 msgid "Current pagination number."
 msgstr "Номер текущей страницы."
 
@@ -4675,15 +4749,15 @@ msgstr "Ошибка базы данных"
 msgid "Database Index"
 msgstr "Индекс базы данных"
 
-#: src/HostedApps/AbstractHostedApp.php:1161
+#: src/HostedApps/AbstractHostedApp.php:1162
 msgid "Database execution failure dropping application metadata rows."
 msgstr "Ошибка выполнения в базе данных при удалении строк метаданных приложения."
 
-#: src/Monetization/License.php:1553
+#: src/Monetization/License.php:1591
 msgid "Database execution failure dropping license activations."
 msgstr "Ошибка выполнения в базе данных при удалении активаций лицензии."
 
-#: src/Monetization/License.php:1548
+#: src/Monetization/License.php:1586
 msgid "Database execution failure dropping license metadata entries."
 msgstr "Ошибка выполнения в базе данных при удалении записей метаданных лицензии."
 
@@ -4695,11 +4769,11 @@ msgstr "Ошибка выполнения в базе данных при уда
 msgid "Database execution failure dropping pricing tiers."
 msgstr "Ошибка выполнения в базе данных при удалении ценовых уровней."
 
-#: src/HostedApps/AbstractHostedApp.php:1166
+#: src/HostedApps/AbstractHostedApp.php:1170
 msgid "Database execution failure dropping primary application entry."
 msgstr "Ошибка выполнения в базе данных при удалении основной записи приложения."
 
-#: src/Monetization/License.php:1557
+#: src/Monetization/License.php:1595
 msgid "Database execution failure dropping primary license record."
 msgstr "Ошибка выполнения в базе данных при удалении основной записи лицензии."
 
@@ -4783,7 +4857,7 @@ msgstr "Деактивировать"
 msgid "Deactivate license"
 msgstr "Деактивировать лицензию"
 
-#: src/Security/Permission/Capability.php:56
+#: src/Security/Permission/Capability.php:57
 msgid "Deactivate licenses"
 msgstr "Деактивация лицензий"
 
@@ -4900,9 +4974,10 @@ msgstr "Определяет, работает ли этот репозитор�
 
 #: templates/admin/contents/accounts/access-control-form.php:221 templates/admin/contents/broadcasts/index.php:37 templates/admin/contents/license/index.php:92 templates/admin/contents/license/purchase.php:264
 #: templates/admin/contents/license/purchase.php:268 templates/admin/contents/license/purchases.php:66 templates/admin/contents/repository/monetization.php:226 templates/admin/contents/repository/uploader.php:102
-#: themes/default/templates/pages/client/app-license.php:204 themes/default/templates/pages/client/app-monetization.php:184 themes/default/templates/pages/client/app.php:189 themes/default/templates/pages/client/app.php:192
-#: themes/default/templates/pages/client/app.php:246 themes/default/templates/pages/client/app.php:249 themes/default/templates/pages/client/organization.php:180 assets/js/admin/apps-uploader.js:1232
-#: assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
+#: templates/admin/contents/repository/view.php:377 templates/admin/contents/repository/view.php:379 themes/default/templates/pages/client/app-license.php:204 themes/default/templates/pages/client/app-monetization.php:184
+#: themes/default/templates/pages/client/app.php:301 themes/default/templates/pages/client/app.php:304 themes/default/templates/pages/client/app.php:358 themes/default/templates/pages/client/app.php:361
+#: themes/default/templates/pages/client/organization.php:180 assets/js/admin/apps-uploader.js:1232 assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744
+#: assets/js/admin/repository-browser.js:954
 msgid "Delete"
 msgstr "Удалить"
 
@@ -4913,13 +4988,13 @@ msgid "Delete %s"
 msgstr "Удалить %s"
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:370
+#: themes/default/templates/pages/client/app.php:482
 #, php-format
 msgid "Delete %s for good? Its files go too, and this cannot be undone."
 msgstr "Удалить %s навсегда? Его файлы тоже будут удалены, и это нельзя отменить."
 
 #. translators: %s: file name.
-#: themes/default/templates/pages/client/app.php:189 themes/default/templates/pages/client/app.php:246
+#: themes/default/templates/pages/client/app.php:301 themes/default/templates/pages/client/app.php:358
 #, php-format
 msgid "Delete %s?"
 msgstr "Удалить %s?"
@@ -4933,7 +5008,7 @@ msgstr "Удалить %s? Это нельзя отменить."
 msgid "Delete account"
 msgstr "Удалить учётную запись"
 
-#: src/Security/Permission/Capability.php:47
+#: src/Security/Permission/Capability.php:48
 msgid "Delete app monetization"
 msgstr "Удаление монетизации приложений"
 
@@ -4958,7 +5033,7 @@ msgstr "Не удалось удалить"
 msgid "Delete failed job records older than %d days? They are the audit trail of past failures."
 msgstr "Удалить записи неудачных заданий старше %d дн.? Это журнал прошлых сбоев."
 
-#: themes/default/templates/pages/client/app.php:370 themes/default/templates/pages/client/app.php:373
+#: themes/default/templates/pages/client/app.php:482 themes/default/templates/pages/client/app.php:485
 msgid "Delete for good"
 msgstr "Удалить навсегда"
 
@@ -4970,11 +5045,11 @@ msgstr "Удаление размещённых приложений"
 msgid "Delete license"
 msgstr "Удалить лицензию"
 
-#: src/Security/Permission/Capability.php:57
+#: src/Security/Permission/Capability.php:58
 msgid "Delete licenses"
 msgstr "Удаление лицензий"
 
-#: src/Security/Permission/Capability.php:51
+#: src/Security/Permission/Capability.php:52
 msgid "Delete monetization pricing tiers"
 msgstr "Удаление ценовых уровней монетизации"
 
@@ -4982,11 +5057,11 @@ msgstr "Удаление ценовых уровней монетизации"
 msgid "Delete my account"
 msgstr "Удалить мою учётную запись"
 
-#: src/Security/Permission/Capability.php:110
+#: src/Security/Permission/Capability.php:111
 msgid "Delete organizations"
 msgstr "Удаление организаций"
 
-#: src/Security/Permission/Capability.php:105
+#: src/Security/Permission/Capability.php:106
 msgid "Delete owners"
 msgstr "Удаление владельцев"
 
@@ -5004,7 +5079,11 @@ msgstr "Удалить покупку №%d? Это действие нельз�
 msgid "Delete receipt"
 msgstr "Удалить квитанцию"
 
-#: src/Security/Permission/Capability.php:129
+#: themes/default/templates/pages/client/app.php:219
+msgid "Delete review"
+msgstr "Удалить отзыв"
+
+#: src/Security/Permission/Capability.php:130
 msgid "Delete roles"
 msgstr "Удаление ролей"
 
@@ -5016,7 +5095,7 @@ msgstr "Удалить сохранённые данные"
 msgid "Delete selected"
 msgstr "Удалить выбранные"
 
-#: src/Security/Permission/Capability.php:124
+#: src/Security/Permission/Capability.php:125
 msgid "Delete service accounts"
 msgstr "Удаление сервисных аккаунтов"
 
@@ -5054,11 +5133,15 @@ msgstr "Удалить этот элемент?"
 msgid "Delete this license and its activity? This cannot be undone."
 msgstr "Удалить эту лицензию и её историю? Это действие нельзя отменить."
 
+#: templates/admin/contents/repository/view.php:377 themes/default/templates/pages/client/app.php:216
+msgid "Delete this review for good?"
+msgstr "Удалить этот отзыв навсегда?"
+
 #: themes/default/templates/pages/client/app-monetization.php:181
 msgid "Delete tier"
 msgstr "Удалить тариф"
 
-#: src/Security/Permission/Capability.php:118
+#: src/Security/Permission/Capability.php:119
 msgid "Delete users"
 msgstr "Удаление пользователей"
 
@@ -5155,7 +5238,7 @@ msgid "Detail card"
 msgstr "Карточка подробностей"
 
 #: src/Email/Templates/System/SystemAlertEmail.php:110 src/Email/Templates/System/SystemAlertEmail.php:227 templates/admin/contents/license/logs.php:264 templates/admin/contents/repository/uploader.php:45
-#: themes/default/templates/pages/client/app-license.php:132 themes/default/templates/pages/client/app.php:127 themes/default/templates/pages/client/licenses.php:142
+#: themes/default/templates/pages/client/app-license.php:132 themes/default/templates/pages/client/app.php:239 themes/default/templates/pages/client/licenses.php:142
 msgid "Details"
 msgstr "Подробности"
 
@@ -5263,7 +5346,7 @@ msgstr "Отображаемое имя"
 msgid "Distinct IP addresses in the last 30 days"
 msgstr "Разные IP-адреса за последние 30 дней"
 
-#: templates/admin/contents/repository/view.php:177
+#: templates/admin/contents/repository/view.php:192
 msgid "Distinct clients in the last 30 days"
 msgstr "Уникальные клиенты за последние 30 дней"
 
@@ -5271,7 +5354,7 @@ msgstr "Уникальные клиенты за последние 30 дней"
 msgid "Documentation"
 msgstr "Документация"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:380 templates/admin/contents/repository/edit-generic.php:42 templates/admin/contents/repository/edit-software.php:60
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:393 templates/admin/contents/repository/edit-generic.php:42 templates/admin/contents/repository/edit-software.php:60
 msgid "Documentation URL"
 msgstr "URL документации"
 
@@ -5292,13 +5375,13 @@ msgstr "Готово."
 msgid "Dot-only path segments are not allowed."
 msgstr "Сегменты пути, состоящие только из точек, не допускаются."
 
-#: templates/admin/contents/repository/view.php:153 themes/default/templates/pages/client/app.php:240 themes/default/templates/pages/repository/downloads.php:84 themes/default/templates/pages/repository/downloads.php:97
+#: templates/admin/contents/repository/view.php:168 themes/default/templates/pages/client/app.php:352 themes/default/templates/pages/repository/downloads.php:84 themes/default/templates/pages/repository/downloads.php:97
 #: assets/js/admin/json-editor.js:1819 assets/js/admin/json-editor.js:1866 assets/js/admin/json-editor.js:1892 assets/js/admin/repository-browser.js:730
 msgid "Download"
 msgstr "Скачать"
 
 #. translators: %s: app name.
-#: src/HostedApps/ContentHandlers/RepositoryPages.php:305 themes/default/templates/pages/client/license.php:119 themes/default/templates/pages/client/licenses.php:154 themes/default/templates/pages/repository/app.php:64
+#: src/HostedApps/ContentHandlers/RepositoryPages.php:415 themes/default/templates/pages/client/license.php:119 themes/default/templates/pages/client/licenses.php:154 themes/default/templates/pages/repository/app.php:98
 #: themes/default/templates/pages/repository/downloads.php:37
 #, php-format
 msgid "Download %s"
@@ -5312,7 +5395,7 @@ msgstr "Скачать .json"
 msgid "Download .txt"
 msgstr "Скачать .txt"
 
-#: src/Analytics/AppStatsSummary.php:145
+#: src/Analytics/AppStatsSummary.php:150
 msgid "Download Growth"
 msgstr "Рост загрузок"
 
@@ -5332,7 +5415,7 @@ msgstr "Скачать файл лицензии"
 msgid "Download Token Generated"
 msgstr "Токен загрузки создан"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:393 templates/admin/contents/repository/edit-generic.php:24 templates/admin/contents/repository/edit-software.php:34
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:406 templates/admin/contents/repository/edit-generic.php:24 templates/admin/contents/repository/edit-software.php:34
 msgid "Download URL"
 msgstr "URL загрузки"
 
@@ -5348,7 +5431,7 @@ msgstr "Скачайте JSON-файл с вашим профилем, наст�
 msgid "Download app"
 msgstr "Скачать приложение"
 
-#: src/Security/Permission/Capability.php:67
+#: src/Security/Permission/Capability.php:68
 msgid "Download application packages"
 msgstr "Загрузка пакетов приложений"
 
@@ -5361,7 +5444,7 @@ msgstr "Скачать артефакт"
 msgid "Download failed: %1$s %2$s (%3$s)"
 msgstr "Загрузка не удалась: %1$s %2$s (%3$s)"
 
-#: templates/admin/contents/repository/view.php:169
+#: templates/admin/contents/repository/view.php:184
 msgid "Download growth"
 msgstr "Рост загрузок"
 
@@ -5383,7 +5466,7 @@ msgstr "Ссылки для скачивания действуют до %s."
 msgid "Download my data"
 msgstr "Скачать мои данные"
 
-#: themes/default/templates/pages/client/app.php:91
+#: themes/default/templates/pages/client/app.php:98
 msgid "Download package"
 msgstr "Скачать пакет"
 
@@ -5433,7 +5516,7 @@ msgid "Downloaded %s (%s) to %s."
 msgstr "%s (%s) загружен в %s."
 
 #: src/Admin/ContentHandlers/DashboardPage.php:258 src/Admin/ContentHandlers/DashboardPage.php:287 src/Admin/ContentHandlers/DashboardPage.php:315 src/Admin/ContentHandlers/DashboardPage.php:553
-#: templates/admin/contents/repository/view.php:107 assets/js/admin/admin-repository.js:70 assets/js/admin/admin-repository.js:370
+#: templates/admin/contents/repository/view.php:122 assets/js/admin/admin-repository.js:70 assets/js/admin/admin-repository.js:370
 msgid "Downloads"
 msgstr "Загрузки"
 
@@ -5445,15 +5528,15 @@ msgstr "Загрузки за последние 30 дней"
 msgid "Downloads This Week"
 msgstr "Загрузки за эту неделю"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:915
+#: src/Admin/ContentHandlers/OptionsPage.php:958
 msgid "Downloads URL Prefix"
 msgstr "Префикс URL загрузок"
 
-#: templates/admin/contents/repository/view.php:218
+#: templates/admin/contents/repository/view.php:233
 msgid "Downloads and client access per day"
 msgstr "Загрузки и доступ клиентов по дням"
 
-#: templates/admin/contents/repository/view.php:215
+#: templates/admin/contents/repository/view.php:230
 msgid "Downloads and client requests show here as they come in."
 msgstr "Загрузки и запросы клиентов появятся здесь по мере поступления."
 
@@ -5482,7 +5565,7 @@ msgid "Drag to reorder  ·  Click to edit"
 msgstr "Перетащите, чтобы изменить порядок  ·  Нажмите, чтобы изменить"
 
 #. translators: %s: kind of image, e.g. icons.
-#: themes/default/templates/pages/client/app.php:208
+#: themes/default/templates/pages/client/app.php:320
 #, php-format
 msgid "Drop %s images here, or choose them"
 msgstr "Перетащите сюда изображения %s или выберите их"
@@ -5495,7 +5578,7 @@ msgstr "Перетащите"
 msgid "Drop a file here or click to choose"
 msgstr "Перетащите файл сюда или нажмите, чтобы выбрать"
 
-#: themes/default/templates/pages/client/app.php:160
+#: themes/default/templates/pages/client/app.php:272
 msgid "Drop an app.json file here, or choose it"
 msgstr "Перетащите сюда файл app.json или выберите его"
 
@@ -5507,15 +5590,15 @@ msgstr "Перетащите файл сюда"
 msgid "Drop files here or click to choose"
 msgstr "Перетащите файлы сюда или нажмите, чтобы выбрать"
 
-#: themes/default/templates/pages/client/app.php:293
+#: themes/default/templates/pages/client/app.php:405
 msgid "Drop the artifact here, or choose it"
 msgstr "Перетащите сюда артефакт или выберите его"
 
-#: themes/default/templates/pages/client/app.php:145
+#: themes/default/templates/pages/client/app.php:257
 msgid "Drop the new zip file here, or choose it"
 msgstr "Перетащите сюда новый zip-файл или выберите его"
 
-#: themes/default/templates/pages/client/app.php:272
+#: themes/default/templates/pages/client/app.php:384
 msgid "Drop the replacement file here, or choose it"
 msgstr "Перетащите сюда файл для замены или выберите его"
 
@@ -5571,9 +5654,9 @@ msgstr "Каждая функция — отдельный элемент: на�
 msgid "Each runner records its last run. This list refreshes every 30 seconds while the page is open."
 msgstr "Каждый исполнитель записывает свой последний запуск. Список обновляется каждые 30 секунд, пока страница открыта."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:748 templates/admin/contents/accounts/access-control-form.php:213 templates/admin/contents/accounts/index.php:263 templates/admin/contents/accounts/principals.php:306
+#: src/Admin/ContentHandlers/RepositoryPage.php:754 templates/admin/contents/accounts/access-control-form.php:213 templates/admin/contents/accounts/index.php:263 templates/admin/contents/accounts/principals.php:306
 #: templates/admin/contents/broadcasts/index.php:65 templates/admin/contents/broadcasts/search.php:55 templates/admin/contents/license/view.php:232 templates/admin/contents/repository/monetization.php:221
-#: templates/admin/contents/repository/uploader.php:101 templates/admin/contents/repository/view.php:156 themes/default/templates/pages/client/app-monetization.php:173 assets/js/admin/apps-uploader.js:1226
+#: templates/admin/contents/repository/uploader.php:101 templates/admin/contents/repository/view.php:171 themes/default/templates/pages/client/app-monetization.php:173 assets/js/admin/apps-uploader.js:1226
 msgid "Edit"
 msgstr "Изменить"
 
@@ -5584,16 +5667,16 @@ msgid "Edit \"%s\""
 msgstr "Изменить «%s»"
 
 #. translators: 1: app type, e.g. Software. 2: app name.
-#: src/Admin/ContentHandlers/RepositoryPage.php:721 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:16
+#: src/Admin/ContentHandlers/RepositoryPage.php:727 templates/admin/contents/repository/edit-generic.php:11 templates/admin/contents/repository/edit-software.php:16
 #, php-format
 msgid "Edit %s: %s"
 msgstr "Изменить %s: %s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:747 src/Admin/ContentHandlers/RepositoryPage.php:832
+#: src/Admin/ContentHandlers/RepositoryPage.php:753 src/Admin/ContentHandlers/RepositoryPage.php:838
 msgid "Edit App"
 msgstr "Изменить приложение"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:850
+#: src/Admin/ContentHandlers/RepositoryPage.php:856
 msgid "Edit App Artifacts"
 msgstr "Изменить артефакты приложения"
 
@@ -5658,7 +5741,7 @@ msgstr "Изменить владельца"
 msgid "Edit service account"
 msgstr "Изменить сервисный аккаунт"
 
-#: themes/default/templates/pages/client/app.php:153
+#: themes/default/templates/pages/client/app.php:265
 msgid "Edit the app's manifest. Its name, slug and version come from the app: change the name above and the version with a new package."
 msgstr "Измените манифест приложения. Название, slug и версия берутся из приложения: название меняется выше, а версия — новым пакетом."
 
@@ -5686,7 +5769,7 @@ msgstr "Панель инструментов редактора"
 msgid "Editor view"
 msgstr "Режим редактора"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:299 src/Admin/ContentHandlers/OptionsPage.php:1043 templates/admin/contents/license/view.php:501 templates/admin/contents/options/email/index.php:28
+#: src/Admin/ContentHandlers/AccessControlPage.php:299 src/Admin/ContentHandlers/OptionsPage.php:1086 templates/admin/contents/license/view.php:501 templates/admin/contents/options/email/index.php:28
 #: themes/default/templates/pages/auth/forgot-password.php:19 themes/default/templates/pages/auth/sign-up.php:31
 msgid "Email"
 msgstr "Email"
@@ -5711,11 +5794,11 @@ msgstr "Конфликт email"
 msgid "Email Preview"
 msgstr "Предпросмотр письма"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:962 src/Admin/ContentHandlers/OptionsPage.php:973 src/Admin/ContentHandlers/OptionsPage.php:974 templates/admin/contents/options/email/index.php:58
+#: src/Admin/ContentHandlers/OptionsPage.php:1005 src/Admin/ContentHandlers/OptionsPage.php:1016 src/Admin/ContentHandlers/OptionsPage.php:1017 templates/admin/contents/options/email/index.php:58
 msgid "Email Providers"
 msgstr "Почтовые провайдеры"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:961 src/Admin/ContentHandlers/OptionsPage.php:980 src/Admin/ContentHandlers/OptionsPage.php:981
+#: src/Admin/ContentHandlers/OptionsPage.php:1004 src/Admin/ContentHandlers/OptionsPage.php:1023 src/Admin/ContentHandlers/OptionsPage.php:1024
 msgid "Email Templates"
 msgstr "Шаблоны писем"
 
@@ -5731,7 +5814,7 @@ msgstr "Адрес электронной почты"
 msgid "Email address changed"
 msgstr "Адрес электронной почты изменён"
 
-#: themes/default/templates/pages/client/app.php:342
+#: themes/default/templates/pages/client/app.php:454
 msgid "Email address or organization slug"
 msgstr "Адрес эл. почты или slug организации"
 
@@ -5763,11 +5846,11 @@ msgstr "Уведомления по электронной почте"
 msgid "Email someone a link to join an organization."
 msgstr "Отправить по почте ссылку для вступления в организацию."
 
-#: src/SettingsAPI/SettingsController.php:235
+#: src/SettingsAPI/SettingsController.php:245
 msgid "Email template key is invalid."
 msgstr "Недопустимый ключ шаблона письма."
 
-#: src/SettingsAPI/SettingsController.php:228
+#: src/SettingsAPI/SettingsController.php:238
 msgid "Email template key is required."
 msgstr "Требуется ключ шаблона письма."
 
@@ -5968,12 +6051,12 @@ msgstr "Введите название роли"
 msgid "Enter role slug"
 msgstr "Введите ярлык роли"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:633
+#: src/Admin/ContentHandlers/RepositoryPage.php:639
 #, php-format
 msgid "Enter the %s status"
 msgstr "Введите статус %s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:604
+#: src/Admin/ContentHandlers/RepositoryPage.php:610
 #, php-format
 msgid "Enter the URL of the %s author profile."
 msgstr "Введите URL профиля автора %s."
@@ -5988,7 +6071,7 @@ msgstr "Введите код, отправленный на %s."
 msgid "Enter the maximum number of domains allowed to install this license."
 msgstr "Введите максимальное число доменов, на которые можно установить эту лицензию."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:590
+#: src/Admin/ContentHandlers/RepositoryPage.php:596
 #, php-format
 msgid "Enter the name of the %s author."
 msgstr "Введите имя автора %s."
@@ -6265,7 +6348,7 @@ msgstr "URL внешнего репозитория"
 msgid "External cron service"
 msgstr "Внешний cron-сервис"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:375
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:388
 msgid "External repository URL"
 msgstr "URL внешнего репозитория"
 
@@ -6343,11 +6426,11 @@ msgstr "Не удалось разобрать или загрузить JSON-ф
 msgid "Failed to paste from clipboard"
 msgstr "Не удалось вставить из буфера обмена"
 
-#: src/SettingsAPI/SettingsController.php:423
+#: src/SettingsAPI/SettingsController.php:433
 msgid "Failed to reset template. Please try again."
 msgstr "Не удалось сбросить шаблон. Попробуйте ещё раз."
 
-#: src/SettingsAPI/SettingsController.php:370
+#: src/SettingsAPI/SettingsController.php:380
 msgid "Failed to save template. Please try again."
 msgstr "Не удалось сохранить шаблон. Попробуйте ещё раз."
 
@@ -6359,7 +6442,7 @@ msgstr "Не удалось сохранить массовое сообщени
 msgid "Failed to send email via PHP mail()."
 msgstr "Не удалось отправить письмо через mail() PHP."
 
-#: src/SettingsAPI/SettingsController.php:248
+#: src/SettingsAPI/SettingsController.php:258
 msgid "Failed to update email template state. Please try again."
 msgstr "Не удалось обновить состояние шаблона письма. Попробуйте ещё раз."
 
@@ -6380,7 +6463,7 @@ msgstr "Возможности"
 msgid "Fetching…"
 msgstr "Загрузка…"
 
-#: templates/admin/contents/repository/view.php:309
+#: templates/admin/contents/repository/view.php:445
 msgid "File"
 msgstr "Файл"
 
@@ -6404,7 +6487,7 @@ msgstr "Файл не найден"
 msgid "File Reading Error"
 msgstr "Ошибка чтения файла"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:403
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:416
 msgid "File Size"
 msgstr "Размер файла"
 
@@ -6438,11 +6521,11 @@ msgstr "Файл слишком большой. Максимальный раз�
 msgid "File locking does not work in the cache directory: %s"
 msgstr "Блокировка файлов не работает в папке кэша: %s"
 
-#: themes/default/templates/pages/client/app.php:288
+#: themes/default/templates/pages/client/app.php:400
 msgid "File name"
 msgstr "Имя файла"
 
-#: src/RESTAPI/Versions/V1.php:1044
+#: src/RESTAPI/Versions/V1.php:1087
 msgid "File name of an artifact to download instead of the main package."
 msgstr "Имя файла артефакта, который нужно скачать вместо основного пакета."
 
@@ -6450,7 +6533,7 @@ msgstr "Имя файла артефакта, который нужно скач
 msgid "File not readable"
 msgstr "Файл недоступен для чтения"
 
-#: src/FileSystem/DownloadsApi/FileRequestController.php:607
+#: src/FileSystem/DownloadsApi/FileRequestController.php:583
 msgid "File path is required."
 msgstr "Требуется путь к файлу."
 
@@ -6475,7 +6558,7 @@ msgstr "Имя файла"
 msgid "Files"
 msgstr "Файлы"
 
-#: themes/default/templates/pages/client/app.php:221
+#: themes/default/templates/pages/client/app.php:333
 msgid "Files distributed beside the main package, such as checksums, signatures or other builds. The main package changes only with a new version."
 msgstr "Файлы, распространяемые вместе с основным пакетом: контрольные суммы, подписи или другие сборки. Основной пакет меняется только с новой версией."
 
@@ -6615,7 +6698,7 @@ msgstr "Забыли пароль?"
 msgid "Form fields"
 msgstr "Поля формы"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:301
+#: src/Environments/Application/Web/HttpDispatcher.php:304
 msgid "Form slug or action path is required."
 msgstr "Требуется ярлык формы или путь действия."
 
@@ -6631,7 +6714,7 @@ msgstr "Форматировать JSON"
 msgid "Format JSON (prettify)"
 msgstr "Форматировать JSON (красиво)"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:404 src/ClientDashboard/ContentHandlers/PurchasesPage.php:93 src/HostedApps/ContentHandlers/RepositoryPages.php:408 src/Monetization/TierEditor.php:182
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:417 src/ClientDashboard/ContentHandlers/PurchasesPage.php:93 src/HostedApps/ContentHandlers/RepositoryPages.php:518 src/Monetization/TierEditor.php:182
 #: templates/admin/contents/license/purchase.php:81 themes/default/templates/pages/checkout.php:77 assets/js/admin/modules.js:1135
 msgid "Free"
 msgstr "Бесплатно"
@@ -6699,11 +6782,11 @@ msgstr "В папке приложения выполните команду н�
 msgid "Full Name"
 msgstr "Полное имя"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:637
+#: src/Admin/ContentHandlers/OptionsPage.php:656
 msgid "Full URL to your Terms of Service or license agreement page."
 msgstr "Полный URL страницы условий обслуживания или лицензионного соглашения."
 
-#: src/Admin/ContentHandlers/OptionsPage.php:643
+#: src/Admin/ContentHandlers/OptionsPage.php:662
 msgid "Full URL to your privacy policy page."
 msgstr "Полный URL страницы политики конфиденциальности."
 
@@ -6731,11 +6814,11 @@ msgstr "Ваш браузер не поддерживает полноэкран
 msgid "Gateway Timeout"
 msgstr "Тайм-аут шлюза"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:1070
+#: src/Admin/ContentHandlers/OptionsPage.php:1113
 msgid "General"
 msgstr "Общие"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:965
+#: src/Admin/ContentHandlers/OptionsPage.php:1008
 msgid "General Settings"
 msgstr "Общие настройки"
 
@@ -6921,7 +7004,7 @@ msgstr "Шапка"
 msgid "Headers Sent"
 msgstr "Заголовки уже отправлены"
 
-#: templates/admin/contents/repository/view.php:374 themes/default/templates/pages/client/app.php:118
+#: templates/admin/contents/repository/view.php:510 themes/default/templates/pages/client/app.php:230
 msgid "Health"
 msgstr "Состояние"
 
@@ -6996,16 +7079,20 @@ msgstr "Доля попаданий"
 msgid "Hits"
 msgstr "Попадания"
 
+#: src/Admin/ContentHandlers/OptionsPage.php:643
+msgid "Hold new and changed reviews until an administrator approves them. Only approved reviews are shown publicly and counted in an app's rating."
+msgstr "Задерживать новые и изменённые отзывы до одобрения администратором. Публично показываются и учитываются в рейтинге приложения только одобренные отзывы."
+
 #: src/Admin/AdminDashboardRegistry.php:112 src/ClientDashboard/ClientDashboardRegistry.php:96 src/Sitemap/SitemapPage.php:67 themes/default/templates/pages/errors/404.php:19
 #: themes/default/templates/pages/errors/405.php:20
 msgid "Home"
 msgstr "Главная"
 
-#: templates/admin/contents/repository/view.php:478 themes/default/templates/pages/repository/app.php:70
+#: templates/admin/contents/repository/view.php:614 themes/default/templates/pages/repository/app.php:104
 msgid "Homepage"
 msgstr "Домашняя страница"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:368 templates/admin/contents/repository/edit-generic.php:33 templates/admin/contents/repository/edit-software.php:47
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:381 templates/admin/contents/repository/edit-generic.php:33 templates/admin/contents/repository/edit-software.php:47
 msgid "Homepage URL"
 msgstr "URL домашней страницы"
 
@@ -7013,7 +7100,7 @@ msgstr "URL домашней страницы"
 msgid "Hosted Application"
 msgstr "Размещённое приложение"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:865
+#: src/Admin/ContentHandlers/RepositoryPage.php:871
 msgid "Hosted apps"
 msgstr "Размещённые приложения"
 
@@ -7040,6 +7127,10 @@ msgstr "Как покупатели платят вам: банковские р
 #: src/Admin/ContentHandlers/OptionsPage.php:534
 msgid "How dates are written. Pick one, or write your own with PHP date() characters."
 msgstr "Как записываются даты. Выберите вариант или задайте свой с символами PHP date()."
+
+#: src/Admin/ContentHandlers/OptionsPage.php:632
+msgid "How people rate and review the apps hosted here."
+msgstr "Как пользователи оценивают и комментируют размещённые здесь приложения."
 
 #: templates/admin/contents/system/background.php:86
 msgid "How should background work run?"
@@ -7109,7 +7200,7 @@ msgid "Icon file must be one of: %s"
 msgstr "Файл значка должен быть одного из типов: %s"
 
 #. translators: 1: largest file size in kilobytes, 2: smallest size, 3: largest size (in pixels).
-#: src/Admin/ContentHandlers/OptionsPage.php:725
+#: src/Admin/ContentHandlers/OptionsPage.php:744
 #, php-format
 msgid "Icon shown in browser tabs and bookmarks for the admin dashboard, the client dashboard and public pages. Upload a square PNG or ICO file of %1$d KB or less, between %2$d and %3$d pixels per side."
 msgstr "Значок, который показывается на вкладках и в закладках браузера для панели администратора, панели клиента и публичных страниц. Загрузите квадратный файл PNG или ICO размером не более %1$d КБ, от %2$d до %3$d пикселей по стороне."
@@ -7416,12 +7507,12 @@ msgid "Image has been converted to PNG."
 msgstr "Изображение преобразовано в PNG."
 
 #. translators: 1: largest file size in kilobytes, 2: smallest size, 3: largest size (in pixels).
-#: src/Admin/ContentHandlers/OptionsPage.php:758
+#: src/Admin/ContentHandlers/OptionsPage.php:777
 #, php-format
 msgid "Image that stands for this site outside its own pages, such as in authenticator apps beside its sign-in codes. Without a logo, those apps choose their own picture. Upload a PNG or JPEG file of %1$d KB or less, between %2$d and %3$d pixels per side; a square image works best."
 msgstr "Изображение, представляющее этот сайт за пределами его страниц, например в приложениях-аутентификаторах рядом с кодами входа. Без логотипа эти приложения выбирают изображение сами. Загрузите файл PNG или JPEG размером не более %1$d КБ, от %2$d до %3$d пикселей по стороне; лучше всего подходит квадратное изображение."
 
-#: themes/default/templates/pages/client/app.php:171
+#: themes/default/templates/pages/client/app.php:283
 msgid "Images"
 msgstr "Изображения"
 
@@ -7681,7 +7772,7 @@ msgstr "Недопустимый файл app.json. Не удалось разо
 msgid "Invalid artifact configuration."
 msgstr "Недопустимая конфигурация артефакта."
 
-#: src/SettingsAPI/SettingsController.php:308 src/SettingsAPI/SettingsController.php:361
+#: src/SettingsAPI/SettingsController.php:318 src/SettingsAPI/SettingsController.php:371
 msgid "Invalid blocks or styles data."
 msgstr "Недопустимые данные блоков или стилей."
 
@@ -7763,7 +7854,7 @@ msgstr "Недопустимое имя свойства (используйте
 msgid "Invalid signature"
 msgstr "Недопустимая подпись"
 
-#: src/SettingsAPI/SettingsController.php:301 src/SettingsAPI/SettingsController.php:354 src/SettingsAPI/SettingsController.php:415
+#: src/SettingsAPI/SettingsController.php:311 src/SettingsAPI/SettingsController.php:364 src/SettingsAPI/SettingsController.php:425
 msgid "Invalid template key."
 msgstr "Недопустимый ключ шаблона."
 
@@ -7779,7 +7870,7 @@ msgstr "Сейчас на этом сайте нельзя отправлять 
 msgid "Invite someone"
 msgstr "Пригласить"
 
-#: src/Security/Permission/Capability.php:120
+#: src/Security/Permission/Capability.php:121
 msgid "Invite users"
 msgstr "Приглашение пользователей"
 
@@ -7804,7 +7895,7 @@ msgstr "Выдать ключи"
 msgid "Issue license"
 msgstr "Выдать лицензию"
 
-#: src/Security/Permission/Capability.php:58
+#: src/Security/Permission/Capability.php:59
 msgid "Issue licenses"
 msgstr "Выдача лицензий"
 
@@ -7942,7 +8033,7 @@ msgstr "Префикс ключа"
 msgid "Key and service"
 msgstr "Ключ и сервис"
 
-#: templates/admin/contents/accounts/index.php:119 templates/admin/contents/license/view.php:237 templates/admin/contents/repository/view.php:161
+#: templates/admin/contents/accounts/index.php:119 templates/admin/contents/license/view.php:237 templates/admin/contents/repository/view.php:176
 msgid "Key figures"
 msgstr "Основные показатели"
 
@@ -7985,7 +8076,7 @@ msgstr "Язык (run, make:admin):"
 msgid "Language number (press Enter for English)"
 msgstr "Номер языка (нажмите Enter для английского)"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:856
+#: src/Admin/ContentHandlers/OptionsPage.php:899
 msgid "Language of the admin and client dashboards, emails and public pages. Users can still choose their own language in their preferences. \"Automatic\" follows each visitor's browser language when a translation is installed."
 msgstr "Язык панелей администратора и клиента, писем и публичных страниц. Пользователи по-прежнему могут выбрать свой язык в настройках. «Автоматически» — язык браузера каждого посетителя, если установлен перевод."
 
@@ -7995,15 +8086,15 @@ msgstr "Язык панелей администратора и клиента, 
 msgid "Language: %1$s (%2$s)."
 msgstr "Язык: %1$s (%2$s)."
 
-#: templates/admin/contents/license/view.php:321 templates/admin/contents/repository/view.php:256
+#: templates/admin/contents/license/view.php:321 templates/admin/contents/repository/view.php:392
 msgid "Last 30 days"
 msgstr "Последние 30 дней"
 
-#: templates/admin/contents/repository/view.php:171
+#: templates/admin/contents/repository/view.php:186
 msgid "Last 30 days against the 30 before"
 msgstr "Последние 30 дней против 30 предыдущих"
 
-#: templates/admin/contents/repository/view.php:207
+#: templates/admin/contents/repository/view.php:222
 msgid "Last 30 days, by day (UTC)"
 msgstr "Последние 30 дней, по дням (UTC)"
 
@@ -8040,7 +8131,7 @@ msgstr "Последняя проверка %s"
 msgid "Last log lines:"
 msgstr "Последние строки журнала:"
 
-#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/license/view.php:532 templates/admin/contents/repository/view.php:445
+#: src/Sitemap/SitemapPage.php:69 templates/admin/contents/license/view.php:532 templates/admin/contents/repository/view.php:581
 msgid "Last modified"
 msgstr "Последнее изменение"
 
@@ -8095,11 +8186,11 @@ msgstr "Оставьте пустым для стандартного порта
 msgid "Leave empty for unlimited sites."
 msgstr "Оставьте пустым для неограниченного числа сайтов."
 
-#: themes/default/templates/pages/client/app.php:146
+#: themes/default/templates/pages/client/app.php:258
 msgid "Leave empty to keep the current version."
 msgstr "Оставьте пустым, чтобы сохранить текущую версию."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:397
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:410
 #, php-format
 msgid "Leave empty to serve downloads from this site, at %s"
 msgstr "Оставьте пустым, чтобы раздавать загрузки с этого сайта по адресу %s"
@@ -8108,7 +8199,7 @@ msgstr "Оставьте пустым, чтобы раздавать загру�
 msgid "Leave the installer"
 msgstr "Выйти из установщика"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:631
+#: src/Admin/ContentHandlers/OptionsPage.php:650
 msgid "Legal pages"
 msgstr "Юридические страницы"
 
@@ -8128,8 +8219,12 @@ msgstr "Разрешить владельцам передавать прило�
 msgid "Let several providers sell each pricing tier at its own prices"
 msgstr "Позволяет нескольким провайдерам продавать каждый ценовой уровень по своим ценам"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:402 templates/admin/contents/license/logs.php:60 templates/admin/contents/license/purchase.php:109 templates/admin/contents/options/email/templates.php:58
-#: templates/admin/contents/repository/monetization.php:317 templates/admin/contents/repository/view.php:467 themes/default/templates/pages/repository/app.php:130
+#: src/Admin/ContentHandlers/OptionsPage.php:637
+msgid "Let visitors without an account rate and review apps. Guests give their name and email address; only a keyed hash of the address is stored, and each address can review an app once."
+msgstr "Разрешить посетителям без учётной записи оценивать приложения и оставлять отзывы. Гости указывают имя и адрес электронной почты; хранится только хеш адреса с ключом, и каждый адрес может оставить отзыв о приложении один раз."
+
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:415 templates/admin/contents/license/logs.php:60 templates/admin/contents/license/purchase.php:109 templates/admin/contents/options/email/templates.php:58
+#: templates/admin/contents/repository/monetization.php:317 templates/admin/contents/repository/view.php:603 themes/default/templates/pages/repository/app.php:304
 msgid "License"
 msgstr "Лицензия"
 
@@ -8288,7 +8383,7 @@ msgstr "Лицензия активирована для вашего домен
 msgid "License has been deactivated"
 msgstr "Лицензия деактивирована"
 
-#: src/Monetization/License.php:1853
+#: src/Monetization/License.php:1891
 msgid "License is not issued to any application."
 msgstr "Лицензия не выдана ни для одного приложения."
 
@@ -8311,7 +8406,7 @@ msgstr "Лицензионный ключ или email лицензиата"
 msgid "License not found"
 msgstr "Лицензия не найдена"
 
-#: src/Monetization/License.php:1544
+#: src/Monetization/License.php:1582
 msgid "License record locked or already removed by a concurrent request."
 msgstr "Запись лицензии заблокирована или уже удалена параллельным запросом."
 
@@ -8348,7 +8443,7 @@ msgstr "Лицензия удалена"
 msgid "License was not found"
 msgstr "Лицензия не найдена"
 
-#: src/Monetization/License.php:1861
+#: src/Monetization/License.php:1899
 msgid "License was not issued to this application."
 msgstr "Лицензия не выдана для этого приложения."
 
@@ -8360,7 +8455,7 @@ msgstr "Лицензированное приложение"
 msgid "Licensed app"
 msgstr "Лицензированное приложение"
 
-#: templates/admin/contents/repository/view.php:196
+#: templates/admin/contents/repository/view.php:211
 msgid "Licensed sites"
 msgstr "Лицензированные сайты"
 
@@ -8397,15 +8492,15 @@ msgid "Licensee name"
 msgstr "Имя лицензиата"
 
 #: src/Admin/ContentHandlers/LicensePage.php:375 src/Admin/ContentHandlers/LicensePage.php:381 src/Admin/ContentHandlers/LicensePage.php:621 src/Schema/Definitions/LicenseSchema.php:43
-#: templates/admin/contents/repository/view.php:190
+#: templates/admin/contents/repository/view.php:205
 msgid "Licenses"
 msgstr "Лицензии"
 
-#: templates/admin/contents/repository/view.php:385
+#: templates/admin/contents/repository/view.php:521
 msgid "Licenses and sales"
 msgstr "Лицензии и продажи"
 
-#: templates/admin/contents/repository/view.php:409
+#: templates/admin/contents/repository/view.php:545
 msgid "Licenses issued"
 msgstr "Выдано лицензий"
 
@@ -8461,7 +8556,7 @@ msgstr "Светлые или тёмные цвета для панелей ад
 msgid "Limit the API key to apps"
 msgstr "Ограничить API-ключ приложениями"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:632
+#: src/Admin/ContentHandlers/OptionsPage.php:651
 msgid "Linked from sign-up, checkout and the public pages."
 msgstr "Ссылки на них есть при регистрации, оформлении заказа и на публичных страницах."
 
@@ -8543,7 +8638,7 @@ msgstr "Машиночитаемый идентификатор роли"
 msgid "Main %s file"
 msgstr "Основной файл %s"
 
-#: src/HostedApps/ContentHandlers/RepositoryPages.php:332 themes/default/templates/pages/client/app.php:232 assets/js/admin/repository-browser.js:55
+#: src/HostedApps/ContentHandlers/RepositoryPages.php:442 themes/default/templates/pages/client/app.php:344 assets/js/admin/repository-browser.js:55
 msgid "Main package"
 msgstr "Основной пакет"
 
@@ -8641,7 +8736,7 @@ msgstr "Управление всеми распространяемыми ар�
 msgid "Manage applications, licenses and the installation from the terminal."
 msgstr "Управляйте приложениями, лицензиями и установкой из терминала."
 
-#: templates/admin/contents/repository/view.php:283
+#: templates/admin/contents/repository/view.php:419
 msgid "Manage artifacts"
 msgstr "Управление артефактами"
 
@@ -8650,11 +8745,11 @@ msgstr "Управление артефактами"
 msgid "Manage other distributable artifacts for this %s <a href=\"%s\">here</a>"
 msgstr "Управлять другими распространяемыми артефактами этого %s <a href=\"%s\">можно здесь</a>"
 
-#: themes/default/templates/pages/client/app.php:305
+#: themes/default/templates/pages/client/app.php:417
 msgid "Manage pricing"
 msgstr "Управлять ценами"
 
-#: templates/admin/contents/repository/view.php:502
+#: templates/admin/contents/repository/view.php:638
 msgid "Manifest"
 msgstr "Манифест"
 
@@ -8707,7 +8802,7 @@ msgstr "Макс. размер загрузки:"
 msgid "Maximum Domains"
 msgstr "Максимум доменов"
 
-#: src/Monetization/License.php:1721 src/RESTAPI/Handlers/Licenses.php:681
+#: src/Monetization/License.php:1759 src/RESTAPI/Handlers/Licenses.php:681
 msgid "Maximum allowed domains has been reached."
 msgstr "Достигнуто максимальное число разрешённых доменов."
 
@@ -8723,9 +8818,13 @@ msgstr "Максимум доменов"
 msgid "Maximum number of API requests allowed per client within a one-minute window."
 msgstr "Максимальное число запросов к API от одного клиента за минуту."
 
-#: src/RESTAPI/Versions/V1.php:868
+#: src/RESTAPI/Versions/V1.php:889
 msgid "Maximum number of apps per page."
 msgstr "Максимальное число приложений на странице."
+
+#: src/RESTAPI/Versions/V1.php:956
+msgid "Maximum number of reviews per page, up to 100."
+msgstr "Максимальное количество отзывов на странице, до 100."
 
 #: src/Cache/CacheClientTranslations.php:85
 msgid "Maximum size of the cache file. When it is reached, expired and replaced entries are removed first, then the oldest entries."
@@ -8735,7 +8834,7 @@ msgstr "Максимальный размер файла кэша. При его
 msgid "Maximum websites"
 msgstr "Максимум сайтов"
 
-#: templates/admin/contents/repository/view.php:225
+#: templates/admin/contents/repository/view.php:240
 msgid "Measure"
 msgstr "Показатель"
 
@@ -8918,6 +9017,10 @@ msgstr "Отсутствует таблица: %s"
 msgid "Modal Title"
 msgstr "Заголовок окна"
 
+#: src/Admin/ContentHandlers/OptionsPage.php:642
+msgid "Moderate Reviews"
+msgstr "Модерировать отзывы"
+
 #: assets/js/admin/modules.js:879
 msgid "Module actions"
 msgstr "Действия модуля"
@@ -8938,9 +9041,9 @@ msgstr "Модули"
 msgid "Monday"
 msgstr "понедельник"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:1037 src/Admin/ContentHandlers/RepositoryPage.php:774 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:106 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:136
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:121 src/ClientDashboard/ContentHandlers/AppsPage.php:404 src/Schema/Definitions/MonetizationSchema.php:30 templates/admin/contents/options/email/templates.php:62
-#: templates/admin/contents/repository/view.php:387 themes/default/templates/pages/client/app.php:303
+#: src/Admin/ContentHandlers/OptionsPage.php:1080 src/Admin/ContentHandlers/RepositoryPage.php:780 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:106 src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:136
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:126 src/ClientDashboard/ContentHandlers/AppsPage.php:417 src/Schema/Definitions/MonetizationSchema.php:30 templates/admin/contents/options/email/templates.php:62
+#: templates/admin/contents/repository/view.php:523 themes/default/templates/pages/client/app.php:415
 msgid "Monetization"
 msgstr "Монетизация"
 
@@ -8948,7 +9051,7 @@ msgstr "Монетизация"
 msgid "Monetization ID is required."
 msgstr "Требуется ID монетизации."
 
-#: src/Admin/ContentHandlers/OptionsPage.php:960
+#: src/Admin/ContentHandlers/OptionsPage.php:1003
 msgid "Monetization Providers"
 msgstr "Провайдеры монетизации"
 
@@ -8972,11 +9075,11 @@ msgstr "Провайдеры монетизации"
 msgid "Monetization updated"
 msgstr "Монетизация обновлена"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:844
+#: src/Admin/ContentHandlers/RepositoryPage.php:850
 msgid "Monetize App"
 msgstr "Монетизировать приложение"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:404
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:417
 msgid "Monetized"
 msgstr "Монетизировано"
 
@@ -9005,7 +9108,7 @@ msgid "More sites are activated than the license allows."
 msgstr "Активировано больше сайтов, чем разрешает лицензия."
 
 #. translators: %s: app name.
-#: themes/default/templates/pages/client/app.php:397
+#: themes/default/templates/pages/client/app.php:509
 #, php-format
 msgid "Move %s to the trash? It stops being offered, and is deleted for good after a while unless you restore it."
 msgstr "Переместить %s в корзину? Оно перестанет предлагаться и через некоторое время будет удалено навсегда, если вы его не восстановите."
@@ -9014,7 +9117,7 @@ msgstr "Переместить %s в корзину? Оно перестанет
 msgid "Move email provider secrets from the database to the .env file"
 msgstr "Перенести секретные данные почтовых провайдеров из базы данных в файл .env"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:325 themes/default/templates/pages/client/app.php:397 themes/default/templates/pages/client/app.php:400
+#: src/Admin/ContentHandlers/RepositoryPage.php:331 themes/default/templates/pages/client/app.php:509 themes/default/templates/pages/client/app.php:512
 msgid "Move to trash"
 msgstr "Переместить в корзину"
 
@@ -9044,18 +9147,18 @@ msgstr "Мои покупки"
 msgid "MySQL, MariaDB, PostgreSQL and SQLite through one abstraction layer."
 msgstr "MySQL, MariaDB, PostgreSQL и SQLite через единый уровень абстракции."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:559 src/ClientDashboard/ContentHandlers/AppsPage.php:365 templates/admin/contents/accounts/index.php:172 templates/admin/contents/accounts/index.php:236
+#: src/Admin/ContentHandlers/RepositoryPage.php:565 src/ClientDashboard/ContentHandlers/AppsPage.php:378 templates/admin/contents/accounts/index.php:172 templates/admin/contents/accounts/index.php:236
 #: templates/admin/contents/accounts/principals.php:226 templates/admin/contents/license/view.php:464 themes/default/templates/pages/client/app-monetization.php:240 themes/default/templates/pages/client/app-new.php:31
 #: themes/default/templates/pages/client/organization.php:130 themes/default/templates/pages/client/organizations.php:108
 msgid "Name"
 msgstr "Имя"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:328
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:341
 #, php-format
 msgid "Name each file %s, with its image extension."
 msgstr "Назовите каждый файл %s, с расширением изображения."
 
-#: src/RESTAPI/Versions/V1.php:913
+#: src/RESTAPI/Versions/V1.php:934
 msgid "Name of a ZIP artifact to download instead of the main package, e.g. \"acme-1.2.0.zip\". Its integrity is the developer's <name>.sha256 and <name>.sha256.sig artifacts; version and security are then null."
 msgstr "Имя ZIP-артефакта для загрузки вместо основного пакета, например «acme-1.2.0.zip». Его целостность обеспечивают артефакты разработчика <name>.sha256 и <name>.sha256.sig; версия и безопасность тогда равны null."
 
@@ -9101,7 +9204,7 @@ msgstr "Имя, на которое выдан сертификат сервер
 msgid "Name the theme (its slug)."
 msgstr "Укажите тему (её ярлык)."
 
-#: src/RESTAPI/Versions/V1.php:1020
+#: src/RESTAPI/Versions/V1.php:1063
 msgid "Name to store the artifact under, e.g. \"acme-1.2.0.zip\". Defaults to the uploaded file name (POST) or the name in the route (PUT)."
 msgstr "Имя, под которым сохраняется артефакт, например «acme-1.2.0.zip». По умолчанию — имя загруженного файла (POST) или имя в маршруте (PUT)."
 
@@ -9137,7 +9240,7 @@ msgstr "Ошибка сети"
 
 #: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:323 src/ClientDashboard/ContentHandlers/LicensesPage.php:311 templates/admin/contents/accounts/access-control-form.php:277 templates/admin/contents/accounts/index.php:199
 #: templates/admin/contents/accounts/index.php:301 templates/admin/contents/accounts/principals.php:289 templates/admin/contents/license/view.php:112 templates/admin/contents/license/view.php:160
-#: templates/admin/contents/license/view.php:263 templates/admin/contents/repository/view.php:76
+#: templates/admin/contents/license/view.php:263 templates/admin/contents/repository/view.php:91
 msgid "Never"
 msgstr "Никогда"
 
@@ -9206,7 +9309,7 @@ msgstr "Создана новая обходная ссылка; прежние 
 msgid "New email address"
 msgstr "Новый адрес электронной почты"
 
-#: themes/default/templates/pages/client/app.php:261
+#: themes/default/templates/pages/client/app.php:373
 msgid "New file name"
 msgstr "Новое имя файла"
 
@@ -9232,9 +9335,17 @@ msgstr "Новый пароль не может быть пустым."
 msgid "New payment receipt to review (purchase #%d)"
 msgstr "Новая квитанция об оплате на проверку (покупка №%d)"
 
-#: themes/default/templates/pages/client/app.php:144
+#: themes/default/templates/pages/client/app.php:256
 msgid "New version"
 msgstr "Новая версия"
+
+#: themes/default/templates/pages/repository/app.php:221
+msgid "Newer"
+msgstr "Новее"
+
+#: templates/admin/contents/repository/view.php:278
+msgid "Newest first, every status"
+msgstr "Сначала новые, все статусы"
 
 #: templates/admin/contents/accounts/index.php:156
 msgid "Newest service accounts"
@@ -9264,7 +9375,7 @@ msgstr "Следующий месяц"
 msgid "Next page"
 msgstr "Следующая страница"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:656 src/Admin/ContentHandlers/RepositoryPage.php:670 src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:2395
+#: src/Admin/ContentHandlers/RepositoryPage.php:662 src/Admin/ContentHandlers/RepositoryPage.php:676 src/Email/MailClientTranslations.php:87 assets/js/admin/core.js:2395
 msgid "No"
 msgstr "Нет"
 
@@ -9354,6 +9465,10 @@ msgstr "Нет приложений, соответствующих этим ф�
 msgid "No app types are stored yet."
 msgstr "Типы приложений пока не сохранены."
 
+#: templates/admin/contents/repository/view.php:300
+msgid "No approved reviews yet"
+msgstr "Одобренных отзывов пока нет"
+
 #: themes/default/templates/pages/client/transfers.php:36
 msgid "No apps are being offered to who you act for."
 msgstr "Тому, от чьего имени вы действуете, приложения не предлагаются."
@@ -9386,7 +9501,7 @@ msgstr "Массовые сообщения не найдены."
 msgid "No changes detected"
 msgstr "Изменений не обнаружено"
 
-#: templates/admin/contents/repository/view.php:345
+#: templates/admin/contents/repository/view.php:481
 msgid "No changes have been recorded for this app yet."
 msgstr "Для этого приложения ещё не записано ни одного изменения."
 
@@ -9441,7 +9556,7 @@ msgstr "В архиве нет неудачных заданий."
 msgid "No failed jobs recorded."
 msgstr "Неудачных заданий не зарегистрировано."
 
-#: src/Admin/ContentHandlers/OptionsPage.php:736
+#: src/Admin/ContentHandlers/OptionsPage.php:755
 msgid "No favicon"
 msgstr "Нет фавикона"
 
@@ -9526,7 +9641,7 @@ msgstr "Ни у одного активного или удалённого в �
 msgid "No log entries match these filters."
 msgstr "Нет записей журнала, подходящих под эти фильтры."
 
-#: src/Admin/ContentHandlers/OptionsPage.php:769
+#: src/Admin/ContentHandlers/OptionsPage.php:788
 msgid "No logo"
 msgstr "Нет логотипа"
 
@@ -9631,7 +9746,7 @@ msgstr "Ключи подписи релизов не настроены, поэ
 msgid "No repository is registered for the app type \"%s\"."
 msgstr "Для типа приложения «%s» не зарегистрирован репозиторий."
 
-#: templates/admin/contents/repository/view.php:260
+#: templates/admin/contents/repository/view.php:396
 msgid "No requests for this app in the last 30 days."
 msgstr "Нет запросов к этому приложению за последние 30 дней."
 
@@ -9642,6 +9757,22 @@ msgstr "Владельцев ресурсов пока нет."
 #: assets/js/admin/core.js:1239
 msgid "No results found"
 msgstr "Ничего не найдено"
+
+#: themes/default/templates/pages/repository/app.php:163
+msgid "No reviews yet"
+msgstr "Отзывов пока нет"
+
+#: templates/admin/contents/repository/view.php:319
+msgid "No reviews yet."
+msgstr "Отзывов пока нет."
+
+#: themes/default/templates/pages/repository/app.php:182
+msgid "No reviews yet. Be the first to share your thoughts about this app."
+msgstr "Отзывов пока нет. Будьте первым, кто поделится мнением об этом приложении."
+
+#: themes/default/templates/pages/client/app.php:155
+msgid "No reviews yet. Reviews appear here as visitors leave them."
+msgstr "Отзывов пока нет. Отзывы появятся здесь, когда посетители их оставят."
 
 #: themes/default/templates/pages/documentation.php:30
 msgid "No routes are registered."
@@ -9731,7 +9862,7 @@ msgstr "Ни одна тема не соответствует «%s»."
 msgid "No third-party extensions or themes are installed."
 msgstr "Сторонние расширения и темы не установлены."
 
-#: templates/admin/contents/repository/view.php:214
+#: templates/admin/contents/repository/view.php:229
 msgid "No traffic in the last 30 days"
 msgstr "Нет трафика за последние 30 дней"
 
@@ -9773,7 +9904,7 @@ msgstr "Способов оплаты пока нет: выдавать лице
 msgid "No, Cancel"
 msgstr "Нет, отмена"
 
-#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/license/view.php:497 templates/admin/contents/repository/view.php:454
+#: src/Email/MailClientTranslations.php:88 src/Environments/Application/Health/SystemHealth.php:500 templates/admin/contents/license/view.php:497 templates/admin/contents/repository/view.php:590
 #: themes/default/templates/pages/client/app-monetization.php:144
 msgid "None"
 msgstr "Нет"
@@ -9786,11 +9917,11 @@ msgstr "Не указано"
 msgid "None registered"
 msgstr "Не зарегистрировано"
 
-#: templates/admin/contents/repository/view.php:291
+#: templates/admin/contents/repository/view.php:427
 msgid "None uploaded"
 msgstr "Не загружено"
 
-#: themes/default/templates/pages/client/app.php:178
+#: themes/default/templates/pages/client/app.php:290
 msgid "None yet."
 msgstr "Пока нет."
 
@@ -9798,7 +9929,7 @@ msgstr "Пока нет."
 msgid "None. Every app type can be uploaded without a key."
 msgstr "Нет. Любой тип приложения можно загружать без ключа."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1343
+#: src/Environments/Application/Web/HttpDispatcher.php:1370
 msgid "Not Allowed"
 msgstr "Не разрешено"
 
@@ -9844,7 +9975,7 @@ msgstr "Не включено"
 msgid "Not for sale"
 msgstr "Не продаётся"
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1344 themes/default/templates/pages/client/not-found.php:15
+#: src/Environments/Application/Web/HttpDispatcher.php:1371 themes/default/templates/pages/client/not-found.php:15
 msgid "Not found"
 msgstr "Не найдено"
 
@@ -9876,7 +10007,7 @@ msgstr "Нет данных"
 msgid "Not set"
 msgstr "Не задано"
 
-#: src/Background/BackgroundSetup.php:161 templates/admin/contents/repository/view.php:400
+#: src/Background/BackgroundSetup.php:161 templates/admin/contents/repository/view.php:536
 msgid "Not set up"
 msgstr "Не настроено"
 
@@ -9940,7 +10071,7 @@ msgstr "Здесь пока ничего не размещено."
 msgid "Nothing is saved until the connection works."
 msgstr "Ничего не сохраняется, пока подключение не заработает."
 
-#: templates/admin/contents/repository/view.php:304
+#: templates/admin/contents/repository/view.php:440
 msgid "Nothing is stored for this app yet."
 msgstr "Для этого приложения пока ничего не сохранено."
 
@@ -10004,11 +10135,11 @@ msgstr "Число"
 msgid "Number of days system logs are retained before automatic cleanup."
 msgstr "Количество дней хранения системных журналов до автоматической очистки."
 
-#: src/RESTAPI/Versions/V1.php:1096
+#: src/RESTAPI/Versions/V1.php:1139
 msgid "Number of messages per page."
 msgstr "Количество сообщений на странице."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:329
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:342
 msgid "Numbered in the order added; name a file screenshot-2 to give it that place."
 msgstr "Нумеруются в порядке добавления; назовите файл screenshot-2, чтобы поставить его на это место."
 
@@ -10020,7 +10151,7 @@ msgstr "Объект"
 msgid "Occurred At"
 msgstr "Произошло"
 
-#: templates/admin/contents/repository/view.php:398
+#: templates/admin/contents/repository/view.php:534
 msgid "Off"
 msgstr "Выкл."
 
@@ -10029,7 +10160,7 @@ msgid "Off on the command line (opcache.enable_cli=0), which is normal; open Sit
 msgstr "Выключено в командной строке (opcache.enable_cli=0), это нормально; для веб-запросов откройте «Состояние сайта» в браузере"
 
 #. translators: %d: number of days the offer stays open.
-#: themes/default/templates/pages/client/app.php:330
+#: themes/default/templates/pages/client/app.php:442
 #, php-format
 msgid "Offer this app to another person or organization with an account here. It moves only if they accept within %d day; its files, pricing and licenses go with it, and licenses already issued stay valid."
 msgid_plural "Offer this app to another person or organization with an account here. It moves only if they accept within %d days; its files, pricing and licenses go with it, and licenses already issued stay valid."
@@ -10037,7 +10168,7 @@ msgstr[0] "Предложите это приложение другому че�
 msgstr[1] "Предложите это приложение другому человеку или организации с учётной записью здесь. Оно перейдёт, только если предложение примут в течение %d дней; файлы, цены и лицензии переходят вместе с ним, а выданные лицензии остаются действительными."
 msgstr[2] "Предложите это приложение другому человеку или организации с учётной записью здесь. Оно перейдёт, только если предложение примут в течение %d дней; файлы, цены и лицензии переходят вместе с ним, а выданные лицензии остаются действительными."
 
-#: themes/default/templates/pages/client/app.php:350
+#: themes/default/templates/pages/client/app.php:462
 msgid "Offer transfer"
 msgstr "Предложить передачу"
 
@@ -10054,7 +10185,7 @@ msgid "Offered by you"
 msgstr "Предложено вами"
 
 #. translators: 1: who the app is offered to, 2: date.
-#: themes/default/templates/pages/client/app.php:317
+#: themes/default/templates/pages/client/app.php:429
 #, php-format
 msgid "Offered to %1$s until %2$s. The app stays yours unless they accept."
 msgstr "Предложено %1$s до %2$s. Приложение остаётся вашим, пока предложение не примут."
@@ -10063,7 +10194,11 @@ msgstr "Предложено %1$s до %2$s. Приложение остаётс
 msgid "Offered to you"
 msgstr "Предложено вам"
 
-#: templates/admin/contents/repository/view.php:396
+#: themes/default/templates/pages/repository/app.php:224
+msgid "Older"
+msgstr "Старее"
+
+#: templates/admin/contents/repository/view.php:532
 msgid "On"
 msgstr "Вкл."
 
@@ -10079,7 +10214,7 @@ msgstr "В продаже"
 msgid "Once it is set up, its first run shows under Live status, usually within a few minutes."
 msgstr "После настройки его первый запуск появится в разделе «Текущий статус», обычно в течение нескольких минут."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:330
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:343
 msgid "One image; delete the current one to upload another."
 msgstr "Одно изображение; удалите текущее, чтобы загрузить другое."
 
@@ -10112,6 +10247,10 @@ msgstr "Повторно активировать можно только деа
 msgid "Only a hash of the key is stored, so it cannot be shown again. If it was lost or leaked, generate a new one: the old key stops working at once."
 msgstr "Хранится только хеш ключа, поэтому показать его снова нельзя. Если ключ утерян или раскрыт, создайте новый: старый ключ сразу перестанет работать."
 
+#: themes/default/templates/pages/repository/app.php:271
+msgid "Only a scrambled version of your address is stored, to keep one review per person. It is never shown publicly."
+msgstr "Хранится только зашифрованная версия вашего адреса, чтобы каждый мог оставить один отзыв. Она никогда не показывается публично."
+
 #: src/ClientDashboard/ActionHandlers/AppLicenseActions.php:114
 msgid "Only a suspended license can be unsuspended."
 msgstr "Возобновить можно только приостановленную лицензию."
@@ -10142,7 +10281,11 @@ msgstr "Отклонить можно только открытую покупк
 msgid "Only show license #%d"
 msgstr "Показать только лицензию #%d"
 
-#: src/RESTAPI/Handlers/HostedApps.php:140
+#: src/HostedApps/Reviews/AppReviewService.php:157
+msgid "Only signed-in users can review this app."
+msgstr "Оставлять отзывы об этом приложении могут только вошедшие пользователи."
+
+#: src/RESTAPI/Handlers/HostedApps.php:143
 msgid "Only system administrators can list applications that are not active."
 msgstr "Только системные администраторы могут просматривать неактивные приложения."
 
@@ -10204,7 +10347,7 @@ msgstr "Откройте вкладку «Расписания» и посмот
 msgid "Open the Updates Page"
 msgstr "Открыть страницу «Обновления»"
 
-#: src/Security/Permission/Capability.php:92
+#: src/Security/Permission/Capability.php:93
 msgid "Open the admin dashboard"
 msgstr "Открывать панель администратора"
 
@@ -10266,27 +10409,27 @@ msgstr "Необязательно — ссылка на домашнюю стр
 msgid "Optional – link to support page"
 msgstr "Необязательно — ссылка на страницу поддержки"
 
-#: src/RESTAPI/Versions/V1.php:950
+#: src/RESTAPI/Versions/V1.php:993
 msgid "Optional, leave empty to serve app zip file from this server or specify alternative download URL."
 msgstr "Необязательно; оставьте пустым, чтобы отдавать zip-файл приложения с этого сервера, или укажите другой URL загрузки."
 
-#: src/RESTAPI/Versions/V1.php:960
+#: src/RESTAPI/Versions/V1.php:1003
 msgid "Optional, provide alternative homepage URL for the application."
 msgstr "Необязательно; укажите другой URL домашней страницы приложения."
 
-#: src/RESTAPI/Versions/V1.php:975
+#: src/RESTAPI/Versions/V1.php:1018
 msgid "Optional, provide external repository URL for WordPress themes."
 msgstr "Необязательно; укажите URL внешнего репозитория для тем WordPress."
 
-#: src/RESTAPI/Versions/V1.php:965
+#: src/RESTAPI/Versions/V1.php:1008
 msgid "Optional, provide preview URL for WordPress themes."
 msgstr "Необязательно; укажите URL предпросмотра для тем WordPress."
 
-#: src/RESTAPI/Versions/V1.php:955
+#: src/RESTAPI/Versions/V1.php:998
 msgid "Optional, provide support URL for the application if applicable."
 msgstr "Необязательно; укажите URL поддержки приложения, если есть."
 
-#: src/RESTAPI/Versions/V1.php:970
+#: src/RESTAPI/Versions/V1.php:1013
 msgid "Optional, provide the application documentation URL."
 msgstr "Необязательно; укажите URL документации приложения."
 
@@ -10294,7 +10437,7 @@ msgstr "Необязательно; укажите URL документации 
 msgid "Optional. Licenses issued before this date start on it, for a launch date or a trial that begins later. Leave empty to start each license when it is issued."
 msgstr "Необязательно. Лицензии, выданные до этой даты, начинают действовать с неё — для запуска или пробного периода, который начнётся позже. Оставьте пустым, чтобы каждая лицензия начинала действовать при выдаче."
 
-#: src/RESTAPI/Versions/V1.php:883
+#: src/RESTAPI/Versions/V1.php:904
 msgid "Optional: the fields of each app to return (e.g. ['slug', 'name', 'version']), as a list or comma-separated. Unknown fields are ignored; every field when omitted."
 msgstr "Необязательно: поля каждого приложения, которые нужно вернуть (например, ['slug', 'name', 'version']), списком или через запятую. Неизвестные поля игнорируются; если не указано — все поля."
 
@@ -10376,13 +10519,13 @@ msgid "Overwrite"
 msgstr "Перезаписать"
 
 #. translators: %s: the owner's name.
-#: themes/default/templates/pages/client/app.php:312
+#: themes/default/templates/pages/client/app.php:424
 #, php-format
 msgid "Owned by %s."
 msgstr "Владелец: %s."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:902 src/Admin/ContentHandlers/RepositoryPage.php:617 templates/admin/contents/accounts/principals.php:228 templates/admin/contents/accounts/principals.php:274
-#: templates/admin/contents/repository/view.php:453
+#: src/Admin/ContentHandlers/AccessControlPage.php:902 src/Admin/ContentHandlers/RepositoryPage.php:623 templates/admin/contents/accounts/principals.php:228 templates/admin/contents/accounts/principals.php:274
+#: templates/admin/contents/repository/view.php:589
 msgid "Owner"
 msgstr "Владелец"
 
@@ -10402,6 +10545,10 @@ msgstr "Тип владельца"
 msgid "Owner missing"
 msgstr "Владелец отсутствует"
 
+#: templates/admin/contents/repository/view.php:351
+msgid "Owner reply:"
+msgstr "Ответ автора:"
+
 #: src/Admin/ContentHandlers/AccessControlPage.php:1114 src/Schema/Definitions/OwnersSchema.php:18
 msgid "Owners"
 msgstr "Владельцы"
@@ -10410,7 +10557,7 @@ msgstr "Владельцы"
 msgid "Owners of deleted accounts"
 msgstr "Владельцы удалённых аккаунтов"
 
-#: themes/default/templates/pages/client/app.php:310
+#: themes/default/templates/pages/client/app.php:422
 msgid "Ownership"
 msgstr "Владение"
 
@@ -10466,7 +10613,7 @@ msgstr "PHP не может записывать в %s; файлы принад�
 msgid "PNG, JPEG or WebP, up to %1$d KB, between %2$d and %3$d pixels per side. A square image looks best."
 msgstr "PNG, JPEG или WebP, не более %1$d КБ, от %2$d до %3$d пикселей по стороне. Лучше всего смотрится квадратное изображение."
 
-#: templates/admin/contents/repository/view.php:290 templates/admin/contents/repository/view.php:320
+#: templates/admin/contents/repository/view.php:426 templates/admin/contents/repository/view.php:456
 msgid "Package"
 msgstr "Пакет"
 
@@ -10482,7 +10629,7 @@ msgstr "Подписание пакетов"
 msgid "Package Signing Key"
 msgstr "Ключ подписи пакетов"
 
-#: templates/admin/contents/repository/view.php:281
+#: templates/admin/contents/repository/view.php:417
 msgid "Package and artifacts"
 msgstr "Пакет и артефакты"
 
@@ -10490,7 +10637,7 @@ msgstr "Пакет и артефакты"
 msgid "Package and documents"
 msgstr "Пакет и документы"
 
-#: src/Admin/AppOverview.php:245
+#: src/Admin/AppOverview.php:288
 msgid "Package downloads"
 msgstr "Загрузки пакета"
 
@@ -10498,7 +10645,7 @@ msgstr "Загрузки пакета"
 msgid "Package signing key"
 msgstr "Ключ подписи пакетов"
 
-#: templates/admin/contents/repository/view.php:449
+#: templates/admin/contents/repository/view.php:585
 msgid "Package uploaded"
 msgstr "Пакет загружен"
 
@@ -10544,7 +10691,7 @@ msgstr "Не удалось сохранить страницу %d."
 msgid "Page %d of %d"
 msgstr "Страница %d из %d"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:959
+#: src/Admin/ContentHandlers/OptionsPage.php:1002
 msgid "Page Routing"
 msgstr "Маршрутизация страниц"
 
@@ -10552,7 +10699,7 @@ msgstr "Маршрутизация страниц"
 msgid "Page not found"
 msgstr "Страница не найдена"
 
-#: src/RESTAPI/Versions/V1.php:1090
+#: src/RESTAPI/Versions/V1.php:1133
 msgid "Page number for pagination."
 msgstr "Номер страницы для пагинации."
 
@@ -10831,17 +10978,21 @@ msgstr "Настройки оплаты"
 msgid "Payment started"
 msgstr "Оплата начата"
 
-#: src/Analytics/AppStatsSummary.php:208
+#: src/Analytics/AppStatsSummary.php:213
 msgid "Peak Access Day"
 msgstr "День пиковых обращений"
 
-#: src/Analytics/AppStatsSummary.php:155
+#: src/Analytics/AppStatsSummary.php:160
 msgid "Peak Day"
 msgstr "Пиковый день"
 
-#: src/Monetization/Purchase.php:299 themes/default/templates/pages/client/transfers.php:46 themes/default/templates/pages/client/transfers.php:105
+#: src/Monetization/Purchase.php:299 templates/admin/contents/repository/view.php:309 themes/default/templates/pages/client/transfers.php:46 themes/default/templates/pages/client/transfers.php:105
 msgid "Pending"
 msgstr "Ожидает"
+
+#: src/HostedApps/Reviews/AppReview.php:85
+msgid "Pending approval"
+msgstr "Ожидает одобрения"
 
 #: templates/admin/contents/accounts/principals.php:39
 msgid "People who can sign in to the dashboards."
@@ -10855,7 +11006,7 @@ msgstr "Люди, организации и сервисные аккаунты,
 msgid "Per page"
 msgstr "На странице"
 
-#: themes/default/templates/pages/client/app.php:105
+#: themes/default/templates/pages/client/app.php:112
 msgid "Performance Metrics (30 days)"
 msgstr "Показатели эффективности (30 дней)"
 
@@ -10879,11 +11030,11 @@ msgstr "Используются примерные значения — реа�
 msgid "Plan"
 msgstr "Тариф"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:740
+#: src/Admin/ContentHandlers/OptionsPage.php:759
 msgid "Please choose a PNG or ICO file."
 msgstr "Выберите файл PNG или ICO."
 
-#: src/Admin/ContentHandlers/OptionsPage.php:773
+#: src/Admin/ContentHandlers/OptionsPage.php:792
 msgid "Please choose a PNG or JPEG file."
 msgstr "Выберите файл PNG или JPEG."
 
@@ -10907,9 +11058,17 @@ msgstr "Введите корректный URL."
 msgid "Please enter a valid artifact filename."
 msgstr "Введите корректное имя файла артефакта."
 
+#: src/HostedApps/Reviews/AppReviewService.php:169
+msgid "Please enter a valid email address."
+msgstr "Введите корректный адрес электронной почты."
+
 #: assets/js/modal.js:1106
 msgid "Please enter a value:"
 msgstr "Введите значение:"
+
+#: src/HostedApps/Reviews/AppReviewService.php:163
+msgid "Please enter your name."
+msgstr "Введите ваше имя."
 
 #. translators: %s: support (formatted)
 #: src/Email/Templates/Monetization/PaymentReceivedEmail.php:85
@@ -11002,7 +11161,7 @@ msgstr "Загрузите файл app.json с ключом «app_json_file» �
 msgid "Please upload the artifact file using \"artifact_file\" as file parameter key."
 msgstr "Загрузите файл артефакта с ключом параметра файла «artifact_file»."
 
-#: src/RESTAPI/Handlers/HostedApps.php:764
+#: src/RESTAPI/Handlers/HostedApps.php:845
 msgid "Please upload {app_type} asset file."
 msgstr "Загрузите файл ресурса {app_type}."
 
@@ -11071,7 +11230,7 @@ msgstr "Отформатированный (с отступами)"
 msgid "Preview"
 msgstr "Предпросмотр"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:374
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:387
 msgid "Preview URL"
 msgstr "URL предпросмотра"
 
@@ -11129,7 +11288,7 @@ msgstr "Ценовые уровни"
 msgid "Pricing tier deleted successfully."
 msgstr "Ценовой уровень успешно удалён."
 
-#: templates/admin/contents/repository/monetization.php:148 templates/admin/contents/repository/view.php:405 themes/default/templates/pages/client/app-monetization-list.php:32 themes/default/templates/pages/client/app-monetization.php:110
+#: templates/admin/contents/repository/monetization.php:148 templates/admin/contents/repository/view.php:541 themes/default/templates/pages/client/app-monetization-list.php:32 themes/default/templates/pages/client/app-monetization.php:110
 msgid "Pricing tiers"
 msgstr "Тарифы"
 
@@ -11169,7 +11328,7 @@ msgstr "Вывести, сохранить или установить скри�
 msgid "Priority"
 msgstr "Приоритет"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:642
+#: src/Admin/ContentHandlers/OptionsPage.php:661
 msgid "Privacy Policy URL"
 msgstr "URL политики конфиденциальности"
 
@@ -11177,11 +11336,11 @@ msgstr "URL политики конфиденциальности"
 msgid "Probe read returned unexpected data — the value was corrupted in transit."
 msgstr "Тестовое чтение вернуло неожиданные данные — значение повреждено при передаче."
 
-#: templates/admin/contents/repository/view.php:375
+#: templates/admin/contents/repository/view.php:511
 msgid "Problems found in the app's stored files"
 msgstr "Проблемы в сохранённых файлах приложения"
 
-#: themes/default/templates/pages/client/app.php:119
+#: themes/default/templates/pages/client/app.php:231
 msgid "Problems found in the app's stored files. Uploads are never blocked by them; fix them when you next publish."
 msgstr "Проблемы в сохранённых файлах приложения. Они никогда не блокируют загрузку; исправьте их при следующей публикации."
 
@@ -11262,7 +11421,7 @@ msgstr "Очистка журналов активности лицензий"
 msgid "Prune License Meta"
 msgstr "Очистка метаданных лицензий"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:405
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:418
 msgid "Public Download URL"
 msgstr "Публичный URL загрузки"
 
@@ -11270,7 +11429,7 @@ msgstr "Публичный URL загрузки"
 msgid "Public document URL"
 msgstr "Публичный URL документа"
 
-#: templates/admin/contents/repository/view.php:489
+#: templates/admin/contents/repository/view.php:625
 msgid "Public download URL"
 msgstr "Публичная ссылка для загрузки"
 
@@ -11282,7 +11441,7 @@ msgstr "Открытый ключ"
 msgid "Public name of this license repository. This may appear in system emails, API responses, and administrative interfaces."
 msgstr "Публичное название этого репозитория лицензий. Может отображаться в системных письмах, ответах API и административных интерфейсах."
 
-#: templates/admin/contents/system/signing-key.php:112 themes/default/templates/pages/client/app.php:85
+#: templates/admin/contents/system/signing-key.php:112 themes/default/templates/pages/client/app.php:92
 msgid "Public page"
 msgstr "Публичная страница"
 
@@ -11294,6 +11453,10 @@ msgstr "Опубликовать заново ресурсы всех устан
 msgid "Publish every installed theme's assets in the public folder again?"
 msgstr "Опубликовать заново ресурсы всех установленных тем в публичной папке?"
 
+#: themes/default/templates/pages/client/app.php:205
+msgid "Publish reply"
+msgstr "Опубликовать ответ"
+
 #: templates/admin/contents/system/signing-key.php:107
 msgid "Publish the fingerprint somewhere other than this site, such as your company website, so developers can check that the key they copied was not replaced by someone who broke into this site."
 msgstr "Опубликуйте отпечаток не только на этом сайте, например на сайте вашей компании, чтобы разработчики могли убедиться, что скопированный ключ не подменил взломщик этого сайта."
@@ -11302,9 +11465,17 @@ msgstr "Опубликуйте отпечаток не только на это�
 msgid "Publish the public assets"
 msgstr "Опубликовать публичные ресурсы"
 
+#: src/HostedApps/Reviews/AppReview.php:84 templates/admin/contents/repository/view.php:305
+msgid "Published"
+msgstr "Опубликован"
+
 #: templates/admin/contents/modules/marketplace.php:57
 msgid "Published by the update server and always signed: every package is verified before it is installed."
 msgstr "Публикуется сервером обновлений и всегда подписан: каждый пакет проверяется перед установкой."
+
+#: themes/default/templates/pages/client/app.php:139
+msgid "Published reviews"
+msgstr "Опубликованные отзывы"
 
 #: src/Admin/ContentHandlers/LicensePage.php:374 src/Admin/ContentHandlers/LicensePage.php:582 src/Admin/ContentHandlers/LicensePage.php:595 src/Email/Templates/Purchases/AdminPurchaseRequestEmail.php:85
 #: src/Email/Templates/Purchases/PurchaseRequestReceivedEmail.php:62 templates/admin/contents/license/purchase.php:61 templates/admin/contents/license/purchases.php:79 themes/default/templates/pages/client/purchases.php:46
@@ -11418,6 +11589,14 @@ msgstr "Диапазон недостижим"
 msgid "Rate Limit Exceeded"
 msgstr "Превышен лимит запросов"
 
+#: themes/default/templates/pages/client/app.php:125 themes/default/templates/pages/repository/app.php:148
+msgid "Ratings & Reviews"
+msgstr "Оценки и отзывы"
+
+#: templates/admin/contents/repository/view.php:270
+msgid "Ratings and reviews"
+msgstr "Оценки и отзывы"
+
 #: src/Admin/ActionHandlers/SystemManagement.php:264
 #, php-format
 msgid "Reached the update server %s in %d ms via %s."
@@ -11523,7 +11702,7 @@ msgstr "Рекомендуется"
 msgid "Recommended: %s"
 msgstr "Рекомендуется: %s"
 
-#: templates/admin/contents/license/view.php:487 templates/admin/contents/repository/view.php:432
+#: templates/admin/contents/license/view.php:487 templates/admin/contents/repository/view.php:568
 msgid "Record"
 msgstr "Запись"
 
@@ -11633,11 +11812,11 @@ msgstr "Переустановите или удалите эту папку т�
 msgid "Reinstall version %s to repair its files? The site will be unavailable for the few seconds it takes."
 msgstr "Переустановить версию %s, чтобы восстановить её файлы? Сайт будет недоступен несколько секунд."
 
-#: templates/admin/contents/license/purchase.php:207
+#: templates/admin/contents/license/purchase.php:207 templates/admin/contents/repository/view.php:372
 msgid "Reject"
 msgstr "Отклонить"
 
-#: src/Monetization/Purchase.php:303 src/Monetization/PurchaseEvent.php:150
+#: src/HostedApps/Reviews/AppReview.php:86 src/Monetization/Purchase.php:303 src/Monetization/PurchaseEvent.php:150
 msgid "Rejected"
 msgstr "Отклонено"
 
@@ -11661,7 +11840,7 @@ msgstr "Освободить зависшие выполняемые задан�
 msgid "Release Type"
 msgstr "Тип релиза"
 
-#: src/Admin/AppOverview.php:247
+#: src/Admin/AppOverview.php:290
 msgid "Release lookups"
 msgstr "Запросы релиза"
 
@@ -11708,7 +11887,7 @@ msgstr "Удалить %s из %s?"
 msgid "Remove %s from the license"
 msgstr "Удалить %s из лицензии"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:767
+#: src/Admin/ContentHandlers/OptionsPage.php:786
 msgid "Remove Logo"
 msgstr "Удалить логотип"
 
@@ -11720,13 +11899,17 @@ msgstr "Удалить аватар"
 msgid "Remove block"
 msgstr "Удалить блок"
 
-#: src/Security/Permission/Capability.php:114
+#: src/Security/Permission/Capability.php:115
 msgid "Remove members from organizations"
 msgstr "Удаление участников из организаций"
 
 #: themes/default/templates/pages/client/security.php:72
 msgid "Remove passkey"
 msgstr "Удалить ключ доступа"
+
+#: themes/default/templates/pages/client/app.php:211
+msgid "Remove reply"
+msgstr "Удалить ответ"
 
 #: themes/default/templates/pages/client/organization.php:165
 #, php-format
@@ -11751,11 +11934,15 @@ msgstr "Удалить этот файл"
 msgid "Remove this price"
 msgstr "Удалить эту цену"
 
+#: themes/default/templates/pages/client/app.php:211
+msgid "Remove your reply to this review?"
+msgstr "Удалить ваш ответ на этот отзыв?"
+
 #: src/Background/Jobs/Analytics/PruneLicenseActivityLogsJob.php:90
 msgid "Removes license activity log entries older than the configured retention window."
 msgstr "Удаляет записи журнала активности лицензий старше настроенного срока хранения."
 
-#: themes/default/templates/pages/client/app.php:264 themes/default/templates/pages/client/organization.php:137 assets/js/admin/repository-browser.js:740
+#: themes/default/templates/pages/client/app.php:376 themes/default/templates/pages/client/organization.php:137 assets/js/admin/repository-browser.js:740
 msgid "Rename"
 msgstr "Переименовать"
 
@@ -11771,7 +11958,7 @@ msgstr "Переименовать артефакт"
 msgid "Rename key"
 msgstr "Переименовать ключ"
 
-#: themes/default/templates/pages/client/app.php:256
+#: themes/default/templates/pages/client/app.php:368
 msgid "Rename or replace"
 msgstr "Переименовать или заменить"
 
@@ -11830,11 +12017,11 @@ msgstr "Продлевает лицензию №%d"
 msgid "Replace"
 msgstr "Заменить"
 
-#: themes/default/templates/pages/client/app.php:159
+#: themes/default/templates/pages/client/app.php:271
 msgid "Replace app.json"
 msgstr "Заменить app.json"
 
-#: themes/default/templates/pages/client/app.php:274
+#: themes/default/templates/pages/client/app.php:386
 msgid "Replace file"
 msgstr "Заменить файл"
 
@@ -11872,7 +12059,7 @@ msgstr "Артефакт %s заменён."
 msgid "Replaced the package of version %s."
 msgstr "Пакет версии %s заменён."
 
-#: themes/default/templates/pages/client/app.php:161
+#: themes/default/templates/pages/client/app.php:273
 msgid "Replaces the app's manifest."
 msgstr "Заменяет манифест приложения."
 
@@ -11880,9 +12067,25 @@ msgstr "Заменяет манифест приложения."
 msgid "Replacing the key"
 msgstr "Замена ключа"
 
+#: templates/admin/contents/repository/view.php:313 themes/default/templates/pages/client/app.php:149
+msgid "Replied"
+msgstr "Есть ответ"
+
 #: src/Admin/ContentHandlers/OptionsPage.php:462
 msgid "Replies are sent here. Leave blank to use the sender address."
 msgstr "Ответы будут отправляться сюда. Оставьте поле пустым, чтобы использовать адрес отправителя."
+
+#: themes/default/templates/pages/client/app.php:201
+msgid "Reply as the author"
+msgstr "Ответить как автор"
+
+#: themes/default/templates/pages/repository/app.php:207
+msgid "Reply from the author"
+msgstr "Ответ автора"
+
+#: src/Security/Permission/Capability.php:39
+msgid "Reply to and delete reviews of hosted applications"
+msgstr "Отвечать на отзывы о размещённых приложениях и удалять их"
 
 #: themes/default/templates/pages/client/license.php:213
 msgid "Report as compromised"
@@ -11896,9 +12099,9 @@ msgstr "Отчёт создан и скопирован. Вставьте его
 msgid "Report generated. Press Ctrl+C (Cmd+C) to copy the selected text."
 msgstr "Отчёт создан. Нажмите Ctrl+C (Cmd+C), чтобы скопировать выделенный текст."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:93 src/Admin/ContentHandlers/RepositoryPage.php:148 src/Admin/ContentHandlers/RepositoryPage.php:149 src/Admin/ContentHandlers/RepositoryPage.php:419
-#: src/Admin/ContentHandlers/RepositoryPage.php:731 src/Admin/ContentHandlers/RepositoryPage.php:864 src/HostedApps/ContentHandlers/RepositoryPages.php:114 templates/admin/contents/repository/index.php:28
-#: templates/admin/contents/repository/index.php:29 templates/admin/contents/repository/upload.php:21 themes/default/templates/pages/repository/app.php:31 themes/default/templates/pages/repository/downloads.php:26
+#: src/Admin/ContentHandlers/RepositoryPage.php:95 src/Admin/ContentHandlers/RepositoryPage.php:150 src/Admin/ContentHandlers/RepositoryPage.php:151 src/Admin/ContentHandlers/RepositoryPage.php:425
+#: src/Admin/ContentHandlers/RepositoryPage.php:737 src/Admin/ContentHandlers/RepositoryPage.php:870 src/HostedApps/ContentHandlers/RepositoryPages.php:122 templates/admin/contents/repository/index.php:28
+#: templates/admin/contents/repository/index.php:29 templates/admin/contents/repository/upload.php:21 themes/default/templates/pages/repository/app.php:65 themes/default/templates/pages/repository/downloads.php:26
 #: themes/default/templates/partials/header.php:12
 msgid "Repository"
 msgstr "Репозиторий"
@@ -11915,7 +12118,7 @@ msgstr "Ошибка репозитория"
 msgid "Repository Name"
 msgstr "Название репозитория"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:901
+#: src/Admin/ContentHandlers/OptionsPage.php:944
 msgid "Repository URL Prefix"
 msgstr "Префикс URL репозитория"
 
@@ -11923,7 +12126,7 @@ msgstr "Префикс URL репозитория"
 msgid "Repository listing settings must be yes or no."
 msgstr "Для параметров списка репозитория выберите «Да» или «Нет»."
 
-#: templates/admin/contents/repository/view.php:150
+#: templates/admin/contents/repository/view.php:165
 msgid "Repository page"
 msgstr "Страница в репозитории"
 
@@ -11970,7 +12173,7 @@ msgstr "Запрос выполнен, но сообщение ответа от
 msgid "Request-scoped"
 msgstr "В рамках запроса"
 
-#: templates/admin/contents/repository/view.php:255
+#: templates/admin/contents/repository/view.php:391
 msgid "Requests by kind"
 msgstr "Запросы по типу"
 
@@ -12009,7 +12212,7 @@ msgstr "Требования"
 msgid "Requires PHP:"
 msgstr "Требуется PHP:"
 
-#: themes/default/templates/pages/repository/app.php:59
+#: themes/default/templates/pages/repository/app.php:93
 msgid "Requires a license"
 msgstr "Требуется лицензия"
 
@@ -12066,7 +12269,7 @@ msgstr "Владелец ресурсов"
 msgid "Resource owners are individual users or organizations that own or host resources in this repository."
 msgstr "Владельцы ресурсов — это отдельные пользователи или организации, которые владеют ресурсами или размещают их в этом репозитории."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:318 themes/default/templates/pages/client/app.php:365
+#: src/Admin/ContentHandlers/RepositoryPage.php:324 themes/default/templates/pages/client/app.php:477
 msgid "Restore"
 msgstr "Восстановить"
 
@@ -12075,7 +12278,7 @@ msgstr "Восстановить"
 msgid "Restore %s"
 msgstr "Восстановить %s"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:489
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:545
 msgid "Restore the app from the trash to transfer it."
 msgstr "Восстановите приложение из корзины, чтобы передать его."
 
@@ -12127,7 +12330,7 @@ msgstr "Вернуться ко входу"
 msgid "Reusing %s, verified by the dry run of %s (downloaded from %s)."
 msgstr "Повторно используется %s, проверенный пробным запуском %s (загружен с %s)."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:192
+#: src/Admin/ContentHandlers/AccessControlPage.php:192 templates/admin/contents/repository/view.php:324
 msgid "Review"
 msgstr "Проверить"
 
@@ -12161,6 +12364,14 @@ msgstr "Рассмотрите передачу %s: она произойдёт,
 msgid "Reviewed"
 msgstr "Рассмотрено"
 
+#: src/Analytics/AppStatsSummary.php:239 themes/default/templates/pages/repository/app.php:219
+msgid "Reviews"
+msgstr "Отзывы"
+
+#: src/Admin/ContentHandlers/OptionsPage.php:631
+msgid "Reviews and ratings"
+msgstr "Отзывы и оценки"
+
 #: templates/admin/contents/license/index.php:91 themes/default/templates/pages/client/app-license.php:195 themes/default/templates/pages/client/organization.php:117
 msgid "Revoke"
 msgstr "Отозвать"
@@ -12173,7 +12384,7 @@ msgstr "Отозвать API-ключ"
 msgid "Revoke key"
 msgstr "Отозвать ключ"
 
-#: src/Security/Permission/Capability.php:55
+#: src/Security/Permission/Capability.php:56
 msgid "Revoke licenses"
 msgstr "Отзыв лицензий"
 
@@ -12259,11 +12470,11 @@ msgstr "Роль: %s"
 msgid "Roles"
 msgstr "Роли"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:1055 templates/admin/contents/options/routing.php:23
+#: src/Admin/ContentHandlers/OptionsPage.php:1098 templates/admin/contents/options/routing.php:23
 msgid "Routes"
 msgstr "Маршруты"
 
-#: src/SettingsAPI/SettingsController.php:201
+#: src/SettingsAPI/SettingsController.php:211
 msgid "Routes has been updated."
 msgstr "Маршруты обновлены."
 
@@ -12513,7 +12724,7 @@ msgstr "Сохранить лицензию"
 msgid "Save Template"
 msgstr "Сохранить шаблон"
 
-#: templates/admin/contents/accounts/access-control-form.php:363 templates/admin/contents/options/index.php:75 templates/admin/contents/options/routing.php:60 themes/default/templates/pages/client/app.php:164
+#: templates/admin/contents/accounts/access-control-form.php:363 templates/admin/contents/options/index.php:75 templates/admin/contents/options/routing.php:60 themes/default/templates/pages/client/app.php:276
 msgid "Save changes"
 msgstr "Сохранить изменения"
 
@@ -12573,19 +12784,19 @@ msgstr "Сохраните этот ключ сейчас. В целях без�
 msgid "Save tier"
 msgstr "Сохранить тариф"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:772
+#: src/Admin/ContentHandlers/OptionsPage.php:791
 msgid "Save to remove the logo."
 msgstr "Сохраните, чтобы удалить логотип."
 
-#: src/Admin/ContentHandlers/OptionsPage.php:739
+#: src/Admin/ContentHandlers/OptionsPage.php:758
 msgid "Save to use the default favicon."
 msgstr "Сохраните, чтобы использовать фавикон по умолчанию."
 
-#: src/Admin/ContentHandlers/OptionsPage.php:738
+#: src/Admin/ContentHandlers/OptionsPage.php:757
 msgid "Save to use this favicon."
 msgstr "Сохраните, чтобы использовать этот фавикон."
 
-#: src/Admin/ContentHandlers/OptionsPage.php:771
+#: src/Admin/ContentHandlers/OptionsPage.php:790
 msgid "Save to use this logo."
 msgstr "Сохраните, чтобы использовать этот логотип."
 
@@ -12613,7 +12824,7 @@ msgstr "Скрипт автодополнения %1$s сохранён в %2$s.
 msgid "Saved."
 msgstr "Сохранено."
 
-#: src/Monetization/License.php:1468
+#: src/Monetization/License.php:1506
 #, php-format
 msgid "Saving the license meta \"%s\" failed: %s"
 msgstr "Не удалось сохранить метаданные лицензии «%s»: %s"
@@ -12666,7 +12877,7 @@ msgstr "Расписания"
 msgid "Screenshot"
 msgstr "Снимок экрана"
 
-#: templates/admin/contents/repository/edit-generic.php:85 templates/admin/contents/repository/edit-software.php:105 templates/admin/contents/repository/edit-wpplugin.php:136 themes/default/templates/pages/repository/app.php:88
+#: templates/admin/contents/repository/edit-generic.php:85 templates/admin/contents/repository/edit-software.php:105 templates/admin/contents/repository/edit-wpplugin.php:136 themes/default/templates/pages/repository/app.php:122
 #: assets/js/admin/modules.js:1212
 msgid "Screenshots"
 msgstr "Снимки экрана"
@@ -12697,7 +12908,7 @@ msgstr "Поиск лицензий"
 msgid "Search Messages"
 msgstr "Поиск сообщений"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:820
+#: src/Admin/ContentHandlers/RepositoryPage.php:826
 msgid "Search Repository"
 msgstr "Поиск по репозиторию"
 
@@ -12737,7 +12948,7 @@ msgstr "Поиск лицензий..."
 msgid "Search messages"
 msgstr "Поиск сообщений"
 
-#: src/HostedApps/ContentHandlers/RepositoryPages.php:127
+#: src/HostedApps/ContentHandlers/RepositoryPages.php:135
 #, php-format
 msgid "Search results for \"%s\""
 msgstr "Результаты поиска по запросу «%s»"
@@ -12797,7 +13008,7 @@ msgstr "В этом режиме обновления безопасности �
 msgid "See Tools → Signing Key for how to set %s."
 msgstr "Как задать %s, см. в разделе «Инструменты → Ключ подписи»."
 
-#: src/ClientDashboard/ContentHandlers/LicensesPage.php:396 themes/default/templates/pages/repository/app.php:61
+#: src/ClientDashboard/ContentHandlers/LicensesPage.php:396 themes/default/templates/pages/repository/app.php:95
 msgid "See pricing"
 msgstr "Посмотреть цены"
 
@@ -12875,7 +13086,7 @@ msgstr "Выбранный файл"
 msgid "Sell on your own store; it issues licenses here with a service account"
 msgstr "Продавайте в своём магазине; он выдаёт лицензии здесь через сервисный аккаунт"
 
-#: themes/default/templates/pages/client/app.php:304
+#: themes/default/templates/pages/client/app.php:416
 msgid "Sell this app: its pricing tiers, the provider that sells each one, and whether it is for sale."
 msgstr "Продавайте это приложение: его тарифы, провайдер, продающий каждый из них, и выставлено ли оно на продажу."
 
@@ -12883,7 +13094,7 @@ msgstr "Продавайте это приложение: его тарифы, �
 msgid "Sell your apps: give each one pricing tiers, sold by the payment providers this site offers. Buyers get a license for the tier they buy."
 msgstr "Продавайте свои приложения: задайте каждому тарифы, которые продают платёжные провайдеры этого сайта. Покупатели получают лицензию по купленному тарифу."
 
-#: templates/admin/contents/repository/view.php:393
+#: templates/admin/contents/repository/view.php:529
 msgid "Selling"
 msgstr "Продажа"
 
@@ -12949,7 +13160,7 @@ msgstr "Отправьте тестовое письмо через любого
 msgid "Send again"
 msgstr "Отправить снова"
 
-#: src/Security/Permission/Capability.php:81
+#: src/Security/Permission/Capability.php:82
 msgid "Send bulk messages"
 msgstr "Отправить массовую рассылку"
 
@@ -13314,7 +13525,7 @@ msgstr "Сделать этот адаптер кэша провайдером �
 msgid "Set this email provider as the default provider for all mailing operations."
 msgstr "Сделать этого почтового провайдера провайдером по умолчанию для всех отправок."
 
-#: src/RESTAPI/Versions/V1.php:987
+#: src/RESTAPI/Versions/V1.php:1030
 msgid "Set to \"true\" to upload a package whose app_version is older than the current version. Without it, such an upload is refused."
 msgstr "Укажите «true», чтобы загрузить пакет, у которого app_version старше текущей версии. Без этого такая загрузка отклоняется."
 
@@ -13338,14 +13549,14 @@ msgstr "Настройка ключа"
 msgid "Setting up&hellip;"
 msgstr "Настройка&hellip;"
 
-#: src/Admin/ContentHandlers/LicensePage.php:391 src/Admin/ContentHandlers/LicensePage.php:392 src/Admin/ContentHandlers/OptionsPage.php:1009 src/Admin/ContentHandlers/OptionsPage.php:1069
+#: src/Admin/ContentHandlers/LicensePage.php:391 src/Admin/ContentHandlers/LicensePage.php:392 src/Admin/ContentHandlers/OptionsPage.php:1052 src/Admin/ContentHandlers/OptionsPage.php:1112
 #: src/ClientDashboard/ContentHandlers/SettingsPage.php:54 src/ClientDashboard/ContentHandlers/SettingsPage.php:137 templates/admin/contents/index.php:32 templates/admin/contents/index.php:33
 #: templates/admin/contents/options/email/editor.php:35 templates/admin/contents/repository/upload.php:33 templates/admin/contents/repository/upload.php:34 themes/default/templates/pages/client/settings.php:28
 #: themes/default/templates/pages/client/settings.php:33
 msgid "Settings"
 msgstr "Настройки"
 
-#: src/SettingsAPI/SettingsController.php:102
+#: src/SettingsAPI/SettingsController.php:112
 msgid "Settings updated successfully."
 msgstr "Настройки успешно обновлены."
 
@@ -13377,11 +13588,11 @@ msgstr "Стоит улучшить"
 msgid "Show block"
 msgstr "Показать блок"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:661
+#: src/Admin/ContentHandlers/RepositoryPage.php:667
 msgid "Show in the public REST API"
 msgstr "Показывать в общедоступном API REST"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:647
+#: src/Admin/ContentHandlers/RepositoryPage.php:653
 msgid "Show on public repository pages"
 msgstr "Показывать на общедоступных страницах репозитория"
 
@@ -13414,7 +13625,8 @@ msgid "Shown to other users of the dashboard."
 msgstr "Видно другим пользователям панели управления."
 
 #: src/Auth/ContentHandlers/AuthPages.php:84 themes/default/templates/pages/auth/sign-in.php:20 themes/default/templates/pages/auth/sign-in.php:37 themes/default/templates/pages/auth/sign-up.php:66
-#: themes/default/templates/pages/auth/signed-out.php:27 themes/default/templates/pages/checkout.php:139 themes/default/templates/pages/home.php:17 themes/default/templates/partials/header.php:17
+#: themes/default/templates/pages/auth/signed-out.php:27 themes/default/templates/pages/checkout.php:139 themes/default/templates/pages/home.php:17 themes/default/templates/pages/repository/app.php:282
+#: themes/default/templates/partials/header.php:17
 msgid "Sign in"
 msgstr "Войти"
 
@@ -13434,6 +13646,10 @@ msgstr "Войдите, чтобы получить эту лицензию."
 #: src/Email/Templates/Apps/AppTransferOfferEmail.php:71
 msgid "Sign in to review the offer and accept or decline it. An offer to an organization is answered by one of its administrators, acting for the organization. If nobody answers by {{expires_at}}, the offer lapses and nothing changes."
 msgstr "Войдите, чтобы рассмотреть предложение и принять или отклонить его. На предложение организации отвечает один из её администраторов от имени организации. Если до {{expires_at}} никто не ответит, предложение истечёт и ничего не изменится."
+
+#: themes/default/templates/pages/repository/app.php:281
+msgid "Sign in to review this app."
+msgstr "Войдите, чтобы оставить отзыв об этом приложении."
 
 #: src/Environments/Application/Auth/WebIdentityProvider.php:97
 msgid "Sign in to switch who you act for."
@@ -13540,7 +13756,7 @@ msgstr "Один сайт"
 msgid "Site"
 msgstr "Сайт"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:722
+#: src/Admin/ContentHandlers/OptionsPage.php:741
 msgid "Site Favicon"
 msgstr "Фавикон сайта"
 
@@ -13548,11 +13764,11 @@ msgstr "Фавикон сайта"
 msgid "Site Health"
 msgstr "Состояние сайта"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:855
+#: src/Admin/ContentHandlers/OptionsPage.php:898
 msgid "Site Language"
 msgstr "Язык сайта"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:755
+#: src/Admin/ContentHandlers/OptionsPage.php:774
 msgid "Site Logo"
 msgstr "Логотип сайта"
 
@@ -13584,11 +13800,11 @@ msgstr "Карты сайта"
 msgid "Sites"
 msgstr "Сайты"
 
-#: templates/admin/contents/license/view.php:239 templates/admin/contents/repository/view.php:424
+#: templates/admin/contents/license/view.php:239 templates/admin/contents/repository/view.php:560
 msgid "Sites activated"
 msgstr "Активированные сайты"
 
-#: templates/admin/contents/repository/view.php:198
+#: templates/admin/contents/repository/view.php:213
 msgid "Sites activated on its licenses"
 msgstr "Сайты, активированные по его лицензиям"
 
@@ -13600,7 +13816,7 @@ msgstr "Разрешено сайтов"
 msgid "Sites per license"
 msgstr "Сайтов на лицензию"
 
-#: templates/admin/contents/repository/view.php:310
+#: templates/admin/contents/repository/view.php:446
 msgid "Size"
 msgstr "Размер"
 
@@ -13609,7 +13825,7 @@ msgid "Size:"
 msgstr "Размер:"
 
 #: src/Email/Templates/Apps/AppPublishedEmail.php:72 src/Email/Templates/Apps/AppPublishedEmail.php:194 templates/admin/contents/license/view.php:472 templates/admin/contents/repository/index.php:181
-#: themes/default/templates/pages/client/app.php:54
+#: themes/default/templates/pages/client/app.php:61
 msgid "Slug"
 msgstr "Slug"
 
@@ -13668,7 +13884,7 @@ msgstr "Что-то пошло не так!"
 msgid "Sorry there is no app matching the provided slug or ID."
 msgstr "Извините, приложение с указанным slug или ID не найдено."
 
-#: src/RESTAPI/Handlers/HostedApps.php:765
+#: src/RESTAPI/Handlers/HostedApps.php:846
 msgid "Sorry, a maximum of 1 file is required when updating a {app_type} asset."
 msgstr "Извините, при обновлении ресурса {app_type} допускается не более 1 файла."
 
@@ -13764,12 +13980,12 @@ msgid "State"
 msgstr "Состояние"
 
 #: src/Admin/ContentHandlers/AccessControlPage.php:361 src/Admin/ContentHandlers/AccessControlPage.php:492 src/Admin/ContentHandlers/AccessControlPage.php:631 src/Admin/ContentHandlers/AccessControlPage.php:791
-#: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:477 src/Admin/ContentHandlers/RepositoryPage.php:632 templates/admin/contents/accounts/index.php:237
+#: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:477 src/Admin/ContentHandlers/RepositoryPage.php:638 templates/admin/contents/accounts/index.php:237
 #: templates/admin/contents/accounts/index.php:255 templates/admin/contents/accounts/principals.php:158 templates/admin/contents/accounts/principals.php:234 templates/admin/contents/accounts/principals.php:296
 #: templates/admin/contents/license/index.php:109 templates/admin/contents/license/purchases.php:84 templates/admin/contents/license/view.php:506 templates/admin/contents/options/email/templates.php:101
-#: templates/admin/contents/repository/index.php:103 templates/admin/contents/repository/index.php:182 templates/admin/contents/system/queues.php:151 themes/default/templates/pages/checkout.php:87
-#: themes/default/templates/pages/client/app-license.php:178 themes/default/templates/pages/client/app-licenses.php:42 themes/default/templates/pages/client/app.php:357 themes/default/templates/pages/client/app.php:383
-#: themes/default/templates/pages/client/licenses.php:42 themes/default/templates/pages/client/organizations.php:76
+#: templates/admin/contents/repository/index.php:103 templates/admin/contents/repository/index.php:182 templates/admin/contents/repository/view.php:325 templates/admin/contents/system/queues.php:151
+#: themes/default/templates/pages/checkout.php:87 themes/default/templates/pages/client/app-license.php:178 themes/default/templates/pages/client/app-licenses.php:42 themes/default/templates/pages/client/app.php:469
+#: themes/default/templates/pages/client/app.php:495 themes/default/templates/pages/client/licenses.php:42 themes/default/templates/pages/client/organizations.php:76
 msgid "Status"
 msgstr "Статус"
 
@@ -13782,7 +13998,7 @@ msgstr "Статус уже «%s»."
 msgid "Status refreshed."
 msgstr "Статус обновлён."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:97
+#: src/Admin/ContentHandlers/RepositoryPage.php:99
 #, php-format
 msgid "Status: %s"
 msgstr "Статус: %s"
@@ -13811,7 +14027,7 @@ msgstr "Ссылка на магазин"
 msgid "Store theme authors as a name and a profile URL"
 msgstr "Хранить авторов тем как имя и URL профиля"
 
-#: templates/admin/contents/repository/view.php:298
+#: templates/admin/contents/repository/view.php:434
 msgid "Stored in all"
 msgstr "Всего хранится"
 
@@ -13891,6 +14107,10 @@ msgstr "Хранит определения ценовых уровней."
 msgid "Stores provider status notifications and manual purchase review history."
 msgstr "Хранит уведомления о статусе провайдера и историю проверки ручных покупок."
 
+#: src/Schema/Definitions/AppReviewsSchema.php:41
+msgid "Stores ratings and reviews of hosted apps, and the owners' replies to them."
+msgstr "Хранит оценки и отзывы о размещённых приложениях, а также ответы их владельцев."
+
 #: src/Schema/Definitions/AnalyticsLogsSchema.php:40
 msgid "Stores raw analytics events - source of truth for event data."
 msgstr "Хранит необработанные события аналитики — первоисточник данных о событиях."
@@ -13955,13 +14175,17 @@ msgstr "Стили"
 msgid "Subject"
 msgstr "Тема"
 
-#: src/RESTAPI/Versions/V1.php:981
+#: src/RESTAPI/Versions/V1.php:1024
 msgid "Submit a zip file for the app, keyed in with this argument in a multipart/form-data request. This is required for new applications."
 msgstr "Передайте zip-файл приложения под этим именем поля в запросе multipart/form-data. Обязательно для новых приложений."
 
-#: src/RESTAPI/Versions/V1.php:992
+#: src/RESTAPI/Versions/V1.php:1035
 msgid "Submit an app.json file, keyed in with this argument in a multipart/form-data request. The content of this file will be served in the \"manifest\" property of REST response for the application."
 msgstr "Передайте файл app.json под этим именем поля в запросе multipart/form-data. Его содержимое будет отдаваться в свойстве «manifest» REST-ответа приложения."
+
+#: themes/default/templates/pages/repository/app.php:276
+msgid "Submit review"
+msgstr "Отправить отзыв"
 
 #: templates/admin/contents/license/purchase.php:85
 msgid "Subscription"
@@ -13988,7 +14212,7 @@ msgstr "Успешно удалено."
 msgid "Sunday"
 msgstr "воскресенье"
 
-#: templates/admin/contents/repository/view.php:484 themes/default/templates/pages/repository/app.php:74
+#: templates/admin/contents/repository/view.php:620 themes/default/templates/pages/repository/app.php:108
 msgid "Support"
 msgstr "Поддержка"
 
@@ -14000,7 +14224,7 @@ msgstr "Email поддержки"
 msgid "Support Report"
 msgstr "Отчёт для поддержки"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:384 templates/admin/contents/repository/edit-generic.php:15 templates/admin/contents/repository/edit-software.php:21
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:397 templates/admin/contents/repository/edit-generic.php:15 templates/admin/contents/repository/edit-software.php:21
 msgid "Support URL"
 msgstr "URL поддержки"
 
@@ -14102,7 +14326,7 @@ msgstr "Имя в сертификате TLS"
 msgid "Table prefix"
 msgstr "Префикс таблиц"
 
-#: themes/default/templates/pages/repository/app.php:143
+#: themes/default/templates/pages/repository/app.php:317
 msgid "Tags"
 msgstr "Теги"
 
@@ -14122,7 +14346,7 @@ msgstr "Задачи обычно запускаются из cron (`schedule ru
 msgid "Template"
 msgstr "Шаблон"
 
-#: src/SettingsAPI/SettingsController.php:297 src/SettingsAPI/SettingsController.php:350 src/SettingsAPI/SettingsController.php:411
+#: src/SettingsAPI/SettingsController.php:307 src/SettingsAPI/SettingsController.php:360 src/SettingsAPI/SettingsController.php:421
 msgid "Template key is required."
 msgstr "Требуется ключ шаблона."
 
@@ -14150,7 +14374,7 @@ msgstr "Срок"
 msgid "Term length"
 msgstr "Срок"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:636
+#: src/Admin/ContentHandlers/OptionsPage.php:655
 msgid "Terms URL"
 msgstr "URL условий"
 
@@ -14204,6 +14428,14 @@ msgstr "Спасибо за продление. Если у вас есть во
 #: src/Email/Templates/Monetization/PaymentReceivedEmail.php:79 src/Email/Templates/Monetization/PaymentReceivedEmail.php:195
 msgid "Thank you for your payment. We have received it successfully and your account has been updated accordingly."
 msgstr "Спасибо за оплату. Мы успешно её получили, и ваш аккаунт обновлён."
+
+#: src/HostedApps/Reviews/ReviewActions.php:87
+msgid "Thank you! Your review is published."
+msgstr "Спасибо! Ваш отзыв опубликован."
+
+#: src/HostedApps/Reviews/ReviewActions.php:86
+msgid "Thank you! Your review is waiting to be approved."
+msgstr "Спасибо! Ваш отзыв ожидает одобрения."
 
 #: src/Email/Templates/Purchases/PurchaseRequestReceivedEmail.php:54
 msgid "Thank you. We received your payment receipt. We will check the payment and email your license as soon as it is confirmed."
@@ -14488,11 +14720,11 @@ msgstr "API-ключ отозван. Приложения, которые его
 msgid "The ID a client activates the license with, together with the license key. Leave empty to generate one."
 msgstr "ID, с которым клиент активирует лицензию вместе с лицензионным ключом. Оставьте пустым, чтобы сгенерировать."
 
-#: src/RESTAPI/Versions/V1.php:735
+#: src/RESTAPI/Versions/V1.php:756
 msgid "The ID of the pricing tier sold; one of your tiers (GET licensing/tiers)."
 msgstr "ID проданного ценового уровня; один из ваших уровней (GET licensing/tiers)."
 
-#: src/RESTAPI/Versions/V1.php:755
+#: src/RESTAPI/Versions/V1.php:776
 msgid "The ID the buyer's sites activate the license with, together with the license key. Generated when empty."
 msgstr "ID, с которым сайты покупателя активируют лицензию вместе с лицензионным ключом. Генерируется, если пусто."
 
@@ -14612,7 +14844,7 @@ msgstr "URL должен возвращать корректный JSON-отве
 msgid "The URL needs no secret: every caller gets the same empty answer, and it only ever runs work that is already due."
 msgstr "Для URL не нужен секрет: все вызывающие получают одинаковый пустой ответ, а запускается только уже назначенная работа."
 
-#: src/RESTAPI/Versions/V1.php:695 src/RESTAPI/Versions/V1.php:720 src/RESTAPI/Versions/V1.php:815
+#: src/RESTAPI/Versions/V1.php:716 src/RESTAPI/Versions/V1.php:741 src/RESTAPI/Versions/V1.php:836
 msgid "The URL of the website where the license is currently activated."
 msgstr "URL сайта, на котором сейчас активирована лицензия."
 
@@ -14620,23 +14852,23 @@ msgstr "URL сайта, на котором сейчас активирован�
 msgid "The URL prefixes of the admin, the client dashboard and the public repository pages."
 msgstr "URL-префиксы админки, клиентской панели и публичных страниц репозитория."
 
-#: src/Admin/ContentHandlers/OptionsPage.php:916
+#: src/Admin/ContentHandlers/OptionsPage.php:959
 msgid "The URL segment that appears before download pages. For example: https://example.com/downloads/"
 msgstr "Сегмент URL перед страницами загрузки. Например: https://example.com/downloads/"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:902
+#: src/Admin/ContentHandlers/OptionsPage.php:945
 msgid "The URL segment that appears before repository pages. For example: https://example.com/repository/"
 msgstr "Сегмент URL перед страницами репозитория. Например: https://example.com/repository/"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:876
+#: src/Admin/ContentHandlers/OptionsPage.php:919
 msgid "The URL segment that appears before the admin url. For example: https://example.com/smliser-admin/"
 msgstr "Сегмент URL перед адресом панели администратора. Например: https://example.com/smliser-admin/"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:889
+#: src/Admin/ContentHandlers/OptionsPage.php:932
 msgid "The URL segment that appears before the client dashboard page. For example: https://example.com/dashboard/"
 msgstr "Сегмент URL перед страницей панели клиента. Например: https://example.com/dashboard/"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:929
+#: src/Admin/ContentHandlers/OptionsPage.php:972
 msgid "The URL segment the appears before authentication pages. For example https://example.com/auth"
 msgstr "Сегмент URL перед страницами аутентификации. Например, https://example.com/auth"
 
@@ -14676,7 +14908,7 @@ msgstr "Аккаунт для этой ссылки больше не сущес
 msgid "The account the store signs in with to issue this tier's licenses."
 msgstr "Аккаунт, с которым магазин входит, чтобы выдавать лицензии этого плана."
 
-#: src/Monetization/License.php:1733
+#: src/Monetization/License.php:1771
 msgid "The activation could not be saved."
 msgstr "Не удалось сохранить активацию."
 
@@ -14753,7 +14985,7 @@ msgstr "Теперь приложение ваше."
 msgid "The app package could not be prepared for delivery."
 msgstr "Не удалось подготовить пакет приложения к доставке."
 
-#: src/RESTAPI/Versions/V1.php:889
+#: src/RESTAPI/Versions/V1.php:910
 msgid "The app status to list: active, deactivated, suspended or trash. Statuses other than active are for system admins only (403 for anyone else)."
 msgstr "Статус приложений для вывода: active, deactivated, suspended или trash. Статусы, кроме active, доступны только системным администраторам (остальным — 403)."
 
@@ -14811,7 +15043,7 @@ msgstr "Приложение обновляется. Повторите попы
 msgid "The application is running, but some checks need attention."
 msgstr "Приложение работает, но некоторые проверки требуют внимания."
 
-#: src/RESTAPI/Versions/V1.php:929
+#: src/RESTAPI/Versions/V1.php:972
 msgid "The application name. Required when uploading new app."
 msgstr "Название приложения. Обязательно при загрузке нового приложения."
 
@@ -14819,7 +15051,7 @@ msgstr "Название приложения. Обязательно при з�
 msgid "The application package (.zip) is required."
 msgstr "Требуется пакет приложения (.zip)."
 
-#: src/HostedApps/AbstractHostedApp.php:1149
+#: src/HostedApps/AbstractHostedApp.php:1150
 msgid "The application record is locked or has already been removed."
 msgstr "Запись приложения заблокирована или уже удалена."
 
@@ -14827,7 +15059,7 @@ msgstr "Запись приложения заблокирована или уж
 msgid "The application type specified in the request is not supported."
 msgstr "Указанный в запросе тип приложения не поддерживается."
 
-#: src/RESTAPI/Versions/V1.php:944
+#: src/RESTAPI/Versions/V1.php:987
 msgid "The application version. For Wordpress plugins and themes, the version will be extracted from the readme.txt and style.css respectively, custom apps should define the app version in the app.json file."
 msgstr "Версия приложения. Для плагинов и тем WordPress версия извлекается из readme.txt и style.css соответственно; в собственных приложениях версию нужно указать в файле app.json."
 
@@ -14835,7 +15067,7 @@ msgstr "Версия приложения. Для плагинов и тем Wor
 msgid "The apps you host here, for whoever you act for."
 msgstr "Приложения, которые вы размещаете здесь, от имени того, кого вы представляете."
 
-#: src/FileSystem/Repository.php:1180 src/RESTAPI/Handlers/HostedApps.php:687
+#: src/FileSystem/Repository.php:1180 src/RESTAPI/Handlers/HostedApps.php:768
 #, php-format
 msgid "The artifact \"%s\" does not exist."
 msgstr "Артефакт «%s» не существует."
@@ -14856,7 +15088,7 @@ msgstr "Файл артефакта «%s» не существует."
 msgid "The artifact file with name \"%s\" cannot be renamed to \"%s\" because it does not exist."
 msgstr "Файл артефакта «%s» нельзя переименовать в «%s», так как он не существует."
 
-#: src/RESTAPI/Versions/V1.php:1015
+#: src/RESTAPI/Versions/V1.php:1058
 msgid "The artifact file, keyed in with this argument in a multipart/form-data request. Required to upload; without it, PUT only renames the artifact to canonical_filename."
 msgstr "Файл артефакта, передаваемый с этим аргументом в запросе multipart/form-data. Нужен для загрузки; без него PUT только переименовывает артефакт в canonical_filename."
 
@@ -14880,7 +15112,7 @@ msgstr "Артефакт удалён."
 msgid "The artifact is saved under this exact name, extension included (e.g. \"my-app-1.0.0.zip.sha256\"). Leave it empty to use the uploaded file's name. Unsafe characters are sanitized, e.g. \"my artifact.zip\" becomes \"my-artifact.zip\"."
 msgstr "Артефакт сохраняется точно под этим именем, включая расширение (например, «my-app-1.0.0.zip.sha256»). Оставьте пустым, чтобы использовать имя загруженного файла. Небезопасные символы заменяются, например «my artifact.zip» становится «my-artifact.zip»."
 
-#: themes/default/templates/pages/client/app.php:290
+#: themes/default/templates/pages/client/app.php:402
 msgid "The artifact is saved under this exact name, extension included. Leave it empty to use the uploaded file's name."
 msgstr "Артефакт сохраняется точно под этим именем, включая расширение. Оставьте поле пустым, чтобы использовать имя загруженного файла."
 
@@ -14928,7 +15160,7 @@ msgstr "У аутентифицированного пользователя н�
 msgid "The authenticator code is incorrect."
 msgstr "Неверный код аутентификатора."
 
-#: src/RESTAPI/Versions/V1.php:939
+#: src/RESTAPI/Versions/V1.php:982
 msgid "The author URL."
 msgstr "URL автора."
 
@@ -14970,7 +15202,7 @@ msgstr "Размер аватара должен быть от %1$d до %2$d п
 msgid "The backup was deleted."
 msgstr "Резервная копия удалена."
 
-#: src/RESTAPI/Versions/V1.php:1069
+#: src/RESTAPI/Versions/V1.php:1112
 msgid "The base64 encoded download token issued during license activation or the last reauthentication token."
 msgstr "Токен загрузки в base64, выданный при активации лицензии, или последний токен повторной аутентификации."
 
@@ -14990,11 +15222,11 @@ msgstr "Не удалось использовать кеш в двоичном 
 msgid "The binary file cache will be used: tokens and brute-force counters persist between requests."
 msgstr "Будет использоваться кеш в двоичном файле: токены и счётчики перебора сохраняются между запросами."
 
-#: src/RESTAPI/Versions/V1.php:745
+#: src/RESTAPI/Versions/V1.php:766
 msgid "The buyer's email address; the license is delivered to it."
 msgstr "Email покупателя; на него отправляется лицензия."
 
-#: src/RESTAPI/Versions/V1.php:750
+#: src/RESTAPI/Versions/V1.php:771
 msgid "The buyer's name."
 msgstr "Имя покупателя."
 
@@ -15178,11 +15410,11 @@ msgstr "Домен «%s» удалён"
 msgid "The domain provided does not exist in this license."
 msgstr "Указанный домен отсутствует в этой лицензии."
 
-#: src/RESTAPI/Versions/V1.php:670
+#: src/RESTAPI/Versions/V1.php:691
 msgid "The domain to associate associate the license activation record with."
 msgstr "Домен, с которым связать запись активации лицензии."
 
-#: src/RESTAPI/Versions/V1.php:1059
+#: src/RESTAPI/Versions/V1.php:1102
 msgid "The domain where the plugin is installed."
 msgstr "Домен, на котором установлен плагин."
 
@@ -15437,7 +15669,7 @@ msgid "The favicon image could not be read. Please upload a valid PNG or ICO fil
 msgstr "Не удалось прочитать изображение фавикона. Загрузите корректный файл PNG или ICO."
 
 #. translators: %d: largest file size, in kilobytes.
-#: src/Admin/ContentHandlers/OptionsPage.php:742 src/Core/SiteFavicon.php:117
+#: src/Admin/ContentHandlers/OptionsPage.php:761 src/Core/SiteFavicon.php:117
 #, php-format
 msgid "The favicon must be %d KB or smaller."
 msgstr "Размер фавикона — не более %d КБ."
@@ -15454,7 +15686,7 @@ msgstr "Фавикон должен быть файлом %s."
 msgid "The favicon must be between %1$d and %2$d pixels per side; this image is %3$d × %4$d pixels."
 msgstr "Размер фавикона должен быть от %1$d до %2$d пикселей по стороне; размер этого изображения — %3$d × %4$d пикселей."
 
-#: src/RESTAPI/Versions/V1.php:780
+#: src/RESTAPI/Versions/V1.php:801
 msgid "The features the license includes; a list or a comma-separated string."
 msgstr "Возможности, входящие в лицензию; список или строка через запятую."
 
@@ -15504,7 +15736,7 @@ msgstr "Обязательные поля: %s."
 msgid "The form expired. Please try again."
 msgstr "Срок действия формы истёк. Повторите попытку."
 
-#: src/RESTAPI/Versions/V1.php:934
+#: src/RESTAPI/Versions/V1.php:977
 msgid "The full name of the application author."
 msgstr "Полное имя автора приложения."
 
@@ -15556,7 +15788,7 @@ msgid "The language \"%1$s\" is not installed. Use one of: %2$s."
 msgstr "Язык «%1$s» не установлен. Используйте один из: %2$s."
 
 #. translators: %s: a locale code such as fr_FR.
-#: src/SettingsAPI/SettingsController.php:502
+#: src/SettingsAPI/SettingsController.php:512
 #, php-format
 msgid "The language \"%s\" is not installed."
 msgstr "Язык «%s» не установлен."
@@ -15610,7 +15842,7 @@ msgstr "Не удалось сохранить лицензию."
 msgid "The license delivery email does not match this purchase."
 msgstr "Адрес электронной почты для отправки лицензии не соответствует этой покупке."
 
-#: src/Background/Jobs/Monetization/SendSaleLicenseEmailJob.php:38 src/Monetization/License.php:1697 src/Monetization/License.php:1710 src/Monetization/LicensingService.php:152
+#: src/Background/Jobs/Monetization/SendSaleLicenseEmailJob.php:38 src/Monetization/License.php:1735 src/Monetization/License.php:1748 src/Monetization/LicensingService.php:152
 #: src/Monetization/LicensingService.php:177 src/Monetization/LicensingService.php:200 src/Monetization/LicensingService.php:249 src/Monetization/LicensingService.php:292
 #: src/Monetization/Sales/SalesService.php:1144
 msgid "The license does not exist."
@@ -15633,7 +15865,7 @@ msgstr "Владелец лицензии деактивировал её. Он�
 msgid "The license is active on this domain, but a download token could not be issued. Activate again to get one."
 msgstr "Лицензия активна на этом домене, но выдать токен загрузки не удалось. Активируйте снова, чтобы получить его."
 
-#: src/Monetization/License.php:1717
+#: src/Monetization/License.php:1755
 #, php-format
 msgid "The license is already activated on %s."
 msgstr "Лицензия уже активирована на %s."
@@ -15701,27 +15933,27 @@ msgstr "Лицензия приостановлена. Её нельзя про�
 msgid "The license is unsuspended."
 msgstr "Лицензия возобновлена."
 
-#: src/RESTAPI/Versions/V1.php:1034
+#: src/RESTAPI/Versions/V1.php:1077
 msgid "The license key issued for the app. Send it in the request body, never in the URL."
 msgstr "Ключ лицензии, выданный для приложения. Передавайте его в теле запроса, никогда — в URL."
 
-#: src/RESTAPI/Versions/V1.php:665
+#: src/RESTAPI/Versions/V1.php:686
 msgid "The license key to activate"
 msgstr "Лицензионный ключ для активации"
 
-#: src/RESTAPI/Versions/V1.php:685
+#: src/RESTAPI/Versions/V1.php:706
 msgid "The license key to deactivate."
 msgstr "Лицензионный ключ для деактивации."
 
-#: src/RESTAPI/Versions/V1.php:1064
+#: src/RESTAPI/Versions/V1.php:1107
 msgid "The license key to reauthenticate."
 msgstr "Лицензионный ключ для повторной аутентификации."
 
-#: src/RESTAPI/Versions/V1.php:710
+#: src/RESTAPI/Versions/V1.php:731
 msgid "The license key to uninstall."
 msgstr "Лицензионный ключ для удаления."
 
-#: src/RESTAPI/Versions/V1.php:805
+#: src/RESTAPI/Versions/V1.php:826
 msgid "The license key to validate."
 msgstr "Лицензионный ключ для проверки."
 
@@ -15729,7 +15961,7 @@ msgstr "Лицензионный ключ для проверки."
 msgid "The license or subscription for this request has been suspended."
 msgstr "Лицензия или подписка этого запроса приостановлена."
 
-#: src/RESTAPI/Versions/V1.php:790
+#: src/RESTAPI/Versions/V1.php:811
 msgid "The license status; empty to calculate it from its dates. \"revoked\" needs the monetization.license.revoke capability."
 msgstr "Статус лицензии; оставьте пустым, чтобы вычислить по датам. Для «revoked» требуется право monetization.license.revoke."
 
@@ -15764,7 +15996,7 @@ msgid "The logo image could not be read. Please upload a valid PNG or JPEG file.
 msgstr "Не удалось прочитать изображение логотипа. Загрузите корректный файл PNG или JPEG."
 
 #. translators: %d: largest file size, in kilobytes.
-#: src/Admin/ContentHandlers/OptionsPage.php:775 src/Core/SiteLogo.php:106
+#: src/Admin/ContentHandlers/OptionsPage.php:794 src/Core/SiteLogo.php:106
 #, php-format
 msgid "The logo must be %d KB or smaller."
 msgstr "Размер логотипа — не более %d КБ."
@@ -15928,7 +16160,7 @@ msgstr "Выпуск модуля получен не из release()."
 msgid "The name can be at most %d characters long."
 msgstr "Длина имени — не более %d символов."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:560
+#: src/Admin/ContentHandlers/RepositoryPage.php:566
 msgid "The name of the application"
 msgstr "Название приложения"
 
@@ -15990,7 +16222,7 @@ msgstr "Новой версии нужны следующие расширени
 msgid "The note could not be saved. Please try again."
 msgstr "Не удалось сохранить заметку. Повторите попытку."
 
-#: src/RESTAPI/Versions/V1.php:775
+#: src/RESTAPI/Versions/V1.php:796
 msgid "The number of domains the license can be activated on; -1 for unlimited."
 msgstr "Число доменов, на которых можно активировать лицензию; -1 — без ограничений."
 
@@ -16121,7 +16353,7 @@ msgstr "Пакет — версия %s, старше установленной 
 msgid "The package of %s \"%s\" could not be renamed to \"%s.zip\"."
 msgstr "Не удалось переименовать пакет %s «%s» в «%s.zip»."
 
-#: src/HostedApps/AbstractHostedApp.php:1495
+#: src/HostedApps/AbstractHostedApp.php:1499
 #, php-format
 msgid "The package of this %s is not stored on this server."
 msgstr "Пакет этого %s не хранится на этом сервере."
@@ -16302,7 +16534,7 @@ msgstr "Не удалось запустить программу «%s»."
 msgid "The provided API key or token is incorrect or expired."
 msgstr "Указанный API-ключ или токен неверен или истёк."
 
-#: src/FileSystem/DownloadsApi/FileRequestController.php:577
+#: src/FileSystem/DownloadsApi/FileRequestController.php:553
 msgid "The provided URL is not valid."
 msgstr "Указанный URL недействителен."
 
@@ -16489,6 +16721,10 @@ msgstr "Получатель этой передачи больше не сущ�
 msgid "The redirects did not end at a page. Check for a redirect loop between the web server and the application URL."
 msgstr "Перенаправления не привели к странице. Проверьте, нет ли цикла перенаправлений между веб-сервером и URL приложения."
 
+#: src/ClientDashboard/ActionHandlers/ReviewActions.php:76
+msgid "The reply could not be saved. Please try again."
+msgstr "Не удалось сохранить ответ. Попробуйте ещё раз."
+
 #: assets/js/admin/support-report.js:64
 msgid "The report could not be built."
 msgstr "Не удалось сформировать отчёт."
@@ -16526,7 +16762,7 @@ msgstr "Запрос не выполнен. Повторите попытку."
 msgid "The request format or parameters provided are improperly structured."
 msgstr "Формат или параметры запроса имеют неверную структуру."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1338
+#: src/Environments/Application/Web/HttpDispatcher.php:1365
 msgid "The request method is not allowed on this server."
 msgstr "Метод запроса не разрешён на этом сервере."
 
@@ -16558,9 +16794,13 @@ msgstr "Запрос отклонён."
 msgid "The requested API endpoint does not exist."
 msgstr "Запрошенная конечная точка API не существует."
 
-#: src/RESTAPI/Handlers/HostedApps.php:265 src/RESTAPI/Handlers/HostedApps.php:313
+#: src/RESTAPI/Handlers/HostedApps.php:268 src/RESTAPI/Handlers/HostedApps.php:316
 msgid "The requested app could not be found"
 msgstr "Запрошенное приложение не найдено"
+
+#: src/RESTAPI/Handlers/HostedApps.php:359
+msgid "The requested app could not be found."
+msgstr "Запрошенное приложение не найдено."
 
 #: src/Exceptions/FileRequestException.php:140
 msgid "The requested application (slug or ID) was not found in the repository."
@@ -16582,7 +16822,7 @@ msgstr "Запрошенное расширение не установлено.
 msgid "The requested range cannot be satisfied."
 msgstr "Запрошенный диапазон недостижим."
 
-#: src/Environments/Application/Web/HttpDispatcher.php:1339 themes/default/templates/pages/errors/404.php:16
+#: src/Environments/Application/Web/HttpDispatcher.php:1366 themes/default/templates/pages/errors/404.php:16
 msgid "The requested resource could not be found."
 msgstr "Запрошенный ресурс не найден."
 
@@ -16607,6 +16847,26 @@ msgstr "Владелец ресурсов не существует."
 #: src/Security/RequestController.php:404
 msgid "The resource owner for this service account was not found."
 msgstr "Владелец ресурсов этого сервисного аккаунта не найден."
+
+#: src/Admin/ActionHandlers/ReviewModeration.php:93 src/ClientDashboard/ActionHandlers/ReviewActions.php:109
+msgid "The review could not be deleted. Please try again."
+msgstr "Не удалось удалить отзыв. Попробуйте ещё раз."
+
+#: src/Admin/ActionHandlers/ReviewModeration.php:133
+msgid "The review could not be updated. Please try again."
+msgstr "Не удалось обновить отзыв. Попробуйте ещё раз."
+
+#: src/Admin/ActionHandlers/ReviewModeration.php:60
+msgid "The review is approved and published."
+msgstr "Отзыв одобрен и опубликован."
+
+#: src/Admin/ActionHandlers/ReviewModeration.php:98 src/ClientDashboard/ActionHandlers/ReviewActions.php:112
+msgid "The review is deleted."
+msgstr "Отзыв удалён."
+
+#: src/Admin/ActionHandlers/ReviewModeration.php:70
+msgid "The review is rejected."
+msgstr "Отзыв отклонён."
 
 #: src/Security/Organizations/OrganizationService.php:233
 msgid "The role could not be changed. Please try again."
@@ -16636,7 +16896,7 @@ msgstr "Планировщик запускает запланированные
 msgid "The script lists the commands installed now. Generate it again after adding commands or extensions."
 msgstr "Скрипт содержит команды, установленные сейчас. Создайте его заново после добавления команд или расширений."
 
-#: src/RESTAPI/Versions/V1.php:856
+#: src/RESTAPI/Versions/V1.php:877
 msgid "The search term"
 msgstr "Поисковый запрос"
 
@@ -16704,12 +16964,12 @@ msgstr "Сервер слишком долго не отвечал."
 msgid "The server was started but could not be recorded in %s, so it was stopped again."
 msgstr "Сервер запущен, но записать его в %s не удалось, поэтому он снова остановлен."
 
-#: src/RESTAPI/Versions/V1.php:690 src/RESTAPI/Versions/V1.php:715 src/RESTAPI/Versions/V1.php:810 src/RESTAPI/Versions/V1.php:1039
-#: src/RESTAPI/Versions/V1.php:1074
+#: src/RESTAPI/Versions/V1.php:711 src/RESTAPI/Versions/V1.php:736 src/RESTAPI/Versions/V1.php:831 src/RESTAPI/Versions/V1.php:1082
+#: src/RESTAPI/Versions/V1.php:1117
 msgid "The service ID associated with the license."
 msgstr "ID сервиса, связанный с лицензией."
 
-#: src/RESTAPI/Versions/V1.php:660
+#: src/RESTAPI/Versions/V1.php:681
 msgid "The service id associated with the license key"
 msgstr "ID сервиса, связанный с лицензионным ключом"
 
@@ -17125,7 +17385,7 @@ msgid "The upload is incomplete or damaged. Upload the release again (FTP client
 msgstr "Загрузка неполная или повреждена. Загрузите выпуск снова (FTP-клиенты должны использовать двоичный режим)."
 
 #. translators: %s: size limit, e.g. 8 MB
-#: src/Environments/Application/Web/HttpDispatcher.php:1229
+#: src/Environments/Application/Web/HttpDispatcher.php:1256
 #, php-format
 msgid "The upload is too large: this server accepts up to %s per request. Upload a smaller file, or ask the site's administrators to raise the limit (post_max_size)."
 msgstr "Загрузка слишком большая: этот сервер принимает до %s за запрос. Загрузите файл поменьше или попросите администраторов сайта увеличить лимит (post_max_size)."
@@ -17179,7 +17439,7 @@ msgstr "Код подтверждения недействителен или и
 msgid "The version of \"%s\" changes only with a new package. Upload the ZIP of version %s to change it from %s."
 msgstr "Версия «%s» меняется только с новым пакетом. Загрузите ZIP версии %s, чтобы сменить её с %s."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:694 themes/default/templates/pages/client/app-new.php:39
+#: src/Admin/ContentHandlers/RepositoryPage.php:700 themes/default/templates/pages/client/app-new.php:39
 msgid "The version of the package you are uploading, e.g. 1.0.0. Later versions come with new packages."
 msgstr "Версия загружаемого пакета, например 1.0.0. Следующие версии загружаются с новыми пакетами."
 
@@ -17329,11 +17589,11 @@ msgstr "Эти записи автоматически удаляются чер
 msgid "They get an email with a link to join, valid for 48 hours. Someone without an account can create one from the link."
 msgstr "Они получат письмо со ссылкой для вступления, действительной 48 часов. Тот, у кого нет аккаунта, может создать его по ссылке."
 
-#: themes/default/templates/pages/client/app.php:344
+#: themes/default/templates/pages/client/app.php:456
 msgid "They must already have an account or organization here."
 msgstr "У получателя уже должна быть учётная запись или организация здесь."
 
-#: src/HostedApps/AbstractHostedApp.php:1485
+#: src/HostedApps/AbstractHostedApp.php:1489
 #, php-format
 msgid "This %s has no package."
 msgstr "У этого %s нет пакета."
@@ -17378,16 +17638,16 @@ msgstr "У этого приложения уже есть ожидающая п
 msgid "This app does not exist in the repository <a href=\"%s\">Back</a>"
 msgstr "Этого приложения нет в репозитории <a href=\"%s\">Назад</a>"
 
-#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:134 src/ClientDashboard/ContentHandlers/AppsPage.php:307
+#: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:134 src/ClientDashboard/ContentHandlers/AppsPage.php:320
 msgid "This app does not exist, or it belongs to someone else. Switch to its owner to manage it."
 msgstr "Это приложение не существует или принадлежит другому владельцу. Переключитесь на владельца, чтобы управлять им."
 
 #: src/ClientDashboard/ActionHandlers/AppActions.php:403 src/ClientDashboard/ActionHandlers/AppTransferActions.php:65 src/ClientDashboard/ActionHandlers/MonetizationActions.php:219 src/HostedApps/HostingController.php:1008
-#: src/HostedApps/HostingController.php:1105 src/HostedApps/Transfers/AppTransferService.php:579 src/Monetization/Controller.php:136
+#: src/HostedApps/HostingController.php:1105 src/HostedApps/Reviews/ReviewActions.php:59 src/HostedApps/Transfers/AppTransferService.php:579 src/Monetization/Controller.php:136
 msgid "This app does not exist."
 msgstr "Это приложение не существует."
 
-#: themes/default/templates/pages/repository/app.php:110
+#: themes/default/templates/pages/repository/app.php:144
 msgid "This app has no description yet."
 msgstr "У этого приложения пока нет описания."
 
@@ -17399,7 +17659,7 @@ msgstr "У этого приложения пока нет файлов для �
 msgid "This app has no such pricing tier."
 msgstr "У этого приложения нет такого ценового уровня."
 
-#: themes/default/templates/pages/client/app.php:100
+#: themes/default/templates/pages/client/app.php:107
 msgid "This app is in the trash. It is deleted for good after a while, unless you restore it."
 msgstr "Это приложение в корзине. Через некоторое время оно будет удалено окончательно, если вы его не восстановите."
 
@@ -17411,7 +17671,7 @@ msgstr "Это приложение в корзине. Восстановите 
 msgid "This app is not for sale: buyers cannot open its checkout pages. Turn on \"For sale\" when its tiers are ready."
 msgstr "Это приложение не продаётся: покупатели не могут открыть его страницы оформления. Включите «В продаже», когда планы будут готовы."
 
-#: themes/default/templates/pages/client/app.php:98
+#: themes/default/templates/pages/client/app.php:105
 msgid "This app is suspended by the site's administrators, so it is not offered. Contact them to have the suspension lifted."
 msgstr "Это приложение приостановлено администраторами сайта, поэтому не предлагается. Свяжитесь с ними, чтобы снять приостановку."
 
@@ -17499,7 +17759,7 @@ msgstr "Файл слишком большой для предпросмотра
 msgid "This file type is not shown here. Download it to open it."
 msgstr "Этот тип файла здесь не отображается. Скачайте файл, чтобы открыть его."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:136
+#: src/Admin/ContentHandlers/RepositoryPage.php:138
 msgid "This hosted app type is not registered."
 msgstr "Этот тип размещённого приложения не зарегистрирован."
 
@@ -17782,6 +18042,10 @@ msgstr "Этот запрос пришёл не с этого сайта."
 msgid "This resource does not exist."
 msgstr "Этот ресурс не существует."
 
+#: src/Admin/ActionHandlers/ReviewModeration.php:188 src/ClientDashboard/ActionHandlers/ReviewActions.php:151
+msgid "This review does not exist."
+msgstr "Этот отзыв не существует."
+
 #. translators: %s: comma-separated list of databases, each with its PHP extension.
 #: src/Environments/Application/Installation/AppInstaller.php:373
 #, php-format
@@ -17942,6 +18206,10 @@ msgstr "Истекло время ожидания ответа SMTP-серве�
 msgid "Timezone"
 msgstr "Часовой пояс"
 
+#: themes/default/templates/pages/repository/app.php:254
+msgid "Title"
+msgstr "Заголовок"
+
 #: src/Email/Templates/Apps/AppTransferEmail.php:132 templates/admin/contents/license/logs.php:204 themes/default/templates/pages/client/transfers.php:55 themes/default/templates/pages/client/transfers.php:110
 msgid "To"
 msgstr "Кому"
@@ -17978,11 +18246,11 @@ msgstr "Чтобы продлить лицензию или задать воп�
 msgid "To stop it, cancel the subscription with the payment provider."
 msgstr "Чтобы отключить его, отмените подписку у платёжного провайдера."
 
-#: templates/admin/contents/repository/view.php:226
+#: templates/admin/contents/repository/view.php:241
 msgid "Today"
 msgstr "Сегодня"
 
-#: src/Analytics/AppStatsSummary.php:126
+#: src/Analytics/AppStatsSummary.php:131
 msgid "Today's Downloads"
 msgstr "Загрузки за сегодня"
 
@@ -18071,11 +18339,11 @@ msgstr "Всего: %s"
 msgid "Total Accesses"
 msgstr "Всего обращений"
 
-#: src/Analytics/AppStatsSummary.php:169
+#: src/Analytics/AppStatsSummary.php:174
 msgid "Total Client Access"
 msgstr "Всего обращений клиентов"
 
-#: src/Analytics/AppStatsSummary.php:117 templates/admin/contents/index.php:315
+#: src/Analytics/AppStatsSummary.php:122 templates/admin/contents/index.php:315
 msgid "Total Downloads"
 msgstr "Всего загрузок"
 
@@ -18083,11 +18351,11 @@ msgstr "Всего загрузок"
 msgid "Total Requests"
 msgstr "Всего запросов"
 
-#: templates/admin/contents/repository/view.php:163
+#: templates/admin/contents/repository/view.php:178
 msgid "Total downloads"
 msgstr "Всего загрузок"
 
-#: templates/admin/contents/repository/view.php:206
+#: templates/admin/contents/repository/view.php:221
 msgid "Traffic"
 msgstr "Трафик"
 
@@ -18099,7 +18367,7 @@ msgstr "ID транзакции"
 msgid "Transfer hosted applications to another owner"
 msgstr "Передавать размещённые приложения другому владельцу"
 
-#: themes/default/templates/pages/client/app.php:335
+#: themes/default/templates/pages/client/app.php:447
 msgid "Transfer to"
 msgstr "Передать"
 
@@ -18163,7 +18431,7 @@ msgstr "Включить обслуживание"
 msgid "Turn on"
 msgstr "Включить"
 
-#: templates/admin/contents/repository/view.php:379 themes/default/templates/pages/client/app.php:121
+#: templates/admin/contents/repository/view.php:515 themes/default/templates/pages/client/app.php:233
 msgid "Turn on JavaScript to check this app's files."
 msgstr "Включите JavaScript, чтобы проверить файлы этого приложения."
 
@@ -18204,7 +18472,7 @@ msgstr "Двухфакторная аутентификация через %s в
 #: src/Email/Templates/Apps/AppOwnershipChangedEmail.php:148 src/Email/Templates/Apps/AppPublishedEmail.php:70 src/Email/Templates/Apps/AppPublishedEmail.php:192 src/Email/Templates/Apps/AppStatusChangedEmail.php:89
 #: src/Email/Templates/Apps/AppStatusChangedEmail.php:199 src/Email/Templates/Apps/AppTransferEmail.php:130 src/Email/Templates/Apps/AppUpdatedEmail.php:74 src/Email/Templates/Apps/AppUpdatedEmail.php:195
 #: src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:78 src/Email/Templates/Apps/NewAppVersionNotificationEmail.php:184 templates/admin/contents/accounts/principals.php:232 templates/admin/contents/accounts/principals.php:292
-#: templates/admin/contents/license/view.php:468 themes/default/templates/pages/client/app-new.php:22 themes/default/templates/pages/repository/app.php:116 assets/js/admin/json-editor.js:926
+#: templates/admin/contents/license/view.php:468 themes/default/templates/pages/client/app-new.php:22 themes/default/templates/pages/repository/app.php:290 assets/js/admin/json-editor.js:926
 msgid "Type"
 msgstr "Тип"
 
@@ -18275,7 +18543,7 @@ msgstr "Не удалось удалить лицензию"
 msgid "Unable to delete the provided entity from the database."
 msgstr "Не удалось удалить указанную сущность из базы данных."
 
-#: src/Monetization/License.php:1999
+#: src/Monetization/License.php:2037
 msgid "Unable to generate a unique license key after multiple attempts."
 msgstr "Не удалось сгенерировать уникальный лицензионный ключ после нескольких попыток."
 
@@ -18304,7 +18572,7 @@ msgid "Unable to remove member"
 msgstr "Не удалось удалить участника"
 
 #: src/HostedApps/HostingController.php:540 src/HostedApps/HostingController.php:627 src/HostedApps/HostingController.php:688 src/HostedApps/HostingController.php:829
-#: src/HostedApps/HostingController.php:929 src/RESTAPI/Handlers/HostedApps.php:669
+#: src/HostedApps/HostingController.php:929 src/RESTAPI/Handlers/HostedApps.php:750
 msgid "Unable to resolve repository class."
 msgstr "Не удалось определить класс репозитория."
 
@@ -18424,7 +18692,7 @@ msgstr "Непредвиденная ошибка при проверке кэш
 msgid "Unfinished Update"
 msgstr "Незавершённое обновление"
 
-#: src/Security/Permission/Capability.php:59
+#: src/Security/Permission/Capability.php:60
 msgid "Uninstall domain from license"
 msgstr "Удалить домен из лицензии"
 
@@ -18473,7 +18741,7 @@ msgstr "Неизвестная ошибка API SendGrid."
 msgid "Unknown app"
 msgstr "Неизвестное приложение"
 
-#: src/RESTAPI/Handlers/HostedApps.php:125
+#: src/RESTAPI/Handlers/HostedApps.php:128
 #, php-format
 msgid "Unknown app type \"%s\". Registered app types: %s."
 msgstr "Неизвестный тип приложения «%s». Зарегистрированные типы: %s."
@@ -18635,7 +18903,7 @@ msgstr "Подключение к серверу обновлений"
 msgid "Update Themes and Extensions"
 msgstr "Обновить темы и расширения"
 
-#: src/Security/Permission/Capability.php:46
+#: src/Security/Permission/Capability.php:47
 msgid "Update app monetization"
 msgstr "Изменение монетизации приложений"
 
@@ -18655,23 +18923,23 @@ msgstr "Изменение сведений о размещённых прило
 msgid "Update in progress"
 msgstr "Идёт обновление"
 
-#: src/Security/Permission/Capability.php:54
+#: src/Security/Permission/Capability.php:55
 msgid "Update licenses"
 msgstr "Изменение лицензий"
 
-#: src/Security/Permission/Capability.php:50
+#: src/Security/Permission/Capability.php:51
 msgid "Update monetization pricing tiers"
 msgstr "Изменение ценовых уровней"
 
-#: src/Security/Permission/Capability.php:113
+#: src/Security/Permission/Capability.php:114
 msgid "Update organization members"
 msgstr "Изменение участников организаций"
 
-#: src/Security/Permission/Capability.php:109
+#: src/Security/Permission/Capability.php:110
 msgid "Update organizations"
 msgstr "Изменение организаций"
 
-#: src/Security/Permission/Capability.php:104
+#: src/Security/Permission/Capability.php:105
 msgid "Update owners"
 msgstr "Изменение владельцев"
 
@@ -18679,11 +18947,15 @@ msgstr "Изменение владельцев"
 msgid "Update queued"
 msgstr "Обновление поставлено в очередь"
 
-#: src/Security/Permission/Capability.php:128
+#: themes/default/templates/pages/repository/app.php:276
+msgid "Update review"
+msgstr "Обновить отзыв"
+
+#: src/Security/Permission/Capability.php:129
 msgid "Update roles"
 msgstr "Изменение ролей"
 
-#: src/Security/Permission/Capability.php:123
+#: src/Security/Permission/Capability.php:124
 msgid "Update service accounts"
 msgstr "Изменение сервисных аккаунтов"
 
@@ -18696,11 +18968,15 @@ msgstr "Обновить это сообщение"
 msgid "Update to %s"
 msgstr "Обновить до %s"
 
-#: src/Security/Permission/Capability.php:117
+#: src/Security/Permission/Capability.php:118
 msgid "Update users"
 msgstr "Изменение пользователей"
 
-#: themes/default/templates/pages/client/app.php:66 themes/default/templates/pages/repository/app.php:122
+#: themes/default/templates/pages/repository/app.php:234
+msgid "Update your review"
+msgstr "Обновить ваш отзыв"
+
+#: themes/default/templates/pages/client/app.php:73 themes/default/templates/pages/repository/app.php:296
 msgid "Updated"
 msgstr "Обновлено"
 
@@ -18762,7 +19038,7 @@ msgstr "Загрузить (без подписи, доверенный)"
 msgid "Upload Failed"
 msgstr "Загрузка не удалась"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:733
+#: src/Admin/ContentHandlers/OptionsPage.php:752
 msgid "Upload Favicon"
 msgstr "Загрузить фавикон"
 
@@ -18770,20 +19046,20 @@ msgstr "Загрузить фавикон"
 msgid "Upload Image"
 msgstr "Загрузить изображение"
 
-#: src/Admin/ContentHandlers/OptionsPage.php:766
+#: src/Admin/ContentHandlers/OptionsPage.php:785
 msgid "Upload Logo"
 msgstr "Загрузить логотип"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:430 templates/admin/contents/repository/index.php:47
+#: src/Admin/ContentHandlers/RepositoryPage.php:436 templates/admin/contents/repository/index.php:47
 msgid "Upload New"
 msgstr "Загрузить новое"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:143
+#: src/Admin/ContentHandlers/RepositoryPage.php:145
 #, php-format
 msgid "Upload New %s"
 msgstr "Загрузить новый %s"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:429 templates/admin/contents/repository/index.php:46
+#: src/Admin/ContentHandlers/RepositoryPage.php:435 templates/admin/contents/repository/index.php:46
 msgid "Upload New Application"
 msgstr "Загрузить новое приложение"
 
@@ -18791,7 +19067,7 @@ msgstr "Загрузить новое приложение"
 msgid "Upload a Hosted App"
 msgstr "Загрузить размещаемое приложение"
 
-#: themes/default/templates/pages/client/app.php:128
+#: themes/default/templates/pages/client/app.php:240
 msgid "Upload a new zip file to publish a new version; its version and requirements are read from the package."
 msgstr "Загрузите новый zip-файл, чтобы опубликовать новую версию; версия и требования считываются из пакета."
 
@@ -18803,7 +19079,7 @@ msgstr "Загрузите плагин, тему или пакет ПО, что
 msgid "Upload a theme"
 msgstr "Загрузить тему"
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:115 themes/default/templates/pages/client/apps.php:29
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:120 themes/default/templates/pages/client/apps.php:29
 msgid "Upload an app"
 msgstr "Загрузить приложение"
 
@@ -18824,7 +19100,7 @@ msgid "Upload and install"
 msgstr "Загрузить и установить"
 
 #. translators: %s: app type in the plural, e.g. "Desktop Apps".
-#: src/Admin/ContentHandlers/RepositoryPage.php:525
+#: src/Admin/ContentHandlers/RepositoryPage.php:531
 #, php-format
 msgid "Upload and manage %s."
 msgstr "Загружайте %s и управляйте ими."
@@ -18898,7 +19174,7 @@ msgstr "Загрузка не удалась."
 msgid "Upload your payment receipt."
 msgstr "Загрузите квитанцию об оплате."
 
-#: templates/admin/contents/repository/view.php:311 themes/default/templates/pages/client/app.php:62
+#: templates/admin/contents/repository/view.php:447 themes/default/templates/pages/client/app.php:69
 msgid "Uploaded"
 msgstr "Загружено"
 
@@ -18937,7 +19213,7 @@ msgstr "Загружена версия %1$s (была %2$s)."
 msgid "Uptime"
 msgstr "Время работы"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:575
+#: src/Admin/ContentHandlers/RepositoryPage.php:581
 #, php-format
 msgid "Use %s file to edit %s version"
 msgstr "Используйте файл %s, чтобы изменить версию %s"
@@ -18948,7 +19224,7 @@ msgstr "Используйте файл %s, чтобы изменить верс
 msgid "Use %s placeholders for dynamic values."
 msgstr "Используйте заполнители %s для динамических значений."
 
-#: src/Admin/ContentHandlers/OptionsPage.php:734
+#: src/Admin/ContentHandlers/OptionsPage.php:753
 msgid "Use Default Favicon"
 msgstr "Использовать фавикон по умолчанию"
 
@@ -18990,15 +19266,15 @@ msgstr "Используйте файл readme.txt плагина, чтобы и
 msgid "Use plugin the readme.txt file to edit the WordPress version this plugin has been tested up to."
 msgstr "Используйте файл readme.txt плагина, чтобы изменить версию WordPress, до которой он протестирован."
 
-#: src/Security/Permission/Capability.php:96
+#: src/Security/Permission/Capability.php:97
 msgid "Use the admin Accounts area"
 msgstr "Использовать раздел «Учётные записи» панели администратора"
 
-#: src/Security/Permission/Capability.php:95
+#: src/Security/Permission/Capability.php:96
 msgid "Use the admin Licenses area"
 msgstr "Использовать раздел «Лицензии» панели администратора"
 
-#: src/Security/Permission/Capability.php:94
+#: src/Security/Permission/Capability.php:95
 msgid "Use the admin Repository area"
 msgstr "Использовать раздел «Репозиторий» панели администратора"
 
@@ -19191,8 +19467,8 @@ msgstr "Подтвердите свой email, %s. Лицензии, купле�
 msgid "Verify your sign-in"
 msgstr "Подтвердите вход"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:574 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/license/view.php:477
-#: templates/admin/contents/repository/index.php:180 themes/default/templates/pages/client/app-new.php:37 themes/default/templates/pages/client/app.php:58 themes/default/templates/pages/repository/app.php:119
+#: src/Admin/ContentHandlers/RepositoryPage.php:580 src/Email/Templates/Apps/AppPublishedEmail.php:71 src/Email/Templates/Apps/AppPublishedEmail.php:193 templates/admin/contents/license/view.php:477
+#: templates/admin/contents/repository/index.php:180 themes/default/templates/pages/client/app-new.php:37 themes/default/templates/pages/client/app.php:65 themes/default/templates/pages/repository/app.php:293
 msgid "Version"
 msgstr "Версия"
 
@@ -19217,7 +19493,7 @@ msgid "Version %1$s is downloaded from %2$s, verified and ready to install."
 msgstr "Версия %1$s загружена с %2$s, проверена и готова к установке."
 
 #. translators: 1: version sent, 2: current version
-#: src/RESTAPI/Handlers/HostedApps.php:400
+#: src/RESTAPI/Handlers/HostedApps.php:481
 #, php-format
 msgid "Version %1$s is older than the current version %2$s. Send force=true to replace it anyway."
 msgstr "Версия %1$s старше текущей версии %2$s. Отправьте force=true, чтобы всё равно заменить её."
@@ -19314,7 +19590,7 @@ msgstr "Версия {{new_version}} — выпуск безопасности. 
 msgid "Version {{new_version}} of {{product_name}} is available."
 msgstr "Доступна версия {{new_version}} продукта {{product_name}}."
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:761 templates/admin/contents/system/queues.php:198 templates/admin/contents/system/queues.php:226 themes/default/templates/pages/client/overview.php:54
+#: src/Admin/ContentHandlers/RepositoryPage.php:767 templates/admin/contents/system/queues.php:198 templates/admin/contents/system/queues.php:226 themes/default/templates/pages/client/overview.php:54
 #: assets/js/admin/repository-browser.js:726
 msgid "View"
 msgstr "Просмотр"
@@ -19328,8 +19604,8 @@ msgstr "Посмотреть %s в полном размере"
 msgid "View Activity Logs"
 msgstr "Посмотреть журналы активности"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:192 src/Admin/ContentHandlers/RepositoryPage.php:193 src/Admin/ContentHandlers/RepositoryPage.php:246 src/Admin/ContentHandlers/RepositoryPage.php:247
-#: src/Admin/ContentHandlers/RepositoryPage.php:760 src/Admin/ContentHandlers/RepositoryPage.php:838
+#: src/Admin/ContentHandlers/RepositoryPage.php:194 src/Admin/ContentHandlers/RepositoryPage.php:195 src/Admin/ContentHandlers/RepositoryPage.php:248 src/Admin/ContentHandlers/RepositoryPage.php:249
+#: src/Admin/ContentHandlers/RepositoryPage.php:766 src/Admin/ContentHandlers/RepositoryPage.php:844
 msgid "View App"
 msgstr "Посмотреть приложение"
 
@@ -19354,7 +19630,7 @@ msgstr[0] "Показать все записи (%s)"
 msgstr[1] "Показать все записи (%s)"
 msgstr[2] "Показать все записи (%s)"
 
-#: src/Security/Permission/Capability.php:74
+#: src/Security/Permission/Capability.php:75
 msgid "View analytics data"
 msgstr "Просмотр данных аналитики"
 
@@ -19378,11 +19654,11 @@ msgstr "Просмотреть сведения маркетплейса"
 msgid "View on the marketplace"
 msgstr "Открыть в магазине"
 
-#: src/Security/Permission/Capability.php:111
+#: src/Security/Permission/Capability.php:112
 msgid "View organizations"
 msgstr "Просмотр организаций"
 
-#: src/Security/Permission/Capability.php:106
+#: src/Security/Permission/Capability.php:107
 msgid "View owners"
 msgstr "Просмотр владельцев"
 
@@ -19390,7 +19666,7 @@ msgstr "Просмотр владельцев"
 msgid "View receipt"
 msgstr "Посмотреть квитанцию"
 
-#: src/Security/Permission/Capability.php:66
+#: src/Security/Permission/Capability.php:67
 msgid "View repository contents"
 msgstr "Просмотр содержимого репозитория"
 
@@ -19398,11 +19674,11 @@ msgstr "Просмотр содержимого репозитория"
 msgid "View sales"
 msgstr "Просмотреть продажи"
 
-#: src/Security/Permission/Capability.php:125
+#: src/Security/Permission/Capability.php:126
 msgid "View service accounts"
 msgstr "Просмотр сервисных аккаунтов"
 
-#: src/Security/Permission/Capability.php:119
+#: src/Security/Permission/Capability.php:120
 msgid "View users"
 msgstr "Просмотр пользователей"
 
@@ -19421,6 +19697,10 @@ msgstr "Посетители видят страницу обслуживани�
 #: themes/default/templates/pages/client/organization.php:96
 msgid "Waiting for an answer"
 msgstr "Ожидание ответа"
+
+#: themes/default/templates/pages/client/app.php:144
+msgid "Waiting for approval"
+msgstr "Ожидает одобрения"
 
 #: assets/js/passkeys.js:229
 msgid "Waiting for your device. Follow your browser's or device's prompt to create the passkey."
@@ -19570,11 +19850,11 @@ msgstr "Что подписывается"
 msgid "What the key is for"
 msgstr "Для чего нужен ключ"
 
-#: src/RESTAPI/Versions/V1.php:785
+#: src/RESTAPI/Versions/V1.php:806
 msgid "When the license ends (a date); empty or null for no end."
 msgstr "Дата окончания лицензии; пусто или null — без окончания."
 
-#: src/RESTAPI/Versions/V1.php:760
+#: src/RESTAPI/Versions/V1.php:781
 msgid "When the license starts (a date, read as UTC without a time zone). Now when empty."
 msgstr "Дата начала лицензии (читается как UTC без часового пояса). Если пусто — сейчас."
 
@@ -19598,7 +19878,7 @@ msgstr "Можно ли использовать эту лицензию сей�
 msgid "While you install, visitors see a short “setting things up” notice."
 msgstr "Во время установки посетители видят короткое уведомление «идёт настройка»."
 
-#: templates/admin/contents/repository/view.php:341
+#: templates/admin/contents/repository/view.php:477
 msgid "Who changed this app, newest first"
 msgstr "Кто изменял это приложение, сначала новые"
 
@@ -19682,13 +19962,17 @@ msgstr "Установки тем WordPress"
 msgid "WordPress Themes"
 msgstr "Темы WordPress"
 
-#: src/Security/Permission/Capability.php:93
+#: src/Security/Permission/Capability.php:94
 msgid "Work on every owner's apps, monetization and licenses"
 msgstr "Работать с приложениями, монетизацией и лицензиями всех владельцев"
 
 #: src/Background/BackgroundSetup.php:243
 msgid "Works anywhere"
 msgstr "Работает везде"
+
+#: themes/default/templates/pages/repository/app.php:234
+msgid "Write a review"
+msgstr "Написать отзыв"
 
 #: src/Monetization/Sales/SalesService.php:791
 msgid "Write how you confirmed the payment."
@@ -19722,7 +20006,7 @@ msgstr "Ежегодно"
 msgid "Years"
 msgstr "Годы"
 
-#: src/Admin/ContentHandlers/RepositoryPage.php:655 src/Admin/ContentHandlers/RepositoryPage.php:669 src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:2394
+#: src/Admin/ContentHandlers/RepositoryPage.php:661 src/Admin/ContentHandlers/RepositoryPage.php:675 src/Email/MailClientTranslations.php:162 assets/js/admin/core.js:2394
 msgid "Yes"
 msgstr "Да"
 
@@ -19856,6 +20140,10 @@ msgstr "Вы отменили подписку."
 #: src/Exceptions/RequestException.php:226
 msgid "You have exceeded the maximum allowed requests in this time window."
 msgstr "Вы превысили максимальное число запросов за этот период."
+
+#: src/HostedApps/Reviews/AppReviewService.php:680
+msgid "You have submitted too many reviews. Please try again later."
+msgstr "Вы отправили слишком много отзывов. Попробуйте позже."
 
 #: src/Exceptions/RequestException.php:231
 msgid "You have used all available quota for this operation."
@@ -20050,7 +20338,7 @@ msgstr "Тип и slug вашего приложения есть в адрес�
 msgid "Your application is now live."
 msgstr "Ваше приложение опубликовано."
 
-#: src/ClientDashboard/ContentHandlers/AppsPage.php:309 themes/default/templates/pages/client/app.php:80
+#: src/ClientDashboard/ContentHandlers/AppsPage.php:322 themes/default/templates/pages/client/app.php:87
 msgid "Your apps"
 msgstr "Ваши приложения"
 
@@ -20075,7 +20363,7 @@ msgstr "Ваши оформления и покупки."
 msgid "Your code is %s. It expires in %d minutes."
 msgstr "Ваш код: %s. Он истечёт через %d мин."
 
-#: themes/default/templates/pages/client/app.php:347
+#: themes/default/templates/pages/client/app.php:459
 msgid "Your current password"
 msgstr "Ваш текущий пароль"
 
@@ -20095,6 +20383,10 @@ msgstr "Не удалось экспортировать ваши данные. 
 #: src/ClientDashboard/ActionHandlers/AccountManagement.php:302
 msgid "Your data is ready. The download starts now."
 msgstr "Ваши данные готовы. Скачивание начинается."
+
+#: themes/default/templates/pages/repository/app.php:269
+msgid "Your email"
+msgstr "Ваша электронная почта"
 
 #: src/ClientDashboard/ActionHandlers/AccountManagement.php:217
 msgid "Your email address could not be changed. Please try again."
@@ -20194,7 +20486,7 @@ msgstr "Ваша лицензия продлена. Теперь она дейс
 msgid "Your membership in {{organization_name}} has been ended. You no longer have access to this organization's resources."
 msgstr "Ваше членство в {{organization_name}} прекращено. У вас больше нет доступа к ресурсам этой организации."
 
-#: src/Environments/Application/Installation/InstallerPage.php:362
+#: src/Environments/Application/Installation/InstallerPage.php:362 themes/default/templates/pages/repository/app.php:265
 msgid "Your name"
 msgstr "Ваше имя"
 
@@ -20286,6 +20578,10 @@ msgstr "Здесь появляются ваши покупки и оформл�
 msgid "Your purchases and checkouts appear here. Verify your email address to see purchases made with it before you signed in."
 msgstr "Здесь появляются ваши покупки и оформления. Подтвердите адрес электронной почты, чтобы увидеть покупки, сделанные с ним до входа."
 
+#: themes/default/templates/pages/repository/app.php:241
+msgid "Your rating"
+msgstr "Ваша оценка"
+
 #: src/Monetization/Sales/Receipts.php:130 src/Monetization/Sales/SalesService.php:361
 msgid "Your receipt could not be saved. Please try again."
 msgstr "Не удалось сохранить квитанцию. Повторите попытку."
@@ -20298,13 +20594,37 @@ msgstr "Ваша квитанция ожидает проверки. Мы нап
 msgid "Your receipt was sent. We will email you once the payment is reviewed."
 msgstr "Ваша квитанция отправлена. Мы напишем вам, как только оплата будет проверена."
 
-#: src/RESTAPI/Versions/V1.php:740
+#: src/RESTAPI/Versions/V1.php:761
 msgid "Your reference for the sale (order or subscription ID). Issuing again with the same reference returns the license already issued."
 msgstr "Ваш идентификатор продажи (ID заказа или подписки). Повторная выдача с тем же идентификатором вернёт уже выданную лицензию."
 
-#: src/RESTAPI/Versions/V1.php:583
+#: src/RESTAPI/Versions/V1.php:604
 msgid "Your reference for the sale the license was issued for."
 msgstr "Ваш идентификатор продажи, по которой выдана лицензия."
+
+#: themes/default/templates/pages/client/app.php:187
+msgid "Your reply"
+msgstr "Ваш ответ"
+
+#: src/ClientDashboard/ActionHandlers/ReviewActions.php:80
+msgid "Your reply is published."
+msgstr "Ваш ответ опубликован."
+
+#: src/ClientDashboard/ActionHandlers/ReviewActions.php:80
+msgid "Your reply is removed."
+msgstr "Ваш ответ удалён."
+
+#: themes/default/templates/pages/repository/app.php:259
+msgid "Your review"
+msgstr "Ваш отзыв"
+
+#: src/HostedApps/Reviews/AppReviewService.php:221 src/HostedApps/Reviews/AppReviewService.php:262
+msgid "Your review could not be saved. Please try again."
+msgstr "Не удалось сохранить ваш отзыв. Попробуйте ещё раз."
+
+#: themes/default/templates/pages/repository/app.php:237
+msgid "Your review is waiting to be approved. Submitting again updates it."
+msgstr "Ваш отзыв ожидает одобрения. Повторная отправка обновит его."
 
 #: themes/default/templates/pages/client/organizations.php:72
 msgid "Your role"
@@ -20318,7 +20638,8 @@ msgstr "Ваша роль не позволяет управлять лицен�
 msgid "Your role does not allow viewing sales for this app."
 msgstr "Ваша роль не позволяет просматривать продажи этого приложения."
 
-#: src/ClientDashboard/ActionHandlers/AppActions.php:412 src/ClientDashboard/ActionHandlers/AppLicenseActions.php:152 src/ClientDashboard/ActionHandlers/MonetizationActions.php:223 src/HostedApps/Transfers/AppTransferService.php:587
+#: src/ClientDashboard/ActionHandlers/AppActions.php:412 src/ClientDashboard/ActionHandlers/AppLicenseActions.php:152 src/ClientDashboard/ActionHandlers/MonetizationActions.php:223 src/ClientDashboard/ActionHandlers/ReviewActions.php:160
+#: src/HostedApps/Transfers/AppTransferService.php:587
 msgid "Your role here does not allow this."
 msgstr "Ваша роль здесь этого не позволяет."
 
@@ -20412,7 +20733,7 @@ msgstr[1] "и ещё %d"
 msgstr[2] "и ещё %d"
 
 #. translators: %s: number of artifacts not listed.
-#: templates/admin/contents/repository/view.php:119
+#: templates/admin/contents/repository/view.php:134
 #, php-format
 msgid "and %s more artifact"
 msgid_plural "and %s more artifacts"
@@ -20571,7 +20892,7 @@ msgstr[0] "через %s час"
 msgstr[1] "через %s часа"
 msgstr[2] "через %s часов"
 
-#: templates/admin/contents/repository/view.php:185
+#: templates/admin/contents/repository/view.php:200
 msgid "in the last 30 days"
 msgstr "за последние 30 дней"
 
@@ -20635,42 +20956,42 @@ msgctxt "license event"
 msgid "Verified"
 msgstr "Проверена"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:335 src/Monetization/License.php:2042
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:335 src/Monetization/License.php:2080
 msgctxt "license status"
 msgid "Active"
 msgstr "Активна"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:339 src/Monetization/License.php:2043
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:339 src/Monetization/License.php:2081
 msgctxt "license status"
 msgid "Deactivated"
 msgstr "Деактивирована"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:338 src/Monetization/License.php:2044
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:338 src/Monetization/License.php:2082
 msgctxt "license status"
 msgid "Expired"
 msgstr "Истекла"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:342 src/Monetization/License.php:2045
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:342 src/Monetization/License.php:2083
 msgctxt "license status"
 msgid "Inactive"
 msgstr "Неактивна"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:336 src/Monetization/License.php:2046
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:336 src/Monetization/License.php:2084
 msgctxt "license status"
 msgid "Lifetime"
 msgstr "Бессрочная"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:337 src/Monetization/License.php:2047
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:337 src/Monetization/License.php:2085
 msgctxt "license status"
 msgid "Pending"
 msgstr "Ожидает"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:341 src/Monetization/License.php:2048
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:341 src/Monetization/License.php:2086
 msgctxt "license status"
 msgid "Revoked"
 msgstr "Отозвана"
 
-#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:340 src/Monetization/License.php:2049
+#: src/ClientDashboard/ContentHandlers/AppLicensesPage.php:340 src/Monetization/License.php:2087
 msgctxt "license status"
 msgid "Suspended"
 msgstr "Приостановлена"
@@ -20695,6 +21016,10 @@ msgstr "требует непустых строк «checksums» и «signature�
 #: templates/admin/contents/options/cache/stats.php:201
 msgid "of"
 msgstr "из"
+
+#: themes/default/templates/pages/repository/app.php:254 themes/default/templates/pages/repository/app.php:259
+msgid "optional"
+msgstr "необязательно"
 
 #: themes/default/templates/pages/auth/sign-in.php:42
 msgid "or"
@@ -20805,7 +21130,7 @@ msgid "uses an unsupported type declaration"
 msgstr "использует неподдерживаемое объявление типа"
 
 #. translators: %s: app version, such as 1.4.2.
-#: templates/admin/contents/repository/monetization.php:108 templates/admin/contents/repository/view.php:113
+#: templates/admin/contents/repository/monetization.php:108 templates/admin/contents/repository/view.php:128
 #, php-format
 msgid "v%s"
 msgstr "v%s"

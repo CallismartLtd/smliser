@@ -1,0 +1,203 @@
+<?php
+/**
+ * Review moderation actions class file.
+ *
+ * @author  Callistus Nwachukwu
+ * @package SmartLicenseServer\Admin\ActionHandlers
+ */
+
+declare( strict_types=1 );
+
+namespace SmartLicenseServer\Admin\ActionHandlers;
+
+use SmartLicenseServer\Core\Request;
+use SmartLicenseServer\Core\Response;
+use SmartLicenseServer\Core\URLManager;
+use SmartLicenseServer\Exceptions\Exception;
+use SmartLicenseServer\Exceptions\RequestException;
+use SmartLicenseServer\HostedApps\HostedApplicationService;
+use SmartLicenseServer\HostedApps\Reviews\AppReview;
+use SmartLicenseServer\HostedApps\Reviews\AppReviewService;
+use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\Security\SecurityAwareTrait;
+
+/**
+ * The admin actions on app reviews: POST routes answering JSON.
+ *
+ *   POST <admin>/admin/json/review-approve   Approve a review (field "review_id").
+ *   POST <admin>/admin/json/review-reject    Reject a review (field "review_id").
+ *   POST <admin>/admin/json/review-delete    Delete a review for good (field "review_id").
+ *
+ * Each action needs the admin Repository area and
+ * hosted_apps.manage_reviews, and the review's app must be one the
+ * reviewer may work on (check_record_app_ownership: fail closed). The
+ * answer is { success, message, redirect } for page-forms.js, back on the
+ * app's admin page.
+ */
+class ReviewModeration {
+	use SecurityAwareTrait;
+
+	/**
+	 * @param AppReviewService $reviews    The reviews.
+	 * @param URLManager       $urlmanager Redirects.
+	 * @param Guard            $guard
+	 */
+	public function __construct(
+		protected AppReviewService $reviews,
+		protected URLManager $urlmanager,
+		Guard $guard
+	) {
+		$this->guard = $guard;
+	}
+
+	/**
+	 * Approve a review: it is published and counted in the app's rating.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function handle_approve( Request $request ) : Response {
+		return $this->run( $request, AppReview::STATUS_APPROVED, smliser__( 'The review is approved and published.' ) );
+	}
+
+	/**
+	 * Reject a review: it is kept as a record, but never shown or counted.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function handle_reject( Request $request ) : Response {
+		return $this->run( $request, AppReview::STATUS_REJECTED, smliser__( 'The review is rejected.' ) );
+	}
+
+	/**
+	 * Delete a review for good.
+	 *
+	 * @param Request $request
+	 * @return Response
+	 */
+	public function handle_delete( Request $request ) : Response {
+		try {
+			$this->require_admin_area( 'admin.repository', 'hosted_apps.manage_reviews' );
+		} catch ( RequestException $e ) {
+			return Response::error( $e )->set_header( 'Content-Type', 'application/json; charset=utf-8' );
+		}
+
+		$review = $this->review( $request );
+
+		if ( null === $review ) {
+			return $this->not_found();
+		}
+
+		if ( ! $this->reviews->delete( $review ) ) {
+			return $this->failure( new Exception( 'review_not_deleted', smliser__( 'The review could not be deleted. Please try again.' ), [ 'status' => 500 ] ) );
+		}
+
+		return Response::json( [
+			'success'  => true,
+			'message'  => smliser__( 'The review is deleted.' ),
+			'redirect' => $this->app_url( $review ),
+		] );
+	}
+
+	/*
+	|---------
+	| HELPERS
+	|---------
+	*/
+
+	/**
+	 * Set a review's status and answer, back on the app's admin page.
+	 *
+	 * @param Request $request
+	 * @param string  $status  AppReview::STATUS_APPROVED or AppReview::STATUS_REJECTED.
+	 * @param string  $message The message on success.
+	 * @return Response
+	 */
+	protected function run( Request $request, string $status, string $message ) : Response {
+		try {
+			$this->require_admin_area( 'admin.repository', 'hosted_apps.manage_reviews' );
+		} catch ( RequestException $e ) {
+			return Response::error( $e )->set_header( 'Content-Type', 'application/json; charset=utf-8' );
+		}
+
+		$review = $this->review( $request );
+
+		if ( null === $review ) {
+			return $this->not_found();
+		}
+
+		$saved = $this->reviews->set_status( $review, $status );
+
+		if ( null === $saved ) {
+			return $this->failure( new Exception( 'review_not_updated', smliser__( 'The review could not be updated. Please try again.' ), [ 'status' => 500 ] ) );
+		}
+
+		return Response::json( [
+			'success'  => true,
+			'message'  => $message,
+			'redirect' => $this->app_url( $saved ),
+		] );
+	}
+
+	/**
+	 * The review the request names, when it exists and its app is one the
+	 * reviewer may work on (fail closed: another app does not exist).
+	 *
+	 * @param Request $request
+	 * @return AppReview|null
+	 */
+	protected function review( Request $request ) : ?AppReview {
+		$review = $this->reviews->find( (int) $request->get( 'review_id', 0 ) );
+
+		if ( null === $review ) {
+			return null;
+		}
+
+		$app = HostedApplicationService::get_app_by_id( $review->app_type, $review->app_id );
+
+		try {
+			$this->check_record_app_ownership( $app );
+		} catch ( RequestException ) {
+			return null;
+		}
+
+		return $review;
+	}
+
+	/**
+	 * The admin page of the review's app.
+	 *
+	 * @param AppReview $review
+	 * @return string
+	 */
+	protected function app_url( AppReview $review ) : string {
+		return $this->urlmanager->admin_repo_url( 'view', [
+			'app_id' => $review->app_id,
+			'type'   => $review->app_type,
+		] )->url();
+	}
+
+	/**
+	 * The answer for a review that does not exist, or whose app the
+	 * reviewer may not work on.
+	 *
+	 * @return Response
+	 */
+	protected function not_found() : Response {
+		return $this->failure( new Exception( 'review_not_found', smliser__( 'This review does not exist.' ), [ 'status' => 404 ] ) );
+	}
+
+	/**
+	 * A failure as JSON.
+	 *
+	 * @param Exception $e With a "status".
+	 * @return Response
+	 */
+	protected function failure( Exception $e ) : Response {
+		$data   = $e->get_error_data();
+		$status = is_array( $data ) ? (int) ( $data['status'] ?? 400 ) : 400;
+
+		return Response::json( [ 'success' => false, 'message' => $e->get_error_message() ], $status >= 400 ? $status : 400 );
+	}
+}

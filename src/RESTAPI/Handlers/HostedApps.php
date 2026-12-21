@@ -21,6 +21,8 @@ use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
 use SmartLicenseServer\HostedApps\HostingController;
 use SmartLicenseServer\HostedApps\RepositoryVisibility;
+use SmartLicenseServer\HostedApps\Reviews\AppReview;
+use SmartLicenseServer\HostedApps\Reviews\AppReviewService;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Security\Context\Guard;
 
@@ -36,7 +38,8 @@ class HostedApps extends DataStore {
 		protected AppsAnalytics $apps_analytics,
 		protected RepositoryVisibility $visibility,
 		protected HostedAppsRegistry $registry,
-		protected AppRelease $releases
+		protected AppRelease $releases,
+		protected AppReviewService $reviews
 	) {}
 
 	/**
@@ -327,6 +330,84 @@ class HostedApps extends DataStore {
 		);
 
 		return Response::json( [ 'success' => true, 'release' => $release ], 200 );
+	}
+
+	/**
+	 * Responds to HTTP GET on the app reviews route:
+	 * /repository/{app-type}/{app-slug}/reviews[?page=&limit=].
+	 *
+	 * The app's approved reviews, newest first, with its rating figures
+	 * (the same rating, ratings and num_ratings the single app response
+	 * reports). Reviews waiting for moderation, and rejected ones, are
+	 * never listed here.
+	 *
+	 * An app that is not active or not visible in the public REST API is
+	 * not found (404), except for a system admin (RepositoryVisibility).
+	 *
+	 * @param Request $request The REST API request object.
+	 * @return Response
+	 */
+	public function reviews_response( Request $request ) : Response {
+		$app_type = (string) $request->getTyped( 'app_type', 'string', '' );
+		$app_slug = (string) $request->getTyped( 'app_slug', 'string', '' );
+		$page     = max( 1, (int) $request->get( 'page', 1 ) );
+		$limit    = min( 100, max( 1, (int) $request->get( 'limit', AppReviewService::PER_PAGE ) ) );
+
+		$app = HostedApplicationService::get_app_by_slug( $app_type, $app_slug );
+
+		if ( ! $app || ! $this->visibility->can_view_rest_details( $app ) ) {
+			return Response::error( new RequestException( 'app_not_found', smliser__( 'The requested app could not be found.' ), [ 'status' => 404 ] ), 404 );
+		}
+
+		$result = $this->reviews->approved_for_app( $app->get_id(), $page, $limit );
+
+		return Response::json(
+			[
+				'success'    => true,
+				'reviews'    => array_map( [ $this, 'review_to_response' ], $result['items'] ),
+				'rating'     => [
+					'average'     => (float) $app->get_average_rating(),
+					'count'       => $app->get_num_ratings(),
+					'breakdown'   => $app->get_ratings(),
+				],
+				'pagination' => [
+					'page'        => $result['page'],
+					'total_pages' => $result['total_pages'],
+					'total'       => $result['total'],
+					'limit'       => $limit,
+				],
+			],
+			200
+		);
+	}
+
+	/**
+	 * One review as the REST API describes it. The reviewer is named by
+	 * what was posted with it; a guest's email is never exposed, only its
+	 * hash identifies the review.
+	 *
+	 * @param AppReview $review
+	 * @return array<string, mixed>
+	 */
+	private function review_to_response( AppReview $review ) : array {
+		$data = [
+			'id'          => $review->id,
+			'author_name' => $review->author_name,
+			'rating'      => $review->rating,
+			'title'       => $review->title,
+			'content'     => $review->content,
+			'created_at'  => $review->created_at?->format( 'Y-m-d H:i:s' ),
+			'updated_at'  => $review->updated_at?->format( 'Y-m-d H:i:s' ),
+		];
+
+		if ( $review->has_reply() ) {
+			$data['owner_reply'] = [
+				'content'    => $review->owner_reply,
+				'replied_at' => $review->owner_reply_at?->format( 'Y-m-d H:i:s' ),
+			];
+		}
+
+		return $data;
 	}
 
 	/**

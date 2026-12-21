@@ -66,7 +66,17 @@ class SettingsController {
 
 			foreach ( $fields as $field ) {
 				$key = $field['input']['name'] ?? '';
-				if ( empty( $key ) || ! $request->has( $key ) ) {
+
+				if ( empty( $key ) ) {
+					continue;
+				}
+
+				// An unchecked checkbox posts nothing: save it as off.
+				if ( ! $request->has( $key ) ) {
+					if ( 'checkbox' === ( $field['input']['type'] ?? '' ) ) {
+						$this->settings->set( $key, '0' );
+					}
+
 					continue;
 				}
 

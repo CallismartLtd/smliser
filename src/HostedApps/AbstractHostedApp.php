@@ -1114,7 +1114,7 @@ abstract class AbstractHostedApp extends DataStore implements HostedAppsInterfac
 	}
 
 	/**
-	 * Delete an app, its associated metadata, and its physical files.
+	 * Delete an app, its associated metadata and reviews, and its physical files.
 	 * 
 	 * @return bool True on success, false otherwise.
 	 * @throws Exception If a concurrent modification is detected or database execution fails.
@@ -1129,8 +1129,9 @@ abstract class AbstractHostedApp extends DataStore implements HostedAppsInterfac
 		$meta_table  = $this->get_db_meta_table();
 		$foreign_key = $this->get_meta_foreign_key();
 
-		$delete_app_sql  = static::query()->delete( $table )->where( 'id', '=', $this->get_id() )->where( 'app_type', '=', $this->get_type() );
-		$delete_meta_sql = static::query()->delete( $meta_table )->where( $foreign_key, '=', $this->get_id() );
+		$delete_app_sql     = static::query()->delete( $table )->where( 'id', '=', $this->get_id() )->where( 'app_type', '=', $this->get_type() );
+		$delete_meta_sql    = static::query()->delete( $meta_table )->where( $foreign_key, '=', $this->get_id() );
+		$delete_reviews_sql = static::query()->delete( TableName::APP_REVIEWS->table() )->where( 'app_id', '=', $this->get_id() );
 		
 		$lock_query = static::query()->select( 'id', 'slug', 'app_type' )->from( $table )
 			->where( 'id', '=', $this->get_id() )
@@ -1141,7 +1142,7 @@ abstract class AbstractHostedApp extends DataStore implements HostedAppsInterfac
 		$app_slug = $this->get_slug();
 		$app_type = $this->get_type();
 
-		$db->transactional( function( Database $db ) use ( $lock_query, $delete_meta_sql, $delete_app_sql, &$deleted, &$app_slug, &$app_type ) {
+		$db->transactional( function( Database $db ) use ( $lock_query, $delete_meta_sql, $delete_reviews_sql, $delete_app_sql, &$deleted, &$app_slug, &$app_type ) {
 			$lock_sql = $lock_query->lock_for_update()->build();
 			$record   = $db->get_row( $lock_sql, $lock_query->get_bindings() );
 
@@ -1160,6 +1161,9 @@ abstract class AbstractHostedApp extends DataStore implements HostedAppsInterfac
 			if ( 0 === $db->execute( $delete_meta_sql->build(), $delete_meta_sql->get_bindings() ) && ! empty( $db->get_last_error() ) ) {
 				throw new Exception( 'delete_error', smliser__( 'Database execution failure dropping application metadata rows.' ) );
 			}
+
+			// A purged app takes its reviews with it; having none is fine.
+			$db->execute( $delete_reviews_sql->build(), $delete_reviews_sql->get_bindings() );
 
 			// The record was just locked, so it exists: deleting it must change a row.
 			if ( 0 === $db->execute( $delete_app_sql->build(), $delete_app_sql->get_bindings() ) ) {

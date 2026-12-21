@@ -122,6 +122,18 @@ class Settings {
 	public const ENVIRONMENT_MODE = 'environment_mode';
 
 	/**
+	 * The option name for allowing guests (people without an account) to
+	 * rate and review apps. Off by default.
+	 */
+	public const ALLOW_GUEST_REVIEWS = 'allow_guest_reviews';
+
+	/**
+	 * The option name for holding new and changed app reviews until an
+	 * administrator approves them. Off by default: reviews publish at once.
+	 */
+	public const REVIEW_MODERATION = 'review_moderation';
+
+	/**
 	 * The option name for the Terms URL.
 	 */
 	public const TERMS_URL = 'terms_url';

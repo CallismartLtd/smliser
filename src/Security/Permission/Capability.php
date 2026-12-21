@@ -36,6 +36,7 @@ final class Capability {
 				'hosted_apps.delete_assets' => smliser__( 'Delete application assets' ),
 				'hosted_apps.access_files'  => smliser__( 'Access application package files' ),
 				'hosted_apps.transfer'      => smliser__( 'Transfer hosted applications to another owner' ),
+				'hosted_apps.manage_reviews' => smliser__( 'Reply to and delete reviews of hosted applications' ),
 			],
 
 			/**

@@ -70,6 +70,8 @@ final class OwnerAppScope {
 		'delete_artifacts' => [ 'any', [ 'hosted_apps.delete_assets', 'hosted_apps.edit_assets' ] ],
 		'download'         => [ 'any', [ 'hosted_apps.access_files', 'repository.download' ] ],
 		'view_stats'       => [ 'any', [ 'analytics.view' ] ],
+		// Answering and removing the reviews of the app (AppReviewService).
+		'manage_reviews'   => [ 'any', [ 'hosted_apps.manage_reviews' ] ],
 		// Offering the app to another owner (AppTransferService).
 		'transfer'         => [ 'any', [ 'hosted_apps.transfer' ] ],
 

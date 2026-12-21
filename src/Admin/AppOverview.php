@@ -16,6 +16,8 @@ use SmartLicenseServer\Analytics\AppStatsSummary;
 use SmartLicenseServer\Analytics\AppsAnalytics;
 use SmartLicenseServer\FileSystem\Repository;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
+use SmartLicenseServer\HostedApps\Reviews\AppReview;
+use SmartLicenseServer\HostedApps\Reviews\AppReviewService;
 use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\LicenseActivation;
 use SmartLicenseServer\Monetization\Monetization;
@@ -42,9 +44,10 @@ final class AppOverview {
 	public const RECENT_ARTIFACTS = 5;
 
 	/**
-	 * @param AppsAnalytics $analytics
+	 * @param AppsAnalytics    $analytics
+	 * @param AppReviewService $reviews The app's ratings and reviews.
 	 */
-	public function __construct( private AppsAnalytics $analytics ) {}
+	public function __construct( private AppsAnalytics $analytics, private AppReviewService $reviews ) {}
 
 	/**
 	 * Everything the page shows about an app.
@@ -56,6 +59,7 @@ final class AppOverview {
 	 *     licenses: array{total: int, statuses: array<string, int>, sites: int},
 	 *     monetization: array{exists: bool, enabled: bool, tiers: int},
 	 *     artifacts: array{count: int, total_size: int, package: array|null, recent: list<array>},
+	 *     reviews: array{summary: array, items: list<array>},
 	 *     dates: array{created: DateTimeImmutable, updated: DateTimeImmutable, released: int}
 	 * }
 	 */
@@ -67,12 +71,51 @@ final class AppOverview {
 			'licenses'     => $this->licenses( $app ),
 			'monetization' => $this->monetization( $app ),
 			'artifacts'    => $artifacts,
+			'reviews'      => $this->reviews_summary( $app ),
 			'dates'        => [
 				'created'  => $app->get_created_at(),
 				'updated'  => $app->get_updated_at(),
 				// When the stored package was last replaced; 0 without one.
 				'released' => (int) ( $artifacts['package']['mtime'] ?? 0 ),
 			],
+		];
+	}
+
+	/**
+	 * The app's rating figures and its newest reviews of every status,
+	 * for the admin app page's Reviews panel.
+	 *
+	 * @param AbstractHostedApp $app
+	 * @return array{
+	 *     summary: array{total: int, average: float, ratings: array{5: int, 4: int, 3: int, 2: int, 1: int},
+	 *         pending: int, replied: int},
+	 *     items: list<array{id: int, author: string, rating: int, title: string, content: string,
+	 *         status: string, status_label: string, created: DateTimeImmutable|null,
+	 *         reply: string, reply_date: DateTimeImmutable|null}>
+	 * }
+	 */
+	public function reviews_summary( AbstractHostedApp $app ) : array {
+		$labels = AppReview::status_labels();
+		$items  = [];
+
+		foreach ( $this->reviews->recent_for_app( $app->get_id() ) as $review ) {
+			$items[] = [
+				'id'           => $review->id,
+				'author'       => $review->author_name,
+				'rating'       => $review->rating,
+				'title'        => $review->title,
+				'content'      => $review->content,
+				'status'       => $review->status,
+				'status_label' => $labels[ $review->status ] ?? $review->status,
+				'created'      => $review->created_at,
+				'reply'        => $review->owner_reply,
+				'reply_date'   => $review->owner_reply_at,
+			];
+		}
+
+		return [
+			'summary' => $this->reviews->summary( $app->get_id() ),
+			'items'   => $items,
 		];
 	}
 

@@ -278,6 +278,7 @@ final class RepositoryPages {
 
 		if ( $reviews['form']['can_submit'] ) {
 			$view->add_script( 'rich-text-editor' );
+			$view->add_style( 'rich-text-editor' );
 		}
 
 		return $view;

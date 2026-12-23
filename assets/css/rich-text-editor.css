@@ -1,0 +1,437 @@
+/**
+ * SmliserRichTextEditor Styles — Core Asset
+ * Version 1.0.0 — Lightweight rich text editor for broadcast messages and reviews.
+ *
+ * Core-owned stylesheet. Themes may override any --rte-* variable or
+ * .smliser-rte-* rule to match their own design.
+ */
+
+/* ============================================================================
+   ROOT VARIABLES (overridable by themes)
+   ========================================================================== */
+
+:root {
+    /* Light theme defaults */
+    --rte-bg: #f5f6f8;
+    --rte-bg-secondary: #f8f9fa;
+    --rte-bg-tertiary: #f0f2f5;
+    --rte-text: #12151a;
+    --rte-text-secondary: #374151;
+    --rte-text-muted: #5b6270;
+    --rte-border: #d8dce2;
+    --rte-border-focus: #0f766e;
+    --rte-active: #0f766e;
+    --rte-active-bg: #ecfeff;
+    --rte-hover: #f3f4f6;
+    --rte-shadow: rgba(0, 0, 0, 0.06);
+    --rte-danger: #dc2626;
+
+    /* Dark theme defaults (applied when data-theme="dark" on <html>) */
+}
+
+[data-theme="dark"] {
+    --rte-bg: #0b0e14;
+    --rte-bg-secondary: #11151c;
+    --rte-bg-tertiary: #161a24;
+    --rte-text: #eef1f5;
+    --rte-text-secondary: #cbd5e1;
+    --rte-text-muted: #8b93a1;
+    --rte-border: #232935;
+    --rte-border-focus: #2dd4bf;
+    --rte-active: #2dd4bf;
+    --rte-active-bg: #0b2b2b;
+    --rte-hover: #161a24;
+    --rte-shadow: rgba(0, 0, 0, 0.4);
+    --rte-danger: #f87171;
+}
+
+/* Semantic tone variables with fallbacks for themes that define their own. */
+:root {
+    --rte-success-text: var(--success-text, var(--rte-active));
+    --rte-success-bg: var(--success-bg, var(--rte-active-bg));
+    --rte-failure-text: var(--failure-text, var(--rte-danger));
+    --rte-failure-bg: var(--failure-bg, rgba(220, 38, 38, 0.12));
+    --rte-warning-text: var(--warning-text, #d97706);
+    --rte-warning-bg: var(--warning-bg, rgba(217, 119, 6, 0.12));
+    --rte-hover-bg: var(--hover-bg, var(--rte-bg-secondary));
+}
+
+/* ============================================================================
+   EDITOR CONTAINER
+   ========================================================================== */
+
+.smliser-rich-text-editor {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: 100%;
+	background: var(--rte-bg);
+	color: var(--rte-text);
+	border: 1px solid var(--rte-border);
+	border-radius: 10px;
+	box-shadow: 0 1px 2px var(--rte-shadow);
+	font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/* ============================================================================
+   TOOLBAR
+   ========================================================================== */
+
+.smliser-rte-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 7px 10px;
+	border-bottom: 1px solid var(--rte-border);
+	background: var(--rte-bg-secondary);
+	border-radius: 10px 10px 0 0;
+}
+
+.smliser-rte-toolbar-group {
+	display: flex;
+	gap: 3px;
+	align-items: center;
+}
+
+.smliser-rte-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	margin: 0;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--rte-text-muted);
+	font: inherit;
+	font-size: 13px;
+	cursor: pointer;
+	transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+	line-height: 1;
+}
+
+.smliser-rte-btn svg {
+	width: 14px;
+	height: 14px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	pointer-events: none;
+}
+
+.smliser-rte-btn strong,
+.smliser-rte-btn em,
+.smliser-rte-btn u,
+.smliser-rte-btn code,
+.smliser-rte-btn span,
+.smliser-rte-btn h1,
+.smliser-rte-btn h2,
+.smliser-rte-btn h3,
+.smliser-rte-btn p {
+	margin: 0;
+	padding: 0;
+	color: currentColor;
+	font: inherit;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+	display: block;
+	width: 100%;
+	text-align: center;
+	pointer-events: none;
+}
+
+.smliser-rte-btn:hover {
+	background: var(--rte-hover);
+	border-color: var(--rte-border);
+	color: var(--rte-text);
+}
+
+.smliser-rte-btn--active,
+.smliser-rte-btn[aria-pressed="true"] {
+	background: var(--rte-active-bg);
+	border-color: var(--rte-border);
+	color: var(--rte-active);
+}
+
+.smliser-rte-btn:focus-visible {
+	outline: 2px solid var(--rte-border-focus);
+	outline-offset: 2px;
+}
+
+.smliser-rte-btn[disabled] {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+/* ============================================================================
+   EDITING SURFACE
+   ========================================================================== */
+
+.smliser-rte-surface-wrapper {
+	flex: 1;
+	min-height: 140px;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.smliser-rte-surface {
+	flex: 1;
+	min-height: 180px;
+	overflow-y: auto;
+	outline: none;
+	resize: none;
+	overflow-wrap: break-word;
+}
+
+.smliser-rte-surface[contenteditable="false"] {
+	opacity: 0.7;
+	cursor: not-allowed;
+}
+
+.smliser-rte-surface p {
+	margin: 0 0 10px;
+	padding: 0;
+}
+
+.smliser-rte-surface p:last-child {
+	margin-bottom: 0;
+}
+
+.smliser-rte-surface h1,
+.smliser-rte-surface h2,
+.smliser-rte-surface h3 {
+	margin: 14px 0 8px;
+	padding: 0;
+	font-weight: 700;
+	color: var(--rte-text);
+}
+
+.smliser-rte-surface h1 { font-size: 1.5em; }
+.smliser-rte-surface h2 { font-size: 1.25em; }
+.smliser-rte-surface h3 { font-size: 1.1em; }
+
+.smliser-rte-surface blockquote {
+	margin: 10px 0;
+	padding: 8px 14px;
+	border-left: 4px solid var(--rte-border);
+	background: var(--rte-bg-tertiary);
+	color: var(--rte-text-secondary);
+	border-radius: 0 6px 6px 0;
+	font-size: 0.95em;
+}
+
+.smliser-rte-surface blockquote p { margin: 0; }
+
+.smliser-rte-surface ul,
+.smliser-rte-surface ol {
+	margin: 8px 0 8px 22px;
+	padding: 0;
+}
+
+.smliser-rte-surface code {
+	padding: 1px 4px;
+	border-radius: 4px;
+	background: var(--rte-bg-tertiary);
+	color: var(--rte-active);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.9em;
+}
+
+.smliser-rte-surface a {
+	color: var(--rte-active);
+	text-decoration: underline;
+}
+
+/* ============================================================================
+   SOURCE VIEW
+   ========================================================================== */
+
+.smliser-rte-source {
+	flex: 1;
+	width: 100%;
+	min-height: 180px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+	line-height: 1.5;
+	padding: 14px 16px;
+	border: none;
+	border-top: 1px solid var(--rte-border);
+	background: var(--rte-bg-secondary);
+	color: var(--rte-text);
+	outline: none;
+	resize: vertical;
+}
+
+.smliser-rte-source:focus {
+	border-color: var(--rte-border-focus);
+}
+
+/* ============================================================================
+   STATUSBAR
+   ========================================================================== */
+
+.smliser-rte-status-bar {
+	padding: 5px 10px;
+	border-top: 1px solid var(--rte-border);
+	background: var(--rte-bg-secondary);
+	color: var(--rte-text-muted);
+	font-size: 11px;
+	border-radius: 0 0 10px 10px;
+}
+
+.smliser-rte-status-words { display: inline-block; }
+
+/* ============================================================================
+   NOTIFICATIONS
+   ========================================================================== */
+
+.smliser-rte-notifications {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	padding: 4px 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	background: var(--rte-bg-secondary);
+	border-bottom: 1px solid var(--rte-border);
+	pointer-events: none;
+}
+
+.smliser-rte-notify {
+	padding: 6px 10px;
+	border-radius: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	pointer-events: auto;
+	opacity: 0;
+	transform: translateY(-6px);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.smliser-rte-notify--show {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.smliser-rte-notify--success {
+	color: var(--rte-success-text);
+	background: var(--rte-success-bg);
+}
+
+.smliser-rte-notify--error {
+	color: var(--rte-failure-text);
+	background: var(--rte-failure-bg);
+	border: 1px solid var(--rte-danger);
+}
+
+.smliser-rte-notify--warning {
+	color: var(--rte-warning-text);
+	background: var(--rte-warning-bg);
+	border: 1px solid var(--rte-warning-text);
+}
+
+.smliser-rte-notify--info {
+	color: var(--rte-text-muted);
+	background: var(--rte-hover-bg);
+}
+
+/* ============================================================================
+   DIALOGS (page-level overlays)
+   ========================================================================== */
+
+.smliser-rte-dialog {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0, 0, 0, 0.45);
+	backdrop-filter: blur(2px);
+}
+
+.smliser-rte-dialog-box {
+	width: min(520px, 92vw);
+	max-height: 80vh;
+	overflow: auto;
+	background: var(--rte-bg);
+	border: 1px solid var(--rte-border);
+	border-radius: 10px;
+	box-shadow: 0 10px 30px var(--rte-shadow);
+	color: var(--rte-text);
+	animation: smliserRteDialogOpen 0.18s ease;
+}
+
+@keyframes smliserRteDialogOpen {
+	from { opacity: 0; transform: translateY(8px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+.smliser-rte-dialog-title {
+	margin: 0;
+	padding: 16px 18px 0;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.smliser-rte-dialog-message {
+	margin: 0;
+	padding: 12px 18px 16px;
+	font-size: 14px;
+	color: var(--rte-text-secondary);
+	line-height: 1.55;
+	word-wrap: break-word;
+}
+
+.smliser-rte-dialog-input {
+	width: 100%;
+	min-height: 38px;
+	padding: 8px 10px;
+	margin: 0 18px 16px;
+	border: 1px solid var(--rte-border);
+	border-radius: 8px;
+	background: var(--rte-bg);
+	color: var(--rte-text);
+	font: inherit;
+	font-size: 14px;
+}
+
+.smliser-rte-dialog-input:focus {
+	border-color: var(--rte-border-focus);
+	outline: 2px solid var(--rte-border-focus);
+	outline-offset: 1px;
+}
+
+.smliser-rte-dialog-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 10px 18px 16px;
+	border-top: 1px solid var(--rte-border);
+	background: var(--rte-bg-secondary);
+	border-radius: 0 0 10px 10px;
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media ( max-width: 480px ) {
+	.smliser-rte-toolbar {
+		padding: 6px 8px;
+	}
+	.smliser-rte-btn {
+		width: 26px;
+		height: 26px;
+	}
+}

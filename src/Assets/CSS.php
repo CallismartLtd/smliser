@@ -120,6 +120,14 @@ final class CSS {
 				'version'      => SMLISER_VER,
 				'media-type'   => 'all'
 			],
+			'rich-text-editor' => [
+				'url'          => $this->urlmanager->assets_url( sprintf( 'css/rich-text-editor%s.css', $suffix ) ),
+				// Core-owned editor styles; themes may override --rte-* variables.
+				'category'     => AssetsManager::CATEGORY_ADMIN_DASHBOARD,
+				'dependencies' => [],
+				'version'      => SMLISER_VER,
+				'media-type'   => 'all'
+			],
 			'datetime-picker' => [
 				'url'          => $this->urlmanager->assets_url( sprintf( 'css/datetime-picker%s.css', $suffix ) ),
 				'dependencies' => [],

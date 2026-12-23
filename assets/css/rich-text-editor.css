@@ -4,6 +4,9 @@
  *
  * Core-owned stylesheet. Themes may override any --rte-* variable or
  * .smliser-rte-* rule to match their own design.
+ *
+ * Dark theme is controlled by the editor container's `data-theme` attribute,
+ * which the JS sets from <html data-theme>. Themes can override --rte-* variables.
  */
 
 /* ============================================================================
@@ -26,10 +29,19 @@
     --rte-shadow: rgba(0, 0, 0, 0.06);
     --rte-danger: #dc2626;
 
-    /* Dark theme defaults (applied when data-theme="dark" on <html>) */
+    /* Semantic tone variables with fallbacks for themes that define their own. */
+    --rte-success-text: var(--success-text, var(--rte-active));
+    --rte-success-bg: var(--success-bg, var(--rte-active-bg));
+    --rte-failure-text: var(--failure-text, var(--rte-danger));
+    --rte-failure-bg: var(--failure-bg, rgba(220, 38, 38, 0.12));
+    --rte-warning-text: var(--warning-text, #d97706);
+    --rte-warning-bg: var(--warning-bg, rgba(217, 119, 6, 0.12));
+    --rte-hover-bg: var(--hover-bg, var(--rte-bg-secondary));
 }
 
-[data-theme="dark"] {
+/* Dark theme applied via the editor container's data-theme attribute,
+   set by the JS from <html data-theme>. */
+.smliser-rich-text-editor[data-theme="dark"] {
     --rte-bg: #0b0e14;
     --rte-bg-secondary: #11151c;
     --rte-bg-tertiary: #161a24;
@@ -43,17 +55,6 @@
     --rte-hover: #161a24;
     --rte-shadow: rgba(0, 0, 0, 0.4);
     --rte-danger: #f87171;
-}
-
-/* Semantic tone variables with fallbacks for themes that define their own. */
-:root {
-    --rte-success-text: var(--success-text, var(--rte-active));
-    --rte-success-bg: var(--success-bg, var(--rte-active-bg));
-    --rte-failure-text: var(--failure-text, var(--rte-danger));
-    --rte-failure-bg: var(--failure-bg, rgba(220, 38, 38, 0.12));
-    --rte-warning-text: var(--warning-text, #d97706);
-    --rte-warning-bg: var(--warning-bg, rgba(217, 119, 6, 0.12));
-    --rte-hover-bg: var(--hover-bg, var(--rte-bg-secondary));
 }
 
 /* ============================================================================

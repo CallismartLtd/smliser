@@ -123,36 +123,23 @@
 	function initReviewEditor() {
 		const textarea = document.querySelector( '#review-content' );
 
-		if ( ! textarea || 'undefined' === typeof tinymce ) {
+		if ( ! textarea || 'undefined' === typeof SmliserRichTextEditor ) {
 			return;
 		}
 
 		const isDark = 'dark' === document.documentElement.dataset.theme;
 
-		if ( tinymce.get( 'review-content' ) ) {
-			tinymce.remove( '#review-content' );
+		// Destroy any existing instance before re-creating.
+		const existing = SmliserRichTextEditor.instances.get( textarea.id || 'review-content' );
+		if ( existing ) {
+			existing.destroy();
 		}
 
-		tinymce.init( {
-			selector: '#review-content',
-			skin: isDark ? 'oxide-dark' : 'oxide',
-			content_css: isDark ? 'dark' : 'default',
-			branding: false,
-			license_key: 'gpl',
-			menubar: false,
-			toolbar: 'bold italic | undo redo',
-			plugins: 'autoresize',
-			autoresize_bottom_margin: 16,
-			min_height: 140,
-			promotion: false,
-			setup( editor ) {
-				editor.on( 'init', () => {
-					requestAnimationFrame( () => {
-						textarea.style.opacity       = '1';
-						textarea.style.visibility    = 'visible';
-					} );
-				} );
-			},
+		new SmliserRichTextEditor( textarea, {
+			theme: isDark ? 'dark' : 'light',
+			minHeight: 140,
+			maxHeight: 400,
+			sourceButton: true
 		} );
 	}
 
@@ -191,16 +178,9 @@
 
 		const button = form.querySelector( '[type="submit"]' );
 
-		// Flush any TinyMCE editor inside this form so its HTML reaches the textarea.
-		if ( 'undefined' !== typeof tinymce ) {
-			for ( const id of Object.keys( tinymce.get() || {} ) ) {
-				const editor = tinymce.get( id );
-				const element = document.getElementById( id );
-
-				if ( element && form.contains( element ) ) {
-					editor.save();
-				}
-			}
+		// Flush any rich-text editor so its HTML reaches the textarea before posting.
+		if ( 'undefined' !== typeof SmliserRichTextEditor ) {
+			SmliserRichTextEditor.saveAll();
 		}
 
 		const body   = new FormData( form );

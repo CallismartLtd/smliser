@@ -58,7 +58,7 @@ final class TextDomain {
 	/**
 	 * Directory names the string extractor never scans.
 	 */
-	public const SKIP_DIRS = [ 'vendor', 'node_modules', '.git', 'dist', 'tinymce', 'jQuery', 'Select2', 'Chartjs', 'tests' ];
+	public const SKIP_DIRS = [ 'vendor', 'node_modules', '.git', 'dist', 'jQuery', 'Select2', 'Chartjs', 'tests' ];
 
 	/**
 	 * Names of the directory that holds the PHP sources: `src` in a clone of

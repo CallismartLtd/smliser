@@ -84,9 +84,9 @@ final class JS {
 				'version'      => SMLISER_VER,
 				'footer'       => true
 			],
-			'tinymce' => [
-				'url'          => $this->urlmanager->assets_url( 'js/tinymce/tinymce.min.js' ),
-				'dependencies' => ['jquery'],
+			'rich-text-editor' => [
+				'url'          => $this->urlmanager->assets_url( 'js/admin/rich-text-editor.js' ),
+				'dependencies' => [ 'i18n' ],
 				'version'      => SMLISER_VER,
 				'footer'       => true
 			],

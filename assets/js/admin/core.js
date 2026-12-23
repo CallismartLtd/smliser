@@ -1988,7 +1988,10 @@
 
 	/**
 	 * Initialize the broadcast message editor with no theme flash.
+	 * Replaces TinyMCE with the lightweight SmliserRichTextEditor.
 	 */
+	let broadcastEditor = null;
+
 	function initBroadcastEditor() {
 		const selector = '#message-body';
 		const targetEl = document.querySelector( selector );
@@ -1997,56 +2000,22 @@
 			return;
 		}
 
+		// Destroy any existing instance before re-creating (theme toggle, etc.).
+		if ( broadcastEditor ) {
+			broadcastEditor.destroy();
+			broadcastEditor = null;
+		}
+
 		const isDark = 'dark' === docEl.dataset.theme;
 
-		let container = targetEl.closest( '.tox-tinymce-wrapper' );
-
-		if ( ! container ) {
-			container = el( 'div', { className: 'tox-tinymce-wrapper' } );
-			targetEl.before( container );
-			container.append( targetEl );
-		}
-
-		container.style.opacity       = '0';
-		container.style.pointerEvents = 'none';
-
-		if ( tinymce.get( 'message-body' ) ) {
-			tinymce.remove( selector );
-		}
-
-		tinymce.init( {
-			selector,
-			skin: isDark ? 'oxide-dark' : 'oxide',
-			content_css: isDark ? 'dark' : 'default',
-			branding: false,
-			license_key: 'gpl',
-			menubar: 'file insert table',
-			plugins: 'lists link image media table code preview fullscreen autosave searchreplace visualblocks insertdatetime emoticons',
-			toolbar: 'add_media_button | styles | alignleft aligncenter alignjustify alignright bullist numlist outdent indent | forecolor backcolor | code fullscreen preview | undo redo',
-			height: 600,
-			relative_urls: false,
-			remove_script_host: false,
-			promotion: false,
-			valid_children: '+div[div|span],+span[span|div]',
-			font_formats: 'Inter=Inter, sans-serif; Arial=Arial, Helvetica, sans-serif; Verdana=Verdana, Geneva, sans-serif; Tahoma=Tahoma, Geneva, sans-serif; Trebuchet MS=Trebuchet MS, Helvetica, sans-serif; Times New Roman=Times New Roman, Times, serif; Georgia=Georgia, serif; Palatino Linotype=Palatino Linotype, Palatino, serif; Courier New=Courier New, Courier, monospace',
-			toolbar_mode: 'sliding',
-			content_style: `
-				body {
-					font-family: "Inter", sans-serif;
-					font-size: 16px;
-					background-color: ${ isDark ? '#1b1e27' : '#ffffff' };
-					color: ${ isDark ? '#e6e8ee' : '#1f2430' };
-				}
-			`,
-			setup( editor ) {
-				editor.on( 'init', () => {
-					requestAnimationFrame( () => {
-						container.style.opacity       = '1';
-						container.style.pointerEvents = 'all';
-					} );
-				} );
-			},
+		broadcastEditor = new SmliserRichTextEditor( targetEl, {
+			theme: isDark ? 'dark' : 'light',
+			minHeight: 300,
+			maxHeight: 600,
+			sourceButton: true
 		} );
+
+		return broadcastEditor;
 	}
 
 	function initBulkMessageForm() {
@@ -2074,7 +2043,7 @@
 		form.addEventListener( 'submit', async ( e ) => {
 			e.preventDefault();
 
-			const editor = tinymce.get( 'message-body' );
+			const editor = broadcastEditor;
 
 			editor?.save();
 
@@ -2086,11 +2055,7 @@
 			}
 
 			if ( ! messageBody.value.trim() ) {
-				editor?.notificationManager.open( {
-					text: smliserI18n.__( 'Message body cannot be empty.' ),
-					type: 'error',
-					timeout: 5000,
-				} );
+				editor?.notification.error( smliserI18n.__( 'Message body cannot be empty.' ), { duration: 5000 } );
 
 				return;
 			}

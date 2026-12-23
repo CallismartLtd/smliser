@@ -31,18 +31,18 @@ class BulkMessagePage implements AdminPageInterface {
 	}
 
 	protected function register_assets() : void {
-		$tinymce_handle = 'tinymce' ;
+		$editor_handle = 'rich-text-editor';
 
-		if ( $this->assets_manager->has_script( $tinymce_handle ) ) {
-			$tinymce_script = $this->assets_manager->get_script( $tinymce_handle );
-			$this->assets_manager->unregister_script( $tinymce_handle );
+		if ( $this->assets_manager->has_script( $editor_handle ) ) {
+			$editor_script = $this->assets_manager->get_script( $editor_handle );
+			$this->assets_manager->unregister_script( $editor_handle );
 
 			$this->assets_manager->register_script(
-				'tinymce',
-				$tinymce_script['url'],
-				$tinymce_script['dependencies'],
-				$tinymce_script['version'],
-				$tinymce_script['footer'],
+				'rich-text-editor',
+				$editor_script['url'],
+				$editor_script['dependencies'],
+				$editor_script['version'],
+				$editor_script['footer'],
 				AssetsManager::CATEGORY_ADMIN_DASHBOARD
 			);
 		}

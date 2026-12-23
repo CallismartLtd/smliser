@@ -277,7 +277,7 @@ final class RepositoryPages {
 			->add_script( View::FORMS_SCRIPT );
 
 		if ( $reviews['form']['can_submit'] ) {
-			$view->add_script( 'tinymce' );
+			$view->add_script( 'rich-text-editor' );
 		}
 
 		return $view;

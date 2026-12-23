@@ -59,8 +59,8 @@ function sanitize_html( string $html ) : string {
 }
 
 /**
- * Sanitize the content of tinymce editor.
- * 
+ * Sanitize the content of a rich text editor.
+ *
  * @param string $input
  * @return string
  */

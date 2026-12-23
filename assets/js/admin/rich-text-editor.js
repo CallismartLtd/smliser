@@ -195,6 +195,29 @@ class SmliserRichTextEditor {
 		}
 	}
 
+	/**
+	 * Global theme sync entry point, mirroring
+	 * CallismartDatePicker.setGlobalTheme() / SmliserModal.setGlobalTheme().
+	 * Notifies every live editor instance to re-apply the current theme,
+	 * so the admin and frontend stay in sync when the user toggles
+	 * light/dark anywhere.
+	 *
+	 * @param {'light'|'dark'} theme
+	 * @static
+	 */
+	static setGlobalTheme( theme ) {
+		// Resolve 'auto' or undefined to light/dark based on system preference.
+		let resolved = theme;
+		if ( !resolved || 'auto' === resolved ) {
+			resolved = window.matchMedia( '(prefers-color-scheme: dark)' ).matches ? 'dark' : 'light';
+		}
+		for ( const inst of SmliserRichTextEditor.instances.values() ) {
+			inst.currentTheme = resolved;
+			inst._applyTheme();
+			inst._applySurfaceStyles();
+		}
+	}
+
 	_buildUI() {
 		this.container = document.createElement( 'div' );
 		this.container.className = 'smliser-rich-text-editor';

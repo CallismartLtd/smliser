@@ -201,6 +201,7 @@
 	function initDatePickers() {
 		CallismartDatePicker.mountAll();
 		CallismartDatePicker.setGlobalTheme( docEl.dataset.theme );
+		SmliserRichTextEditor.setGlobalTheme( docEl.dataset.theme );
 
         const observer = new MutationObserver( ( mutations ) => {
             for ( const mutation of mutations ) {

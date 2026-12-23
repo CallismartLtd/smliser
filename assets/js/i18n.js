@@ -327,6 +327,12 @@
 		} else {
 			root.removeAttribute( 'data-theme' );
 		}
+
+		// Notify all live rich-text-editor instances so the admin and
+		// frontend editors stay in sync with the global theme state.
+		if ( 'undefined' !== typeof SmliserRichTextEditor ) {
+			SmliserRichTextEditor.setGlobalTheme( theme );
+		}
 	}
 
 	/**

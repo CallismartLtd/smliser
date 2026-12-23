@@ -50,6 +50,8 @@ final class PlatformAdminAccessTest extends TestCase {
 	public function test_actions_resolve_to_their_area_and_unknown_ones_to_nothing() : void {
 		$this->assertSame( 'admin.repository', AdminAreas::action_capability( 'save-app' ) );
 		$this->assertSame( 'admin.repository', AdminAreas::action_capability( '/repository-browser/file/' ) );
+		$this->assertSame( 'admin.repository', AdminAreas::action_capability( 'review-approve' ) );
+		$this->assertSame( 'admin.repository', AdminAreas::page_capability( 'reviews' ) );
 		$this->assertSame( 'admin.licenses', AdminAreas::action_capability( 'purchase-request-approve' ) );
 		$this->assertSame( 'admin.accounts', AdminAreas::action_capability( 'search/users' ) );
 		$this->assertSame( 'messaging.send_bulk', AdminAreas::action_capability( 'broadcast-save' ) );
@@ -64,12 +66,12 @@ final class PlatformAdminAccessTest extends TestCase {
 	 * @return iterable<string, array{0: string, 1: array<string, bool>}>
 	 */
 	public static function areas_by_role() : iterable {
-		$none = [ 'overview' => false, 'repository' => false, 'licenses' => false, 'accounts' => false, 'broadcasts' => false, 'settings' => false, 'modules' => false, 'tools' => false ];
+		$none = [ 'overview' => false, 'repository' => false, 'reviews' => false, 'licenses' => false, 'accounts' => false, 'broadcasts' => false, 'settings' => false, 'modules' => false, 'tools' => false ];
 
 		yield 'system administrator' => [ 'system_admin', array_map( static fn () : bool => true, $none ) ];
 		yield 'security administrator' => [ 'security_admin', [ 'overview' => true, 'accounts' => true ] + $none ];
-		yield 'repository administrator' => [ 'repository_admin', [ 'overview' => true, 'repository' => true, 'licenses' => true, 'broadcasts' => true ] + $none ];
-		yield 'support agent' => [ 'support_agent', [ 'overview' => true, 'repository' => true, 'licenses' => true, 'accounts' => true ] + $none ];
+		yield 'repository administrator' => [ 'repository_admin', [ 'overview' => true, 'repository' => true, 'reviews' => true, 'licenses' => true, 'broadcasts' => true ] + $none ];
+		yield 'support agent' => [ 'support_agent', [ 'overview' => true, 'repository' => true, 'reviews' => true, 'licenses' => true, 'accounts' => true ] + $none ];
 		yield 'resource owner' => [ 'resource_owner', $none ];
 		yield 'app manager' => [ 'app_manager', $none ];
 	}

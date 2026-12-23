@@ -18,6 +18,7 @@ use SmartLicenseServer\Core\DataStore;
 use SmartLicenseServer\Exceptions\RequestException;
 use SmartLicenseServer\HostedApps\AbstractHostedApp;
 use SmartLicenseServer\HostedApps\HostedApplicationService;
+use SmartLicenseServer\HostedApps\HostedAppsRegistry;
 use SmartLicenseServer\Schema\TableName;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Utils\SanitizeAwareTrait;
@@ -60,6 +61,16 @@ final class AppReviewService extends DataStore {
 	 * Reviews the dashboards list for an app.
 	 */
 	public const DASHBOARD_LIMIT = 20;
+
+	/**
+	 * Page sizes offered on the admin reviews page.
+	 */
+	public const ADMIN_LIMITS = [ 10, 20, 50, 100 ];
+
+	/**
+	 * Page size on the admin reviews page when none (or an unknown one) is asked for.
+	 */
+	public const ADMIN_DEFAULT_LIMIT = 20;
 
 	/**
 	 * Length limits of a review's fields.
@@ -263,7 +274,7 @@ final class AppReviewService extends DataStore {
 		}
 
 		if ( $existing->rating !== $rating || $was_approved !== $now_approved ) {
-			$this->recalculate_for( $existing->app_id );
+			$this->recalculate_for( $existing->app_type, $existing->app_id );
 		}
 
 		return AppReview::from_row(
@@ -368,6 +379,171 @@ final class AppReviewService extends DataStore {
 	}
 
 	/**
+	 * Read the admin reviews page filters from query parameters.
+	 *
+	 * @param array<string, mixed> $params Query parameters.
+	 * @return array{status: string, app_type: string, search: string, limit: int, page: int}
+	 */
+	public static function admin_filters( array $params ) : array {
+		$string = static fn ( string $key ) : string => is_scalar( $params[ $key ] ?? null ) ? trim( (string) $params[ $key ] ) : '';
+		$status = $string( 'status' );
+		$type   = strtolower( $string( 'app_type' ) );
+		$limit  = (int) $string( 'limit' );
+
+		return [
+			'status'   => in_array( $status, AppReview::STATUSES, true ) ? $status : '',
+			'app_type' => 1 === preg_match( '/^[a-z0-9_-]{1,50}$/', $type ) ? $type : '',
+			'search'   => mb_substr( $string( 'search' ), 0, 200 ),
+			'limit'    => in_array( $limit, self::ADMIN_LIMITS, true ) ? $limit : self::ADMIN_DEFAULT_LIMIT,
+			'page'     => max( 1, (int) $string( 'paged' ) ),
+		];
+	}
+
+	/**
+	 * One page of every app's reviews, for the admin reviews page.
+	 *
+	 * Each item carries the review and what its app is called now; a review
+	 * whose app is gone still appears, marked as missing.
+	 *
+	 * @param array<string, mixed> $filters See admin_filters().
+	 * @return array{
+	 *     items: list<array{review: AppReview, app_name: string, app_type_label: string, app_missing: bool}>,
+	 *     pagination: array{page: int, limit: int, total: int, total_pages: int},
+	 *     statuses: array{all: int, approved: int, pending: int, rejected: int},
+	 *     app_types: list<string>
+	 * }
+	 */
+	public function admin_query( array $filters ) : array {
+		$filters = self::admin_filters( $filters );
+		$table   = TableName::APP_REVIEWS->table();
+
+		$counts = $this->apply_admin_filters( static::query()->select( 'status', 'COUNT(*) as total' )->from( $table ), $filters, false )
+			->group_by( 'status' );
+		$rows   = static::$DB->get_results( $counts->build(), $counts->get_bindings() );
+
+		$statuses = [ 'all' => 0, AppReview::STATUS_APPROVED => 0, AppReview::STATUS_PENDING => 0, AppReview::STATUS_REJECTED => 0 ];
+
+		foreach ( $rows ?: [] as $row ) {
+			$status = (string) ( $row['status'] ?? '' );
+			$total  = (int) ( $row['total'] ?? 0 );
+
+			if ( array_key_exists( $status, $statuses ) ) {
+				$statuses[ $status ] = $total;
+			}
+
+			$statuses['all'] += $total;
+		}
+
+		$count = $this->apply_admin_filters( static::query()->select( 'COUNT(*)' )->from( $table ), $filters );
+		$total = (int) static::$DB->get_var( $count->build(), $count->get_bindings() );
+		$pages = max( 1, (int) ceil( $total / $filters['limit'] ) );
+		$page  = min( $filters['page'], $pages );
+		$items = [];
+
+		if ( $total > 0 ) {
+			$data = $this->apply_admin_filters( static::query()->select()->from( $table ), $filters )
+				->order_by( 'created_at', 'DESC' )
+				->order_by( 'id', 'DESC' )
+				->limit( $filters['limit'] )
+				->offset( static::$DB->calculate_query_offset( $page, $filters['limit'] ) );
+
+			$reviews = array_map( [ AppReview::class, 'from_row' ], static::$DB->get_results( $data->build(), $data->get_bindings() ) ?: [] );
+			$items   = $this->admin_items( $reviews );
+		}
+
+		$types     = static::query()->select( 'app_type' )->from( $table )->distinct()->order_by( 'app_type', 'ASC' );
+		$type_rows = static::$DB->get_results( $types->build(), $types->get_bindings() );
+
+		return [
+			'items'      => $items,
+			'pagination' => [
+				'page'        => $page,
+				'limit'       => $filters['limit'],
+				'total'       => $total,
+				'total_pages' => $pages,
+			],
+			'statuses'   => $statuses,
+			'app_types'  => array_values( array_filter( array_map( static fn ( array $row ) : string => (string) ( $row['app_type'] ?? '' ), $type_rows ?: [] ) ) ),
+		];
+	}
+
+	/**
+	 * Apply the admin filters shared by the listing and its counts.
+	 *
+	 * @param SelectionIntent      $query        The selection being built.
+	 * @param array<string, mixed> $filters      Normalized filters.
+	 * @param bool                 $with_status  Whether the status filter applies.
+	 * @return SelectionIntent
+	 */
+	private function apply_admin_filters( SelectionIntent $query, array $filters, bool $with_status = true ) : SelectionIntent {
+		if ( '' !== $filters['app_type'] ) {
+			$query->where( 'app_type', '=', $filters['app_type'] );
+		}
+
+		if ( '' !== $filters['search'] ) {
+			$search = $filters['search'];
+
+			$query->where_group(
+				static function ( SelectionIntent $group ) use ( $search ) : void {
+					$group->where_contains( 'author_name', $search )
+						->or_where_contains( 'title', $search )
+						->or_where_contains( 'content', $search );
+				}
+			);
+		}
+
+		if ( $with_status && '' !== $filters['status'] ) {
+			$query->where( 'status', '=', $filters['status'] );
+		}
+
+		return $query;
+	}
+
+	/**
+	 * Pair reviews with the name and type label of their app.
+	 *
+	 * @param list<AppReview> $reviews
+	 * @return list<array{review: AppReview, app_name: string, app_type_label: string, app_missing: bool}>
+	 */
+	private function admin_items( array $reviews ) : array {
+		$ids      = [];
+		$registry = HostedAppsRegistry::instance();
+
+		foreach ( $reviews as $review ) {
+			$ids[ $review->app_id ] = true;
+		}
+
+		$names = [];
+
+		if ( [] !== $ids ) {
+			$apps = static::query()->select( 'id', 'app_type', 'name' )
+				->from( TableName::APPS->table() )
+				->where_in( 'id', array_keys( $ids ) );
+
+			foreach ( static::$DB->get_results( $apps->build(), $apps->get_bindings() ) ?: [] as $row ) {
+				$names[ (string) $row['app_type'] . ':' . (string) $row['id'] ] = (string) ( $row['name'] ?? '' );
+			}
+		}
+
+		$items = [];
+
+		foreach ( $reviews as $review ) {
+			$key     = $review->app_type . ':' . $review->app_id;
+			$missing = ! array_key_exists( $key, $names );
+			$type    = $registry->get_app_type_label( $review->app_type );
+
+			$items[] = [
+				'review'         => $review,
+				'app_name'       => $missing ? '' : $names[ $key ],
+				'app_type_label' => '' !== $type ? $type : $review->app_type,
+				'app_missing'    => $missing,
+			];
+		}
+
+		return $items;
+	}
+
+	/**
 	 * Run a paginated listing of an app's reviews.
 	 *
 	 * @param int         $app_id
@@ -450,7 +626,7 @@ final class AppReviewService extends DataStore {
 		}
 
 		if ( $changed ) {
-			$this->recalculate_for( $review->app_id );
+			$this->recalculate_for( $review->app_type, $review->app_id );
 		}
 
 		return AppReview::from_row(
@@ -532,7 +708,7 @@ final class AppReviewService extends DataStore {
 			return false;
 		}
 
-		$this->recalculate_for( $review->app_id );
+		$this->recalculate_for( $review->app_type, $review->app_id );
 
 		return true;
 	}
@@ -542,6 +718,46 @@ final class AppReviewService extends DataStore {
 	| FIGURES
 	|------------------
 	*/
+
+	/**
+	 * Refresh an app's rating figures by its type and ID.
+	 *
+	 * Resolves the app from the apps table without loading its files, so a
+	 * review can always be moderated even when its app's storage is missing
+	 * or its type is no longer registered (nothing is refreshed then).
+	 *
+	 * @param string $app_type
+	 * @param int    $app_id
+	 * @return void
+	 */
+	public function recalculate_for( string $app_type, int $app_id ) : void {
+		if ( $app_id <= 0 || '' === $app_type ) {
+			return;
+		}
+
+		$registry = HostedAppsRegistry::instance();
+		$type     = $registry->normalize_app_type( $app_type );
+		$class    = $registry->get_app_type_class( $type );
+
+		if ( ! $class || ! class_exists( $class ) || ! is_subclass_of( $class, AbstractHostedApp::class ) ) {
+			return;
+		}
+
+		$query = static::query()->select()->from( TableName::APPS->table() )
+			->where( 'id', '=', $app_id )
+			->where( 'app_type', '=', $type )
+			->limit( 1 );
+		$row   = static::$DB->get_row( $query->build(), $query->get_bindings() );
+
+		if ( ! $row ) {
+			return;
+		}
+
+		/** @var AbstractHostedApp $app */
+		$app = $class::from_array_minimal( (array) $row );
+
+		$this->recalculate( $app );
+	}
 
 	/**
 	 * The rating figures of an app's approved reviews, kept in the app's

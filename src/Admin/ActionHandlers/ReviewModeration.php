@@ -12,6 +12,7 @@ namespace SmartLicenseServer\Admin\ActionHandlers;
 
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Response;
+use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\Exceptions\RequestException;
@@ -28,11 +29,15 @@ use SmartLicenseServer\Security\SecurityAwareTrait;
  *   POST <admin>/admin/json/review-reject    Reject a review (field "review_id").
  *   POST <admin>/admin/json/review-delete    Delete a review for good (field "review_id").
  *
+ * An optional "redirect" field sends the admin back to a same-origin page
+ * (the reviews list); without a safe one, the answer returns to the app's
+ * admin page.
+ *
  * Each action needs the admin Repository area and
  * hosted_apps.manage_reviews, and the review's app must be one the
  * reviewer may work on (check_record_app_ownership: fail closed). The
  * answer is { success, message, redirect } for page-forms.js, back on the
- * app's admin page.
+ * reviews list or the app's admin page.
  */
 class ReviewModeration {
 	use SecurityAwareTrait;
@@ -96,7 +101,7 @@ class ReviewModeration {
 		return Response::json( [
 			'success'  => true,
 			'message'  => smliser__( 'The review is deleted.' ),
-			'redirect' => $this->app_url( $review ),
+			'redirect' => $this->redirect_url( $review, $request ),
 		] );
 	}
 
@@ -107,7 +112,7 @@ class ReviewModeration {
 	*/
 
 	/**
-	 * Set a review's status and answer, back on the app's admin page.
+	 * Set a review's status and answer with where the admin returns to.
 	 *
 	 * @param Request $request
 	 * @param string  $status  AppReview::STATUS_APPROVED or AppReview::STATUS_REJECTED.
@@ -136,7 +141,7 @@ class ReviewModeration {
 		return Response::json( [
 			'success'  => true,
 			'message'  => $message,
-			'redirect' => $this->app_url( $saved ),
+			'redirect' => $this->redirect_url( $saved, $request ),
 		] );
 	}
 
@@ -163,6 +168,29 @@ class ReviewModeration {
 		}
 
 		return $review;
+	}
+
+	/**
+	 * Where to send the admin next: the same-origin return URL the form sent,
+	 * or the review's app page.
+	 *
+	 * @param AppReview $review
+	 * @param Request   $request
+	 * @return string
+	 */
+	protected function redirect_url( AppReview $review, Request $request ) : string {
+		$posted = $request->get( 'redirect', '', false );
+
+		if ( is_string( $posted ) && '' !== trim( $posted ) ) {
+			$url    = URL::from( trim( $posted ) );
+			$origin = $this->urlmanager->url()->get_origin();
+
+			if ( null !== $origin && $url->is_valid() && $url->get_origin() === $origin ) {
+				return $url->url();
+			}
+		}
+
+		return $this->app_url( $review );
 	}
 
 	/**

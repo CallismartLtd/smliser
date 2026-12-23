@@ -128,6 +128,16 @@ interface URLManagerInterface {
 	public function admin_repo_url( string $tab = '', array $query = [] ) : URL;
 
 	/**
+	 * Get the admin reviews page URL.
+	 *
+	 * @param string $tab   Optional submenu tab to append.
+	 * @param array  $query Optional query params.
+	 *
+	 * @return URL
+	 */
+	public function admin_reviews_page_url( string $tab = '', array $query = [] ) : URL;
+
+	/**
 	 * Get the admin settings page URL.
 	 *
 	 * @param string $tab   Optional submenu tab to append.

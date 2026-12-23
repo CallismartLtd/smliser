@@ -167,6 +167,8 @@ an extension is trusted PHP and extensions may log or forward context values.
 | `admin.contents.repository.uploader.before-content` | `admin/contents/repository/uploader.php` | `$data` |
 | `admin.contents.repository.view.after-content` | `admin/contents/repository/view.php` | `$data` |
 | `admin.contents.repository.view.before-content` | `admin/contents/repository/view.php` | `$data` |
+| `admin.contents.reviews.index.after-content` | `admin/contents/reviews/index.php` | `$data` |
+| `admin.contents.reviews.index.before-content` | `admin/contents/reviews/index.php` | `$data` |
 | `admin.contents.system.background.after-content` | `admin/contents/system/background.php` | `$data` |
 | `admin.contents.system.background.before-content` | `admin/contents/system/background.php` | `$data` |
 | `admin.contents.system.diagnostics.after-content` | `admin/contents/system/diagnostics.php` | `$data` |

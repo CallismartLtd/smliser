@@ -22,7 +22,7 @@ use SmartLicenseServer\Security\Context\Principal;
  * admin.access:
  *
  *   overview    admin.access          every platform role
- *   repository  admin.repository      apps, their monetization and files
+ *   repository  admin.repository      apps, their monetization, files and reviews
  *   licenses    admin.licenses        licenses, purchase requests, license documents
  *   accounts    admin.accounts        users, service accounts, owners, organizations, roles
  *   broadcasts  messaging.send_bulk   bulk messages to app users
@@ -45,6 +45,7 @@ final class AdminAreas {
 	public const PAGES = [
 		'overview'   => 'admin.access',
 		'repository' => 'admin.repository',
+		'reviews'    => 'admin.repository',
 		'licenses'   => 'admin.licenses',
 		'accounts'   => 'admin.accounts',
 		'broadcasts' => 'messaging.send_bulk',

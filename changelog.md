@@ -32,6 +32,9 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
   default) lets app owners reply to and delete reviews of their apps.
 - The public REST API lists an app's approved reviews at
   `GET <repository route>/{app_type}/{app_slug}/reviews`.
+- A new **Reviews** page in the admin dashboard lists reviews from every app,
+  with search, app type, status and page size filters, links to each app, and
+  approve, reject and delete controls for roles that may manage reviews.
 - Database migration (`SMLISER_DB_VER` 0.2.13) creates the `app_reviews`
   table; deleting an app removes its reviews.
 

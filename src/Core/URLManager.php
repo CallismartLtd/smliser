@@ -28,6 +28,7 @@ use SmartLicenseServer\Exceptions\ProxyMethodException;
  * @method URL admin_url( string $page = '', string $tab = '', array $query = [] )
  *
  * @method URL admin_repo_url( string $tab = '', array $query = [] )
+ * @method URL admin_reviews_page_url( string $tab = '', array $query = [] )
  * @method URL admin_options_url( string $tab = '', array $query = [] )
  * @method URL admin_license_page_url( string $tab = '', array $query = [] )
  * @method URL admin_broadcasts_page_url( string $tab = '', array $query = [] )

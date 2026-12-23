@@ -140,6 +140,7 @@ class SmliserRichTextEditor {
 	_init() {
 		this._setInitialValue();
 		this._buildUI();
+		this._applyTheme();
 		this._setupEventListeners();
 		this._addToUndo( this.getContent() );
 

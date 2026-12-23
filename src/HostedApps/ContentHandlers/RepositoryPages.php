@@ -69,6 +69,7 @@ final class RepositoryPages {
 
 	/**
 	 * Sections of an app page, in display order: section key => heading.
+	 * These are the readme sections an app may provide.
 	 */
 	public const SECTIONS = [
 		'description'  => 'Description',
@@ -76,6 +77,23 @@ final class RepositoryPages {
 		'faq'          => 'FAQ',
 		'changelog'    => 'Changelog',
 	];
+
+	/**
+	 * Tabs of an app page, in display order: tab key => heading.
+	 * The default tab (shown when ?tab= is missing or invalid) is 'description'.
+	 */
+	public const TABS = [
+		'description' => 'Description',
+		'licenses'    => 'Licenses',
+		'screenshots' => 'Screenshots',
+		'changelog'   => 'Changelog',
+		'reviews'     => 'Reviews & Ratings',
+	];
+
+	/**
+	 * The tab shown by default.
+	 */
+	public const DEFAULT_TAB = 'description';
 
 	/**
 	 * Constructor.
@@ -202,8 +220,15 @@ final class RepositoryPages {
 	 *   AbstractHostedApp $app  The app, for what only its type has. A theme
 	 *                           shows that in an optional partial per type,
 	 *                           e.g. 'repository.details-wpplugin'.
-	 *   array<string, string> $sections Heading => HTML, the non-empty
-	 *                           SECTIONS, in order. The HTML comes from the
+	 *   list<array{key: string, label: string, url: string, current: bool}> $tabs
+	 *                           The page's tabs, in display order, with the URL
+	 *                           that switches to each one (?tab=) and which is
+	 *                           currently shown.
+	 *   string              $active_tab The key of the tab currently shown;
+	 *                           defaults to 'description'.
+	 *   list<array{heading: string, html: string}> $sections The app's
+	 *                           non-empty readme sections, section key =>
+	 *                           heading and HTML. The HTML comes from the
 	 *                           app's readme: print it through sanitize_html().
 	 *   list<array{src: string, caption: string}> $screenshots
 	 *   array{url: string, monetized: bool} $download
@@ -231,14 +256,31 @@ final class RepositoryPages {
 			return $this->core_pages->not_found( $request );
 		}
 
-		$sections = [];
+		// The app's readme sections, keyed by their readme section key.
+		$readme_sections = [];
 
 		foreach ( self::SECTIONS as $key => $heading ) {
 			$html = trim( $app->get_section( $key ) );
 
 			if ( '' !== $html ) {
-				$sections[ $heading ] = $html;
+				$readme_sections[ $key ] = [ 'heading' => $heading, 'html' => $html ];
 			}
+		}
+
+		// The tab the visitor asked for (?tab=), validated and defaulted.
+		$active_tab = $this->tab( $request );
+
+		// Tab links keep the rest of the query string, e.g. ?page= on reviews.
+		$tab_base = URL::from( $request->fullUrl() );
+		$tabs     = [];
+
+		foreach ( self::TABS as $key => $label ) {
+			$tabs[] = [
+				'key'     => $key,
+				'label'   => smliser__( $label ),
+				'url'     => $tab_base->add_query_params( [ 'tab' => $key ] )->url(),
+				'current' => $key === $active_tab,
+			];
 		}
 
 		$license = $app->get_license();
@@ -252,7 +294,9 @@ final class RepositoryPages {
 			->set( 'type', $type )
 			->set( 'card', $card )
 			->set( 'app', $app )
-			->set( 'sections', $sections )
+			->set( 'tabs', $tabs )
+			->set( 'active_tab', $active_tab )
+			->set( 'sections', $readme_sections )
 			->set( 'screenshots', $this->screenshots( $app ) )
 			->set( 'download', [ 'url' => $app->get_download_url()->url(), 'monetized' => $app->is_monetized() ] )
 			->set( 'downloads_url', $this->downloads_page_url( $app ) )
@@ -379,7 +423,20 @@ final class RepositoryPages {
 		return $this->urls->repository_url( $app->get_type() )
 			->append_path( $app->get_slug() )
 			->append_path( 'reviews' )
+			->add_query_params( [ 'tab' => 'reviews' ] )
 			->url();
+	}
+
+	/**
+	 * The tab the request asks for, validated against the page's tabs.
+	 *
+	 * @param Request $request
+	 * @return string A TABS key; the default tab when ?tab= is missing or invalid.
+	 */
+	private function tab( Request $request ) : string {
+		$tab = \trim( (string) $request->get( 'tab', self::DEFAULT_TAB ) );
+
+		return array_key_exists( $tab, self::TABS ) ? $tab : self::DEFAULT_TAB;
 	}
 
 	/**

@@ -86,11 +86,21 @@ final class ReviewActions {
 			? smliser__( 'Thank you! Your review is waiting to be approved.' )
 			: smliser__( 'Thank you! Your review is published.' );
 
+		// Return to the app's page on the tab the visitor was on, defaulting
+		// to the description tab.
+		$redirect = $app->get_url();
+
+		$tab = \trim( (string) $request->get( 'tab', '' ) );
+
+		if ( '' !== $tab ) {
+			$redirect = $redirect->add_query_params( [ 'tab' => $tab ] );
+		}
+
 		return Response::json(
 			[
 				'success'  => true,
 				'message'  => $message,
-				'redirect' => $app->get_url()->url(),
+				'redirect' => $redirect->url(),
 			],
 			200
 		);

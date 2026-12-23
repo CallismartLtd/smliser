@@ -2008,10 +2008,10 @@
 			broadcastEditor = null;
 		}
 
-		const isDark = 'dark' === docEl.dataset.theme;
+		const pageTheme = docEl.dataset.theme;
 
 		broadcastEditor = new SmliserRichTextEditor( targetEl, {
-			theme: isDark ? 'dark' : 'light',
+			theme: ('light' === pageTheme || 'dark' === pageTheme) ? pageTheme : 'auto',
 			minHeight: 300,
 			maxHeight: 600,
 			sourceButton: true

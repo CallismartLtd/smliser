@@ -127,7 +127,7 @@
 			return;
 		}
 
-		const isDark = 'dark' === document.documentElement.dataset.theme;
+		const pageTheme = document.documentElement.dataset.theme;
 
 		// Destroy any existing instance before re-creating.
 		const existing = SmliserRichTextEditor.instances.get( textarea.id || 'review-content' );
@@ -136,7 +136,7 @@
 		}
 
 		new SmliserRichTextEditor( textarea, {
-			theme: isDark ? 'dark' : 'light',
+			theme: ('light' === pageTheme || 'dark' === pageTheme) ? pageTheme : 'auto',
 			minHeight: 140,
 			maxHeight: 400,
 			sourceButton: true

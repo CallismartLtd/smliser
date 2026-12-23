@@ -92,7 +92,7 @@ $review_total   = max( 1, (int) $review_summary['total'] );
 			<?php if ( $download['monetized'] ) : ?>
 				<span class="badge"><?php smliser_esc_html_e( 'Requires a license' ); ?></span>
 				<?php if ( [] !== $pricing ) : ?>
-					<a class="btn btn-accent" href="#pricing"><?php smliser_esc_html_e( 'See pricing' ); ?></a>
+					<a class="btn btn-accent" href="<?php echo escUrl( \SmartLicenseServer\Core\URL::from( $card['url'] )->add_query_params( [ 'tab' => 'licenses' ] )->url() ); ?>"><?php smliser_esc_html_e( 'See pricing' ); ?></a>
 				<?php endif; ?>
 			<?php else : ?>
 				<a class="btn btn-accent" href="<?php echo escUrl( $download['url'] ); ?>"><?php echo escHtml( '' !== $card['version'] ? sprintf( smliser__( 'Download %s' ), $card['version'] ) : 'Download' ); ?></a>

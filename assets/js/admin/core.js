@@ -208,6 +208,7 @@
                 if ( mutation.type === 'attributes' && mutation.attributeName === 'data-theme' ) {
                     const theme = mutation.target.dataset.theme;
                     CallismartDatePicker.setGlobalTheme( theme );
+                    SmliserRichTextEditor.setGlobalTheme( theme );
                 }
             }	
         });
@@ -2783,6 +2784,12 @@
 			} catch ( error ) {
 				console.error( `[smliser] ${ init.name } failed:`, error );
 			}
+		}
+
+		// Final theme sync so every editor instance (created by the
+		// initializers above) matches the current page theme state.
+		if ( 'undefined' !== typeof SmliserRichTextEditor ) {
+			SmliserRichTextEditor.setGlobalTheme( docEl.dataset.theme );
 		}
 	}
 

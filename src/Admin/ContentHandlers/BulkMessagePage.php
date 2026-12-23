@@ -34,18 +34,6 @@ class BulkMessagePage implements AdminPageInterface {
 		$editor_handle = 'rich-text-editor';
 
 		if ( $this->assets_manager->has_script( $editor_handle ) ) {
-			// $editor_script = $this->assets_manager->get_script( $editor_handle );
-			// $this->assets_manager->unregister_script( $editor_handle );
-
-			// $this->assets_manager->register_script(
-			// 	'rich-text-editor',
-			// 	$editor_script['url'],
-			// 	$editor_script['dependencies'],
-			// 	$editor_script['version'],
-			// 	$editor_script['footer'],
-			// 	AssetsManager::CATEGORY_ADMIN_DASHBOARD
-			// );
-
 			$this->assets_manager->set_script_category( 'rich-text-editor', AssetsManager::CATEGORY_ADMIN_DASHBOARD );
 			$this->assets_manager->set_style_category( 'rich-text-editor', AssetsManager::CATEGORY_ADMIN_DASHBOARD );
 		}

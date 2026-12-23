@@ -548,6 +548,7 @@ return [
 		'Turn maintenance on' => 'تشغيل الصيانة',
 		'Turn on' => 'تشغيل',
 		'Type' => 'النوع',
+		'URL' => 'الرابط',
 		'Unable to delete' => 'تعذر الحذف',
 		'Unable to delete %s.' => 'تعذر حذف %s.',
 		'Unable to delete license' => 'تعذر حذف الترخيص',

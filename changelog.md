@@ -48,6 +48,11 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Changed
 
+- The public repository's app page organizes its content into tabs
+  (Description, Licenses, Screenshots, Changelog, Reviews & Ratings) switched
+  with `?tab=`, defaulting to Description; each tab links directly to a section
+  and the app sidebar stays on every tab.
+
 - The official extensions are published at version 1.0.0. The payment
   provider extensions (Stripe, PayPal, Paystack, Flutterwave) describe
   themselves as official Smart License Server implementations of the

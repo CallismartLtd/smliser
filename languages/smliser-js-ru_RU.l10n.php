@@ -548,6 +548,7 @@ return [
 		'Turn maintenance on' => 'Включить обслуживание',
 		'Turn on' => 'Включить',
 		'Type' => 'Тип',
+		'URL' => 'URL',
 		'Unable to delete' => 'Не удалось удалить',
 		'Unable to delete %s.' => 'Не удалось удалить %s.',
 		'Unable to delete license' => 'Не удалось удалить лицензию',

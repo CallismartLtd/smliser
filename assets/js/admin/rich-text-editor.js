@@ -139,7 +139,6 @@ class SmliserRichTextEditor {
 		this._setInitialValue();
 		this._buildUI();
 		this._setupEventListeners();
-		this._render();
 		this._addToUndo( this.getContent() );
 
 		if ( this.options.autoFocus ) {

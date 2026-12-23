@@ -130,6 +130,23 @@ class WebBootstrapper implements BootstrapperInterface {
 			)
 		);
 		
+		/*
+		 * The current request context (admin, client dashboard or frontend),
+		 * resolved once from the request path against the URL manager's
+		 * admin and client-dashboard prefixes. Available to every bootstrapper
+		 * and page that needs to gate context-specific behaviour. For example,
+		 * theming only renders for client-dashboard and frontend page routes,
+		 * never for the admin area, and some JS constants only make sense in
+		 * one context.
+		 */
+		$container->singleton(
+			RequestContext::class,
+			fn ( Container $c ) : RequestContext => new RequestContext(
+				$c->get( Request::class ),
+				$c->get( URLManager::class )
+			)
+		);
+
 		$container->singleton(
 			AssetsManager::class,
 			fn ( Container $c ) : AssetsManager => new AssetsManager(
@@ -137,10 +154,19 @@ class WebBootstrapper implements BootstrapperInterface {
 				$c->get( URLManager::class ),
 				$c->get( CSS::class ),
 				$c->get( JS::class ),
-				$c->get( CSRF::class )
+				$c->get( CSRF::class ),
+				$c->get( RequestContext::class )
 			)
 		);
 
+		/*
+		 * ThemeRenderer renders themed pages. Themed pages only exist on the
+		 * client dashboard and the frontend (repository, checkout, login,
+		 * etc.): every admin route returns its own Response and is never
+		 * themed, so theming never executes in the admin area. The binding is
+		 * lazy (inert until first resolved). Context-specific gating can use
+		 * $container->get( RequestContext::class )->isAdmin() / isClientDashboard() / isFrontend().
+		 */
 		$container->singleton(
 			ThemeRenderer::class,
 			fn ( Container $c ) : ThemeRenderer => new ThemeRenderer(

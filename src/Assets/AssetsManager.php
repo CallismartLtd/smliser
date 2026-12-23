@@ -20,6 +20,7 @@ use Callismart\I18n\I18n;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\CSRF\CSRF;
 use SmartLicenseServer\Security\Context\Guard;
+use SmartLicenseServer\Environments\Application\Boot\RequestContext;
 use SmartLicenseServer\Security\Permission\Capability;
 use SmartLicenseServer\Security\Permission\Role;
 use SmartLicenseServer\Utils\Format;
@@ -120,6 +121,7 @@ final class AssetsManager {
 		protected CSS $css,
 		protected JS $js,
 		protected CSRF $csrf,
+		protected RequestContext $context,
 	) {
 		$this->register_default_js_constants();
 		$this->register_default_styles();
@@ -1132,7 +1134,8 @@ final class AssetsManager {
 			];
 
 			// Where scripts save the signed-in user's preferences (theme, language): assets/js/i18n.js.
-			if ( $this->guard->get_principal()?->get_actor() instanceof User ) {
+			// The admin area does not use it; only the client dashboard and the frontend theme do.
+			if ( ! $this->context->isAdmin() && $this->guard->get_principal()?->get_actor() instanceof User ) {
 				$consts['preferences_url'] = $this->urlmanager->client_dashboard_url( 'json/preferences' )->url();
 			}
 		}

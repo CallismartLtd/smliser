@@ -179,7 +179,7 @@ $app_ref = [ 'app_type' => $app['type'], 'app_slug' => $app['slug'] ];
 					<?php endif; ?>
 
 					<?php if ( '' !== $review['content'] ) : ?>
-						<p class="app-review-item_content"><?php echo escHtml( $review['content'] ); // phpcs:ignore -- plain text, escaped on print. ?></p>
+						<p class="app-review-item_content"><?php echo $review['content']; // phpcs:ignore -- sanitized on submission (sanitize_editor), printed as HTML. ?></p>
 					<?php endif; ?>
 
 					<?php if ( '' !== $review['reply'] ) : ?>

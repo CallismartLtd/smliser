@@ -72,6 +72,7 @@ final class AdminAreas {
 		'review-approve'             => 'admin.repository',
 		'review-reject'              => 'admin.repository',
 		'review-delete'              => 'admin.repository',
+		'review-bulk'                => 'admin.repository',
 		'hello-dolly-quotes'         => 'admin.access',
 
 		// Monetization and pricing of an app.

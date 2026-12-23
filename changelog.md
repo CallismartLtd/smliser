@@ -34,7 +34,15 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
   `GET <repository route>/{app_type}/{app_slug}/reviews`.
 - A new **Reviews** page in the admin dashboard lists reviews from every app,
   with search, app type, status and page size filters, links to each app, and
-  approve, reject and delete controls for roles that may manage reviews.
+  approve, reject and delete controls for roles that may manage reviews. The
+  table now supports bulk actions: select reviews and approve, reject or
+  delete them in one go.
+- The review form on an app's page now uses a minimal rich-text editor
+  (bold, italic and little else) for the review body. Styling lives on the
+  theme; the editor comes from the bundled TinyMCE core asset. The HTML it
+  produces is sanitized when submitted and displayed as HTML.
+- The review form on an app's page is polished: sleeker title and content
+  inputs, a clearer star picker and more spacious layout.
 - Database migration (`SMLISER_DB_VER` 0.2.13) creates the `app_reviews`
   table; deleting an app removes its reviews.
 

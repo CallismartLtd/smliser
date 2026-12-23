@@ -199,7 +199,7 @@ $review_total   = max( 1, (int) $review_summary['total'] );
 							<?php endif; ?>
 
 							<?php if ( '' !== $review['content'] ) : ?>
-								<div class="app-review_content"><?php echo escHtml( $review['content'] ); // phpcs:ignore -- plain text, escaped on print. ?></div>
+								<div class="app-review_content"><?php echo $review['content']; // phpcs:ignore -- sanitized on submission (sanitize_editor), printed as HTML. ?></div>
 							<?php endif; ?>
 
 							<?php if ( null !== $review['reply'] ) : ?>
@@ -257,7 +257,7 @@ $review_total   = max( 1, (int) $review_summary['total'] );
 
 					<p class="app-review-form_field">
 						<label for="review-content"><?php smliser_esc_html_e( 'Your review' ); ?> <span class="muted">(<?php smliser_esc_html_e( 'optional' ); ?>)</span></label>
-						<textarea id="review-content" name="content" rows="5" maxlength="5000"><?php echo escTextArea( (string) ( $review_own['content'] ?? '' ) ); ?></textarea>
+						<textarea id="review-content" name="content" rows="5" maxlength="5000"><?php echo (string) ( $review_own['content'] ?? '' ); // phpcs:ignore -- sanitized HTML, the editor consumes it raw. ?></textarea>
 					</p>
 
 					<?php if ( $review_form['guest'] ) : ?>

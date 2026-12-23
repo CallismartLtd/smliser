@@ -446,6 +446,7 @@ final class HttpDispatcher {
 					$this->router->post( 'review-approve', [ReviewModeration::class, 'handle_approve'] );
 					$this->router->post( 'review-reject', [ReviewModeration::class, 'handle_reject'] );
 					$this->router->post( 'review-delete', [ReviewModeration::class, 'handle_delete'] );
+					$this->router->post( 'review-bulk', [ReviewModeration::class, 'handle_bulk'] );
 
 					$this->router->post(
 						pattern: 'broadcast-save',

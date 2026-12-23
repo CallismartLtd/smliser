@@ -244,7 +244,7 @@ final class RepositoryPages {
 		$license = $app->get_license();
 		$card    = $this->card( $app );
 
-		return View::make( 'repository.app' )
+		$view = View::make( 'repository.app' )
 			->set_title( $card['name'] )
 			->set_description( $card['summary'] )
 			->set( 'types', $types )
@@ -273,8 +273,14 @@ final class RepositoryPages {
 					'license_uri' => (string) ( $license['license_uri'] ?? '' ),
 				]
 			)
-			->set( 'reviews', $this->review_data( $app, $request ) )
+			->set( 'reviews', $reviews = $this->review_data( $app, $request ) )
 			->add_script( View::FORMS_SCRIPT );
+
+		if ( $reviews['form']['can_submit'] ) {
+			$view->add_script( 'tinymce' );
+		}
+
+		return $view;
 	}
 
 	/**

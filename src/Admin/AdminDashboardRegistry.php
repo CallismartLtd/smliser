@@ -14,6 +14,7 @@ use SmartLicenseServer\Admin\ContentHandlers\DashboardPage;
 use SmartLicenseServer\Admin\ContentHandlers\LicensePage;
 use SmartLicenseServer\Admin\ContentHandlers\OptionsPage;
 use SmartLicenseServer\Admin\ContentHandlers\RepositoryPage;
+use SmartLicenseServer\Admin\ContentHandlers\ReviewsPage;
 use SmartLicenseServer\Admin\ContentHandlers\ModulesPage;
 use SmartLicenseServer\Admin\ContentHandlers\ToolsPage;
 use SmartLicenseServer\Contracts\AbstractDashboardRegistry;
@@ -79,6 +80,7 @@ final class AdminDashboardRegistry extends AbstractDashboardRegistry {
 		$core_menu = [
 			DashboardPage::class,
 			RepositoryPage::class,
+			ReviewsPage::class,
 			LicensePage::class,
 			BulkMessagePage::class,
 			AccessControlPage::class,

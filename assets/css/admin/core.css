@@ -3571,3 +3571,103 @@ textarea[data-support-report-text] {
 	display: inline-block;
 	margin: 0 2px 2px 0;
 }
+
+/* ---- The admin reviews page ---- */
+
+.smliser-reviews-overview .smliser-app-overview_head {
+    margin-bottom: 4px;
+}
+
+.smliser-reviews-table_scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.smliser-reviews-table_review {
+    min-width: 280px;
+}
+
+.smliser-reviews-table_author {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+}
+
+.smliser-reviews-table_author .smliser-app-overview_review-stars {
+    margin: 0;
+}
+
+.smliser-reviews-table_date {
+    display: block;
+    margin-top: 4px;
+    color: var( --dashboard-text-muted );
+    font-size: var( --dashboard-font-size-sm );
+}
+
+.smliser-reviews-table_app {
+    min-width: 160px;
+}
+
+.smliser-reviews-table_app a {
+    color: var( --dashboard-accent );
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.smliser-reviews-table_app a:hover {
+    text-decoration: underline;
+}
+
+.smliser-reviews-table .smliser-pill {
+    margin-left: 0;
+    white-space: nowrap;
+}
+
+.smliser-reviews-table tbody tr:hover {
+    background: var( --dashboard-hover-bg );
+}
+
+.smliser-reviews-table .smliser-app-overview_review-actions {
+    width: 1%;
+    text-align: right;
+}
+
+.smliser-reviews-table_pages {
+    margin-top: 12px;
+}
+
+@media ( max-width: 782px ) {
+    .smliser-reviews-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect( 0 0 0 0 );
+    }
+
+    .smliser-reviews-table,
+    .smliser-reviews-table tbody,
+    .smliser-reviews-table tr,
+    .smliser-reviews-table td {
+        display: block;
+        width: auto;
+    }
+
+    .smliser-reviews-table tbody tr {
+        padding: 12px 16px;
+        border-top: 1px solid var( --dashboard-border );
+    }
+
+    .smliser-reviews-table td,
+    .smliser-reviews-table td:nth-child( 3 ) {
+        display: block;
+        padding: 4px 0;
+    }
+
+    .smliser-reviews-table .smliser-app-overview_review-actions {
+        width: auto;
+        text-align: left;
+        white-space: normal;
+    }
+}

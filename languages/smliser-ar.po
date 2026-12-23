@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-21 20:18+0000\n"
+"POT-Creation-Date: 2026-12-23 09:09+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: العربية\n"
 "Language: ar\n"
@@ -557,7 +557,7 @@ msgstr "%d من %d مهام مجدولة متأخرة بأكثر من %d دقي�
 msgid "%d of unlimited"
 msgstr "%d من غير محدود"
 
-#: templates/admin/contents/repository/view.php:334 themes/default/templates/pages/client/app.php:162 themes/default/templates/pages/repository/app.php:189
+#: templates/admin/contents/repository/view.php:334 templates/admin/contents/reviews/index.php:219 themes/default/templates/pages/client/app.php:162 themes/default/templates/pages/repository/app.php:189
 #, php-format
 msgid "%d out of 5"
 msgstr "%d من 5"
@@ -1150,6 +1150,18 @@ msgstr[3] "%s مالكي موارد يشيرون إلى مستخدمين أو م
 msgstr[4] "%s مالكًا للموارد يشيرون إلى مستخدمين أو مؤسسات محذوفة."
 msgstr[5] "%s مالك موارد يشيرون إلى مستخدمين أو مؤسسات محذوفة."
 
+#. translators: %s: number of reviews.
+#: templates/admin/contents/reviews/index.php:102
+#, php-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] "%s مراجعة"
+msgstr[1] "%s مراجعة"
+msgstr[2] "%s مراجعتان"
+msgstr[3] "%s مراجعات"
+msgstr[4] "%s مراجعة"
+msgstr[5] "%s مراجعة"
+
 #. translators: %s: number of reviews waiting for approval.
 #: templates/admin/contents/repository/view.php:275
 #, php-format
@@ -1681,7 +1693,7 @@ msgstr "لا يمكن التحقق من ترخيص معلّق أو معطّل و
 msgid "A trashed %s already has the slug \"%s\"; purge it first."
 msgstr "يوجد %s في سلة المهملات يستخدم بالفعل المعرّف «%s»؛ احذفه نهائيًا أولًا."
 
-#: src/HostedApps/Reviews/AppReviewService.php:153
+#: src/HostedApps/Reviews/AppReviewService.php:164
 msgid "A user"
 msgstr "مستخدم"
 
@@ -1947,7 +1959,7 @@ msgid "Action completed!"
 msgstr "تم الإجراء!"
 
 #: templates/admin/contents/accounts/index.php:175 templates/admin/contents/accounts/index.php:239 templates/admin/contents/accounts/principals.php:238 templates/admin/contents/license/view.php:357
-#: templates/admin/contents/options/email/templates.php:102 templates/admin/contents/repository/view.php:326
+#: templates/admin/contents/options/email/templates.php:102 templates/admin/contents/repository/view.php:326 templates/admin/contents/reviews/index.php:205
 msgid "Actions"
 msgstr "الإجراءات"
 
@@ -2242,7 +2254,7 @@ msgid "Algorithm"
 msgstr "الخوارزمية"
 
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:194 templates/admin/contents/accounts/principals.php:184 templates/admin/contents/license/logs.php:225 templates/admin/contents/license/purchases.php:26
-#: templates/admin/contents/options/email/templates.php:80 themes/default/templates/pages/documentation.php:22 themes/default/templates/partials/repository/toolbar.php:27
+#: templates/admin/contents/options/email/templates.php:80 templates/admin/contents/reviews/index.php:168 themes/default/templates/pages/documentation.php:22 themes/default/templates/partials/repository/toolbar.php:27
 msgid "All"
 msgstr "الكل"
 
@@ -2268,6 +2280,10 @@ msgstr "الكل نشط"
 #: src/Email/Templates/Accounts/MfaResetEmail.php:64
 msgid "All active login sessions have been terminated across all your devices."
 msgstr "تم إنهاء جميع جلسات تسجيل الدخول النشطة على جميع أجهزتك."
+
+#: templates/admin/contents/reviews/index.php:143
+msgid "All app types"
+msgstr "جميع أنواع التطبيقات"
 
 #: themes/default/templates/pages/client/app-licenses.php:35 themes/default/templates/pages/client/licenses.php:54
 msgid "All apps"
@@ -2308,6 +2324,10 @@ msgstr "جميع الرسائل"
 #: src/Environments/Application/Health/SystemHealth.php:493 templates/admin/contents/system/updates.php:96
 msgid "All releases"
 msgstr "جميع الإصدارات"
+
+#: src/Admin/ContentHandlers/ReviewsPage.php:91 src/Admin/ContentHandlers/ReviewsPage.php:115
+msgid "All reviews"
+msgstr "جميع المراجعات"
 
 #: src/Environments/Application/Health/SystemHealth.php:1051
 msgid "All scheduled tasks last ran without error."
@@ -2579,8 +2599,8 @@ msgstr "يجري تحديث آخر. حاول مرة أخرى بعد انتهائ
 msgid "Any database"
 msgstr "أي قاعدة بيانات"
 
-#: themes/default/templates/pages/client/app-license.php:53 themes/default/templates/pages/client/app-licenses.php:33 themes/default/templates/pages/client/app-licenses.php:83 themes/default/templates/pages/client/app-licenses.php:115
-#: themes/default/templates/pages/client/licenses.php:52
+#: templates/admin/contents/reviews/index.php:202 themes/default/templates/pages/client/app-license.php:53 themes/default/templates/pages/client/app-licenses.php:33 themes/default/templates/pages/client/app-licenses.php:83
+#: themes/default/templates/pages/client/app-licenses.php:115 themes/default/templates/pages/client/licenses.php:52
 msgid "App"
 msgstr "التطبيق"
 
@@ -2677,6 +2697,10 @@ msgstr "تحقيق الدخل من التطبيق"
 msgid "App no longer available"
 msgstr "التطبيق لم يعد متاحًا"
 
+#: templates/admin/contents/reviews/index.php:236
+msgid "App no longer exists"
+msgstr "التطبيق لم يعد موجودًا"
+
 #: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:140 src/ClientDashboard/ContentHandlers/AppsPage.php:326
 msgid "App not found"
 msgstr "لم يتم العثور على التطبيق"
@@ -2697,6 +2721,10 @@ msgstr "معرّف التطبيق مطلوب لرفع حزمة."
 #: src/ClientDashboard/ContentHandlers/TransfersPage.php:62
 msgid "App transfers"
 msgstr "نقل التطبيقات"
+
+#: templates/admin/contents/reviews/index.php:141
+msgid "App type"
+msgstr "نوع التطبيق"
 
 #: themes/default/templates/partials/repository/toolbar.php:26
 msgid "App types"
@@ -2748,7 +2776,8 @@ msgid "Application name is required."
 msgstr "اسم التطبيق مطلوب."
 
 #: templates/admin/contents/accounts/principals.php:177 templates/admin/contents/broadcasts/index.php:39 templates/admin/contents/license/index.php:74 templates/admin/contents/license/index.php:94
-#: templates/admin/contents/license/logs.php:218 templates/admin/contents/repository/index.php:118 templates/admin/contents/repository/index.php:165 assets/js/admin/maintenance.js:49
+#: templates/admin/contents/license/logs.php:218 templates/admin/contents/repository/index.php:118 templates/admin/contents/repository/index.php:165 templates/admin/contents/reviews/index.php:162
+#: assets/js/admin/maintenance.js:49
 msgid "Apply"
 msgstr "تطبيق"
 
@@ -2760,9 +2789,13 @@ msgstr "تطبيق التحديث"
 msgid "Apply these settings? Earlier bypass links stop working; this browser keeps access."
 msgstr "تطبيق هذه الإعدادات؟ ستتوقف روابط التجاوز السابقة عن العمل؛ ويحتفظ هذا المتصفح بالوصول."
 
-#: templates/admin/contents/repository/view.php:365
+#: templates/admin/contents/repository/view.php:365 templates/admin/contents/reviews/index.php:255
 msgid "Approve"
 msgstr "موافقة"
+
+#: templates/admin/contents/reviews/index.php:114
+msgid "Approve, reject or delete reviews from every app."
+msgstr "وافق على مراجعات جميع التطبيقات أو ارفضها أو احذفها."
 
 #: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:150 src/ClientDashboard/ContentHandlers/AppsPage.php:109 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:30
 #: templates/admin/contents/broadcasts/index.php:54 templates/admin/contents/broadcasts/search.php:41 templates/admin/contents/options/email/templates.php:61
@@ -3048,6 +3081,10 @@ msgstr "رابط الملف الشخصي للمؤلف"
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:380 themes/default/templates/pages/client/app-new.php:48
 msgid "Author profile URL"
 msgstr "رابط الملف الشخصي للمؤلف"
+
+#: templates/admin/contents/reviews/index.php:137
+msgid "Author, title or review text"
+msgstr "المؤلف أو العنوان أو نص المراجعة"
 
 #: templates/admin/contents/license/index.php:88
 msgid "Auto Calc"
@@ -3807,7 +3844,7 @@ msgstr "اختر كلمة مرور جديدة مختلفة عن كلمة مرو�
 msgid "Choose a persistent cache after installation, so tokens and brute-force counters persist between requests. Available on this server: %s."
 msgstr "اختر تخزينًا مؤقتًا دائمًا بعد التثبيت، حتى تبقى الرموز وعدادات محاولات الاختراق بين الطلبات. المتاح على هذا الخادم: %s."
 
-#: src/HostedApps/Reviews/AppReviewService.php:144
+#: src/HostedApps/Reviews/AppReviewService.php:155
 msgid "Choose a rating between 1 and 5 stars."
 msgstr "اختر تقييمًا بين 1 و5 نجوم."
 
@@ -3945,7 +3982,8 @@ msgid "Clear date"
 msgstr "مسح التاريخ"
 
 #: templates/admin/contents/accounts/principals.php:144 templates/admin/contents/accounts/principals.php:215 templates/admin/contents/license/index.php:53 templates/admin/contents/license/logs.php:153
-#: templates/admin/contents/license/logs.php:249 templates/admin/contents/license/purchases.php:38 templates/admin/contents/repository/index.php:87 themes/default/templates/pages/client/licenses.php:63
+#: templates/admin/contents/license/logs.php:249 templates/admin/contents/license/purchases.php:38 templates/admin/contents/repository/index.php:87 templates/admin/contents/reviews/index.php:125
+#: templates/admin/contents/reviews/index.php:191 themes/default/templates/pages/client/licenses.php:63
 msgid "Clear filters"
 msgstr "مسح عوامل التصفية"
 
@@ -4001,7 +4039,7 @@ msgstr "وصول العملاء في آخر 30 يومًا"
 msgid "Client Accesses This Week"
 msgstr "وصول العملاء هذا الأسبوع"
 
-#: src/Admin/AdminDashboardRegistry.php:101
+#: src/Admin/AdminDashboardRegistry.php:103
 msgid "Client Dashboard"
 msgstr "لوحة تحكم العميل"
 
@@ -4857,7 +4895,7 @@ msgstr "خطأ في قاعدة البيانات"
 msgid "Database Index"
 msgstr "فهرس قاعدة البيانات"
 
-#: src/HostedApps/AbstractHostedApp.php:1162
+#: src/HostedApps/AbstractHostedApp.php:1173
 msgid "Database execution failure dropping application metadata rows."
 msgstr "فشل تنفيذ في قاعدة البيانات أثناء حذف صفوف البيانات الوصفية للتطبيق."
 
@@ -4877,7 +4915,7 @@ msgstr "فشل تنفيذ في قاعدة البيانات أثناء حذف س�
 msgid "Database execution failure dropping pricing tiers."
 msgstr "فشل تنفيذ في قاعدة البيانات أثناء حذف فئات التسعير."
 
-#: src/HostedApps/AbstractHostedApp.php:1170
+#: src/HostedApps/AbstractHostedApp.php:1181
 msgid "Database execution failure dropping primary application entry."
 msgstr "فشل تنفيذ في قاعدة البيانات أثناء حذف الإدخال الرئيسي للتطبيق."
 
@@ -5082,10 +5120,10 @@ msgstr "يحدد ما إذا كان هذا المستودع يعمل في وضع
 
 #: templates/admin/contents/accounts/access-control-form.php:221 templates/admin/contents/broadcasts/index.php:37 templates/admin/contents/license/index.php:92 templates/admin/contents/license/purchase.php:264
 #: templates/admin/contents/license/purchase.php:268 templates/admin/contents/license/purchases.php:66 templates/admin/contents/repository/monetization.php:226 templates/admin/contents/repository/uploader.php:102
-#: templates/admin/contents/repository/view.php:377 templates/admin/contents/repository/view.php:379 themes/default/templates/pages/client/app-license.php:204 themes/default/templates/pages/client/app-monetization.php:184
-#: themes/default/templates/pages/client/app.php:301 themes/default/templates/pages/client/app.php:304 themes/default/templates/pages/client/app.php:358 themes/default/templates/pages/client/app.php:361
-#: themes/default/templates/pages/client/organization.php:180 assets/js/admin/apps-uploader.js:1232 assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744
-#: assets/js/admin/repository-browser.js:954
+#: templates/admin/contents/repository/view.php:377 templates/admin/contents/repository/view.php:379 templates/admin/contents/reviews/index.php:267 templates/admin/contents/reviews/index.php:269
+#: themes/default/templates/pages/client/app-license.php:204 themes/default/templates/pages/client/app-monetization.php:184 themes/default/templates/pages/client/app.php:301 themes/default/templates/pages/client/app.php:304
+#: themes/default/templates/pages/client/app.php:358 themes/default/templates/pages/client/app.php:361 themes/default/templates/pages/client/organization.php:180 assets/js/admin/apps-uploader.js:1232
+#: assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
 msgid "Delete"
 msgstr "حذف"
 
@@ -5241,7 +5279,7 @@ msgstr "حذف هذا العنصر؟"
 msgid "Delete this license and its activity? This cannot be undone."
 msgstr "حذف هذا الترخيص ونشاطه؟ لا يمكن التراجع عن ذلك."
 
-#: templates/admin/contents/repository/view.php:377 themes/default/templates/pages/client/app.php:216
+#: templates/admin/contents/repository/view.php:377 templates/admin/contents/reviews/index.php:267 themes/default/templates/pages/client/app.php:216
 msgid "Delete this review for good?"
 msgstr "هل تريد حذف هذه المراجعة نهائيًا؟"
 
@@ -6702,7 +6740,7 @@ msgstr "التصفية حسب الحدث"
 msgid "Filter by group"
 msgstr "تصفية حسب المجموعة"
 
-#: templates/admin/contents/accounts/principals.php:181 templates/admin/contents/repository/index.php:120 themes/default/templates/pages/client/apps.php:34
+#: templates/admin/contents/accounts/principals.php:181 templates/admin/contents/repository/index.php:120 templates/admin/contents/reviews/index.php:166 themes/default/templates/pages/client/apps.php:34
 msgid "Filter by status"
 msgstr "التصفية حسب الحالة"
 
@@ -6711,7 +6749,7 @@ msgid "Filter by type"
 msgstr "التصفية حسب النوع"
 
 #: templates/admin/contents/accounts/principals.php:141 templates/admin/contents/license/index.php:51 templates/admin/contents/license/logs.php:150 templates/admin/contents/license/purchases.php:36
-#: templates/admin/contents/repository/index.php:84
+#: templates/admin/contents/repository/index.php:84 templates/admin/contents/reviews/index.php:122
 msgid "Filters"
 msgstr "عوامل التصفية"
 
@@ -7206,7 +7244,7 @@ msgstr "الإصابات"
 msgid "Hold new and changed reviews until an administrator approves them. Only approved reviews are shown publicly and counted in an app's rating."
 msgstr "إبقاء المراجعات الجديدة والمعدّلة بانتظار موافقة المسؤول. تُعرض المراجعات الموافق عليها فقط علنًا وتُحتسب في تقييم التطبيق."
 
-#: src/Admin/AdminDashboardRegistry.php:112 src/ClientDashboard/ClientDashboardRegistry.php:96 src/Sitemap/SitemapPage.php:67 themes/default/templates/pages/errors/404.php:19
+#: src/Admin/AdminDashboardRegistry.php:114 src/ClientDashboard/ClientDashboardRegistry.php:96 src/Sitemap/SitemapPage.php:67 themes/default/templates/pages/errors/404.php:19
 #: themes/default/templates/pages/errors/405.php:20
 msgid "Home"
 msgstr "الرئيسية"
@@ -8754,7 +8792,7 @@ msgstr "إدخالات السجل خلال آخر 30 يومًا"
 msgid "Login"
 msgstr "تسجيل الدخول"
 
-#: src/Admin/AdminDashboardRegistry.php:123
+#: src/Admin/AdminDashboardRegistry.php:125
 msgid "Logout"
 msgstr "تسجيل الخروج"
 
@@ -9513,7 +9551,7 @@ msgstr "لا"
 msgid "No %s are hosted here yet."
 msgstr "لا توجد %s مستضافة هنا بعد."
 
-#: src/HostedApps/AbstractHostedApp.php:1047
+#: src/HostedApps/AbstractHostedApp.php:1058
 #, php-format
 msgid "No %s file provided for upload."
 msgstr "لم يتم تقديم ملف %s للرفع."
@@ -9870,7 +9908,7 @@ msgstr "لا توجد مهمة مسجلة في قائمة الانتظار."
 msgid "No release signing keys are configured, so no package can be verified."
 msgstr "لم يتم إعداد مفاتيح توقيع للإصدارات، لذا لا يمكن التحقق من أي حزمة."
 
-#: src/HostedApps/AbstractHostedApp.php:1022 src/HostedApps/HostedApplicationService.php:653
+#: src/HostedApps/AbstractHostedApp.php:1033 src/HostedApps/HostedApplicationService.php:653
 #, php-format
 msgid "No repository is registered for the app type \"%s\"."
 msgstr "لا يوجد مستودع مسجل لنوع التطبيق «%s»."
@@ -9887,11 +9925,15 @@ msgstr "لا يوجد مالكو موارد بعد."
 msgid "No results found"
 msgstr "لم يتم العثور على نتائج"
 
+#: templates/admin/contents/reviews/index.php:190
+msgid "No reviews match these filters."
+msgstr "لا توجد مراجعات تطابق عوامل التصفية هذه."
+
 #: themes/default/templates/pages/repository/app.php:163
 msgid "No reviews yet"
 msgstr "لا توجد مراجعات بعد"
 
-#: templates/admin/contents/repository/view.php:319
+#: templates/admin/contents/repository/view.php:319 templates/admin/contents/reviews/index.php:193
 msgid "No reviews yet."
 msgstr "لا توجد مراجعات بعد."
 
@@ -9958,7 +10000,7 @@ msgstr "لم يفعّل أي موقع هذا الترخيص."
 msgid "No site slots left"
 msgstr "لم تتبق أماكن للمواقع"
 
-#: src/HostedApps/AbstractHostedApp.php:1058
+#: src/HostedApps/AbstractHostedApp.php:1069
 #, php-format
 msgid "No slug was acquired after uploading this %s."
 msgstr "لم يتم الحصول على معرّف بعد رفع %s هذا."
@@ -10413,7 +10455,7 @@ msgstr "لا يمكن رفض إلا عملية شراء مفتوحة."
 msgid "Only show license #%d"
 msgstr "عرض الترخيص #%d فقط"
 
-#: src/HostedApps/Reviews/AppReviewService.php:157
+#: src/HostedApps/Reviews/AppReviewService.php:168
 msgid "Only signed-in users can review this app."
 msgstr "يمكن للمستخدمين المسجّلين فقط مراجعة هذا التطبيق."
 
@@ -10677,7 +10719,7 @@ msgstr "نوع المالك"
 msgid "Owner missing"
 msgstr "المالك مفقود"
 
-#: templates/admin/contents/repository/view.php:351
+#: templates/admin/contents/repository/view.php:351 templates/admin/contents/reviews/index.php:229
 msgid "Owner reply:"
 msgstr "رد المالك:"
 
@@ -11135,6 +11177,7 @@ msgid "People, organizations and the service accounts that use the REST API."
 msgstr "الأشخاص والمؤسسات وحسابات الخدمة التي تستخدم REST API."
 
 #: templates/admin/contents/accounts/principals.php:169 templates/admin/contents/license/index.php:67 templates/admin/contents/license/logs.php:209 templates/admin/contents/repository/index.php:111
+#: templates/admin/contents/reviews/index.php:153
 msgid "Per page"
 msgstr "لكل صفحة"
 
@@ -11190,7 +11233,7 @@ msgstr "يرجى إدخال رابط صالح."
 msgid "Please enter a valid artifact filename."
 msgstr "يرجى إدخال اسم ملف حزمة صالح."
 
-#: src/HostedApps/Reviews/AppReviewService.php:169
+#: src/HostedApps/Reviews/AppReviewService.php:180
 msgid "Please enter a valid email address."
 msgstr "يرجى إدخال عنوان بريد إلكتروني صالح."
 
@@ -11198,7 +11241,7 @@ msgstr "يرجى إدخال عنوان بريد إلكتروني صالح."
 msgid "Please enter a value:"
 msgstr "يرجى إدخال قيمة:"
 
-#: src/HostedApps/Reviews/AppReviewService.php:163
+#: src/HostedApps/Reviews/AppReviewService.php:174
 msgid "Please enter your name."
 msgstr "يرجى إدخال اسمك."
 
@@ -11944,7 +11987,7 @@ msgstr "أعد تثبيت مجلد القالب هذا أو أزله."
 msgid "Reinstall version %s to repair its files? The site will be unavailable for the few seconds it takes."
 msgstr "إعادة تثبيت الإصدار %s لإصلاح ملفاته؟ سيكون الموقع غير متاح لبضع ثوانٍ."
 
-#: templates/admin/contents/license/purchase.php:207 templates/admin/contents/repository/view.php:372
+#: templates/admin/contents/license/purchase.php:207 templates/admin/contents/repository/view.php:372 templates/admin/contents/reviews/index.php:262
 msgid "Reject"
 msgstr "رفض"
 
@@ -12462,7 +12505,7 @@ msgstr "العودة إلى تسجيل الدخول"
 msgid "Reusing %s, verified by the dry run of %s (downloaded from %s)."
 msgstr "إعادة استخدام %s، الذي تحقق منه التشغيل التجريبي لـ %s (تم تنزيله من %s)."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:192 templates/admin/contents/repository/view.php:324
+#: src/Admin/ContentHandlers/AccessControlPage.php:192 templates/admin/contents/repository/view.php:324 templates/admin/contents/reviews/index.php:201
 msgid "Review"
 msgstr "مراجعة"
 
@@ -12496,7 +12539,8 @@ msgstr "راجع نقل %s: لا ينتقل إلا إذا قبلت."
 msgid "Reviewed"
 msgstr "تمت المراجعة"
 
-#: src/Analytics/AppStatsSummary.php:239 themes/default/templates/pages/repository/app.php:219
+#: src/Admin/ContentHandlers/ReviewsPage.php:86 src/Admin/ContentHandlers/ReviewsPage.php:114 src/Analytics/AppStatsSummary.php:239 templates/admin/contents/reviews/index.php:111
+#: templates/admin/contents/reviews/index.php:183 themes/default/templates/pages/repository/app.php:219
 msgid "Reviews"
 msgstr "المراجعات"
 
@@ -13015,7 +13059,8 @@ msgid "Screenshots"
 msgstr "لقطات الشاشة"
 
 #: templates/admin/contents/accounts/principals.php:154 templates/admin/contents/broadcasts/search.php:31 templates/admin/contents/license/index.php:63 templates/admin/contents/license/logs.php:168
-#: templates/admin/contents/modules/marketplace.php:53 templates/admin/contents/repository/index.php:99 themes/default/templates/pages/client/app-licenses.php:51 themes/default/templates/partials/repository/toolbar.php:23
+#: templates/admin/contents/modules/marketplace.php:53 templates/admin/contents/repository/index.php:99 templates/admin/contents/reviews/index.php:136 themes/default/templates/pages/client/app-licenses.php:51
+#: themes/default/templates/partials/repository/toolbar.php:23
 msgid "Search"
 msgstr "بحث"
 
@@ -14115,9 +14160,9 @@ msgstr "الحالة"
 #: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:477 src/Admin/ContentHandlers/RepositoryPage.php:638 templates/admin/contents/accounts/index.php:237
 #: templates/admin/contents/accounts/index.php:255 templates/admin/contents/accounts/principals.php:158 templates/admin/contents/accounts/principals.php:234 templates/admin/contents/accounts/principals.php:296
 #: templates/admin/contents/license/index.php:109 templates/admin/contents/license/purchases.php:84 templates/admin/contents/license/view.php:506 templates/admin/contents/options/email/templates.php:101
-#: templates/admin/contents/repository/index.php:103 templates/admin/contents/repository/index.php:182 templates/admin/contents/repository/view.php:325 templates/admin/contents/system/queues.php:151
-#: themes/default/templates/pages/checkout.php:87 themes/default/templates/pages/client/app-license.php:178 themes/default/templates/pages/client/app-licenses.php:42 themes/default/templates/pages/client/app.php:469
-#: themes/default/templates/pages/client/app.php:495 themes/default/templates/pages/client/licenses.php:42 themes/default/templates/pages/client/organizations.php:76
+#: templates/admin/contents/repository/index.php:103 templates/admin/contents/repository/index.php:182 templates/admin/contents/repository/view.php:325 templates/admin/contents/reviews/index.php:203
+#: templates/admin/contents/system/queues.php:151 themes/default/templates/pages/checkout.php:87 themes/default/templates/pages/client/app-license.php:178 themes/default/templates/pages/client/app-licenses.php:42
+#: themes/default/templates/pages/client/app.php:469 themes/default/templates/pages/client/app.php:495 themes/default/templates/pages/client/licenses.php:42 themes/default/templates/pages/client/organizations.php:76
 msgid "Status"
 msgstr "الحالة"
 
@@ -15183,7 +15228,7 @@ msgstr "اسم التطبيق. مطلوب عند رفع تطبيق جديد."
 msgid "The application package (.zip) is required."
 msgstr "حزمة التطبيق (.zip) مطلوبة."
 
-#: src/HostedApps/AbstractHostedApp.php:1150
+#: src/HostedApps/AbstractHostedApp.php:1161
 msgid "The application record is locked or has already been removed."
 msgstr "سجل التطبيق مقفل أو أزيل بالفعل."
 
@@ -16488,7 +16533,7 @@ msgstr "الحزمة هي الإصدار %s، وهو أقدم من المثبت 
 msgid "The package of %s \"%s\" could not be renamed to \"%s.zip\"."
 msgstr "تعذرت إعادة تسمية حزمة %s «%s» إلى «%s.zip»."
 
-#: src/HostedApps/AbstractHostedApp.php:1499
+#: src/HostedApps/AbstractHostedApp.php:1510
 #, php-format
 msgid "The package of this %s is not stored on this server."
 msgstr "حزمة هذا الـ %s غير مخزّنة على هذا الخادم."
@@ -16983,23 +17028,23 @@ msgstr "مالك الموارد غير موجود."
 msgid "The resource owner for this service account was not found."
 msgstr "لم يتم العثور على مالك الموارد لحساب الخدمة هذا."
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:93 src/ClientDashboard/ActionHandlers/ReviewActions.php:109
+#: src/Admin/ActionHandlers/ReviewModeration.php:98 src/ClientDashboard/ActionHandlers/ReviewActions.php:109
 msgid "The review could not be deleted. Please try again."
 msgstr "تعذّر حذف المراجعة. يرجى المحاولة مرة أخرى."
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:133
+#: src/Admin/ActionHandlers/ReviewModeration.php:138
 msgid "The review could not be updated. Please try again."
 msgstr "تعذّر تحديث المراجعة. يرجى المحاولة مرة أخرى."
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:60
+#: src/Admin/ActionHandlers/ReviewModeration.php:65
 msgid "The review is approved and published."
 msgstr "تمت الموافقة على المراجعة ونشرها."
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:98 src/ClientDashboard/ActionHandlers/ReviewActions.php:112
+#: src/Admin/ActionHandlers/ReviewModeration.php:103 src/ClientDashboard/ActionHandlers/ReviewActions.php:112
 msgid "The review is deleted."
 msgstr "تم حذف المراجعة."
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:70
+#: src/Admin/ActionHandlers/ReviewModeration.php:75
 msgid "The review is rejected."
 msgstr "تم رفض المراجعة."
 
@@ -17198,7 +17243,7 @@ msgstr "المواقع المفعّل عليها هذا الترخيص. لتحر
 msgid "The slug \"%s\" belongs to a %s in the trash. Restore or permanently delete it, or change the %s name and try again."
 msgstr "المعرّف «%s» يخص %s في سلة المهملات. استعده أو احذفه نهائيًا، أو غيّر اسم %s وحاول مجددًا."
 
-#: src/HostedApps/AbstractHostedApp.php:1087
+#: src/HostedApps/AbstractHostedApp.php:1098
 #, php-format
 msgid "The slug \"%s\" cannot be used to store this %s."
 msgstr "لا يمكن استخدام المعرّف «%s» لتخزين هذا الـ %s."
@@ -17728,7 +17773,7 @@ msgstr "يتلقون بريدًا يحتوي على رابط للانضمام، 
 msgid "They must already have an account or organization here."
 msgstr "يجب أن يكون لديهم حساب أو مؤسسة هنا بالفعل."
 
-#: src/HostedApps/AbstractHostedApp.php:1489
+#: src/HostedApps/AbstractHostedApp.php:1500
 #, php-format
 msgid "This %s has no package."
 msgstr "لا يحتوي هذا الـ %s على حزمة."
@@ -18177,7 +18222,7 @@ msgstr "لم يأتِ هذا الطلب من هذا الموقع."
 msgid "This resource does not exist."
 msgstr "هذا المورد غير موجود."
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:188 src/ClientDashboard/ActionHandlers/ReviewActions.php:151
+#: src/Admin/ActionHandlers/ReviewModeration.php:216 src/ClientDashboard/ActionHandlers/ReviewActions.php:151
 msgid "This review does not exist."
 msgstr "هذه المراجعة غير موجودة."
 
@@ -20282,7 +20327,7 @@ msgstr "لقد ألغيت اشتراكك."
 msgid "You have exceeded the maximum allowed requests in this time window."
 msgstr "لقد تجاوزت الحد الأقصى من الطلبات المسموح بها في هذه الفترة الزمنية."
 
-#: src/HostedApps/Reviews/AppReviewService.php:680
+#: src/HostedApps/Reviews/AppReviewService.php:896
 msgid "You have submitted too many reviews. Please try again later."
 msgstr "لقد أرسلت مراجعات كثيرة جدًا. يرجى المحاولة لاحقًا."
 
@@ -20762,7 +20807,7 @@ msgstr "تمت إزالة ردك."
 msgid "Your review"
 msgstr "مراجعتك"
 
-#: src/HostedApps/Reviews/AppReviewService.php:221 src/HostedApps/Reviews/AppReviewService.php:262
+#: src/HostedApps/Reviews/AppReviewService.php:232 src/HostedApps/Reviews/AppReviewService.php:273
 msgid "Your review could not be saved. Please try again."
 msgstr "تعذّر حفظ مراجعتك. يرجى المحاولة مرة أخرى."
 

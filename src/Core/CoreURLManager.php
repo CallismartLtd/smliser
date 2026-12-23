@@ -125,6 +125,16 @@ class CoreURLManager implements URLManagerInterface {
 	}
 
 	/**
+	 * Admin reviews page URL.
+	 *
+	 * @param string $tab   Optional submenu tab to append.
+	 * @param array  $query Optional query params.
+	 */
+	public function admin_reviews_page_url( string $tab = '', array $query = [] ) : URL {
+		return $this->admin_url( 'reviews', $tab, $query );
+	}
+
+	/**
 	 * Admin settings page URL.
 	 * 
 	 * @param string $tab Optional submenu tab to append.

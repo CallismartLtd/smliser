@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-21 20:18+0000\n"
+"POT-Creation-Date: 2026-12-23 09:09+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: 中文（中国）\n"
 "Language: zh_CN\n"
@@ -512,7 +512,7 @@ msgstr "%d / %d 个计划任务已逾期超过 %d 分钟：%s。"
 msgid "%d of unlimited"
 msgstr "%d / 不限"
 
-#: templates/admin/contents/repository/view.php:334 themes/default/templates/pages/client/app.php:162 themes/default/templates/pages/repository/app.php:189
+#: templates/admin/contents/repository/view.php:334 templates/admin/contents/reviews/index.php:219 themes/default/templates/pages/client/app.php:162 themes/default/templates/pages/repository/app.php:189
 #, php-format
 msgid "%d out of 5"
 msgstr "%d / 5"
@@ -1035,6 +1035,13 @@ msgid "%s resource owner points to a deleted user or organization."
 msgid_plural "%s resource owners point to deleted users or organizations."
 msgstr[0] "%s 个资源所有者指向已删除的用户或组织。"
 
+#. translators: %s: number of reviews.
+#: templates/admin/contents/reviews/index.php:102
+#, php-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] "%s 条评价"
+
 #. translators: %s: number of reviews waiting for approval.
 #: templates/admin/contents/repository/view.php:275
 #, php-format
@@ -1521,7 +1528,7 @@ msgstr "已暂停或已停用的许可证无法验证，也无法用于下载应
 msgid "A trashed %s already has the slug \"%s\"; purge it first."
 msgstr "回收站中已有一个 %s 使用别名“%s”；请先将其彻底清除。"
 
-#: src/HostedApps/Reviews/AppReviewService.php:153
+#: src/HostedApps/Reviews/AppReviewService.php:164
 msgid "A user"
 msgstr "一位用户"
 
@@ -1787,7 +1794,7 @@ msgid "Action completed!"
 msgstr "操作已完成！"
 
 #: templates/admin/contents/accounts/index.php:175 templates/admin/contents/accounts/index.php:239 templates/admin/contents/accounts/principals.php:238 templates/admin/contents/license/view.php:357
-#: templates/admin/contents/options/email/templates.php:102 templates/admin/contents/repository/view.php:326
+#: templates/admin/contents/options/email/templates.php:102 templates/admin/contents/repository/view.php:326 templates/admin/contents/reviews/index.php:205
 msgid "Actions"
 msgstr "操作"
 
@@ -2082,7 +2089,7 @@ msgid "Algorithm"
 msgstr "算法"
 
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:194 templates/admin/contents/accounts/principals.php:184 templates/admin/contents/license/logs.php:225 templates/admin/contents/license/purchases.php:26
-#: templates/admin/contents/options/email/templates.php:80 themes/default/templates/pages/documentation.php:22 themes/default/templates/partials/repository/toolbar.php:27
+#: templates/admin/contents/options/email/templates.php:80 templates/admin/contents/reviews/index.php:168 themes/default/templates/pages/documentation.php:22 themes/default/templates/partials/repository/toolbar.php:27
 msgid "All"
 msgstr "全部"
 
@@ -2108,6 +2115,10 @@ msgstr "全部活跃"
 #: src/Email/Templates/Accounts/MfaResetEmail.php:64
 msgid "All active login sessions have been terminated across all your devices."
 msgstr "已终止您所有设备上的全部活动登录会话。"
+
+#: templates/admin/contents/reviews/index.php:143
+msgid "All app types"
+msgstr "所有应用类型"
 
 #: themes/default/templates/pages/client/app-licenses.php:35 themes/default/templates/pages/client/licenses.php:54
 msgid "All apps"
@@ -2148,6 +2159,10 @@ msgstr "所有消息"
 #: src/Environments/Application/Health/SystemHealth.php:493 templates/admin/contents/system/updates.php:96
 msgid "All releases"
 msgstr "所有版本"
+
+#: src/Admin/ContentHandlers/ReviewsPage.php:91 src/Admin/ContentHandlers/ReviewsPage.php:115
+msgid "All reviews"
+msgstr "所有评价"
 
 #: src/Environments/Application/Health/SystemHealth.php:1051
 msgid "All scheduled tasks last ran without error."
@@ -2419,8 +2434,8 @@ msgstr "另一个更新正在运行。请在其结束后再试。"
 msgid "Any database"
 msgstr "任意数据库"
 
-#: themes/default/templates/pages/client/app-license.php:53 themes/default/templates/pages/client/app-licenses.php:33 themes/default/templates/pages/client/app-licenses.php:83 themes/default/templates/pages/client/app-licenses.php:115
-#: themes/default/templates/pages/client/licenses.php:52
+#: templates/admin/contents/reviews/index.php:202 themes/default/templates/pages/client/app-license.php:53 themes/default/templates/pages/client/app-licenses.php:33 themes/default/templates/pages/client/app-licenses.php:83
+#: themes/default/templates/pages/client/app-licenses.php:115 themes/default/templates/pages/client/licenses.php:52
 msgid "App"
 msgstr "应用"
 
@@ -2517,6 +2532,10 @@ msgstr "应用变现"
 msgid "App no longer available"
 msgstr "应用已不可用"
 
+#: templates/admin/contents/reviews/index.php:236
+msgid "App no longer exists"
+msgstr "应用已不存在"
+
 #: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:140 src/ClientDashboard/ContentHandlers/AppsPage.php:326
 msgid "App not found"
 msgstr "未找到应用"
@@ -2537,6 +2556,10 @@ msgstr "上传构件需要应用别名。"
 #: src/ClientDashboard/ContentHandlers/TransfersPage.php:62
 msgid "App transfers"
 msgstr "应用转让"
+
+#: templates/admin/contents/reviews/index.php:141
+msgid "App type"
+msgstr "应用类型"
 
 #: themes/default/templates/partials/repository/toolbar.php:26
 msgid "App types"
@@ -2588,7 +2611,8 @@ msgid "Application name is required."
 msgstr "应用名称为必填项。"
 
 #: templates/admin/contents/accounts/principals.php:177 templates/admin/contents/broadcasts/index.php:39 templates/admin/contents/license/index.php:74 templates/admin/contents/license/index.php:94
-#: templates/admin/contents/license/logs.php:218 templates/admin/contents/repository/index.php:118 templates/admin/contents/repository/index.php:165 assets/js/admin/maintenance.js:49
+#: templates/admin/contents/license/logs.php:218 templates/admin/contents/repository/index.php:118 templates/admin/contents/repository/index.php:165 templates/admin/contents/reviews/index.php:162
+#: assets/js/admin/maintenance.js:49
 msgid "Apply"
 msgstr "应用"
 
@@ -2600,9 +2624,13 @@ msgstr "应用更新"
 msgid "Apply these settings? Earlier bypass links stop working; this browser keeps access."
 msgstr "应用这些设置？之前的绕行链接将失效；此浏览器保留访问权限。"
 
-#: templates/admin/contents/repository/view.php:365
+#: templates/admin/contents/repository/view.php:365 templates/admin/contents/reviews/index.php:255
 msgid "Approve"
 msgstr "批准"
+
+#: templates/admin/contents/reviews/index.php:114
+msgid "Approve, reject or delete reviews from every app."
+msgstr "批准、拒绝或删除所有应用的评价。"
 
 #: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:150 src/ClientDashboard/ContentHandlers/AppsPage.php:109 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:30
 #: templates/admin/contents/broadcasts/index.php:54 templates/admin/contents/broadcasts/search.php:41 templates/admin/contents/options/email/templates.php:61
@@ -2888,6 +2916,10 @@ msgstr "作者主页 URL"
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:380 themes/default/templates/pages/client/app-new.php:48
 msgid "Author profile URL"
 msgstr "作者主页 URL"
+
+#: templates/admin/contents/reviews/index.php:137
+msgid "Author, title or review text"
+msgstr "作者、标题或评价内容"
 
 #: templates/admin/contents/license/index.php:88
 msgid "Auto Calc"
@@ -3642,7 +3674,7 @@ msgstr "请选择与当前密码不同的新密码。"
 msgid "Choose a persistent cache after installation, so tokens and brute-force counters persist between requests. Available on this server: %s."
 msgstr "安装后请选择持久缓存，以便令牌和暴力破解计数器在请求之间保留。此服务器可用：%s。"
 
-#: src/HostedApps/Reviews/AppReviewService.php:144
+#: src/HostedApps/Reviews/AppReviewService.php:155
 msgid "Choose a rating between 1 and 5 stars."
 msgstr "请选择 1 到 5 星之间的评分。"
 
@@ -3780,7 +3812,8 @@ msgid "Clear date"
 msgstr "清除日期"
 
 #: templates/admin/contents/accounts/principals.php:144 templates/admin/contents/accounts/principals.php:215 templates/admin/contents/license/index.php:53 templates/admin/contents/license/logs.php:153
-#: templates/admin/contents/license/logs.php:249 templates/admin/contents/license/purchases.php:38 templates/admin/contents/repository/index.php:87 themes/default/templates/pages/client/licenses.php:63
+#: templates/admin/contents/license/logs.php:249 templates/admin/contents/license/purchases.php:38 templates/admin/contents/repository/index.php:87 templates/admin/contents/reviews/index.php:125
+#: templates/admin/contents/reviews/index.php:191 themes/default/templates/pages/client/licenses.php:63
 msgid "Clear filters"
 msgstr "清除筛选"
 
@@ -3836,7 +3869,7 @@ msgstr "过去 30 天的客户访问"
 msgid "Client Accesses This Week"
 msgstr "本周客户访问"
 
-#: src/Admin/AdminDashboardRegistry.php:101
+#: src/Admin/AdminDashboardRegistry.php:103
 msgid "Client Dashboard"
 msgstr "客户仪表板"
 
@@ -4692,7 +4725,7 @@ msgstr "数据库错误"
 msgid "Database Index"
 msgstr "数据库索引"
 
-#: src/HostedApps/AbstractHostedApp.php:1162
+#: src/HostedApps/AbstractHostedApp.php:1173
 msgid "Database execution failure dropping application metadata rows."
 msgstr "删除应用元数据行时数据库执行失败。"
 
@@ -4712,7 +4745,7 @@ msgstr "删除变现记录时数据库执行失败。"
 msgid "Database execution failure dropping pricing tiers."
 msgstr "删除定价层级时数据库执行失败。"
 
-#: src/HostedApps/AbstractHostedApp.php:1170
+#: src/HostedApps/AbstractHostedApp.php:1181
 msgid "Database execution failure dropping primary application entry."
 msgstr "删除主应用条目时数据库执行失败。"
 
@@ -4917,10 +4950,10 @@ msgstr "定义此存储库以生产、预发布还是开发模式运行。"
 
 #: templates/admin/contents/accounts/access-control-form.php:221 templates/admin/contents/broadcasts/index.php:37 templates/admin/contents/license/index.php:92 templates/admin/contents/license/purchase.php:264
 #: templates/admin/contents/license/purchase.php:268 templates/admin/contents/license/purchases.php:66 templates/admin/contents/repository/monetization.php:226 templates/admin/contents/repository/uploader.php:102
-#: templates/admin/contents/repository/view.php:377 templates/admin/contents/repository/view.php:379 themes/default/templates/pages/client/app-license.php:204 themes/default/templates/pages/client/app-monetization.php:184
-#: themes/default/templates/pages/client/app.php:301 themes/default/templates/pages/client/app.php:304 themes/default/templates/pages/client/app.php:358 themes/default/templates/pages/client/app.php:361
-#: themes/default/templates/pages/client/organization.php:180 assets/js/admin/apps-uploader.js:1232 assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744
-#: assets/js/admin/repository-browser.js:954
+#: templates/admin/contents/repository/view.php:377 templates/admin/contents/repository/view.php:379 templates/admin/contents/reviews/index.php:267 templates/admin/contents/reviews/index.php:269
+#: themes/default/templates/pages/client/app-license.php:204 themes/default/templates/pages/client/app-monetization.php:184 themes/default/templates/pages/client/app.php:301 themes/default/templates/pages/client/app.php:304
+#: themes/default/templates/pages/client/app.php:358 themes/default/templates/pages/client/app.php:361 themes/default/templates/pages/client/organization.php:180 assets/js/admin/apps-uploader.js:1232
+#: assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
 msgid "Delete"
 msgstr "删除"
 
@@ -5076,7 +5109,7 @@ msgstr "删除此项目？"
 msgid "Delete this license and its activity? This cannot be undone."
 msgstr "删除此许可证及其活动记录？此操作无法撤销。"
 
-#: templates/admin/contents/repository/view.php:377 themes/default/templates/pages/client/app.php:216
+#: templates/admin/contents/repository/view.php:377 templates/admin/contents/reviews/index.php:267 themes/default/templates/pages/client/app.php:216
 msgid "Delete this review for good?"
 msgstr "确定永久删除此评价？"
 
@@ -6517,7 +6550,7 @@ msgstr "按事件筛选"
 msgid "Filter by group"
 msgstr "按分组筛选"
 
-#: templates/admin/contents/accounts/principals.php:181 templates/admin/contents/repository/index.php:120 themes/default/templates/pages/client/apps.php:34
+#: templates/admin/contents/accounts/principals.php:181 templates/admin/contents/repository/index.php:120 templates/admin/contents/reviews/index.php:166 themes/default/templates/pages/client/apps.php:34
 msgid "Filter by status"
 msgstr "按状态筛选"
 
@@ -6526,7 +6559,7 @@ msgid "Filter by type"
 msgstr "按类型筛选"
 
 #: templates/admin/contents/accounts/principals.php:141 templates/admin/contents/license/index.php:51 templates/admin/contents/license/logs.php:150 templates/admin/contents/license/purchases.php:36
-#: templates/admin/contents/repository/index.php:84
+#: templates/admin/contents/repository/index.php:84 templates/admin/contents/reviews/index.php:122
 msgid "Filters"
 msgstr "筛选"
 
@@ -7016,7 +7049,7 @@ msgstr "命中"
 msgid "Hold new and changed reviews until an administrator approves them. Only approved reviews are shown publicly and counted in an app's rating."
 msgstr "暂存新增和修改的评价，直到管理员批准。只有已批准的评价才会公开展示并计入应用评分。"
 
-#: src/Admin/AdminDashboardRegistry.php:112 src/ClientDashboard/ClientDashboardRegistry.php:96 src/Sitemap/SitemapPage.php:67 themes/default/templates/pages/errors/404.php:19
+#: src/Admin/AdminDashboardRegistry.php:114 src/ClientDashboard/ClientDashboardRegistry.php:96 src/Sitemap/SitemapPage.php:67 themes/default/templates/pages/errors/404.php:19
 #: themes/default/templates/pages/errors/405.php:20
 msgid "Home"
 msgstr "首页"
@@ -8554,7 +8587,7 @@ msgstr "过去 30 天的日志记录"
 msgid "Login"
 msgstr "登录"
 
-#: src/Admin/AdminDashboardRegistry.php:123
+#: src/Admin/AdminDashboardRegistry.php:125
 msgid "Logout"
 msgstr "退出登录"
 
@@ -9313,7 +9346,7 @@ msgstr "否"
 msgid "No %s are hosted here yet."
 msgstr "此处尚未托管任何%s。"
 
-#: src/HostedApps/AbstractHostedApp.php:1047
+#: src/HostedApps/AbstractHostedApp.php:1058
 #, php-format
 msgid "No %s file provided for upload."
 msgstr "未提供要上传的 %s 文件。"
@@ -9670,7 +9703,7 @@ msgstr "没有已注册的排队任务。"
 msgid "No release signing keys are configured, so no package can be verified."
 msgstr "未配置发行签名密钥，因此无法验证任何软件包。"
 
-#: src/HostedApps/AbstractHostedApp.php:1022 src/HostedApps/HostedApplicationService.php:653
+#: src/HostedApps/AbstractHostedApp.php:1033 src/HostedApps/HostedApplicationService.php:653
 #, php-format
 msgid "No repository is registered for the app type \"%s\"."
 msgstr "没有为应用类型“%s”注册存储库。"
@@ -9687,11 +9720,15 @@ msgstr "还没有资源所有者。"
 msgid "No results found"
 msgstr "未找到结果"
 
+#: templates/admin/contents/reviews/index.php:190
+msgid "No reviews match these filters."
+msgstr "没有符合这些筛选条件的评价。"
+
 #: themes/default/templates/pages/repository/app.php:163
 msgid "No reviews yet"
 msgstr "尚无评价"
 
-#: templates/admin/contents/repository/view.php:319
+#: templates/admin/contents/repository/view.php:319 templates/admin/contents/reviews/index.php:193
 msgid "No reviews yet."
 msgstr "尚无评价。"
 
@@ -9758,7 +9795,7 @@ msgstr "还没有站点激活此许可证。"
 msgid "No site slots left"
 msgstr "没有剩余的站点名额"
 
-#: src/HostedApps/AbstractHostedApp.php:1058
+#: src/HostedApps/AbstractHostedApp.php:1069
 #, php-format
 msgid "No slug was acquired after uploading this %s."
 msgstr "上传此%s后未获得别名。"
@@ -10208,7 +10245,7 @@ msgstr "只能拒绝未完成的购买。"
 msgid "Only show license #%d"
 msgstr "仅显示许可证 #%d"
 
-#: src/HostedApps/Reviews/AppReviewService.php:157
+#: src/HostedApps/Reviews/AppReviewService.php:168
 msgid "Only signed-in users can review this app."
 msgstr "只有已登录用户才能评价此应用。"
 
@@ -10472,7 +10509,7 @@ msgstr "所有者类型"
 msgid "Owner missing"
 msgstr "所有者缺失"
 
-#: templates/admin/contents/repository/view.php:351
+#: templates/admin/contents/repository/view.php:351 templates/admin/contents/reviews/index.php:229
 msgid "Owner reply:"
 msgstr "作者回复："
 
@@ -10930,6 +10967,7 @@ msgid "People, organizations and the service accounts that use the REST API."
 msgstr "人员、组织以及使用 REST API 的服务账户。"
 
 #: templates/admin/contents/accounts/principals.php:169 templates/admin/contents/license/index.php:67 templates/admin/contents/license/logs.php:209 templates/admin/contents/repository/index.php:111
+#: templates/admin/contents/reviews/index.php:153
 msgid "Per page"
 msgstr "每页"
 
@@ -10985,7 +11023,7 @@ msgstr "请输入有效的 URL。"
 msgid "Please enter a valid artifact filename."
 msgstr "请输入有效的构件文件名。"
 
-#: src/HostedApps/Reviews/AppReviewService.php:169
+#: src/HostedApps/Reviews/AppReviewService.php:180
 msgid "Please enter a valid email address."
 msgstr "请输入有效的电子邮件地址。"
 
@@ -10993,7 +11031,7 @@ msgstr "请输入有效的电子邮件地址。"
 msgid "Please enter a value:"
 msgstr "请输入一个值："
 
-#: src/HostedApps/Reviews/AppReviewService.php:163
+#: src/HostedApps/Reviews/AppReviewService.php:174
 msgid "Please enter your name."
 msgstr "请输入您的名字。"
 
@@ -11739,7 +11777,7 @@ msgstr "重新安装或删除此主题文件夹。"
 msgid "Reinstall version %s to repair its files? The site will be unavailable for the few seconds it takes."
 msgstr "重新安装版本 %s 以修复其文件？在此期间站点将有几秒钟不可用。"
 
-#: templates/admin/contents/license/purchase.php:207 templates/admin/contents/repository/view.php:372
+#: templates/admin/contents/license/purchase.php:207 templates/admin/contents/repository/view.php:372 templates/admin/contents/reviews/index.php:262
 msgid "Reject"
 msgstr "拒绝"
 
@@ -12257,7 +12295,7 @@ msgstr "返回登录"
 msgid "Reusing %s, verified by the dry run of %s (downloaded from %s)."
 msgstr "正在复用 %s，已由 %s 的试运行验证（从 %s 下载）。"
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:192 templates/admin/contents/repository/view.php:324
+#: src/Admin/ContentHandlers/AccessControlPage.php:192 templates/admin/contents/repository/view.php:324 templates/admin/contents/reviews/index.php:201
 msgid "Review"
 msgstr "查看"
 
@@ -12291,7 +12329,8 @@ msgstr "查看 %s 的转让：只有您接受后才会转让。"
 msgid "Reviewed"
 msgstr "已审核"
 
-#: src/Analytics/AppStatsSummary.php:239 themes/default/templates/pages/repository/app.php:219
+#: src/Admin/ContentHandlers/ReviewsPage.php:86 src/Admin/ContentHandlers/ReviewsPage.php:114 src/Analytics/AppStatsSummary.php:239 templates/admin/contents/reviews/index.php:111
+#: templates/admin/contents/reviews/index.php:183 themes/default/templates/pages/repository/app.php:219
 msgid "Reviews"
 msgstr "评价"
 
@@ -12810,7 +12849,8 @@ msgid "Screenshots"
 msgstr "截图"
 
 #: templates/admin/contents/accounts/principals.php:154 templates/admin/contents/broadcasts/search.php:31 templates/admin/contents/license/index.php:63 templates/admin/contents/license/logs.php:168
-#: templates/admin/contents/modules/marketplace.php:53 templates/admin/contents/repository/index.php:99 themes/default/templates/pages/client/app-licenses.php:51 themes/default/templates/partials/repository/toolbar.php:23
+#: templates/admin/contents/modules/marketplace.php:53 templates/admin/contents/repository/index.php:99 templates/admin/contents/reviews/index.php:136 themes/default/templates/pages/client/app-licenses.php:51
+#: themes/default/templates/partials/repository/toolbar.php:23
 msgid "Search"
 msgstr "搜索"
 
@@ -13910,9 +13950,9 @@ msgstr "状态"
 #: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:477 src/Admin/ContentHandlers/RepositoryPage.php:638 templates/admin/contents/accounts/index.php:237
 #: templates/admin/contents/accounts/index.php:255 templates/admin/contents/accounts/principals.php:158 templates/admin/contents/accounts/principals.php:234 templates/admin/contents/accounts/principals.php:296
 #: templates/admin/contents/license/index.php:109 templates/admin/contents/license/purchases.php:84 templates/admin/contents/license/view.php:506 templates/admin/contents/options/email/templates.php:101
-#: templates/admin/contents/repository/index.php:103 templates/admin/contents/repository/index.php:182 templates/admin/contents/repository/view.php:325 templates/admin/contents/system/queues.php:151
-#: themes/default/templates/pages/checkout.php:87 themes/default/templates/pages/client/app-license.php:178 themes/default/templates/pages/client/app-licenses.php:42 themes/default/templates/pages/client/app.php:469
-#: themes/default/templates/pages/client/app.php:495 themes/default/templates/pages/client/licenses.php:42 themes/default/templates/pages/client/organizations.php:76
+#: templates/admin/contents/repository/index.php:103 templates/admin/contents/repository/index.php:182 templates/admin/contents/repository/view.php:325 templates/admin/contents/reviews/index.php:203
+#: templates/admin/contents/system/queues.php:151 themes/default/templates/pages/checkout.php:87 themes/default/templates/pages/client/app-license.php:178 themes/default/templates/pages/client/app-licenses.php:42
+#: themes/default/templates/pages/client/app.php:469 themes/default/templates/pages/client/app.php:495 themes/default/templates/pages/client/licenses.php:42 themes/default/templates/pages/client/organizations.php:76
 msgid "Status"
 msgstr "状态"
 
@@ -14978,7 +15018,7 @@ msgstr "应用名称。上传新应用时必填。"
 msgid "The application package (.zip) is required."
 msgstr "应用包（.zip）为必填项。"
 
-#: src/HostedApps/AbstractHostedApp.php:1150
+#: src/HostedApps/AbstractHostedApp.php:1161
 msgid "The application record is locked or has already been removed."
 msgstr "应用记录已被锁定或已被删除。"
 
@@ -16278,7 +16318,7 @@ msgstr "软件包版本为 %s，比已安装的 %s 旧。不支持降级。"
 msgid "The package of %s \"%s\" could not be renamed to \"%s.zip\"."
 msgstr "无法将%s“%s”的软件包重命名为“%s.zip”。"
 
-#: src/HostedApps/AbstractHostedApp.php:1499
+#: src/HostedApps/AbstractHostedApp.php:1510
 #, php-format
 msgid "The package of this %s is not stored on this server."
 msgstr "此%s的软件包未存储在此服务器上。"
@@ -16773,23 +16813,23 @@ msgstr "资源所有者不存在。"
 msgid "The resource owner for this service account was not found."
 msgstr "找不到此服务账户的资源所有者。"
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:93 src/ClientDashboard/ActionHandlers/ReviewActions.php:109
+#: src/Admin/ActionHandlers/ReviewModeration.php:98 src/ClientDashboard/ActionHandlers/ReviewActions.php:109
 msgid "The review could not be deleted. Please try again."
 msgstr "无法删除评价。请重试。"
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:133
+#: src/Admin/ActionHandlers/ReviewModeration.php:138
 msgid "The review could not be updated. Please try again."
 msgstr "无法更新评价。请重试。"
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:60
+#: src/Admin/ActionHandlers/ReviewModeration.php:65
 msgid "The review is approved and published."
 msgstr "评价已批准并发布。"
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:98 src/ClientDashboard/ActionHandlers/ReviewActions.php:112
+#: src/Admin/ActionHandlers/ReviewModeration.php:103 src/ClientDashboard/ActionHandlers/ReviewActions.php:112
 msgid "The review is deleted."
 msgstr "评价已删除。"
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:70
+#: src/Admin/ActionHandlers/ReviewModeration.php:75
 msgid "The review is rejected."
 msgstr "评价已被拒绝。"
 
@@ -16988,7 +17028,7 @@ msgstr "此许可证已激活的站点。如需释放站点，请联系应用所
 msgid "The slug \"%s\" belongs to a %s in the trash. Restore or permanently delete it, or change the %s name and try again."
 msgstr "slug“%s”属于回收站中的某个%s。请恢复或永久删除它，或者更改%s名称后重试。"
 
-#: src/HostedApps/AbstractHostedApp.php:1087
+#: src/HostedApps/AbstractHostedApp.php:1098
 #, php-format
 msgid "The slug \"%s\" cannot be used to store this %s."
 msgstr "slug“%s”不能用于存储此%s。"
@@ -17518,7 +17558,7 @@ msgstr "他们会收到一封包含加入链接的邮件，有效期 48 小时�
 msgid "They must already have an account or organization here."
 msgstr "对方必须已在此拥有账户或组织。"
 
-#: src/HostedApps/AbstractHostedApp.php:1489
+#: src/HostedApps/AbstractHostedApp.php:1500
 #, php-format
 msgid "This %s has no package."
 msgstr "此%s没有软件包。"
@@ -17967,7 +18007,7 @@ msgstr "此请求并非来自此站点。"
 msgid "This resource does not exist."
 msgstr "此资源不存在。"
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:188 src/ClientDashboard/ActionHandlers/ReviewActions.php:151
+#: src/Admin/ActionHandlers/ReviewModeration.php:216 src/ClientDashboard/ActionHandlers/ReviewActions.php:151
 msgid "This review does not exist."
 msgstr "此评价不存在。"
 
@@ -20062,7 +20102,7 @@ msgstr "您已取消订阅。"
 msgid "You have exceeded the maximum allowed requests in this time window."
 msgstr "您已超过此时间段内允许的最大请求数。"
 
-#: src/HostedApps/Reviews/AppReviewService.php:680
+#: src/HostedApps/Reviews/AppReviewService.php:896
 msgid "You have submitted too many reviews. Please try again later."
 msgstr "您提交的评价过多。请稍后再试。"
 
@@ -20537,7 +20577,7 @@ msgstr "您的回复已移除。"
 msgid "Your review"
 msgstr "您的评价"
 
-#: src/HostedApps/Reviews/AppReviewService.php:221 src/HostedApps/Reviews/AppReviewService.php:262
+#: src/HostedApps/Reviews/AppReviewService.php:232 src/HostedApps/Reviews/AppReviewService.php:273
 msgid "Your review could not be saved. Please try again."
 msgstr "无法保存您的评价。请重试。"
 

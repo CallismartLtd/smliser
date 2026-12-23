@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Smart License Server\n"
 "Report-Msgid-Bugs-To: https://github.com/callismartltd/smliser/issues\n"
-"POT-Creation-Date: 2026-12-21 20:18+0000\n"
+"POT-Creation-Date: 2026-12-23 09:09+0000\n"
 "PO-Revision-Date: 2026-11-23 00:06+0000\n"
 "Language-Team: Italiano (Italia)\n"
 "Language: it_IT\n"
@@ -521,7 +521,7 @@ msgstr "%d di %d attività pianificate sono in ritardo di oltre %d minuti: %s."
 msgid "%d of unlimited"
 msgstr "%d di illimitati"
 
-#: templates/admin/contents/repository/view.php:334 themes/default/templates/pages/client/app.php:162 themes/default/templates/pages/repository/app.php:189
+#: templates/admin/contents/repository/view.php:334 templates/admin/contents/reviews/index.php:219 themes/default/templates/pages/client/app.php:162 themes/default/templates/pages/repository/app.php:189
 #, php-format
 msgid "%d out of 5"
 msgstr "%d su 5"
@@ -1058,6 +1058,14 @@ msgid_plural "%s resource owners point to deleted users or organizations."
 msgstr[0] "%s proprietario di risorse rimanda a un utente o a un’organizzazione eliminati."
 msgstr[1] "%s proprietari di risorse rimandano a utenti o organizzazioni eliminati."
 
+#. translators: %s: number of reviews.
+#: templates/admin/contents/reviews/index.php:102
+#, php-format
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] "%s recensione"
+msgstr[1] "%s recensioni"
+
 #. translators: %s: number of reviews waiting for approval.
 #: templates/admin/contents/repository/view.php:275
 #, php-format
@@ -1553,7 +1561,7 @@ msgstr "Una licenza sospesa o disattivata non può essere convalidata né usata 
 msgid "A trashed %s already has the slug \"%s\"; purge it first."
 msgstr "Un %s nel cestino ha già lo slug \"%s\"; eliminalo prima definitivamente."
 
-#: src/HostedApps/Reviews/AppReviewService.php:153
+#: src/HostedApps/Reviews/AppReviewService.php:164
 msgid "A user"
 msgstr "Un utente"
 
@@ -1819,7 +1827,7 @@ msgid "Action completed!"
 msgstr "Azione completata!"
 
 #: templates/admin/contents/accounts/index.php:175 templates/admin/contents/accounts/index.php:239 templates/admin/contents/accounts/principals.php:238 templates/admin/contents/license/view.php:357
-#: templates/admin/contents/options/email/templates.php:102 templates/admin/contents/repository/view.php:326
+#: templates/admin/contents/options/email/templates.php:102 templates/admin/contents/repository/view.php:326 templates/admin/contents/reviews/index.php:205
 msgid "Actions"
 msgstr "Azioni"
 
@@ -2114,7 +2122,7 @@ msgid "Algorithm"
 msgstr "Algoritmo"
 
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:194 templates/admin/contents/accounts/principals.php:184 templates/admin/contents/license/logs.php:225 templates/admin/contents/license/purchases.php:26
-#: templates/admin/contents/options/email/templates.php:80 themes/default/templates/pages/documentation.php:22 themes/default/templates/partials/repository/toolbar.php:27
+#: templates/admin/contents/options/email/templates.php:80 templates/admin/contents/reviews/index.php:168 themes/default/templates/pages/documentation.php:22 themes/default/templates/partials/repository/toolbar.php:27
 msgid "All"
 msgstr "Tutti"
 
@@ -2140,6 +2148,10 @@ msgstr "Tutti attivi"
 #: src/Email/Templates/Accounts/MfaResetEmail.php:64
 msgid "All active login sessions have been terminated across all your devices."
 msgstr "Tutte le sessioni di accesso attive sono state terminate su tutti i tuoi dispositivi."
+
+#: templates/admin/contents/reviews/index.php:143
+msgid "All app types"
+msgstr "Tutti i tipi di app"
 
 #: themes/default/templates/pages/client/app-licenses.php:35 themes/default/templates/pages/client/licenses.php:54
 msgid "All apps"
@@ -2180,6 +2192,10 @@ msgstr "Tutti i messaggi"
 #: src/Environments/Application/Health/SystemHealth.php:493 templates/admin/contents/system/updates.php:96
 msgid "All releases"
 msgstr "Tutte le versioni"
+
+#: src/Admin/ContentHandlers/ReviewsPage.php:91 src/Admin/ContentHandlers/ReviewsPage.php:115
+msgid "All reviews"
+msgstr "Tutte le recensioni"
 
 #: src/Environments/Application/Health/SystemHealth.php:1051
 msgid "All scheduled tasks last ran without error."
@@ -2451,8 +2467,8 @@ msgstr "È in corso un altro aggiornamento. Riprova quando sarà terminato."
 msgid "Any database"
 msgstr "Qualsiasi database"
 
-#: themes/default/templates/pages/client/app-license.php:53 themes/default/templates/pages/client/app-licenses.php:33 themes/default/templates/pages/client/app-licenses.php:83 themes/default/templates/pages/client/app-licenses.php:115
-#: themes/default/templates/pages/client/licenses.php:52
+#: templates/admin/contents/reviews/index.php:202 themes/default/templates/pages/client/app-license.php:53 themes/default/templates/pages/client/app-licenses.php:33 themes/default/templates/pages/client/app-licenses.php:83
+#: themes/default/templates/pages/client/app-licenses.php:115 themes/default/templates/pages/client/licenses.php:52
 msgid "App"
 msgstr "App"
 
@@ -2549,6 +2565,10 @@ msgstr "Monetizzazione dell’app"
 msgid "App no longer available"
 msgstr "App non più disponibile"
 
+#: templates/admin/contents/reviews/index.php:236
+msgid "App no longer exists"
+msgstr "L'app non esiste più"
+
 #: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:140 src/ClientDashboard/ContentHandlers/AppsPage.php:326
 msgid "App not found"
 msgstr "App non trovata"
@@ -2569,6 +2589,10 @@ msgstr "Per caricare un artefatto è necessario lo slug dell’app."
 #: src/ClientDashboard/ContentHandlers/TransfersPage.php:62
 msgid "App transfers"
 msgstr "Trasferimenti app"
+
+#: templates/admin/contents/reviews/index.php:141
+msgid "App type"
+msgstr "Tipo di app"
 
 #: themes/default/templates/partials/repository/toolbar.php:26
 msgid "App types"
@@ -2620,7 +2644,8 @@ msgid "Application name is required."
 msgstr "Il nome dell’applicazione è obbligatorio."
 
 #: templates/admin/contents/accounts/principals.php:177 templates/admin/contents/broadcasts/index.php:39 templates/admin/contents/license/index.php:74 templates/admin/contents/license/index.php:94
-#: templates/admin/contents/license/logs.php:218 templates/admin/contents/repository/index.php:118 templates/admin/contents/repository/index.php:165 assets/js/admin/maintenance.js:49
+#: templates/admin/contents/license/logs.php:218 templates/admin/contents/repository/index.php:118 templates/admin/contents/repository/index.php:165 templates/admin/contents/reviews/index.php:162
+#: assets/js/admin/maintenance.js:49
 msgid "Apply"
 msgstr "Applica"
 
@@ -2632,9 +2657,13 @@ msgstr "Applica aggiornamento"
 msgid "Apply these settings? Earlier bypass links stop working; this browser keeps access."
 msgstr "Applicare queste impostazioni? I link di bypass precedenti smettono di funzionare; questo browser mantiene l’accesso."
 
-#: templates/admin/contents/repository/view.php:365
+#: templates/admin/contents/repository/view.php:365 templates/admin/contents/reviews/index.php:255
 msgid "Approve"
 msgstr "Approva"
+
+#: templates/admin/contents/reviews/index.php:114
+msgid "Approve, reject or delete reviews from every app."
+msgstr "Approva, rifiuta o elimina le recensioni di tutte le app."
 
 #: src/ClientDashboard/ContentHandlers/AppMonetizationPage.php:150 src/ClientDashboard/ContentHandlers/AppsPage.php:109 src/ClientDashboard/ContentHandlers/OverviewPage.php:116 src/Schema/Definitions/AppsSchema.php:30
 #: templates/admin/contents/broadcasts/index.php:54 templates/admin/contents/broadcasts/search.php:41 templates/admin/contents/options/email/templates.php:61
@@ -2920,6 +2949,10 @@ msgstr "URL del profilo dell’autore"
 #: src/ClientDashboard/ContentHandlers/AppsPage.php:380 themes/default/templates/pages/client/app-new.php:48
 msgid "Author profile URL"
 msgstr "URL del profilo dell’autore"
+
+#: templates/admin/contents/reviews/index.php:137
+msgid "Author, title or review text"
+msgstr "Autore, titolo o testo della recensione"
 
 #: templates/admin/contents/license/index.php:88
 msgid "Auto Calc"
@@ -3675,7 +3708,7 @@ msgstr "Scegli una nuova password diversa da quella attuale."
 msgid "Choose a persistent cache after installation, so tokens and brute-force counters persist between requests. Available on this server: %s."
 msgstr "Scegli una cache persistente dopo l’installazione, così token e contatori di forza bruta restano tra una richiesta e l’altra. Disponibile su questo server: %s."
 
-#: src/HostedApps/Reviews/AppReviewService.php:144
+#: src/HostedApps/Reviews/AppReviewService.php:155
 msgid "Choose a rating between 1 and 5 stars."
 msgstr "Scegli una valutazione tra 1 e 5 stelle."
 
@@ -3813,7 +3846,8 @@ msgid "Clear date"
 msgstr "Cancella data"
 
 #: templates/admin/contents/accounts/principals.php:144 templates/admin/contents/accounts/principals.php:215 templates/admin/contents/license/index.php:53 templates/admin/contents/license/logs.php:153
-#: templates/admin/contents/license/logs.php:249 templates/admin/contents/license/purchases.php:38 templates/admin/contents/repository/index.php:87 themes/default/templates/pages/client/licenses.php:63
+#: templates/admin/contents/license/logs.php:249 templates/admin/contents/license/purchases.php:38 templates/admin/contents/repository/index.php:87 templates/admin/contents/reviews/index.php:125
+#: templates/admin/contents/reviews/index.php:191 themes/default/templates/pages/client/licenses.php:63
 msgid "Clear filters"
 msgstr "Cancella filtri"
 
@@ -3869,7 +3903,7 @@ msgstr "Accessi client negli ultimi 30 giorni"
 msgid "Client Accesses This Week"
 msgstr "Accessi client questa settimana"
 
-#: src/Admin/AdminDashboardRegistry.php:101
+#: src/Admin/AdminDashboardRegistry.php:103
 msgid "Client Dashboard"
 msgstr "Dashboard client"
 
@@ -4725,7 +4759,7 @@ msgstr "Errore del database"
 msgid "Database Index"
 msgstr "Indice del database"
 
-#: src/HostedApps/AbstractHostedApp.php:1162
+#: src/HostedApps/AbstractHostedApp.php:1173
 msgid "Database execution failure dropping application metadata rows."
 msgstr "Errore di esecuzione del database durante l’eliminazione dei metadati dell’applicazione."
 
@@ -4745,7 +4779,7 @@ msgstr "Errore di esecuzione del database durante l’eliminazione del record di
 msgid "Database execution failure dropping pricing tiers."
 msgstr "Errore di esecuzione del database durante l’eliminazione dei livelli di prezzo."
 
-#: src/HostedApps/AbstractHostedApp.php:1170
+#: src/HostedApps/AbstractHostedApp.php:1181
 msgid "Database execution failure dropping primary application entry."
 msgstr "Errore di esecuzione del database durante l’eliminazione della voce principale dell’applicazione."
 
@@ -4950,10 +4984,10 @@ msgstr "Definisce se questo repository opera in modalità produzione, staging o 
 
 #: templates/admin/contents/accounts/access-control-form.php:221 templates/admin/contents/broadcasts/index.php:37 templates/admin/contents/license/index.php:92 templates/admin/contents/license/purchase.php:264
 #: templates/admin/contents/license/purchase.php:268 templates/admin/contents/license/purchases.php:66 templates/admin/contents/repository/monetization.php:226 templates/admin/contents/repository/uploader.php:102
-#: templates/admin/contents/repository/view.php:377 templates/admin/contents/repository/view.php:379 themes/default/templates/pages/client/app-license.php:204 themes/default/templates/pages/client/app-monetization.php:184
-#: themes/default/templates/pages/client/app.php:301 themes/default/templates/pages/client/app.php:304 themes/default/templates/pages/client/app.php:358 themes/default/templates/pages/client/app.php:361
-#: themes/default/templates/pages/client/organization.php:180 assets/js/admin/apps-uploader.js:1232 assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744
-#: assets/js/admin/repository-browser.js:954
+#: templates/admin/contents/repository/view.php:377 templates/admin/contents/repository/view.php:379 templates/admin/contents/reviews/index.php:267 templates/admin/contents/reviews/index.php:269
+#: themes/default/templates/pages/client/app-license.php:204 themes/default/templates/pages/client/app-monetization.php:184 themes/default/templates/pages/client/app.php:301 themes/default/templates/pages/client/app.php:304
+#: themes/default/templates/pages/client/app.php:358 themes/default/templates/pages/client/app.php:361 themes/default/templates/pages/client/organization.php:180 assets/js/admin/apps-uploader.js:1232
+#: assets/js/admin/json-editor.js:709 assets/js/admin/repository-browser.js:744 assets/js/admin/repository-browser.js:954
 msgid "Delete"
 msgstr "Elimina"
 
@@ -5109,7 +5143,7 @@ msgstr "Eliminare questo elemento?"
 msgid "Delete this license and its activity? This cannot be undone."
 msgstr "Eliminare questa licenza e la sua attività? L’operazione non può essere annullata."
 
-#: templates/admin/contents/repository/view.php:377 themes/default/templates/pages/client/app.php:216
+#: templates/admin/contents/repository/view.php:377 templates/admin/contents/reviews/index.php:267 themes/default/templates/pages/client/app.php:216
 msgid "Delete this review for good?"
 msgstr "Eliminare definitivamente questa recensione?"
 
@@ -6554,7 +6588,7 @@ msgstr "Filtra per evento"
 msgid "Filter by group"
 msgstr "Filtra per gruppo"
 
-#: templates/admin/contents/accounts/principals.php:181 templates/admin/contents/repository/index.php:120 themes/default/templates/pages/client/apps.php:34
+#: templates/admin/contents/accounts/principals.php:181 templates/admin/contents/repository/index.php:120 templates/admin/contents/reviews/index.php:166 themes/default/templates/pages/client/apps.php:34
 msgid "Filter by status"
 msgstr "Filtra per stato"
 
@@ -6563,7 +6597,7 @@ msgid "Filter by type"
 msgstr "Filtra per tipo"
 
 #: templates/admin/contents/accounts/principals.php:141 templates/admin/contents/license/index.php:51 templates/admin/contents/license/logs.php:150 templates/admin/contents/license/purchases.php:36
-#: templates/admin/contents/repository/index.php:84
+#: templates/admin/contents/repository/index.php:84 templates/admin/contents/reviews/index.php:122
 msgid "Filters"
 msgstr "Filtri"
 
@@ -7054,7 +7088,7 @@ msgstr "Riscontri"
 msgid "Hold new and changed reviews until an administrator approves them. Only approved reviews are shown publicly and counted in an app's rating."
 msgstr "Trattieni le recensioni nuove e modificate finché un amministratore non le approva. Solo le recensioni approvate sono mostrate pubblicamente e contano nella valutazione dell’app."
 
-#: src/Admin/AdminDashboardRegistry.php:112 src/ClientDashboard/ClientDashboardRegistry.php:96 src/Sitemap/SitemapPage.php:67 themes/default/templates/pages/errors/404.php:19
+#: src/Admin/AdminDashboardRegistry.php:114 src/ClientDashboard/ClientDashboardRegistry.php:96 src/Sitemap/SitemapPage.php:67 themes/default/templates/pages/errors/404.php:19
 #: themes/default/templates/pages/errors/405.php:20
 msgid "Home"
 msgstr "Home"
@@ -8594,7 +8628,7 @@ msgstr "Voci del registro negli ultimi 30 giorni"
 msgid "Login"
 msgstr "Accedi"
 
-#: src/Admin/AdminDashboardRegistry.php:123
+#: src/Admin/AdminDashboardRegistry.php:125
 msgid "Logout"
 msgstr "Esci"
 
@@ -9353,7 +9387,7 @@ msgstr "No"
 msgid "No %s are hosted here yet."
 msgstr "Nessun %s è ancora ospitato qui."
 
-#: src/HostedApps/AbstractHostedApp.php:1047
+#: src/HostedApps/AbstractHostedApp.php:1058
 #, php-format
 msgid "No %s file provided for upload."
 msgstr "Nessun file %s fornito per il caricamento."
@@ -9710,7 +9744,7 @@ msgstr "Nessun job in coda registrato."
 msgid "No release signing keys are configured, so no package can be verified."
 msgstr "Non è configurata alcuna chiave di firma delle versioni, quindi nessun pacchetto può essere verificato."
 
-#: src/HostedApps/AbstractHostedApp.php:1022 src/HostedApps/HostedApplicationService.php:653
+#: src/HostedApps/AbstractHostedApp.php:1033 src/HostedApps/HostedApplicationService.php:653
 #, php-format
 msgid "No repository is registered for the app type \"%s\"."
 msgstr "Nessun repository è registrato per il tipo di app \"%s\"."
@@ -9727,11 +9761,15 @@ msgstr "Ancora nessun proprietario di risorse."
 msgid "No results found"
 msgstr "Nessun risultato trovato"
 
+#: templates/admin/contents/reviews/index.php:190
+msgid "No reviews match these filters."
+msgstr "Nessuna recensione corrisponde a questi filtri."
+
 #: themes/default/templates/pages/repository/app.php:163
 msgid "No reviews yet"
 msgstr "Ancora nessuna recensione"
 
-#: templates/admin/contents/repository/view.php:319
+#: templates/admin/contents/repository/view.php:319 templates/admin/contents/reviews/index.php:193
 msgid "No reviews yet."
 msgstr "Ancora nessuna recensione."
 
@@ -9798,7 +9836,7 @@ msgstr "Nessun sito ha attivato questa licenza."
 msgid "No site slots left"
 msgstr "Nessun posto libero per i siti"
 
-#: src/HostedApps/AbstractHostedApp.php:1058
+#: src/HostedApps/AbstractHostedApp.php:1069
 #, php-format
 msgid "No slug was acquired after uploading this %s."
 msgstr "Nessuno slug ottenuto dopo il caricamento di questo %s."
@@ -10249,7 +10287,7 @@ msgstr "Solo un acquisto aperto può essere rifiutato."
 msgid "Only show license #%d"
 msgstr "Mostra solo la licenza #%d"
 
-#: src/HostedApps/Reviews/AppReviewService.php:157
+#: src/HostedApps/Reviews/AppReviewService.php:168
 msgid "Only signed-in users can review this app."
 msgstr "Solo gli utenti registrati possono recensire questa app."
 
@@ -10513,7 +10551,7 @@ msgstr "Tipo di proprietario"
 msgid "Owner missing"
 msgstr "Proprietario mancante"
 
-#: templates/admin/contents/repository/view.php:351
+#: templates/admin/contents/repository/view.php:351 templates/admin/contents/reviews/index.php:229
 msgid "Owner reply:"
 msgstr "Risposta dell’autore:"
 
@@ -10971,6 +11009,7 @@ msgid "People, organizations and the service accounts that use the REST API."
 msgstr "Persone, organizzazioni e gli account di servizio che usano l’API REST."
 
 #: templates/admin/contents/accounts/principals.php:169 templates/admin/contents/license/index.php:67 templates/admin/contents/license/logs.php:209 templates/admin/contents/repository/index.php:111
+#: templates/admin/contents/reviews/index.php:153
 msgid "Per page"
 msgstr "Per pagina"
 
@@ -11026,7 +11065,7 @@ msgstr "Inserisci un URL valido."
 msgid "Please enter a valid artifact filename."
 msgstr "Inserisci un nome file valido per l’artefatto."
 
-#: src/HostedApps/Reviews/AppReviewService.php:169
+#: src/HostedApps/Reviews/AppReviewService.php:180
 msgid "Please enter a valid email address."
 msgstr "Inserisci un indirizzo email valido."
 
@@ -11034,7 +11073,7 @@ msgstr "Inserisci un indirizzo email valido."
 msgid "Please enter a value:"
 msgstr "Inserisci un valore:"
 
-#: src/HostedApps/Reviews/AppReviewService.php:163
+#: src/HostedApps/Reviews/AppReviewService.php:174
 msgid "Please enter your name."
 msgstr "Inserisci il tuo nome."
 
@@ -11780,7 +11819,7 @@ msgstr "Reinstalla o rimuovi questa cartella del tema."
 msgid "Reinstall version %s to repair its files? The site will be unavailable for the few seconds it takes."
 msgstr "Reinstallare la versione %s per riparare i suoi file? Il sito non sarà disponibile per i pochi secondi necessari."
 
-#: templates/admin/contents/license/purchase.php:207 templates/admin/contents/repository/view.php:372
+#: templates/admin/contents/license/purchase.php:207 templates/admin/contents/repository/view.php:372 templates/admin/contents/reviews/index.php:262
 msgid "Reject"
 msgstr "Rifiuta"
 
@@ -12298,7 +12337,7 @@ msgstr "Torna all’accesso"
 msgid "Reusing %s, verified by the dry run of %s (downloaded from %s)."
 msgstr "Riutilizzo di %s, verificato dalla prova a vuoto di %s (scaricato da %s)."
 
-#: src/Admin/ContentHandlers/AccessControlPage.php:192 templates/admin/contents/repository/view.php:324
+#: src/Admin/ContentHandlers/AccessControlPage.php:192 templates/admin/contents/repository/view.php:324 templates/admin/contents/reviews/index.php:201
 msgid "Review"
 msgstr "Rivedi"
 
@@ -12332,7 +12371,8 @@ msgstr "Esamina il trasferimento di %s: avviene solo se accetti."
 msgid "Reviewed"
 msgstr "Esaminata"
 
-#: src/Analytics/AppStatsSummary.php:239 themes/default/templates/pages/repository/app.php:219
+#: src/Admin/ContentHandlers/ReviewsPage.php:86 src/Admin/ContentHandlers/ReviewsPage.php:114 src/Analytics/AppStatsSummary.php:239 templates/admin/contents/reviews/index.php:111
+#: templates/admin/contents/reviews/index.php:183 themes/default/templates/pages/repository/app.php:219
 msgid "Reviews"
 msgstr "Recensioni"
 
@@ -12851,7 +12891,8 @@ msgid "Screenshots"
 msgstr "Screenshot"
 
 #: templates/admin/contents/accounts/principals.php:154 templates/admin/contents/broadcasts/search.php:31 templates/admin/contents/license/index.php:63 templates/admin/contents/license/logs.php:168
-#: templates/admin/contents/modules/marketplace.php:53 templates/admin/contents/repository/index.php:99 themes/default/templates/pages/client/app-licenses.php:51 themes/default/templates/partials/repository/toolbar.php:23
+#: templates/admin/contents/modules/marketplace.php:53 templates/admin/contents/repository/index.php:99 templates/admin/contents/reviews/index.php:136 themes/default/templates/pages/client/app-licenses.php:51
+#: themes/default/templates/partials/repository/toolbar.php:23
 msgid "Search"
 msgstr "Cerca"
 
@@ -13951,9 +13992,9 @@ msgstr "Stato"
 #: src/Admin/ContentHandlers/AccessControlPage.php:932 src/Admin/ContentHandlers/LicensePage.php:477 src/Admin/ContentHandlers/RepositoryPage.php:638 templates/admin/contents/accounts/index.php:237
 #: templates/admin/contents/accounts/index.php:255 templates/admin/contents/accounts/principals.php:158 templates/admin/contents/accounts/principals.php:234 templates/admin/contents/accounts/principals.php:296
 #: templates/admin/contents/license/index.php:109 templates/admin/contents/license/purchases.php:84 templates/admin/contents/license/view.php:506 templates/admin/contents/options/email/templates.php:101
-#: templates/admin/contents/repository/index.php:103 templates/admin/contents/repository/index.php:182 templates/admin/contents/repository/view.php:325 templates/admin/contents/system/queues.php:151
-#: themes/default/templates/pages/checkout.php:87 themes/default/templates/pages/client/app-license.php:178 themes/default/templates/pages/client/app-licenses.php:42 themes/default/templates/pages/client/app.php:469
-#: themes/default/templates/pages/client/app.php:495 themes/default/templates/pages/client/licenses.php:42 themes/default/templates/pages/client/organizations.php:76
+#: templates/admin/contents/repository/index.php:103 templates/admin/contents/repository/index.php:182 templates/admin/contents/repository/view.php:325 templates/admin/contents/reviews/index.php:203
+#: templates/admin/contents/system/queues.php:151 themes/default/templates/pages/checkout.php:87 themes/default/templates/pages/client/app-license.php:178 themes/default/templates/pages/client/app-licenses.php:42
+#: themes/default/templates/pages/client/app.php:469 themes/default/templates/pages/client/app.php:495 themes/default/templates/pages/client/licenses.php:42 themes/default/templates/pages/client/organizations.php:76
 msgid "Status"
 msgstr "Stato"
 
@@ -15019,7 +15060,7 @@ msgstr "Il nome dell’applicazione. Obbligatorio quando si carica una nuova app
 msgid "The application package (.zip) is required."
 msgstr "Il pacchetto dell’applicazione (.zip) è obbligatorio."
 
-#: src/HostedApps/AbstractHostedApp.php:1150
+#: src/HostedApps/AbstractHostedApp.php:1161
 msgid "The application record is locked or has already been removed."
 msgstr "Il record dell’applicazione è bloccato o è già stato rimosso."
 
@@ -16320,7 +16361,7 @@ msgstr "Il pacchetto è la versione %s, più vecchia della %s installata. I down
 msgid "The package of %s \"%s\" could not be renamed to \"%s.zip\"."
 msgstr "Impossibile rinominare il pacchetto di %s \"%s\" in \"%s.zip\"."
 
-#: src/HostedApps/AbstractHostedApp.php:1499
+#: src/HostedApps/AbstractHostedApp.php:1510
 #, php-format
 msgid "The package of this %s is not stored on this server."
 msgstr "Il pacchetto di questo %s non è memorizzato su questo server."
@@ -16815,23 +16856,23 @@ msgstr "Il proprietario di risorse non esiste."
 msgid "The resource owner for this service account was not found."
 msgstr "Il proprietario di risorse di questo account di servizio non è stato trovato."
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:93 src/ClientDashboard/ActionHandlers/ReviewActions.php:109
+#: src/Admin/ActionHandlers/ReviewModeration.php:98 src/ClientDashboard/ActionHandlers/ReviewActions.php:109
 msgid "The review could not be deleted. Please try again."
 msgstr "Impossibile eliminare la recensione. Riprova."
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:133
+#: src/Admin/ActionHandlers/ReviewModeration.php:138
 msgid "The review could not be updated. Please try again."
 msgstr "Impossibile aggiornare la recensione. Riprova."
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:60
+#: src/Admin/ActionHandlers/ReviewModeration.php:65
 msgid "The review is approved and published."
 msgstr "La recensione è approvata e pubblicata."
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:98 src/ClientDashboard/ActionHandlers/ReviewActions.php:112
+#: src/Admin/ActionHandlers/ReviewModeration.php:103 src/ClientDashboard/ActionHandlers/ReviewActions.php:112
 msgid "The review is deleted."
 msgstr "La recensione è eliminata."
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:70
+#: src/Admin/ActionHandlers/ReviewModeration.php:75
 msgid "The review is rejected."
 msgstr "La recensione è rifiutata."
 
@@ -17030,7 +17071,7 @@ msgstr "I siti su cui è attivata questa licenza. Per liberare un sito, chiedi a
 msgid "The slug \"%s\" belongs to a %s in the trash. Restore or permanently delete it, or change the %s name and try again."
 msgstr "Lo slug \"%s\" appartiene a un %s nel cestino. Ripristinalo o eliminalo definitivamente, oppure cambia il nome del %s e riprova."
 
-#: src/HostedApps/AbstractHostedApp.php:1087
+#: src/HostedApps/AbstractHostedApp.php:1098
 #, php-format
 msgid "The slug \"%s\" cannot be used to store this %s."
 msgstr "Lo slug \"%s\" non può essere usato per memorizzare questo %s."
@@ -17560,7 +17601,7 @@ msgstr "Ricevono un’email con un link per unirsi, valido 48 ore. Chi non ha un
 msgid "They must already have an account or organization here."
 msgstr "Devono avere già un account o un'organizzazione qui."
 
-#: src/HostedApps/AbstractHostedApp.php:1489
+#: src/HostedApps/AbstractHostedApp.php:1500
 #, php-format
 msgid "This %s has no package."
 msgstr "Questo %s non ha un pacchetto."
@@ -18009,7 +18050,7 @@ msgstr "Questa richiesta non proviene da questo sito."
 msgid "This resource does not exist."
 msgstr "Questa risorsa non esiste."
 
-#: src/Admin/ActionHandlers/ReviewModeration.php:188 src/ClientDashboard/ActionHandlers/ReviewActions.php:151
+#: src/Admin/ActionHandlers/ReviewModeration.php:216 src/ClientDashboard/ActionHandlers/ReviewActions.php:151
 msgid "This review does not exist."
 msgstr "Questa recensione non esiste."
 
@@ -20106,7 +20147,7 @@ msgstr "Hai annullato il tuo abbonamento."
 msgid "You have exceeded the maximum allowed requests in this time window."
 msgstr "Hai superato il numero massimo di richieste consentite in questo intervallo di tempo."
 
-#: src/HostedApps/Reviews/AppReviewService.php:680
+#: src/HostedApps/Reviews/AppReviewService.php:896
 msgid "You have submitted too many reviews. Please try again later."
 msgstr "Hai inviato troppe recensioni. Riprova più tardi."
 
@@ -20582,7 +20623,7 @@ msgstr "La tua risposta è rimossa."
 msgid "Your review"
 msgstr "La tua recensione"
 
-#: src/HostedApps/Reviews/AppReviewService.php:221 src/HostedApps/Reviews/AppReviewService.php:262
+#: src/HostedApps/Reviews/AppReviewService.php:232 src/HostedApps/Reviews/AppReviewService.php:273
 msgid "Your review could not be saved. Please try again."
 msgstr "Impossibile salvare la tua recensione. Riprova."
 

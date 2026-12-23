@@ -57,6 +57,27 @@
     --rte-danger: #f87171;
 }
 
+/* System preference fallback: when no explicit data-theme is set on the
+   container, follow prefers-color-scheme. The :not([data-theme="light"])
+   guard ensures JS-forced light mode is not overridden. */
+@media ( prefers-color-scheme: dark ) {
+    .smliser-rich-text-editor:not( [data-theme="light"] ) {
+        --rte-bg: #0b0e14;
+        --rte-bg-secondary: #11151c;
+        --rte-bg-tertiary: #161a24;
+        --rte-text: #eef1f5;
+        --rte-text-secondary: #cbd5e1;
+        --rte-text-muted: #8b93a1;
+        --rte-border: #232935;
+        --rte-border-focus: #2dd4bf;
+        --rte-active: #2dd4bf;
+        --rte-active-bg: #0b2b2b;
+        --rte-hover: #161a24;
+        --rte-shadow: rgba( 0, 0, 0, 0.4 );
+        --rte-danger: #f87171;
+    }
+}
+
 /* ============================================================================
    EDITOR CONTAINER
    ========================================================================== */

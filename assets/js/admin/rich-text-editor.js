@@ -100,6 +100,8 @@ class SmliserRichTextEditor {
 		this.undoStack = [];
 		this.undoIndex = -1;
 		this.maxUndo = 50;
+		this._mediaQuery = null;
+		this._onMediaChange = null;
 
 		this.container = null;
 		this.toolbar = null;
@@ -158,6 +160,18 @@ class SmliserRichTextEditor {
 			attributes: true,
 			attributeFilter: [ 'data-theme' ]
 		} );
+
+		// Follow system preference changes when no explicit theme is set.
+		this._mediaQuery = window.matchMedia( '(prefers-color-scheme: dark)' );
+		this._onMediaChange = () => {
+			const theme = this._resolveTheme();
+			if ( theme !== this.currentTheme ) {
+				this.currentTheme = theme;
+				this._applyTheme();
+				this._applySurfaceStyles();
+			}
+		};
+		this._mediaQuery.addEventListener( 'change', this._onMediaChange );
 	}
 
 	_setInitialValue() {
@@ -179,10 +193,22 @@ class SmliserRichTextEditor {
 	 * @private
 	 */
 	_resolveTheme() {
-		if ( 'auto' === this.options.theme ) {
-			return 'dark' === document.documentElement.dataset.theme ? 'dark' : 'light';
+		// An explicit per-instance choice wins.
+		if ( 'light' === this.options.theme || 'dark' === this.options.theme ) {
+			return this.options.theme;
 		}
-		return this.options.theme;
+
+		// An explicit page choice (html[data-theme]) wins next.
+		const pageTheme = document.documentElement.dataset.theme;
+		if ( 'light' === pageTheme ) {
+			return 'light';
+		}
+		if ( 'dark' === pageTheme ) {
+			return 'dark';
+		}
+
+		// No explicit theme set (absent or 'auto'): follow the system preference.
+		return window.matchMedia( '(prefers-color-scheme: dark)' ).matches ? 'dark' : 'light';
 	}
 
 	_applyTheme() {
@@ -774,6 +800,10 @@ class SmliserRichTextEditor {
 
 		if ( this._themeObserver ) {
 			this._themeObserver.disconnect();
+		}
+
+		if ( this._mediaQuery && this._onMediaChange ) {
+			this._mediaQuery.removeEventListener( 'change', this._onMediaChange );
 		}
 
 		SmliserRichTextEditor.instances.delete( this.elementId );

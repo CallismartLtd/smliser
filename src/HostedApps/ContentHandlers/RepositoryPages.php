@@ -270,14 +270,33 @@ final class RepositoryPages {
 		// The tab the visitor asked for (?tab=), validated and defaulted.
 		$active_tab = $this->tab( $request );
 
+		// Only monetized apps show a Licenses tab; fall back to Description
+		// otherwise, including when ?tab=licenses names a non-monetized app.
+		$monetized = [] !== $this->pricing( $app );
+
+		if ( ! $monetized && 'licenses' === $active_tab ) {
+			$active_tab = self::DEFAULT_TAB;
+		}
+
 		// Tab links keep the rest of the query string, e.g. ?page= on reviews.
 		$tab_base = URL::from( $request->fullUrl() );
 		$tabs     = [];
 
-		foreach ( self::TABS as $key => $label ) {
+		foreach ( self::TABS as $key => $_ ) {
+			if ( 'licenses' === $key && ! $monetized ) {
+				continue;
+			}
+			$label = match ( $key ) {
+				'description' => smliser__( 'Description' ),
+				'licenses'    => smliser__( 'Licenses' ),
+				'screenshots' => smliser__( 'Screenshots' ),
+				'changelog'   => smliser__( 'Changelog' ),
+				'reviews'     => smliser__( 'Reviews & Ratings' ),
+			};
+
 			$tabs[] = [
 				'key'     => $key,
-				'label'   => smliser__( $label ),
+				'label'   => $label,
 				'url'     => $tab_base->add_query_params( [ 'tab' => $key ] )->url(),
 				'current' => $key === $active_tab,
 			];

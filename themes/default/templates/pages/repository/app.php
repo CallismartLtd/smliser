@@ -11,7 +11,14 @@
  * @var array{slug: string, label: string, plural: string, url: string, count: int} $type
  * @var array{type: string, slug: string, name: string, url: string, icon: string, summary: string, version: string, author: string, updated: DateTimeImmutable} $card
  * @var SmartLicenseServer\HostedApps\AbstractHostedApp $app
- * @var array<string, string> $sections Heading => readme HTML.
+ * @var list<array{key: string, label: string, url: string, current: bool}> $tabs
+ *      The page's tabs, in display order, with the URL that switches to each
+ *      one (?tab=) and which is currently shown.
+ * @var string $active_tab The key of the tab currently shown; defaults to
+ *      'description'.
+ * @var list<array{heading: string, html: string}> $sections The app's
+ *      non-empty readme sections, section key => heading and HTML. The HTML
+ *      comes from the app's readme: print it through sanitize_html().
  * @var list<array{src: string, caption: string}> $screenshots
  * @var array{url: string, monetized: bool} $download
  * @var string $downloads_url The app's downloads page.
@@ -113,39 +120,78 @@ $review_total   = max( 1, (int) $review_summary['total'] );
 
 <div class="app-layout">
 	<div class="app-main">
-		<?php if ( [] !== $pricing ) : ?>
-			<?php $this->partial( 'repository.pricing', [ 'tiers' => $pricing ] ); ?>
-		<?php endif; ?>
+		<nav class="app-tabs" aria-label="<?php smliser_esc_attr_e( 'Sections' ); ?>">
+			<?php foreach ( $tabs as $tab ) : ?>
+				<a href="<?php echo escUrl( $tab['url'] ); ?>" class="app-tab<?php echo $tab['current'] ? ' app-tab--current' : ''; ?>"<?php echo $tab['current'] ? ' aria-current="page"' : ''; ?>>
+					<?php echo escHtml( $tab['label'] ); ?>
+				</a>
+			<?php endforeach; ?>
+		</nav>
 
-		<?php if ( [] !== $screenshots ) : ?>
-			<section class="app-section">
-				<h2><?php smliser_esc_html_e( 'Screenshots' ); ?></h2>
-				<ul class="shots">
-					<?php foreach ( $screenshots as $shot ) : ?>
-						<li>
-							<a href="<?php echo escUrl( $shot['src'] ); ?>"><img src="<?php echo escUrl( $shot['src'] ); ?>" alt="<?php echo escAttr( $shot['caption'] ); ?>" loading="lazy"></a>
-							<?php if ( '' !== $shot['caption'] ) : ?>
-								<span><?php echo escHtml( $shot['caption'] ); ?></span>
-							<?php endif; ?>
-						</li>
-					<?php endforeach; ?>
-				</ul>
+		<?php switch ( $active_tab ) : ?>
+<?php case 'description': ?>
+			<section class="app-section" id="description" aria-labelledby="description-title">
+				<h2 id="description-title"><?php smliser_esc_html_e( 'Description' ); ?></h2>
+				<?php $has_description = false; ?>
+				<?php foreach ( $sections as $key => $section ) : ?>
+					<?php if ( 'changelog' === $key ) : ?>
+						<?php continue; ?>
+					<?php endif; ?>
+					<?php $has_description = true; ?>
+					<h3><?php echo escHtml( $section['heading'] ); ?></h3>
+					<div class="prose"><?php echo sanitize_html( $section['html'] ); // phpcs:ignore -- sanitized readme HTML. ?></div>
+				<?php endforeach; ?>
+				<?php if ( ! $has_description ) : ?>
+					<p class="muted"><?php smliser_esc_html_e( 'This app has no description yet.' ); ?></p>
+				<?php endif; ?>
 			</section>
-		<?php endif; ?>
+<?php break; ?>
 
-		<?php foreach ( $sections as $heading => $html ) : ?>
-			<section class="app-section">
-				<h2><?php echo escHtml( $heading ); ?></h2>
-				<div class="prose"><?php echo sanitize_html( $html ); // phpcs:ignore -- sanitized readme HTML. ?></div>
+<?php case 'licenses': ?>
+			<?php if ( [] !== $pricing ) : ?>
+				<?php $this->partial( 'repository.pricing', [ 'tiers' => $pricing ] ); ?>
+			<?php else : ?>
+				<section class="app-section" id="licenses" aria-labelledby="licenses-title">
+					<h2 id="licenses-title"><?php smliser_esc_html_e( 'Licenses' ); ?></h2>
+					<p class="muted"><?php smliser_esc_html_e( 'This app is free to download and use.' ); ?></p>
+				</section>
+			<?php endif; ?>
+<?php break; ?>
+
+<?php case 'screenshots': ?>
+			<section class="app-section" id="screenshots" aria-labelledby="screenshots-title">
+				<h2 id="screenshots-title"><?php smliser_esc_html_e( 'Screenshots' ); ?></h2>
+				<?php if ( [] !== $screenshots ) : ?>
+					<ul class="shots">
+						<?php foreach ( $screenshots as $shot ) : ?>
+							<li>
+								<a href="<?php echo escUrl( $shot['src'] ); ?>"><img src="<?php echo escUrl( $shot['src'] ); ?>" alt="<?php echo escAttr( $shot['caption'] ); ?>" loading="lazy"></a>
+								<?php if ( '' !== $shot['caption'] ) : ?>
+									<span><?php echo escHtml( $shot['caption'] ); ?></span>
+								<?php endif; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php else : ?>
+					<p class="muted"><?php smliser_esc_html_e( 'This app has no screenshots yet.' ); ?></p>
+				<?php endif; ?>
 			</section>
-		<?php endforeach; ?>
+<?php break; ?>
 
-		<?php if ( [] === $sections && [] === $screenshots ) : ?>
-			<p class="muted"><?php smliser_esc_html_e( 'This app has no description yet.' ); ?></p>
-		<?php endif; ?>
+<?php case 'changelog': ?>
+			<section class="app-section" id="changelog" aria-labelledby="changelog-title">
+				<h2 id="changelog-title"><?php smliser_esc_html_e( 'Changelog' ); ?></h2>
+				<?php if ( isset( $sections['changelog'] ) ) : ?>
+					<div class="prose"><?php echo sanitize_html( $sections['changelog']['html'] ); // phpcs:ignore -- sanitized readme HTML. ?></div>
+				<?php else : ?>
+					<p class="muted"><?php smliser_esc_html_e( 'This app has no changelog yet.' ); ?></p>
+				<?php endif; ?>
+			</section>
+<?php break; ?>
 
-		<section class="app-section app-reviews" id="reviews" aria-labelledby="app-reviews-title">
-			<h2 id="app-reviews-title"><?php smliser_esc_html_e( 'Ratings & Reviews' ); ?></h2>
+<?php case 'reviews': ?>
+			<section class="app-section app-reviews" id="reviews" aria-labelledby="app-reviews-title">
+				<h2 id="app-reviews-title"><?php smliser_esc_html_e( 'Ratings & Reviews' ); ?></h2>
 
 			<div class="app-reviews_summary">
 				<div class="app-reviews_average">
@@ -283,6 +329,8 @@ $review_total   = max( 1, (int) $review_summary['total'] );
 				</p>
 			<?php endif; ?>
 		</section>
+<?php break; ?>
+<?php endswitch; ?>
 	</div>
 
 	<aside class="app-aside">

@@ -548,6 +548,7 @@ return [
 		'Turn maintenance on' => '开启维护模式',
 		'Turn on' => '开启',
 		'Type' => '类型',
+		'URL' => '网址',
 		'Unable to delete' => '无法删除',
 		'Unable to delete %s.' => '无法删除 %s。',
 		'Unable to delete license' => '无法删除许可证',

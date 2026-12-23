@@ -49,6 +49,8 @@
 	const REQUEST_TIMEOUT_MS = 30000;
 
 	document.addEventListener( 'DOMContentLoaded', () => {
+		initReviewEditor();
+
 		document.querySelectorAll( 'form[data-smliser-form]' ).forEach( ( form ) => {
 			form.addEventListener( 'submit', ( event ) => {
 				event.preventDefault();
@@ -113,6 +115,48 @@
 	}
 
 	/**
+	 * Initialize the minimal rich-text editor for a review's content.
+	 * Keeps the toolbar small: bold, italic and little else.
+	 *
+	 * @return {void}
+	 */
+	function initReviewEditor() {
+		const textarea = document.querySelector( '#review-content' );
+
+		if ( ! textarea || 'undefined' === typeof tinymce ) {
+			return;
+		}
+
+		const isDark = 'dark' === document.documentElement.dataset.theme;
+
+		if ( tinymce.get( 'review-content' ) ) {
+			tinymce.remove( '#review-content' );
+		}
+
+		tinymce.init( {
+			selector: '#review-content',
+			skin: isDark ? 'oxide-dark' : 'oxide',
+			content_css: isDark ? 'dark' : 'default',
+			branding: false,
+			license_key: 'gpl',
+			menubar: false,
+			toolbar: 'bold italic | undo redo',
+			plugins: 'autoresize',
+			autoresize_bottom_margin: 16,
+			min_height: 140,
+			promotion: false,
+			setup( editor ) {
+				editor.on( 'init', () => {
+					requestAnimationFrame( () => {
+						textarea.style.opacity       = '1';
+						textarea.style.visibility    = 'visible';
+					} );
+				} );
+			},
+		} );
+	}
+
+	/**
 	 * Show only the fieldsets that belong to a select's current value.
 	 *
 	 * @param {HTMLSelectElement} select
@@ -146,6 +190,19 @@
 		}
 
 		const button = form.querySelector( '[type="submit"]' );
+
+		// Flush any TinyMCE editor inside this form so its HTML reaches the textarea.
+		if ( 'undefined' !== typeof tinymce ) {
+			for ( const id of Object.keys( tinymce.get() || {} ) ) {
+				const editor = tinymce.get( id );
+				const element = document.getElementById( id );
+
+				if ( element && form.contains( element ) ) {
+					editor.save();
+				}
+			}
+		}
+
 		const body   = new FormData( form );
 		const target = new URL( window.location.href ).searchParams.get( 'redirect_url' );
 

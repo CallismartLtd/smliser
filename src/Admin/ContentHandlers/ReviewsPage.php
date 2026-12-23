@@ -67,6 +67,8 @@ class ReviewsPage implements AdminPageInterface {
 			'approve' => $this->urlmanager->admin_url( 'admin/json/review-approve' )->url(),
 			'reject'  => $this->urlmanager->admin_url( 'admin/json/review-reject' )->url(),
 			'delete'  => $this->urlmanager->admin_url( 'admin/json/review-delete' )->url(),
+			// Bulk moderation of the selected reviews.
+			'bulk'    => $this->urlmanager->admin_url( 'admin/json/review-bulk' )->url(),
 		];
 		$vars         = compact( 'filters', 'result', 'request', 'urlmanager', 'page_handler', 'base_url', 'return_url', 'can_moderate', 'actions' );
 

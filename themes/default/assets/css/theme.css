@@ -3320,40 +3320,115 @@ code {
 
 .app-review-form {
 	margin-top: 20px;
-	padding: 18px;
+	padding: 20px 22px;
 	border: 1px solid var(--border);
-	border-radius: 10px;
+	border-radius: 12px;
 	background: var(--surface);
+	box-shadow: 0 1px 2px var(--shadow);
 }
 
 .app-review-form h3 {
-	margin-bottom: 12px;
-	font-size: 1rem;
+	margin: 0 0 16px;
+	font-size: 1.05rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.app-review-form p {
+	margin: 0 0 14px;
 }
 
 .app-review-form_field {
-	margin-bottom: 14px;
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 16px;
 }
 
-.app-review-form_field label {
+.app-review-form_field label,
+.app-review-form_label {
 	display: block;
-	margin-bottom: 5px;
+	margin-bottom: 6px;
 	font-weight: 600;
-	font-size: 13.5px;
+	font-size: 13px;
+	color: var(--ink);
+}
+
+.app-review-form_field .muted {
+	font-weight: 400;
+	font-size: 12px;
+	color: var(--muted);
 }
 
 .app-review-form_field input[type="text"],
 .app-review-form_field input[type="email"],
 .app-review-form_field textarea {
 	width: 100%;
-	max-width: 480px;
+	max-width: 520px;
+	padding: 8px 10px;
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: var(--ink);
+	background: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.app-review-form_label {
-	display: block;
-	margin-bottom: 5px;
-	font-weight: 600;
-	font-size: 13.5px;
+.app-review-form_field input[type="text"]:focus,
+.app-review-form_field input[type="email"]:focus,
+.app-review-form_field textarea:focus {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px rgba( 105, 140, 255, 0.12 );
+	outline: none;
+}
+
+.app-review-form_field textarea {
+	resize: vertical;
+	min-height: 140px;
+	font-family: inherit;
+}
+
+/* A 1-5 star picker: radios in 5..1 order, shown reversed, so the
+   checked star and every star above it light up. */
+.app-review-form_stars {
+	display: inline-flex;
+	flex-direction: row-reverse;
+	gap: 3px;
+	margin: 0;
+}
+
+.app-review-form_stars input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
+
+.app-review-form_stars label {
+	margin: 0;
+	color: var(--muted);
+	font-size: 24px;
+	cursor: pointer;
+	line-height: 1;
+}
+
+/* The character inside follows the label's state colour. */
+.app-review-form_stars label .app-star {
+	color: inherit;
+	font-size: inherit;
+}
+
+.app-review-form_stars input:checked~label,
+.app-review-form_stars label:hover,
+.app-review-form_stars label:hover~label {
+	color: #f59e0b;
+}
+
+.app-review-form_stars input:focus-visible~label {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+	border-radius: 4px;
 }
 
 /* A 1-5 star picker: radios in 5..1 order, shown reversed, so the

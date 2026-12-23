@@ -194,10 +194,32 @@ $found = sprintf( smliser_n( '%s review', '%s reviews', $total ), Format::number
 				<?php endif; ?>
 			</p>
 		<?php else : ?>
+			<?php if ( $can_moderate && isset( $actions['bulk'] ) ) : ?>
+				<form id="smliser-reviews-bulk" method="post" action="<?php echo escUrl( $actions['bulk'] ); ?>" data-smliser-form
+					data-confirm="<?php smliser_esc_attr_e( 'Apply the selected action to the chosen reviews?' ); ?>"
+					data-confirm-delete="<?php smliser_esc_attr_e( 'Delete the selected reviews for good? This cannot be undone.' ); ?>">
+					<div class="notice" data-smliser-form-message hidden></div>
+					<input type="hidden" name="redirect" value="<?php echo escAttr( $return_url ); ?>">
+					<div class="smliser-actions-wrapper">
+						<div class="smliser-bulk-actions">
+							<select name="bulk_action" id="smliser-bulk-action" class="smliser-bulk-action-select" required>
+								<option value=""><?php smliser_esc_html_e( 'Bulk Actions' ); ?></option>
+								<option value="approved"><?php smliser_esc_html_e( 'Approve' ); ?></option>
+								<option value="rejected"><?php smliser_esc_html_e( 'Reject' ); ?></option>
+								<option value="delete"><?php smliser_esc_html_e( 'Delete' ); ?></option>
+							</select>
+							<button type="submit" class="button action smliser-bulk-action-button" data-smliser-needs-selection><?php smliser_esc_html_e( 'Apply' ); ?></button>
+						</div>
+					</div>
+				</form>
+			<?php endif; ?>
 			<div class="smliser-reviews-table_scroll">
 				<table class="smliser-app-overview_table smliser-reviews-table">
 					<thead>
 						<tr>
+							<?php if ( $can_moderate ) : ?>
+								<th scope="col"><input type="checkbox" id="smliser-select-all" aria-label="<?php smliser_esc_attr_e( 'Select all' ); ?>"></th>
+							<?php endif; ?>
 							<th scope="col"><?php smliser_esc_html_e( 'Review' ); ?></th>
 							<th scope="col"><?php smliser_esc_html_e( 'App' ); ?></th>
 							<th scope="col"><?php smliser_esc_html_e( 'Status' ); ?></th>
@@ -213,6 +235,9 @@ $found = sprintf( smliser_n( '%s review', '%s reviews', $total ), Format::number
 							$stars  = str_repeat( '★', $review->rating ) . str_repeat( '☆', AppReview::MAX_RATING - $review->rating );
 							?>
 							<tr>
+								<?php if ( $can_moderate ) : ?>
+									<td><input type="checkbox" class="smliser-checkbox" form="smliser-reviews-bulk" name="ids[]" value="<?php echo escAttr( (string) $review->id ); ?>" aria-label="<?php /* translators: %d: review ID. */ echo escAttr( sprintf( smliser__( 'Select review #%d' ), $review->id ) ); ?>"></td>
+								<?php endif; ?>
 								<td class="smliser-reviews-table_review">
 									<div class="smliser-reviews-table_author">
 										<strong><?php echo escHtml( $review->author_name ); ?></strong>
@@ -222,7 +247,7 @@ $found = sprintf( smliser_n( '%s review', '%s reviews', $total ), Format::number
 										<div><strong><?php echo escHtml( $review->title ); ?></strong></div>
 									<?php endif; ?>
 									<?php if ( '' !== $review->content ) : ?>
-										<div class="smliser-app-overview_review-content"><?php echo escHtml( $review->content ); ?></div>
+										<div class="smliser-app-overview_review-content"><?php echo $review->content; // phpcs:ignore -- sanitized on submission (sanitize_editor), printed as HTML. ?></div>
 									<?php endif; ?>
 									<?php if ( $review->has_reply() ) : ?>
 										<div class="smliser-app-overview_review-reply">

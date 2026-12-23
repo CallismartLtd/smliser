@@ -156,7 +156,9 @@ final class AppReviewService extends DataStore {
 		}
 
 		$title   = mb_substr( self::sanitize_text( $data['title'] ?? '' ), 0, self::TITLE_MAX );
-		$content = mb_substr( self::sanitize_textarea( $data['content'] ?? '' ), 0, self::CONTENT_MAX );
+		// The review body allows minimal HTML (bold, italic, ...); it is sanitized
+		// on submission and the stored value is printed as-is on display.
+		$content = mb_substr( \sanitize_editor( $data['content'] ?? '' ), 0, self::CONTENT_MAX );
 		$now     = new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) );
 		$by_user = null !== $user_id && $user_id > 0;
 

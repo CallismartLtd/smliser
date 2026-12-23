@@ -344,7 +344,7 @@ $text           = [
 											<br><strong><?php echo escHtml( $review['title'] ); ?></strong>
 										<?php endif; ?>
 										<?php if ( '' !== $review['content'] ) : ?>
-											<div class="smliser-app-overview_review-content"><?php echo escHtml( $review['content'] ); // phpcs:ignore -- plain text, escaped on print. ?></div>
+											<div class="smliser-app-overview_review-content"><?php echo $review['content']; // phpcs:ignore -- sanitized on submission (sanitize_editor), printed as HTML. ?></div>
 										<?php endif; ?>
 										<?php if ( '' !== $review['reply'] ) : ?>
 											<div class="smliser-app-overview_review-reply">

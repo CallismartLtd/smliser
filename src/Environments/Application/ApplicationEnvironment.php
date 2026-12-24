@@ -547,17 +547,19 @@ class ApplicationEnvironment extends Environment {
 		$this->container->get( AppStorage::class );
 
 		/*
-		 * Boot environment bootstrappers (routing, assets, terminal inputs, etc.).
-		 */
-		$this->bootManager->bootAll();
-
-		/*
-		 * Trigger context identity authentication. The cron URL has no
-		 * identity: it is public and only runs work that is due.
+		 * Trigger context identity authentication before bootstrappers run, so
+		 * boot-time behaviour can gate on the signed-in user (e.g. loading their
+		 * locale preference). The cron URL has no identity: it is public and
+		 * only runs work that is due.
 		 */
 		if ( ! $this->cronRequest ) {
 			$this->container->get( IdentityService::class )->authenticate();
 		}
+
+		/*
+		 * Boot environment bootstrappers (routing, assets, terminal inputs, etc.).
+		 */
+		$this->bootManager->bootAll();
 	}
 
 	/**

@@ -97,7 +97,14 @@ class CheckoutActions {
 		// Guest checkout can be disabled by an administrator. When it is,
 		// buyers must be signed in before purchasing a license.
 		if ( null === $user && $this->is_guest_checkout_disabled() ) {
-			return $this->unavailable( new Exception( 'sign_in_required', smliser__( 'Please sign in before purchasing a license.' ), [ 'status' => 403 ] ) );
+			return View::make( 'checkout', [
+				'view'       => 'unavailable',
+				'message'    => smliser__( 'Please sign in before purchasing a license.' ),
+				'login_url'  => $this->urlmanager->login_url()
+					->add_query_param( 'redirect_url', \smliser_get_current_url()->url() )->url(),
+			], 403 )
+				->set_title( smliser__( 'Not available' ) )
+				->set_header( 'Cache-Control', 'no-store' );
 		}
 
 		if ( ! $tier->is_free() && [] === $options['onsite'] && [] === $options['remote'] ) {

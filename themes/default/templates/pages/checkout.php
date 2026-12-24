@@ -41,6 +41,15 @@
 $this->slot( 'pages.checkout.before-content', [ 'view' => $this->view() ] + $this->view()->get_data() );
 
 if ( 'unavailable' === $view ) {
+	$actions = [
+		[ 'label' => smliser__( 'Browse the repository' ), 'url' => $this->urls()->repository_url()->url(), 'accent' => true ],
+		[ 'label' => smliser__( 'Return to home' ), 'url' => $this->url( '/' )->url() ],
+	];
+
+	if ( isset( $login_url ) && '' !== $login_url ) {
+		$actions[] = [ 'label' => smliser__( 'Sign in' ), 'url' => $login_url ];
+	}
+
 	$this->partial(
 		'status',
 		[
@@ -48,10 +57,7 @@ if ( 'unavailable' === $view ) {
 			'diagram' => 'missing',
 			'heading' => smliser__( 'Not available' ),
 			'message' => $message,
-			'actions' => [
-				[ 'label' => smliser__( 'Browse the repository' ), 'url' => $this->urls()->repository_url()->url(), 'accent' => true ],
-				[ 'label' => smliser__( 'Return to home' ), 'url' => $this->url( '/' )->url() ],
-			],
+			'actions' => $actions,
 		]
 	);
 	return;

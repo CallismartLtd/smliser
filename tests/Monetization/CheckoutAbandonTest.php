@@ -104,7 +104,8 @@ final class CheckoutAbandonTest extends TestCase {
 			$bare( LicenseDelivery::class ),
 			$bare( URLManager::class ),
 			new Guard(),
-			$this->csrf
+			$this->csrf,
+			$bare( Settings::class )
 		);
 	}
 
@@ -243,7 +244,8 @@ final class CheckoutAbandonTest extends TestCase {
 			$bare( LicenseDelivery::class ),
 			$bare( URLManager::class ),
 			new Guard(),
-			$this->csrf
+			$this->csrf,
+			Settings::instance( $storage )
 		);
 	}
 

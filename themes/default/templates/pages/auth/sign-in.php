@@ -46,7 +46,9 @@ if ( null !== $this->principal() ) {
 
 	<div class="panel-links">
 		<p><a href="<?php echo escUrl( $this->urls()->login_url( 'forgot-password' )->url() ); ?>"><?php smliser_esc_html_e( 'Forgot your password?' ); ?></a></p>
-		<p><?php smliser_esc_html_e( 'No account?' ); ?> <a href="<?php echo escUrl( $this->urls()->login_url( 'signup', '' !== $redirect_url ? [ 'redirect_url' => $redirect_url ] : [] )->url() ); ?>"><?php smliser_esc_html_e( 'Create one' ); ?></a></p>
+		<?php if ( ! $registration_disabled ) : ?>
+			<p><?php smliser_esc_html_e( 'No account?' ); ?> <a href="<?php echo escUrl( $this->urls()->login_url( 'signup', '' !== $redirect_url ? [ 'redirect_url' => $redirect_url ] : [] )->url() ); ?>"><?php smliser_esc_html_e( 'Create one' ); ?></a></p>
+		<?php endif; ?>
 	</div>
 </div>
 <?php $this->slot( 'pages.auth.sign-in.after-content', [ 'view' => $this->view() ] + $this->view()->get_data() ); ?>

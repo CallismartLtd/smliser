@@ -646,6 +646,25 @@ class OptionsPage implements AdminPageInterface {
 					),
 				],
 			],
+			'accounts' => [
+				'title'       => smliser__( 'Accounts and checkout' ),
+				'description' => smliser__( 'Who can create accounts and buy licenses on this site.' ),
+				'icon'        => 'ti ti-users',
+				'fields'      => [
+					$this->checkbox_field(
+						smliser__( 'Disable Account Registration' ),
+						smliser__( 'Prevent visitors from creating new accounts. The sign-up page redirects to sign-in and no new accounts can be created.' ),
+						Settings::DISABLE_REGISTRATION,
+						$settings->get( Settings::DISABLE_REGISTRATION, '0' )
+					),
+					$this->checkbox_field(
+						smliser__( 'Disable Guest Checkout' ),
+						smliser__( 'Require buyers to sign in before purchasing a license. Guests without an account cannot start a checkout.' ),
+						Settings::DISABLE_GUEST_CHECKOUT,
+						$settings->get( Settings::DISABLE_GUEST_CHECKOUT, '0' )
+					),
+				],
+			],
 			'legal' => [
 				'title'       => smliser__( 'Legal pages' ),
 				'description' => smliser__( 'Linked from sign-up, checkout and the public pages.' ),

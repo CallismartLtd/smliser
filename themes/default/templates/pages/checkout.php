@@ -137,7 +137,9 @@ $date = static fn ( ?DateTimeImmutable $at ) : string => smliser_format_date( $a
 				<p><?php smliser_esc_html_e( 'Sign in or create an account to get this license.' ); ?></p>
 				<p class="smliser-choice-buttons">
 					<a class="btn btn-accent" href="<?php echo escUrl( $login_url ); ?>"><?php smliser_esc_html_e( 'Sign in' ); ?></a>
-					<a class="btn" href="<?php echo escUrl( $signup_url ); ?>"><?php smliser_esc_html_e( 'Create an account' ); ?></a>
+					<?php if ( ! $registration_disabled ) : ?>
+						<a class="btn" href="<?php echo escUrl( $signup_url ); ?>"><?php smliser_esc_html_e( 'Create an account' ); ?></a>
+					<?php endif; ?>
 				</p>
 			<?php elseif ( ! $email_verified ) : ?>
 				<p class="notice"><?php smliser_esc_html_e( 'Verify your email address to get this license.' ); ?></p>

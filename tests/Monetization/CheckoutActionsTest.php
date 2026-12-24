@@ -378,7 +378,8 @@ final class CheckoutActionsTest extends TestCase {
 			$bare( LicenseDelivery::class ),
 			$urls,
 			$bare( Guard::class ),
-			new CSRF( 'test-secret', 'test-salt', $sessions, false, 'test-csrf' )
+			new CSRF( 'test-secret', 'test-salt', $sessions, false, 'test-csrf' ),
+			Settings::instance( $this->createStub( SettingsStorageInterface::class ) )
 		);
 
 		$view = $actions->checkout_page( new Request( [], [], 'GET', '/checkout/9' ) );

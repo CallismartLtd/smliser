@@ -85,6 +85,7 @@ final class AuthPages {
 			->set( 'redirect_url', $this->redirect_url( $request ) )
 			->set( 'passkey_options_url', $this->urls->login_url( 'form/passkey/options' )->url() )
 			->set( 'passkey_verify_url', $this->urls->login_url( 'form/passkey/verify' )->url() )
+			->set( 'registration_disabled', $this->is_registration_disabled() )
 			->add_script( 'passkeys' );
 	}
 
@@ -133,6 +134,12 @@ final class AuthPages {
 	 * @return View
 	 */
 	public function sign_up( Request $request ) : View {
+		// New account registration can be disabled by an administrator. When
+		// it is, the signup page sends the visitor to sign-in instead.
+		if ( $this->is_registration_disabled() ) {
+			return $this->sign_in( $request );
+		}
+
 		// ?email= fills the address in, e.g. from the email that delivers a purchased license.
 		$email = trim( (string) $request->get( 'email', '' ) );
 
@@ -154,6 +161,19 @@ final class AuthPages {
 		$url = URL::from( (string) $request->get( 'redirect_url', '' ) );
 
 		return $url->is_valid() && $url->get_origin() === $this->urls->url()->get_origin() ? $url->url() : '';
+	}
+
+	/**
+	 * Whether new account registration is disabled by an administrator.
+	 *
+	 * @return bool
+	 */
+	private function is_registration_disabled() : bool {
+		return in_array(
+			strtolower( (string) $this->settings->get( Settings::DISABLE_REGISTRATION, '0' ) ),
+			[ '1', 'true', 'yes', 'on' ],
+			true
+		);
 	}
 
 	/**

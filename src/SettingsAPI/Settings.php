@@ -134,6 +134,20 @@ class Settings {
 	public const REVIEW_MODERATION = 'review_moderation';
 
 	/**
+	 * The option name for disabling new account registration. When on,
+	 * visitors cannot create accounts; the signup page redirects to sign-in.
+	 * Off by default: registration is allowed.
+	 */
+	public const DISABLE_REGISTRATION = 'disable_registration';
+
+	/**
+	 * The option name for disabling guest checkout. When on, buyers must be
+	 * signed in before purchasing a license. Off by default: guest checkout
+	 * is allowed.
+	 */
+	public const DISABLE_GUEST_CHECKOUT = 'disable_guest_checkout';
+
+	/**
 	 * The option name for the Terms URL.
 	 */
 	public const TERMS_URL = 'terms_url';

@@ -15,6 +15,7 @@ use Callismart\Mail\Mailer;
 use SmartLicenseServer\Email\Templates\Licenses\LicenseIssuedEmail;
 use SmartLicenseServer\Monetization\License;
 use SmartLicenseServer\Monetization\Sales\LicenseDelivery;
+use SmartLicenseServer\SettingsAPI\Settings;
 
 /**
  * Emails a license issued by a confirmed provider sale.
@@ -23,7 +24,8 @@ final class SendSaleLicenseEmailJob implements JobHandlerInterface {
 
 	public function __construct(
 		private Mailer $mailer,
-		private LicenseDelivery $delivery
+		private LicenseDelivery $delivery,
+		private Settings $settings
 	) {}
 
 	/**
@@ -42,6 +44,12 @@ final class SendSaleLicenseEmailJob implements JobHandlerInterface {
 
 		if ( $delivery instanceof \SmartLicenseServer\Exceptions\Exception ) {
 			return [ 'success' => false, 'message' => $delivery->get_error_message() ];
+		}
+
+		// Account registration can be disabled by an administrator. When it is,
+		// the license email must not offer a signup link.
+		if ( $this->is_registration_disabled() ) {
+			$delivery['account_signup_url'] = '';
 		}
 
 		$email   = new LicenseIssuedEmail( $license, $license->get_licensee_email(), $delivery );
@@ -66,5 +74,18 @@ final class SendSaleLicenseEmailJob implements JobHandlerInterface {
 	 */
 	public static function get_job_description() : string {
 		return smliser__( 'Asynchronously email the license details to the buyer after a sale.' );
+	}
+
+	/**
+	 * Whether new account registration is disabled by an administrator.
+	 *
+	 * @return bool
+	 */
+	private function is_registration_disabled() : bool {
+		return in_array(
+			strtolower( (string) $this->settings->get( Settings::DISABLE_REGISTRATION, '0' ) ),
+			[ '1', 'true', 'yes', 'on' ],
+			true
+		);
 	}
 }

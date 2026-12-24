@@ -33,6 +33,7 @@ use SmartLicenseServer\Monetization\Sales\SalesUrls;
 use SmartLicenseServer\Security\Actors\User;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\CSRF\CSRF;
+use SmartLicenseServer\SettingsAPI\Settings;
 
 /**
  * The checkout: the pages buyers see and the actions they take.
@@ -64,7 +65,8 @@ class CheckoutActions {
 		private LicenseDelivery $delivery,
 		private URLManager $urlmanager,
 		private Guard $guard,
-		private CSRF $csrf
+		private CSRF $csrf,
+		private Settings $settings
 	) {}
 
 	/*
@@ -92,6 +94,12 @@ class CheckoutActions {
 		$options = $this->sales->get_payment_options( $tier );
 		$renew   = $this->renewable_license( (int) $request->query( 'renew', 0 ), $tier, $user );
 
+		// Guest checkout can be disabled by an administrator. When it is,
+		// buyers must be signed in before purchasing a license.
+		if ( null === $user && $this->is_guest_checkout_disabled() ) {
+			return $this->unavailable( new Exception( 'sign_in_required', smliser__( 'Please sign in before purchasing a license.' ), [ 'status' => 403 ] ) );
+		}
+
 		if ( ! $tier->is_free() && [] === $options['onsite'] && [] === $options['remote'] ) {
 			return $this->unavailable( new Exception( 'no_options', smliser__( 'This option cannot be bought at the moment.' ), [ 'status' => 410 ] ) );
 		}
@@ -112,6 +120,8 @@ class CheckoutActions {
 			'claim_url'     => $this->urlmanager->url( sprintf( '%s/%d/claim', SalesUrls::CHECKOUT_PATH, $tier->get_id() ) )->url(),
 			'login_url'     => $this->urlmanager->login_url()->add_query_param( 'redirect_url', \smliser_get_current_url()->url() )->url(),
 			'signup_url'    => $this->urlmanager->login_url( 'signup' )->add_query_param( 'redirect_url', \smliser_get_current_url()->url() )->url(),
+			'registration_disabled' => $this->is_registration_disabled(),
+			'guest_checkout_disabled' => $this->is_guest_checkout_disabled(),
 		] )
 			->set_title( sprintf( /* translators: %s: app name. */ smliser__( 'Buy %s' ), $app->get_name() ) );
 	}
@@ -181,7 +191,7 @@ class CheckoutActions {
 				$data['delivery'] = is_array( $delivery ) ? [
 					'license_document_url' => $delivery['license_document_url'],
 					'app_download_url'     => $delivery['app_download_url'],
-					'account_signup_url'   => null === $this->user() ? $delivery['account_signup_url'] : '',
+					'account_signup_url'   => null === $this->user() && ! $this->is_registration_disabled() ? $delivery['account_signup_url'] : '',
 					'expires_at'           => $delivery['expires_at'],
 				] : null;
 			}
@@ -238,6 +248,13 @@ class CheckoutActions {
 		}
 
 		$user   = $this->user();
+
+		// Guest checkout can be disabled by an administrator. When it is,
+		// buyers must be signed in before starting a checkout.
+		if ( null === $user && $this->is_guest_checkout_disabled() ) {
+			return $this->error( new Exception( 'sign_in_required', smliser__( 'Please sign in before purchasing a license.' ), [ 'status' => 401 ] ) );
+		}
+
 		$result = $this->sales->start(
 			$tier,
 			$this->input_string( $request, 'provider_id' ),
@@ -661,6 +678,32 @@ class CheckoutActions {
 	 */
 	private function browser_hash() : string {
 		return hash( 'sha256', $this->csrf->token( 'checkout-browser' ) );
+	}
+
+	/**
+	 * Whether guest checkout is disabled by an administrator.
+	 *
+	 * @return bool
+	 */
+	private function is_guest_checkout_disabled() : bool {
+		return in_array(
+			strtolower( (string) $this->settings->get( Settings::DISABLE_GUEST_CHECKOUT, '0' ) ),
+			[ '1', 'true', 'yes', 'on' ],
+			true
+		);
+	}
+
+	/**
+	 * Whether new account registration is disabled by an administrator.
+	 *
+	 * @return bool
+	 */
+	private function is_registration_disabled() : bool {
+		return in_array(
+			strtolower( (string) $this->settings->get( Settings::DISABLE_REGISTRATION, '0' ) ),
+			[ '1', 'true', 'yes', 'on' ],
+			true
+		);
 	}
 
 	/**

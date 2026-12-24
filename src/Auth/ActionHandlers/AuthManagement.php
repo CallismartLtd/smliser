@@ -503,6 +503,19 @@ class AuthManagement {
 		return false !== filter_var( $remote, FILTER_VALIDATE_IP ) ? $remote : 'unresolved_ip';
 	}
 
+	/**
+	 * Whether new account registration is disabled by an administrator.
+	 *
+	 * @return bool
+	 */
+	private function is_registration_disabled() : bool {
+		return in_array(
+			strtolower( (string) $this->settings->get( Settings::DISABLE_REGISTRATION, '0' ) ),
+			[ '1', 'true', 'yes', 'on' ],
+			true
+		);
+	}
+
 	/*
 	|--------------------------------------------------
 	| SIGNUP
@@ -519,6 +532,14 @@ class AuthManagement {
 	 * @return Response JSON response
 	 */
 	public function handle_signup( Request $request ) : Response {
+		if ( $this->is_registration_disabled() ) {
+			return static::error_response(
+				403,
+				'registration_disabled',
+				smliser__( 'New account registration is disabled. Please sign in instead.' )
+			);
+		}
+
 		if ( ! $request->has( 'agree_terms' ) ) {
 			return static::error_response(
 				400,

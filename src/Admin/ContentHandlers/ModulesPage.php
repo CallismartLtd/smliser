@@ -214,7 +214,8 @@ class ModulesPage implements AdminPageInterface {
 	 * @return list<array<string, mixed>> See card().
 	 */
 	public function theme_cards( string $active ) : array {
-		$cards = [ $this->installed_theme_card( $this->themes->default_theme(), $active, null ) ];
+		$cards   = [ $this->installed_theme_card( $this->themes->default_theme(), $active, null ) ];
+		$updates = $this->theme_installer->cached_updates();
 
 		foreach ( $this->themes->installed() as $slug => $theme ) {
 			$record = $this->theme_installer->record( $slug );
@@ -232,7 +233,7 @@ class ModulesPage implements AdminPageInterface {
 				continue;
 			}
 
-			$cards[] = $this->installed_theme_card( $theme, $active, $record );
+			$cards[] = $this->installed_theme_card( $theme, $active, $record, $updates[ $slug ] ?? null );
 		}
 
 		return $cards;
@@ -249,6 +250,7 @@ class ModulesPage implements AdminPageInterface {
 	public function extension_cards() : array {
 		$skipped = $this->extensions->not_loading();
 		$cards   = [];
+		$updates = $this->extension_installer->cached_updates();
 
 		foreach ( $this->extensions->installed() as $slug => $extension ) {
 			$record = $this->extension_installer->record( $slug );
@@ -269,7 +271,7 @@ class ModulesPage implements AdminPageInterface {
 				continue;
 			}
 
-			$cards[] = $this->installed_extension_card( $extension, $record, $skipped[ $slug ] ?? null );
+			$cards[] = $this->installed_extension_card( $extension, $record, $skipped[ $slug ] ?? null, $updates[ $slug ] ?? null );
 		}
 
 		return $cards;
@@ -396,9 +398,10 @@ class ModulesPage implements AdminPageInterface {
 	 * @param Theme                     $theme
 	 * @param string                    $active Slug of the theme rendering the pages.
 	 * @param array<string, mixed>|null $record Its package record; null for the default theme or a copied-in theme.
+	 * @param array<string, mixed>|null $update The cached marketplace update result for this theme, or null.
 	 * @return array<string, mixed>
 	 */
-	private function installed_theme_card( Theme $theme, string $active, ?array $record ) : array {
+	private function installed_theme_card( Theme $theme, string $active, ?array $record, ?array $update = null ) : array {
 		$builtin  = ThemeManager::DEFAULT_SLUG === $theme->slug;
 		$children = $builtin ? [] : $this->themes->children( $theme->slug );
 		$parent   = null !== $theme->parent && ThemeManager::DEFAULT_SLUG !== $theme->parent ? $theme->parent : null;
@@ -423,6 +426,10 @@ class ModulesPage implements AdminPageInterface {
 		}
 
 		$badges[] = [ $builtin ? smliser__( 'Built in' ) : ThemeInstaller::describe_source( $record ), 'muted' ];
+
+		if ( null !== $update && true === $update['update'] ) {
+			$badges[] = [ \sprintf( smliser__( 'Version %s is available.' ), $update['latest'] ), 'info' ];
+		}
 
 		if ( ! $is_on && $theme->supports( \SMLISER_VER ) ) {
 			$actions[] = $this->action( 'activate', smliser__( 'Activate' ), 'ti ti-player-play' );
@@ -462,9 +469,10 @@ class ModulesPage implements AdminPageInterface {
 	 * @param Extension                 $extension
 	 * @param array<string, mixed>|null $record  Its package record; null for an extension copied in by hand.
 	 * @param string|null               $skipped Why it does not load although it is enabled; null when it does, or is disabled.
+	 * @param array<string, mixed>|null $update  The cached marketplace update result for this extension, or null.
 	 * @return array<string, mixed>
 	 */
-	private function installed_extension_card( Extension $extension, ?array $record, ?string $skipped ) : array {
+	private function installed_extension_card( Extension $extension, ?array $record, ?string $skipped, ?array $update = null ) : array {
 		$enabled    = $this->extensions->is_enabled( $extension->slug );
 		$dependents = $enabled ? $this->extensions->dependents( $extension->slug ) : [];
 		$missing    = \array_values( \array_filter( $extension->depends, fn ( string $slug ) : bool => ! $this->extensions->is_enabled( $slug ) ) );
@@ -492,6 +500,10 @@ class ModulesPage implements AdminPageInterface {
 		}
 
 		$badges[] = [ ExtensionInstaller::describe_source( $record ), 'muted' ];
+
+		if ( null !== $update && true === $update['update'] ) {
+			$badges[] = [ \sprintf( smliser__( 'Version %s is available.' ), $update['latest'] ), 'info' ];
+		}
 
 		if ( null !== $skipped ) {
 			$meta[] = [ 'ti ti-alert-triangle', $skipped ];

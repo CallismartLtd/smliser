@@ -165,6 +165,12 @@ class ExtensionManagement {
 				$this->preferences->save_license( 'extension', $slug, $license );
 			}
 
+			// A successful update invalidates the cached check so the next
+			// page load doesn't show a stale "update available" badge.
+			if ( null !== $result ) {
+				$this->installer->invalidateCachedCheck();
+			}
+
 			return null === $result
 				? $this->ok( \sprintf( smliser__( 'The extension "%s" is up to date.' ), $slug ) )
 				: $this->installed( $result, false );
@@ -182,7 +188,7 @@ class ExtensionManagement {
 	 */
 	public function check( Request $request ) : Response {
 		return $this->run( function () : Response {
-			$updates   = $this->installer->check_updates();
+			$updates   = $this->installer->check_updates( null, true );
 			$available = \count( \array_filter( $updates, static fn ( array $u ) : bool => $u['update'] ) );
 			$failed    = \count( \array_filter( $updates, static fn ( array $u ) : bool => null !== $u['error'] ) );
 

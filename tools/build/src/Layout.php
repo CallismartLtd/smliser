@@ -66,11 +66,11 @@ final class Layout {
 	 */
 	public function root_files() : array {
 		return [
-			'LICENSE'           => 'LICENSE',
-			'changelog.md'      => 'changelog.md',
-			'readme.md'         => 'readme.md',
-			'.env.example'      => '.env.example',
-			'.htaccess.example' => '.htaccess.example',
+			'LICENSE'               => 'LICENSE',
+			'changelog.md'          => 'changelog.md',
+			'tools/build/stubs/readme.md' => 'readme.md',
+			'.env.example'          => '.env.example',
+			'.htaccess.example'     => '.htaccess.example',
 		];
 	}
 

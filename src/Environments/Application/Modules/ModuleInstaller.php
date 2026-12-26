@@ -13,6 +13,7 @@ namespace SmartLicenseServer\Environments\Application\Modules;
 use RuntimeException;
 use SmartLicenseServer\Core\UploadedFile;
 use SmartLicenseServer\Environments\Application\Assets\PublicAssets;
+use SmartLicenseServer\Environments\Application\Boot\InstallationState;
 use SmartLicenseServer\Environments\Application\Update\PackageVerifier;
 use SmartLicenseServer\Environments\Application\Update\UpdateException;
 use SmartLicenseServer\Environments\Application\Update\UpdateProgressTrait;
@@ -95,6 +96,14 @@ abstract class ModuleInstaller {
 	public const MARKETPLACE_TYPE = '';
 
 	/**
+	 * How long a module update check result is reused before the marketplace
+	 * is asked again, in seconds. Matches UpdateService::CHECK_TTL.
+	 *
+	 * @var int
+	 */
+	public const MODULE_CHECK_TTL = 43200;
+
+	/**
 	 * Working folder, inside the installed folder (same filesystem, so swaps are renames).
 	 */
 	public const WORK_DIR = '.work';
@@ -153,18 +162,20 @@ abstract class ModuleInstaller {
 	/**
 	 * Constructor.
 	 *
-	 * @param FileSystem      $fs       Filesystem API.
-	 * @param ModuleManager   $modules  The installed modules of this type.
-	 * @param PublicAssets    $assets   Publishes each module's assets in public/.
-	 * @param PackageVerifier $verifier Checks a package against its checksums and signature.
-	 * @param UpdateServer    $server   The marketplace.
+	 * @param FileSystem         $fs       Filesystem API.
+	 * @param ModuleManager      $modules  The installed modules of this type.
+	 * @param PublicAssets       $assets   Publishes each module's assets in public/.
+	 * @param PackageVerifier    $verifier Checks a package against its checksums and signature.
+	 * @param UpdateServer       $server   The marketplace.
+	 * @param InstallationState  $state    The installation state, where the last check is cached.
 	 */
 	public function __construct(
 		protected FileSystem $fs,
 		protected ModuleManager $modules,
 		protected PublicAssets $assets,
 		protected PackageVerifier $verifier,
-		protected UpdateServer $server
+		protected UpdateServer $server,
+		private InstallationState $state
 	) {}
 
 	/*
@@ -447,11 +458,41 @@ abstract class ModuleInstaller {
 	 * slug for this type (marketplace: false); it is left out when the
 	 * marketplace does not publish it or cannot be asked.
 	 *
+	 * The result is cached in the installation state for MODULE_CHECK_TTL so a
+	 * scheduled check does not ask the marketplace again and again. Pass
+	 * $refresh = true to ask the marketplace even when a recent result is
+	 * cached (used by a user-initiated check).
+	 *
 	 * @param callable|null $progress Progress callback, see UpdateProgressTrait.
+	 * @param bool          $refresh  Ask the marketplace even when the last check is recent.
 	 * @return array<string, array{installed: ?string, latest: ?string, update: bool, error: ?string, marketplace: bool, paid: bool}>
 	 *         marketplace: installed from the marketplace; paid: its download needs a license key.
 	 */
-	public function check_updates( ?callable $progress = null ) : array {
+	public function check_updates( ?callable $progress = null, bool $refresh = false ) : array {
+		if ( ! $refresh ) {
+			$cached = $this->read_cached_check();
+
+			if ( null !== $cached ) {
+				$this->report( $progress, 'check', self::STATUS_INFO, sprintf( smliser__( 'Using the check made at %s.' ), $cached['checked_at'] ) );
+
+				return $cached['results'];
+			}
+		}
+
+		$results = $this->fetch_checks( $progress );
+
+		$this->store_cached_check( $results );
+
+		return $results;
+	}
+
+	/**
+	 * Ask the marketplace for the latest version of every installed module it publishes.
+	 *
+	 * @param callable|null $progress Progress callback, see UpdateProgressTrait.
+	 * @return array<string, array{installed: ?string, latest: ?string, update: bool, error: ?string, marketplace: bool, paid: bool}>
+	 */
+	private function fetch_checks( ?callable $progress = null ) : array {
 		$results = [];
 
 		foreach ( $this->modules->installed() as $slug => $module ) {
@@ -482,6 +523,112 @@ abstract class ModuleInstaller {
 		}
 
 		return $results;
+	}
+
+	/**
+	 * Read a cached marketplace check result for this module type, or null
+	 * when there is none or it is older than MODULE_CHECK_TTL.
+	 *
+	 * @return array{checked_at: string, results: array<string, array>}|null
+	 */
+	private function read_cached_check() : ?array {
+		$section = $this->state->update_section( InstallationState::UPDATE_MODULE_CHECK );
+
+		if ( ! is_array( $section ) ) {
+			return null;
+		}
+
+		$key    = static::MARKETPLACE_TYPE;
+		$entry  = $section[ $key ] ?? null;
+
+		if ( ! is_array( $entry ) ) {
+			return null;
+		}
+
+		$checked_at = (string) ( $entry['checked_at'] ?? '' );
+
+		if ( '' === $checked_at || time() - strtotime( $checked_at ) >= self::MODULE_CHECK_TTL ) {
+			return null;
+		}
+
+		return $entry;
+	}
+
+	/**
+	 * Record the marketplace check result for this module type, keyed by its
+	 * marketplace app type so themes and extensions are cached side by side.
+	 *
+	 * @param array<string, array{installed: ?string, latest: ?string, update: bool, error: ?string, marketplace: bool, paid: bool}> $results
+	 * @return void
+	 * @throws \RuntimeException When the state cannot be written.
+	 */
+	private function store_cached_check( array $results ) : void {
+		$key   = static::MARKETPLACE_TYPE;
+		$entry = [ 'checked_at' => gmdate( DATE_ATOM ), 'results' => $results ];
+
+		$this->state->change(
+			static function ( array $state ) use ( $key, $entry ) : array {
+				$update     = is_array( $state['update'] ?? null ) ? $state['update'] : [];
+				$module_check = is_array( $update[ InstallationState::UPDATE_MODULE_CHECK ] ?? null ) ? $update[ InstallationState::UPDATE_MODULE_CHECK ] : [];
+				$module_check[ $key ] = $entry;
+				$update[ InstallationState::UPDATE_MODULE_CHECK ] = $module_check;
+				$state['update'] = $update;
+
+				return $state;
+			}
+		);
+	}
+
+	/**
+	 * Remove the cached marketplace check result for this module type, so the
+	 * next page load or scheduled check fetches fresh data from the
+	 * marketplace. Called after a module is successfully updated so stale
+	 * "update available" badges don't persist.
+	 *
+	 * @return void
+	 * @throws \RuntimeException When the state cannot be written.
+	 */
+	public function invalidateCachedCheck() : void {
+		$key = static::MARKETPLACE_TYPE;
+
+		$this->state->change(
+			static function ( array $state ) use ( $key ) : array {
+				$update     = is_array( $state['update'] ?? null ) ? $state['update'] : [];
+				$module_check = is_array( $update[ InstallationState::UPDATE_MODULE_CHECK ] ?? null ) ? $update[ InstallationState::UPDATE_MODULE_CHECK ] : [];
+
+				if ( isset( $module_check[ $key ] ) ) {
+					unset( $module_check[ $key ] );
+
+					if ( empty( $module_check ) ) {
+						unset( $update[ InstallationState::UPDATE_MODULE_CHECK ] );
+					} else {
+						$update[ InstallationState::UPDATE_MODULE_CHECK ] = $module_check;
+					}
+
+					if ( empty( $update ) ) {
+						unset( $state['update'] );
+					} else {
+						$state['update'] = $update;
+					}
+				}
+
+				return $state;
+			}
+		);
+	}
+
+	/**
+	 * The cached marketplace update results for installed modules, keyed by
+	 * slug, or null when there is no recent cache. Does not contact the
+	 * marketplace; used to draw update badges on the admin modules page
+	 * without a network request.
+	 *
+	 * @return array<string, array{installed: ?string, latest: ?string, update: bool, error: ?string, marketplace: bool, paid: bool}>|null
+	 */
+	public function cached_updates() : ?array {
+		$cached = $this->read_cached_check();
+
+		return null === $cached ? null : $cached['results'];
 	}
 
 	/**

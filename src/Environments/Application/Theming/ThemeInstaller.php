@@ -12,6 +12,7 @@ namespace SmartLicenseServer\Environments\Application\Theming;
 
 use RuntimeException;
 use SmartLicenseServer\Environments\Application\Assets\PublicAssets;
+use SmartLicenseServer\Environments\Application\Boot\InstallationState;
 use SmartLicenseServer\Environments\Application\Modules\Module;
 use SmartLicenseServer\Environments\Application\Modules\ModuleInstaller;
 use SmartLicenseServer\Environments\Application\Update\PackageVerifier;
@@ -49,20 +50,22 @@ final class ThemeInstaller extends ModuleInstaller {
 	/**
 	 * Constructor.
 	 *
-	 * @param FileSystem      $fs       Filesystem API.
-	 * @param ThemeManager    $themes   The installed themes and the active one.
-	 * @param PublicAssets    $assets   Publishes each theme's assets in public/.
-	 * @param PackageVerifier $verifier Checks a package against its checksums and signature.
-	 * @param UpdateServer    $server   The marketplace.
+	 * @param FileSystem         $fs       Filesystem API.
+	 * @param ThemeManager       $themes   The installed themes and the active one.
+	 * @param PublicAssets       $assets   Publishes each theme's assets in public/.
+	 * @param PackageVerifier    $verifier Checks a package against its checksums and signature.
+	 * @param UpdateServer       $server   The marketplace.
+	 * @param InstallationState  $state    The installation state, where the last check is cached.
 	 */
 	public function __construct(
 		FileSystem $fs,
 		private ThemeManager $themes,
 		PublicAssets $assets,
 		PackageVerifier $verifier,
-		UpdateServer $server
+		UpdateServer $server,
+		InstallationState $state
 	) {
-		parent::__construct( $fs, $themes, $assets, $verifier, $server );
+		parent::__construct( $fs, $themes, $assets, $verifier, $server, $state );
 	}
 
 	/**

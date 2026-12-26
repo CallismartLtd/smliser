@@ -34,6 +34,10 @@
 			button.addEventListener( 'click', () => runAction( root, button ) );
 		} );
 
+		root.querySelectorAll( '[data-module-action]' ).forEach( ( button ) => {
+			button.addEventListener( 'click', () => runModuleAction( root, button ) );
+		} );
+
 		root.querySelector( '#smliser-update-auto' )?.addEventListener( 'submit', ( event ) => {
 			event.preventDefault();
 			saveAuto( root, event.currentTarget );
@@ -78,6 +82,46 @@
 			done( response?.data?.message || 'Done.', 'success' );
 		} catch ( error ) {
 			restore();
+			SmliserToast.show( error?.message || smliserI18n.__( 'The request failed.' ), { type: 'error' } );
+		}
+	}
+
+	/**
+	 * Run a module (theme/extension) update from the updates page.
+	 *
+	 * @param {HTMLElement}       root
+	 * @param {HTMLButtonElement} button
+	 * @return {Promise<void>}
+	 */
+	async function runModuleAction( root, button ) {
+		const kind   = button.dataset.moduleKind;   // "theme" or "extension"
+		const action = button.dataset.moduleAction; // "update"
+		const slug   = button.dataset.moduleSlug;
+
+		if ( button.dataset.confirm && ! await SmliserModal.confirm( button.dataset.confirm ) ) {
+			return;
+		}
+
+		const body = new FormData();
+		body.set( 'slug', slug );
+
+		const restore = setBusy( root, button );
+
+		try {
+			const response = await postModule( kind, action, body, TIMEOUT_MS );
+
+			done( response?.data?.message || smliserI18n.__( 'Done.' ), 'success' );
+		} catch ( error ) {
+			restore();
+
+			if ( 'license_required' === error?.code ) {
+				SmliserToast.show(
+					smliserI18n.__( 'This module is paid. Save its license key and service ID on the Modules page first, then update again.' ),
+					{ type: 'warning' }
+				);
+				return;
+			}
+
 			SmliserToast.show( error?.message || smliserI18n.__( 'The request failed.' ), { type: 'error' } );
 		}
 	}
@@ -166,6 +210,30 @@
 	 */
 	function post( action, body, timeout ) {
 		return request( action, { method: 'POST', body }, timeout );
+	}
+
+	/**
+	 * POST to a module (theme/extension) endpoint: admin/json/<kind>s/<action>.
+	 *
+	 * @param {string}   kind    "theme" or "extension".
+	 * @param {string}   action  Endpoint action, e.g. "update".
+	 * @param {FormData} body
+	 * @param {number}   timeout
+	 * @return {Promise<Object>}
+	 */
+	function postModule( kind, action, body, timeout ) {
+		const controller = new AbortController();
+		const timer      = setTimeout( () => controller.abort(), timeout );
+
+		const url = new URL( smliser_var.ajaxURL, window.location.href );
+		url.pathname = `${ url.pathname.replace( /\/+$/, '' ) }/${ kind }s/${ action }`;
+
+		return smliserFetchJSON( url, {
+			method: 'POST',
+			body,
+			credentials: 'same-origin',
+			signal: controller.signal,
+		} ).finally( () => clearTimeout( timer ) );
 	}
 
 	/**

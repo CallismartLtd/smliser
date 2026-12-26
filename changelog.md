@@ -48,6 +48,37 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ### Changed
 
+- Extension and theme update checks are cached in the installation state for
+  12 hours, just like the core update check, so the scheduled check for
+  marketplace updates no longer asks the update server about every installed
+  module on each run. A user-initiated check (admin page or console) still
+  asks the marketplace for a fresh result.
+
+- The Modules page shows an "Update available" badge on each installed theme
+  and extension card when the cached marketplace check reports a newer version,
+  instead of only after clicking "Check for updates".
+
+- The Tools > Updates page now lists theme and extension updates alongside the
+  core update, drawn from the cached marketplace check. Clicking "Check now"
+  refreshes the core, theme and extension checks together.
+
+- The build now packages a separate `readme.md` (from `tools/build/stubs/`)
+  instead of the repository's root `readme.md`. The packaged copy drops links
+  to the `docs/` directory (not shipped in the archive) and the maintainer
+  release sections, so it reads as an end-user installation guide instead of
+  a developer reference.
+
+- Each theme and extension listed on the Tools > Updates page has an "Update"
+  button when a newer version is available. It posts to the module's update
+  endpoint (admin/json/themes/update or admin/json/extensions/update) and
+  reloads the page on success. Paid modules without saved license credentials
+  report a warning directing the administrator to the Modules page.
+
+- Diagnostic panels (the `<details>` blocks on the Tools > Updates, Site
+  Health and other admin pages) now remember whether they are open or closed
+  across page loads. A single shared script in globals.js persists each
+  panel's state in sessionStorage, so no per-page toggle script is needed.
+
 - The public repository's app page organizes its content into tabs
   (Description, Licenses, Screenshots, Changelog, Reviews & Ratings) switched
   with `?tab=`, defaulting to Description; each tab links directly to a section
@@ -166,6 +197,7 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 - A tier's "Licenses start" date begins at midnight in the site's timezone, not midnight UTC, so licenses bought before a launch start on the launch day wherever the site is.
 - License features entered on separate lines in the client dashboard are saved as separate features.
 - The queue worker (`smliser queue work`) now notices when an extension is enabled, disabled, installed over or removed, or another theme is activated or replaced. It exits with code 75 so systemd or supervisord starts it again on the new code; before, it kept running the old code until restarted by hand.
+- A successful theme or extension update (from the Tools > Updates page, the Modules page, or `smliser module update`) invalidates the cached marketplace check, so the next page load no longer shows a stale "update available" badge for the updated module.
 
 ### Changed
 

@@ -11,11 +11,13 @@
  * @var array $overview UpdateService::overview().
  * @var SmartLicenseServer\Admin\ContentHandlers\ToolsPage $page_handler
  * @var SmartLicenseServer\Core\Request $request
+ * @var array<string, array{installed: null|string, latest: null|string, update: bool, error: null|string, marketplace: bool, paid: bool}> $theme_updates
+ * @var array<string, array{installed: null|string, latest: null|string, update: bool, error: null|string, marketplace: bool, paid: bool}> $extension_updates
  */
 
 use SmartLicenseServer\Environments\Application\Update\UpdateService;
 
-$this->slot( 'admin.contents.system.updates.before-content', $data );
+$this->slot( 'admin.contents.system.updates.before-content' );
 
 $menu_args = $page_handler->get_top_menu_args( $request );
 $check     = $overview['check'];
@@ -183,6 +185,122 @@ $chevron = '<svg class="smliser-diagnostics-panel-chevron" viewBox="0 0 24 24" w
 			</div>
 		</details>
 
+		<?php /* Theme updates. */
+		$theme_available = \array_filter( $theme_updates, static fn ( array $u ) : bool => ! empty( $u['update'] ) );
+$theme_errors    = \array_filter( $theme_updates, static fn ( array $u ) : bool => null !== ( $u['error'] ?? null ) );
+$theme_tone      = ! empty( $theme_errors ) ? 'warning' : ( ! empty( $theme_available ) ? 'warning' : 'pass' );
+$theme_icon      = ! empty( $theme_errors ) ? 'ti ti-alert-triangle' : ( ! empty( $theme_available ) ? 'ti ti-arrow-up-circle' : 'ti ti-circle-check' );
+$theme_title     = ! empty( $theme_available )
+	? sprintf( smliser_n( '%d theme update available', '%d theme updates available', \count( $theme_available ) ), \count( $theme_available ) )
+	: smliser__( 'Themes up to date' );
+$theme_message   = ! empty( $theme_available )
+	? smliser__( 'Some themes have newer versions available in the marketplace.' )
+	: smliser__( 'Every installed theme is up to date.' );
+?>
+		<details class="smliser-diagnostics-panel smliser-health-panel smliser-health-tone--<?php echo escAttr( $theme_tone ); ?>" <?php echo ! empty( $theme_available ) || ! empty( $theme_errors ) ? 'open' : ''; ?>>
+			<summary class="smliser-diagnostics-panel-summary">
+				<span class="smliser-diagnostics-panel-summary-left">
+					<span class="smliser-diagnostics-panel-icon"><i class="<?php echo escAttr( $theme_icon ); ?>"></i></span>
+					<span class="smliser-diagnostics-panel-title"><?php echo escHtml( $theme_title ); ?></span>
+				</span>
+				<span class="smliser-diagnostics-panel-summary-right">
+					<span class="smliser-diagnostics-panel-count"><?php echo escHtml( (string) \count( $theme_available ) ); ?></span>
+					<?php echo $chevron; // phpcs:ignore -- static markup. ?>
+				</span>
+			</summary>
+			<div class="smliser-diagnostics-panel-body">
+				<ul class="smliser-health-checks">
+					<?php if ( empty( $theme_updates ) ) : ?>
+						<li class="smliser-health-check smliser-health-tone--pass">
+							<span class="smliser-health-check-icon"><i class="ti ti-circle-check"></i></span>
+							<div class="smliser-health-check-body">
+								<p class="smliser-health-check-message"><?php smliser_esc_html_e( 'No marketplace themes are installed.' ); ?></p>
+							</div>
+						</li>
+					<?php endif; ?>
+					<?php foreach ( $theme_updates as $slug => $update ) : ?>
+						<?php $slug_html = escHtml( $slug ); ?>
+						<li class="smliser-health-check smliser-health-tone--<?php echo ! empty( $update['error'] ) ? 'warning' : ( ! empty( $update['update'] ) ? 'warning' : 'pass' ); ?>">
+							<span class="smliser-health-check-icon"><i class="<?php echo ! empty( $update['error'] ) ? 'ti ti-alert-triangle' : ( ! empty( $update['update'] ) ? 'ti ti-arrow-up-circle' : 'ti ti-circle-check' ); ?>"></i></span>
+							<div class="smliser-health-check-body">
+								<div class="smliser-health-check-header"><span class="smliser-health-check-label"><?php echo $slug_html; ?></span></div>
+								<?php if ( ! empty( $update['error'] ) ) : ?>
+									<p class="smliser-health-check-message"><?php echo escHtml( sprintf( smliser__( 'Could not check: %s' ), $update['error'] ) ); ?></p>
+								<?php elseif ( ! empty( $update['update'] ) ) : ?>
+									<p class="smliser-health-check-message"><?php echo escHtml( sprintf( smliser__( 'Version %s is available (installed: %s).' ), $update['latest'], $update['installed'] ?? '—' ) ); ?></p>
+									<?php if ( ! $busy ) : ?>
+										<button type="button" class="smliser-btn smliser-btn-sm" data-module-action="update" data-module-kind="theme" data-module-slug="<?php echo escAttr( $slug ); ?>" data-paid="<?php echo ! empty( $update['paid'] ) ? '1' : '0'; ?>" data-confirm="<?php echo escAttr( sprintf( smliser__( 'Update %s from the marketplace? Its files are replaced with the latest version.' ), $slug ) ); ?>">
+											<i class="ti ti-download"></i> <?php smliser_esc_html_e( 'Update' ); ?>
+										</button>
+									<?php endif; ?>
+								<?php else : ?>
+									<p class="smliser-health-check-message"><?php echo escHtml( smliser__( 'Up to date.' ) ); ?></p>
+								<?php endif; ?>
+							</div>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		</details>
+
+		<?php /* Extension updates. */
+$extension_available = \array_filter( $extension_updates, static fn ( array $u ) : bool => ! empty( $u['update'] ) );
+$extension_errors    = \array_filter( $extension_updates, static fn ( array $u ) : bool => null !== ( $u['error'] ?? null ) );
+$extension_tone      = ! empty( $extension_errors ) ? 'warning' : ( ! empty( $extension_available ) ? 'warning' : 'pass' );
+$extension_icon      = ! empty( $extension_errors ) ? 'ti ti-alert-triangle' : ( ! empty( $extension_available ) ? 'ti ti-arrow-up-circle' : 'ti ti-circle-check' );
+$extension_title     = ! empty( $extension_available )
+	? sprintf( smliser_n( '%d extension update available', '%d extension updates available', \count( $extension_available ) ), \count( $extension_available ) )
+	: smliser__( 'Extensions up to date' );
+$extension_message   = ! empty( $extension_available )
+	? smliser__( 'Some extensions have newer versions available in the marketplace.' )
+	: smliser__( 'Every installed extension is up to date.' );
+?>
+		<details class="smliser-diagnostics-panel smliser-health-panel smliser-health-tone--<?php echo escAttr( $extension_tone ); ?>" <?php echo ! empty( $extension_available ) || ! empty( $extension_errors ) ? 'open' : ''; ?>>
+			<summary class="smliser-diagnostics-panel-summary">
+				<span class="smliser-diagnostics-panel-summary-left">
+					<span class="smliser-diagnostics-panel-icon"><i class="<?php echo escAttr( $extension_icon ); ?>"></i></span>
+					<span class="smliser-diagnostics-panel-title"><?php echo escHtml( $extension_title ); ?></span>
+				</span>
+				<span class="smliser-diagnostics-panel-summary-right">
+					<span class="smliser-diagnostics-panel-count"><?php echo escHtml( (string) \count( $extension_available ) ); ?></span>
+					<?php echo $chevron; // phpcs:ignore -- static markup. ?>
+				</span>
+			</summary>
+			<div class="smliser-diagnostics-panel-body">
+				<ul class="smliser-health-checks">
+					<?php if ( empty( $extension_updates ) ) : ?>
+						<li class="smliser-health-check smliser-health-tone--pass">
+							<span class="smliser-health-check-icon"><i class="ti ti-circle-check"></i></span>
+							<div class="smliser-health-check-body">
+								<p class="smliser-health-check-message"><?php smliser_esc_html_e( 'No marketplace extensions are installed.' ); ?></p>
+							</div>
+						</li>
+					<?php endif; ?>
+					<?php foreach ( $extension_updates as $slug => $update ) : ?>
+						<?php $slug_html = escHtml( $slug ); ?>
+						<li class="smliser-health-check smliser-health-tone--<?php echo ! empty( $update['error'] ) ? 'warning' : ( ! empty( $update['update'] ) ? 'warning' : 'pass' ); ?>">
+							<span class="smliser-health-check-icon"><i class="<?php echo ! empty( $update['error'] ) ? 'ti ti-alert-triangle' : ( ! empty( $update['update'] ) ? 'ti ti-arrow-up-circle' : 'ti ti-circle-check' ); ?>"></i></span>
+							<div class="smliser-health-check-body">
+								<div class="smliser-health-check-header"><span class="smliser-health-check-label"><?php echo $slug_html; ?></span></div>
+								<?php if ( ! empty( $update['error'] ) ) : ?>
+									<p class="smliser-health-check-message"><?php echo escHtml( sprintf( smliser__( 'Could not check: %s' ), $update['error'] ) ); ?></p>
+								<?php elseif ( ! empty( $update['update'] ) ) : ?>
+									<p class="smliser-health-check-message"><?php echo escHtml( sprintf( smliser__( 'Version %s is available (installed: %s).' ), $update['latest'], $update['installed'] ?? '—' ) ); ?></p>
+									<?php if ( ! $busy ) : ?>
+										<button type="button" class="smliser-btn smliser-btn-sm" data-module-action="update" data-module-kind="extension" data-module-slug="<?php echo escAttr( $slug ); ?>" data-paid="<?php echo ! empty( $update['paid'] ) ? '1' : '0'; ?>" data-confirm="<?php echo escAttr( sprintf( smliser__( 'Update %s from the marketplace? Its files are replaced with the latest version.' ), $slug ) ); ?>">
+											<i class="ti ti-download"></i> <?php smliser_esc_html_e( 'Update' ); ?>
+										</button>
+									<?php endif; ?>
+								<?php else : ?>
+									<p class="smliser-health-check-message"><?php echo escHtml( smliser__( 'Up to date.' ) ); ?></p>
+								<?php endif; ?>
+							</div>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		</details>
+
 		<?php /* What blocks updates. */ ?>
 		<details class="smliser-diagnostics-panel smliser-health-panel smliser-health-tone--<?php echo empty( $blockers ) ? 'pass' : 'critical'; ?>" <?php echo empty( $blockers ) ? '' : 'open'; ?>>
 			<summary class="smliser-diagnostics-panel-summary">
@@ -269,24 +387,24 @@ $chevron = '<svg class="smliser-diagnostics-panel-chevron" viewBox="0 0 24 24" w
 							<div class="smliser-health-check-header"><span class="smliser-health-check-label"><?php smliser_esc_html_e( 'Last update' ); ?></span></div>
 							<p class="smliser-health-check-message">
 								<?php
-								echo escHtml(
-									null === $run
-										? smliser__( 'No update has run on this installation.' )
-										: sprintf(
-											smliser__( '%s to %s: %s (started %s%s).' ),
-											$run['from'] ?? '?',
-											$run['to'] ?? '?',
-											match ( $run['stage'] ?? '' ) {
-												'finished'    => 'installed',
-												'rolled_back' => 'rolled back',
-												'swapped'     => 'installed, not finished',
-												'applying'    => 'interrupted while installing',
-												default       => (string) ( $run['stage'] ?? 'unknown' ),
-											},
-											$when( $run['started_at'] ?? null ),
-											isset( $run['finished_at'] ) ? ', finished ' . $when( $run['finished_at'] ) : ''
-										)
-								);
+						echo escHtml(
+							null === $run
+								? smliser__( 'No update has run on this installation.' )
+								: sprintf(
+									smliser__( '%s to %s: %s (started %s%s).' ),
+									$run['from'] ?? '?',
+									$run['to'] ?? '?',
+									match ( $run['stage'] ?? '' ) {
+										'finished'    => 'installed',
+										'rolled_back' => 'rolled back',
+										'swapped'     => 'installed, not finished',
+										'applying'    => 'interrupted while installing',
+										default       => (string) ( $run['stage'] ?? 'unknown' ),
+									},
+									$when( $run['started_at'] ?? null ),
+									isset( $run['finished_at'] ) ? ', finished ' . $when( $run['finished_at'] ) : ''
+								)
+						);
 ?>
 							</p>
 						</div>
@@ -333,4 +451,4 @@ echo escHtml(
 		</details>
 	</div>
 </div>
-<?php $this->slot( 'admin.contents.system.updates.after-content', $data ); ?>
+<?php $this->slot( 'admin.contents.system.updates.after-content' ); ?>

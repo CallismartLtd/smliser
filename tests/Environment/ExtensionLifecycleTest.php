@@ -12,6 +12,7 @@ namespace SmartLicenseServer\Tests\Environment;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use SmartLicenseServer\Core\Container\Container;
+use SmartLicenseServer\Environments\Application\Boot\InstallationState;
 use SmartLicenseServer\Environments\Application\Assets\PublicAssets;
 use SmartLicenseServer\Environments\Application\Extensions\ComposerCoreLibraries;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionException;
@@ -56,7 +57,8 @@ final class ExtensionLifecycleTest extends TestCase {
 			$this->manager,
 			new PublicAssets( $this->fs, $this->dir . '/public' ),
 			( new ReflectionClass( PackageVerifier::class ) )->newInstanceWithoutConstructor(),
-			( new ReflectionClass( UpdateServer::class ) )->newInstanceWithoutConstructor()
+			( new ReflectionClass( UpdateServer::class ) )->newInstanceWithoutConstructor(),
+			new InstallationState( $this->fs, $this->dir . '/state.json' )
 		);
 
 		$this->lifecycle = new ExtensionLifecycle( new Container(), $this->manager, $installer );

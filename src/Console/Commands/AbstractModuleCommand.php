@@ -204,7 +204,7 @@ abstract class AbstractModuleCommand extends AbstractCommand {
 
 	public function handle_update( CommandInput $input ) : int {
 		$slug  = (string) $input->get_argument( 0, '' );
-		$slugs = true === $input->get_option( 'all' ) ? array_keys( $this->installer->check_updates() ) : ( '' === $slug ? [] : [ $slug ] );
+		$slugs = true === $input->get_option( 'all' ) ? array_keys( $this->installer->check_updates( null, true ) ) : ( '' === $slug ? [] : [ $slug ] );
 
 		if ( '' === $slug && true !== $input->get_option( 'all' ) ) {
 			$this->output->error( sprintf( 'Usage: %s <slug>|--all', $this->command_prefix( 'update' ) ) );
@@ -217,6 +217,7 @@ abstract class AbstractModuleCommand extends AbstractCommand {
 		}
 
 		$failed = 0;
+		$updated = false;
 		foreach ( $slugs as $module_slug ) {
 			try {
 				$result = $this->installer->update( $module_slug, $this->progress() );
@@ -230,14 +231,21 @@ abstract class AbstractModuleCommand extends AbstractCommand {
 				$this->output->success( sprintf( 'The %s "%s" is up to date.', $this->noun(), $module_slug ) );
 			} else {
 				$this->report_result( $result );
+				$updated = true;
 			}
+		}
+
+		// A successful update invalidates the cached check so the next page
+		// load doesn't show a stale "update available" badge.
+		if ( $updated ) {
+			$this->installer->invalidateCachedCheck();
 		}
 
 		return $failed > 0 ? 1 : 0;
 	}
 
 	public function handle_check( CommandInput $input ) : int {
-		$results = $this->installer->check_updates();
+		$results = $this->installer->check_updates( null, true );
 		if ( [] === $results ) {
 			$this->output->info( sprintf( 'No installed %s comes from the marketplace.', $this->noun() ) );
 			return 0;

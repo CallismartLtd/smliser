@@ -1079,6 +1079,126 @@
 	}
 
 	/*
+	|---------------------
+	| Diagnostic Panels
+	|---------------------
+	| Persists the open/closed state of every
+	| <details class="smliser-diagnostics-panel"> in sessionStorage, keyed
+	| by the panel title, so panels stay as the user left them across
+	| page loads. No per-page script is needed.
+	*/
+
+	let diagnosticPanelsBooted = false;
+
+	function smliserDiagnosticPanels() {
+		if ( diagnosticPanelsBooted ) {
+			return;
+		}
+
+		diagnosticPanelsBooted = true;
+
+		const STORAGE_PREFIX = 'smliser_diagnostic_panel:';
+
+		/**
+		 * Storage key for a panel, based on its visible title.
+		 *
+		 * @param {HTMLElement} panel
+		 * @return {string|null}
+		 */
+		function panelKey( panel ) {
+			const title = panel.querySelector( '.smliser-diagnostics-panel-title' )?.textContent?.trim();
+
+			if ( ! title ) {
+				return null;
+			}
+
+			return `${ STORAGE_PREFIX }${ title }`;
+		}
+
+		/**
+		 * Restore a panel's open state from sessionStorage.
+		 *
+		 * @param {HTMLElement} panel
+		 */
+		function restorePanel( panel ) {
+			const key = panelKey( panel );
+
+			if ( ! key ) {
+				return;
+			}
+
+			try {
+				const saved = sessionStorage.getItem( key );
+
+				if ( null !== saved ) {
+					panel.open = JSON.parse( saved );
+				}
+			} catch {
+				// Malformed entry: keep server-side state.
+			}
+		}
+
+		/**
+		 * Persist a panel's open state to sessionStorage.
+		 *
+		 * @param {HTMLElement} panel
+		 */
+		function persistPanel( panel ) {
+			const key = panelKey( panel );
+
+			if ( ! key ) {
+				return;
+			}
+
+			try {
+				sessionStorage.setItem( key, JSON.stringify( panel.open ) );
+			} catch {
+				// Storage unavailable or full.
+			}
+		}
+
+		/**
+		 * Wire up one panel: restore saved state, then persist on toggle.
+		 *
+		 * @param {HTMLElement} panel
+		 */
+		function initPanel( panel ) {
+			if ( ! panel.matches( 'details.smliser-diagnostics-panel' ) ) {
+				return;
+			}
+
+			restorePanel( panel );
+			panel.addEventListener( 'toggle', () => persistPanel( panel ) );
+		}
+
+		// Wire up panels already in the DOM.
+		document.querySelectorAll( 'details.smliser-diagnostics-panel' ).forEach( initPanel );
+
+		// Pick up panels injected later (e.g. after AJAX updates).
+		new MutationObserver( ( mutations ) => {
+			for ( const { addedNodes } of mutations ) {
+				for ( const node of addedNodes ) {
+					if ( ! ( node instanceof HTMLElement ) ) {
+						continue;
+					}
+
+					if ( node.matches( 'details.smliser-diagnostics-panel' ) ) {
+						initPanel( node );
+					} else {
+						node.querySelectorAll( 'details.smliser-diagnostics-panel' ).forEach( initPanel );
+					}
+				}
+			}
+		} ).observe( document.body, { childList: true, subtree: true } );
+	}
+
+	if ( 'loading' === document.readyState ) {
+		document.addEventListener( 'DOMContentLoaded', smliserDiagnosticPanels );
+	} else {
+		smliserDiagnosticPanels();
+	}
+
+	/*
 	|-------
 	|Publish
 	|-------
@@ -1103,5 +1223,6 @@
 		smliserHelpToolTip,
 		smliserActionBtns,
 		SmliserListInput,
+		smliserDiagnosticPanels,
 	} );
 } )();

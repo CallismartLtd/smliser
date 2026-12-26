@@ -18,6 +18,8 @@ use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateLocator;
 use SmartLicenseServer\Assets\AssetsManager;
+use SmartLicenseServer\Environments\Application\Extensions\ExtensionInstaller;
+use SmartLicenseServer\Environments\Application\Theming\ThemeInstaller;
 use SmartLicenseServer\Environments\Application\Update\UpdateService;
 use SmartLicenseServer\Environments\Application\Health\SystemHealth;
 use SmartLicenseServer\Environments\Application\Maintenance\MaintenanceMode;
@@ -39,6 +41,8 @@ class ToolsPage implements AdminPageInterface {
 		protected Settings $settings,
 		protected AssetsManager $assets_manager,
 		protected UpdateService $updates,
+		protected ThemeInstaller $theme_installer,
+		protected ExtensionInstaller $extension_installer,
 		protected BackgroundSetup $background,
 		protected SystemHealth $health,
 		protected MaintenanceMode $maintenance,
@@ -196,9 +200,11 @@ class ToolsPage implements AdminPageInterface {
 	 */
 	public function updates_page( Request $request ) : void {
 		$overview     = $this->updates->overview();
+		$theme_updates = $this->theme_installer->cached_updates() ?? [];
+		$extension_updates = $this->extension_installer->cached_updates() ?? [];
 		$page_handler = $this;
 
-		$vars = \compact( 'overview', 'page_handler', 'request' );
+		$vars = \compact( 'overview', 'theme_updates', 'extension_updates', 'page_handler', 'request' );
 		$this->locator->render( 'admin.contents.system.updates', $vars );
 	}
 	/**

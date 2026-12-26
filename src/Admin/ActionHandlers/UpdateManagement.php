@@ -11,6 +11,8 @@ namespace SmartLicenseServer\Admin\ActionHandlers;
 use SmartLicenseServer\Core\Request;
 use SmartLicenseServer\Core\Process\PhpRuntime;
 use SmartLicenseServer\Core\Response;
+use SmartLicenseServer\Environments\Application\Extensions\ExtensionInstaller;
+use SmartLicenseServer\Environments\Application\Theming\ThemeInstaller;
 use SmartLicenseServer\Environments\Application\Update\UpdateException;
 use SmartLicenseServer\Environments\Application\Update\Updater;
 use SmartLicenseServer\Environments\Application\Update\UpdateRunner;
@@ -46,6 +48,8 @@ class UpdateManagement {
 		protected UpdateService $updates,
 		protected UpdateRunner $runner,
 		protected Updater $updater,
+		protected ThemeInstaller $theme_installer,
+		protected ExtensionInstaller $extension_installer,
 		protected Guard $guard
 	) {}
 
@@ -73,6 +77,11 @@ class UpdateManagement {
 		}
 
 		$check = $this->updates->check( true );
+
+		// Refresh the module (theme/extension) checks too, so the next page
+		// load shows fresh marketplace data without an extra server hit.
+		$this->theme_installer->check_updates( null, true );
+		$this->extension_installer->check_updates( null, true );
 
 		if ( null !== $check['error'] ) {
 			return $this->fail( $check['error'], 502 );
@@ -279,7 +288,11 @@ class UpdateManagement {
 		return Response::json(
 			data: [
 				'success' => true,
-				'data'    => array_filter( [ 'message' => $message ] ) + [ 'overview' => $this->updates->overview() ],
+				'data'    => array_filter( [ 'message' => $message ] ) + [
+					'overview'   => $this->updates->overview(),
+					'themes'     => $this->theme_installer->cached_updates() ?? [],
+					'extensions' => $this->extension_installer->cached_updates() ?? [],
+				],
 			],
 			status_code: 200
 		);

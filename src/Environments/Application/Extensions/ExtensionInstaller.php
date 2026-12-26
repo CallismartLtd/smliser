@@ -12,6 +12,7 @@ namespace SmartLicenseServer\Environments\Application\Extensions;
 
 use RuntimeException;
 use SmartLicenseServer\Environments\Application\Assets\PublicAssets;
+use SmartLicenseServer\Environments\Application\Boot\InstallationState;
 use SmartLicenseServer\Environments\Application\Modules\Module;
 use SmartLicenseServer\Environments\Application\Modules\ModuleInstaller;
 use SmartLicenseServer\Environments\Application\Update\PackageVerifier;
@@ -47,20 +48,22 @@ final class ExtensionInstaller extends ModuleInstaller {
 	/**
 	 * Constructor.
 	 *
-	 * @param FileSystem       $fs         Filesystem API.
-	 * @param ExtensionManager $extensions The installed extensions and the enabled ones.
-	 * @param PublicAssets     $assets     Publishes each extension's assets in public/.
-	 * @param PackageVerifier  $verifier   Checks a package against its checksums and signature.
-	 * @param UpdateServer     $server     The marketplace.
+	 * @param FileSystem         $fs         Filesystem API.
+	 * @param ExtensionManager   $extensions The installed extensions and the enabled ones.
+	 * @param PublicAssets       $assets     Publishes each extension's assets in public/.
+	 * @param PackageVerifier    $verifier   Checks a package against its checksums and signature.
+	 * @param UpdateServer       $server     The marketplace.
+	 * @param InstallationState  $state      The installation state, where the last check is cached.
 	 */
 	public function __construct(
 		FileSystem $fs,
 		private ExtensionManager $extensions,
 		PublicAssets $assets,
 		PackageVerifier $verifier,
-		UpdateServer $server
+		UpdateServer $server,
+		InstallationState $state
 	) {
-		parent::__construct( $fs, $extensions, $assets, $verifier, $server );
+		parent::__construct( $fs, $extensions, $assets, $verifier, $server, $state );
 	}
 
 	/**

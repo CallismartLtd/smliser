@@ -12,6 +12,8 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-26
+
 ### Added
 
 - Hosted apps can be rated and reviewed. Signed-in users submit one review per

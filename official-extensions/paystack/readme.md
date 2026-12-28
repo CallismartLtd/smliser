@@ -6,7 +6,7 @@ checkout page through Paystack's inline checkout; the server issues the
 license once Paystack confirms the payment.
 
 Requires Smart License Server 0.6.2 or later (the on-site provider contract
-in [docs/monetization.md](../../docs/monetization.md)).
+in the monetization documentation).
 
 ## Set up
 
@@ -56,4 +56,3 @@ trademark of its owner. Callismart is not affiliated with, endorsed by, or
 sponsored by Paystack. The service itself is provided under your own
 Paystack account and remains governed by Paystack's own terms.
 
-See [../README.md](../README.md) to build and install it.

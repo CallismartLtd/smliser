@@ -6,4 +6,4 @@ protected `admin/json/hello-dolly-quotes` endpoint and rotates it in JavaScript;
 the client dashboard shows the quote selected for the day. The extension has
 no public route, settings, or database tables.
 
-See [../README.md](../README.md) to build, install and try it.
+

@@ -11,6 +11,4 @@ When enabled it adds a public page at `/markdown/hello`, rendered with
   zips the folder, so the package holds `vendor/`.
 - The extension never loads `vendor/autoload.php`: the app reads
   `vendor/composer/installed.json` and loads the classes itself. See
-  "Libraries" in `docs/extensions.md`.
-
-See [../README.md](../README.md) to build, install and try it.
+  "Libraries" in the extensions documentation.

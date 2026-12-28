@@ -24,7 +24,7 @@ take payments on the server's checkout page:
 The provider never decides the price and never issues a license: it
 charges what the request says and reports what was paid. Replace the
 marked platform calls in `ExamplePayProvider` with a real platform's API.
-See [docs/monetization.md](../../docs/monetization.md).
+See the monetization documentation.
 
 Try a webhook (with the secret set to `s3cret` in **Admin → Settings →
 Monetization**, and `<checkout ID>` taken from a purchase started with

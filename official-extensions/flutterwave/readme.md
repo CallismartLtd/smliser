@@ -5,7 +5,7 @@ server's checkout page through Flutterwave's inline modal; the server issues
 the license once Flutterwave's API confirms the payment.
 
 Requires Smart License Server 0.6.2 or later (the on-site provider contract
-in [docs/monetization.md](../../docs/monetization.md)).
+in the monetization documentation).
 
 ## Set up
 

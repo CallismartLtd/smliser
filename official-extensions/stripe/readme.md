@@ -5,7 +5,7 @@ implementation of the public Stripe API. Buyers pay on the server's checkout
 page; the server issues the license once Stripe confirms the payment.
 
 Requires Smart License Server 0.6.2 or later (the on-site provider contract
-in [docs/monetization.md](../../docs/monetization.md)).
+in the monetization documentation).
 
 ## Set up
 
@@ -57,4 +57,3 @@ trademark of its owner. Callismart is not affiliated with, endorsed by, or
 sponsored by Stripe. The service itself is provided under your own Stripe
 account and remains governed by Stripe's own terms.
 
-See [../README.md](../README.md) to build and install it.

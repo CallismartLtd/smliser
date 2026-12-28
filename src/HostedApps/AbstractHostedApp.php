@@ -1557,22 +1557,20 @@ abstract class AbstractHostedApp extends DataStore implements HostedAppsInterfac
 	 * @return static
 	 */
 	public static function from_array_minimal( array $row ) : static {
-		$static = new static();
-
-		$static->set_id( $row['id'] ?? 0 );
-		$static->set_name( $row['name'] ?? '' );
-		$static->set_slug( $row['slug'] ?? '' );
-		$static->set_owner_id( $row['owner_id'] ?? 0 );
-		$static->set_author( $row['author'] ?? '' );
-		$static->set_status( $row['status'] ?? static::STATUS_ACTIVE );
-		$static->set_listed_on_repository( (bool) ( $row['listed_on_repository'] ?? true ) );
-		$static->set_public_in_rest( (bool) ( $row['public_in_rest'] ?? true ) );
-		$static->set_download_url( (string) ( $row['download_link'] ?? '' ) );
-		$static->set_created_at( $row['created_at'] ?? '' );
-		$static->set_updated_at( $row['updated_at'] ?? '' );
-
-		return $static;
+		return ( new static() )
+			->set_id( $row['id'] ?? 0 )
+			->set_name( $row['name'] ?? '' )
+			->set_slug( $row['slug'] ?? '' )
+			->set_owner_id( $row['owner_id'] ?? 0 )
+			->set_author( $row['author'] ?? '' )
+			->set_status( $row['status'] ?? static::STATUS_ACTIVE )
+			->set_listed_on_repository( (bool) ( $row['listed_on_repository'] ?? true ) )
+			->set_public_in_rest( (bool) ( $row['public_in_rest'] ?? true ) )
+			->set_download_url( (string) ( $row['download_link'] ?? '' ) )
+			->set_created_at( $row['created_at'] ?? '' )
+			->set_updated_at( $row['updated_at'] ?? '' );
 	}
+
 	/*
 	|------------------------
 	| SHARED CONDITIONAL METHODS

@@ -14,6 +14,12 @@ released, that section is renamed to the version and its date.
   easier to scan. FAQ parsing is now unified across all app types (software
   from app.json, WordPress plugins from readme.txt) so every FAQ renders the
   same collapsible <details>/<summary> presentation.
+- Official extensions (flutterwave, hello-dolly, make-it-snow, paypal,
+  paystack, stripe) bumped to version 1.1.0. Each extension now ships a
+  `screenshot.png` asset; make-it-snow's `image.png` was replaced by
+  `screenshot.png`.
+- Repository-relative links removed from official extension readmes so they
+  render correctly on external platforms such as Packagist.
 
 ## [1.0.0] - 2026-12-26
 

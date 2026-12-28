@@ -85,7 +85,7 @@ final class JS {
 				'footer'       => true
 			],
 			'rich-text-editor' => [
-				'url'          => $this->urlmanager->assets_url( 'js/admin/rich-text-editor.js' ),
+				'url'          => $this->urlmanager->assets_url( 'js/rich-text-editor.js' ),
 				'dependencies' => [ 'i18n' ],
 				'version'      => SMLISER_VER,
 				'footer'       => true

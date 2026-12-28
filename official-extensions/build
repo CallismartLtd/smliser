@@ -7,6 +7,13 @@
 # Each ZIP holds one top-level folder named after the extension slug, as the
 # Smart License Server extension installer requires. An extension with a
 # composer.json gets its vendor/ folder installed first (Composer required).
+#
+# Every build also:
+#   - stamps the extension's changelog.md "[Unreleased]" section with the
+#     version being built (like the core build does for changelog.md);
+#   - writes manifest.json in the software app type format (name, slug,
+#     version, short_description plus carried-over fields), which differs
+#     from extension.json.
 set -euo pipefail
 
 sign_key="${SMLISER_SIGNING_KEY:-}"
@@ -31,6 +38,8 @@ done
 cd "$(dirname "$0")"
 mkdir -p dist
 
+today=$(date +%Y-%m-%d)
+
 for manifest in */extension.json; do
 	dir=$(dirname "$manifest")
 	# PHP variables here are deliberately protected from shell expansion.
@@ -43,6 +52,48 @@ for manifest in */extension.json; do
 		echo "$manifest: the slug must equal the folder name, and a version is required." >&2
 		exit 1
 	fi
+
+	# Stamp the extension's changelog "[Unreleased]" section with this version,
+	# mirroring the core build's changelog stamping.
+	changelog="$dir/changelog.md"
+	if [ -f "$changelog" ]; then
+		php -r '
+			$file   = $argv[1];
+			$version = $argv[2];
+			$date   = $argv[3];
+			$text   = is_file( $file ) ? file_get_contents( $file ) : false;
+			if ( false === $text ) { exit( 0 ); }
+			if ( 1 === preg_match( "/^## \[".preg_quote( $version, "/" )."\]/m", $text ) ) { exit( 0 ); }
+			if ( 1 !== preg_match( "/^## \[Unreleased\][ \t]*\R/mi", $text, $h, PREG_OFFSET_CAPTURE ) ) { exit( 0 ); }
+			$start = $h[0][1];
+			$body  = substr( $text, $start + strlen( $h[0][0] ) );
+			$next  = preg_match( "/^## \[/m", $body, $m, PREG_OFFSET_CAPTURE ) ? $m[0][1] : strlen( $body );
+			if ( "" === trim( substr( $body, 0, $next ) ) ) { exit( 0 ); }
+			$stamped = substr( $text, 0, $start ) . "## [Unreleased]\n\n## [{$version}] - {$date}\n" . $body;
+			if ( false === file_put_contents( $file, $stamped ) ) { fwrite( STDERR, "Could not write $file.\n" ); exit( 1 ); }
+		' "$changelog" "$version" "$today"
+	fi
+
+	# Write manifest.json in the software app type format (name, slug,
+	# version, short_description plus carried-over fields). This differs from
+	# extension.json, which is the extension registration format.
+	php -r '
+		$ext      = json_decode( file_get_contents( $argv[1] ), true );
+		$manifest = [
+			"name"            => $ext["name"],
+			"slug"            => $ext["slug"],
+			"version"         => $ext["version"],
+			"short_description" => $ext["description"] ?? "",
+		];
+		// Carry over fields the software app type accepts from extension.json.
+		foreach ( [ "author", "requires", "entry", "namespace" ] as $key ) {
+			if ( isset( $ext[ $key ] ) ) {
+				$manifest[ $key ] = $ext[ $key ];
+			}
+		}
+		$json = json_encode( $manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR ) . "\n";
+		if ( false === file_put_contents( $argv[2], $json ) ) { fwrite( STDERR, "Could not write $argv[2].\n" ); exit( 1 ); }
+	' "$manifest" "$dir/manifest.json"
 
 	# Libraries: install them with Composer, without development packages.
 	if [ -f "$dir/composer.json" ]; then

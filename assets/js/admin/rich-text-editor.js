@@ -18,7 +18,7 @@
  *     editors before submitting.
  *
  * @author Callistus Nwachukwu
- * @version 1.1.0
+ * @version 1.2.0
  * @license MIT
  */
 class SmliserRichTextEditor {
@@ -247,7 +247,7 @@ class SmliserRichTextEditor {
 			value = this.targetElement.value.trim();
 		}
 
-		this._content = '' === value || null === value ? '<p><br></p>' : value;
+		this._content = '' === value || null === value ? '<p><br></p>' : this._tidy( value );
 		if ( this.isTextarea ) {
 			this.targetElement.value = this._content;
 		}
@@ -455,6 +455,14 @@ class SmliserRichTextEditor {
 		};
 
 		this.surface.addEventListener( 'input', update );
+
+		// Tab and Shift+Tab nest list items. Elsewhere Tab moves focus as usual.
+		this.surface.addEventListener( 'keydown', ( e ) => {
+			if ( 'Tab' === e.key && this._selectedElement()?.closest( 'li' ) ) {
+				e.preventDefault();
+				this._handleCommand( e.shiftKey ? 'outdent' : 'indent' );
+			}
+		} );
 		this.surface.addEventListener( 'keyup', () => this._syncToolbar() );
 		this.surface.addEventListener( 'mouseup', () => this._syncToolbar() );
 		this.surface.addEventListener( 'touchend', () => this._syncToolbar() );
@@ -471,6 +479,98 @@ class SmliserRichTextEditor {
 			this.targetElement.form.addEventListener( 'reset', () => {
 				this.setContent( this.targetElement.value || '<p><br></p>' );
 			} );
+		}
+	}
+
+	/**
+	 * Drop source formatting whitespace, which pre-wrap would show as blank
+	 * lines, and lift lists out of paragraphs.
+	 * @param {string} html
+	 * @return {string}
+	 * @private
+	 */
+	_tidy( html ) {
+		// Plain text keeps its line breaks.
+		if ( ! /<(p|ul|ol|li|h[1-6]|blockquote|div|pre)[\s>]/i.test( html ) ) {
+			return html;
+		}
+
+		const template = document.createElement( 'template' );
+		template.innerHTML = html;
+
+		const isBlock = ( node ) => !! node && /^(P|UL|OL|LI|H[1-6]|BLOCKQUOTE|DIV|PRE)$/.test( node.nodeName );
+		const walker = document.createTreeWalker( template.content, NodeFilter.SHOW_TEXT );
+		const nodes = [];
+
+		while ( walker.nextNode() ) {
+			nodes.push( walker.currentNode );
+		}
+
+		for ( const node of nodes ) {
+			if ( ! node.data.includes( '\n' ) || node.parentElement?.closest( 'pre' ) ) {
+				continue;
+			}
+
+			const parent = node.parentNode;
+			const atStart = node.previousSibling ? isBlock( node.previousSibling ) : parent === template.content || isBlock( parent );
+			const atEnd = node.nextSibling ? isBlock( node.nextSibling ) : parent === template.content || isBlock( parent );
+			let text = node.data.replace( /[ \t\r]*\n\s*/g, '\n' );
+
+			if ( atStart ) {
+				text = text.replace( /^\n/, '' );
+			}
+			if ( atEnd ) {
+				text = text.replace( /\n$/, '' );
+			}
+
+			node.data = text.replace( /\n/g, ' ' );
+		}
+
+		this._unwrapLists( template.content );
+
+		return template.innerHTML;
+	}
+
+	/**
+	 * A list is not valid inside a paragraph, but execCommand can put one there.
+	 * @param {ParentNode} root
+	 * @private
+	 */
+	_unwrapLists( root ) {
+		for ( const list of root.querySelectorAll( 'p > ul, p > ol' ) ) {
+			const paragraph = list.parentNode;
+			const rest = paragraph.cloneNode( false );
+
+			while ( list.nextSibling ) {
+				rest.appendChild( list.nextSibling );
+			}
+
+			paragraph.after( list, rest );
+
+			for ( const part of [ paragraph, rest ] ) {
+				if ( ! part.textContent.trim() && ! part.querySelector( 'img' ) ) {
+					part.remove();
+				}
+			}
+		}
+	}
+
+	/**
+	 * Unwrap lists in the live surface without losing the selection.
+	 * @private
+	 */
+	_repairSurface() {
+		if ( ! this.surface.querySelector( 'p > ul, p > ol' ) ) {
+			return;
+		}
+
+		const selection = window.getSelection();
+		const { anchorNode, anchorOffset, focusNode, focusOffset } = selection;
+
+		this._unwrapLists( this.surface );
+
+		if ( anchorNode?.isConnected && focusNode?.isConnected ) {
+			selection.setBaseAndExtent( anchorNode, anchorOffset, focusNode, focusOffset );
 		}
 	}
 
@@ -564,6 +664,7 @@ class SmliserRichTextEditor {
 	 * @private
 	 */
 	_commit() {
+		this._repairSurface();
 		this._content = this.surface.innerHTML;
 		this._addToUndo( this._content );
 		this._syncToolbar();
@@ -659,7 +760,8 @@ class SmliserRichTextEditor {
 			this.sourceTextarea.value = this._content = this.surface.innerHTML;
 		} else {
 			this._content = this.sourceTextarea.value;
-			this.surface.innerHTML = this._content;
+			this.surface.innerHTML = this._tidy( this._content );
+			this._content = this.surface.innerHTML;
 		}
 
 		this.surface.parentNode.hidden = this.sourceMode;
@@ -688,7 +790,7 @@ class SmliserRichTextEditor {
 	}
 
 	setContent( html ) {
-		this._content = html || '<p><br></p>';
+		this._content = this._tidy( html || '<p><br></p>' );
 		if ( this.surface && ! this.sourceMode ) {
 			this.surface.innerHTML = this._content;
 		}

@@ -1,6 +1,6 @@
 /**
  * SmliserRichTextEditor Styles — Core Asset
- * Version 1.1.0 — Lightweight rich text editor for broadcast messages and reviews.
+ * Version 1.2.0 — Lightweight rich text editor for broadcast messages and reviews.
  *
  * Core-owned stylesheet. Themes may override any --rte-* variable or
  * .smliser-rte-* rule to match their own design.
@@ -106,26 +106,29 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	row-gap: 4px;
-	padding: 6px 8px;
+	gap: 4px 13px;
+	overflow: hidden;
+	padding: 6px;
 	background: var( --rte-bg-secondary );
 	border-bottom: 1px solid var( --rte-border );
 }
 
 .smliser-rte-toolbar-group {
+	position: relative;
 	display: flex;
 	align-items: center;
 	gap: 2px;
-	padding: 0 6px;
-	border-right: 1px solid var( --rte-border );
 }
 
-.smliser-rte-toolbar-group:first-child {
-	padding-left: 0;
-}
-
-.smliser-rte-toolbar-group:last-child {
-	border-right: 0;
+/* The first divider of each row falls outside the toolbar and is clipped. */
+.smliser-rte-toolbar-group::before {
+	content: "";
+	position: absolute;
+	top: 6px;
+	bottom: 6px;
+	left: -7px;
+	width: 1px;
+	background: var( --rte-border );
 }
 
 .smliser-rich-text-editor .smliser-rte-btn {
@@ -242,12 +245,39 @@
 
 .smliser-rte-surface ul,
 .smliser-rte-surface ol {
-	margin: 8px 0;
-	padding: 0 0 0 24px;
+	margin: 0 0 10px;
+	padding: 0 0 0 26px;
 }
 
-.smliser-rte-surface ul { list-style: disc; }
-.smliser-rte-surface ol { list-style: decimal; }
+.smliser-rte-surface li {
+	display: list-item;
+	margin: 4px 0;
+	padding: 0 0 0 2px;
+}
+
+.smliser-rte-surface li > p {
+	margin: 0;
+}
+
+.smliser-rte-surface li::marker {
+	color: var( --rte-text-muted );
+}
+
+.smliser-rte-surface ul { list-style: disc outside; }
+.smliser-rte-surface ol { list-style: decimal outside; }
+.smliser-rte-surface :is( ul, ol ) ul { list-style-type: circle; }
+.smliser-rte-surface :is( ul, ol ) :is( ul, ol ) ul { list-style-type: square; }
+.smliser-rte-surface :is( ul, ol ) ol { list-style-type: lower-alpha; }
+.smliser-rte-surface :is( ul, ol ) :is( ul, ol ) ol { list-style-type: lower-roman; }
+
+/* Nested lists sit tight against their parent item. */
+.smliser-rte-surface :is( ul, ol ) :is( ul, ol ) {
+	margin: 4px 0;
+}
+
+.smliser-rte-surface > :last-child {
+	margin-bottom: 0;
+}
 
 .smliser-rte-surface code {
 	padding: 2px 5px;
@@ -429,12 +459,6 @@
 */
 
 @media ( max-width: 600px ) {
-	/* One scrollable row keeps the toolbar from eating the screen. */
-	.smliser-rte-toolbar {
-		flex-wrap: nowrap;
-		overflow-x: auto;
-	}
-
 	.smliser-rich-text-editor .smliser-rte-btn {
 		width: 36px;
 		height: 36px;

@@ -1,6 +1,6 @@
 /**
  * SmliserRichTextEditor Styles — Core Asset
- * Version 1.2.0 — Lightweight rich text editor for broadcast messages and reviews.
+ * Version 1.4.0 — Lightweight rich text editor for broadcast messages and reviews.
  *
  * Core-owned stylesheet. Themes may override any --rte-* variable or
  * .smliser-rte-* rule to match their own design.
@@ -458,16 +458,113 @@
 |-----------
 */
 
-@media ( max-width: 600px ) {
-	.smliser-rich-text-editor .smliser-rte-btn {
-		width: 36px;
-		height: 36px;
+/* The editor's width never depends on what the toolbar is showing. */
+.smliser-rich-text-editor {
+	contain: inline-size;
+	contain-intrinsic-inline-size: min( 720px, 70vw );
+	box-sizing: border-box;
+}
+
+/* The extra tools are a row of their own, animated open and closed. */
+.smliser-rte-toolbar-more {
+	display: grid;
+	flex-basis: 100%;
+	grid-template-rows: 1fr;
+}
+
+/* The row gap would otherwise remain under a closed section. */
+.smliser-rte-toolbar-more.is-collapsed {
+	grid-template-rows: 0fr;
+	margin-top: -4px;
+	visibility: hidden;
+}
+
+.smliser-rte-toolbar-clip {
+	min-height: 0;
+	overflow: hidden;
+}
+
+.smliser-rte-toolbar-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 13px;
+	padding-top: 4px;
+	border-top: 1px solid var( --rte-border );
+}
+
+.smliser-rte-toolbar-row .smliser-rte-toolbar-group:first-child::before {
+	display: none;
+}
+
+.smliser-rich-text-editor--animate .smliser-rte-toolbar-more {
+	transition: grid-template-rows 0.2s ease, margin-top 0.2s ease, visibility 0.2s;
+}
+
+.smliser-rich-text-editor .smliser-rte-btn-more {
+	margin-left: auto;
+}
+
+.smliser-rich-text-editor .smliser-rte-btn-more[aria-expanded="true"] {
+	background: var( --rte-hover );
+}
+
+/* While the height is held, the editing area absorbs the difference. */
+.smliser-rich-text-editor--locked .smliser-rte-surface-wrapper {
+	flex: 1 1 0;
+	min-height: 0;
+}
+
+.smliser-rich-text-editor--locked .smliser-rte-surface {
+	min-height: 0 !important;
+	max-height: none !important;
+}
+
+.smliser-rich-text-editor--locked .smliser-rte-source {
+	flex: 1 1 0;
+	min-height: 0 !important;
+	max-height: none !important;
+	resize: none;
+}
+
+/* Narrow: the everyday tools share one row. */
+.smliser-rich-text-editor--narrow .smliser-rte-toolbar {
+	column-gap: 0;
+	padding: 4px;
+}
+
+.smliser-rich-text-editor--narrow .smliser-rte-toolbar > .smliser-rte-toolbar-group {
+	display: contents;
+}
+
+.smliser-rich-text-editor--narrow .smliser-rte-toolbar > .smliser-rte-btn,
+.smliser-rich-text-editor--narrow .smliser-rte-toolbar > .smliser-rte-toolbar-group > .smliser-rte-btn {
+	flex: 1 1 28px;
+	width: auto;
+	height: 38px;
+	margin: 0;
+}
+
+.smliser-rich-text-editor--narrow .smliser-rte-toolbar-row {
+	column-gap: 9px;
+}
+
+.smliser-rich-text-editor--narrow .smliser-rte-toolbar-group::before {
+	left: -5px;
+}
+
+/* 16px text stops iOS zooming the page on focus. */
+@media ( pointer: coarse ) {
+	.smliser-rich-text-editor .smliser-rte-surface,
+	.smliser-rich-text-editor .smliser-rte-source,
+	.smliser-rte-dialog .smliser-rte-dialog-input {
+		font-size: 16px;
 	}
 }
 
 @media ( prefers-reduced-motion: reduce ) {
 	.smliser-rich-text-editor,
 	.smliser-rich-text-editor *,
+	.smliser-rich-text-editor--animate .smliser-rte-toolbar-more,
 	.smliser-rte-dialog-box {
 		animation: none;
 		transition: none;

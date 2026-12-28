@@ -18,7 +18,7 @@
  *     editors before submitting.
  *
  * @author Callistus Nwachukwu
- * @version 1.2.0
+ * @version 1.4.0
  * @license MIT
  */
 class SmliserRichTextEditor {
@@ -64,17 +64,32 @@ class SmliserRichTextEditor {
 	};
 
 	/**
-	 * Toolbar layout.
+	 * Everyday tools, always visible.
 	 * @type {string[][]}
 	 */
-	static GROUPS = [
+	static PRIMARY_GROUPS = [
 		[ 'undo', 'redo' ],
-		[ 'paragraph', 'heading1', 'heading2', 'heading3', 'blockquote' ],
-		[ 'bold', 'italic', 'underline', 'strike', 'code' ],
-		[ 'insertunorderedlist', 'insertorderedlist', 'outdent', 'indent' ],
-		[ 'justifyleft', 'justifycenter', 'justifyright' ],
-		[ 'link', 'unlink', 'removeformat' ]
+		[ 'bold', 'italic', 'underline' ],
+		[ 'insertunorderedlist', 'insertorderedlist' ],
+		[ 'link' ]
 	];
+
+	/**
+	 * Tools in the section that can be shown or hidden.
+	 * @type {string[][]}
+	 */
+	static SECONDARY_GROUPS = [
+		[ 'paragraph', 'heading1', 'heading2', 'heading3', 'blockquote' ],
+		[ 'strike', 'code', 'unlink', 'removeformat' ],
+		[ 'outdent', 'indent' ],
+		[ 'justifyleft', 'justifycenter', 'justifyright' ]
+	];
+
+	/**
+	 * Editor width in px below which the layout is compact.
+	 * @type {number}
+	 */
+	static NARROW_WIDTH = 640;
 
 	/**
 	 * Button titles.
@@ -89,7 +104,7 @@ class SmliserRichTextEditor {
 		outdent: 'Decrease indent', indent: 'Increase indent',
 		justifyleft: 'Align left', justifycenter: 'Align center',
 		justifyright: 'Align right', link: 'Insert link', unlink: 'Remove link',
-		removeformat: 'Clear formatting', source: 'Source view'
+		removeformat: 'Clear formatting', source: 'Source view', more: 'More tools'
 	};
 
 	/**
@@ -97,6 +112,7 @@ class SmliserRichTextEditor {
 	 * @type {Object<string, string>}
 	 */
 	static ICONS = {
+		more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>',
 		undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
 		redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
 		paragraph: '<path d="M13 4v16"/><path d="M17 4v16"/><path d="M19 4H9.5a4.5 4.5 0 0 0 0 9H13"/>',
@@ -214,6 +230,10 @@ class SmliserRichTextEditor {
 		this._setupEventListeners();
 		this._updateStatusBar();
 		this._addToUndo( this.getContent() );
+
+		this._fitToWidth();
+		this._resizeObserver = new ResizeObserver( () => this._fitToWidth() );
+		this._resizeObserver.observe( this.container );
 
 		if ( this.options.autoFocus ) {
 			this.focus();
@@ -341,24 +361,105 @@ class SmliserRichTextEditor {
 		this.toolbar.setAttribute( 'role', 'toolbar' );
 		this.toolbar.setAttribute( 'aria-label', this._t( 'Editor toolbar' ) );
 
-		const groups = [ ...SmliserRichTextEditor.GROUPS ];
+		this.moreSection = document.createElement( 'div' );
+		this.moreSection.className = 'smliser-rte-toolbar-more';
+		this.moreSection.id = this.id + '-more';
 
+		// The inner element clips the row while the section animates.
+		const clip = document.createElement( 'div' );
+		const row = document.createElement( 'div' );
+		clip.className = 'smliser-rte-toolbar-clip';
+		row.className = 'smliser-rte-toolbar-row';
+		clip.appendChild( row );
+		this.moreSection.appendChild( clip );
+
+		const secondary = [ ...SmliserRichTextEditor.SECONDARY_GROUPS ];
 		if ( this.options.sourceButton ) {
-			groups.push( [ 'source' ] );
+			secondary.push( [ 'source' ] );
 		}
 
+		this._appendGroups( this.toolbar, SmliserRichTextEditor.PRIMARY_GROUPS );
+		this._appendGroups( row, secondary );
+
+		this.moreButton = document.createElement( 'button' );
+		this.moreButton.type = 'button';
+		this.moreButton.className = 'smliser-rte-btn smliser-rte-btn-more';
+		this.moreButton.title = this._t( SmliserRichTextEditor.TITLES.more );
+		this.moreButton.setAttribute( 'aria-label', this.moreButton.title );
+		this.moreButton.setAttribute( 'aria-controls', this.moreSection.id );
+		this.moreButton.innerHTML = this._icon( 'more' );
+		this.moreButton.addEventListener( 'mousedown', ( e ) => e.preventDefault() );
+		this.moreButton.addEventListener( 'click', () => {
+			this._toolbarChosen = true;
+			this._lockHeight();
+			this.container.classList.add( 'smliser-rich-text-editor--animate' );
+			this._setExpanded( this.moreSection.classList.contains( 'is-collapsed' ) );
+		} );
+
+		this.toolbar.append( this.moreButton, this.moreSection );
+		this.container.appendChild( this.toolbar );
+	}
+
+	_appendGroups( parent, groups ) {
 		for ( const group of groups ) {
 			const groupEl = document.createElement( 'div' );
 			groupEl.className = 'smliser-rte-toolbar-group';
+			groupEl.append( ...group.map( ( name ) => this._makeButton( name ) ) );
+			parent.appendChild( groupEl );
+		}
+	}
 
-			for ( const name of group ) {
-				groupEl.appendChild( this._makeButton( name ) );
-			}
+	_icon( name ) {
+		return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + SmliserRichTextEditor.ICONS[ name ] + '</svg>';
+	}
 
-			this.toolbar.appendChild( groupEl );
+	_setExpanded( expanded ) {
+		this.moreSection.classList.toggle( 'is-collapsed', ! expanded );
+		this.moreButton.setAttribute( 'aria-expanded', String( expanded ) );
+	}
+
+	/**
+	 * Hold the current height, so opening the toolbar section takes room from
+	 * the editing area and the page around the editor does not move.
+	 * @private
+	 */
+	_lockHeight() {
+		if ( ! this.container.classList.contains( 'smliser-rich-text-editor--locked' ) ) {
+			this.container.style.height = this.container.offsetHeight + 'px';
+			this.container.classList.add( 'smliser-rich-text-editor--locked' );
+		}
+	}
+
+	_unlockHeight() {
+		this.container.style.height = '';
+		this.container.classList.remove( 'smliser-rich-text-editor--locked' );
+	}
+
+	/**
+	 * Match the layout to the editor's own width. The toolbar section follows
+	 * the width until the user toggles it.
+	 * @private
+	 */
+	_fitToWidth() {
+		const width = this.container.offsetWidth;
+
+		// Zero means the editor is hidden, e.g. inside a closed modal.
+		if ( ! width ) {
+			return;
 		}
 
-		this.container.appendChild( this.toolbar );
+		// A new width means a new layout, so a held height no longer applies.
+		if ( this._width && width !== this._width ) {
+			this._unlockHeight();
+		}
+		this._width = width;
+
+		const narrow = width < SmliserRichTextEditor.NARROW_WIDTH;
+		this.container.classList.toggle( 'smliser-rich-text-editor--narrow', narrow );
+
+		if ( ! this._toolbarChosen && ! this.sourceMode ) {
+			this._setExpanded( ! narrow );
+		}
 	}
 
 	_makeButton( name ) {
@@ -371,7 +472,7 @@ class SmliserRichTextEditor {
 		const title = this._t( SmliserRichTextEditor.TITLES[ name ] );
 		btn.title = title;
 		btn.setAttribute( 'aria-label', title );
-		btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + SmliserRichTextEditor.ICONS[ name ] + '</svg>';
+		btn.innerHTML = this._icon( name );
 
 		if ( 'source' === name ) {
 			btn.classList.add( 'smliser-rte-btn-source' );
@@ -402,7 +503,7 @@ class SmliserRichTextEditor {
 		this.surface.setAttribute( 'aria-label', this._t( 'Rich text editor' ) );
 		this.surface.innerHTML = this._content;
 		this.surface.style.minHeight = this.options.minHeight + 'px';
-		this.surface.style.maxHeight = this.options.maxHeight + 'px';
+		this.surface.style.maxHeight = 'min(' + this.options.maxHeight + 'px, 60vh)';
 		if ( this.options.readOnly ) {
 			this.surface.setAttribute( 'aria-readonly', 'true' );
 		}
@@ -423,7 +524,7 @@ class SmliserRichTextEditor {
 		this.sourceTextarea.readOnly = this.options.readOnly;
 		this.sourceTextarea.spellcheck = false;
 		this.sourceTextarea.style.minHeight = this.options.minHeight + 'px';
-		this.sourceTextarea.style.maxHeight = this.options.maxHeight + 'px';
+		this.sourceTextarea.style.maxHeight = 'min(' + this.options.maxHeight + 'px, 60vh)';
 		this.sourceTextarea.setAttribute( 'aria-label', this._t( 'Source (raw HTML)' ) );
 
 		this.container.appendChild( this.sourceTextarea );
@@ -455,6 +556,18 @@ class SmliserRichTextEditor {
 		};
 
 		this.surface.addEventListener( 'input', update );
+
+		// Keyboard focus would otherwise start at the top. A click keeps its own position.
+		let pointer = false;
+		this.surface.addEventListener( 'pointerdown', () => {
+			pointer = true;
+		} );
+		this.surface.addEventListener( 'focus', () => {
+			if ( ! pointer && ! this._selectedElement() ) {
+				this._placeCaretAtEnd();
+			}
+			pointer = false;
+		} );
 
 		// Tab and Shift+Tab nest list items. Elsewhere Tab moves focus as usual.
 		this.surface.addEventListener( 'keydown', ( e ) => {
@@ -776,6 +889,11 @@ class SmliserRichTextEditor {
 			}
 		}
 
+		if ( this.sourceMode ) {
+			this._setExpanded( true );
+		}
+		this.moreButton.disabled = this.sourceMode;
+
 		this.focus();
 		this._syncToolbar();
 		this._updateStatusBar();
@@ -818,9 +936,49 @@ class SmliserRichTextEditor {
 		if ( this.sourceMode && this.sourceTextarea ) {
 			this.sourceTextarea.focus();
 		} else if ( this.surface ) {
-			this.surface.focus();
+			// An existing caret in the editor is left where the user put it.
+			const keep = !! this._selectedElement();
+			this.surface.focus( { preventScroll: true } );
+			if ( ! keep ) {
+				this._placeCaretAtEnd();
+			}
 		}
 		return this;
+	}
+
+	/**
+	 * Put the caret right after the last word, or in the empty first block.
+	 * @private
+	 */
+	_placeCaretAtEnd() {
+		const walker = document.createTreeWalker( this.surface, NodeFilter.SHOW_TEXT );
+		let last = null;
+
+		while ( walker.nextNode() ) {
+			if ( walker.currentNode.data.trim() ) {
+				last = walker.currentNode;
+			}
+		}
+
+		const range = document.createRange();
+		if ( last ) {
+			range.setStart( last, last.data.trimEnd().length );
+		} else {
+			range.setStart( this.surface.firstElementChild || this.surface, 0 );
+		}
+		range.collapse( true );
+
+		const selection = window.getSelection();
+		selection.removeAllRanges();
+		selection.addRange( range );
+
+		// Scroll the editor only, never the page.
+		if ( last ) {
+			const below = range.getBoundingClientRect().bottom - this.surface.getBoundingClientRect().bottom;
+			if ( below > 0 ) {
+				this.surface.scrollTop += below + 16;
+			}
+		}
 	}
 
 	destroy() {
@@ -828,6 +986,8 @@ class SmliserRichTextEditor {
 			return;
 		}
 		this.isDestroyed = true;
+
+		this._resizeObserver?.disconnect();
 
 		if ( this._themeObserver ) {
 			this._themeObserver.disconnect();

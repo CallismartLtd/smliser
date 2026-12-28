@@ -138,7 +138,6 @@ $review_total   = max( 1, (int) $review_summary['total'] );
 						<?php continue; ?>
 					<?php endif; ?>
 					<?php $has_description = true; ?>
-					<h3><?php echo escHtml( $section['heading'] ); ?></h3>
 					<div class="prose"><?php echo sanitize_html( $section['html'] ); // phpcs:ignore -- sanitized readme HTML. ?></div>
 				<?php endforeach; ?>
 				<?php if ( ! $has_description ) : ?>

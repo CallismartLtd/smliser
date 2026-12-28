@@ -5,11 +5,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Changes waiting for a release go under **Unreleased**. When a version is
 released, that section is renamed to the version and its date.
 
-Entries before 0.6.0 were written afterwards from the git history. Before
-0.6.0, only 0.4.9 was tagged (`v0.4.9-wordpress-final`). For the older versions, the date
-is the day the version number was set in the code. Versions that never
-appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
-
 ## [Unreleased]
 
 ### Changed

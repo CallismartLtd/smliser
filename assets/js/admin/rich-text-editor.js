@@ -6,19 +6,19 @@
  * message composer and the public review form.
  *
  *   - No external dependency (no jQuery, no modal/toast).
-   - Bold, italic, underline, strikethrough, code, link, lists, headings,
-     blockquote, alignment, clear formatting, undo/redo and a source view.
-   - Reads the page theme (data-theme on <html>) and re-applies it when it
-     toggles, so light/dark sync is consistent.
-   - Keeps the original <textarea> in the DOM (hidden) and writes HTML back to
-     it on save(), so forms post exactly as before.
-   - Exposes editor.notification.* / editor.dialog.* (page-level overlays) the
-     same way SmliserJsonEditor does.
-   - Static SmliserRichTextEditor.instances lets any form flush all open
-     editors before submitting.
+ *   - Bold, italic, underline, strikethrough, code, link, lists, headings,
+ *     blockquote, alignment, clear formatting, undo/redo and a source view.
+ *   - Reads the page theme (data-theme on <html>) and re-applies it when it
+ *     toggles, so light/dark sync is consistent.
+ *   - Keeps the original <textarea> in the DOM (hidden) and writes HTML back to
+ *     it on save(), so forms post exactly as before.
+ *   - Exposes editor.notification.* (inline) and editor.dialog.* (page-level
+ *     overlays) the same way SmliserJsonEditor does.
+ *   - Static SmliserRichTextEditor.instances lets any form flush all open
+ *     editors before submitting.
  *
  * @author Callistus Nwachukwu
- * @version 1.0.0
+ * @version 1.1.0
  * @license MIT
  */
 class SmliserRichTextEditor {
@@ -30,26 +30,96 @@ class SmliserRichTextEditor {
 	static instances = new Map();
 
 	/**
-	 * Format commands execCommand understands, mapped to toolbar button names.
+	 * Toolbar buttons that map directly to an execCommand command.
 	 * @type {Object<string, string>}
 	 */
 	static COMMANDS = {
+		undo: 'undo',
+		redo: 'redo',
 		bold: 'bold',
 		italic: 'italic',
 		underline: 'underline',
 		strike: 'strikeThrough',
 		insertunorderedlist: 'insertUnorderedList',
 		insertorderedlist: 'insertOrderedList',
-		link: null,
-		unlink: 'unlink',
+		outdent: 'outdent',
+		indent: 'indent',
 		justifyleft: 'justifyLeft',
 		justifycenter: 'justifyCenter',
 		justifyright: 'justifyRight',
-		removeformat: 'removeFormat',
-		undo: 'undo',
-		redo: 'redo',
-		outdent: 'outdent',
-		indent: 'indent'
+		unlink: 'unlink',
+		removeformat: 'removeFormat'
+	};
+
+	/**
+	 * Block buttons and the tag each one applies.
+	 * @type {Object<string, string>}
+	 */
+	static BLOCKS = {
+		paragraph: 'p',
+		heading1: 'h1',
+		heading2: 'h2',
+		heading3: 'h3',
+		blockquote: 'blockquote'
+	};
+
+	/**
+	 * Toolbar layout.
+	 * @type {string[][]}
+	 */
+	static GROUPS = [
+		[ 'undo', 'redo' ],
+		[ 'paragraph', 'heading1', 'heading2', 'heading3', 'blockquote' ],
+		[ 'bold', 'italic', 'underline', 'strike', 'code' ],
+		[ 'insertunorderedlist', 'insertorderedlist', 'outdent', 'indent' ],
+		[ 'justifyleft', 'justifycenter', 'justifyright' ],
+		[ 'link', 'unlink', 'removeformat' ]
+	];
+
+	/**
+	 * Button titles.
+	 * @type {Object<string, string>}
+	 */
+	static TITLES = {
+		undo: 'Undo', redo: 'Redo', paragraph: 'Paragraph',
+		heading1: 'Heading 1', heading2: 'Heading 2', heading3: 'Heading 3',
+		blockquote: 'Quote', bold: 'Bold', italic: 'Italic',
+		underline: 'Underline', strike: 'Strikethrough', code: 'Code',
+		insertunorderedlist: 'Bulleted list', insertorderedlist: 'Numbered list',
+		outdent: 'Decrease indent', indent: 'Increase indent',
+		justifyleft: 'Align left', justifycenter: 'Align center',
+		justifyright: 'Align right', link: 'Insert link', unlink: 'Remove link',
+		removeformat: 'Clear formatting', source: 'Source view'
+	};
+
+	/**
+	 * Icon path data, all drawn on a 24x24 grid.
+	 * @type {Object<string, string>}
+	 */
+	static ICONS = {
+		undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+		redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
+		paragraph: '<path d="M13 4v16"/><path d="M17 4v16"/><path d="M19 4H9.5a4.5 4.5 0 0 0 0 9H13"/>',
+		heading1: '<path d="M4 12h8"/><path d="M4 18V6"/><path d="M12 18V6"/><path d="m17 12 3-2v8"/>',
+		heading2: '<path d="M4 12h8"/><path d="M4 18V6"/><path d="M12 18V6"/><path d="M21 18h-4c0-4 4-3 4-6 0-1.5-2-2.5-4-1"/>',
+		heading3: '<path d="M4 12h8"/><path d="M4 18V6"/><path d="M12 18V6"/><path d="M17.5 10.5c1.7-1 3.5 0 3.5 1.5a2 2 0 0 1-2 2"/><path d="M17 17.5c2 1.5 4 .3 4-1.5a2 2 0 0 0-2-2"/>',
+		blockquote: '<path d="M17 6H3"/><path d="M21 12H8"/><path d="M21 18H8"/><path d="M3 12v6"/>',
+		bold: '<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/>',
+		italic: '<path d="M19 4h-9"/><path d="M14 20H5"/><path d="M15 4 9 20"/>',
+		underline: '<path d="M6 4v6a6 6 0 0 0 12 0V4"/><path d="M4 20h16"/>',
+		strike: '<path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><path d="M4 12h16"/>',
+		code: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+		insertunorderedlist: '<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+		insertorderedlist: '<path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>',
+		outdent: '<path d="m7 8-4 4 4 4"/><path d="M21 12H11M21 6H11M21 18H11"/>',
+		indent: '<path d="m3 8 4 4-4 4"/><path d="M21 12H11M21 6H11M21 18H11"/>',
+		justifyleft: '<path d="M3 6h18M3 12h12M3 18h15"/>',
+		justifycenter: '<path d="M3 6h18M6 12h12M5 18h14"/>',
+		justifyright: '<path d="M3 6h18M9 12h12M6 18h15"/>',
+		link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+		unlink: '<path d="m18.84 12.25 1.72-1.71a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="m5.17 11.75-1.71 1.71a5 5 0 0 0 7.07 7.07l1.71-1.71"/><path d="M8 2v3M2 8h3M16 19v3M19 16h3"/>',
+		removeformat: '<path d="M4 7V4h16v3"/><path d="M5 20h6"/><path d="M13 4 8 20"/><path d="m15 15 5 5M20 15l-5 5"/>',
+		source: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m10 13-2 2 2 2M14 17l2-2-2-2"/>'
 	};
 
 	/**
@@ -142,21 +212,23 @@ class SmliserRichTextEditor {
 		this._buildUI();
 		this._applyTheme();
 		this._setupEventListeners();
+		this._updateStatusBar();
 		this._addToUndo( this.getContent() );
 
 		if ( this.options.autoFocus ) {
 			this.focus();
 		}
 
-		// Re-apply theme when the page toggles light/dark.
-		this._themeObserver = new MutationObserver( () => {
+		const refresh = () => {
 			const theme = this._resolveTheme();
 			if ( theme !== this.currentTheme ) {
 				this.currentTheme = theme;
 				this._applyTheme();
-				this._applySurfaceStyles();
 			}
-		} );
+		};
+
+		// Re-apply theme when the page toggles light/dark.
+		this._themeObserver = new MutationObserver( refresh );
 		this._themeObserver.observe( document.documentElement, {
 			attributes: true,
 			attributeFilter: [ 'data-theme' ]
@@ -164,14 +236,7 @@ class SmliserRichTextEditor {
 
 		// Follow system preference changes when no explicit theme is set.
 		this._mediaQuery = window.matchMedia( '(prefers-color-scheme: dark)' );
-		this._onMediaChange = () => {
-			const theme = this._resolveTheme();
-			if ( theme !== this.currentTheme ) {
-				this.currentTheme = theme;
-				this._applyTheme();
-				this._applySurfaceStyles();
-			}
-		};
+		this._onMediaChange = refresh;
 		this._mediaQuery.addEventListener( 'change', this._onMediaChange );
 	}
 
@@ -189,6 +254,16 @@ class SmliserRichTextEditor {
 	}
 
 	/**
+	 * Translate a string when the app's i18n helper is available.
+	 * @param {string} text
+	 * @return {string}
+	 * @private
+	 */
+	_t( text ) {
+		return 'undefined' !== typeof smliserI18n && smliserI18n ? smliserI18n.__( text ) : text;
+	}
+
+	/**
 	 * Resolve the effective theme from the page (auto) or the option.
 	 * @return {'light'|'dark'}
 	 * @private
@@ -201,11 +276,8 @@ class SmliserRichTextEditor {
 
 		// An explicit page choice (html[data-theme]) wins next.
 		const pageTheme = document.documentElement.dataset.theme;
-		if ( 'light' === pageTheme ) {
-			return 'light';
-		}
-		if ( 'dark' === pageTheme ) {
-			return 'dark';
+		if ( 'light' === pageTheme || 'dark' === pageTheme ) {
+			return pageTheme;
 		}
 
 		// No explicit theme set (absent or 'auto'): follow the system preference.
@@ -225,23 +297,18 @@ class SmliserRichTextEditor {
 	/**
 	 * Global theme sync entry point, mirroring
 	 * CallismartDatePicker.setGlobalTheme() / SmliserModal.setGlobalTheme().
-	 * Notifies every live editor instance to re-apply the current theme,
-	 * so the admin and frontend stay in sync when the user toggles
-	 * light/dark anywhere.
 	 *
 	 * @param {'light'|'dark'} theme
 	 * @static
 	 */
 	static setGlobalTheme( theme ) {
-		// Resolve 'auto' or undefined to light/dark based on system preference.
 		let resolved = theme;
-		if ( !resolved || 'auto' === resolved ) {
+		if ( ! resolved || 'auto' === resolved ) {
 			resolved = window.matchMedia( '(prefers-color-scheme: dark)' ).matches ? 'dark' : 'light';
 		}
 		for ( const inst of SmliserRichTextEditor.instances.values() ) {
 			inst.currentTheme = resolved;
 			inst._applyTheme();
-			inst._applySurfaceStyles();
 		}
 	}
 
@@ -249,19 +316,15 @@ class SmliserRichTextEditor {
 		this.container = document.createElement( 'div' );
 		this.container.className = 'smliser-rich-text-editor';
 		this.container.id = this.id;
-		this.container.setAttribute( 'role', 'textbox' );
-		this.container.setAttribute( 'aria-label', smliserI18n ? smliserI18n.__( 'Rich text editor' ) : 'Rich text editor' );
+		this.container.setAttribute( 'role', 'group' );
+		this.container.setAttribute( 'aria-label', this._t( 'Rich text editor' ) );
 		this.container.dataset.theme = this.currentTheme;
-
-		if ( this.options.readOnly ) {
-			this.container.setAttribute( 'aria-readonly', 'true' );
-		}
 
 		this._buildToolbar();
 		this._buildSurface();
 		this._buildSourceView();
-		this._buildStatusBar();
 		this._buildNotificationArea();
+		this._buildStatusBar();
 
 		if ( this.isTextarea ) {
 			this.targetElement.style.display = 'none';
@@ -276,16 +339,9 @@ class SmliserRichTextEditor {
 		this.toolbar = document.createElement( 'div' );
 		this.toolbar.className = 'smliser-rte-toolbar';
 		this.toolbar.setAttribute( 'role', 'toolbar' );
-		this.toolbar.setAttribute( 'aria-label', smliserI18n ? smliserI18n.__( 'Editor toolbar' ) : 'Editor toolbar' );
+		this.toolbar.setAttribute( 'aria-label', this._t( 'Editor toolbar' ) );
 
-		const groups = [
-			[ 'undo', 'redo' ],
-			[ 'bold', 'italic', 'underline', 'strike', 'code' ],
-			[ 'heading1', 'heading2', 'heading3', 'paragraph', 'blockquote' ],
-			[ 'insertunorderedlist', 'insertorderedlist', 'outdent', 'indent' ],
-			[ 'justifyleft', 'justifycenter', 'justifyright' ],
-			[ 'link', 'unlink', 'removeformat' ]
-		];
+		const groups = [ ...SmliserRichTextEditor.GROUPS ];
 
 		if ( this.options.sourceButton ) {
 			groups.push( [ 'source' ] );
@@ -296,8 +352,7 @@ class SmliserRichTextEditor {
 			groupEl.className = 'smliser-rte-toolbar-group';
 
 			for ( const name of group ) {
-				const btn = this._makeButton( name );
-				groupEl.appendChild( btn );
+				groupEl.appendChild( this._makeButton( name ) );
 			}
 
 			this.toolbar.appendChild( groupEl );
@@ -310,77 +365,29 @@ class SmliserRichTextEditor {
 		const btn = document.createElement( 'button' );
 		btn.type = 'button';
 		btn.className = 'smliser-rte-btn';
-		btn.setAttribute( 'aria-pressed', 'false' );
 		btn.dataset.action = name;
+		btn.setAttribute( 'aria-pressed', 'false' );
 
-		const label = this._buttonLabel( name );
-		const title = smliserI18n ? smliserI18n.esc( smliserI18n.__( this._buttonTitle( name ) ) ) : this._buttonTitle( name );
-
+		const title = this._t( SmliserRichTextEditor.TITLES[ name ] );
 		btn.title = title;
 		btn.setAttribute( 'aria-label', title );
-		btn.innerHTML = label.html;
+		btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + SmliserRichTextEditor.ICONS[ name ] + '</svg>';
 
-		if ( name === 'source' ) {
+		if ( 'source' === name ) {
 			btn.classList.add( 'smliser-rte-btn-source' );
+		} else if ( this.options.readOnly ) {
+			btn.disabled = true;
 		}
 
 		btn.addEventListener( 'click', ( e ) => {
 			e.preventDefault();
-			if ( this.options.readOnly && 'source' !== name ) {
-				return;
-			}
 			this._handleCommand( name );
 		} );
 
-		// Keep pressed state in sync with selection.
+		// Keep the text selection when a button is pressed.
 		btn.addEventListener( 'mousedown', ( e ) => e.preventDefault() );
 
 		return btn;
-	}
-
-	_buttonLabel( name ) {
-		const labels = {
-			undo: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9"/><polyline points="22 12 18 16 22 20"/></svg>', title: 'Undo' },
-			redo: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 12a9 9 0 0 0-9-9"/><polyline points="2 12 6 8 2 4"/></svg>', title: 'Redo' },
-			bold: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h4M4 8h4M4 11h4M4 5v6"/></svg>', title: 'Bold' },
-			italic: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l1 6M9 5l-1 6"/></svg>', title: 'Italic' },
-			underline: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v6M5 11h4"/></svg>', title: 'Underline' },
-			strike: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8c0-1 1-2 3-2s3 1 3 2M7 8l-2 2M9 8l-2-2"/><path d="M4 10h8"/></svg>', title: 'Strikethrough' },
-			code: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5L4 8l2 3M10 5L12 8l-2 3"/></svg>', title: 'Code' },
-			link: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-.54-7.54l-3-3a5 5 0 0 0-7.54.54l3 3"/></svg>', title: 'Insert link' },
-			unlink: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54-.54l-3-3a5 5 0 0 0-7.54.54l3 3"/></svg>', title: 'Remove link' },
-			heading1: { html: '<h1>H1</h1>', title: 'Heading 1' },
-			heading2: { html: '<h2>H2</h2>', title: 'Heading 2' },
-			heading3: { html: '<h3>H3</h3>', title: 'Heading 3' },
-			paragraph: { html: '<p>P</p>', title: 'Paragraph' },
-			blockquote: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4M3 16l2-3M13 16l-2-3"/></svg>', title: 'Quote' },
-			insertunorderedlist: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="5" x2="10" y2="5"/><line x1="5" y1="10" x2="11" y2="10"/><line x1="5" y1="15" x2="10" y2="15"/><polyline points="1 5 1 10 1 15"/></svg>', title: 'Bulleted list' },
-			insertorderedlist: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="5" x2="10" y2="5"/><line x1="5" y1="10" x2="11" y2="10"/><line x1="5" y1="15" x2="10" y2="15"/><polyline points="1 5 1 10 1 15"/></svg>', title: 'Numbered list' },
-			outdent: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 4 9 4 9 12"/><path d="M5 12H14"/></svg>', title: 'Decrease indent' },
-			indent: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 4 7 4 7 12"/><path d="M11 12H2"/></svg>', title: 'Increase indent' },
-			justifyleft: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="7" x2="11" y2="7"/><line x1="1" y1="10" x2="9" y2="10"/><line x1="1" y1="13" x2="7" y2="13"/></svg>', title: 'Align left' },
-			justifycenter: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="7" x2="13" y2="7"/><line x1="3" y1="10" x2="13" y2="10"/><line x1="3" y1="13" x2="13" y2="13"/></svg>', title: 'Align center' },
-			justifyright: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="11" y1="7" x2="15" y2="7"/><line x1="11" y1="10" x2="15" y2="10"/><line x1="11" y1="13" x2="15" y2="13"/></svg>', title: 'Align right' },
-			removeformat: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5L3 19"/><path d="M11 5H3"/></svg>', title: 'Clear formatting' },
-			source: { html: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 5 12 10 7 15"/><polyline points="9 5 4 10 9 15"/></svg>', title: 'Source view' }
-		};
-
-		return labels[ name ] || { html: name, title: name };
-	}
-
-	_buttonTitle( name ) {
-		const titles = {
-			undo: 'Undo', redo: 'Redo', bold: 'Bold', italic: 'Italic',
-			underline: 'Underline', strike: 'Strikethrough', code: 'Code',
-			link: 'Insert link', unlink: 'Remove link', heading1: 'Heading 1',
-			heading2: 'Heading 2', heading3: 'Heading 3', paragraph: 'Paragraph',
-			blockquote: 'Quote', insertunorderedlist: 'Bulleted list',
-			insertorderedlist: 'Numbered list', outdent: 'Decrease indent',
-			indent: 'Increase indent', justifyleft: 'Align left',
-			justifycenter: 'Align center', justifyright: 'Align right',
-			removeformat: 'Clear formatting', source: 'Source view'
-		};
-		return titles[ name ] || name;
 	}
 
 	_buildSurface() {
@@ -388,21 +395,20 @@ class SmliserRichTextEditor {
 		wrapper.className = 'smliser-rte-surface-wrapper';
 
 		this.surface = document.createElement( 'div' );
-		this.surface.contentEditable = true;
+		this.surface.contentEditable = ! this.options.readOnly;
 		this.surface.className = 'smliser-rte-surface';
 		this.surface.setAttribute( 'role', 'textbox' );
 		this.surface.setAttribute( 'aria-multiline', 'true' );
+		this.surface.setAttribute( 'aria-label', this._t( 'Rich text editor' ) );
 		this.surface.innerHTML = this._content;
-		this.surface.dataset.theme = this.currentTheme;
+		this.surface.style.minHeight = this.options.minHeight + 'px';
+		this.surface.style.maxHeight = this.options.maxHeight + 'px';
 		if ( this.options.readOnly ) {
 			this.surface.setAttribute( 'aria-readonly', 'true' );
-			this.surface.contentEditable = false;
 		}
 
 		wrapper.appendChild( this.surface );
 		this.container.appendChild( wrapper );
-
-		this._applySurfaceStyles();
 	}
 
 	_buildSourceView() {
@@ -414,7 +420,11 @@ class SmliserRichTextEditor {
 		this.sourceTextarea.className = 'smliser-rte-source';
 		this.sourceTextarea.value = this._content;
 		this.sourceTextarea.hidden = true;
-		this.sourceTextarea.setAttribute( 'aria-label', smliserI18n ? smliserI18n.__( 'Source (raw HTML)' ) : 'Source (raw HTML)' );
+		this.sourceTextarea.readOnly = this.options.readOnly;
+		this.sourceTextarea.spellcheck = false;
+		this.sourceTextarea.style.minHeight = this.options.minHeight + 'px';
+		this.sourceTextarea.style.maxHeight = this.options.maxHeight + 'px';
+		this.sourceTextarea.setAttribute( 'aria-label', this._t( 'Source (raw HTML)' ) );
 
 		this.container.appendChild( this.sourceTextarea );
 	}
@@ -422,7 +432,7 @@ class SmliserRichTextEditor {
 	_buildStatusBar() {
 		this.statusBar = document.createElement( 'div' );
 		this.statusBar.className = 'smliser-rte-status-bar';
-		this.statusBar.innerHTML = '<span class="smliser-rte-status-words">0 words</span>';
+		this.statusBar.innerHTML = '<span class="smliser-rte-status-words"></span>';
 		this.container.appendChild( this.statusBar );
 	}
 
@@ -432,27 +442,6 @@ class SmliserRichTextEditor {
 		this.container.appendChild( this.notificationArea );
 	}
 
-	_applySurfaceStyles() {
-		if ( ! this.surface ) {
-			return;
-		}
-
-		this.surface.style.fontFamily = 'inherit';
-		this.surface.style.fontSize = 'inherit';
-		this.surface.style.lineHeight = 'inherit';
-		this.surface.style.color = 'inherit';
-		this.surface.style.backgroundColor = 'transparent';
-		this.surface.style.padding = '14px 16px';
-		this.surface.style.minHeight = this.options.minHeight + 'px';
-		this.surface.style.maxHeight = this.options.maxHeight + 'px';
-		this.surface.style.overflowY = 'auto';
-		this.surface.style.borderRadius = '0';
-		this.surface.style.border = 'none';
-		this.surface.style.outline = 'none';
-		this.surface.style.whiteSpace = 'pre-wrap';
-		this.surface.style.wordWrap = 'break-word';
-	}
-
 	_setupEventListeners() {
 		if ( ! this.surface || this.options.readOnly ) {
 			return;
@@ -460,38 +449,45 @@ class SmliserRichTextEditor {
 
 		const update = () => {
 			this._content = this.surface.innerHTML;
-			if ( this.sourceTextarea && ! this.sourceTextarea.hidden ) {
-				this.sourceTextarea.value = this._content;
-			}
 			this._syncToolbar();
 			this._updateStatusBar();
 			this._fireChange();
 		};
 
 		this.surface.addEventListener( 'input', update );
-		this.surface.addEventListener( 'keyup', update );
+		this.surface.addEventListener( 'keyup', () => this._syncToolbar() );
 		this.surface.addEventListener( 'mouseup', () => this._syncToolbar() );
 		this.surface.addEventListener( 'touchend', () => this._syncToolbar() );
 
 		if ( this.sourceTextarea ) {
 			this.sourceTextarea.addEventListener( 'input', () => {
 				this._content = this.sourceTextarea.value;
-				if ( ! this.sourceMode ) {
-					this.surface.innerHTML = this._content;
-				}
 				this._updateStatusBar();
 				this._fireChange();
 			} );
 		}
 
-		if ( this.isTextarea ) {
-			const form = this.targetElement.form;
-			if ( form ) {
-				form.addEventListener( 'reset', () => {
-					this.setContent( this.targetElement.value || '<p><br></p>' );
-				} );
-			}
+		if ( this.isTextarea && this.targetElement.form ) {
+			this.targetElement.form.addEventListener( 'reset', () => {
+				this.setContent( this.targetElement.value || '<p><br></p>' );
+			} );
 		}
+	}
+
+	/**
+	 * The element at the start of the current selection, inside the surface.
+	 * @return {Element|null}
+	 * @private
+	 */
+	_selectedElement() {
+		const selection = window.getSelection();
+		if ( ! selection || selection.rangeCount < 1 ) {
+			return null;
+		}
+		const node = selection.anchorNode;
+		const element = node && node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
+
+		return element && this.surface.contains( element ) ? element : null;
 	}
 
 	_syncToolbar() {
@@ -499,25 +495,16 @@ class SmliserRichTextEditor {
 			return;
 		}
 
+		const stateful = [ 'bold', 'italic', 'underline', 'strike', 'insertunorderedlist', 'insertorderedlist', 'justifyleft', 'justifycenter', 'justifyright' ];
+
 		for ( const btn of this.toolbar.querySelectorAll( '[data-action]' ) ) {
 			const action = btn.dataset.action;
 			let active = false;
 
-			try {
-				switch ( action ) {
-					case 'bold': active = document.queryCommandState( 'bold' ); break;
-					case 'italic': active = document.queryCommandState( 'italic' ); break;
-					case 'underline': active = document.queryCommandState( 'underline' ); break;
-					case 'strike': active = document.queryCommandState( 'strikeThrough' ); break;
-					case 'insertunorderedlist': active = document.queryCommandState( 'insertUnorderedList' ); break;
-					case 'insertorderedlist': active = document.queryCommandState( 'insertOrderedList' ); break;
-					case 'justifyleft': active = document.queryCommandState( 'justifyLeft' ); break;
-					case 'justifycenter': active = document.queryCommandState( 'justifyCenter' ); break;
-					case 'justifyright': active = document.queryCommandState( 'justifyRight' ); break;
-					default: active = this._isFormatActive( action );
-				}
-			} catch ( e ) {
-				active = false;
+			if ( this._selectedElement() ) {
+				active = stateful.includes( action )
+					? document.queryCommandState( SmliserRichTextEditor.COMMANDS[ action ] )
+					: this._isFormatActive( action );
 			}
 
 			btn.setAttribute( 'aria-pressed', String( active ) );
@@ -526,25 +513,17 @@ class SmliserRichTextEditor {
 	}
 
 	_isFormatActive( name ) {
-		const selection = window.getSelection();
-		if ( ! selection || selection.rangeCount < 1 ) {
-			return false;
-		}
-		const node = selection.anchorNode;
-		if ( ! node ) {
-			return false;
-		}
-		const element = node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
+		const element = this._selectedElement();
 		if ( ! element ) {
 			return false;
 		}
 
 		switch ( name ) {
-			case 'code': return element.closest( 'code' ) && ! element.closest( 'pre' );
+			case 'code': return !! element.closest( 'code' ) && ! element.closest( 'pre' );
 			case 'blockquote': return !! element.closest( 'blockquote' );
-			case 'heading1': return element.closest( 'h1' );
-			case 'heading2': return element.closest( 'h2' );
-			case 'heading3': return element.closest( 'h3' );
+			case 'heading1': return !! element.closest( 'h1' );
+			case 'heading2': return !! element.closest( 'h2' );
+			case 'heading3': return !! element.closest( 'h3' );
 			case 'paragraph': return !! element.closest( 'p' ) && ! element.closest( 'h1,h2,h3,blockquote,pre' );
 			case 'link': return !! element.closest( 'a' );
 		}
@@ -557,139 +536,96 @@ class SmliserRichTextEditor {
 			return;
 		}
 
-		if ( this.sourceMode ) {
-			this._toggleSource();
+		if ( this.options.readOnly || this.sourceMode ) {
+			return;
 		}
 
 		this.surface.focus();
 
-		switch ( name ) {
-			case 'undo': document.execCommand( 'undo', false, null ); break;
-			case 'redo': document.execCommand( 'redo', false, null ); break;
-			case 'link': this._insertLink(); break;
-			case 'unlink': document.execCommand( 'unlink', false, null ); break;
-			case 'code': this._wrapInline(); break;
-			case 'removeformat': document.execCommand( 'removeFormat', false, null ); break;
-			case 'heading1':
-			case 'heading2':
-			case 'heading3':
-			case 'paragraph':
-			case 'blockquote': this._setBlock( name ); break;
-			default:
-				if ( SmliserRichTextEditor.COMMANDS[ name ] ) {
-					document.execCommand( SmliserRichTextEditor.COMMANDS[ name ], false, name === 'formatBlock' ? this._blockTag( name ) : null );
-				}
+		if ( 'link' === name ) {
+			// Commits from the dialog callback.
+			this._insertLink();
+			return;
 		}
 
-		this._content = this.surface.innerHTML;
-		if ( this.sourceTextarea && ! this.sourceTextarea.hidden ) {
-			this.sourceTextarea.value = this._content;
+		if ( 'code' === name ) {
+			this._wrapInline();
+		} else if ( SmliserRichTextEditor.BLOCKS[ name ] ) {
+			document.execCommand( 'formatBlock', false, '<' + SmliserRichTextEditor.BLOCKS[ name ] + '>' );
+		} else if ( SmliserRichTextEditor.COMMANDS[ name ] ) {
+			document.execCommand( SmliserRichTextEditor.COMMANDS[ name ], false, null );
 		}
+
+		this._commit();
+	}
+
+	/**
+	 * Record a change made through the toolbar.
+	 * @private
+	 */
+	_commit() {
+		this._content = this.surface.innerHTML;
 		this._addToUndo( this._content );
 		this._syncToolbar();
 		this._updateStatusBar();
 		this._fireChange();
 	}
 
-	_blockTag( name ) {
-		return { heading1: '<h1>', heading2: '<h2>', heading3: '<h3>', paragraph: '<p>', blockquote: '<blockquote>' }[ name ] || '<p>';
-	}
+	/**
+	 * Toggle inline code. execCommand has no inline code command.
+	 * @private
+	 */
+	_wrapInline() {
+		const element = this._selectedElement();
+		if ( ! element ) {
+			return;
+		}
 
-	_setBlock( name ) {
-		const tag = this._blockTag( name );
 		const selection = window.getSelection();
-		if ( ! selection || selection.rangeCount < 1 ) {
+		const code = element.closest( 'code' );
+
+		if ( code && ! element.closest( 'pre' ) ) {
+			code.replaceWith( ...code.childNodes );
 			return;
 		}
 
 		const range = selection.getRangeAt( 0 );
-
-		if ( range.collapsed && ! this._getSelectedHtml().length ) {
-			const blockTag = name === 'blockquote' ? 'blockquote' : name.replace( 'heading', 'h' );
-			const block = document.createElement( blockTag );
-			block.innerHTML = '<br>';
-			range.insertNode( block );
-			range.selectNodeContents( block );
-			selection.removeAllRanges();
-			selection.addRange( range );
-		} else {
-			document.execCommand( 'formatBlock', false, tag );
-		}
-
-		this._content = this.surface.innerHTML;
-		this._addToUndo( this._content );
-		this._syncToolbar();
-		this._updateStatusBar();
-		this._fireChange();
-	}
-
-	_getSelectedHtml() {
-		const selection = window.getSelection();
-		if ( ! selection || selection.rangeCount < 1 ) {
-			return '';
-		}
-		const container = document.createElement( 'div' );
-		for ( let i = 0; i < selection.rangeCount; i++ ) {
-			container.appendChild( selection.getRangeAt( i ).cloneContents() );
-		}
-		return container.innerHTML;
-	}
-
-	_wrapInline() {
-		const selection = window.getSelection();
-		if ( ! selection || selection.rangeCount < 1 ) {
+		if ( range.collapsed ) {
+			this.notification.warning( this._t( 'Select some text first.' ) );
 			return;
 		}
 
-		// If the selection is already inside a code span, unwrap it.
-		const node = selection.anchorNode;
-		const element = node && node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
-		if ( element && element.closest( 'code' ) && ! element.closest( 'pre' ) ) {
-			const code = element.closest( 'code' );
-			const parent = code.parentNode;
-			while ( code.childNodes.length ) {
-				parent.insertBefore( code.firstChild, code );
-			}
-			parent.removeChild( code );
-			this._content = this.surface.innerHTML;
-			this._addToUndo( this._content );
-			this._syncToolbar();
-			this._fireChange();
-			return;
-		}
-
-		document.execCommand( 'formatBlock', false, '<code>' );
-		this._content = this.surface.innerHTML;
-		this._addToUndo( this._content );
-		this._syncToolbar();
-		this._updateStatusBar();
-		this._fireChange();
+		const wrapper = document.createElement( 'code' );
+		wrapper.textContent = range.toString();
+		range.deleteContents();
+		range.insertNode( wrapper );
+		selection.selectAllChildren( wrapper );
 	}
 
 	_insertLink() {
-		const selection = window.getSelection();
-		const hasSelection = selection && selection.rangeCount > 0 && ! selection.isCollapsed;
-		const existingLink = selection && selection.anchorNode
-			? selection.anchorNode.closest ? selection.anchorNode.closest( 'a' ) : null
-			: null;
-
-		if ( ! hasSelection && ! existingLink ) {
-			this.notification.warning( smliserI18n ? smliserI18n.__( 'Select some text first.' ) : 'Select some text first.' );
+		const element = this._selectedElement();
+		if ( ! element ) {
 			return;
 		}
 
-		const defaultUrl = existingLink ? existingLink.href : '';
-		const defaultText = hasSelection ? this._getSelectedHtml() : '';
+		// Saved now: focusing the dialog input moves the selection.
+		const range = window.getSelection().getRangeAt( 0 ).cloneRange();
+		const existingLink = element.closest( 'a' );
+
+		if ( range.collapsed && ! existingLink ) {
+			this.notification.warning( this._t( 'Select some text first.' ) );
+			return;
+		}
 
 		this.dialog.prompt( {
-			title: smliserI18n ? smliserI18n.__( 'Insert link' ) : 'Insert link',
-			message: smliserI18n ? smliserI18n.__( 'URL' ) : 'URL',
-			value: defaultUrl,
+			title: this._t( 'Insert link' ),
+			message: this._t( 'URL' ),
+			value: existingLink ? existingLink.getAttribute( 'href' ) : '',
 			onSubmit: ( url ) => {
 				url = ( url || '' ).trim();
 				if ( ! url ) {
-					this.notification.error( smliserI18n ? smliserI18n.__( 'Please enter a URL.' ) : 'Please enter a URL.' );
-					return false;
+					this.notification.error( this._t( 'Please enter a URL.' ) );
+					return;
 				}
 				if ( ! /^https?:\/\//i.test( url ) ) {
 					url = 'https://' + url;
@@ -699,23 +635,15 @@ class SmliserRichTextEditor {
 
 				if ( existingLink ) {
 					existingLink.href = url;
-					selection.selectAllChildren( existingLink );
 				} else {
-					const html = '<a href="' + this._escapeAttr( url ) + '">' + this._escapeHtml( defaultText || url ) + '</a>';
-					const range = selection.getRangeAt( 0 );
-					range.deleteContents();
-					const frag = document.createRange().createContextualFragment( html );
-					range.insertNode( frag );
-					selection.removeAllRanges();
-					selection.addRange( range );
+					const link = document.createElement( 'a' );
+					link.href = url;
+					link.appendChild( range.extractContents() );
+					range.insertNode( link );
+					window.getSelection().selectAllChildren( link );
 				}
 
-				this._content = this.surface.innerHTML;
-				this._addToUndo( this._content );
-				this._syncToolbar();
-				this._updateStatusBar();
-				this._fireChange();
-				return true;
+				this._commit();
 			}
 		} );
 	}
@@ -728,27 +656,27 @@ class SmliserRichTextEditor {
 		this.sourceMode = ! this.sourceMode;
 
 		if ( this.sourceMode ) {
-			this.surface.hidden = true;
-			this.sourceTextarea.hidden = false;
-			this.sourceTextarea.value = this._content;
-			this.sourceTextarea.focus();
-			this.toolbar.querySelectorAll( '[data-action]' ).forEach( btn => {
-				btn.disabled = btn.dataset.action === 'source';
-			} );
-			this.container.querySelector( '[data-action="source"]' ).classList.add( 'smliser-rte-btn--active' );
+			this.sourceTextarea.value = this._content = this.surface.innerHTML;
 		} else {
 			this._content = this.sourceTextarea.value;
 			this.surface.innerHTML = this._content;
-			this.surface.hidden = false;
-			this.sourceTextarea.hidden = true;
-			this.sourceTextarea.disabled = false;
-			this.toolbar.querySelectorAll( '[data-action]' ).forEach( btn => btn.disabled = false );
-			this.container.querySelector( '[data-action="source"]' ).classList.remove( 'smliser-rte-btn--active' );
-			this.surface.focus();
-			this._syncToolbar();
-			this._updateStatusBar();
 		}
 
+		this.surface.parentNode.hidden = this.sourceMode;
+		this.sourceTextarea.hidden = ! this.sourceMode;
+
+		for ( const btn of this.toolbar.querySelectorAll( '[data-action]' ) ) {
+			if ( 'source' === btn.dataset.action ) {
+				btn.setAttribute( 'aria-pressed', String( this.sourceMode ) );
+				btn.classList.toggle( 'smliser-rte-btn--active', this.sourceMode );
+			} else {
+				btn.disabled = this.sourceMode || this.options.readOnly;
+			}
+		}
+
+		this.focus();
+		this._syncToolbar();
+		this._updateStatusBar();
 		this._fireChange();
 	}
 
@@ -848,15 +776,15 @@ class SmliserRichTextEditor {
 
 		requestAnimationFrame( () => box.classList.add( 'smliser-rte-notify--show' ) );
 
-		const timer = setTimeout( () => {
+		const dismiss = () => {
 			box.classList.remove( 'smliser-rte-notify--show' );
 			setTimeout( () => box.remove(), 220 );
-		}, duration );
+		};
+		const timer = setTimeout( dismiss, duration );
 
 		box.addEventListener( 'click', () => {
 			clearTimeout( timer );
-			box.classList.remove( 'smliser-rte-notify--show' );
-			setTimeout( () => box.remove(), 220 );
+			dismiss();
 		} );
 	}
 
@@ -866,35 +794,92 @@ class SmliserRichTextEditor {
 		}
 	}
 
-	_openDialog( options ) {
-		const { title, message, html, onCancel } = options || {};
-		const overlay = this._createOverlay( title, message || html || '', options.buttons || [], onCancel );
-		document.body.appendChild( overlay );
-		return overlay;
-	}
-
-	_dialogPrompt( options ) {
-		const { title, message, value = '', onSubmit } = options || {};
+	/**
+	 * Create an overlay with a titled box. The overlay lives in <body>, so it
+	 * carries its own theme attribute.
+	 * @private
+	 */
+	_createShell( title ) {
 		const overlay = document.createElement( 'div' );
-		overlay.className = 'smliser-rte-dialog smliser-rte-dialog--prompt';
+		overlay.className = 'smliser-rte-dialog';
+		overlay.dataset.theme = this.currentTheme;
 		overlay.setAttribute( 'role', 'dialog' );
 		overlay.setAttribute( 'aria-modal', 'true' );
-		overlay.setAttribute( 'aria-label', title || ( smliserI18n ? smliserI18n.__( 'Dialog' ) : 'Dialog' ) );
+		overlay.setAttribute( 'aria-label', title || this._t( 'Dialog' ) );
 
 		const box = document.createElement( 'div' );
 		box.className = 'smliser-rte-dialog-box';
 
 		if ( title ) {
-			const t = document.createElement( 'h3' );
-			t.className = 'smliser-rte-dialog-title';
-			t.textContent = title;
-			box.appendChild( t );
+			const heading = document.createElement( 'h3' );
+			heading.className = 'smliser-rte-dialog-title';
+			heading.textContent = title;
+			box.appendChild( heading );
 		}
+
+		overlay.appendChild( box );
+
+		return { overlay, box };
+	}
+
+	_makeDialogButton( label, className, onClick ) {
+		const button = document.createElement( 'button' );
+		button.type = 'button';
+		button.className = 'smliser-btn ' + className;
+		button.textContent = label;
+		button.addEventListener( 'click', onClick );
+
+		return button;
+	}
+
+	_openDialog( options ) {
+		const { title, message, html, buttons = [], onCancel } = options || {};
+		const { overlay, box } = this._createShell( title );
+
+		if ( message || html ) {
+			const body = document.createElement( 'div' );
+			body.className = 'smliser-rte-dialog-message';
+			body.innerHTML = message || html;
+			box.appendChild( body );
+		}
+
+		const footer = document.createElement( 'div' );
+		footer.className = 'smliser-rte-dialog-footer';
+
+		for ( const btn of buttons ) {
+			const className = btn.danger ? 'smliser-btn--danger smliser-btn-primary' : 'smliser-btn-secondary';
+			footer.appendChild( this._makeDialogButton( btn.label, className, () => {
+				overlay.remove();
+				if ( btn.onClick ) {
+					btn.onClick();
+				}
+			} ) );
+		}
+
+		overlay.addEventListener( 'keydown', ( e ) => {
+			if ( 'Escape' === e.key ) {
+				overlay.remove();
+				if ( onCancel ) {
+					onCancel();
+				}
+			}
+		} );
+
+		box.appendChild( footer );
+		document.body.appendChild( overlay );
+
+		return overlay;
+	}
+
+	_dialogPrompt( options ) {
+		const { title, message, value = '', onSubmit } = options || {};
+		const { overlay, box } = this._createShell( title );
+
 		if ( message ) {
-			const m = document.createElement( 'p' );
-			m.className = 'smliser-rte-dialog-message';
-			m.textContent = message;
-			box.appendChild( m );
+			const text = document.createElement( 'p' );
+			text.className = 'smliser-rte-dialog-message';
+			text.textContent = message;
+			box.appendChild( text );
 		}
 
 		const input = document.createElement( 'input' );
@@ -903,25 +888,6 @@ class SmliserRichTextEditor {
 		input.className = 'smliser-rte-dialog-input';
 		box.appendChild( input );
 
-		const footer = document.createElement( 'div' );
-		footer.className = 'smliser-rte-dialog-footer';
-
-		const cancel = document.createElement( 'button' );
-		cancel.type = 'button';
-		cancel.className = 'smliser-btn smliser-btn-secondary';
-		cancel.textContent = smliserI18n ? smliserI18n.__( 'Cancel' ) : 'Cancel';
-
-		const submit = document.createElement( 'button' );
-		submit.type = 'button';
-		submit.className = 'smliser-btn smliser-btn-primary';
-		submit.textContent = smliserI18n ? smliserI18n.__( 'OK' ) : 'OK';
-
-		footer.appendChild( cancel );
-		footer.appendChild( submit );
-		box.appendChild( footer );
-		overlay.appendChild( box );
-		document.body.appendChild( overlay );
-
 		const finish = ( accepted ) => {
 			overlay.remove();
 			if ( accepted && onSubmit ) {
@@ -929,11 +895,23 @@ class SmliserRichTextEditor {
 			}
 		};
 
-		cancel.addEventListener( 'click', () => finish( false ) );
-		submit.addEventListener( 'click', () => finish( true ) );
+		const footer = document.createElement( 'div' );
+		footer.className = 'smliser-rte-dialog-footer';
+		footer.appendChild( this._makeDialogButton( this._t( 'Cancel' ), 'smliser-btn-secondary', () => finish( false ) ) );
+		footer.appendChild( this._makeDialogButton( this._t( 'OK' ), 'smliser-btn-primary', () => finish( true ) ) );
+		box.appendChild( footer );
+		document.body.appendChild( overlay );
+
 		input.addEventListener( 'keydown', ( e ) => {
-			if ( 'Enter' === e.key ) { e.preventDefault(); finish( true ); }
-			if ( 'Escape' === e.key ) { finish( false ); }
+			if ( 'Enter' === e.key ) {
+				e.preventDefault();
+				finish( true );
+			}
+		} );
+		overlay.addEventListener( 'keydown', ( e ) => {
+			if ( 'Escape' === e.key ) {
+				finish( false );
+			}
 		} );
 
 		requestAnimationFrame( () => input.focus() );
@@ -942,45 +920,14 @@ class SmliserRichTextEditor {
 
 	_dialogConfirm( options ) {
 		const { title, message, onSubmit, confirmText, cancelText } = options || {};
-		const overlay = document.createElement( 'div' );
-		overlay.className = 'smliser-rte-dialog smliser-rte-dialog--confirm';
-		overlay.setAttribute( 'role', 'dialog' );
-		overlay.setAttribute( 'aria-modal', 'true' );
+		const { overlay, box } = this._createShell( title );
 
-		const box = document.createElement( 'div' );
-		box.className = 'smliser-rte-dialog-box';
-
-		if ( title ) {
-			const t = document.createElement( 'h3' );
-			t.className = 'smliser-rte-dialog-title';
-			t.textContent = title;
-			box.appendChild( t );
-		}
 		if ( message ) {
-			const m = document.createElement( 'p' );
-			m.className = 'smliser-rte-dialog-message';
-			m.textContent = message;
-			box.appendChild( m );
+			const text = document.createElement( 'p' );
+			text.className = 'smliser-rte-dialog-message';
+			text.textContent = message;
+			box.appendChild( text );
 		}
-
-		const footer = document.createElement( 'div' );
-		footer.className = 'smliser-rte-dialog-footer';
-
-		const cancel = document.createElement( 'button' );
-		cancel.type = 'button';
-		cancel.className = 'smliser-btn smliser-btn-secondary';
-		cancel.textContent = cancelText || ( smliserI18n ? smliserI18n.__( 'Cancel' ) : 'Cancel' );
-
-		const submit = document.createElement( 'button' );
-		submit.type = 'button';
-		submit.className = 'smliser-btn smliser-btn-primary smliser-btn--danger';
-		submit.textContent = confirmText || ( smliserI18n ? smliserI18n.__( 'OK' ) : 'OK' );
-
-		footer.appendChild( cancel );
-		footer.appendChild( submit );
-		box.appendChild( footer );
-		overlay.appendChild( box );
-		document.body.appendChild( overlay );
 
 		const finish = ( accepted ) => {
 			overlay.remove();
@@ -989,10 +936,23 @@ class SmliserRichTextEditor {
 			}
 		};
 
-		cancel.addEventListener( 'click', () => finish( false ) );
-		submit.addEventListener( 'click', () => finish( true ) );
+		const footer = document.createElement( 'div' );
+		footer.className = 'smliser-rte-dialog-footer';
+
+		// A null cancelText means an alert: no cancel button.
+		if ( null !== cancelText ) {
+			footer.appendChild( this._makeDialogButton( cancelText || this._t( 'Cancel' ), 'smliser-btn-secondary', () => finish( false ) ) );
+		}
+
+		const submit = this._makeDialogButton( confirmText || this._t( 'OK' ), 'smliser-btn-primary smliser-btn--danger', () => finish( true ) );
+		footer.appendChild( submit );
+		box.appendChild( footer );
+		document.body.appendChild( overlay );
+
 		overlay.addEventListener( 'keydown', ( e ) => {
-			if ( 'Escape' === e.key ) { finish( false ); }
+			if ( 'Escape' === e.key ) {
+				finish( false );
+			}
 		} );
 
 		requestAnimationFrame( () => submit.focus() );
@@ -1000,56 +960,19 @@ class SmliserRichTextEditor {
 	}
 
 	_dialogAlert( options ) {
-		return this._dialogConfirm( { ...options, cancelText: null, confirmText: smliserI18n ? smliserI18n.__( 'OK' ) : 'OK' } );
-	}
-
-	_createOverlay( title, html, buttons, onCancel ) {
-		const overlay = document.createElement( 'div' );
-		overlay.className = 'smliser-rte-dialog';
-		overlay.setAttribute( 'role', 'dialog' );
-		overlay.setAttribute( 'aria-modal', 'true' );
-
-		const box = document.createElement( 'div' );
-		box.className = 'smliser-rte-dialog-box';
-
-		if ( title ) {
-			const t = document.createElement( 'h3' );
-			t.className = 'smliser-rte-dialog-title';
-			t.textContent = title;
-			box.appendChild( t );
-		}
-		if ( html ) {
-			const m = document.createElement( 'div' );
-			m.className = 'smliser-rte-dialog-message';
-			m.innerHTML = html;
-			box.appendChild( m );
-		}
-
-		const footer = document.createElement( 'div' );
-		footer.className = 'smliser-rte-dialog-footer';
-
-		for ( const btn of buttons || [] ) {
-			const b = document.createElement( 'button' );
-			b.type = 'button';
-			b.className = 'smliser-btn ' + ( btn.danger ? 'smliser-btn--danger smliser-btn-primary' : 'smliser-btn-secondary' );
-			b.textContent = btn.label;
-			b.addEventListener( 'click', () => { overlay.remove(); if ( btn.onClick ) btn.onClick(); } );
-			footer.appendChild( b );
-		}
-
-		box.appendChild( footer );
-		overlay.appendChild( box );
-		return overlay;
+		return this._dialogConfirm( { ...options, cancelText: null, confirmText: this._t( 'OK' ) } );
 	}
 
 	_updateStatusBar() {
 		if ( ! this.statusBar ) {
 			return;
 		}
-		const text = this.getContent().replace( /<[^>]*>/g, ' ' ).replace( /\s+/g, ' ' ).trim();
+		// Parsed in an inert document so entities such as &nbsp; count as one character.
+		const parsed = new DOMParser().parseFromString( this.getContent().replace( /<\/(p|div|h[1-6]|li|blockquote)>|<br\s*\/?>/gi, '$& ' ), 'text/html' );
+		const text = parsed.body.textContent.replace( /\s+/g, ' ' ).trim();
 		const words = text ? text.split( ' ' ).length : 0;
-		const chars = text.length;
-		this.statusBar.querySelector( '.smliser-rte-status-words' ).textContent = words + ' words · ' + chars + ' characters';
+
+		this.statusBar.querySelector( '.smliser-rte-status-words' ).textContent = words + ' words · ' + text.length + ' characters';
 	}
 
 	_fireChange() {
@@ -1061,16 +984,6 @@ class SmliserRichTextEditor {
 				this.options.onChange( this.getContent() );
 			}
 		}, 150 );
-	}
-
-	_escapeHtml( text ) {
-		const d = document.createElement( 'div' );
-		d.appendChild( document.createTextNode( text ) );
-		return d.innerHTML;
-	}
-
-	_escapeAttr( text ) {
-		return this._escapeHtml( text ).replace( /"/g, '&quot;' );
 	}
 
 	/**

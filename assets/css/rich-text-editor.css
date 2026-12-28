@@ -1,222 +1,209 @@
 /**
  * SmliserRichTextEditor Styles — Core Asset
- * Version 1.0.0 — Lightweight rich text editor for broadcast messages and reviews.
+ * Version 1.1.0 — Lightweight rich text editor for broadcast messages and reviews.
  *
  * Core-owned stylesheet. Themes may override any --rte-* variable or
  * .smliser-rte-* rule to match their own design.
  *
- * Dark theme is controlled by the editor container's `data-theme` attribute,
- * which the JS sets from <html data-theme>. Themes can override --rte-* variables.
+ * Dark theme is controlled by the `data-theme` attribute on the editor
+ * container and its dialogs, which the JS sets from <html data-theme>.
  */
 
-/* ============================================================================
-   ROOT VARIABLES (overridable by themes)
-   ========================================================================== */
+/*
+|----------------
+|Theme variables
+|----------------
+*/
 
-:root {
-    /* Light theme defaults */
-    --rte-bg: #f5f6f8;
-    --rte-bg-secondary: #f8f9fa;
-    --rte-bg-tertiary: #f0f2f5;
-    --rte-text: #12151a;
-    --rte-text-secondary: #374151;
-    --rte-text-muted: #5b6270;
-    --rte-border: #d8dce2;
-    --rte-border-focus: #0f766e;
-    --rte-active: #0f766e;
-    --rte-active-bg: #ecfeff;
-    --rte-hover: #f3f4f6;
-    --rte-shadow: rgba(0, 0, 0, 0.06);
-    --rte-danger: #dc2626;
+.smliser-rich-text-editor,
+.smliser-rte-dialog {
+	--rte-bg: #ffffff;
+	--rte-bg-secondary: #f7f8fa;
+	--rte-bg-tertiary: #eef1f4;
+	--rte-text: #12151a;
+	--rte-text-secondary: #374151;
+	--rte-text-muted: #5b6270;
+	--rte-border: #d8dce2;
+	--rte-border-focus: #0f766e;
+	--rte-active: #0f766e;
+	--rte-active-bg: #d9f2ef;
+	--rte-hover: #eceff3;
+	--rte-shadow: rgba( 16, 24, 40, 0.08 );
+	--rte-danger: #dc2626;
 
-    /* Semantic tone variables with fallbacks for themes that define their own. */
-    --rte-success-text: var(--success-text, var(--rte-active));
-    --rte-success-bg: var(--success-bg, var(--rte-active-bg));
-    --rte-failure-text: var(--failure-text, var(--rte-danger));
-    --rte-failure-bg: var(--failure-bg, rgba(220, 38, 38, 0.12));
-    --rte-warning-text: var(--warning-text, #d97706);
-    --rte-warning-bg: var(--warning-bg, rgba(217, 119, 6, 0.12));
-    --rte-hover-bg: var(--hover-bg, var(--rte-bg-secondary));
+	--rte-success-text: var( --success-text, var( --rte-active ) );
+	--rte-success-bg: var( --success-bg, var( --rte-active-bg ) );
+	--rte-failure-text: var( --failure-text, var( --rte-danger ) );
+	--rte-failure-bg: var( --failure-bg, #fdecec );
+	--rte-warning-text: var( --warning-text, #a85d04 );
+	--rte-warning-bg: var( --warning-bg, #fdf3e1 );
+	--rte-hover-bg: var( --hover-bg, var( --rte-bg-secondary ) );
 }
 
-/* Dark theme applied via the editor container's data-theme attribute,
-   set by the JS from <html data-theme>. */
-.smliser-rich-text-editor[data-theme="dark"] {
-    --rte-bg: #0b0e14;
-    --rte-bg-secondary: #11151c;
-    --rte-bg-tertiary: #161a24;
-    --rte-text: #eef1f5;
-    --rte-text-secondary: #cbd5e1;
-    --rte-text-muted: #8b93a1;
-    --rte-border: #232935;
-    --rte-border-focus: #2dd4bf;
-    --rte-active: #2dd4bf;
-    --rte-active-bg: #0b2b2b;
-    --rte-hover: #161a24;
-    --rte-shadow: rgba(0, 0, 0, 0.4);
-    --rte-danger: #f87171;
+/* The JS always sets data-theme, so it covers the system preference too. */
+.smliser-rich-text-editor[data-theme="dark"],
+.smliser-rte-dialog[data-theme="dark"] {
+	--rte-bg: #0f131b;
+	--rte-bg-secondary: #151a23;
+	--rte-bg-tertiary: #1c222d;
+	--rte-text: #eef1f5;
+	--rte-text-secondary: #cbd5e1;
+	--rte-text-muted: #9aa3b2;
+	--rte-border: #2a3140;
+	--rte-border-focus: #2dd4bf;
+	--rte-active: #2dd4bf;
+	--rte-active-bg: #103634;
+	--rte-hover: #222936;
+	--rte-shadow: rgba( 0, 0, 0, 0.45 );
+	--rte-danger: #f87171;
+	--rte-failure-bg: var( --failure-bg, #3a1a1d );
+	--rte-warning-text: var( --warning-text, #fbbf24 );
+	--rte-warning-bg: var( --warning-bg, #352914 );
+	color-scheme: dark;
 }
 
-/* System preference fallback: when no explicit data-theme is set on the
-   container, follow prefers-color-scheme. The :not([data-theme="light"])
-   guard ensures JS-forced light mode is not overridden. */
-@media ( prefers-color-scheme: dark ) {
-    .smliser-rich-text-editor:not( [data-theme="light"] ) {
-        --rte-bg: #0b0e14;
-        --rte-bg-secondary: #11151c;
-        --rte-bg-tertiary: #161a24;
-        --rte-text: #eef1f5;
-        --rte-text-secondary: #cbd5e1;
-        --rte-text-muted: #8b93a1;
-        --rte-border: #232935;
-        --rte-border-focus: #2dd4bf;
-        --rte-active: #2dd4bf;
-        --rte-active-bg: #0b2b2b;
-        --rte-hover: #161a24;
-        --rte-shadow: rgba( 0, 0, 0, 0.4 );
-        --rte-danger: #f87171;
-    }
-}
-
-/* ============================================================================
-   EDITOR CONTAINER
-   ========================================================================== */
+/*
+|----------
+|Container
+|----------
+*/
 
 .smliser-rich-text-editor {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	width: 100%;
 	max-width: 100%;
-	background: var(--rte-bg);
-	color: var(--rte-text);
-	border: 1px solid var(--rte-border);
-	border-radius: 10px;
-	box-shadow: 0 1px 2px var(--rte-shadow);
-	font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-	font-size: 13px;
-	line-height: 1.5;
+	overflow: hidden;
+	background: var( --rte-bg );
+	color: var( --rte-text );
+	border: 1px solid var( --rte-border );
+	border-radius: 12px;
+	box-shadow: 0 1px 3px var( --rte-shadow );
+	font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	font-size: 14px;
+	line-height: 1.6;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* ============================================================================
-   TOOLBAR
-   ========================================================================== */
+.smliser-rich-text-editor *,
+.smliser-rte-dialog * {
+	box-sizing: border-box;
+}
+
+.smliser-rich-text-editor:focus-within {
+	border-color: var( --rte-border-focus );
+	box-shadow: 0 0 0 3px var( --rte-active-bg );
+}
+
+/*
+|--------
+|Toolbar
+|--------
+*/
 
 .smliser-rte-toolbar {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 2px;
-	padding: 7px 10px;
-	border-bottom: 1px solid var(--rte-border);
-	background: var(--rte-bg-secondary);
-	border-radius: 10px 10px 0 0;
+	align-items: center;
+	row-gap: 4px;
+	padding: 6px 8px;
+	background: var( --rte-bg-secondary );
+	border-bottom: 1px solid var( --rte-border );
 }
 
 .smliser-rte-toolbar-group {
 	display: flex;
-	gap: 3px;
 	align-items: center;
+	gap: 2px;
+	padding: 0 6px;
+	border-right: 1px solid var( --rte-border );
 }
 
-.smliser-rte-btn {
-	position: relative;
+.smliser-rte-toolbar-group:first-child {
+	padding-left: 0;
+}
+
+.smliser-rte-toolbar-group:last-child {
+	border-right: 0;
+}
+
+.smliser-rich-text-editor .smliser-rte-btn {
 	display: inline-flex;
+	flex: none;
 	align-items: center;
 	justify-content: center;
-	width: 28px;
-	height: 28px;
-	padding: 0;
+	width: 32px;
+	height: 32px;
+	min-width: 0;
+	min-height: 0;
 	margin: 0;
-	border: 1px solid transparent;
-	border-radius: 6px;
+	padding: 0;
 	background: transparent;
-	color: var(--rte-text-muted);
-	font: inherit;
-	font-size: 13px;
+	color: var( --rte-text-secondary );
+	border: 0;
+	border-radius: 7px;
 	cursor: pointer;
-	transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
-	line-height: 1;
+	transition: background-color 0.12s ease, color 0.12s ease;
 }
 
-.smliser-rte-btn svg {
-	width: 14px;
-	height: 14px;
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 2;
-	stroke-linecap: round;
-	stroke-linejoin: round;
+.smliser-rich-text-editor .smliser-rte-btn svg {
+	width: 18px;
+	height: 18px;
 	pointer-events: none;
 }
 
-.smliser-rte-btn strong,
-.smliser-rte-btn em,
-.smliser-rte-btn u,
-.smliser-rte-btn code,
-.smliser-rte-btn span,
-.smliser-rte-btn h1,
-.smliser-rte-btn h2,
-.smliser-rte-btn h3,
-.smliser-rte-btn p {
-	margin: 0;
-	padding: 0;
-	color: currentColor;
-	font: inherit;
-	font-size: 11px;
-	font-weight: 600;
-	line-height: 1;
-	display: block;
-	width: 100%;
-	text-align: center;
-	pointer-events: none;
+.smliser-rich-text-editor .smliser-rte-btn:hover:not( :disabled ) {
+	background: var( --rte-hover );
+	color: var( --rte-text );
 }
 
-.smliser-rte-btn:hover {
-	background: var(--rte-hover);
-	border-color: var(--rte-border);
-	color: var(--rte-text);
+.smliser-rich-text-editor .smliser-rte-btn--active,
+.smliser-rich-text-editor .smliser-rte-btn--active:hover:not( :disabled ) {
+	background: var( --rte-active-bg );
+	color: var( --rte-active );
 }
 
-.smliser-rte-btn--active,
-.smliser-rte-btn[aria-pressed="true"] {
-	background: var(--rte-active-bg);
-	border-color: var(--rte-border);
-	color: var(--rte-active);
+.smliser-rich-text-editor .smliser-rte-btn:focus-visible {
+	outline: 2px solid var( --rte-border-focus );
+	outline-offset: -2px;
 }
 
-.smliser-rte-btn:focus-visible {
-	outline: 2px solid var(--rte-border-focus);
-	outline-offset: 2px;
-}
-
-.smliser-rte-btn[disabled] {
-	opacity: 0.45;
+.smliser-rich-text-editor .smliser-rte-btn:disabled {
+	opacity: 0.35;
 	cursor: not-allowed;
 }
 
-/* ============================================================================
-   EDITING SURFACE
-   ========================================================================== */
+/*
+|----------------
+|Editing surface
+|----------------
+*/
 
 .smliser-rte-surface-wrapper {
-	flex: 1;
-	min-height: 140px;
-	overflow: hidden;
 	display: flex;
+	flex: 1;
 	flex-direction: column;
+}
+
+.smliser-rte-surface-wrapper[hidden],
+.smliser-rte-source[hidden] {
+	display: none;
 }
 
 .smliser-rte-surface {
 	flex: 1;
-	min-height: 180px;
+	padding: 16px 18px;
 	overflow-y: auto;
 	outline: none;
-	resize: none;
+	white-space: pre-wrap;
 	overflow-wrap: break-word;
+	caret-color: var( --rte-active );
 }
 
 .smliser-rte-surface[contenteditable="false"] {
-	opacity: 0.7;
-	cursor: not-allowed;
+	background: var( --rte-bg-secondary );
+	cursor: default;
 }
 
 .smliser-rte-surface p {
@@ -231,145 +218,136 @@
 .smliser-rte-surface h1,
 .smliser-rte-surface h2,
 .smliser-rte-surface h3 {
-	margin: 14px 0 8px;
+	margin: 16px 0 8px;
 	padding: 0;
+	color: var( --rte-text );
 	font-weight: 700;
-	color: var(--rte-text);
+	line-height: 1.3;
 }
 
-.smliser-rte-surface h1 { font-size: 1.5em; }
-.smliser-rte-surface h2 { font-size: 1.25em; }
-.smliser-rte-surface h3 { font-size: 1.1em; }
+.smliser-rte-surface > :first-child {
+	margin-top: 0;
+}
+
+.smliser-rte-surface h1 { font-size: 1.6em; }
+.smliser-rte-surface h2 { font-size: 1.35em; }
+.smliser-rte-surface h3 { font-size: 1.15em; }
 
 .smliser-rte-surface blockquote {
-	margin: 10px 0;
-	padding: 8px 14px;
-	border-left: 4px solid var(--rte-border);
-	background: var(--rte-bg-tertiary);
-	color: var(--rte-text-secondary);
-	border-radius: 0 6px 6px 0;
-	font-size: 0.95em;
+	margin: 12px 0;
+	padding: 4px 14px;
+	color: var( --rte-text-secondary );
+	border-left: 3px solid var( --rte-active );
 }
-
-.smliser-rte-surface blockquote p { margin: 0; }
 
 .smliser-rte-surface ul,
 .smliser-rte-surface ol {
-	margin: 8px 0 8px 22px;
-	padding: 0;
+	margin: 8px 0;
+	padding: 0 0 0 24px;
 }
 
+.smliser-rte-surface ul { list-style: disc; }
+.smliser-rte-surface ol { list-style: decimal; }
+
 .smliser-rte-surface code {
-	padding: 1px 4px;
+	padding: 2px 5px;
+	background: var( --rte-bg-tertiary );
 	border-radius: 4px;
-	background: var(--rte-bg-tertiary);
-	color: var(--rte-active);
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	font-size: 0.9em;
 }
 
 .smliser-rte-surface a {
-	color: var(--rte-active);
+	color: var( --rte-active );
 	text-decoration: underline;
+	text-underline-offset: 2px;
 }
 
-/* ============================================================================
-   SOURCE VIEW
-   ========================================================================== */
+/*
+|------------
+|Source view
+|------------
+*/
 
-.smliser-rte-source {
-	flex: 1;
+.smliser-rich-text-editor .smliser-rte-source {
 	width: 100%;
-	min-height: 180px;
-	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-	font-size: 13px;
-	line-height: 1.5;
-	padding: 14px 16px;
-	border: none;
-	border-top: 1px solid var(--rte-border);
-	background: var(--rte-bg-secondary);
-	color: var(--rte-text);
+	margin: 0;
+	padding: 16px 18px;
+	background: var( --rte-bg );
+	color: var( --rte-text );
+	border: 0;
+	border-radius: 0;
 	outline: none;
 	resize: vertical;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+	line-height: 1.6;
 }
 
-.smliser-rte-source:focus {
-	border-color: var(--rte-border-focus);
-}
-
-/* ============================================================================
-   STATUSBAR
-   ========================================================================== */
+/*
+|-----------
+|Status bar
+|-----------
+*/
 
 .smliser-rte-status-bar {
-	padding: 5px 10px;
-	border-top: 1px solid var(--rte-border);
-	background: var(--rte-bg-secondary);
-	color: var(--rte-text-muted);
-	font-size: 11px;
-	border-radius: 0 0 10px 10px;
+	display: flex;
+	justify-content: flex-end;
+	padding: 4px 12px;
+	color: var( --rte-text-muted );
+	border-top: 1px solid var( --rte-border );
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
 }
 
-.smliser-rte-status-words { display: inline-block; }
-
-/* ============================================================================
-   NOTIFICATIONS
-   ========================================================================== */
+/*
+|--------------
+|Notifications
+|--------------
+*/
 
 .smliser-rte-notifications {
-	position: sticky;
-	top: 0;
+	position: absolute;
+	right: 12px;
+	bottom: 36px;
+	left: 12px;
 	z-index: 10;
-	padding: 4px 10px;
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
-	background: var(--rte-bg-secondary);
-	border-bottom: 1px solid var(--rte-border);
+	align-items: flex-end;
+	gap: 6px;
 	pointer-events: none;
 }
 
 .smliser-rte-notify {
-	padding: 6px 10px;
-	border-radius: 6px;
-	font-size: 12px;
-	font-weight: 600;
+	padding: 7px 12px;
+	border: 1px solid currentColor;
+	border-radius: 8px;
+	box-shadow: 0 4px 12px var( --rte-shadow );
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
 	pointer-events: auto;
 	opacity: 0;
-	transform: translateY(-6px);
+	transform: translateY( 6px );
 	transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .smliser-rte-notify--show {
 	opacity: 1;
-	transform: translateY(0);
+	transform: translateY( 0 );
 }
 
-.smliser-rte-notify--success {
-	color: var(--rte-success-text);
-	background: var(--rte-success-bg);
-}
+.smliser-rte-notify--success { color: var( --rte-success-text ); background: var( --rte-success-bg ); }
+.smliser-rte-notify--error   { color: var( --rte-failure-text ); background: var( --rte-failure-bg ); }
+.smliser-rte-notify--warning { color: var( --rte-warning-text ); background: var( --rte-warning-bg ); }
+.smliser-rte-notify--info    { color: var( --rte-text-secondary ); background: var( --rte-hover-bg ); }
 
-.smliser-rte-notify--error {
-	color: var(--rte-failure-text);
-	background: var(--rte-failure-bg);
-	border: 1px solid var(--rte-danger);
-}
-
-.smliser-rte-notify--warning {
-	color: var(--rte-warning-text);
-	background: var(--rte-warning-bg);
-	border: 1px solid var(--rte-warning-text);
-}
-
-.smliser-rte-notify--info {
-	color: var(--rte-text-muted);
-	background: var(--rte-hover-bg);
-}
-
-/* ============================================================================
-   DIALOGS (page-level overlays)
-   ========================================================================== */
+/*
+|--------
+|Dialogs
+|--------
+*/
 
 .smliser-rte-dialog {
 	position: fixed;
@@ -378,59 +356,60 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: rgba(0, 0, 0, 0.45);
-	backdrop-filter: blur(2px);
+	background: rgba( 0, 0, 0, 0.5 );
+	font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 .smliser-rte-dialog-box {
-	width: min(520px, 92vw);
+	width: min( 440px, 92vw );
 	max-height: 80vh;
 	overflow: auto;
-	background: var(--rte-bg);
-	border: 1px solid var(--rte-border);
-	border-radius: 10px;
-	box-shadow: 0 10px 30px var(--rte-shadow);
-	color: var(--rte-text);
+	background: var( --rte-bg );
+	color: var( --rte-text );
+	border: 1px solid var( --rte-border );
+	border-radius: 12px;
+	box-shadow: 0 16px 40px var( --rte-shadow );
 	animation: smliserRteDialogOpen 0.18s ease;
 }
 
 @keyframes smliserRteDialogOpen {
-	from { opacity: 0; transform: translateY(8px); }
-	to   { opacity: 1; transform: translateY(0); }
+	from { opacity: 0; transform: translateY( 8px ); }
+	to   { opacity: 1; transform: translateY( 0 ); }
 }
 
 .smliser-rte-dialog-title {
 	margin: 0;
-	padding: 16px 18px 0;
+	padding: 18px 20px 0;
+	color: var( --rte-text );
 	font-size: 16px;
 	font-weight: 700;
 }
 
 .smliser-rte-dialog-message {
 	margin: 0;
-	padding: 12px 18px 16px;
+	padding: 10px 20px;
+	color: var( --rte-text-secondary );
 	font-size: 14px;
-	color: var(--rte-text-secondary);
-	line-height: 1.55;
-	word-wrap: break-word;
+	overflow-wrap: break-word;
 }
 
-.smliser-rte-dialog-input {
-	width: 100%;
-	min-height: 38px;
-	padding: 8px 10px;
-	margin: 0 18px 16px;
-	border: 1px solid var(--rte-border);
+.smliser-rte-dialog .smliser-rte-dialog-input {
+	display: block;
+	width: calc( 100% - 40px );
+	min-height: 40px;
+	margin: 0 20px 18px;
+	padding: 8px 12px;
+	background: var( --rte-bg );
+	color: var( --rte-text );
+	border: 1px solid var( --rte-border );
 	border-radius: 8px;
-	background: var(--rte-bg);
-	color: var(--rte-text);
 	font: inherit;
 	font-size: 14px;
 }
 
-.smliser-rte-dialog-input:focus {
-	border-color: var(--rte-border-focus);
-	outline: 2px solid var(--rte-border-focus);
+.smliser-rte-dialog .smliser-rte-dialog-input:focus {
+	border-color: var( --rte-border-focus );
+	outline: 2px solid var( --rte-border-focus );
 	outline-offset: 1px;
 }
 
@@ -438,22 +417,35 @@
 	display: flex;
 	justify-content: flex-end;
 	gap: 8px;
-	padding: 10px 18px 16px;
-	border-top: 1px solid var(--rte-border);
-	background: var(--rte-bg-secondary);
-	border-radius: 0 0 10px 10px;
+	padding: 12px 20px;
+	background: var( --rte-bg-secondary );
+	border-top: 1px solid var( --rte-border );
 }
 
-/* ============================================================================
-   RESPONSIVE
-   ========================================================================== */
+/*
+|-----------
+|Responsive
+|-----------
+*/
 
-@media ( max-width: 480px ) {
+@media ( max-width: 600px ) {
+	/* One scrollable row keeps the toolbar from eating the screen. */
 	.smliser-rte-toolbar {
-		padding: 6px 8px;
+		flex-wrap: nowrap;
+		overflow-x: auto;
 	}
-	.smliser-rte-btn {
-		width: 26px;
-		height: 26px;
+
+	.smliser-rich-text-editor .smliser-rte-btn {
+		width: 36px;
+		height: 36px;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.smliser-rich-text-editor,
+	.smliser-rich-text-editor *,
+	.smliser-rte-dialog-box {
+		animation: none;
+		transition: none;
 	}
 }

@@ -527,6 +527,7 @@ return [
 		'This file is not one of the app\'s files, so it cannot be opened here.' => '此文件不是应用的文件之一，因此无法在此打开。',
 		'This file is too large to preview. Download it instead.' => '此文件太大，无法预览。请下载查看。',
 		'This file type is not shown here. Download it to open it.' => '此处不显示该文件类型。请下载后打开。',
+		'This module is paid. Save its license key and service ID on the Modules page first, then update again.' => '此模块为付费模块。先在“模块”页面保存其许可证密钥和服务 ID，然后再尝试更新。',
 		'This page could not be loaded.' => '无法加载此页面。',
 		'This passkey can\'t be used right now.' => '此通行密钥目前无法使用。',
 		'This site\'s address can\'t be used with passkeys. Passkeys need the site\'s own domain name over HTTPS.' => '此网站的地址无法使用通行密钥。通行密钥需要网站自己的域名并使用 HTTPS。',

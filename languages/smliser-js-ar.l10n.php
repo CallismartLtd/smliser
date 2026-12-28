@@ -527,6 +527,7 @@ return [
 		'This file is not one of the app\'s files, so it cannot be opened here.' => 'هذا الملف ليس من ملفات التطبيق، لذا لا يمكن فتحه هنا.',
 		'This file is too large to preview. Download it instead.' => 'هذا الملف كبير جدًا للمعاينة. نزّله بدلًا من ذلك.',
 		'This file type is not shown here. Download it to open it.' => 'لا يُعرض هذا النوع من الملفات هنا. نزّله لفتحه.',
+		'This module is paid. Save its license key and service ID on the Modules page first, then update again.' => 'هذه الوحدة مدفوعة. احفظ مفتاح الترخيص ومعرف الخدمة في صفحة الوحدات أولاً، ثم حاول التحديث مرة أخرى.',
 		'This page could not be loaded.' => 'تعذر تحميل هذه الصفحة.',
 		'This passkey can\'t be used right now.' => 'لا يمكن استخدام مفتاح المرور هذا الآن.',
 		'This site\'s address can\'t be used with passkeys. Passkeys need the site\'s own domain name over HTTPS.' => 'لا يمكن استخدام عنوان هذا الموقع مع مفاتيح المرور. تحتاج مفاتيح المرور إلى اسم نطاق الموقع نفسه عبر HTTPS.',

@@ -527,6 +527,7 @@ return [
 		'This file is not one of the app\'s files, so it cannot be opened here.' => 'Этот файл не относится к файлам приложения, поэтому его нельзя открыть здесь.',
 		'This file is too large to preview. Download it instead.' => 'Файл слишком большой для предпросмотра. Скачайте его.',
 		'This file type is not shown here. Download it to open it.' => 'Этот тип файла здесь не отображается. Скачайте файл, чтобы открыть его.',
+		'This module is paid. Save its license key and service ID on the Modules page first, then update again.' => 'Этот модуль платный. Сохраните его ключ лицензии и идентификатор службы на странице Модули сначала, затем попробуйте обновить его снова.',
 		'This page could not be loaded.' => 'Не удалось загрузить страницу.',
 		'This passkey can\'t be used right now.' => 'Этот ключ доступа сейчас нельзя использовать.',
 		'This site\'s address can\'t be used with passkeys. Passkeys need the site\'s own domain name over HTTPS.' => 'Адрес этого сайта нельзя использовать с ключами доступа. Для ключей доступа нужно собственное доменное имя сайта и HTTPS.',

@@ -527,6 +527,7 @@ return [
 		'This file is not one of the app\'s files, so it cannot be opened here.' => 'Ce fichier ne fait pas partie des fichiers de l’application ; il ne peut donc pas être ouvert ici.',
 		'This file is too large to preview. Download it instead.' => 'Ce fichier est trop volumineux pour être prévisualisé. Téléchargez-le plutôt.',
 		'This file type is not shown here. Download it to open it.' => 'Ce type de fichier n’est pas affiché ici. Téléchargez-le pour l’ouvrir.',
+		'This module is paid. Save its license key and service ID on the Modules page first, then update again.' => 'Ce module est payant. Enregistrez sa clé de licence et son identifiant de service sur la page Modules d\'abord, puis mettez-le à jour à nouveau.',
 		'This page could not be loaded.' => 'Cette page n’a pas pu être chargée.',
 		'This passkey can\'t be used right now.' => 'Cette clé d’accès ne peut pas être utilisée pour le moment.',
 		'This site\'s address can\'t be used with passkeys. Passkeys need the site\'s own domain name over HTTPS.' => 'L’adresse de ce site ne peut pas être utilisée avec les clés d’accès. Les clés d’accès nécessitent le nom de domaine propre du site en HTTPS.',

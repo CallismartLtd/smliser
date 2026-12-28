@@ -548,7 +548,6 @@ return [
 		'Turn maintenance on' => 'Activer la maintenance',
 		'Turn on' => 'Activer',
 		'Type' => 'Type',
-		'URL' => 'URL',
 		'Unable to delete' => 'Impossible de supprimer',
 		'Unable to delete %s.' => 'Impossible de supprimer %s.',
 		'Unable to delete license' => 'Impossible de supprimer la licence',

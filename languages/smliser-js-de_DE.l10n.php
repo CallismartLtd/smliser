@@ -548,7 +548,6 @@ return [
 		'Turn maintenance on' => 'Wartungsmodus einschalten',
 		'Turn on' => 'Einschalten',
 		'Type' => 'Typ',
-		'URL' => 'URL',
 		'Unable to delete' => 'Löschen nicht möglich',
 		'Unable to delete %s.' => '%s konnte nicht gelöscht werden.',
 		'Unable to delete license' => 'Lizenz konnte nicht gelöscht werden',

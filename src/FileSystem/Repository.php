@@ -193,6 +193,37 @@ abstract class Repository {
 	}
 
 	/**
+	 * Build accordion-ready FAQ HTML from question/answer pairs.
+	 *
+	 * Each pair becomes one <details> block: a <summary> question that
+	 * expands to reveal the answer. Questions are escaped as text;
+	 * answers are expected to already be safe HTML (callers escape plain
+	 * text or sanitize markdown as appropriate).
+	 *
+	 * @param list<array{question: string, answer_html: string}> $qa_pairs
+	 * @return string HTML markup of frequently asked questions.
+	 */
+	protected function build_faq_html( array $qa_pairs ) : string {
+		$html = '';
+
+		foreach ( $qa_pairs as $pair ) {
+			$question = trim( $pair['question'] ?? '' );
+			$answer   = trim( $pair['answer_html'] ?? '' );
+
+			if ( '' === $question || '' === $answer ) {
+				continue;
+			}
+
+			$html .= '<details>';
+			$html .= '<summary>' . escHtml( $question ) . '</summary>';
+			$html .= '<p>' . $answer . '</p>';
+			$html .= '</details>';
+		}
+
+		return $html;
+	}
+
+	/**
 	 * Get the reference to an app's main package.
 	 *
 	 * @param string $slug The app slug.

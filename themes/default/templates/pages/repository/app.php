@@ -134,7 +134,7 @@ $review_total   = max( 1, (int) $review_summary['total'] );
 				<h2 id="description-title"><?php smliser_esc_html_e( 'Description' ); ?></h2>
 				<?php $has_description = false; ?>
 				<?php foreach ( $sections as $key => $section ) : ?>
-					<?php if ( 'changelog' === $key ) : ?>
+					<?php if ( 'changelog' === $key || 'faq' === $key ) : ?>
 						<?php continue; ?>
 					<?php endif; ?>
 					<?php $has_description = true; ?>
@@ -184,6 +184,17 @@ $review_total   = max( 1, (int) $review_summary['total'] );
 					<div class="prose"><?php echo sanitize_html( $sections['changelog']['html'] ); // phpcs:ignore -- sanitized readme HTML. ?></div>
 				<?php else : ?>
 					<p class="muted"><?php smliser_esc_html_e( 'This app has no changelog yet.' ); ?></p>
+				<?php endif; ?>
+			</section>
+<?php break; ?>
+
+<?php case 'faq': ?>
+			<section class="app-section app-section--faq" id="faq" aria-labelledby="faq-title">
+				<h2 id="faq-title"><?php smliser_esc_html_e( 'Frequently Asked Questions' ); ?></h2>
+				<?php if ( isset( $sections['faq'] ) ) : ?>
+					<div class="prose app-faq"><?php echo sanitize_html( $sections['faq']['html'] ); // phpcs:ignore -- sanitized readme HTML. ?></div>
+				<?php else : ?>
+					<p class="muted"><?php smliser_esc_html_e( 'This app has no faq yet.' ); ?></p>
 				<?php endif; ?>
 			</section>
 <?php break; ?>

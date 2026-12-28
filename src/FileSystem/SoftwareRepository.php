@@ -257,25 +257,20 @@ class SoftwareRepository extends Repository {
 			return '';
 		}
 
-		$html = '<dl>';
+		$qa_pairs = [];
 
 		foreach ( $faq as $question => $answer ) {
 			if ( ! is_string( $question ) || ! is_string( $answer ) ) {
 				continue;
 			}
 
-			$html .= '<dt>';
-			$html .= escHtml( $question );
-			$html .= '</dt>';
-
-			$html .= '<dd>';
-			$html .= escHtml( $answer );
-			$html .= '</dd>';
+			$qa_pairs[] = [
+				'question'   => $question,
+				'answer_html' => escHtml( $answer ),
+			];
 		}
 
-		$html .= '</dl>';
-
-		return $html;
+		return $this->build_faq_html( $qa_pairs );
 	}
 
 	/**

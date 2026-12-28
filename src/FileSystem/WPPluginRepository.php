@@ -14,6 +14,7 @@ namespace SmartLicenseServer\FileSystem;
 use SmartLicenseServer\Core\UploadedFile;
 use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Exceptions\Exception;
+use SmartLicenseServer\Utils\WPReadmeParser;
 use ZipArchive;
 
 /**
@@ -384,9 +385,13 @@ class WPPluginRepository extends Repository {
 
 	/**
 	 * Get plugin FAQ (Frequently Asked Questions) section.
-	 * 
+	 *
+	 * Parses the "== Frequently Asked Questions ==" section of the plugin's
+	 * readme.txt into question/answer pairs, each rendered as an accordion
+	 * <details>/<summary> block so every app type presents FAQs identically.
+	 *
 	 * @param string $slug The plugin slug.
-	 * @return string The parsed FAQ HTML.
+	 * @return string The accordion FAQ HTML.
 	 */
 	public function get_faq( string $slug ) : string {
 		$readme_contents = $this->get_readme_txt( $slug );
@@ -399,13 +404,40 @@ class WPPluginRepository extends Repository {
 		// up to the next main section header "== Section ==" or EOF.
 		$pattern = '/==\s*(?:Frequently\s+Asked\s+Questions|FAQ|F\.A\.Q\.)\s*==\s*(.*?)(?=\n\s*(?<!=)==(?!=)[^=]+==(?!=)|$)/is';
 
-		if ( preg_match( $pattern, $readme_contents, $matches ) ) {
-			$faq_md = trim( $matches[1] );
-
-			return '' !== $faq_md ? $this->mdparser->parse( $faq_md ) : '';
+		if ( ! preg_match( $pattern, $readme_contents, $matches ) ) {
+			return '';
 		}
 
-		return '';
+		$faq_md = trim( $matches[1] );
+
+		if ( '' === $faq_md ) {
+			return '';
+		}
+
+		// Convert WP readme headings (= Question =) to Markdown (### Question)
+		// so Q&A pairs can be split by heading. Each answer block is then
+		// parsed to HTML so formatting (bold, links, ...) is preserved.
+		$faq_md = WPReadmeParser::parse( $faq_md );
+
+		$parts = preg_split( '/^###\s+(.+?)\s*$/m', $faq_md, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+
+		$qa_pairs = [];
+
+		for ( $i = 0; $i + 1 < count( $parts ); $i += 2 ) {
+			$question = trim( $parts[ $i ] );
+			$answer   = trim( $parts[ $i + 1 ] );
+
+			if ( '' === $question || '' === $answer ) {
+				continue;
+			}
+
+			$qa_pairs[] = [
+				'question'   => $question,
+				'answer_html' => $this->mdparser->parse( $answer ),
+			];
+		}
+
+		return $this->build_faq_html( $qa_pairs );
 	}
 
 	/**

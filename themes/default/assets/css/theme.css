@@ -2204,6 +2204,76 @@ code {
 	font-size: 1.05rem;
 }
 
+/* FAQ accordion: each question is a collapsible details block. */
+.app-faq {
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 10px;
+	list-style: none;
+}
+
+.app-faq details {
+	margin: 0;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.app-faq summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 14px;
+	font-weight: 600;
+	color: var(--ink);
+	cursor: pointer;
+	list-style: none;
+}
+
+.app-faq summary::-webkit-details-marker {
+	display: none;
+}
+
+.app-faq summary:hover {
+	background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.app-faq summary:focus-visible {
+	outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
+	outline-offset: -2px;
+	border-radius: 4px;
+}
+
+.app-faq summary::after {
+	content: '';
+	width: 10px;
+	height: 10px;
+	flex: 0 0 10px;
+	border: 1.5px solid var(--muted);
+	border-top: 0;
+	border-right: 0;
+	transform: rotate(-45deg);
+	margin-left: auto;
+	transition: transform 150ms ease;
+}
+
+.app-faq details[open] > summary::after {
+	transform: rotate(135deg);
+}
+
+.app-faq details[open] > summary {
+	border-bottom: 1px solid var(--border);
+}
+
+.app-faq p {
+	margin: 0;
+	padding: 0 14px 14px;
+	color: var(--muted);
+	font-size: 13.5px;
+	line-height: 1.55;
+}
+
 /* The sections tabs of an app's page. A tab is a link (?tab=) that reloads
    the page showing just that section, while the sidebar stays in place. */
 .app-tabs {

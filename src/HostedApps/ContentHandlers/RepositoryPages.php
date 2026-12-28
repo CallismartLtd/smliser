@@ -72,10 +72,10 @@ final class RepositoryPages {
 	 * These are the readme sections an app may provide.
 	 */
 	public const SECTIONS = [
-		'description'  => 'Description',
-		'installation' => 'Installation',
-		'faq'          => 'FAQ',
-		'changelog'    => 'Changelog',
+		'description'	=> 'Description',
+		'installation'	=> 'Installation',
+		'changelog'		=> 'Changelog',
+		'faq'			=> 'FAQ',
 	];
 
 	/**
@@ -83,11 +83,12 @@ final class RepositoryPages {
 	 * The default tab (shown when ?tab= is missing or invalid) is 'description'.
 	 */
 	public const TABS = [
-		'description' => 'Description',
-		'licenses'    => 'Licenses',
-		'screenshots' => 'Screenshots',
-		'changelog'   => 'Changelog',
-		'reviews'     => 'Reviews & Ratings',
+		'description'	=> 'Description',
+		'licenses'		=> 'Licenses',
+		'screenshots'	=> 'Screenshots',
+		'changelog'		=> 'Changelog',
+		'reviews'		=> 'Reviews & Ratings',
+		'faq'			=> 'FAQ',
 	];
 
 	/**
@@ -286,12 +287,14 @@ final class RepositoryPages {
 			if ( 'licenses' === $key && ! $monetized ) {
 				continue;
 			}
+
 			$label = match ( $key ) {
-				'description' => smliser__( 'Description' ),
-				'licenses'    => smliser__( 'Licenses' ),
-				'screenshots' => smliser__( 'Screenshots' ),
-				'changelog'   => smliser__( 'Changelog' ),
-				'reviews'     => smliser__( 'Reviews & Ratings' ),
+				'description'	=> smliser__( 'Description' ),
+				'licenses'		=> smliser__( 'Licenses' ),
+				'screenshots'	=> smliser__( 'Screenshots' ),
+				'changelog'		=> smliser__( 'Changelog' ),
+				'reviews'		=> smliser__( 'Reviews & Ratings' ),
+				'faq'			=> smliser__( 'FAQ' ),
 			};
 
 			$tabs[] = [

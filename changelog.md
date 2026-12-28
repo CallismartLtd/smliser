@@ -12,6 +12,14 @@ appeared in the code (0.0.2, 0.0.4, 0.0.8, 0.4.2, 0.4.3, 0.4.5) are not listed.
 
 ## [Unreleased]
 
+### Changed
+
+- The FAQ section of a repository app's page is now shown as an accordion:
+  each question expands to reveal its answer, making the page more compact and
+  easier to scan. FAQ parsing is now unified across all app types (software
+  from app.json, WordPress plugins from readme.txt) so every FAQ renders the
+  same collapsible <details>/<summary> presentation.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

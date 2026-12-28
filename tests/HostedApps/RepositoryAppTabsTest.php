@@ -27,6 +27,7 @@ final class RepositoryAppTabsTest extends TestCase {
 			[ 'key' => 'screenshots', 'label' => 'Screenshots' ],
 			[ 'key' => 'changelog', 'label' => 'Changelog' ],
 			[ 'key' => 'reviews', 'label' => 'Reviews & Ratings' ],
+			[ 'key' => 'faq', 'label' => 'FAQ' ],
 		];
 	}
 
@@ -82,7 +83,7 @@ final class RepositoryAppTabsTest extends TestCase {
 	}
 
 	public function test_tab_returns_valid_key() : void {
-		foreach ( [ 'description', 'licenses', 'screenshots', 'changelog', 'reviews' ] as $key ) {
+		foreach ( [ 'description', 'licenses', 'screenshots', 'changelog', 'reviews', 'faq' ] as $key ) {
 			$this->assertSame( $key, $this->tab( new Request( [ 'tab' => $key ] ) ), "$key tab" );
 		}
 	}

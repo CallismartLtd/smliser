@@ -1,33 +1,19 @@
 # Page slots
 
-Extensions can contribute HTML at named locations in the admin dashboard,
-public pages and client dashboard. Each location is a **slot**: the template
-declares it with `$this->slot( $name, $context )` and an extension registers
-a `SlotContentInterface` for that name on `SlotManager`. An unregistered slot
-prints nothing. See [Page slots in extensions](extensions.md#page-slots) for
-the registration API, priority and safety rules.
+Extensions can contribute HTML at named locations in the admin dashboard, public pages, and client dashboard. Each location is a **slot**: the template declares it with `$this->slot( $name, $context )` and an extension registers a `SlotContentInterface` for that name on `SlotManager`. An unregistered slot prints nothing. See [Page slots in extensions](developers/extensions.md#page-slots) for the registration API, priority, and safety rules.
 
 ## Naming pattern
 
-A slot name is the template's path in dot notation followed by the position
-name:
+A slot name is the template's path in dot notation followed by the position name:
 
 ```
 <template dot path>.<position>
 ```
 
-- **Admin templates** (`templates/admin/**.php`) use the path from
-  `templates/` without `.php`, e.g. `templates/admin/contents/license/index.php`
-  → `admin.contents.license.index.before-content`.
-- **Theme templates** (`themes/default/templates/**.php`) use the path from
-  `themes/default/templates/` without `.php`, e.g.
-  `themes/default/templates/pages/home.php` → `pages.home.before-content`.
-  The same names apply to templates in a child theme, because a theme
-  overrides files by path.
+- **Admin templates** (`templates/admin/**.php`) use the path from `templates/` without `.php`, e.g. `templates/admin/contents/license/index.php` → `admin.contents.license.index.before-content`.
+- **Theme templates** (`themes/default/templates/**.php`) use the path from `themes/default/templates/` without `.php`, e.g. `themes/default/templates/pages/home.php` → `pages.home.before-content`. The same names apply to templates in a child theme, because a theme overrides files by path.
 
-Hyphens and digits in filenames stay as they are:
-`admin.contents.accounts.access-control-form.before-content`,
-`pages.errors.404.before-content`, `pages.repository.downloads.after-content`.
+Hyphens and digits in filenames stay as they are: `admin.contents.accounts.access-control-form.before-content`, `pages.errors.404.before-content`, `pages.repository.downloads.after-content`.
 
 Every ordinary template has two positions:
 
@@ -52,28 +38,15 @@ Special templates use positional names instead or as well:
 
 ## Context
 
-The second argument to `$this->slot()` is an array passed to the content's
-`render( array $context )`.
+The second argument to `$this->slot()` is an array passed to the content's `render( array $context )`.
 
-- **Admin templates** receive `$data`: the array given to
-  `TemplateLocator::render()` or `render_file()` (the same values available as
-  template variables). Two included admin partials add their own values:
+- **Admin templates** receive `$data`: the array given to `TemplateLocator::render()` or `render_file()` (the same values available as template variables). Two included admin partials add their own values:
   - `admin.contents.modules.card.*`: `card` (the module card array) plus `$data`.
-  - `admin.contents.modules.upload.*`: `$data` plus `upload_title`,
-    `upload_lead`, `form_fields` (empty defaults when the including template
-    does not set them).
-- **Theme templates** receive `view` (the `View` object, also available as
-  `$this->view()`) plus the View's data (`$this->view()->get_data()`). That is
-  the page's data for pages, frames and the layout. Partials also include the
-  variables they render; those extra keys are listed in the tables below.
-- Included admin partials (`modules/card.php`, `modules/upload.php`,
-  `repository/uploader.php`) use the including template's `$data` for their
-  `$data` context; `modules/card.php` and `modules/upload.php` add the keys
-  noted above.
+  - `admin.contents.modules.upload.*`: `$data` plus `upload_title`, `upload_lead`, `form_fields` (empty defaults when the including template does not set them).
+- **Theme templates** receive `view` (the `View` object, also available as `$this->view()`) plus the View's data (`$this->view()->get_data()`). That is the page's data for pages, frames, and the layout. Partials also include the variables they render; those extra keys are listed in the tables below.
+- Included admin partials (`modules/card.php`, `modules/upload.php`, `repository/uploader.php`) use the including template's `$data` for their `$data` context; `modules/card.php` and `modules/upload.php` add the keys noted above.
 
-Never pass secrets, credentials or another user's private data in a slot
-context. Slots are rendered for the current viewer only, but content added by
-an extension is trusted PHP and extensions may log or forward context values.
+Never pass secrets, credentials, or another user's private data in a slot context. Slots are rendered for the current viewer only, but content added by an extension is trusted PHP and extensions may log or forward context values.
 
 ## Admin slots
 
@@ -194,7 +167,7 @@ an extension is trusted PHP and extensions may log or forward context values.
 | `admin.menu.after-content` | `admin/menu.php` | `$data` |
 | `admin.menu.before-content` | `admin/menu.php` | `$data` |
 
-## Public pages, client dashboard and theme partials
+## Public pages, client dashboard, and theme partials
 
 | Slot | Template | Context |
 |---|---|---|
@@ -312,3 +285,8 @@ an extension is trusted PHP and extensions may log or forward context values.
 | `partials.route.before-content` | `partials/route.php` | `view`, View data + `route` |
 | `partials.status.after-content` | `partials/status.php` | `view`, View data + `diagram`, `heading`, `message`, `tone`, `actions`, `detail` |
 | `partials.status.before-content` | `partials/status.php` | `view`, View data + `diagram`, `heading`, `message`, `tone`, `actions`, `detail` |
+
+## Related guides
+
+- [Extensions](developers/extensions.md)
+- [Themes](developers/themes.md)

@@ -21,6 +21,7 @@ use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Templates\SlotContentInterface;
 use SmartLicenseServer\Templates\SlotManager;
+use SmartLicenseServer\Templates\SlotContract;
 use SmartLicenseServer\Templates\TemplateLocator;
 
 final class SlotManagerTest extends TestCase {
@@ -55,6 +56,35 @@ final class SlotManagerTest extends TestCase {
 	public function test_empty_slot_name_is_rejected() : void {
 		$this->expectException( InvalidArgumentException::class );
 		( new SlotManager() )->add( '  ', $this->content( 'one' ) );
+	}
+
+	public function test_accepts_slot_contract_class_constant() : void {
+		$slots = new SlotManager();
+		$slots->add( TestSlotManagerContract::class, $this->content( 'contract' ) );
+
+		$this->assertSame( 'contract:42;', $slots->render( TestSlotManagerContract::class, [ 'id' => 42 ] ) );
+	}
+
+	public function test_treats_non_contract_class_as_raw_slot_name() : void {
+		$slots = new SlotManager();
+		$slots->add( NotASlotContract::class, $this->content( 'raw' ) );
+
+		// The class name string is used as the raw slot name.
+		$this->assertSame( 'raw:42;', $slots->render( NotASlotContract::class, [ 'id' => 42 ] ) );
+	}
+
+	public function test_render_with_unknown_contract_returns_empty() : void {
+		$slots = new SlotManager();
+		$this->assertSame( '', $slots->render( TestSlotManagerContract::class ) );
+	}
+
+	public function test_remove_with_slot_contract_class() : void {
+		$slots = new SlotManager();
+		$content = $this->content( 'one' );
+		$slots->add( TestSlotManagerContract::class, $content );
+
+		$this->assertTrue( $slots->remove( TestSlotManagerContract::class, $content ) );
+		$this->assertSame( '', $slots->render( TestSlotManagerContract::class ) );
 	}
 
 	public function test_admin_template_locator_uses_the_supplied_slot_manager() : void {
@@ -100,5 +130,34 @@ final class SlotManagerTest extends TestCase {
 				return $this->name . ':' . $context['id'] . ';';
 			}
 		};
+	}
+}
+
+/**
+ * A non-slot-contract class for rejection testing.
+ */
+final class NotASlotContract {}
+
+/**
+ * A concrete slot contract for testing.
+ */
+final class TestSlotManagerContract extends SlotContract {
+
+	public static function name() : string {
+		return 'pages.example.test-manager';
+	}
+
+	public static function content_class() : string {
+		return TestSlotManagerContent::class;
+	}
+}
+
+/**
+ * A concrete slot content implementation for testing.
+ */
+final class TestSlotManagerContent implements SlotContentInterface {
+
+	public function render( array $context ) : string {
+		return 'test-manager-content';
 	}
 }

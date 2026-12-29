@@ -264,10 +264,21 @@ class TemplateLocator {
 	/**
 	 * Print extension content at an explicitly declared admin template slot.
 	 *
+	 * Accepts either a raw slot name string or a SlotContract ::class constant.
+	 * When a contract class is passed, the slot name is resolved from it and
+	 * the IDE can validate content/context types.
+	 *
+	 * @param string $name            Slot name string or SlotContract ::class constant.
 	 * @param array<string, mixed> $context
 	 */
 	public function slot( string $name, array $context = [] ) : void {
 		$this->slots ??= new SlotManager();
+
+		// Resolve a SlotContract ::class constant to its dot-notation name.
+		if ( is_a( $name, SlotContract::class, true ) ) {
+			$name = $name::name();
+		}
+
 		echo $this->slots->render( $name, $context ); // phpcs:ignore -- HTML supplied by trusted extensions.
 	}
 

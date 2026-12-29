@@ -69,6 +69,7 @@ use SmartLicenseServer\SettingsAPI\Providers\SettingsStorageInterface;
 use SmartLicenseServer\SettingsAPI\Settings;
 use SmartLicenseServer\Templates\TemplateDiscovery;
 use SmartLicenseServer\Templates\TemplateLocator;
+use SmartLicenseServer\Templates\Pipeline;
 use SmartLicenseServer\Templates\SlotManager;
 use SmartLicenseServer\Utils\MDParser;
 use SmartLicenseServer\I18n\TextDomain;
@@ -203,6 +204,11 @@ abstract class Environment {
 		$this->container->singleton(
 			TemplateDiscovery::class,
 			fn ( Container $c ) : TemplateDiscovery => new TemplateDiscovery( $c->get( TemplateLocator::class ) )
+		);
+
+		$this->container->singleton(
+			Pipeline::class,
+			fn ( Container $c ) : Pipeline => new Pipeline( $c )
 		);
 
 		$this->container->set(

@@ -19,6 +19,7 @@ It ships with a UI and tooling to monitor app usage and licensing, monetize your
 - [Installation](#installation)
 - [Configuration](#configuration)
 - [Translations](#translations)
+- [Documentation](#documentation)
 - [License](#license)
 
 ---
@@ -42,7 +43,7 @@ It ships with a UI and tooling to monitor app usage and licensing, monetize your
 - **Background job processing** — a queue, worker, and scheduler handle emails, notifications, analytics pruning, and other async work without blocking requests.
 - **Versioned REST API** — a dedicated, versioned API layer for licenses, hosted apps, and bulk messaging.
 - **Pluggable email delivery** — 8 supported providers out of the box.
-- **Pluggable caching layer** — 5 supported cache adapters out of the box.
+- **Pluggable caching layer** — 6 supported cache adapters out of the box.
 - **Translatable** — gettext-based translations (PO/MO), per-user and per-site language, right-to-left support, plural rules for every language.
 - **Modern PHP** — built for PHP 8.4+, including PHP 8.5.
 
@@ -333,6 +334,14 @@ smliser i18n compile fr_FR
 ```
 
 Translations live in `languages/`; administrators add a language under **Settings → General**.
+
+## Documentation
+
+The full documentation lives in the `docs/` folder of the GitHub repository:
+
+[**Smart License Server Documentation**](https://github.com/CallismartLtd/smliser/tree/main/docs)
+
+It covers installation, first-time setup, administration, settings, application owners, license holders, developer guides (REST API, extensions, themes, host environments), CLI and environment-variable references, troubleshooting, and a glossary.
 
 ## License
 

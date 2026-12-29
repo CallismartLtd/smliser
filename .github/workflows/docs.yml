@@ -1,15 +1,15 @@
 name: Deploy documentation
 
-# Builds the MkDocs documentation site and deploys it to GitHub Pages on
-# every push to main. Re-run manually from the Actions tab if needed.
+# Builds the MkDocs documentation site and deploys it to GitHub Pages when a
+# new version tag is pushed.
 #
 # The site is published at https://callismartltd.github.io/smliser/ (or the
 # GitHub Pages URL configured in the repository Settings > Pages).
 
 on:
   push:
-    branches: [ main ]
-  workflow_dispatch:
+    tags:
+      - 'v*'
 
 permissions:
   contents: write

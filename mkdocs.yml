@@ -1,0 +1,160 @@
+site_name: Smart License Server documentation
+site_description: >-
+  Self-hosted license server for custom software, WordPress plugins and themes.
+  Install, configure, administer, monetize, and integrate.
+site_author: Callistus Nwachukwu
+site_url: https://callismartltd.github.io/smliser/
+repo_url: https://github.com/CallismartLtd/smliser
+edit_uri: edit/main/docs/
+docs_dir: docs
+
+copyright: Copyright &copy; 2026 Callistus Nwachukwu
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.share
+    - search.suggest
+    - toc.integrate
+    - content.code.annotate
+    - content.code.copy
+    - content.tabs.link
+    - content.action.edit
+    - content.action.view
+  language: en
+
+plugins:
+  - search
+  - sitemap
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - toc:
+      permalink: true
+      slugify: !!python/name:pymdownx.slugs.uslugify
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:materialx.emoji.twemoji
+      emoji_generator: !!python/name:materialx.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_numbers: true
+      use_pygments: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra:
+  version:
+    provider: mike
+
+nav:
+  - Smart License Server: index.md
+  - Getting started:
+    - Getting started: getting-started/index.md
+    - Introduction: getting-started/introduction.md
+    - Requirements: getting-started/requirements.md
+    - Installation: getting-started/installation.md
+    - First-time setup: getting-started/first-time-setup.md
+    - First application & license: getting-started/first-application-and-license.md
+    - Verification: getting-started/verification.md
+  - Administration:
+    - Administration: administration/index.md
+    - Dashboard: administration/dashboard.md
+    - Users and permissions: administration/users-and-permissions.md
+    - Organizations: administration/organizations.md
+    - Repository: administration/repository.md
+    - Email: administration/email.md
+    - Cache: administration/cache.md
+    - Background processing: administration/background-processing.md
+    - Updates: administration/updates.md
+    - Maintenance: administration/maintenance.md
+  - Settings:
+    - Settings: settings/index.md
+    - General: settings/general.md
+    - Routes: settings/routes.md
+    - Monetization: settings/monetization.md
+    - Email: settings/email.md
+    - Email templates: settings/email-templates.md
+    - Cache: settings/cache.md
+  - Application owners:
+    - Application owners: application-owners/index.md
+    - Registering applications: application-owners/registering-applications.md
+    - Application metadata: application-owners/application-metadata.md
+    - Releases: application-owners/releases.md
+    - Packages and assets: application-owners/packages-and-assets.md
+    - Publishing: application-owners/publishing.md
+    - Licenses: application-owners/licenses.md
+    - Analytics: application-owners/analytics.md
+  - License holders:
+    - License holders: license-holders/index.md
+    - Account: license-holders/account.md
+    - Managing licenses: license-holders/managing-licenses.md
+    - Activation: license-holders/activation.md
+    - Downloads: license-holders/downloads.md
+  - Developers:
+    - Developers: developers/index.md
+    - Architecture: developers/architecture.md
+    - PHP integration: developers/php-integration.md
+    - CLI: developers/cli.md
+    - Extensions: developers/extensions.md
+    - Themes: developers/themes.md
+    - Host environments: developers/host-environments.md
+    - Page slots: slots.md
+    - Internationalization: developers/i18n.md
+    - REST API:
+      - REST API: developers/api/index.md
+      - Authentication: developers/api/authentication.md
+      - Endpoints: developers/api/endpoints.md
+      - Licensing: developers/api/licensing.md
+      - Releases and downloads: developers/api/releases-and-downloads.md
+      - Responses and errors: developers/api/responses-and-errors.md
+      - Examples: developers/api/examples.md
+  - Advanced guides:
+    - Advanced guides: advanced/index.md
+    - Payment providers: advanced/payment-providers.md
+    - Email providers: advanced/email-providers.md
+    - Cache adapters: advanced/cache-adapters.md
+    - Deployment: advanced/deployment.md
+    - Security hardening: advanced/security-hardening.md
+    - Performance: advanced/performance.md
+  - Reference:
+    - Reference: reference/index.md
+    - Environment variables: reference/environment-variables.md
+    - CLI commands: reference/cli-commands.md
+    - Errors: reference/errors.md
+    - Troubleshooting: reference/troubleshooting.md
+    - Glossary: reference/glossary.md
+    - Screenshots: reference/screenshots.md

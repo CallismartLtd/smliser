@@ -1,0 +1,43 @@
+name: Deploy documentation
+
+# Builds the MkDocs documentation site and deploys it to GitHub Pages on
+# every push to main. Re-run manually from the Actions tab if needed.
+#
+# The site is published at https://callismartltd.github.io/smliser/ (or the
+# GitHub Pages URL configured in the repository Settings > Pages).
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "docs"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install MkDocs Material
+        run: pip install mkdocs-material
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Deploy documentation to GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mkdocs gh-deploy --force

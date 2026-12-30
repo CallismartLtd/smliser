@@ -696,8 +696,8 @@ function setup_fetch_package( $say = null ) {
 		return sprintf( '%s answered with HTTP %d instead of the release of %s %s. Try again in a few minutes.', SETUP_SERVER, $response['status'], SETUP_TITLE, SETUP_VERSION ) . ' ' . setup_offline_hint();
 	}
 
-	$package   = isset( $body['package'] ) && is_array( $body['package'] ) ? $body['package'] : [];
-	$integrity = isset( $body['integrity'] ) && is_array( $body['integrity'] ) ? $body['integrity'] : [];
+	$package   = isset( $body['release']['package'] ) && is_array( $body['release']['package'] ) ? $body['release']['package'] : [];
+	$integrity = isset( $body['release']['integrity'] ) && is_array( $body['release']['integrity'] ) ? $body['release']['integrity'] : [];
 	$url       = isset( $package['url'] ) && is_string( $package['url'] ) ? $package['url'] : '';
 
 	if ( ! isset( $package['name'] ) || $name !== $package['name'] || ! preg_match( '#^https?://#i', $url ) ) {

@@ -13,6 +13,7 @@ use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Core\URLManager;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
+use SmartLicenseServer\Monetization\Currencies;
 use SmartLicenseServer\Monetization\MonetizationRegistry;
 use SmartLicenseServer\Monetization\Price;
 use SmartLicenseServer\Monetization\Providers\SubscriptionProviderInterface;
@@ -49,6 +50,9 @@ final class FlutterwaveProvider implements PaymentWebhookInterface, Subscription
 
 	private const REQUEST_TIMEOUT = 15;
 
+	/** The currencies Flutterwave can charge. */
+	private const CURRENCIES = [ 'NGN', 'USD', 'GHS', 'KES', 'ZAR', 'EUR', 'GBP', 'UGX', 'TZS', 'RWF', 'XAF', 'XOF', 'ZMW', 'MWK', 'EGP' ];
+
 	/** Option holding the payment plans created so far: "amount|currency|interval" => plan ID. */
 	private const PLANS_OPTION = 'payment_plans';
 
@@ -65,6 +69,9 @@ final class FlutterwaveProvider implements PaymentWebhookInterface, Subscription
 	private string $public_key  = '';
 	private string $secret_key  = '';
 	private string $secret_hash = '';
+
+	/** @var list<string>|null The currencies chosen in the settings; null means all supported. */
+	private ?array $currencies = null;
 
 	public function __construct(
 		private HttpClient $http,
@@ -124,6 +131,17 @@ final class FlutterwaveProvider implements PaymentWebhookInterface, Subscription
 				),
 				'required'    => true,
 			],
+			'currencies' => [
+				'type'        => 'select',
+				'label'       => smliser__( 'Flutterwave Currencies' ),
+				'default'     => self::CURRENCIES,
+				'description' => smliser__( 'The currencies buyers can pay in with Flutterwave. Leave all unselected to offer every supported currency.' ),
+				'required'    => false,
+				'options'     => self::currency_options(),
+				'attr'        => [
+					'multiple' => true,
+				],
+			],
 		];
 	}
 
@@ -131,6 +149,9 @@ final class FlutterwaveProvider implements PaymentWebhookInterface, Subscription
 		$this->public_key  = trim( $this->text( $settings['public_key'] ?? '' ) );
 		$this->secret_key  = trim( $this->text( $settings['secret_key'] ?? '' ) );
 		$this->secret_hash = trim( $this->text( $settings['secret_hash'] ?? '' ) );
+
+		$currencies       = $this->normalize_currencies( $settings['currencies'] ?? null );
+		$this->currencies = [] === $currencies ? self::CURRENCIES : $currencies;
 	}
 
 	/**
@@ -149,7 +170,7 @@ final class FlutterwaveProvider implements PaymentWebhookInterface, Subscription
 	}
 
 	public function get_currencies() : array {
-		return [ 'NGN', 'USD', 'GHS', 'KES', 'ZAR', 'EUR', 'GBP', 'UGX', 'TZS', 'RWF', 'XAF', 'XOF', 'ZMW', 'MWK', 'EGP' ];
+		return $this->currencies ?? self::CURRENCIES;
 	}
 
 	public function supports_recurring() : bool {
@@ -397,6 +418,54 @@ final class FlutterwaveProvider implements PaymentWebhookInterface, Subscription
 	| HELPERS
 	|---------
 	*/
+
+	/**
+	 * The supported currencies with their names, for the admin picker.
+	 *
+	 * @return array<string, string>
+	 */
+	private static function currency_options() : array {
+		$all     = Currencies::options();
+		$options = [];
+
+		foreach ( self::CURRENCIES as $code ) {
+			$options[ $code ] = $all[ $code ] ?? $code;
+		}
+
+		return $options;
+	}
+
+	/**
+	 * Keep only supported currency codes, uppercased and in supported order.
+	 *
+	 * @param mixed $value The saved currencies setting.
+	 * @return list<string>
+	 */
+	private function normalize_currencies( mixed $value ) : array {
+		if ( is_string( $value ) ) {
+			$value = preg_split( '/[\s,]+/', $value, -1, PREG_SPLIT_NO_EMPTY );
+		}
+
+		if ( ! is_array( $value ) ) {
+			return [];
+		}
+
+		$selected = [];
+
+		foreach ( $value as $code ) {
+			if ( ! is_scalar( $code ) ) {
+				continue;
+			}
+
+			$code = strtoupper( trim( (string) $code ) );
+
+			if ( in_array( $code, self::CURRENCIES, true ) ) {
+				$selected[ $code ] = true;
+			}
+		}
+
+		return array_values( array_intersect( self::CURRENCIES, array_keys( $selected ) ) );
+	}
 
 	/**
 	 * What a verified transaction says was paid.

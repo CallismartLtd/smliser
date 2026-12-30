@@ -446,15 +446,37 @@ class Controller {
 				throw new RequestException( 'access_restricted', sprintf( smliser__( 'The provider "%s" is not supported.' ), $provider_id ?? 'Unknown' ), [ 'status' => 403] );
 			}
 
-			$provider        = $this->registry->get_provider( $provider_id );
-			$allowed_options = array_keys( $provider->get_settings_schema() );
+			$provider = $this->registry->get_provider( $provider_id );
 
-			foreach( $allowed_options as $name ) {
-				if ( $value = $request->post( $name, null ) ) {
-					MonetizationRegistry::update_option( $provider->get_id(), $name, $value );
-				} else {
-					MonetizationRegistry::update_option( $provider->get_id(), $name, '' );
+			if ( ! $provider ) {
+				throw new RequestException( 'access_restricted', sprintf( smliser__( 'The provider "%s" is not supported.' ), $provider_id ?? 'Unknown' ), [ 'status' => 403 ] );
+			}
+
+			foreach ( $provider->get_settings_schema() as $name => $field ) {
+				$value    = $request->post( $name, null );
+				$multiple = is_array( $field ) && ! empty( $field['attr']['multiple'] );
+
+				if ( $multiple ) {
+					$items = is_array( $value ) ? $value : ( null === $value || '' === $value ? [] : [ $value ] );
+					$items = array_map(
+						static fn ( mixed $item ) : string => is_scalar( $item ) ? trim( (string) $item ) : '',
+						$items
+					);
+					$items = array_values( array_filter( $items, static fn ( string $item ) : bool => '' !== $item ) );
+
+					MonetizationRegistry::update_option( $provider->get_id(), (string) $name, $items );
+					continue;
 				}
+
+				if ( is_bool( $value ) ) {
+					$value = $value ? '1' : '0';
+				} elseif ( null === $value || ! is_scalar( $value ) ) {
+					$value = '';
+				} else {
+					$value = (string) $value;
+				}
+
+				MonetizationRegistry::update_option( $provider->get_id(), (string) $name, $value );
 			}
 
 			$response_data = [ 'success' => true, 'data' => [ 'message' => smliser__( 'Saved' ) ] ];

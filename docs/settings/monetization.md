@@ -22,6 +22,10 @@ There is exactly one remote provider, **Remote store** (`remote`), built in. A r
 3. Click a provider to configure its settings (API keys, webhook secrets, etc.).
 4. Save.
 
+Providers that charge in several currencies, such as Flutterwave and Paystack,
+let you choose which of their supported currencies buyers can pay in. Providers
+only offer a checkout for tiers priced in the chosen currencies.
+
 Provider settings are edited by the system administrator. Keys never reach app owners.
 
 ## Manual payment instructions

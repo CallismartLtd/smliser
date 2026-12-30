@@ -163,6 +163,8 @@ class OptionsPage implements AdminPageInterface {
 
 		foreach ( $schema as $key => $data ) {
 			$type	= $data['type'] ?? 'text';
+			$attr	= is_array( $data['attr'] ?? null ) ? $data['attr'] : [];
+			$attr	= array_merge( [ 'autocomplete' => $key ], $attr );
 			$config	= [
 				'label' => $data['label'] ?? '',
 				'help'  => $data['description'] ?? '',
@@ -170,14 +172,13 @@ class OptionsPage implements AdminPageInterface {
 					'type'  => $type,
 					'name'  => $key,
 					'value' => MonetizationRegistry::get_option( $id, $key ) ?? $data['default'] ?? '',
-					'attr'	=> [
-						'autocomplete'	=> $key,
-					]
+					'attr'	=> $attr,
 				]
 			];
 
 			if ( 'select' === $type ) {
-				$config['input']['options'] = $data['options'];
+				$config['input']['options'] = $data['options'] ?? [];
+				$config['input']['class']	= 'smliser-auto-select2';
 			}
 
 			if ( ! empty( $data['required'] ) ) {

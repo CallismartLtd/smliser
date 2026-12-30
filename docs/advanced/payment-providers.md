@@ -50,7 +50,7 @@ public function verify_payment( PaymentRequest $request, array $hint = [] ) : Pa
 
 | Method | What to do |
 |---|---|
-| `get_settings_schema()` | Describe the provider-wide settings. Each field: `type` (`text`, `password`, `number`, `url`, `email`, `textarea`, `select`, `checkbox`), `label`, `default`, `description`, `required`; a `select` also has `options`. A field can have `depends_on`, the key of a `checkbox` field in the same schema. |
+| `get_settings_schema()` | Describe the provider-wide settings. Each field: `type` (`text`, `password`, `number`, `url`, `email`, `textarea`, `select`, `checkbox`), `label`, `default`, `description`, `required`; a `select` also has `options`. A field can have `attr`, HTML attributes for the rendered input (for example `['multiple' => true]` on a `select`, whose value is then an array of the chosen options). A field can have `depends_on`, the key of a `checkbox` field in the same schema. |
 | `set_settings()` | Receives the saved settings before every use. |
 | `get_offer_schema()` / `prepare_offer_data()` | Fields the seller fills for each tier this provider sells. Validate and normalize them; on error return an `Exception` with `status` 400 and `field_id`. Return `[]` / `[]` when the provider needs nothing per tier. |
 | `get_icon()` | The provider's icon, shown next to its name at checkout. Ship it in the extension's `assets/` folder and return `URLManager::extensions_url( '<slug>/icon.svg' )`. SVG or PNG, square, readable at 24px. `null` shows the generic payment icon. |

@@ -11,7 +11,9 @@ in the monetization documentation).
 
 1. Install and enable the extension.
 2. In **Admin → Settings → Monetization → Flutterwave**, enter the public key,
-   secret key and webhook secret hash from your Flutterwave dashboard.
+   secret key and webhook secret hash from your Flutterwave dashboard, and
+   choose the currencies buyers can pay in. Leave the currencies unselected to
+   allow every currency Flutterwave supports.
 3. In Flutterwave, send webhooks to the URL shown under the secret hash field
    and turn on webhook retries.
 4. On a pricing tier, give it a price in a currency Flutterwave charges (for

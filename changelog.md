@@ -7,6 +7,14 @@ released, that section is renamed to the version and its date.
 
 ## [Unreleased]
 
+### Added
+
+- Monetization provider settings fields can declare HTML attributes with
+  `attr`, including multi-select `select` fields that save an array of
+  choices.
+- The official Flutterwave and Paystack extensions let administrators choose
+  which supported currencies buyers can pay in.
+
 ### Changed
 
 - The FAQ section of a repository app's page is now shown as an accordion:

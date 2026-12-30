@@ -1,0 +1,3555 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Self-hosted license server for custom software, WordPress plugins and themes. Install, configure, administer, monetize, and integrate.">
+      
+      
+        <meta name="author" content="Callistus Nwachukwu">
+      
+      
+        <link rel="canonical" href="https://callismartltd.github.io/smliser/developers/extensions/">
+      
+      
+        <link rel="prev" href="../cli/">
+      
+      
+        <link rel="next" href="../themes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Extensions - Smart License Server documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#extensions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Smart License Server documentation" class="md-header__button md-logo" aria-label="Smart License Server documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Smart License Server documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Extensions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CallismartLtd/smliser" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Smart License Server
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/" class="md-tabs__link">
+          
+  
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../administration/" class="md-tabs__link">
+          
+  
+  
+  Administration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../settings/" class="md-tabs__link">
+          
+  
+  
+  Settings
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../application-owners/" class="md-tabs__link">
+          
+  
+  
+  Application owners
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../license-holders/" class="md-tabs__link">
+          
+  
+  
+  License holders
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Developers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../advanced/" class="md-tabs__link">
+          
+  
+  
+  Advanced guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Smart License Server documentation" class="md-nav__button md-logo" aria-label="Smart License Server documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Smart License Server documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CallismartLtd/smliser" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smart License Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-time-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-time setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-application-and-license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First application & license
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Administration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/users-and-permissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users and permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/organizations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organizations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/repository/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/background-processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administration/maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Settings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../settings/general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../settings/routes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../settings/monetization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monetization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../settings/email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../settings/email-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../settings/cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application owners
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Application owners
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../application-owners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application owners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../application-owners/registering-applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registering applications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../application-owners/application-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../application-owners/releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../application-owners/packages-and-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages and assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../application-owners/publishing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publishing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../application-owners/licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licenses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../application-owners/analytics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analytics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License holders
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    License holders
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license-holders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License holders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license-holders/account/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license-holders/managing-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managing licenses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license-holders/activation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license-holders/downloads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Downloads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../php-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PHP integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extensions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extensions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Libraries
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-entry-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The entry class
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle hooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-an-extension-can-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an extension can add
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#page-slots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Page slots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#extension-card-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extension card image
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-enable-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install, enable, update
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#publish-on-a-marketplace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publish on a marketplace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../themes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../slots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Page slots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../i18n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internationalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_10" id="__nav_7_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    REST API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Endpoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/releases-and-downloads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases and downloads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/responses-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Responses and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/payment-providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payment providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/email-providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/cache-adapters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cache adapters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/security-hardening/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security hardening
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cli-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/screenshots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screenshots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/CallismartLtd/smliser/edit/main/docs/developers/extensions.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/CallismartLtd/smliser/raw/main/docs/developers/extensions.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="extensions">Extensions<a class="headerlink" href="#extensions" title="Permanent link">&para;</a></h1>
+<p>An extension adds features to Smart License Server without changing its code: routes, payment providers, app types, email providers, cache adapters, console commands, dashboard pages, event listeners. Extensions run in the app's own process, with the same access as the core, so install only ones you trust.</p>
+<ul>
+<li><a href="#layout">Layout</a></li>
+<li><a href="#libraries">Libraries</a></li>
+<li><a href="#the-entry-class">The entry class</a></li>
+<li><a href="#lifecycle-hooks">Lifecycle hooks</a></li>
+<li><a href="#database">Database</a></li>
+<li><a href="#what-an-extension-can-add">What an extension can add</a></li>
+<li><a href="#page-slots">Page slots</a></li>
+<li><a href="#assets">Assets</a></li>
+<li><a href="#install-enable-update">Install, enable, update</a></li>
+<li><a href="#publish-on-a-marketplace">Publish on a marketplace</a></li>
+<li><a href="#rules">Rules</a></li>
+</ul>
+<p>Official extensions and demonstrations are in <a href="https://github.com/CallismartLtd/smliser/tree/main/official-extensions"><code>official-extensions/</code></a>: <code>dashboard-greeting</code> and <code>hello-dolly</code> (dashboard menus), <code>make-it-snow</code> (frontend assets), <code>example-pay</code> (a payment provider) and <code>markdown</code> (Composer libraries).</p>
+<h2 id="layout">Layout<a class="headerlink" href="#layout" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>acme-invoices/          The folder name is the slug.
+  extension.json        Manifest.
+  src/                  PHP source, PSR-4 mapped to "namespace".
+  assets/               Optional public files (CSS, JS, images); no PHP.
+  composer.json         Optional: the libraries it needs (see Libraries).
+  vendor/               Optional: built by Composer; never load its autoload.php.
+</code></pre></div>
+<p><code>extension.json</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"slug"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme-invoices"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Acme Invoices"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"entry"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Acme\\Invoices\\Extension"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"namespace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Acme\\Invoices\\"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"requires"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.6.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"depends"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"acme-core"</span><span class="w"> </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sends invoices for license sales."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"author"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Acme"</span>
+<span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>slug</code></td>
+<td>yes</td>
+<td>Lowercase letters, digits, hyphens. Equals the folder name.</td>
+</tr>
+<tr>
+<td><code>name</code>, <code>version</code></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>entry</code></td>
+<td>yes</td>
+<td>The class implementing <code>ExtensionInterface</code>, inside <code>namespace</code>.</td>
+</tr>
+<tr>
+<td><code>namespace</code></td>
+<td>yes</td>
+<td>PSR-4 prefix, ending with <code>\\</code>. Cannot be inside <code>SmartLicenseServer\</code>.</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>no</td>
+<td>Source folder, default <code>src</code>.</td>
+</tr>
+<tr>
+<td><code>requires</code></td>
+<td>no</td>
+<td>Lowest app version supported.</td>
+</tr>
+<tr>
+<td><code>depends</code></td>
+<td>no</td>
+<td>Slugs of extensions that must be enabled; they load first.</td>
+</tr>
+<tr>
+<td><code>description</code>, <code>author</code></td>
+<td>no</td>
+<td>Shown in <strong>Admin → Modules → Extensions</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>The app adds the namespace to its class loader; an extension needs no Composer autoloader of its own.</p>
+<h2 id="libraries">Libraries<a class="headerlink" href="#libraries" title="Permanent link">&para;</a></h2>
+<p>An extension that needs Composer libraries ships them, and the app loads them. There is one class loader, the app's.</p>
+<div class="highlight"><pre><span></span><code>acme-invoices/
+  extension.json
+  composer.json    "require": the libraries and the versions it accepts
+  src/
+  vendor/          built by `composer install --no-dev`; ship it in the package
+</code></pre></div>
+<p><strong>Never load <code>vendor/autoload.php</code>.</strong> The app reads <code>vendor/composer/installed.json</code> and <code>composer.json</code> and compiles one class map for all enabled extensions. An extension that registers a class loader of its own is refused. One that still loads its own <code>vendor/autoload.php</code> is tolerated: the loader is removed after <code>register()</code> and a notice is logged.</p>
+<p>PHP holds one class of each name per request, so each library loads once:</p>
+<table>
+<thead>
+<tr>
+<th>The library is</th>
+<th>What loads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>shipped only by this extension</td>
+<td>this extension's copy</td>
+</tr>
+<tr>
+<td>shipped by the app</td>
+<td>the app's copy, when its version fits what the extension asks for; otherwise the extension is refused</td>
+</tr>
+<tr>
+<td>shipped by an extension that loads earlier</td>
+<td>that extension's copy, when its version fits; otherwise this extension is refused</td>
+</tr>
+</tbody>
+</table>
+<p>"What the extension asks for" is the <code>require</code> of its <code>composer.json</code> and of the libraries it keeps. Without a <code>composer.json</code>, the shipped version's major version must match (<code>^</code> that version), so ship a <code>composer.json</code>. Extensions load in dependency order, then in the order they were enabled.</p>
+<p>The check runs when an extension is installed (against the app), updated and enabled (against the app and the enabled extensions). A conflict is a clear message then, not a fatal error on a later request. An app update or a change to another extension can still break an enabled extension's libraries: it is then left out of each request, with the reason logged.</p>
+<p>Also refused: a library outside <code>vendor/</code>, a path outside the extension folder, a class the app already loads (a renamed copy of a core library), a class inside another extension's namespace, and an extension namespace that overlaps one the app uses.</p>
+<p><code>composer.json</code> "autoload" is read too, relative to the extension folder: <code>psr-4</code> (namespaces), <code>classmap</code> and <code>files</code>.</p>
+<p><strong>When versions conflict,</strong> prefix the library into your namespace with <a href="https://github.com/humbug/php-scoper">PHP-Scoper</a> or <a href="https://github.com/BrianHenryIE/strauss">Strauss</a>, and map the result with <code>classmap</code> in <code>composer.json</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"autoload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"classmap"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"vendor-prefixed/"</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The app's libraries are listed in its <code>composer.lock</code>; prefer the versions it ships. <code>official-extensions/markdown</code> ships one library and shares another with the app.</p>
+<h2 id="the-entry-class">The entry class<a class="headerlink" href="#the-entry-class" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="x">namespace Acme\Invoices;</span>
+
+<span class="x">use SmartLicenseServer\Core\Container\Container;</span>
+<span class="x">use SmartLicenseServer\Environments\Application\Extensions\ExtensionInterface;</span>
+
+<span class="x">final class Extension implements ExtensionInterface {</span>
+
+<span class="x">    public function register( Container $container ) : void {</span>
+<span class="x">        // Bind services only. The database, the cache and other extensions are not ready.</span>
+<span class="x">        $container-&gt;singleton( InvoiceMailer::class, fn () =&gt; new InvoiceMailer() );</span>
+<span class="x">    }</span>
+
+<span class="x">    public function boot( Container $container ) : void {</span>
+<span class="x">        // Everything is ready: add routes, providers, listeners.</span>
+<span class="x">    }</span>
+<span class="x">}</span>
+</code></pre></div>
+<p>On every request while the extension is enabled, <code>register()</code> runs for every enabled extension first, then <code>boot()</code>, in dependency order. The container builds the entry class, so its constructor may take core services.</p>
+<p>Extensions load only in normal operation: not while the app is installing, upgrading or in maintenance. An extension that throws is skipped for that request and logged; the others still load.</p>
+<h2 id="lifecycle-hooks">Lifecycle hooks<a class="headerlink" href="#lifecycle-hooks" title="Permanent link">&para;</a></h2>
+<p>Code that must run once, when the extension is enabled, disabled or removed, goes in optional hooks. Implement their interfaces on the entry class, beside <code>ExtensionInterface</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">use SmartLicenseServer\Core\Container\Container;</span>
+<span class="x">use SmartLicenseServer\Environments\Application\Extensions\{</span>
+<span class="x">    ExtensionInterface, ExtensionActivationInterface,</span>
+<span class="x">    ExtensionDeactivationInterface, ExtensionUninstallInterface</span>
+<span class="x">};</span>
+<span class="x">use SmartLicenseServer\Schema\SchemaInstaller;</span>
+
+<span class="x">final class Extension implements ExtensionInterface, ExtensionActivationInterface,</span>
+<span class="x">    ExtensionDeactivationInterface, ExtensionUninstallInterface {</span>
+
+<span class="x">    public function register( Container $container ) : void {</span>
+<span class="x">        SchemaRegistry::instance()-&gt;add( InvoicesSchema::class );</span>
+<span class="x">    }</span>
+
+<span class="x">    public function boot( Container $container ) : void {}</span>
+
+<span class="x">    public function before_activation( Container $container ) : void {</span>
+<span class="x">        if ( ! extension_loaded( 'bcmath' ) ) {</span>
+<span class="x">            throw new \RuntimeException( 'Acme Invoices needs the PHP bcmath extension.' );</span>
+<span class="x">        }</span>
+<span class="x">    }</span>
+
+<span class="x">    public function after_activation( Container $container ) : void {</span>
+<span class="x">        $container-&gt;get( SchemaInstaller::class )-&gt;create( InvoicesSchema::class );</span>
+<span class="x">    }</span>
+
+<span class="x">    public function after_deactivation( Container $container ) : void {</span>
+<span class="x">        // Stop what you started; keep the data, the admin may enable it again.</span>
+<span class="x">    }</span>
+
+<span class="x">    public function uninstall( Container $container ) : void {</span>
+<span class="x">        $container-&gt;get( SchemaInstaller::class )-&gt;drop( InvoicesSchema::class );</span>
+<span class="x">        $container-&gt;get( Settings::class )-&gt;delete( 'acme_invoices_settings' );</span>
+<span class="x">    }</span>
+<span class="x">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Runs</th>
+<th>If it throws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>before_activation()</code></td>
+<td>When the extension is enabled, after the app's own checks, before it is recorded as enabled.</td>
+<td>The extension is not enabled; the admin sees the message. Use it to refuse.</td>
+</tr>
+<tr>
+<td><code>after_activation()</code></td>
+<td>Once it is recorded as enabled. Create tables, seed settings.</td>
+<td>It is disabled again; the admin sees the message.</td>
+</tr>
+<tr>
+<td><code>after_deactivation()</code></td>
+<td>Once it is recorded as disabled. Cancel its jobs, clear its cache.</td>
+<td>It stays disabled; the admin sees a warning.</td>
+</tr>
+<tr>
+<td><code>uninstall()</code></td>
+<td>When it is removed (disabled first), before its files are deleted. Drop its tables, delete its settings and files it wrote outside its folder.</td>
+<td>Nothing is removed; the admin sees the message.</td>
+</tr>
+</tbody>
+</table>
+<p>The hooks run once, in the request that enables, disables or removes the extension, from the dashboard or the console. Enabling an enabled extension, disabling a disabled one and updating an extension run none. The app is booted and the database is ready; the extension's classes and libraries, and those of the extensions it depends on, can be loaded, but <code>register()</code> and <code>boot()</code> have not run for it in that request: get what a hook needs from the container. Make every hook safe to run twice; an admin can retry.</p>
+<p>An extension that cannot be loaded when it is removed (a broken manifest, a dependency that was removed) is removed without its uninstall hook, with a warning.</p>
+<h2 id="database">Database<a class="headerlink" href="#database" title="Permanent link">&para;</a></h2>
+<p>Keep an extension's data in its own tables, created through the app's schema and query APIs, so it works on every database the app supports (MySQL, MariaDB, PostgreSQL, SQLite).</p>
+<ol>
+<li><strong>Describe each table</strong> with a class implementing <code>SmartLicenseServer\Schema\DatabaseSchemaInterface</code> (columns and constraints with <code>Callismart\DBPrism\Utils\Column</code> and <code>Constraint</code>; see <code>src/Schema/Definitions/</code> for the core's). Name tables after the extension (<code>acme_invoices</code>): lowercase letters, digits and underscores. The app adds its table prefix.</li>
+<li><strong>Register it</strong> with <code>SchemaRegistry::instance()-&gt;add( InvoicesSchema::class )</code> in <code>register()</code>. The app then knows the table: system health reports it when it is missing, and <code>TableName</code>-style lookups work through <code>SchemaRegistry::instance()-&gt;table_name( 'acme_invoices' )</code>. A core table name is refused.</li>
+<li><strong>Create it</strong> in <code>after_activation()</code> with <code>SchemaInstaller::create()</code>, and <strong>drop it</strong> in <code>uninstall()</code> with <code>SchemaInstaller::drop()</code>. Both skip what is already done and refuse core tables. To change a table in a later version, compare a version you store in your settings in <code>after_activation()</code> or <code>boot()</code>, and alter it with the query builder (<code>alter_table()</code>).</li>
+<li><strong>Query it with the query builder</strong> and the <code>Database</code> service, never with hand-written SQL:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="x">$db    = $container-&gt;get( Database::class );</span>
+<span class="x">$table = SchemaRegistry::instance()-&gt;table_name( 'acme_invoices' );</span>
+<span class="x">$query = smliserQueryBuilder( $db-&gt;get_driver() )</span>
+<span class="x">    -&gt;select( 'id', 'number', 'total' )</span>
+<span class="x">    -&gt;from( $table )</span>
+<span class="x">    -&gt;where( 'customer_id', '=', $customer_id )</span>
+<span class="x">    -&gt;order_by( 'id', 'DESC' )</span>
+<span class="x">    -&gt;limit( 20 );</span>
+
+<span class="x">$rows = $db-&gt;get_results( $query-&gt;build(), $query-&gt;get_bindings() );</span>
+<span class="x">$db-&gt;insert( $table, [ 'number' =&gt; 'INV-1', 'total' =&gt; 1250 ] );</span>
+</code></pre></div>
+<p>The builder writes the SQL of the database in use and binds every value. Engine-specific SQL (backticks, <code>AUTO_INCREMENT</code>, <code>ON DUPLICATE KEY</code>, <code>LIMIT x, y</code>) breaks on the others; values concatenated into SQL are an injection risk. Use <code>$db-&gt;transactional()</code> for several writes that belong together.</p>
+<p>Never read or write the core's tables: their layout changes between versions. Use the core's models and services instead.</p>
+<h2 id="what-an-extension-can-add">What an extension can add<a class="headerlink" href="#what-an-extension-can-add" title="Permanent link">&para;</a></h2>
+<p>All from <code>boot()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>To add</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A route (JSON, a redirect, a file)</td>
+<td><code>$container-&gt;get( Router::class )-&gt;get( '/acme/hello', fn ( Request $r ) : Response =&gt; ... )</code>; also <code>post()</code>, <code>group()</code> with middleware. Routes an extension adds return a <code>Response</code>; the theme layer never runs for them.</td>
+</tr>
+<tr>
+<td>A payment provider</td>
+<td><code>MonetizationRegistry::instance()-&gt;add( AcmePay::class )</code>. See <a href="../../settings/monetization/">Monetization</a> and <a href="../../advanced/payment-providers/">Advanced — payment providers</a>.</td>
+</tr>
+<tr>
+<td>A reaction to a sale</td>
+<td><code>EventDispatcher::instance()-&gt;listen( SaleProcessed::class, $listener )</code>. See <a href="#">Monetization → Listening to sales</a>.</td>
+</tr>
+<tr>
+<td>An app type</td>
+<td><code>HostedAppsRegistry::instance()-&gt;add( AcmeApp::class )</code> (see <code>src/HostedApps/HostedAppsRegistry.php</code>).</td>
+</tr>
+<tr>
+<td>An email provider</td>
+<td><code>EmailProvidersRegistry::instance()-&gt;add( AcmeMail::class )</code> (<code>src/Email/</code>).</td>
+</tr>
+<tr>
+<td>A cache adapter</td>
+<td><code>CacheAdapterRegistry::instance()-&gt;add( AcmeCache::class )</code> (<code>src/Cache/</code>).</td>
+</tr>
+<tr>
+<td>A console command</td>
+<td><code>CommandRegistry::instance()-&gt;add( AcmeCommand::class )</code> (<code>src/Console/</code>).</td>
+</tr>
+<tr>
+<td>An admin page</td>
+<td><code>$container-&gt;get( AdminDashboardRegistry::class )-&gt;register()</code> / <code>add_submenu()</code>; gate it with a capability.</td>
+</tr>
+<tr>
+<td>A client dashboard page</td>
+<td><code>$container-&gt;get( ClientDashboardRegistry::class )-&gt;register()</code> / <code>add_submenu()</code>, with a <code>visibility</code> callback.</td>
+</tr>
+<tr>
+<td>Content in a declared page slot</td>
+<td><code>$container-&gt;get( SlotManager::class )-&gt;add()</code> with a <code>SlotContentInterface</code> object; see <a href="../../slots/">Page slots</a>.</td>
+</tr>
+<tr>
+<td>Your own events</td>
+<td>Extend <code>Events\AbstractEvent</code>, dispatch with <code>smliser_dispatch_event()</code> (or <code>_async()</code> for the job queue).</td>
+</tr>
+<tr>
+<td>Background work</td>
+<td>A job class run by the <code>callismart/background</code> queue.</td>
+</tr>
+</tbody>
+</table>
+<p>In the registries built on <code>AbstractRegistry</code> (monetization and email providers, cache adapters, app types) core entries win: an extension can add but never replace a core one.</p>
+<h2 id="page-slots">Page slots<a class="headerlink" href="#page-slots" title="Permanent link">&para;</a></h2>
+<p>Slots let extensions contribute HTML at explicitly declared locations in admin, client-dashboard, and public templates. They are separate from events: the page chooses the location and supplies the context. Built-in slot locations follow the template path dot notation plus a position name, such as <code>admin.contents.license.index.before-content</code> or <code>pages.repository.app.after-content</code>; the full list, with each location and its context, is in <a href="../../slots/">Page slots reference</a>.</p>
+<p>Implement <code>SmartLicenseServer\Templates\SlotContentInterface</code> and register an instance during the extension's <code>boot()</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="x">use SmartLicenseServer\Core\Container\Container;</span>
+<span class="x">use SmartLicenseServer\Templates\SlotContentInterface;</span>
+<span class="x">use SmartLicenseServer\Templates\SlotManager;</span>
+
+<span class="x">final class AppNotice implements SlotContentInterface {</span>
+<span class="x">    public function render( array $context ) : string {</span>
+<span class="x">        return '&lt;p&gt;' . escHtml( $context['card']['name'] ) . '&lt;/p&gt;';</span>
+<span class="x">    }</span>
+<span class="x">}</span>
+
+<span class="x">// Inside the extension's boot(Container $container):</span>
+<span class="x">$container-&gt;get( SlotManager::class )-&gt;add(</span>
+<span class="x">    'pages.repository.app.after-content',</span>
+<span class="x">    $container-&gt;get( AppNotice::class ),</span>
+<span class="x">    10</span>
+<span class="x">);</span>
+</code></pre></div>
+<p>An admin or themed PHP template declares its location with:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?php</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">slot</span><span class="p">(</span> <span class="s1">'admin.contents.index.after-content'</span><span class="p">,</span> <span class="nv">$data</span> <span class="p">);</span> <span class="cp">?&gt;</span>
+</code></pre></div>
+<p>Use the naming pattern for new slots (<code>&lt;template dot path&gt;.&lt;position&gt;</code> with <code>before-content</code> and <code>after-content</code> for ordinary templates), and document each slot's location and context in <a href="../../slots/">docs/slots.md</a>. An unregistered slot prints nothing. Multiple contents render in ascending priority and, for equal priorities, registration order. <code>SlotManager::render()</code> returns the HTML instead of printing it; <code>remove( $name, $content )</code> removes that object's registrations from a slot. The manager is shared for the request, so extensions and templates use the same registrations.</p>
+<p>Extensions run trusted PHP, and the slot prints the HTML they return without escaping it again. Content implementations must translate their own strings, escape dynamic values for their output context, and check any permissions needed for their content or actions. Pages should pass only the context appropriate for their audience. Renderers should avoid side effects: a themed page may be rendered again if the active theme fails. Exceptions from slot content propagate to the template renderer.</p>
+<h2 id="assets">Assets<a class="headerlink" href="#assets" title="Permanent link">&para;</a></h2>
+<p>Files in <code>assets/</code> are published to <code>public/extensions/&lt;slug&gt;/</code> when the extension is installed (<code>smliser extension publish</code> publishes them again), so they are served at <code>/extensions/&lt;slug&gt;/...</code>. Build their URLs with <code>URLManager::extensions_url()</code>, never by hand, so a host that serves them elsewhere keeps working:</p>
+<div class="highlight"><pre><span></span><code><span class="x">$url = $urlmanager-&gt;extensions_url( 'acme-invoices/js/invoice.js', [ 'version' =&gt; '1.2.0' ] );</span>
+</code></pre></div>
+<p>Register them on the <code>AssetsManager</code> to load them on themed pages, or hand the URL to the API that asks for one (a payment provider's widget script or icon, for example). Don't add a route that reads a file from <code>assets/</code> and returns it: the published copy is already served without PHP.</p>
+<h3 id="extension-card-image">Extension card image<a class="headerlink" href="#extension-card-image" title="Permanent link">&para;</a></h3>
+<p>The installed extension card in <strong>Admin → Modules → Extensions</strong> looks for a preview image in the extension's <code>assets/</code> directory, in this order:</p>
+<div class="highlight"><pre><span></span><code>screenshot.png
+screenshot.jpg
+screenshot.webp
+screenshot.svg
+</code></pre></div>
+<p>The first file found is shown and published at <code>/extensions/&lt;slug&gt;/screenshot.&lt;ext&gt;</code>. If none is present, the card uses the extension name's initial. This preview convention is separate from icons returned by payment providers or other extension APIs.</p>
+<h2 id="install-enable-update">Install, enable, update<a class="headerlink" href="#install-enable-update" title="Permanent link">&para;</a></h2>
+<p>From <strong>Admin → Modules → Extensions</strong>, or the console:</p>
+<div class="highlight"><pre><span></span><code>smliser<span class="w"> </span>extension<span class="w"> </span>install<span class="w"> </span>acme-invoices<span class="w">                         </span><span class="c1"># from the marketplace</span>
+smliser<span class="w"> </span>extension<span class="w"> </span>install<span class="w"> </span>./acme-invoices-1.0.0.zip<span class="w">             </span><span class="c1"># needs .sha256 and .sha256.sig beside it</span>
+smliser<span class="w"> </span>extension<span class="w"> </span>install<span class="w"> </span>./acme-invoices-1.0.0.zip<span class="w"> </span>--trust-unsigned
+smliser<span class="w"> </span>extension<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>acme-invoices<span class="w">                          </span><span class="c1"># loads on the next request</span>
+smliser<span class="w"> </span>extension<span class="w"> </span>disable<span class="w"> </span>acme-invoices<span class="w">                         </span><span class="c1"># refused while an enabled extension depends on it</span>
+smliser<span class="w"> </span>extension<span class="w"> </span>update<span class="w"> </span>--all
+smliser<span class="w"> </span>extension<span class="w"> </span>remove<span class="w"> </span>acme-invoices
+</code></pre></div>
+<p>A package is a ZIP holding one folder named after the slug. <code>official-extensions/build</code> writes its <code>.sha256</code> checksum; it writes the <code>.sha256.sig</code> signature only when given a trusted signing key. Without a valid signature, use <code>--trust-unsigned</code> only for packages you trust. Installing never enables. Installed extensions live in <code>storage/extensions/</code>; the enabled list in <code>storage/extensions.json</code>.</p>
+<h2 id="publish-on-a-marketplace">Publish on a marketplace<a class="headerlink" href="#publish-on-a-marketplace" title="Permanent link">&para;</a></h2>
+<p>A server running the Smliser Official Marketplace extension hosts extensions as apps of the type <strong>Smliser Extensions</strong>, with the extension slug as the app slug. It signs each uploaded package with its <code>SMLISER_ATTESTATION_SIGNING_KEY</code>; installations that trust that key install by slug and get updates with <code>smliser extension update</code>.</p>
+<h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Use the core's APIs, never its tables: the schema changes between versions. Store your own data in your own tables or in settings.</li>
+<li>Register your tables with <code>SchemaRegistry</code>, create them on activation and drop them on uninstall (<code>SchemaInstaller</code>), and run every query through the query builder and the <code>Database</code> service (<a href="#database">Database</a>).</li>
+<li>Clean up after yourself in the uninstall hook: tables, settings, files outside your folder, scheduled jobs.</li>
+<li>Check permissions in every route and action that changes data (<code>Guard</code>, <code>Principal::can()</code>), and protect browser forms with the CSRF middleware, as the core does.</li>
+<li>Escape output with <code>escHtml()</code>, <code>escAttr()</code>, <code>escUrl()</code>.</li>
+<li>The <code>smliser</code> text domain and its catalogs are the core's: ship your own translations for your strings.</li>
+<li>Do not branch on the host environment; read configuration from settings.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Callistus Nwachukwu
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.integrate", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.action.edit", "content.action.view"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

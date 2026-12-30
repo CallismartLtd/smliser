@@ -1,0 +1,4361 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Self-hosted license server for custom software, WordPress plugins and themes. Install, configure, administer, monetize, and integrate.">
+      
+      
+        <meta name="author" content="Callistus Nwachukwu">
+      
+      
+        <link rel="canonical" href="https://callismartltd.github.io/smliser/slots/">
+      
+      
+        <link rel="prev" href="../developers/host-environments/">
+      
+      
+        <link rel="next" href="../developers/i18n/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Page slots - Smart License Server documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#page-slots" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Smart License Server documentation" class="md-header__button md-logo" aria-label="Smart License Server documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Smart License Server documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Page slots
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CallismartLtd/smliser" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Smart License Server
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../getting-started/" class="md-tabs__link">
+          
+  
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../administration/" class="md-tabs__link">
+          
+  
+  
+  Administration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../settings/" class="md-tabs__link">
+          
+  
+  
+  Settings
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../application-owners/" class="md-tabs__link">
+          
+  
+  
+  Application owners
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../license-holders/" class="md-tabs__link">
+          
+  
+  
+  License holders
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../developers/" class="md-tabs__link">
+          
+  
+  
+  Developers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../advanced/" class="md-tabs__link">
+          
+  
+  
+  Advanced guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Smart License Server documentation" class="md-nav__button md-logo" aria-label="Smart License Server documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Smart License Server documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CallismartLtd/smliser" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smart License Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/first-time-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-time setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/first-application-and-license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First application & license
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Administration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/users-and-permissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users and permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/organizations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organizations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/repository/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/background-processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Background processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../administration/maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Settings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/routes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/monetization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monetization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/email/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/email-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email templates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application owners
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Application owners
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-owners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application owners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-owners/registering-applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registering applications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-owners/application-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-owners/releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-owners/packages-and-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packages and assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-owners/publishing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publishing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-owners/licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licenses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-owners/analytics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analytics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License holders
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    License holders
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license-holders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License holders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license-holders/account/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license-holders/managing-licenses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managing licenses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license-holders/activation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license-holders/downloads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Downloads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/php-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PHP integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/extensions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extensions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/themes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Themes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/host-environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Page slots
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Page slots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#naming-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming pattern
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#admin-slots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admin slots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-pages-client-dashboard-and-theme-partials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public pages, client dashboard, and theme partials
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/i18n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internationalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_10" id="__nav_7_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    REST API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/api/authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/api/endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Endpoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/api/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/api/releases-and-downloads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases and downloads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/api/responses-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Responses and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../developers/api/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced guides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/payment-providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payment providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/email-providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Email providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/cache-adapters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cache adapters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/security-hardening/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security hardening
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/environment-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/cli-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/screenshots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screenshots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/CallismartLtd/smliser/edit/main/docs/slots.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/CallismartLtd/smliser/raw/main/docs/slots.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="page-slots">Page slots<a class="headerlink" href="#page-slots" title="Permanent link">&para;</a></h1>
+<p>Extensions can contribute HTML at named locations in the admin dashboard, public pages, and client dashboard. Each location is a <strong>slot</strong>: the template declares it with <code>$this-&gt;slot( $name, $context )</code> and an extension registers a <code>SlotContentInterface</code> for that name on <code>SlotManager</code>. An unregistered slot prints nothing. See <a href="../developers/extensions/#page-slots">Page slots in extensions</a> for the registration API, priority, and safety rules.</p>
+<h2 id="naming-pattern">Naming pattern<a class="headerlink" href="#naming-pattern" title="Permanent link">&para;</a></h2>
+<p>A slot name is the template's path in dot notation followed by the position name:</p>
+<div class="highlight"><pre><span></span><code>&lt;template dot path&gt;.&lt;position&gt;
+</code></pre></div>
+<ul>
+<li><strong>Admin templates</strong> (<code>templates/admin/**.php</code>) use the path from <code>templates/</code> without <code>.php</code>, e.g. <code>templates/admin/contents/license/index.php</code> → <code>admin.contents.license.index.before-content</code>.</li>
+<li><strong>Theme templates</strong> (<code>themes/default/templates/**.php</code>) use the path from <code>themes/default/templates/</code> without <code>.php</code>, e.g. <code>themes/default/templates/pages/home.php</code> → <code>pages.home.before-content</code>. The same names apply to templates in a child theme, because a theme overrides files by path.</li>
+</ul>
+<p>Hyphens and digits in filenames stay as they are: <code>admin.contents.accounts.access-control-form.before-content</code>, <code>pages.errors.404.before-content</code>, <code>pages.repository.downloads.after-content</code>.</p>
+<p>Every ordinary template has two positions:</p>
+<table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Where it prints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>before-content</code></td>
+<td>At the start of the template, before its HTML.</td>
+</tr>
+<tr>
+<td><code>after-content</code></td>
+<td>At the end of the template, after its HTML.</td>
+</tr>
+</tbody>
+</table>
+<p>Special templates use positional names instead or as well:</p>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Positions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>templates/admin/index.php</code> (admin shell)</td>
+<td><code>admin.index.before-content</code> before the shell renders; <code>admin.index.after-content</code> after the footer.</td>
+</tr>
+<tr>
+<td><code>templates/admin/header.php</code></td>
+<td><code>admin.header.before-top-menu</code> before the top menu; <code>admin.header.after-top-menu</code> after it.</td>
+</tr>
+<tr>
+<td><code>templates/admin/menu.php</code></td>
+<td><code>admin.menu.before-content</code> and <code>admin.menu.after-content</code> inside the menu navigation.</td>
+</tr>
+<tr>
+<td><code>templates/admin/content.php</code></td>
+<td><code>admin.content.before-content</code> before the page output; <code>admin.content.after-content</code> after it.</td>
+</tr>
+<tr>
+<td><code>templates/admin/footer.php</code></td>
+<td><code>admin.footer.before-scripts</code> before the footer scripts; <code>admin.footer.after-scripts</code> after them.</td>
+</tr>
+<tr>
+<td><code>themes/default/templates/layout.php</code></td>
+<td><code>layout.before-header</code>, <code>layout.after-header</code>, <code>layout.before-content</code>, <code>layout.after-content</code>, <code>layout.before-footer</code>, <code>layout.after-footer</code>.</td>
+</tr>
+<tr>
+<td><code>themes/default/templates/frames/client-dashboard.php</code></td>
+<td><code>frames.client-dashboard.after-menu</code>, <code>frames.client-dashboard.after-topbar</code>, <code>frames.client-dashboard.before-content</code>, <code>frames.client-dashboard.after-content</code>.</td>
+</tr>
+<tr>
+<td><code>themes/default/templates/partials/header.php</code></td>
+<td><code>partials.header.before-content</code> and <code>partials.header.after-content</code> inside the site header.</td>
+</tr>
+<tr>
+<td><code>themes/default/templates/partials/footer.php</code></td>
+<td><code>partials.footer.before-content</code> and <code>partials.footer.after-content</code> inside the site footer.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="context">Context<a class="headerlink" href="#context" title="Permanent link">&para;</a></h2>
+<p>The second argument to <code>$this-&gt;slot()</code> is an array passed to the content's <code>render( array $context )</code>.</p>
+<ul>
+<li><strong>Admin templates</strong> receive <code>$data</code>: the array given to <code>TemplateLocator::render()</code> or <code>render_file()</code> (the same values available as template variables). Two included admin partials add their own values:</li>
+<li><code>admin.contents.modules.card.*</code>: <code>card</code> (the module card array) plus <code>$data</code>.</li>
+<li><code>admin.contents.modules.upload.*</code>: <code>$data</code> plus <code>upload_title</code>, <code>upload_lead</code>, <code>form_fields</code> (empty defaults when the including template does not set them).</li>
+<li><strong>Theme templates</strong> receive <code>view</code> (the <code>View</code> object, also available as <code>$this-&gt;view()</code>) plus the View's data (<code>$this-&gt;view()-&gt;get_data()</code>). That is the page's data for pages, frames, and the layout. Partials also include the variables they render; those extra keys are listed in the tables below.</li>
+<li>Included admin partials (<code>modules/card.php</code>, <code>modules/upload.php</code>, <code>repository/uploader.php</code>) use the including template's <code>$data</code> for their <code>$data</code> context; <code>modules/card.php</code> and <code>modules/upload.php</code> add the keys noted above.</li>
+</ul>
+<p>Never pass secrets, credentials, or another user's private data in a slot context. Slots are rendered for the current viewer only, but content added by an extension is trusted PHP and extensions may log or forward context values.</p>
+<h2 id="admin-slots">Admin slots<a class="headerlink" href="#admin-slots" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Template</th>
+<th>Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>admin.content.after-content</code></td>
+<td><code>admin/content.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.content.before-content</code></td>
+<td><code>admin/content.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.accounts.access-control-form.after-content</code></td>
+<td><code>admin/contents/accounts/access-control-form.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.accounts.access-control-form.before-content</code></td>
+<td><code>admin/contents/accounts/access-control-form.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.accounts.index.after-content</code></td>
+<td><code>admin/contents/accounts/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.accounts.index.before-content</code></td>
+<td><code>admin/contents/accounts/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.accounts.principals.after-content</code></td>
+<td><code>admin/contents/accounts/principals.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.accounts.principals.before-content</code></td>
+<td><code>admin/contents/accounts/principals.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.broadcasts.compose.after-content</code></td>
+<td><code>admin/contents/broadcasts/compose.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.broadcasts.compose.before-content</code></td>
+<td><code>admin/contents/broadcasts/compose.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.broadcasts.index.after-content</code></td>
+<td><code>admin/contents/broadcasts/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.broadcasts.index.before-content</code></td>
+<td><code>admin/contents/broadcasts/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.broadcasts.search.after-content</code></td>
+<td><code>admin/contents/broadcasts/search.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.broadcasts.search.before-content</code></td>
+<td><code>admin/contents/broadcasts/search.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.index.after-content</code></td>
+<td><code>admin/contents/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.index.before-content</code></td>
+<td><code>admin/contents/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.license.form.after-content</code></td>
+<td><code>admin/contents/license/form.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.license.form.before-content</code></td>
+<td><code>admin/contents/license/form.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.license.index.after-content</code></td>
+<td><code>admin/contents/license/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.license.index.before-content</code></td>
+<td><code>admin/contents/license/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.license.logs.after-content</code></td>
+<td><code>admin/contents/license/logs.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.license.logs.before-content</code></td>
+<td><code>admin/contents/license/logs.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.license.purchase.after-content</code></td>
+<td><code>admin/contents/license/purchase.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.license.purchase.before-content</code></td>
+<td><code>admin/contents/license/purchase.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.license.purchases.after-content</code></td>
+<td><code>admin/contents/license/purchases.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.license.purchases.before-content</code></td>
+<td><code>admin/contents/license/purchases.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.license.view.after-content</code></td>
+<td><code>admin/contents/license/view.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.license.view.before-content</code></td>
+<td><code>admin/contents/license/view.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.modules.card.after-content</code></td>
+<td><code>admin/contents/modules/card.php</code></td>
+<td><code>$data</code> + <code>card</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.modules.card.before-content</code></td>
+<td><code>admin/contents/modules/card.php</code></td>
+<td><code>$data</code> + <code>card</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.modules.extensions.after-content</code></td>
+<td><code>admin/contents/modules/extensions.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.modules.extensions.before-content</code></td>
+<td><code>admin/contents/modules/extensions.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.modules.marketplace.after-content</code></td>
+<td><code>admin/contents/modules/marketplace.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.modules.marketplace.before-content</code></td>
+<td><code>admin/contents/modules/marketplace.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.modules.themes.after-content</code></td>
+<td><code>admin/contents/modules/themes.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.modules.themes.before-content</code></td>
+<td><code>admin/contents/modules/themes.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.modules.upload.after-content</code></td>
+<td><code>admin/contents/modules/upload.php</code></td>
+<td><code>$data</code> + <code>upload_title</code>, <code>upload_lead</code>, <code>form_fields</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.modules.upload.before-content</code></td>
+<td><code>admin/contents/modules/upload.php</code></td>
+<td><code>$data</code> + <code>upload_title</code>, <code>upload_lead</code>, <code>form_fields</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.cache.form.after-content</code></td>
+<td><code>admin/contents/options/cache/form.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.cache.form.before-content</code></td>
+<td><code>admin/contents/options/cache/form.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.cache.index.after-content</code></td>
+<td><code>admin/contents/options/cache/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.cache.index.before-content</code></td>
+<td><code>admin/contents/options/cache/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.cache.stats.after-content</code></td>
+<td><code>admin/contents/options/cache/stats.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.cache.stats.before-content</code></td>
+<td><code>admin/contents/options/cache/stats.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.datetime-format-field.after-content</code></td>
+<td><code>admin/contents/options/datetime-format-field.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.datetime-format-field.before-content</code></td>
+<td><code>admin/contents/options/datetime-format-field.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.email.editor.after-content</code></td>
+<td><code>admin/contents/options/email/editor.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.email.editor.before-content</code></td>
+<td><code>admin/contents/options/email/editor.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.email.form.after-content</code></td>
+<td><code>admin/contents/options/email/form.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.email.form.before-content</code></td>
+<td><code>admin/contents/options/email/form.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.email.index.after-content</code></td>
+<td><code>admin/contents/options/email/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.email.index.before-content</code></td>
+<td><code>admin/contents/options/email/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.email.templates.after-content</code></td>
+<td><code>admin/contents/options/email/templates.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.email.templates.before-content</code></td>
+<td><code>admin/contents/options/email/templates.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.index.after-content</code></td>
+<td><code>admin/contents/options/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.index.before-content</code></td>
+<td><code>admin/contents/options/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.monetization.form.after-content</code></td>
+<td><code>admin/contents/options/monetization/form.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.monetization.form.before-content</code></td>
+<td><code>admin/contents/options/monetization/form.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.monetization.monetization-providers.after-content</code></td>
+<td><code>admin/contents/options/monetization/monetization-providers.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.monetization.monetization-providers.before-content</code></td>
+<td><code>admin/contents/options/monetization/monetization-providers.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.routing.after-content</code></td>
+<td><code>admin/contents/options/routing.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.routing.before-content</code></td>
+<td><code>admin/contents/options/routing.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.site-image-field.after-content</code></td>
+<td><code>admin/contents/options/site-image-field.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.site-image-field.before-content</code></td>
+<td><code>admin/contents/options/site-image-field.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.theme.after-content</code></td>
+<td><code>admin/contents/options/theme.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.options.theme.before-content</code></td>
+<td><code>admin/contents/options/theme.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.browser.after-content</code></td>
+<td><code>admin/contents/repository/browser.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.browser.before-content</code></td>
+<td><code>admin/contents/repository/browser.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.edit-artifacts.after-content</code></td>
+<td><code>admin/contents/repository/edit-artifacts.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.edit-artifacts.before-content</code></td>
+<td><code>admin/contents/repository/edit-artifacts.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.edit-generic.after-content</code></td>
+<td><code>admin/contents/repository/edit-generic.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.edit-generic.before-content</code></td>
+<td><code>admin/contents/repository/edit-generic.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.edit-software.after-content</code></td>
+<td><code>admin/contents/repository/edit-software.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.edit-software.before-content</code></td>
+<td><code>admin/contents/repository/edit-software.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.edit-wpplugin.after-content</code></td>
+<td><code>admin/contents/repository/edit-wpplugin.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.edit-wpplugin.before-content</code></td>
+<td><code>admin/contents/repository/edit-wpplugin.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.edit-wptheme.after-content</code></td>
+<td><code>admin/contents/repository/edit-wptheme.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.edit-wptheme.before-content</code></td>
+<td><code>admin/contents/repository/edit-wptheme.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.index.after-content</code></td>
+<td><code>admin/contents/repository/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.index.before-content</code></td>
+<td><code>admin/contents/repository/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.monetization.after-content</code></td>
+<td><code>admin/contents/repository/monetization.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.monetization.before-content</code></td>
+<td><code>admin/contents/repository/monetization.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.upload.after-content</code></td>
+<td><code>admin/contents/repository/upload.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.upload.before-content</code></td>
+<td><code>admin/contents/repository/upload.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.uploader.after-content</code></td>
+<td><code>admin/contents/repository/uploader.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.uploader.before-content</code></td>
+<td><code>admin/contents/repository/uploader.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.view.after-content</code></td>
+<td><code>admin/contents/repository/view.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.repository.view.before-content</code></td>
+<td><code>admin/contents/repository/view.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.reviews.index.after-content</code></td>
+<td><code>admin/contents/reviews/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.reviews.index.before-content</code></td>
+<td><code>admin/contents/reviews/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.background.after-content</code></td>
+<td><code>admin/contents/system/background.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.background.before-content</code></td>
+<td><code>admin/contents/system/background.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.diagnostics.after-content</code></td>
+<td><code>admin/contents/system/diagnostics.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.diagnostics.before-content</code></td>
+<td><code>admin/contents/system/diagnostics.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.health.after-content</code></td>
+<td><code>admin/contents/system/health.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.health.before-content</code></td>
+<td><code>admin/contents/system/health.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.index.after-content</code></td>
+<td><code>admin/contents/system/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.index.before-content</code></td>
+<td><code>admin/contents/system/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.maintenance.after-content</code></td>
+<td><code>admin/contents/system/maintenance.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.maintenance.before-content</code></td>
+<td><code>admin/contents/system/maintenance.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.queues.after-content</code></td>
+<td><code>admin/contents/system/queues.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.queues.before-content</code></td>
+<td><code>admin/contents/system/queues.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.signing-key.after-content</code></td>
+<td><code>admin/contents/system/signing-key.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.signing-key.before-content</code></td>
+<td><code>admin/contents/system/signing-key.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.updates.after-content</code></td>
+<td><code>admin/contents/system/updates.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.contents.system.updates.before-content</code></td>
+<td><code>admin/contents/system/updates.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.footer.after-scripts</code></td>
+<td><code>admin/footer.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.footer.before-scripts</code></td>
+<td><code>admin/footer.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.header.after-top-menu</code></td>
+<td><code>admin/header.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.header.before-top-menu</code></td>
+<td><code>admin/header.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.index.after-content</code></td>
+<td><code>admin/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.index.before-content</code></td>
+<td><code>admin/index.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.menu.after-content</code></td>
+<td><code>admin/menu.php</code></td>
+<td><code>$data</code></td>
+</tr>
+<tr>
+<td><code>admin.menu.before-content</code></td>
+<td><code>admin/menu.php</code></td>
+<td><code>$data</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-pages-client-dashboard-and-theme-partials">Public pages, client dashboard, and theme partials<a class="headerlink" href="#public-pages-client-dashboard-and-theme-partials" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Template</th>
+<th>Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>frames.client-dashboard.after-content</code></td>
+<td><code>frames/client-dashboard.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>frames.client-dashboard.after-menu</code></td>
+<td><code>frames/client-dashboard.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>frames.client-dashboard.after-topbar</code></td>
+<td><code>frames/client-dashboard.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>frames.client-dashboard.before-content</code></td>
+<td><code>frames/client-dashboard.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>layout.after-content</code></td>
+<td><code>layout.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>layout.after-footer</code></td>
+<td><code>layout.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>layout.after-header</code></td>
+<td><code>layout.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>layout.before-content</code></td>
+<td><code>layout.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>layout.before-footer</code></td>
+<td><code>layout.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>layout.before-header</code></td>
+<td><code>layout.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.forgot-password.after-content</code></td>
+<td><code>pages/auth/forgot-password.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.forgot-password.before-content</code></td>
+<td><code>pages/auth/forgot-password.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.mfa.after-content</code></td>
+<td><code>pages/auth/mfa.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.mfa.before-content</code></td>
+<td><code>pages/auth/mfa.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.reset-password.after-content</code></td>
+<td><code>pages/auth/reset-password.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.reset-password.before-content</code></td>
+<td><code>pages/auth/reset-password.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.sign-in.after-content</code></td>
+<td><code>pages/auth/sign-in.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.sign-in.before-content</code></td>
+<td><code>pages/auth/sign-in.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.sign-up.after-content</code></td>
+<td><code>pages/auth/sign-up.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.sign-up.before-content</code></td>
+<td><code>pages/auth/sign-up.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.signed-out.after-content</code></td>
+<td><code>pages/auth/signed-out.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.signed-out.before-content</code></td>
+<td><code>pages/auth/signed-out.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.verify-email.after-content</code></td>
+<td><code>pages/auth/verify-email.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.auth.verify-email.before-content</code></td>
+<td><code>pages/auth/verify-email.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.checkout.after-content</code></td>
+<td><code>pages/checkout.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.checkout.before-content</code></td>
+<td><code>pages/checkout.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.account.after-content</code></td>
+<td><code>pages/client/account.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.account.before-content</code></td>
+<td><code>pages/client/account.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app-license.after-content</code></td>
+<td><code>pages/client/app-license.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app-license.before-content</code></td>
+<td><code>pages/client/app-license.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app-licenses.after-content</code></td>
+<td><code>pages/client/app-licenses.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app-licenses.before-content</code></td>
+<td><code>pages/client/app-licenses.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app-monetization-list.after-content</code></td>
+<td><code>pages/client/app-monetization-list.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app-monetization-list.before-content</code></td>
+<td><code>pages/client/app-monetization-list.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app-monetization.after-content</code></td>
+<td><code>pages/client/app-monetization.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app-monetization.before-content</code></td>
+<td><code>pages/client/app-monetization.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app-new.after-content</code></td>
+<td><code>pages/client/app-new.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app-new.before-content</code></td>
+<td><code>pages/client/app-new.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app-sales.after-content</code></td>
+<td><code>pages/client/app-sales.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app-sales.before-content</code></td>
+<td><code>pages/client/app-sales.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app.after-content</code></td>
+<td><code>pages/client/app.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.app.before-content</code></td>
+<td><code>pages/client/app.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.apps.after-content</code></td>
+<td><code>pages/client/apps.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.apps.before-content</code></td>
+<td><code>pages/client/apps.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.license.after-content</code></td>
+<td><code>pages/client/license.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.license.before-content</code></td>
+<td><code>pages/client/license.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.licenses.after-content</code></td>
+<td><code>pages/client/licenses.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.licenses.before-content</code></td>
+<td><code>pages/client/licenses.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.not-found.after-content</code></td>
+<td><code>pages/client/not-found.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.not-found.before-content</code></td>
+<td><code>pages/client/not-found.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.organization.after-content</code></td>
+<td><code>pages/client/organization.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.organization.before-content</code></td>
+<td><code>pages/client/organization.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.organizations.after-content</code></td>
+<td><code>pages/client/organizations.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.organizations.before-content</code></td>
+<td><code>pages/client/organizations.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.overview.after-content</code></td>
+<td><code>pages/client/overview.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.overview.before-content</code></td>
+<td><code>pages/client/overview.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.purchases.after-content</code></td>
+<td><code>pages/client/purchases.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.purchases.before-content</code></td>
+<td><code>pages/client/purchases.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.security.after-content</code></td>
+<td><code>pages/client/security.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.security.before-content</code></td>
+<td><code>pages/client/security.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.settings.after-content</code></td>
+<td><code>pages/client/settings.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.settings.before-content</code></td>
+<td><code>pages/client/settings.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.transfers.after-content</code></td>
+<td><code>pages/client/transfers.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.client.transfers.before-content</code></td>
+<td><code>pages/client/transfers.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.documentation.after-content</code></td>
+<td><code>pages/documentation.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.documentation.before-content</code></td>
+<td><code>pages/documentation.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.errors.404.after-content</code></td>
+<td><code>pages/errors/404.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.errors.404.before-content</code></td>
+<td><code>pages/errors/404.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.errors.405.after-content</code></td>
+<td><code>pages/errors/405.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.errors.405.before-content</code></td>
+<td><code>pages/errors/405.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.home.after-content</code></td>
+<td><code>pages/home.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.home.before-content</code></td>
+<td><code>pages/home.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.repository.app.after-content</code></td>
+<td><code>pages/repository/app.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.repository.app.before-content</code></td>
+<td><code>pages/repository/app.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.repository.downloads.after-content</code></td>
+<td><code>pages/repository/downloads.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.repository.downloads.before-content</code></td>
+<td><code>pages/repository/downloads.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.repository.index.after-content</code></td>
+<td><code>pages/repository/index.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.repository.index.before-content</code></td>
+<td><code>pages/repository/index.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.repository.type.after-content</code></td>
+<td><code>pages/repository/type.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.repository.type.before-content</code></td>
+<td><code>pages/repository/type.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.signing-key.after-content</code></td>
+<td><code>pages/signing-key.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>pages.signing-key.before-content</code></td>
+<td><code>pages/signing-key.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>partials.auth.signed-in.after-content</code></td>
+<td><code>partials/auth/signed-in.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>partials.auth.signed-in.before-content</code></td>
+<td><code>partials/auth/signed-in.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>partials.dashboard.top-menu-item.after-content</code></td>
+<td><code>partials/dashboard/top-menu-item.php</code></td>
+<td><code>view</code>, View data + <code>item</code></td>
+</tr>
+<tr>
+<td><code>partials.dashboard.top-menu-item.before-content</code></td>
+<td><code>partials/dashboard/top-menu-item.php</code></td>
+<td><code>view</code>, View data + <code>item</code></td>
+</tr>
+<tr>
+<td><code>partials.diagrams.connected.after-content</code></td>
+<td><code>partials/diagrams/connected.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>partials.diagrams.connected.before-content</code></td>
+<td><code>partials/diagrams/connected.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>partials.diagrams.missing.after-content</code></td>
+<td><code>partials/diagrams/missing.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>partials.diagrams.missing.before-content</code></td>
+<td><code>partials/diagrams/missing.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>partials.diagrams.no-session.after-content</code></td>
+<td><code>partials/diagrams/no-session.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>partials.diagrams.no-session.before-content</code></td>
+<td><code>partials/diagrams/no-session.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>partials.diagrams.session-closed.after-content</code></td>
+<td><code>partials/diagrams/session-closed.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>partials.diagrams.session-closed.before-content</code></td>
+<td><code>partials/diagrams/session-closed.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>partials.footer.after-content</code></td>
+<td><code>partials/footer.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>partials.footer.before-content</code></td>
+<td><code>partials/footer.php</code></td>
+<td><code>view</code>, View data</td>
+</tr>
+<tr>
+<td><code>partials.header.after-content</code></td>
+<td><code>partials/header.php</code></td>
+<td><code>view</code>, View data + <code>principal</code>, <code>current</code>, <code>links</code></td>
+</tr>
+<tr>
+<td><code>partials.header.before-content</code></td>
+<td><code>partials/header.php</code></td>
+<td><code>view</code>, View data + <code>principal</code>, <code>current</code>, <code>links</code></td>
+</tr>
+<tr>
+<td><code>partials.repository.cards.after-content</code></td>
+<td><code>partials/repository/cards.php</code></td>
+<td><code>view</code>, View data + <code>apps</code>, <code>empty</code></td>
+</tr>
+<tr>
+<td><code>partials.repository.cards.before-content</code></td>
+<td><code>partials/repository/cards.php</code></td>
+<td><code>view</code>, View data + <code>apps</code>, <code>empty</code></td>
+</tr>
+<tr>
+<td><code>partials.repository.details-wpplugin.after-content</code></td>
+<td><code>partials/repository/details-wpplugin.php</code></td>
+<td><code>view</code>, View data + <code>app</code></td>
+</tr>
+<tr>
+<td><code>partials.repository.details-wpplugin.before-content</code></td>
+<td><code>partials/repository/details-wpplugin.php</code></td>
+<td><code>view</code>, View data + <code>app</code></td>
+</tr>
+<tr>
+<td><code>partials.repository.details-wptheme.after-content</code></td>
+<td><code>partials/repository/details-wptheme.php</code></td>
+<td><code>view</code>, View data + <code>app</code></td>
+</tr>
+<tr>
+<td><code>partials.repository.details-wptheme.before-content</code></td>
+<td><code>partials/repository/details-wptheme.php</code></td>
+<td><code>view</code>, View data + <code>app</code></td>
+</tr>
+<tr>
+<td><code>partials.repository.pagination.after-content</code></td>
+<td><code>partials/repository/pagination.php</code></td>
+<td><code>view</code>, View data + <code>pagination</code></td>
+</tr>
+<tr>
+<td><code>partials.repository.pagination.before-content</code></td>
+<td><code>partials/repository/pagination.php</code></td>
+<td><code>view</code>, View data + <code>pagination</code></td>
+</tr>
+<tr>
+<td><code>partials.repository.pricing.after-content</code></td>
+<td><code>partials/repository/pricing.php</code></td>
+<td><code>view</code>, View data + <code>tiers</code></td>
+</tr>
+<tr>
+<td><code>partials.repository.pricing.before-content</code></td>
+<td><code>partials/repository/pricing.php</code></td>
+<td><code>view</code>, View data + <code>tiers</code></td>
+</tr>
+<tr>
+<td><code>partials.repository.toolbar.after-content</code></td>
+<td><code>partials/repository/toolbar.php</code></td>
+<td><code>view</code>, View data + <code>types</code>, <code>search</code>, <code>current</code></td>
+</tr>
+<tr>
+<td><code>partials.repository.toolbar.before-content</code></td>
+<td><code>partials/repository/toolbar.php</code></td>
+<td><code>view</code>, View data + <code>types</code>, <code>search</code>, <code>current</code></td>
+</tr>
+<tr>
+<td><code>partials.route.after-content</code></td>
+<td><code>partials/route.php</code></td>
+<td><code>view</code>, View data + <code>route</code></td>
+</tr>
+<tr>
+<td><code>partials.route.before-content</code></td>
+<td><code>partials/route.php</code></td>
+<td><code>view</code>, View data + <code>route</code></td>
+</tr>
+<tr>
+<td><code>partials.status.after-content</code></td>
+<td><code>partials/status.php</code></td>
+<td><code>view</code>, View data + <code>diagram</code>, <code>heading</code>, <code>message</code>, <code>tone</code>, <code>actions</code>, <code>detail</code></td>
+</tr>
+<tr>
+<td><code>partials.status.before-content</code></td>
+<td><code>partials/status.php</code></td>
+<td><code>view</code>, View data + <code>diagram</code>, <code>heading</code>, <code>message</code>, <code>tone</code>, <code>actions</code>, <code>detail</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../developers/extensions/">Extensions</a></li>
+<li><a href="../developers/themes/">Themes</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Callistus Nwachukwu
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.integrate", "content.code.annotate", "content.code.copy", "content.tabs.link", "content.action.edit", "content.action.view"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

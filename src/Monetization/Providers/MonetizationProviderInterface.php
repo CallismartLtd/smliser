@@ -42,8 +42,10 @@ interface MonetizationProviderInterface extends ServiceProviderInterface {
 	 * The provider-wide settings, edited by the system administrator
 	 * (Admin → Settings → Monetization): API keys, webhook secrets.
 	 *
-	 * @return array<string, array{type: string, label: string, default?: mixed, description?: string, required?: bool, options?: array<string, string>}>
+	 * @return array<string, array{type: string, label: string, default?: mixed, description?: string, required?: bool, options?: array<string, string>, attr?: array<string, mixed>}>
 	 *         Field ID => field. Types: text, password, number, url, email, textarea, select, checkbox.
+	 *         A select field can set attr to HTML attributes, for example
+	 *         ['multiple' => true] for a multi-select (its value is then an array).
 	 */
 	public function get_settings_schema() : array;
 

@@ -160,6 +160,27 @@ final class FlutterwaveProviderTest extends TestCase {
 		$this->assertNotSame( '', $provider->get_description() );
 	}
 
+	public function test_the_currencies_setting_limits_the_currencies_it_offers() : void {
+		$provider = $this->provider();
+		$schema   = $provider->get_settings_schema();
+
+		$this->assertSame( 'select', $schema['currencies']['type'] );
+		$this->assertTrue( $schema['currencies']['attr']['multiple'] ?? false );
+		$this->assertArrayHasKey( 'NGN', $schema['currencies']['options'] );
+		$this->assertArrayHasKey( 'USD', $schema['currencies']['options'] );
+		$this->assertArrayNotHasKey( 'JPY', $schema['currencies']['options'] );
+
+		$default = $provider->get_currencies();
+		$this->assertContains( 'NGN', $default );
+		$this->assertContains( 'EGP', $default );
+
+		$provider->set_settings( [ 'currencies' => [ 'usd', 'NGN', 'JPY' ] ] );
+		$this->assertSame( [ 'NGN', 'USD' ], $provider->get_currencies() );
+
+		$provider->set_settings( [ 'currencies' => [] ] );
+		$this->assertSame( $default, $provider->get_currencies() );
+	}
+
 	public function test_recurring_purchases_get_a_payment_plan_created_once() : void {
 		$this->api['/payment-plans'] = [ 'status' => 'success', 'data' => [ 'id' => 91 ] ];
 

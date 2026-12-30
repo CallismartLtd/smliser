@@ -10,6 +10,7 @@ namespace SmliserPaystack;
 
 use SmartLicenseServer\Core\URL;
 use SmartLicenseServer\Core\URLManager;
+use SmartLicenseServer\Monetization\Currencies;
 use SmartLicenseServer\Monetization\Sales\SalesUrls;
 use SmartLicenseServer\Exceptions\Exception;
 use SmartLicenseServer\HostedApps\HostedAppsInterface;
@@ -49,6 +50,9 @@ abstract class MonetizationSupport implements OnsiteProviderInterface {
 
 	protected const CURRENCIES = [ 'NGN', 'USD', 'GHS', 'ZAR', 'KES', 'XOF'];
 
+	/** @var list<string>|null The currencies chosen in the settings; null means all supported. */
+	protected ?array $currencies = null;
+
 	protected function __construct(
 		protected URLManager $urlmanager,
 		protected SalesUrls $urls
@@ -86,7 +90,7 @@ abstract class MonetizationSupport implements OnsiteProviderInterface {
 	}
 
 	public function get_currencies() : array {
-		return static::CURRENCIES;
+		return $this->currencies ?? static::CURRENCIES;
 	}
 
 	public function get_settings_schema() : array {
@@ -114,6 +118,17 @@ abstract class MonetizationSupport implements OnsiteProviderInterface {
 				'required'  => false,
 				'description'   => smliser__( 'Description shown on the provider listing.' ),
 				'options'   => \array_combine( static::ICONS, $icons_titles )
+			],
+			'currencies' => [
+				'type'        => 'select',
+				'label'       => smliser__( 'Paystack Currencies' ),
+				'default'     => static::CURRENCIES,
+				'required'    => false,
+				'description' => smliser__( 'The currencies buyers can pay in with Paystack. Leave all unselected to offer every supported currency.' ),
+				'options'     => static::currency_options(),
+				'attr'        => [
+					'multiple' => true,
+				],
 			],
 			'public_key'    => [
 				'type'      => 'text',
@@ -171,6 +186,57 @@ abstract class MonetizationSupport implements OnsiteProviderInterface {
 		$this->test_secret_key  = (string) ( $settings['test_secret_key'] ?? '' );
 		$this->icon             = (string) ( $settings['icon'] ?? '' );
 		$this->test_mode        = (bool) ( $settings['test_mode'] ?? true );
+
+		$currencies       = static::normalize_currencies( $settings['currencies'] ?? null );
+		$this->currencies = [] === $currencies ? static::CURRENCIES : $currencies;
+	}
+
+	/**
+	 * The supported currencies with their names, for the admin picker.
+	 *
+	 * @return array<string, string>
+	 */
+	protected static function currency_options() : array {
+		$all     = Currencies::options();
+		$options = [];
+
+		foreach ( static::CURRENCIES as $code ) {
+			$options[ $code ] = $all[ $code ] ?? $code;
+		}
+
+		return $options;
+	}
+
+	/**
+	 * Keep only supported currency codes, uppercased and in supported order.
+	 *
+	 * @param mixed $value The saved currencies setting.
+	 * @return list<string>
+	 */
+	protected static function normalize_currencies( mixed $value ) : array {
+		if ( is_string( $value ) ) {
+			$value = preg_split( '/[\s,]+/', $value, -1, PREG_SPLIT_NO_EMPTY );
+		}
+
+		if ( ! is_array( $value ) ) {
+			return [];
+		}
+
+		$selected = [];
+
+		foreach ( $value as $code ) {
+			if ( ! is_scalar( $code ) ) {
+				continue;
+			}
+
+			$code = strtoupper( trim( (string) $code ) );
+
+			if ( in_array( $code, static::CURRENCIES, true ) ) {
+				$selected[ $code ] = true;
+			}
+		}
+
+		return array_values( array_intersect( static::CURRENCIES, array_keys( $selected ) ) );
 	}
 
 	public function get_offer_schema( HostedAppsInterface $app ) : array {

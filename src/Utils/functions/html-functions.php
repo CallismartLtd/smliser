@@ -122,6 +122,17 @@ function smliser_render_input_field( array $args = [] ) : void {
 	$attr_str = '';
 	if ( ! empty( $input['attr'] ) && is_array( $input['attr'] ) ) {
 		foreach ( $input['attr'] as $key => $val ) {
+			if ( is_bool( $val ) ) {
+				if ( $val ) {
+					$attr_str .= sprintf( ' %s', escAttr( $key ) );
+				}
+				continue;
+			}
+
+			if ( ! is_scalar( $val ) ) {
+				continue;
+			}
+
 			$attr_str .= sprintf( ' %s="%s"', escAttr( $key ), escAttr( $val ) );
 		}
 	}
@@ -171,9 +182,13 @@ function smliser_render_input_field( array $args = [] ) : void {
 			break;
 
 		case 'select':
+			$select_name = ! empty( $input['attr']['multiple'] ) && ! str_ends_with( $input['name'], '[]' )
+				? $input['name'] . '[]'
+				: $input['name'];
+
 			printf(
 				'<select name="%1$s" id="%2$s"%3$s>',
-				escAttr( $input['name'] ),
+				escAttr( $select_name ),
 				escAttr( $id ),
 				$attr_str
 			);
@@ -181,7 +196,7 @@ function smliser_render_input_field( array $args = [] ) : void {
 				printf(
 					'<option value="%1$s" %2$s>%3$s</option>',
 					escAttr( $val ),
-					selected( $input['value'], $val, false ),
+					selected( $val, $input['value'], false ),
 					escHtml( $label )
 				);
 			}
@@ -200,12 +215,13 @@ function smliser_render_input_field( array $args = [] ) : void {
 			// 	$attr_str
 			// );
 
-			smliser_render_toggle_switch( [
-				'id'	=> $input['name'],
-				'name'	=> $input['name'],
-				'value'	=> $input['value']
+			$toggle_attrs = is_array( $input['attr'] ) ? $input['attr'] : [];
 
-			] );
+			smliser_render_toggle_switch( array_merge( $toggle_attrs, [
+				'id'    => $id,
+				'name'  => $input['name'],
+				'value' => $input['value'],
+			] ) );
 			break;
 
 		case 'password':
@@ -849,7 +865,20 @@ function dd( mixed ...$vars ) : never {
 function attribute_matched( mixed $value, mixed $current, bool $echo, string $attr_name ) : string {
 	$attr_str = '';
 
-	if ( (string) $value === (string) $current ) {
+	if ( is_array( $current ) ) {
+		$matched = false;
+
+		foreach ( $current as $item ) {
+			if ( is_scalar( $item ) && (string) $value === (string) $item ) {
+				$matched = true;
+				break;
+			}
+		}
+	} else {
+		$matched = (string) $value === (string) $current;
+	}
+
+	if ( $matched ) {
 		$attr_str = " $attr_name='$attr_name'";
 	}
 

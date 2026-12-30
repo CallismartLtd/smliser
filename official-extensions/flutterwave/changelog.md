@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- The Flutterwave provider settings let administrators choose which
+  supported currencies buyers can pay in.
+
 ## [1.1.0] - 2026-12-28
 
 ### Changed

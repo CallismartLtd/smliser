@@ -42,13 +42,42 @@ $editing = $form['id'] > 0;
  * @param mixed                $value       Its current value.
  */
 $provider_field = static function ( string $name_prefix, string $id_prefix, string $key, array $field, mixed $value ) : void {
-	$id       = sprintf( '%s_%s', $id_prefix, $key );
-	$name     = sprintf( '%s[%s]', $name_prefix, $key );
-	$type     = (string) ( $field['type'] ?? 'text' );
+	$id         = sprintf( '%s_%s', $id_prefix, $key );
+	$name       = sprintf( '%s[%s]', $name_prefix, $key );
+	$type       = (string) ( $field['type'] ?? 'text' );
 	// Checked when the form is saved, and only for the ways to pay that are ticked.
-	$required = ! empty( $field['required'] ) ? ' aria-required="true"' : '';
-	$value    = is_scalar( $value ) ? (string) $value : '';
-	$depends  = (string) ( $field['depends_on'] ?? '' );
+	$required   = ! empty( $field['required'] ) ? ' aria-required="true"' : '';
+	$field_attr = is_array( $field['attr'] ?? null ) ? $field['attr'] : [];
+	$multiple   = 'select' === $type && ! empty( $field_attr['multiple'] );
+	$extra      = '';
+
+	foreach ( $field_attr as $attr_name => $attr_value ) {
+		if ( in_array( strtolower( (string) $attr_name ), [ 'id', 'name', 'type', 'value' ], true ) ) {
+			continue;
+		}
+
+		if ( is_bool( $attr_value ) ) {
+			if ( $attr_value ) {
+				$extra .= sprintf( ' %s', escAttr( (string) $attr_name ) );
+			}
+			continue;
+		}
+
+		if ( is_scalar( $attr_value ) ) {
+			$extra .= sprintf( ' %s="%s"', escAttr( (string) $attr_name ), escAttr( (string) $attr_value ) );
+		}
+	}
+
+	$values = is_array( $value )
+		? array_values( array_map( static fn ( mixed $item ) : string => is_scalar( $item ) ? (string) $item : '', $value ) )
+		: ( is_scalar( $value ) ? [ (string) $value ] : [] );
+	$value  = $multiple ? '' : ( $values[0] ?? '' );
+
+	if ( $multiple ) {
+		$name .= '[]';
+	}
+
+	$depends = (string) ( $field['depends_on'] ?? '' );
 	?>
 	<?php if ( '' !== $depends ) : ?>
 		<fieldset class="dash-plain" data-shown-by="<?php echo escAttr( sprintf( '%s_%s', $id_prefix, $depends ) ); ?>">
@@ -61,18 +90,18 @@ $provider_field = static function ( string $name_prefix, string $id_prefix, stri
 		<?php else : ?>
 			<span class="field-label"><?php echo escHtml( (string) ( $field['label'] ?? $key ) ); ?></span>
 			<?php if ( 'select' === $type ) : ?>
-				<select id="<?php echo escAttr( $id ); ?>" name="<?php echo escAttr( $name ); ?>"<?php echo $required; ?>>
-					<?php if ( '' === $value ) : ?>
+				<select id="<?php echo escAttr( $id ); ?>" name="<?php echo escAttr( $name ); ?>"<?php echo $required . $extra; // phpcs:ignore ?>>
+					<?php if ( ! $multiple && '' === $value ) : ?>
 						<option value=""><?php smliser_esc_html_e( 'Choose…' ); ?></option>
 					<?php endif; ?>
 					<?php foreach ( (array) ( $field['options'] ?? [] ) as $option => $label ) : ?>
-						<option value="<?php echo escAttr( (string) $option ); ?>"<?php echo (string) $option === $value ? ' selected' : ''; ?>><?php echo escHtml( (string) $label ); ?></option>
+						<option value="<?php echo escAttr( (string) $option ); ?>"<?php echo in_array( (string) $option, $values, true ) ? ' selected' : ''; ?>><?php echo escHtml( (string) $label ); ?></option>
 					<?php endforeach; ?>
 				</select>
 			<?php elseif ( 'textarea' === $type ) : ?>
-				<textarea id="<?php echo escAttr( $id ); ?>" name="<?php echo escAttr( $name ); ?>" rows="4"<?php echo $required; ?>><?php echo escHtml( $value ); ?></textarea>
+				<textarea id="<?php echo escAttr( $id ); ?>" name="<?php echo escAttr( $name ); ?>" rows="4"<?php echo $required . $extra; // phpcs:ignore ?>><?php echo escHtml( $value ); ?></textarea>
 			<?php else : ?>
-				<input type="<?php echo escAttr( in_array( $type, [ 'number', 'url', 'email' ], true ) ? $type : 'text' ); ?>" id="<?php echo escAttr( $id ); ?>" name="<?php echo escAttr( $name ); ?>" value="<?php echo escAttr( $value ); ?>"<?php echo $required; ?>>
+				<input type="<?php echo escAttr( in_array( $type, [ 'number', 'url', 'email' ], true ) ? $type : 'text' ); ?>" id="<?php echo escAttr( $id ); ?>" name="<?php echo escAttr( $name ); ?>" value="<?php echo escAttr( $value ); ?>"<?php echo $required . $extra; // phpcs:ignore ?>>
 			<?php endif; ?>
 		<?php endif; ?>
 		<?php if ( '' !== (string) ( $field['description'] ?? '' ) ) : ?>

@@ -13,8 +13,9 @@ in the monetization documentation).
 1. Install and enable the extension.
 2. In **Admin → Settings → Monetization → Paystack**, enter the live and
    test public and secret keys from your Paystack dashboard, and choose the
-   checkout icon and the listing description. Keep **Test mode** ticked
-   until you are ready for live payments.
+   checkout icon, listing description and currencies buyers can pay in. Leave
+   the currencies unselected to allow every currency Paystack supports. Keep
+   **Test mode** ticked until you are ready for live payments.
 3. In Paystack, send webhooks to the URL shown under the secret key fields.
 4. On a pricing tier, give it a price in a currency Paystack charges (for
    example NGN, GHS, KES, ZAR or USD) and tick **Paystack** under **Ways to

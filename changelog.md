@@ -7,6 +7,8 @@ released, that section is renamed to the version and its date.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-30
+
 ### Added
 
 - Monetization provider settings fields can declare HTML attributes with

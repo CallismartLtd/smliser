@@ -2,7 +2,7 @@
 
 **Settings → General** covers how the repository is named and presented, how dates are shown, where notifications go, license defaults, and limits.
 
-![Admin dashboard: the settings page with general options](../../screenshots/admin-13-settings.png)
+![Admin dashboard: the settings page with general options](../assets/screenshots/admin-13-settings.png)
 
 Settings are grouped into sections. Each field below shows its label, what it means, and its default.
 

@@ -28,7 +28,7 @@ The application is created with status **active**. Its version is read from the 
 
 > You can also register applications from the **Admin dashboard → Repository**, and manage versions, assets, and artifacts there. The client dashboard is for the application's owner.
 
-![Client dashboard: an application's page with details, assets, and artifacts](../../screenshots/client-03-app-view.png)
+![Client dashboard: an application's page with details, assets, and artifacts](../assets/screenshots/client-03-app-view.png)
 
 ### What you get
 
@@ -69,7 +69,7 @@ To sell the application, you need at least one **pricing tier**:
 
 A free tier has no price and needs no provider. The checkout page offers **Get it free**: the buyer signs in with a verified email address and the license is issued at once. Each account gets one license per free tier, so a free tier with a short term is a **trial** that cannot be claimed again.
 
-![Admin dashboard: the application view with monetization and assets](../../screenshots/admin-05-app-view.png)
+![Admin dashboard: the application view with monetization and assets](../assets/screenshots/admin-05-app-view.png)
 
 ## Step 3: Create your first license
 

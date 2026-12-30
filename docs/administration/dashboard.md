@@ -6,7 +6,7 @@ The admin dashboard is the system administrator's home base. It shows an overvie
 
 Sign in as a user with a platform role and open your admin URL prefix (default: `https://your-domain/smliser-admin`). The dashboard is for platform roles only; organizations never honour `admin.*` capabilities.
 
-![Admin dashboard: the main dashboard view](../../screenshots/admin-01-dashboard.png)
+![Admin dashboard: the main dashboard view](../assets/screenshots/admin-01-dashboard.png)
 
 ## What the dashboard shows
 

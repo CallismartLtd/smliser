@@ -6,7 +6,7 @@
 
 Each license shows its key, service ID, app, status, activation count, and expiry. You can filter by status, application, or search term.
 
-![Client dashboard: the My licenses list with keys, service IDs, and statuses](../../screenshots/client-05-my-licenses.png)
+![Client dashboard: the My licenses list with keys, service IDs, and statuses](../assets/screenshots/client-05-my-licenses.png)
 
 Click a license to see its details:
 

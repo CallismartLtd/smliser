@@ -86,10 +86,10 @@ A full browser install and end-to-end flow could not be completed in this enviro
 
 ### Screenshots
 
-- Existing `screenshots/` directory contains 33 genuine application screenshots (admin, client-dashboard, public frontend).
+- Existing `screenshots/` directory contains 31 genuine application screenshots (admin, client-dashboard, public frontend); these now live under `docs/assets/screenshots/` so MkDocs publishes them with the site.
 - Created a screenshot inventory at `docs/reference/screenshots.md` mapping each screenshot to its interface, workflow, and documentation page.
 - 7 screenshots are now referenced in the documentation (admin dashboard, app list, app view, settings, my licenses, client apps) with descriptive alt text, captions, and correct relative paths.
-- No screenshots were fabricated; all are genuine captures from `screenshots/`.
+- No screenshots were fabricated; all are genuine captures from the original `screenshots/` directory.
 
 ---
 
@@ -139,7 +139,7 @@ A full browser install and end-to-end flow could not be completed in this enviro
 
 ### Honest limitations
 - A full browser-based install was not performed (requires a database and web server not available in this environment). Installation steps were verified via `installer check`, `installer token`, `installer help`, and source tracing.
-- No new screenshots were captured from a running instance; all referenced screenshots are pre-existing genuine captures from `screenshots/`.
+- No new screenshots were captured from a running instance; all referenced screenshots are pre-existing genuine captures from the original `screenshots/` directory.
 - cURL/PHP API examples were validated against the route definitions but not executed against a live server.
 - The remaining test warning is pre-existing and unrelated to documentation.
 

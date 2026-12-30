@@ -1,6 +1,6 @@
 # Screenshot inventory
 
-This inventory lists the genuine application screenshots available in `screenshots/` and where each is used in the documentation.
+This inventory lists the genuine application screenshots available in `docs/assets/screenshots/` and where each is used in the documentation.
 
 | Screenshot | Interface | Workflow / feature | Used in |
 |---|---|---|---|
@@ -45,4 +45,4 @@ This inventory lists the genuine application screenshots available in `screensho
 
 ## Screenshot locations
 
-Screenshots live in `screenshots/` at the repository root. From a document in `docs/<section>/`, reference them as `../../screenshots/<file>.png`.
+Screenshots live in `docs/assets/screenshots/`. From a document in `docs/<section>/`, reference them as `../assets/screenshots/<file>.png`.

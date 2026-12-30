@@ -6,7 +6,7 @@ WordPress plugins and themes are just two of the supported **application types**
 
 It issues and manages license keys, serves private updates and downloads, sells licenses through built-in or external payment providers, and provides a client dashboard where your customers manage their licenses, activations, and downloads.
 
-![Smart License Server home page](../assets/images/smart-license-server.png)
+![Smart License Server home page](assets/images/smart-license-server.png)
 
 ## Who the documentation is for
 

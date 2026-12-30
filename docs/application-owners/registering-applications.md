@@ -26,7 +26,7 @@ Prepare a demonstration package — a `.zip` file containing your software. Word
 
 The application is created with status **active**. Its version is read from the package. You receive a **slug** (a URL-friendly identifier derived from the name) and a **public URL** on your repository, for example `https://your-domain/repository/software/my-demo-app`.
 
-![Client dashboard: the list of the owner's applications](../../screenshots/client-02-apps.png)
+![Client dashboard: the list of the owner's applications](../assets/screenshots/client-02-apps.png)
 
 ### From the admin dashboard
 

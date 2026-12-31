@@ -54,6 +54,17 @@ define( 'SMLISER_RUNTIME_DIR', rtrim( $smliser_runtime->runtime_dir, '/' ) . '/'
 define( 'SMLISER_STORAGE_DIR', rtrim( $smliser_runtime->storage_dir,  '/' ) . '/' );
 
 /**
+ * Absolute path to the control directory at the application root.
+ *
+ * Holds durable state for offline operations that may replace storage/ or the
+ * whole application root (for example a full backup restore). Updates and
+ * restores must leave it in place.
+ *
+ * @var string
+ */
+define( 'SMLISER_CONTROL_DIR', rtrim( $smliser_runtime->app_root, '/' ) . '/.smliser/' );
+
+/**
  * Absolute path to the Smart License Server repository root directory.
  *
  * This is the base directory where all hosted application files are stored.

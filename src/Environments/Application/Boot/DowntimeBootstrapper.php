@@ -18,6 +18,7 @@ use SmartLicenseServer\Environments\Application\Installation\InstallerSession;
 use SmartLicenseServer\Environments\Application\Installation\SetupToken;
 use SmartLicenseServer\Environments\Application\Installation\WebInstaller;
 use SmartLicenseServer\Environments\Application\Kernel\ExecutionHandlerInterface;
+use SmartLicenseServer\Environments\Application\Maintenance\MaintenanceHandlers;
 use SmartLicenseServer\Environments\Application\Web\DowntimeExecutionHandler;
 use SmartLicenseServer\FileSystem\FileSystem;
 
@@ -75,9 +76,11 @@ final class DowntimeBootstrapper implements BootstrapperInterface {
 		} else {
 			$container->singleton(
 				ExecutionHandlerInterface::class,
-				fn () : DowntimeExecutionHandler => new DowntimeExecutionHandler(
+				fn ( Container $c ) : DowntimeExecutionHandler => new DowntimeExecutionHandler(
 					$resolver->message(),
-					$resolver->retry_after()
+					$resolver->retry_after(),
+					$c->get( MaintenanceHandlers::class ),
+					$c->get( Request::class )
 				)
 			);
 		}

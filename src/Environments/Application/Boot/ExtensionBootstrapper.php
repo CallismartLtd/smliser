@@ -43,9 +43,12 @@ use SmartLicenseServer\SettingsAPI\Settings;
  * extensions boot after the core routes, registries and theme services
  * exist.
  *
- * Eligible only in BootMode::Normal: not while the app is being installed,
- * and not during maintenance or an upgrade (the CLI included), when an
- * extension could run against a schema that is mid-upgrade.
+ * Eligible in BootMode::Normal, and in BootMode::Maintenance for the
+ * extensions whose manifest opts in with "maintenance": true (for example
+ * a backup and restore extension that must keep working while the site is
+ * quiet). Never eligible while the app is being installed. Extensions that
+ * did not opt in never load during maintenance, when the schema may be
+ * mid-upgrade.
  *
  * An extension that throws, or whose dependency failed, is left out for the
  * request and logged; the rest still load. Missing extensions are removed
@@ -91,7 +94,7 @@ final class ExtensionBootstrapper implements BootstrapperInterface {
 	 * {@inheritdoc}
 	 */
 	public function isEligible() : bool {
-		return BootMode::Normal === $this->resolver->resolve();
+		return in_array( $this->resolver->resolve(), [ BootMode::Normal, BootMode::Maintenance ], true );
 	}
 
 	/**
@@ -99,7 +102,9 @@ final class ExtensionBootstrapper implements BootstrapperInterface {
 	 */
 	public function register( Container $container ) : void {
 		$manager  = $container->get( ExtensionManager::class );
-		$resolved = $manager->resolve();
+		$resolved = BootMode::Maintenance === $this->resolver->resolve()
+			? $manager->resolve_for_maintenance()
+			: $manager->resolve();
 
 		foreach ( $resolved['skipped'] as $slug => $reason ) {
 			$this->failed[ $slug ] = true;

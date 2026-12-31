@@ -10,7 +10,9 @@ declare( strict_types = 1 );
 
 namespace SmartLicenseServer\Admin;
 
+use InvalidArgumentException;
 use SmartLicenseServer\Security\Context\Principal;
+use SmartLicenseServer\Security\Permission\Capability;
 
 /**
  * Who may use which part of the admin dashboard.
@@ -100,6 +102,117 @@ final class AdminAreas {
 	];
 
 	/**
+	 * Pages an extension registered a capability for, by menu key.
+	 *
+	 * @var array<string, string>
+	 */
+	private static array $extension_pages = [];
+
+	/**
+	 * Admin JSON action patterns an extension registered, and their capability.
+	 *
+	 * @var array<string, string>
+	 */
+	private static array $extension_actions = [];
+
+	/**
+	 * Register the capability of an extension's admin page.
+	 *
+	 * An extension page may instead name "capability" in its menu data; both
+	 * paths are checked here. A core page cannot be changed.
+	 *
+	 * @param string $page       Menu key.
+	 * @param string $capability A registered capability.
+	 * @return void
+	 * @throws InvalidArgumentException When the page key or capability is invalid.
+	 */
+	public static function register_page( string $page, string $capability ) : void {
+		$page = trim( $page, '/' );
+
+		if ( '' === $page || 1 !== preg_match( '/^[a-z0-9][a-z0-9_-]*$/i', $page ) || isset( self::PAGES[ $page ] ) || isset( self::ACTIONS[ $page ] ) ) {
+			throw new InvalidArgumentException( sprintf( 'The admin page "%s" cannot be registered.', $page ) );
+		}
+
+		self::assert_capability( $capability );
+
+		if ( isset( self::$extension_pages[ $page ] ) && self::$extension_pages[ $page ] !== $capability ) {
+			throw new InvalidArgumentException( sprintf( 'The admin page "%s" is already registered for another capability.', $page ) );
+		}
+
+		self::$extension_pages[ $page ] = $capability;
+	}
+
+	/**
+	 * Register an admin JSON action pattern and the capability it needs.
+	 *
+	 * The pattern is the path after "admin/json/", optionally with "*"
+	 * wildcards (fnmatch(), FNM_PATHNAME). A core action or pattern cannot be
+	 * overridden; the first matching registered pattern wins.
+	 *
+	 * @param string $pattern    Action pattern.
+	 * @param string $capability A registered capability.
+	 * @return void
+	 * @throws InvalidArgumentException When the pattern or capability is invalid.
+	 */
+	public static function register_action( string $pattern, string $capability ) : void {
+		$pattern = trim( $pattern, '/' );
+
+		if (
+			'' === $pattern
+			|| str_contains( $pattern, '..' )
+			|| 1 !== preg_match( '/^[a-z0-9][a-z0-9_\-\/]*(?:\*[a-z0-9_\-\/]*)*$/i', $pattern )
+		) {
+			throw new InvalidArgumentException( sprintf( 'The admin action pattern "%s" is invalid.', $pattern ) );
+		}
+
+		if ( str_contains( $pattern, '**' ) || self::overlaps_core( $pattern ) ) {
+			throw new InvalidArgumentException( sprintf( 'The admin action pattern "%s" is already defined by the app.', $pattern ) );
+		}
+
+		self::assert_capability( $capability );
+
+		foreach ( self::$extension_actions as $existing => $existing_capability ) {
+			if ( $existing === $pattern && $existing_capability === $capability ) {
+				// The same extension may register its patterns again (e.g. in tests).
+				return;
+			}
+
+			if ( self::patterns_overlap( $existing, $pattern ) ) {
+				throw new InvalidArgumentException( sprintf( 'The admin action pattern "%s" overlaps the registered pattern "%s".', $pattern, $existing ) );
+			}
+		}
+
+		self::$extension_actions[ $pattern ] = $capability;
+	}
+
+	/**
+	 * Register several admin JSON action patterns for one capability.
+	 *
+	 * @param string[] $patterns
+	 * @param string   $capability
+	 * @return void
+	 */
+	public static function register_actions( array $patterns, string $capability ) : void {
+		foreach ( $patterns as $pattern ) {
+			if ( ! is_string( $pattern ) ) {
+				throw new InvalidArgumentException( 'Admin action patterns must be strings.' );
+			}
+
+			self::register_action( $pattern, $capability );
+		}
+	}
+
+	/**
+	 * Remove every extension-registered page and action (tests).
+	 *
+	 * @return void
+	 */
+	public static function clear_registered() : void {
+		self::$extension_pages   = [];
+		self::$extension_actions = [];
+	}
+
+	/**
 	 * The capability an admin page needs; null when only the system administrator may open it.
 	 *
 	 * A page an extension registers may name one in its menu data
@@ -110,7 +223,9 @@ final class AdminAreas {
 	 * @return string|null
 	 */
 	public static function page_capability( string $page, ?string $declared = null ) : ?string {
-		return self::PAGES[ $page ] ?? ( '' === (string) $declared ? null : $declared );
+		$declared = '' === (string) $declared ? null : (string) $declared;
+
+		return self::PAGES[ $page ] ?? self::$extension_pages[ $page ] ?? $declared;
 	}
 
 	/**
@@ -127,12 +242,86 @@ final class AdminAreas {
 		}
 
 		foreach ( self::ACTIONS as $pattern => $capability ) {
-			if ( str_contains( $pattern, '*' ) && fnmatch( $pattern, $action, FNM_PATHNAME ) ) {
+			if ( self::matches_pattern( $pattern, $action ) ) {
+				return $capability;
+			}
+		}
+
+		if ( isset( self::$extension_actions[ $action ] ) ) {
+			return self::$extension_actions[ $action ];
+		}
+
+		foreach ( self::$extension_actions as $pattern => $capability ) {
+			if ( self::matches_pattern( $pattern, $action ) ) {
 				return $capability;
 			}
 		}
 
 		return null;
+	}
+
+	/**
+	 * Whether a pattern matches an action path.
+	 *
+	 * @param string $pattern
+	 * @param string $action
+	 * @return bool
+	 */
+	private static function matches_pattern( string $pattern, string $action ) : bool {
+		return str_contains( $pattern, '*' ) && fnmatch( $pattern, $action, FNM_PATHNAME );
+	}
+
+	/**
+	 * Whether a pattern overlaps any core action or pattern.
+	 *
+	 * @param string $pattern
+	 * @return bool
+	 */
+	private static function overlaps_core( string $pattern ) : bool {
+		foreach ( array_keys( self::ACTIONS ) as $core_pattern ) {
+			if ( self::patterns_overlap( $core_pattern, $pattern ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Whether two action patterns can match the same action path.
+	 *
+	 * Exact patterns are compared, and each wildcard pattern is tested
+	 * against the other (its wildcards as literal characters), which covers
+	 * an exact action covered by a wildcard and wildcard prefixes that
+	 * contain one another.
+	 *
+	 * @param string $first
+	 * @param string $second
+	 * @return bool
+	 */
+	private static function patterns_overlap( string $first, string $second ) : bool {
+		if ( $first === $second ) {
+			return true;
+		}
+
+		if ( self::matches_pattern( $first, $second ) || self::matches_pattern( $second, $first ) ) {
+			return true;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Assert that a capability is registered.
+	 *
+	 * @param string $capability
+	 * @return void
+	 * @throws InvalidArgumentException
+	 */
+	private static function assert_capability( string $capability ) : void {
+		if ( ! Capability::exists( $capability ) ) {
+			throw new InvalidArgumentException( sprintf( 'Unknown capability "%s".', $capability ) );
+		}
 	}
 
 	/**

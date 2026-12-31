@@ -45,7 +45,12 @@ use SmartLicenseServer\FileSystem\FileSystem;
  *     "depends":     [ "acme-core" ],           Optional; slugs of extensions that must
  *                                               be enabled, and load first.
  *     "description": "...",                     Optional.
- *     "author":      "..."                      Optional.
+ *     "author":      "...",                     Optional.
+ *     "maintenance": true                       Optional; load this extension
+ *                                               in Maintenance mode too (never
+ *                                               in Installation mode). Only for
+ *                                               maintenance-safe extensions,
+ *                                               such as backup and restore.
  *   }
  *
  * Backslashes are doubled in JSON ("Acme\\Invoices\\").
@@ -100,6 +105,7 @@ final class Extension implements Module {
 	 * @param string[]     $depends     Slugs of the extensions this one needs.
 	 * @param string       $description Description.
 	 * @param string       $author      Author.
+	 * @param bool         $maintenance Whether the extension opts in to loading in Maintenance mode.
 	 * @param string       $path        Absolute path of the extension folder, without a trailing slash.
 	 */
 	private function __construct(
@@ -113,6 +119,7 @@ final class Extension implements Module {
 		public readonly array $depends,
 		public readonly string $description,
 		public readonly string $author,
+		public readonly bool $maintenance,
 		public readonly string $path
 	) {}
 
@@ -153,6 +160,10 @@ final class Extension implements Module {
 			if ( isset( $manifest[ $key ] ) && ! is_string( $manifest[ $key ] ) ) {
 				throw new ExtensionException( sprintf( smliser__( 'The "%s" of the extension "%s" must be a string.' ), $key, $folder ) );
 			}
+		}
+
+		if ( isset( $manifest['maintenance'] ) && ! is_bool( $manifest['maintenance'] ) ) {
+			throw new ExtensionException( sprintf( smliser__( 'The "maintenance" of the extension "%s" must be true or false.' ), $folder ) );
 		}
 
 		$slug      = $manifest['slug'];
@@ -227,6 +238,7 @@ final class Extension implements Module {
 			depends: $depends,
 			description: $manifest['description'] ?? '',
 			author: $manifest['author'] ?? '',
+			maintenance: (bool) ( $manifest['maintenance'] ?? false ),
 			path: $path
 		);
 	}

@@ -7,6 +7,18 @@ released, that section is renamed to the version and its date.
 
 ## [Unreleased]
 
+### Added
+
+- Extensions can opt in to loading during Maintenance mode with
+  `"maintenance": true` in `extension.json`, so maintenance-safe extensions
+  such as backup and restore keep working while the site is undergoing
+  maintenance. Installation mode never loads extensions.
+- Extensions can register their own capabilities and map them to admin
+  dashboard pages and admin JSON actions. System administrators receive
+  every extension capability automatically, and other roles can be granted
+  them; admin pages and actions without a registered capability remain
+  restricted to system administrators.
+
 ## [1.1.0] - 2026-12-30
 
 ### Added

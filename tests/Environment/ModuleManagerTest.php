@@ -15,6 +15,7 @@ use SmartLicenseServer\Environments\Application\Boot\BootModeResolver;
 use SmartLicenseServer\Environments\Application\Boot\ExtensionBootstrapper;
 use SmartLicenseServer\Environments\Application\Boot\InstallationState;
 use SmartLicenseServer\Environments\Application\Boot\MaintenanceFlag;
+use SmartLicenseServer\Environments\Application\Extensions\ExtensionException;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionManager;
 use SmartLicenseServer\Environments\Application\Theming\ThemeException;
 use SmartLicenseServer\Environments\Application\Theming\ThemeManager;
@@ -30,6 +31,10 @@ final class ModuleManagerTest extends TestCase {
 	private FileSystem $fs;
 
 	protected function setUp() : void {
+		if ( ! defined( 'SMLISER_APP_NAME' ) ) {
+			define( 'SMLISER_APP_NAME', 'Smart License Server' );
+		}
+
 		$this->dir = sys_get_temp_dir() . '/smliser-modules-' . bin2hex( random_bytes( 4 ) );
 		mkdir( $this->dir . '/extensions', 0755, true );
 		mkdir( $this->dir . '/themes/default/templates', 0755, true );
@@ -124,6 +129,116 @@ final class ModuleManagerTest extends TestCase {
 		} finally {
 			$this->assertFileDoesNotExist( $this->dir . '/themes/theme.json' );
 		}
+	}
+
+	public function test_only_maintenance_extensions_opt_in_to_maintenance_mode() : void {
+		$this->extension( 'base', [ 'maintenance' => true ] );
+		$this->extension( 'addon', [ 'maintenance' => true, 'depends' => [ 'base' ] ] );
+		$this->extension( 'normal', [] );
+		$this->extension( 'needs-normal', [ 'maintenance' => true, 'depends' => [ 'normal' ] ] );
+		$this->write( $this->dir . '/extensions.json', '{"enabled":["normal","base","addon","needs-normal"]}' );
+
+		$manager = new ExtensionManager(
+			$this->fs,
+			$this->dir . '/extensions',
+			$this->dir . '/extensions.json',
+			'1.0.0'
+		);
+
+		$normal_resolved = $manager->resolve()['load'];
+
+		$this->assertSame( [ 'normal', 'base', 'addon', 'needs-normal' ], array_map( static fn ( $extension ) : string => $extension->slug, $normal_resolved ) );
+
+		$resolved = $manager->resolve_for_maintenance();
+
+		$this->assertSame( [ 'base', 'addon' ], array_map( static fn ( $extension ) : string => $extension->slug, $resolved['load'] ) );
+		$this->assertArrayHasKey( 'needs-normal', $resolved['skipped'] );
+		$this->assertStringContainsString( 'normal', $resolved['skipped']['needs-normal'] );
+	}
+
+	public function test_maintenance_must_be_a_boolean_in_the_manifest() : void {
+		$this->extension( 'bad-manifest', [ 'maintenance' => 'yes' ] );
+
+		$this->expectException( ExtensionException::class );
+		$this->expectExceptionMessage( 'must be true or false' );
+
+		( new ExtensionManager(
+			$this->fs,
+			$this->dir . '/extensions',
+			$this->dir . '/extensions.json',
+			'1.0.0'
+		) )->find( 'bad-manifest' );
+	}
+
+	public function test_a_maintenance_extension_registers_and_boots_in_maintenance_mode_only() : void {
+		$this->extension( 'safe', [
+			'maintenance' => true,
+			'body'        => '$GLOBALS[\'smliser_modules\'][] = \'safe:register\';',
+			'boot'        => '$GLOBALS[\'smliser_modules\'][] = \'safe:boot\';',
+		] );
+		$this->extension( 'unsafe', [
+			'body' => '$GLOBALS[\'smliser_modules\'][] = \'unsafe:register\';',
+			'boot' => '$GLOBALS[\'smliser_modules\'][] = \'unsafe:boot\';',
+		] );
+		$this->write( $this->dir . '/extensions.json', '{"enabled":["unsafe","safe"]}' );
+		$this->write( $this->dir . '/state.json', '{"installed_at":"2026-01-01T00:00:00+00:00"}' );
+		$this->write( $this->dir . '/maintenance.json', '{"reason":"maintenance"}' );
+
+		$GLOBALS['smliser_modules'] = [];
+
+		$manager = new ExtensionManager(
+			$this->fs,
+			$this->dir . '/extensions',
+			$this->dir . '/extensions.json',
+			'1.0.0'
+		);
+		$container = new Container();
+		$container->set( ExtensionManager::class, $manager );
+		$resolver     = new BootModeResolver(
+			new InstallationState( $this->fs, $this->dir . '/state.json' ),
+			new MaintenanceFlag( $this->fs, $this->dir . '/maintenance.json' )
+		);
+		$bootstrapper = new ExtensionBootstrapper( $resolver, $this->settings( 'production' ) );
+
+		$this->assertTrue( $bootstrapper->isEligible() );
+		$bootstrapper->register( $container );
+		$bootstrapper->boot( $container );
+
+		$this->assertSame( [ 'safe:register', 'safe:boot' ], $GLOBALS['smliser_modules'] );
+		unset( $GLOBALS['smliser_modules'] );
+	}
+
+	/**
+	 * Write an extension folder; returns its namespace prefix.
+	 *
+	 * @param string               $slug
+	 * @param array<string, mixed> $options
+	 * @return string
+	 */
+	private function extension( string $slug, array $options = [] ) : string {
+		$namespace = 'ModuleManagerTest\\' . str_replace( '-', '', ucwords( $slug, '-' ) ) . '\\';
+		$manifest  = array_filter( [
+			'slug'        => $slug,
+			'name'        => ucfirst( $slug ),
+			'version'     => '1.0.0',
+			'entry'       => $namespace . 'Entry',
+			'namespace'   => $namespace,
+			'depends'     => $options['depends'] ?? null,
+			'maintenance' => $options['maintenance'] ?? null,
+		], static fn ( $value ) : bool => null !== $value );
+
+		$this->write( $this->dir . '/extensions/' . $slug . '/extension.json', (string) json_encode( $manifest ) );
+		$this->write(
+			$this->dir . '/extensions/' . $slug . '/src/Entry.php',
+			"<?php\nnamespace " . rtrim( $namespace, '\\' ) . ";\n"
+			. "use SmartLicenseServer\\Core\\Container\\Container;\n"
+			. "final class Entry implements \\SmartLicenseServer\\Environments\\Application\\Extensions\\ExtensionInterface {\n"
+			. "\tpublic function register( Container \$container ) : void { " . ( $options['body'] ?? '' ) . " }\n"
+			. "\tpublic function boot( Container \$container ) : void { " . ( $options['boot'] ?? '' ) . " }\n"
+			. "}\n"
+		);
+
+		return $namespace;
 	}
 
 	private function settings( string $mode ) : Settings {

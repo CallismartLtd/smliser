@@ -120,7 +120,7 @@ final class Extension implements ExtensionInterface {
 
 On every request while the extension is enabled, `register()` runs for every enabled extension first, then `boot()`, in dependency order. The container builds the entry class, so its constructor may take core services.
 
-Extensions load only in normal operation: not while the app is installing, upgrading or in maintenance. An extension that throws is skipped for that request and logged; the others still load.
+Extensions load only in normal operation: never while the app is installing or upgrading. An extension that must also run while the site is in maintenance (for example a backup and restore extension) adds `"maintenance": true` to its manifest; it then loads in Maintenance mode too. Its dependencies must opt in as well, or it is skipped. An extension that throws is skipped for that request and logged; the others still load.
 
 ## Lifecycle hooks
 
@@ -215,13 +215,36 @@ All from `boot()`.
 | An email provider | `EmailProvidersRegistry::instance()->add( AcmeMail::class )` (`src/Email/`). |
 | A cache adapter | `CacheAdapterRegistry::instance()->add( AcmeCache::class )` (`src/Cache/`). |
 | A console command | `CommandRegistry::instance()->add( AcmeCommand::class )` (`src/Console/`). |
-| An admin page | `$container->get( AdminDashboardRegistry::class )->register()` / `add_submenu()`; gate it with a capability. |
+| An admin page | `$container->get( AdminDashboardRegistry::class )->register()` / `add_submenu()`; register its capability with `AdminAreas::register_page()` (see [Permissions](#permissions)). |
 | A client dashboard page | `$container->get( ClientDashboardRegistry::class )->register()` / `add_submenu()`, with a `visibility` callback. |
 | Content in a declared page slot | `$container->get( SlotManager::class )->add()` with a `SlotContentInterface` object; see [Page slots](../slots.md). |
 | Your own events | Extend `Events\AbstractEvent`, dispatch with `smliser_dispatch_event()` (or `_async()` for the job queue). |
 | Background work | A job class run by the `callismart/background` queue. |
 
 In the registries built on `AbstractRegistry` (monetization and email providers, cache adapters, app types) core entries win: an extension can add but never replace a core one.
+
+## Permissions
+
+An extension that adds an admin page or admin JSON action needs a capability of its own, registered in `boot()` (or `register()`) before it is used:
+
+```php
+use SmartLicenseServer\Admin\AdminAreas;
+use SmartLicenseServer\Security\Permission\Capability;
+
+Capability::register( 'backups', 'backups.manage', smliser__( 'Create and restore backups.' ) );
+AdminAreas::register_page( 'backups', 'backups.manage' );
+AdminAreas::register_actions( [ 'backups-*', 'backup-*' ], 'backups.manage' );
+```
+
+- `Capability::register( $domain, $capability, $description )` adds the capability to the app's list. The name must start with `$domain . '.'`, use lowercase letters, digits and underscores, and not redefine a built-in capability. `system_admin` receives every registered capability automatically; other roles can be granted it like any other capability.
+- `AdminAreas::register_page( $page, $capability )` maps an admin menu key (the key passed to `AdminDashboardRegistry`) to its capability. A core page cannot be changed.
+- `AdminAreas::register_action( $pattern, $capability )` / `register_actions( $patterns, $capability )` map admin JSON action paths (the part after `admin/json/`, with `*` wildcards, `fnmatch()`, `FNM_PATHNAME`) to the capability. A core action/pattern or an overlapping registered pattern is refused; the first matching registered pattern is used.
+
+Anything not registered stays the system administrator's alone, and the permission is checked on every page and every admin JSON request.
+
+## Maintenance
+
+An extension with `"maintenance": true` loads while the site is in Maintenance mode, including the console and cron requests, so an administrator can use it when normal pages are unavailable. Keep it maintenance-safe: only opt in extensions that must work while other extensions and normal routing are unavailable, and expect core tables to be up to date only after an upgrade finishes. Extensions are never loaded in Installation mode.
 
 ## Page slots
 

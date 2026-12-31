@@ -4,7 +4,7 @@
  *
  * Archives everything under SMLISER_ROOT except the backup work directory
  * (.smliser-backups/), the control directory (.smliser/), and any archives
- * stored inside root. Uses a simple tar-compatible format with gzip.
+ * stored inside root.
  *
  * @package Callismart\BackupRestore
  */
@@ -21,8 +21,8 @@ use SmartLicenseServer\FileSystem\FileSystem;
  * Everything under SMLISER_ROOT is included except:
  *   - .smliser/         control directory (durable operation state)
  *   - .smliser-backups/ backup work directory
- *   - *.zip/*.gz/*.tar  archives stored inside root (self-exclusion)
  *   - .git/             version control
+ *   - *.zip *.tar *.gz  archives stored inside root (self-exclusion)
  *
  * Restore extracts into a staging directory then swaps into place under
  * maintenance, with rollback on failure.
@@ -68,9 +68,9 @@ final class Archive {
 	private string $workDir;
 
 	public function __construct( FileSystem $fs, string $root, string $controlDir ) {
-		$this->fs    = $fs;
-		$this->root  = rtrim( $root, '/\\' );
-		$this->workDir = rtrim( $root, '/\\' ) . '/.smliser-backups';
+		$this->fs     = $fs;
+		$this->root   = rtrim( $root, '/\\' );
+		$this->workDir = $this->root . '/.smliser-backups';
 	}
 
 	/**
@@ -90,17 +90,23 @@ final class Archive {
 
 		$excluded = [];
 		$fileCount = 0;
-		$phar = new \PharData( $target, \FilesystemIterator::SKIP_DOTS | \FilesystemIterator::UNIX_PATHS );
+		$tarPath = $target . '.tar';
 
-		// Start tar with gzip compression.
+		$phar = new \PharData( $tarPath, \FilesystemIterator::SKIP_DOTS | \FilesystemIterator::UNIX_PATHS );
 		$phar->startBuffering();
-		$phar->compress( \Phar::GZ );
 
 		$this->addDirectory( $this->root, '', $phar, $excluded, $fileCount, array_merge( self::EXCLUDE_DIRS, $extraExclude ) );
 
 		$phar->stopBuffering();
 
-		$size = $this->fs->filesize( $target ) ?? 0;
+		// Compress to .gz (renames $tarPath to $target).
+		$phar->compress( \Phar::GZ, '.gz' );
+
+		$size = 0;
+		$stat = $this->fs->stat( $target );
+		if ( false !== $stat ) {
+			$size = $stat['size'];
+		}
 
 		return [
 			'file_count' => $fileCount,
@@ -126,7 +132,7 @@ final class Archive {
 		$phar = new \PharData( $archive );
 		$phar->extractTo( $dest, null, true );
 
-		return [ 'file_count' => 0 ]; // PharData doesn't report count directly
+		return [ 'file_count' => 0 ];
 	}
 
 	/**
@@ -182,7 +188,8 @@ final class Archive {
 			}
 
 			$absPath = $entry['path'];
-			$relPath = '' === $rootRelative ? $entry['path'] : $rootRelative . '/' . $entry['path'];
+			$name    = basename( $absPath );
+			$relPath = '' === $rootRelative ? $name : $rootRelative . '/' . $name;
 
 			if ( $this->isExcluded( $relPath, $extraExclude ) ) {
 				$excluded[] = $relPath;
@@ -190,7 +197,6 @@ final class Archive {
 			}
 
 			if ( $entry['is_dir'] ) {
-				// Add directory entry.
 				$phar->addEmptyDir( $relPath . '/' );
 				$this->addDirectory( $absPath, $relPath, $phar, $excluded, $fileCount, $extraExclude );
 			} elseif ( $entry['is_file'] ) {

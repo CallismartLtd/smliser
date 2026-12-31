@@ -43,7 +43,7 @@ final class RestoreStatusHandler implements MaintenanceRequestHandlerInterface {
 		// Authenticate via token query parameter.
 		$token = $request->query( 'token', '' );
 		if ( ! $this->validateToken( $token ) ) {
-			return new Response( 403, [ 'Content-Type' => 'application/json' ], smliser_safe_json_encode( [
+			return new Response( 403, [ 'Content-Type' => 'application/json' ], $this->json( [
 				'success' => false,
 				'error'   => smliser__( 'Invalid or missing restore token.' ),
 			] ) );
@@ -51,7 +51,7 @@ final class RestoreStatusHandler implements MaintenanceRequestHandlerInterface {
 
 		$operationId = $request->query( 'id', '' );
 		if ( '' === $operationId ) {
-			return new Response( 400, [ 'Content-Type' => 'application/json' ], smliser_safe_json_encode( [
+			return new Response( 400, [ 'Content-Type' => 'application/json' ], $this->json( [
 				'success' => false,
 				'error'   => smliser__( 'Restore id is required.' ),
 			] ) );
@@ -59,7 +59,7 @@ final class RestoreStatusHandler implements MaintenanceRequestHandlerInterface {
 
 		$status = $this->readStatus( $operationId );
 
-		return new Response( 200, [ 'Content-Type' => 'application/json' ], smliser_safe_json_encode( $status ) );
+		return new Response( 200, [ 'Content-Type' => 'application/json' ], $this->json( $status ) );
 	}
 
 	/**
@@ -129,5 +129,16 @@ final class RestoreStatusHandler implements MaintenanceRequestHandlerInterface {
 			'message' => $data['message'] ?? '',
 			'updated' => $data['updated_at'] ?? null,
 		];
+	}
+
+	/**
+	 * Safely encode data to JSON, falling back to '{}' on failure.
+	 *
+	 * @param array $data
+	 * @return string
+	 */
+	private function json( array $data ) : string {
+		$json = smliser_safe_json_encode( $data );
+		return false === $json ? '{}' : $json;
 	}
 }

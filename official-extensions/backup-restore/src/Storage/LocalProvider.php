@@ -77,9 +77,9 @@ final class LocalProvider implements StorageProviderInterface {
 	public function configFields() : array {
 		return [
 			'path' => [
-				'label'   => smliser__( 'Backup directory' ),
-				'type'    => 'text',
-				'required' => true,
+				'label'     => smliser__( 'Backup directory' ),
+				'type'      => 'text',
+				'required'  => true,
 			],
 		];
 	}
@@ -107,12 +107,13 @@ final class LocalProvider implements StorageProviderInterface {
 				continue;
 			}
 
-			$path = '' === $prefix ? $entry['path'] : $prefix . '/' . $entry['path'];
+			$name = basename( $entry['path'] );
+			$relPath = '' === $prefix ? $name : $prefix . '/' . $name;
 
 			if ( $entry['is_dir'] ) {
-				$this->listDir( $entry['path'], $path, $files );
+				$this->listDir( $entry['path'], $relPath, $files );
 			} elseif ( $entry['is_file'] ) {
-				$files[] = $path;
+				$files[] = $relPath;
 			}
 		}
 	}

@@ -11,6 +11,7 @@ namespace Callismart\BackupRestore\Admin;
 
 use SmartLicenseServer\Admin\Contracts\AdminPageInterface;
 use SmartLicenseServer\Core\Request;
+use SmartLicenseServer\Templates\TemplateLocator;
 
 /**
  * Admin page for backups and restores.
@@ -19,6 +20,10 @@ use SmartLicenseServer\Core\Request;
  * restore, verify backups and configure storage.
  */
 final class BackupPage implements AdminPageInterface {
+
+	public function __construct(
+		private TemplateLocator $locator
+	) {}
 
 	public function index_page_handler() : callable {
 		return [ $this, 'render' ];

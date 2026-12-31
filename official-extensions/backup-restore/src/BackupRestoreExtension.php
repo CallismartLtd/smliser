@@ -9,10 +9,12 @@ declare( strict_types = 1 );
 
 namespace Callismart\BackupRestore;
 
+use Callismart\DBPrism\Database;
 use SmartLicenseServer\Admin\AdminAreas;
 use SmartLicenseServer\Admin\AdminDashboardRegistry;
 use SmartLicenseServer\Core\Container\Container;
 use SmartLicenseServer\Core\Router;
+use SmartLicenseServer\Environments\Application\Boot\OperationState;
 use SmartLicenseServer\Environments\Application\Extensions\ExtensionInterface;
 use SmartLicenseServer\Environments\Application\Maintenance\MaintenanceHandlers;
 use SmartLicenseServer\Environments\Application\Middlewares\AdminAccessMiddleware;
@@ -47,7 +49,16 @@ final class BackupRestoreExtension implements ExtensionInterface {
 
 		AdminAreas::register_page( self::PAGE, self::CAPABILITY );
 		AdminAreas::register_actions(
-			[ 'backups/create', 'backups/list', 'backups/download', 'backups/restore', 'backups/verify', 'backups/storage', 'backups/schedule', 'backups/delete' ],
+			[
+				'backups/create',
+				'backups/list',
+				'backups/download',
+				'backups/restore',
+				'backups/verify',
+				'backups/storage',
+				'backups/schedule',
+				'backups/delete',
+			],
 			self::CAPABILITY
 		);
 
@@ -72,18 +83,17 @@ final class BackupRestoreExtension implements ExtensionInterface {
 			fn () : StorageRegistry => new StorageRegistry( $settings, $fs, $root )
 		);
 
-		// DatabaseBackup only when a real Database is bound (not during
-		// maintenance/Installation when DataStore is not set up).
-		$hasDatabase = $container->has( \Callismart\DBPrism\Database::class );
+		// BackupManager: wire database-dependent components when available.
+		$hasDatabase = $container->has( Database::class );
 
 		$container->singleton(
 			BackupManager::class,
 			function ( Container $c ) use ( $fs, $settings, $root, $control, $storage, $hasDatabase ) : BackupManager {
 				$bm = new BackupManager( $fs, $settings, $root, $control, $storage );
 
-				if ( $hasDatabase && $c->has( \Callismart\DBPrism\Database::class ) ) {
+				if ( $hasDatabase && $c->has( Database::class ) ) {
 					$dbPrefix = $settings->get( 'db_table_prefix', '' );
-					$dbBackup = new DatabaseBackup( $fs, $c->get( \Callismart\DBPrism\Database::class ), $dbPrefix );
+					$dbBackup = new DatabaseBackup( $fs, $c->get( Database::class ), $dbPrefix );
 					$bm->setDatabaseBackup( $dbBackup );
 				}
 
@@ -91,13 +101,15 @@ final class BackupRestoreExtension implements ExtensionInterface {
 				$bm->setEncryption( $c->get( Encryption::class ) );
 				$bm->setStorageRegistry( $c->get( StorageRegistry::class ) );
 
-				if ( $c->has( \SmartLicenseServer\Environments\Application\Boot\OperationState::class ) ) {
-					$bm->setOperationState( $c->get( \SmartLicenseServer\Environments\Application\Boot\OperationState::class ) );
+				if ( $c->has( OperationState::class ) ) {
+					$bm->setOperationState( $c->get( OperationState::class ) );
 				}
 
 				return $bm;
 			}
 		);
+
+		// Register the local storage provider (already registered by StorageRegistry constructor).
 	}
 
 	public function boot( Container $container ) : void {
@@ -124,17 +136,23 @@ final class BackupRestoreExtension implements ExtensionInterface {
 		$this->registerSchedules( $container );
 	}
 
+	/**
+	 * Register the admin menu page.
+	 */
 	private function registerAdminPage( Container $container ) : void {
 		$admin = $container->get( AdminDashboardRegistry::class );
 		$admin->register( self::PAGE, [
 			'title'      => smliser__( 'Backups' ),
 			'slug'       => self::PAGE,
-			'handler'    => new BackupPage(),
+			'handler'    => new BackupPage( $container->get( \SmartLicenseServer\Templates\TemplateLocator::class ) ),
 			'icon'       => 'ti ti-hard-drive',
 			'visibility' => static fn() : bool => null !== $container->get( Guard::class )->get_principal(),
 		], 100 );
 	}
 
+	/**
+	 * Register JSON API routes under admin/json/backups-*.
+	 */
 	private function registerRoutes( Container $container ) : void {
 		$router = $container->get( Router::class );
 
@@ -158,6 +176,9 @@ final class BackupRestoreExtension implements ExtensionInterface {
 		}
 	}
 
+	/**
+	 * Register scheduled backup tasks.
+	 */
 	private function registerSchedules( Container $container ) : void {
 		$registry = $container->get( \Callismart\Background\Schedule\ScheduleRegistry::class );
 

@@ -10,9 +10,11 @@ declare( strict_types = 1 );
 namespace Callismart\BackupRestore\Console;
 
 use Callismart\BackupRestore\BackupManager;
-use SmartLicenseServer\Console\AbstractCommand;
-use SmartLicenseServer\Console\Contracts\CommandInterface;
-use SmartLicenseServer\Core\Container\Container;
+use SmartLicenseServer\Console\Commands\AbstractCommand;
+use SmartLicenseServer\Console\CommandInput;
+use SmartLicenseServer\Console\Contracts\InputInterface;
+use SmartLicenseServer\Console\Contracts\OutputInterface;
+use SmartLicenseServer\Console\ScriptName;
 
 /**
  * CLI commands: backup create/list/restore/verify.
@@ -20,11 +22,18 @@ use SmartLicenseServer\Core\Container\Container;
  * Runs in a fresh process, so it can be used to finish a restore after the
  * file swap under maintenance mode.
  */
-final class BackupCommand implements CommandInterface {
+final class BackupCommand extends AbstractCommand {
 
-	public function __construct( private BackupManager $backupManager ) {}
+	public function __construct(
+		private BackupManager $backupManager,
+		InputInterface $io,
+		OutputInterface $output,
+		ScriptName $script_name
+	) {
+		parent::__construct( $io, $output, $script_name );
+	}
 
-	public function name() : string {
+	public static function name() : string {
 		return 'backups';
 	}
 
@@ -55,120 +64,120 @@ Examples:
 HELP;
 	}
 
-	public function run( array $argv, Container $container ) : int {
-		$command = $argv[0] ?? '';
-
-		switch ( $command ) {
-			case 'create':
-				return $this->cmdCreate( $argv );
-			case 'list':
-				return $this->cmdList();
-			case 'verify':
-				return $this->cmdVerify( $argv );
-			case 'restore':
-				return $this->cmdRestore( $argv );
-			case 'storage':
-				return $this->cmdStorage( $argv );
-			default:
-				echo $this->help() . "\n";
-				return 1;
-		}
+	public function synopsis() : string {
+		return 'smliser backups <subcommand> [options]';
 	}
 
-	private function cmdCreate( array $argv ) : int {
-		$type     = $argv[1] ?? 'full';
-		$dest     = $argv[2] ?? '';
-		$encrypt  = in_array( '--encrypt', $argv, true );
-		$passphrase = null;
+	public function definition() : array {
+		return [];
+	}
 
-		foreach ( $argv as $arg ) {
-			if ( str_starts_with( $arg, '--passphrase=' ) ) {
-				$passphrase = substr( $arg, strlen( '--passphrase=' ) );
-			}
-		}
+	public function get_subcommands() : array {
+		return [
+			'create'   => [ $this, 'handle_create' ],
+			'list'     => [ $this, 'handle_list' ],
+			'verify'   => [ $this, 'handle_verify' ],
+			'restore'  => [ $this, 'handle_restore' ],
+			'storage'  => [ $this, 'handle_storage' ],
+			'help'     => [ $this, 'handle_help' ],
+		];
+	}
+
+	public function run( CommandInput $input ) : int {
+		return $this->handle_help( $input );
+	}
+
+	private function handle_create( CommandInput $input ) : int {
+		$type      = (string) $input->get_argument( 0, 'full' );
+		$dest      = (string) $input->get_argument( 1, '' );
+		$encrypt   = true === $input->get_option( 'encrypt' );
+		$passphrase = $input->get_option( 'passphrase', null );
 
 		if ( '' === $dest ) {
-			echo smliser__( 'Destination is required.' ) . "\n";
+			$this->output->error( smliser__( 'Destination is required.' ) );
 			return 1;
 		}
 
 		try {
 			$result = $this->backupManager->createBackup( $type, $dest, $encrypt, $passphrase );
-			echo smliser__( 'Backup created: %s', $result['file'] ) . "\n";
+			$this->output->info( smliser__( 'Backup created: %s', $result['file'] ) );
 			return 0;
 		} catch ( \Throwable $e ) {
-			echo smliser__( 'Backup failed: %s', $e->getMessage() ) . "\n";
+			$this->output->error( smliser__( 'Backup failed: %s', $e->getMessage() ) );
 			return 1;
 		}
 	}
 
-	private function cmdList() : int {
+	private function handle_list( CommandInput $input ) : int {
 		$backups = $this->backupManager->listBackups();
 		foreach ( $backups as $providerId => $info ) {
-			echo $info['provider'] . ":\n";
+			$this->output->writeln( $info['provider'] . ':' );
 			foreach ( $info['files'] as $file ) {
-				echo "  " . $file . "\n";
+				$this->output->writeln( '  ' . $file );
 			}
 			if ( isset( $info['error'] ) ) {
-				echo "  Error: " . $info['error'] . "\n";
+				$this->output->error( '  ' . smliser__( 'Error: %s', $info['error'] ) );
 			}
 		}
 		return 0;
 	}
 
-	private function cmdVerify( array $argv ) : int {
-		$source = $argv[1] ?? '';
+	private function handle_verify( CommandInput $input ) : int {
+		$source = (string) $input->get_argument( 0, '' );
 		if ( '' === $source ) {
-			echo smliser__( 'Source is required.' ) . "\n";
+			$this->output->error( smliser__( 'Source is required.' ) );
 			return 1;
 		}
 
 		try {
 			$result = $this->backupManager->verifyBackup( $source );
-			echo $result['valid'] ? smliser__( 'Backup is valid.' ) : smliser__( 'Backup is invalid.' );
-			echo "\n";
+			$this->output->info( $result['valid'] ? smliser__( 'Backup is valid.' ) : smliser__( 'Backup is invalid.' ) );
 			return $result['valid'] ? 0 : 1;
 		} catch ( \Throwable $e ) {
-			echo smliser__( 'Verification failed: %s', $e->getMessage() ) . "\n";
+			$this->output->error( smliser__( 'Verification failed: %s', $e->getMessage() ) );
 			return 1;
 		}
 	}
 
-	private function cmdRestore( array $argv ) : int {
-		$source = $argv[1] ?? '';
-		$type   = $argv[2] ?? 'full';
+	private function handle_restore( CommandInput $input ) : int {
+		$source = (string) $input->get_argument( 0, '' );
+		$type   = (string) $input->get_argument( 1, 'full' );
 
 		if ( '' === $source ) {
-			echo smliser__( 'Source is required.' ) . "\n";
+			$this->output->error( smliser__( 'Source is required.' ) );
 			return 1;
 		}
 
 		try {
 			$result = $this->backupManager->restoreBackup( $source, $type );
-			echo smliser__( 'Restore staged: %s (stage: %s)', $result['id'], $result['stage'] ) . "\n";
+			$this->output->info( smliser__( 'Restore staged: %s (stage: %s)', $result['id'], $result['stage'] ) );
 			return 0;
 		} catch ( \Throwable $e ) {
-			echo smliser__( 'Restore failed: %s', $e->getMessage() ) . "\n";
+			$this->output->error( smliser__( 'Restore failed: %s', $e->getMessage() ) );
 			return 1;
 		}
 	}
 
-	private function cmdStorage( array $argv ) : int {
-		$action = $argv[1] ?? '';
-		$provider = $argv[2] ?? '';
+	private function handle_storage( CommandInput $input ) : int {
+		$action  = (string) $input->get_argument( 0, '' );
+		$provider = (string) $input->get_argument( 1, '' );
 
 		if ( 'test' !== $action ) {
-			echo smliser__( 'Unknown storage action.' ) . "\n";
+			$this->output->error( smliser__( 'Unknown storage action.' ) );
 			return 1;
 		}
 
 		try {
 			$result = $this->backupManager->testStorage( $provider );
-			echo $result['ok'] ? smliser__( 'Connection OK.' ) : smliser__( 'Connection failed: %s', $result['message'] ?? '' );
-			echo "\n";
-			return $result['ok'] ? 0 : 1;
+			if ( $result['ok'] ) {
+				$this->output->success( smliser__( 'Connection OK.' ) );
+				return 0;
+			}
+
+			$this->output->error( smliser__( 'Connection failed: %s', $result['message'] ?? '' ) );
+			return 1;
 		} catch ( \Throwable $e ) {
-			echo smliser__( 'Test failed: %s', $e->getMessage() ) . "\n";
+			$this->output->error( smliser__( 'Test failed: %s', $e->getMessage() ) );
 			return 1;
 		}
 	}

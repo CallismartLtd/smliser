@@ -26,9 +26,9 @@ final class BackupActions {
 	public function __construct( private BackupManager $backupManager ) {}
 
 	public function handleCreate( Request $request ) : Response {
-		$type     = $request->post( 'type', 'full' );
-		$dest     = $request->post( 'destination', '' );
-		$encrypt  = (bool) $request->post( 'encrypt', false );
+		$type      = $request->post( 'type', 'full' );
+		$dest      = $request->post( 'destination', '' );
+		$encrypt   = (bool) $request->post( 'encrypt', false );
 		$passphrase = $request->post( 'passphrase', null );
 
 		if ( '' === $dest ) {
@@ -128,6 +128,11 @@ final class BackupActions {
 	 * @return Response
 	 */
 	private function json( array $data, int $status = 200 ) : Response {
-		return new Response( $status, [ 'Content-Type' => 'application/json; charset=utf-8' ], smliser_safe_json_encode( $data ) );
+		$json = smliser_safe_json_encode( $data );
+		if ( false === $json ) {
+			$json = '{}';
+		}
+
+		return new Response( $status, [ 'Content-Type' => 'application/json; charset=utf-8' ], $json );
 	}
 }

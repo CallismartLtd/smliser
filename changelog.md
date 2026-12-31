@@ -18,6 +18,9 @@ released, that section is renamed to the version and its date.
   every extension capability automatically, and other roles can be granted
   them; admin pages and actions without a registered capability remain
   restricted to system administrators.
+- Extensions can add scheduled tasks through `ScheduleRegistry`; their
+  tasks run alongside the core schedules and disappear from the scheduler
+  when the extension stops registering them.
 
 ## [1.1.0] - 2026-12-30
 

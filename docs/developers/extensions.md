@@ -220,6 +220,7 @@ All from `boot()`.
 | Content in a declared page slot | `$container->get( SlotManager::class )->add()` with a `SlotContentInterface` object; see [Page slots](../slots.md). |
 | Your own events | Extend `Events\AbstractEvent`, dispatch with `smliser_dispatch_event()` (or `_async()` for the job queue). |
 | Background work | A job class run by the `callismart/background` queue. |
+| A scheduled task | `$container->get( ScheduleRegistry::class )->add( static function ( Scheduler $scheduler ) : void { $scheduler->dispatch( MyJob::class )->daily_at( '03:00' ); } )` in `boot()`; tasks run on the app's cron, and their history is removed if the extension stops registering them. |
 
 In the registries built on `AbstractRegistry` (monetization and email providers, cache adapters, app types) core entries win: an extension can add but never replace a core one.
 

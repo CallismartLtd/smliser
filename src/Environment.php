@@ -24,6 +24,7 @@ use Callismart\Background\Workers\QueueWorker;
 use Callismart\Background\Schedule\Scheduler;
 use Callismart\Background\Schedule\State\CallbackScheduleStateStore;
 use SmartLicenseServer\Background\Schedule\CoreSchedules;
+use SmartLicenseServer\Background\Schedule\ScheduleRegistry;
 use Callismart\Cache\Adapters\CacheAdapterInterface;
 use Callismart\Cache\Adapters\BinaryFileCacheAdapter;
 use Callismart\Cache\Adapters\SQLiteCacheAdapter;
@@ -389,6 +390,11 @@ abstract class Environment {
 		);
 
 		$this->container->singleton(
+			ScheduleRegistry::class,
+			static fn () : ScheduleRegistry => new ScheduleRegistry()
+		);
+
+		$this->container->singleton(
 			Scheduler::class,
 			static function ( Container $c ) : Scheduler {
 				$settings  = $c->get( Settings::class );
@@ -401,6 +407,7 @@ abstract class Environment {
 				);
 
 				$c->get( CoreSchedules::class )->register( $scheduler );
+				$c->get( ScheduleRegistry::class )->register( $scheduler );
 				$scheduler->synchronize_state();
 
 				return $scheduler;

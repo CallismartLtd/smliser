@@ -7,6 +7,30 @@ released, that section is renamed to the version and its date.
 
 ## [Unreleased]
 
+### Added
+
+- Extensions can opt in to loading during Maintenance mode with
+  `"maintenance": true` in `extension.json`, so maintenance-safe extensions
+  such as backup and restore keep working while the site is undergoing
+  maintenance. Installation mode never loads extensions.
+- Extensions can register their own capabilities and map them to admin
+  dashboard pages and admin JSON actions. System administrators receive
+  every extension capability automatically, and other roles can be granted
+  them; admin pages and actions without a registered capability remain
+  restricted to system administrators.
+- Extensions can add scheduled tasks through `ScheduleRegistry`; their
+  tasks run alongside the core schedules and disappear from the scheduler
+  when the extension stops registering them.
+- Durable offline-operation state (`OperationState`) lives in the root
+  `.smliser/` control directory (`SMLISER_CONTROL_DIR`), outside `storage/`,
+  so a full-root restore can keep its journal and maintenance flag. An
+  active operation fails closed to Maintenance mode.
+- `MaintenanceHandlers` lets maintenance-opted extensions register narrow
+  web endpoints that answer during Maintenance mode, before the 503 page.
+- `DetachedProcess` starts a background CLI child via `proc_open` without
+  waiting, so long-running operations such as a restore can outlive the
+  HTTP request that started them.
+
 ## [1.1.0] - 2026-12-30
 
 ### Added

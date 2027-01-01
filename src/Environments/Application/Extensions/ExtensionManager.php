@@ -133,6 +133,32 @@ final class ExtensionManager implements ModuleManager {
 	}
 
 	/**
+	 * The enabled extensions that may load during Maintenance mode.
+	 *
+	 * Only extensions whose manifest opts in with "maintenance": true are
+	 * considered; one that depends on an extension that did not opt in is
+	 * skipped. Installation mode never loads extensions.
+	 *
+	 * @return array{load: Extension[], skipped: array<string, string>}
+	 */
+	public function resolve_for_maintenance() : array {
+		$resolved = $this->resolve();
+		$slugs    = [];
+
+		foreach ( $resolved['load'] as $extension ) {
+			if ( $extension->maintenance ) {
+				$slugs[] = $extension->slug;
+			}
+		}
+
+		if ( [] === $slugs ) {
+			return [ 'load' => [], 'skipped' => [] ];
+		}
+
+		return $this->resolve_slugs( $slugs );
+	}
+
+	/**
 	 * Resolve a list of slugs as if they were the enabled list (see resolve()).
 	 *
 	 * @param string[] $slugs In the order they were enabled.

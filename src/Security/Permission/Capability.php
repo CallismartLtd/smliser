@@ -16,11 +16,100 @@ use InvalidArgumentException;
 final class Capability {
 
 	/**
+	 * A domain name used by extension-registered capabilities.
+	 */
+	public const DOMAIN_PATTERN = '/^[a-z][a-z0-9_]*$/';
+
+	/**
+	 * A capability name: dot-separated lowercase segments.
+	 */
+	public const CAPABILITY_PATTERN = '/^[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+$/';
+
+	/**
+	 * Capabilities registered by extensions at runtime, grouped by domain.
+	 *
+	 * @var array<string, array<string, string>>
+	 */
+	private static array $registered = [];
+
+	/**
+	 * Register a capability an extension provides.
+	 *
+	 * Called while extensions register or boot, before authorization checks
+	 * run. The system administrator automatically receives every registered
+	 * capability because DefaultRoles derives its list from all(). A built-in
+	 * capability cannot be redefined; registering the same extension
+	 * capability again with the same definition is harmless (extensions
+	 * register on every request).
+	 *
+	 * @param string $domain      Capability domain; the capability must start with it.
+	 * @param string $capability  Machine name, e.g. "backups.restore".
+	 * @param string $description Human-readable description (translated by the caller).
+	 * @return void
+	 * @throws InvalidArgumentException When the domain, name or description is invalid, or a built-in is overridden.
+	 */
+	public static function register( string $domain, string $capability, string $description ) : void {
+		$domain     = trim( $domain );
+		$capability = trim( $capability );
+		$description = trim( $description );
+
+		if ( 1 !== preg_match( self::DOMAIN_PATTERN, $domain ) ) {
+			throw new InvalidArgumentException( sprintf( 'Invalid capability domain "%s".', $domain ) );
+		}
+
+		if ( 1 !== preg_match( self::CAPABILITY_PATTERN, $capability ) || ! str_starts_with( $capability, $domain . '.' ) ) {
+			throw new InvalidArgumentException( sprintf( 'The capability "%s" is invalid or does not belong to the "%s" domain.', $capability, $domain ) );
+		}
+
+		if ( '' === $description ) {
+			throw new InvalidArgumentException( sprintf( 'The capability "%s" needs a description.', $capability ) );
+		}
+
+		foreach ( self::built_in_definitions() as $built_in ) {
+			if ( isset( $built_in[ $capability ] ) ) {
+				throw new InvalidArgumentException( sprintf( 'The built-in capability "%s" cannot be redefined.', $capability ) );
+			}
+		}
+
+		if ( isset( self::$registered[ $domain ][ $capability ] ) && self::$registered[ $domain ][ $capability ] !== $description ) {
+			throw new InvalidArgumentException( sprintf( 'The capability "%s" is already registered with another description.', $capability ) );
+		}
+
+		self::$registered[ $domain ][ $capability ] = $description;
+		self::$flatCache                          = [];
+	}
+
+	/**
+	 * Remove every extension-registered capability (tests).
+	 *
+	 * @return void
+	 */
+	public static function clear_registered() : void {
+		self::$registered = [];
+		self::$flatCache  = [];
+	}
+
+	/**
 	 * Capability definitions grouped by domain.
 	 *
 	 * @return array<string, array<string, string>>
 	 */
 	protected static function definitions() : array {
+		$defined = self::built_in_definitions();
+
+		foreach ( self::$registered as $domain => $capabilities ) {
+			$defined[ $domain ] = array_merge( $defined[ $domain ] ?? [], $capabilities );
+		}
+
+		return $defined;
+	}
+
+	/**
+	 * The core capability definitions, grouped by domain.
+	 *
+	 * @return array<string, array<string, string>>
+	 */
+	protected static function built_in_definitions() : array {
 		return [
 
 			/**

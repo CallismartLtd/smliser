@@ -29,6 +29,7 @@ use SmartLicenseServer\Environments\Application\Boot\BootMode;
 use SmartLicenseServer\Environments\Application\Boot\BootModeResolver;
 use SmartLicenseServer\Environments\Application\Boot\InstallationState;
 use SmartLicenseServer\Environments\Application\Boot\MaintenanceFlag;
+use SmartLicenseServer\Environments\Application\Boot\OperationState;
 use SmartLicenseServer\Environments\Application\Maintenance\MaintenanceBypass;
 use SmartLicenseServer\Core\RequestFinisher;
 use SmartLicenseServer\Environments\Application\Assets\PublicAssets;
@@ -140,6 +141,10 @@ class ApplicationEnvironment extends Environment {
 		$this->container->singleton( BootModeResolver::class, $this->bootModeResolver );
 		$this->container->singleton( InstallationState::class, $this->bootModeResolver->state() );
 		$this->container->singleton( MaintenanceFlag::class, $this->bootModeResolver->flag() );
+
+		if ( null !== $this->bootModeResolver->operation() ) {
+			$this->container->singleton( OperationState::class, $this->bootModeResolver->operation() );
+		}
 		
 		$this->container->singleton(
 			SetupToken::class,

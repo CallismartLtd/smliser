@@ -73,12 +73,14 @@ final class BootModeResolver {
 	/**
 	 * Class constructor.
 	 *
-	 * @param InstallationState $state The installation state.
-	 * @param MaintenanceFlag   $flag  The maintenance flag.
+	 * @param InstallationState $state     The installation state.
+	 * @param MaintenanceFlag   $flag      The maintenance flag.
+	 * @param OperationState|null $operation Durable offline-operation state outside storage/.
 	 */
 	public function __construct(
 		private readonly InstallationState $state,
-		private readonly MaintenanceFlag $flag
+		private readonly MaintenanceFlag $flag,
+		private readonly ?OperationState $operation = null
 	) {}
 
 	/**
@@ -88,7 +90,11 @@ final class BootModeResolver {
 	 * @return self
 	 */
 	public static function from_runtime( FileSystem $fs ) : self {
-		return new self( InstallationState::from_runtime( $fs ), MaintenanceFlag::from_runtime( $fs ) );
+		return new self(
+			InstallationState::from_runtime( $fs ),
+			MaintenanceFlag::from_runtime( $fs ),
+			OperationState::from_runtime( $fs )
+		);
 	}
 
 	/**
@@ -157,6 +163,15 @@ final class BootModeResolver {
 	}
 
 	/**
+	 * The durable operation state this resolver reads, when configured.
+	 *
+	 * @return OperationState|null
+	 */
+	public function operation() : ?OperationState {
+		return $this->operation;
+	}
+
+	/**
 	 * Visitor-facing message for the resolved mode.
 	 *
 	 * @return string
@@ -188,6 +203,13 @@ final class BootModeResolver {
 	 * @return BootMode
 	 */
 	private function detect() : BootMode {
+		if ( null !== $this->operation && $this->operation->active() ) {
+			$this->message     = $this->operation->message();
+			$this->retry_after = $this->operation->retry_after();
+
+			return BootMode::Maintenance;
+		}
+
 		$flag = $this->flag->read();
 
 		if ( null !== $flag ) {

@@ -68,7 +68,7 @@ trait JsonFileTrait {
 		$json = json_encode( $data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) . "\n";
 
 		if ( ! $this->fs->put_contents( $file, $json ) ) {
-			throw new \RuntimeException( "Could not write \"{$file}\". Check that the storage directory is writable." );
+			throw new \RuntimeException( "Could not write \"{$file}\". Check that its directory is writable." );
 		}
 	}
 

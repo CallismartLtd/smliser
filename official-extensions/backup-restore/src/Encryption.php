@@ -133,7 +133,9 @@ final class Encryption {
 		}
 
 		$encrypted = $this->encryptString( $plaintext );
-		file_put_contents( $outputPath, $encrypted );
+		if ( false === file_put_contents( $outputPath, $encrypted ) ) {
+			throw new \RuntimeException( smliser__( 'Cannot write the encrypted archive.' ) );
+		}
 	}
 
 	/**
@@ -156,7 +158,9 @@ final class Encryption {
 		}
 
 		$plaintext = $this->decryptString( $ciphertext );
-		file_put_contents( $outputPath, $plaintext );
+		if ( false === file_put_contents( $outputPath, $plaintext ) ) {
+			throw new \RuntimeException( smliser__( 'Cannot write the decrypted archive.' ) );
+		}
 	}
 
 	/**

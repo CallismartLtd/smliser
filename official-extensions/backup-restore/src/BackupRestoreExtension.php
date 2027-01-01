@@ -9,7 +9,12 @@ declare( strict_types = 1 );
 
 namespace Callismart\BackupRestore;
 
-use Callismart\DBPrism\Database;
+use Callismart\BackupRestore\Admin\BackupActions;
+use Callismart\BackupRestore\Admin\BackupPage;
+use Callismart\BackupRestore\Console\BackupCommand;
+use Callismart\BackupRestore\Job\CreateBackupJob;
+use Callismart\BackupRestore\Maintenance\RestoreStatusHandler;
+use Callismart\DBPrism\Database as DBPrismDatabase;
 use SmartLicenseServer\Admin\AdminAreas;
 use SmartLicenseServer\Admin\AdminDashboardRegistry;
 use SmartLicenseServer\Core\Container\Container;
@@ -23,6 +28,7 @@ use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\Security\Context\Guard;
 use SmartLicenseServer\Security\Permission\Capability;
 use SmartLicenseServer\SettingsAPI\Settings;
+use SmartLicenseServer\Templates\TemplateLocator;
 
 /**
  * Backup / Restore extension entry point.
@@ -84,16 +90,16 @@ final class BackupRestoreExtension implements ExtensionInterface {
 		);
 
 		// BackupManager: wire database-dependent components when available.
-		$hasDatabase = $container->has( Database::class );
+		$hasDatabase = $container->has( DBPrismDatabase::class );
 
 		$container->singleton(
 			BackupManager::class,
 			function ( Container $c ) use ( $fs, $settings, $root, $control, $storage, $hasDatabase ) : BackupManager {
 				$bm = new BackupManager( $fs, $settings, $root, $control, $storage );
 
-				if ( $hasDatabase && $c->has( Database::class ) ) {
+				if ( $hasDatabase && $c->has( DBPrismDatabase::class ) ) {
 					$dbPrefix = $settings->get( 'db_table_prefix', '' );
-					$dbBackup = new DatabaseBackup( $fs, $c->get( Database::class ), $dbPrefix );
+					$dbBackup = new DatabaseBackup( $c->get( DBPrismDatabase::class ), $dbPrefix );
 					$bm->setDatabaseBackup( $dbBackup );
 				}
 
@@ -144,7 +150,7 @@ final class BackupRestoreExtension implements ExtensionInterface {
 		$admin->register( self::PAGE, [
 			'title'      => smliser__( 'Backups' ),
 			'slug'       => self::PAGE,
-			'handler'    => new BackupPage( $container->get( \SmartLicenseServer\Templates\TemplateLocator::class ) ),
+			'handler'    => new BackupPage( $container->get( TemplateLocator::class ) ),
 			'icon'       => 'ti ti-hard-drive',
 			'visibility' => static fn() : bool => null !== $container->get( Guard::class )->get_principal(),
 		], 100 );

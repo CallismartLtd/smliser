@@ -10,7 +10,6 @@ declare( strict_types = 1 );
 
 namespace Callismart\BackupRestore;
 
-use Callismart\BackupRestore\Storage\StorageProviderInterface;
 use SmartLicenseServer\Environments\Application\Boot\OperationState;
 use SmartLicenseServer\FileSystem\FileSystem;
 use SmartLicenseServer\SettingsAPI\Settings;
@@ -222,6 +221,13 @@ final class BackupManager {
 			// Upload to destination.
 			$this->uploadToDestination( $archivePath, $destination );
 
+			// Get the size before cleaning up work files.
+			$size = 0;
+			$stat = $this->fs->stat( $archivePath );
+			if ( false !== $stat ) {
+				$size = $stat['size'];
+			}
+
 			// Clean up work files.
 			@unlink( $archivePath );
 
@@ -233,7 +239,7 @@ final class BackupManager {
 			return [
 				'id'      => $id,
 				'file'    => $destination,
-				'size'    => $this->fs->filesize( $archivePath ) ?? 0,
+				'size'    => $size,
 				'type'    => $type,
 			];
 		} catch ( \Throwable $e ) {

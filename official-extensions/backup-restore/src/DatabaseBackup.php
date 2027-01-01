@@ -12,7 +12,6 @@ namespace Callismart\BackupRestore;
 use Callismart\DBPrism\Backup\BackupManager as DBPrismBackupManager;
 use Callismart\DBPrism\Database;
 use Callismart\DBPrism\Inspection\Inspector;
-use SmartLicenseServer\FileSystem\FileSystem;
 
 /**
  * Database backup/restore through DBPrism.
@@ -38,8 +37,8 @@ final class DatabaseBackup {
 	 */
 	private string $dbPrefix;
 
-	public function __construct( FileSystem $fs, Database $db, string $dbPrefix = '' ) {
-		$this->dbprism = new DBPrismBackupManager();
+	public function __construct( Database $db, string $dbPrefix = '' ) {
+		$this->dbprism = new DBPrismBackupManager( $db );
 		$this->db      = $db;
 		$this->dbPrefix = $dbPrefix;
 	}
@@ -60,10 +59,9 @@ final class DatabaseBackup {
 			'compress' => true,
 		], $options ) );
 
-		$size = is_array( $result ) ? ( $result['size'] ?? 0 ) : (int) $result;
-
+		// DBPrism returns a BackupReport: $result->bytes is the archive size.
 		return [
-			'size'   => $size,
+			'size'   => $result->bytes,
 			'tables' => $tables,
 		];
 	}
